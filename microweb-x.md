@@ -340,6 +340,100 @@ Shift+Space page up
 Что сделано:
 - Улучшена диагностика статусов загрузки.
 - Разделены случаи обычной загрузки страницы и download flow, чтобы статус `Download Complete` не появлялся там, где пользователь просто открыл страницу.
+- Download flow больше не пытается показывать отдельную HTML-страницу завершения скачивания. На практике эта страница не обновлялась надежно и оставляла пользователя на старом `Downloading`-экране.
+- Итог скачивания теперь пишется в status bar:
+  - `Download complete: X in Y.Z sec (N KB/s)`.
+- Во время скачивания status bar показывает прогресс и скорость:
+  - `Downloading 350 KB/4 MB [300 KB/s]`.
+- Добавлен общий расчет скорости через `CalculateTransferSpeedKbps()`, чтобы progress и final status считались одинаково.
+- `LoadTask::GetContent()` теперь аккуратно сохраняет `bytesDownloaded`, `contentSize` и `downloadComplete`, даже если mTCP/HTTP уже перевел request в `Stopped`.
+- Это важно для file download: `HTTPRequest::ReadData()` может сам вызвать `Stop()` на Content-Length completion, и раньше файл закрывался через `LoadTask::Stop()` раньше, чем `FinishFileDownload()` успевал показать корректный итог.
+- `FinishFileDownload()` теперь:
+  - закрывает файл;
+  - снимает bulk transfer mode;
+  - останавливает request;
+  - пишет итог в status bar.
+- `CancelFileDownload()` больше не создает отдельную страницу отмены, а пишет `Download cancelled` в status bar.
+
+Проверка:
+- DOS-сборка проходила через `project\DOS\build.bat`.
+- В DOSBox-X после скачивания в status bar стал виден speed/progress и итог, а не только `Loading complete`.
+
+## DOS networking, mTCP cleanup and DNS safe mode
+
+Файлы:
+- `src/DOS/Platform.cpp`
+- `src/DOS/DOSNet.cpp`
+- `src/DOS/DOSNet.h`
+- `lib/mTCP/TCPLIB/UTILS.CPP`
+- `lib/mTCP/TCPINC/UTILS.H`
+- `lib/mTCP/TCPLIB/TIMER.CPP`
+- `lib/mTCP/TCPLIB/DNS.CPP`
+- `lib/mTCP/TCPINC/DNS.H`
+
+Проблема:
+- После нескольких запусков на реальном железе иногда появлялось зависание: приложение переставало реагировать, а на любые клавиши был слышен только писк клавиатурного буфера.
+- В `tracecrash.log` было видно, что mTCP успевает поставить interrupt vectors:
+  - `int 1b` для Ctrl-Break;
+  - `int 23` для Ctrl-C;
+  - `int 1c` для timer tick.
+- При нормальном выходе в `tracenorm.log` эти векторы возвращались назад.
+- При аварийном сценарии после kill/exit следов возврата `1c/1b/23` не было.
+- В crash-trace процесс останавливался до первого `chk_key_stat()`, то есть клавиатура, скорее всего, была симптомом: BIOS buffer заполнялся, но приложение еще не дошло до polling input.
+
+Что выяснили по trace:
+- Нормальный лог после init входил в main loop и начинал часто дергать `chk_key_stat()`.
+- Crash-лог обрывался сразу после ранней инициализации памяти/UI, до первого keyboard poll.
+- Это указывало на участок до UI input:
+  - network pump;
+  - mTCP timer/packet driver;
+  - mouse init/poll;
+  - ранний render/layout path.
+- На железе после правок зависание перестало воспроизводиться, что усилило подозрение на испорченное состояние между сессиями, а не на один конкретный key polling call.
+
+Что изменено в mTCP:
+- `Utils::initStack()` теперь сохраняет старый `int 23` handler так же, как уже сохранял `int 1b`.
+- `Utils::endStack()` теперь возвращает оба обработчика:
+  - `setvect(0x1b, oldCtrlBreakHandler)`;
+  - `setvect(0x23, oldCtrlCHandler)`.
+- `Timer_start()` получил защиту от повторного hook:
+  - если timer уже hooked, функция сразу возвращается.
+- Это снижает риск двойной установки `int 1c` при повторной инициализации/нештатном сценарии.
+
+Что изменено в DOS platform shutdown:
+- В `src/DOS/Platform.cpp` добавлен общий idempotent cleanup:
+  - защищен от повторного вызова через `platformShutdownStarted`;
+  - вызывается и из `Platform::Shutdown()`, и из `Platform::FatalError()`;
+  - дополнительно зарегистрирован через `atexit()`.
+- Порядок cleanup намеренно изменен:
+  - сначала `network->Shutdown()`;
+  - потом `input->Shutdown()`;
+  - затем `pageBlockAllocator.Shutdown()`;
+  - затем `video->Shutdown()`.
+- Сеть закрывается первой, чтобы mTCP как можно раньше снял packet/timer/Ctrl-C/Ctrl-Break hooks, пока видео/mouse cleanup еще не успели зависнуть или испортить окружение.
+- Это особенно важно для DOSBox и реального DOS, где оставленный `int 1c` handler после выхода может ломать следующий запуск.
+
+DNS safe mode:
+- После cleanup-fix DOSBox начал стабильно работать и с обычным DNS, и с safe DNS.
+- Для диагностики оставлен ключ:
+
+```bat
+MICROWEB -dnssafe
+MICROWEB -dnsconservative
+```
+
+- В safe mode DNS не отключается.
+- Меняется только поведение `Dns::sendRequest()`:
+  - обычный режим mTCP после первого `Udp::sendUdp()` может крутить внутренний ARP/packet spin до `DNS_INITIAL_SEND_TIMEOUT`;
+  - safe mode запрещает этот initial send spin и возвращает управление в общий browser/network pump.
+- Это делает DNS resolve немного медленнее, но помогает проверить гипотезу, что проблема в агрессивном внутреннем DNS/ARP цикле.
+- В нормальном режиме поведение mTCP сохранено.
+
+Практические выводы:
+- Если после падения/kill следующий запуск странно ломает DNS, keyboard или packet driver, первым делом проверять возврат `1c/1b/23` в trace.
+- `-dnssafe` полезен как диагностический режим для DOSBox/SLIRP/нестабильных packet driver setup.
+- Если проблема исчезает только с `-dnssafe`, значит вероятен конфликт в DNS initial ARP send loop.
+- Если проблема исчезает и без `-dnssafe`, как произошло после cleanup-fix, значит первичным был не DNS, а грязное состояние interrupt vectors между сессиями.
 
 ## Windows build
 
@@ -453,6 +547,13 @@ MICROWEB -translit
 MICROWEB -transliterate
 MICROWEB -linalloc=8k
 MICROWEB -linalloc 8
+MICROWEB -netlegacy
+MICROWEB -pagedrain
+MICROWEB -netstats
+MICROWEB -downloadstats
+MICROWEB -bulkpump=8k
+MICROWEB -dnssafe
+MICROWEB -dnsconservative
 ```
 
 Практичные комбинации для железа:
@@ -462,6 +563,11 @@ MICROWEB -memlog -linalloc=8k
 MICROWEB -memlog -linalloc=4k
 MICROWEB -memlog -noems -noxms
 MICROWEB -memlog -useswap
+MICROWEB -bootlog -nomouse
+MICROWEB -bootlog -nonet
+MICROWEB -bootlog -dnssafe
+MICROWEB -netstats -pagedrain
+MICROWEB -netstats -netlegacy
 ```
 
 ## Known follow-ups
