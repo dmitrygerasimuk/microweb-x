@@ -114,7 +114,7 @@ bool WindowsInputDriver::GetMouseButtonRelease(int& x, int& y)
 
 void WindowsInputDriver::GetMouseStatus(int& buttons, int& x, int& y)
 {
-	x = y = 0;
+	buttons = x = y = 0;
 
 	POINT p;
 	if (GetCursorPos(&p))
@@ -230,7 +230,9 @@ InputButtonCode WindowsInputDriver::TranslateCode(WPARAM code)
 	case VK_BACK:
 		return KEYCODE_BACKSPACE;
 	case VK_SPACE:
-		if (GetKeyState(VK_SHIFT) & 0x8000)
+		if (GetKeyState(VK_CONTROL) & 0x8000)
+			return KEYCODE_CTRL_SPACE;
+		else if (GetKeyState(VK_SHIFT) & 0x8000)
 			return KEYCODE_SHIFT_SPACE;
 		else
 			return 0;

@@ -210,6 +210,8 @@ App::App()
 	app = this;
 	requestedNewPage = false;
 	bulkTransferActive = false;
+	loadTaskTargetNode = nullptr;
+	running = false;
 	bulkTransferStartTime = 0;
 	bulkTransferFirstByteTime = 0;
 	bulkTransferLastStatsTime = 0;

@@ -31,16 +31,37 @@
 #include "Memory/Memory.h"
 #include "Memory/MemoryLog.h"
 
+#define CONTEXT_MENU_ACTION_COUNT 4
+#define CONTEXT_MENU_ROW_COUNT 7
+
 AppInterface::AppInterface(App& inApp) : app(inApp)
 {
 	oldMouseX = -1;
 	oldMouseY = -1;
 	oldButtons = 0;
+	oldPageHeight = 0;
+	contextMenuActive = false;
+	contextMenuRect.Clear();
+	contextMenuSelected = 0;
+	contextMenuNode = nullptr;
+	contextMenuText[0] = '\0';
 
 	hoverNode = nullptr;
 	focusedNode = nullptr;
 	jumpTagName = nullptr;
 	jumpNode = nullptr;
+	rootInterfaceNode = nullptr;
+	titleNode = nullptr;
+	backButtonNode = nullptr;
+	forwardButtonNode = nullptr;
+	addressBarNode = nullptr;
+	statusBarNode = nullptr;
+	scrollBarNode = nullptr;
+	scrollPositionX = 0;
+	scrollPositionY = 0;
+	pageHeightForDimensionScaling = 0;
+	windowRect.Clear();
+	titleBuffer[0] = '\0';
 }
 
 void AppInterface::Init()
@@ -61,6 +82,7 @@ void AppInterface::Init()
 
 void AppInterface::Reset()
 {
+	CloseContextMenu(false);
 	scrollPositionX = 0;
 	scrollPositionY = 0;
 	oldPageHeight = 0;
@@ -88,6 +110,15 @@ void AppInterface::Update()
 	int buttons, mouseX, mouseY;
 	Platform::input->GetMouseStatus(buttons, mouseX, mouseY);
 
+	if (contextMenuActive)
+	{
+		UpdateContextMenu(mouseX, mouseY, buttons);
+		oldMouseX = mouseX;
+		oldMouseY = mouseY;
+		oldButtons = buttons;
+		return;
+	}
+
 	Node* oldHoverNode = hoverNode;
 
 	if (hoverNode && !IsOverNode(hoverNode, mouseX, mouseY))
@@ -100,6 +131,17 @@ void AppInterface::Update()
 	}
 
 	int clickX, clickY;
+
+	if ((buttons & 2) && !(oldButtons & 2))
+	{
+		bool pageArea = mouseX >= windowRect.x && mouseY >= windowRect.y && mouseX < windowRect.x + windowRect.width && mouseY < windowRect.y + windowRect.height;
+		hoverNode = PickNode(mouseX, mouseY);
+		OpenContextMenu(mouseX, mouseY, hoverNode, pageArea);
+		oldMouseX = mouseX;
+		oldMouseY = mouseY;
+		oldButtons = buttons;
+		return;
+	}
 
 	if (Platform::input->GetMouseButtonPress(clickX, clickY))
 	{
@@ -196,6 +238,12 @@ void AppInterface::Update()
 
 	while (keyPress = Platform::input->GetKeyPress())
 	{
+		if (keyPress == KEYCODE_CTRL_SPACE)
+		{
+			OpenContextMenuForKeyboard();
+			continue;
+		}
+
 		if (focusedNode && focusedNode->Handler().HandleEvent(focusedNode, Event(app, Event::KeyPress, keyPress)))
 		{
 			continue;
@@ -339,6 +387,368 @@ void AppInterface::Update()
 				jumpNode = nullptr;
 			}			
 		}
+	}
+}
+
+const char* AppInterface::GetContextName(Node* node, bool pageArea)
+{
+	if (!node)
+	{
+		return pageArea ? "page" : "screen";
+	}
+	if (node == addressBarNode)
+	{
+		return "address bar";
+	}
+	if (node == statusBarNode)
+	{
+		return "status bar";
+	}
+	if (node == backButtonNode)
+	{
+		return "back button";
+	}
+	if (node == forwardButtonNode)
+	{
+		return "forward button";
+	}
+	if (node == scrollBarNode)
+	{
+		return "scroll bar";
+	}
+
+	switch (node->type)
+	{
+	case Node::Link:
+		return "link";
+	case Node::Image:
+		return "image";
+	case Node::TextField:
+		return IsInterfaceNode(node) ? "address bar" : "text field";
+	case Node::Button:
+		return "button";
+	case Node::Select:
+		return "select";
+	case Node::CheckBox:
+		return "checkbox";
+	case Node::Text:
+	case Node::SubText:
+		return "text";
+	default:
+		break;
+	}
+
+	if (IsInterfaceNode(node))
+	{
+		return "interface";
+	}
+	return "page";
+}
+
+void AppInterface::OpenContextMenu(int mouseX, int mouseY, Node* node, bool pageArea)
+{
+	if (contextMenuActive)
+	{
+		CloseContextMenu(true);
+	}
+	if (focusedNode && focusedNode->type == Node::Select)
+	{
+		FocusNode(nullptr);
+	}
+
+	contextMenuActive = true;
+	contextMenuSelected = 0;
+	contextMenuNode = node;
+	strncpy(contextMenuText, GetContextName(node, pageArea), CONTEXT_MENU_TEXT_LENGTH);
+	contextMenuText[CONTEXT_MENU_TEXT_LENGTH - 1] = '\0';
+
+	Font* font = Assets.GetFont(1, FontStyle::Regular);
+	const char* rows[CONTEXT_MENU_ROW_COUNT] =
+	{
+		"Go Back",
+		"Go Forward",
+		"Download",
+		"Show HTML",
+		"***",
+		"Context:",
+		contextMenuText
+	};
+
+	int menuWidth = 0;
+	for (int n = 0; n < CONTEXT_MENU_ROW_COUNT; n++)
+	{
+		int rowWidth = font->CalculateWidth(rows[n], FontStyle::Regular);
+		if (rowWidth > menuWidth)
+		{
+			menuWidth = rowWidth;
+		}
+	}
+	menuWidth += 8;
+	if (menuWidth < 80)
+	{
+		menuWidth = 80;
+	}
+
+	contextMenuRect.width = menuWidth;
+	contextMenuRect.height = font->glyphHeight * CONTEXT_MENU_ROW_COUNT + 2;
+	contextMenuRect.x = mouseX;
+	contextMenuRect.y = mouseY;
+	if (contextMenuRect.x + contextMenuRect.width > Platform::video->screenWidth)
+	{
+		contextMenuRect.x = Platform::video->screenWidth - contextMenuRect.width;
+	}
+	if (contextMenuRect.y + contextMenuRect.height > Platform::video->screenHeight)
+	{
+		contextMenuRect.y = Platform::video->screenHeight - contextMenuRect.height;
+	}
+	if (contextMenuRect.x < 0)
+	{
+		contextMenuRect.x = 0;
+	}
+	if (contextMenuRect.y < 0)
+	{
+		contextMenuRect.y = 0;
+	}
+
+	MemoryDebugLog("CTX menu open x=%d y=%d node=%p context=%s", mouseX, mouseY, node, contextMenuText);
+	SetStatusMessage(contextMenuText, StatusBarNode::GeneralStatus);
+	DrawContextMenu();
+}
+
+void AppInterface::OpenContextMenuForKeyboard()
+{
+	Node* node = focusedNode ? focusedNode : hoverNode;
+	bool pageArea = true;
+	int x = windowRect.x + windowRect.width / 2;
+	int y = windowRect.y + 8;
+
+	if (node)
+	{
+		pageArea = !IsInterfaceNode(node);
+		x = node->anchor.x + 2;
+		y = node->anchor.y + 2;
+		if (pageArea)
+		{
+			x += windowRect.x - scrollPositionX;
+			y += windowRect.y - scrollPositionY;
+		}
+	}
+
+	OpenContextMenu(x, y, node, pageArea);
+}
+
+void AppInterface::CloseContextMenu(bool redraw)
+{
+	if (!contextMenuActive)
+	{
+		return;
+	}
+
+	MemoryDebugLog("CTX menu close redraw=%d context=%s", redraw, contextMenuText);
+	contextMenuActive = false;
+	contextMenuNode = nullptr;
+
+	if (redraw)
+	{
+		RedrawAfterContextMenu();
+	}
+}
+
+void AppInterface::RedrawAfterContextMenu()
+{
+	MemoryDebugLog("CTX redraw screen");
+	DrawContext context(Platform::video->drawSurface, 0, 0, Platform::video->screenWidth, Platform::video->screenHeight);
+	Platform::input->HideMouse();
+	context.surface->FillRect(context, 0, 0, Platform::video->screenWidth, Platform::video->screenHeight, app.page.colourScheme.pageColour);
+	Platform::input->ShowMouse();
+
+	app.pageRenderer.RefreshAll();
+	DrawInterfaceNodes(context, false);
+}
+
+void AppInterface::DrawContextMenu()
+{
+	if (!contextMenuActive)
+	{
+		return;
+	}
+
+	Font* font = Assets.GetFont(1, FontStyle::Regular);
+	const char* rows[CONTEXT_MENU_ROW_COUNT] =
+	{
+		"Go Back",
+		"Go Forward",
+		"Download",
+		"Show HTML",
+		"***",
+		"Context:",
+		contextMenuText
+	};
+
+	DrawContext context(Platform::video->drawSurface, 0, 0, Platform::video->screenWidth, Platform::video->screenHeight);
+	uint8_t clearColour = Platform::video->colourScheme.pageColour;
+	uint8_t textColour = Platform::video->colourScheme.textColour;
+
+	Platform::input->HideMouse();
+	context.surface->FillRect(context, contextMenuRect.x, contextMenuRect.y, contextMenuRect.width, contextMenuRect.height, clearColour);
+	context.surface->HLine(context, contextMenuRect.x, contextMenuRect.y, contextMenuRect.width, textColour);
+	context.surface->HLine(context, contextMenuRect.x, contextMenuRect.y + contextMenuRect.height - 1, contextMenuRect.width, textColour);
+	context.surface->VLine(context, contextMenuRect.x, contextMenuRect.y + 1, contextMenuRect.height - 2, textColour);
+	context.surface->VLine(context, contextMenuRect.x + contextMenuRect.width - 1, contextMenuRect.y + 1, contextMenuRect.height - 2, textColour);
+
+	int rowY = contextMenuRect.y + 1;
+	for (int n = 0; n < CONTEXT_MENU_ROW_COUNT; n++)
+	{
+		if (n < CONTEXT_MENU_ACTION_COUNT && n == contextMenuSelected)
+		{
+			context.surface->FillRect(context, contextMenuRect.x + 1, rowY, contextMenuRect.width - 2, font->glyphHeight, textColour);
+			context.surface->DrawString(context, font, rows[n], contextMenuRect.x + 3, rowY, clearColour);
+		}
+		else
+		{
+			context.surface->DrawString(context, font, rows[n], contextMenuRect.x + 3, rowY, textColour);
+		}
+		rowY += font->glyphHeight;
+	}
+	Platform::input->ShowMouse();
+}
+
+int AppInterface::PickContextMenuAction(int mouseX, int mouseY)
+{
+	if (!contextMenuActive)
+	{
+		return -1;
+	}
+	if (mouseX < contextMenuRect.x || mouseY < contextMenuRect.y
+		|| mouseX >= contextMenuRect.x + contextMenuRect.width
+		|| mouseY >= contextMenuRect.y + contextMenuRect.height)
+	{
+		return -1;
+	}
+
+	Font* font = Assets.GetFont(1, FontStyle::Regular);
+	int row = (mouseY - contextMenuRect.y - 1) / font->glyphHeight;
+	if (row >= 0 && row < CONTEXT_MENU_ACTION_COUNT)
+	{
+		return row;
+	}
+	return -1;
+}
+
+bool AppInterface::HandleContextMenuKey(InputButtonCode keyPress)
+{
+	switch (keyPress)
+	{
+	case KEYCODE_ESCAPE:
+		CloseContextMenu(true);
+		return true;
+	case KEYCODE_ARROW_UP:
+	case KEYCODE_ARROW_LEFT:
+		contextMenuSelected--;
+		if (contextMenuSelected < 0)
+		{
+			contextMenuSelected = CONTEXT_MENU_ACTION_COUNT - 1;
+		}
+		DrawContextMenu();
+		return true;
+	case KEYCODE_ARROW_DOWN:
+	case KEYCODE_ARROW_RIGHT:
+	case KEYCODE_TAB:
+		contextMenuSelected++;
+		if (contextMenuSelected >= CONTEXT_MENU_ACTION_COUNT)
+		{
+			contextMenuSelected = 0;
+		}
+		DrawContextMenu();
+		return true;
+	case KEYCODE_ENTER:
+	case KEYCODE_SPACE:
+		ExecuteContextMenuAction(contextMenuSelected);
+		return true;
+	default:
+		break;
+	}
+	return false;
+}
+
+void AppInterface::UpdateContextMenu(int mouseX, int mouseY, int buttons)
+{
+	int clickX, clickY;
+	if ((buttons & 2) && !(oldButtons & 2))
+	{
+		CloseContextMenu(true);
+		oldButtons = buttons;
+		return;
+	}
+
+	int action = PickContextMenuAction(mouseX, mouseY);
+	if (action >= 0 && action != contextMenuSelected)
+	{
+		contextMenuSelected = action;
+		DrawContextMenu();
+	}
+
+	if (Platform::input->GetMouseButtonPress(clickX, clickY))
+	{
+		action = PickContextMenuAction(clickX, clickY);
+		if (action >= 0)
+		{
+			ExecuteContextMenuAction(action);
+		}
+		else
+		{
+			CloseContextMenu(true);
+		}
+		return;
+	}
+
+	InputButtonCode keyPress;
+	while (keyPress = Platform::input->GetKeyPress())
+	{
+		HandleContextMenuKey(keyPress);
+		if (!contextMenuActive)
+		{
+			return;
+		}
+	}
+}
+
+void AppInterface::ExecuteContextMenuAction(int action)
+{
+	Node* actionNode = contextMenuNode;
+	char contextText[CONTEXT_MENU_TEXT_LENGTH];
+	strncpy(contextText, contextMenuText, CONTEXT_MENU_TEXT_LENGTH);
+	contextText[CONTEXT_MENU_TEXT_LENGTH - 1] = '\0';
+
+	MemoryDebugLog("CTX action=%d node=%p context=%s", action, actionNode, contextText);
+	CloseContextMenu(true);
+
+	switch (action)
+	{
+	case 0:
+		app.PreviousPage();
+		break;
+	case 1:
+		app.NextPage();
+		break;
+	case 2:
+		if (actionNode && actionNode->type == Node::Link)
+		{
+			LinkNode::Data* linkData = static_cast<LinkNode::Data*>(actionNode);
+			if (linkData->GetURL())
+			{
+				SetStatusMessage("Download selected link", StatusBarNode::GeneralStatus);
+				MemoryDebugLog("CTX download link url=%s", URL::GenerateFromRelative(app.page.pageURL.url, linkData->GetURL()).url);
+				break;
+			}
+		}
+		SetStatusMessage("Download unavailable here", StatusBarNode::GeneralStatus);
+		break;
+	case 3:
+		SetStatusMessage("Show HTML selected", StatusBarNode::GeneralStatus);
+		break;
+	default:
+		break;
 	}
 }
 
@@ -554,12 +964,15 @@ void AppInterface::GenerateInterfaceNodes()
 	MemoryDebugLog("BOOT ui nodes mark layout done");
 }
 
-void AppInterface::DrawInterfaceNodes(DrawContext& context)
+void AppInterface::DrawInterfaceNodes(DrawContext& context, bool clearScreen)
 {
 	MemoryDebugLog("BOOT ui draw hide mouse begin");
 	Platform::input->HideMouse();
-	MemoryDebugLog("BOOT ui draw clear begin");
-	Platform::video->drawSurface->Clear();
+	if (clearScreen)
+	{
+		MemoryDebugLog("BOOT ui draw clear begin");
+		Platform::video->drawSurface->Clear();
+	}
 
 	MemoryDebugLog("BOOT ui draw nodes begin");
 	app.pageRenderer.DrawAll(context, rootInterfaceNode);

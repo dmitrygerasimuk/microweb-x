@@ -22,6 +22,7 @@
 #include "Nodes/Scroll.h"
 
 #define MAX_TITLE_LENGTH 80
+#define CONTEXT_MENU_TEXT_LENGTH 24
 
 class App;
 class Node;
@@ -36,7 +37,7 @@ public:
 	void Reset();
 	void Update();
 
-	void DrawInterfaceNodes(DrawContext& context);
+	void DrawInterfaceNodes(DrawContext& context, bool clearScreen = true);
 	void UpdateAddressBar(const URL& url);
 
 	void SetStatusMessage(const char* message, StatusBarNode::StatusType type);
@@ -77,6 +78,17 @@ private:
 	void HandleRelease(int mouseX, int mouseY);
 	void HandleDrag(int mouseX, int mouseY);
 
+	void OpenContextMenu(int mouseX, int mouseY, Node* node, bool pageArea);
+	void OpenContextMenuForKeyboard();
+	void CloseContextMenu(bool redraw);
+	void DrawContextMenu();
+	void RedrawAfterContextMenu();
+	void UpdateContextMenu(int mouseX, int mouseY, int buttons);
+	bool HandleContextMenuKey(InputButtonCode keyPress);
+	int PickContextMenuAction(int mouseX, int mouseY);
+	void ExecuteContextMenuAction(int action);
+	const char* GetContextName(Node* node, bool pageArea);
+
 	void CycleNodes(int direction);
 
 	void ToggleStatusAndTitleBar();
@@ -95,6 +107,11 @@ private:
 	int oldButtons;
 	int oldMouseX, oldMouseY;
 	int oldPageHeight;
+	bool contextMenuActive;
+	Rect contextMenuRect;
+	int contextMenuSelected;
+	Node* contextMenuNode;
+	char contextMenuText[CONTEXT_MENU_TEXT_LENGTH];
 
 	Node* rootInterfaceNode;
 	Node* titleNode;

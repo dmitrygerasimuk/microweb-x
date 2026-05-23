@@ -461,11 +461,21 @@ InputButtonCode DOSInputDriver::GetKeyPress()
 		inreg.h.ah = 2;
 		int86(0x16, &inreg, &outreg);
 		bool shiftPressed = (outreg.h.al & 0x03) != 0;
+		bool ctrlPressed = (outreg.h.al & 0x04) != 0;
 
 		InputButtonCode keyPress = getch();
 		if (keyPress == 0)
 		{
-			keyPress = getch() << 8;
+			InputButtonCode scanCode = getch();
+			if (ctrlPressed && (scanCode == KEYCODE_SPACE || scanCode == 3))
+			{
+				return KEYCODE_CTRL_SPACE;
+			}
+			keyPress = scanCode << 8;
+		}
+		else if (keyPress == KEYCODE_SPACE && ctrlPressed)
+		{
+			keyPress = KEYCODE_CTRL_SPACE;
 		}
 		else if (keyPress == KEYCODE_SPACE && shiftPressed)
 		{
