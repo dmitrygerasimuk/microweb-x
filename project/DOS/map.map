@@ -1,6 +1,6 @@
 Open Watcom Linker Version 1.9
 Portions Copyright (c) 1985-2002 Sybase, Inc. All Rights Reserved.
-Created on:       26/05/23 14:40:15
+Created on:       26/05/23 16:33:21
 Executable Image: MicroWeb.exe
 creating a DOS overlayed executable
 
@@ -27,59 +27,59 @@ MicroWeb_TEXT          CODE           AUTO           0000:0000       0000015b
 App_TEXT               CODE           AUTO           0000:015b       000035cc
 Parser_TEXT            CODE           AUTO           0000:3727       00001af8
 Tags_TEXT              CODE           AUTO           0000:521f       00001eae
-Platform_TEXT          CODE           AUTO           0000:70cd       00000814
-Colour_TEXT            CODE           AUTO           0000:78e1       00000000
-VidModes_TEXT          CODE           AUTO           0000:78e1       0000009c
-Font_TEXT              CODE           AUTO           0000:797d       00000091
-Style_TEXT             CODE           AUTO           0000:7a0e       00000145
-Interface_TEXT         CODE           AUTO           0000:7b53       00002468
-DOSInput_TEXT          CODE           AUTO           0000:9fbb       00000b04
-DOSNet_TEXT            CODE           AUTO           0000:aabf       00000776
-Page_TEXT              CODE           AUTO           0000:b235       00000730
-Layout_TEXT            CODE           AUTO           0000:b965       00000a00
-Node_TEXT              CODE           AUTO           0000:c365       00000c77
-Text_TEXT              CODE           AUTO           0000:cfdc       00000881
-Table_TEXT             CODE           AUTO           0000:d85d       0000211a
-ListItem_TEXT          CODE           AUTO           0000:f977       0000039a
-Section_TEXT           CODE           AUTO           0000:fd11       00000063
-ImgNode_TEXT           CODE           AUTO           0fd7:0004       00001506
-Block_TEXT             CODE           AUTO           0fd7:150a       00000237
-StyNode_TEXT           CODE           AUTO           0fd7:1741       000001c9
-LinkNode_TEXT          CODE           AUTO           0fd7:190a       000026f7
-Break_TEXT             CODE           AUTO           0fd7:4001       00000231
-Render_TEXT            CODE           AUTO           0fd7:4232       00000e50
-Button_TEXT            CODE           AUTO           0fd7:5082       000007fe
-CheckBox_TEXT          CODE           AUTO           0fd7:5880       0000093d
-Select_TEXT            CODE           AUTO           0fd7:61bd       00000f96
-Field_TEXT             CODE           AUTO           0fd7:7153       00001297
-DataPack_TEXT          CODE           AUTO           0fd7:83ea       000005fd
-Form_TEXT              CODE           AUTO           0fd7:89e7       00002155
-Status_TEXT            CODE           AUTO           0fd7:ab3c       00000224
-Scroll_TEXT            CODE           AUTO           0fd7:ad60       000003a8
-HTTP_TEXT              CODE           AUTO           0fd7:b108       00000daf
-Decoder_TEXT           CODE           AUTO           0fd7:beb7       0000043a
-Gif_TEXT               CODE           AUTO           0fd7:c2f1       000018fe
-Jpeg_TEXT              CODE           AUTO           1d95:000f       0000322f
-Png_TEXT               CODE           AUTO           1d95:323e       000015d8
-inflate_TEXT           CODE           AUTO           1d95:4816       00000664
-MemBlock_TEXT          CODE           AUTO           1d95:4e7a       00000b56
-Memory_TEXT            CODE           AUTO           1d95:59d0       00000725
-EMS_TEXT               CODE           AUTO           1d95:60f5       00000366
-XMS_TEXT               CODE           AUTO           1d95:645b       000003bc
-packet_TEXT            CODE           AUTO           1d95:6820       000004f9
-arp_TEXT               CODE           AUTO           1d95:6d20       00000778
-eth_TEXT               CODE           AUTO           1d95:74a0       00000000
-ip_TEXT                CODE           AUTO           1d95:74a0       00000a5d
-tcp_TEXT               CODE           AUTO           1d95:7f00       000027a9
-tcpsockm_TEXT          CODE           AUTO           1d95:a6b0       00000454
-udp_TEXT               CODE           AUTO           1d95:ab10       0000036f
-utils_TEXT             CODE           AUTO           1d95:ae80       00001154
-dns_TEXT               CODE           AUTO           1d95:bfe0       00000b32
-timer_TEXT             CODE           AUTO           1d95:cb20       0000016a
-ipasm_TEXT             CODE           AUTO           1d95:cc8a       0000013b
-trace_TEXT             CODE           AUTO           1d95:cdd0       0000010b
-opnew_TEXT             CODE           AUTO           1d95:cee0       0000007a
-opnewp_TEXT            CODE           AUTO           1d95:cf60       00000005
+Platform_TEXT          CODE           AUTO           0000:70cd       00000817
+Colour_TEXT            CODE           AUTO           0000:78e4       00000000
+VidModes_TEXT          CODE           AUTO           0000:78e4       0000009c
+Font_TEXT              CODE           AUTO           0000:7980       00000091
+Style_TEXT             CODE           AUTO           0000:7a11       00000145
+Interface_TEXT         CODE           AUTO           0000:7b56       00002468
+DOSInput_TEXT          CODE           AUTO           0000:9fbe       00000b04
+DOSNet_TEXT            CODE           AUTO           0000:aac2       00000776
+Page_TEXT              CODE           AUTO           0000:b238       00000730
+Layout_TEXT            CODE           AUTO           0000:b968       00000a00
+Node_TEXT              CODE           AUTO           0000:c368       00000c77
+Text_TEXT              CODE           AUTO           0000:cfdf       00000881
+Table_TEXT             CODE           AUTO           0000:d860       0000211a
+ListItem_TEXT          CODE           AUTO           0000:f97a       0000039a
+Section_TEXT           CODE           AUTO           0000:fd14       00000063
+ImgNode_TEXT           CODE           AUTO           0fd7:0007       00001506
+Block_TEXT             CODE           AUTO           0fd7:150d       00000237
+StyNode_TEXT           CODE           AUTO           0fd7:1744       000001c9
+LinkNode_TEXT          CODE           AUTO           0fd7:190d       000026f7
+Break_TEXT             CODE           AUTO           0fd7:4004       00000231
+Render_TEXT            CODE           AUTO           0fd7:4235       00000e50
+Button_TEXT            CODE           AUTO           0fd7:5085       000007fe
+CheckBox_TEXT          CODE           AUTO           0fd7:5883       0000093d
+Select_TEXT            CODE           AUTO           0fd7:61c0       00000f96
+Field_TEXT             CODE           AUTO           0fd7:7156       00001297
+DataPack_TEXT          CODE           AUTO           0fd7:83ed       000005fd
+Form_TEXT              CODE           AUTO           0fd7:89ea       00002155
+Status_TEXT            CODE           AUTO           0fd7:ab3f       00000224
+Scroll_TEXT            CODE           AUTO           0fd7:ad63       000003a8
+HTTP_TEXT              CODE           AUTO           0fd7:b10b       00000daf
+Decoder_TEXT           CODE           AUTO           0fd7:beba       0000043a
+Gif_TEXT               CODE           AUTO           0fd7:c2f4       000018fe
+Jpeg_TEXT              CODE           AUTO           1d96:0002       0000322f
+Png_TEXT               CODE           AUTO           1d96:3231       000015d8
+inflate_TEXT           CODE           AUTO           1d96:4809       00000664
+MemBlock_TEXT          CODE           AUTO           1d96:4e6d       00000b56
+Memory_TEXT            CODE           AUTO           1d96:59c3       00000725
+EMS_TEXT               CODE           AUTO           1d96:60e8       00000366
+XMS_TEXT               CODE           AUTO           1d96:644e       000003bc
+packet_TEXT            CODE           AUTO           1d96:6810       000004f9
+arp_TEXT               CODE           AUTO           1d96:6d10       00000778
+eth_TEXT               CODE           AUTO           1d96:7490       00000000
+ip_TEXT                CODE           AUTO           1d96:7490       00000a5d
+tcp_TEXT               CODE           AUTO           1d96:7ef0       000027a9
+tcpsockm_TEXT          CODE           AUTO           1d96:a6a0       00000454
+udp_TEXT               CODE           AUTO           1d96:ab00       0000036f
+utils_TEXT             CODE           AUTO           1d96:ae70       00001154
+dns_TEXT               CODE           AUTO           1d96:bfd0       00000b32
+timer_TEXT             CODE           AUTO           1d96:cb10       0000016a
+ipasm_TEXT             CODE           AUTO           1d96:cc7a       0000013b
+trace_TEXT             CODE           AUTO           1d96:cdc0       0000010b
+opnew_TEXT             CODE           AUTO           1d96:ced0       0000007a
+opnewp_TEXT            CODE           AUTO           1d96:cf50       00000005
 _TEXT                  CODE           AUTO           2a8c:0000       0000801b
 fsroot_TEXT            CODE           AUTO           2a8c:8020       0000000b
 opdel_TEXT             CODE           AUTO           2a8c:8030       0000000e
@@ -238,25 +238,25 @@ Module: Tags.obj(F:\DOS\MICROWEB\dev\src\Tags.cpp)
 0000:70b0      SelectNode::Data far * far Node::FindParentDataOfType<SelectNode::Data far >( Node::Type )
 0000:7018+     void far OptionTagHandler::Open( HTMLParser far &, char far * ) const
 Module: Platform.obj(F:\DOS\MICROWEB\dev\src\DOS\Platform.cpp)
-0000:78a6+     void far NetworkDriver::Init()
-0000:78a7+     void far NetworkDriver::Shutdown()
-0000:78a8+     void far NetworkDriver::Update()
-0000:78a9+     void far NetworkDriver::UpdateIdle()
-0000:78b8+     void far NetworkDriver::SetBulkTransferMode( bool )
-0000:78b9+     bool far NetworkDriver::IsConnected()
-0000:78bc+     int far NetworkDriver::ResolveAddress( char const far *, char unsigned far *, bool )
-0000:78c5+     NetworkTCPSocket far * far NetworkDriver::CreateSocket()
-0000:78ca+     void far NetworkDriver::DestroySocket( NetworkTCPSocket far * )
-0000:78cb+     HTTPRequest far * far NetworkDriver::CreateRequest()
-0000:78d0+     void far NetworkDriver::DestroyRequest( HTTPRequest far * )
-0000:78d1+     far NetworkDriver::NetworkDriver()
+0000:78a9+     void far NetworkDriver::Init()
+0000:78aa+     void far NetworkDriver::Shutdown()
+0000:78ab+     void far NetworkDriver::Update()
+0000:78ac+     void far NetworkDriver::UpdateIdle()
+0000:78bb+     void far NetworkDriver::SetBulkTransferMode( bool )
+0000:78bc+     bool far NetworkDriver::IsConnected()
+0000:78bf+     int far NetworkDriver::ResolveAddress( char const far *, char unsigned far *, bool )
+0000:78c8+     NetworkTCPSocket far * far NetworkDriver::CreateSocket()
+0000:78cd+     void far NetworkDriver::DestroySocket( NetworkTCPSocket far * )
+0000:78ce+     HTTPRequest far * far NetworkDriver::CreateRequest()
+0000:78d3+     void far NetworkDriver::DestroyRequest( HTTPRequest far * )
+0000:78d4+     far NetworkDriver::NetworkDriver()
 3bab:2990      VideoDriver far * far Platform::video
 3bab:2994      InputDriver far * far Platform::input
 3bab:2998      NetworkDriver far * far Platform::network
-0000:735c      bool far Platform::Init( int, char far * far * )
-0000:77d5      void far Platform::Shutdown()
-0000:77f9      void far Platform::Update()
-0000:7836      void far Platform::FatalError( char const far *, ... )
+0000:74d4      bool far Platform::Init( int, char far * far * )
+0000:77d8      void far Platform::Shutdown()
+0000:77fc      void far Platform::Update()
+0000:7839      void far Platform::FatalError( char const far *, ... )
 Module: Colour.obj(F:\DOS\MICROWEB\dev\src\Colour.cpp)
 3bab:1590      char unsigned far egaPaletteLUT[]
 3bab:1690      char unsigned far cgaPaletteLUT[]
@@ -268,455 +268,455 @@ Module: Colour.obj(F:\DOS\MICROWEB\dev\src\Colour.cpp)
 3bab:1a9c      ColourScheme far egaColourScheme
 3bab:1aa0      ColourScheme far colourScheme666
 Module: VidModes.obj(F:\DOS\MICROWEB\dev\src\VidModes.cpp)
-0000:78e1      VideoModeInfo far * far ShowVideoModePicker( int )
-0000:7979      int far GetNumVideoModes()
+0000:78e4      VideoModeInfo far * far ShowVideoModePicker( int )
+0000:797c      int far GetNumVideoModes()
 3bab:1aa4      VideoModeInfo far VideoModeList[]
 Module: Font.obj(F:\DOS\MICROWEB\dev\src\Font.cpp)
-0000:797d      int far Font::CalculateWidth( char const far *, FontStyle::Type )
-0000:79dd      int far Font::GetGlyphWidth( char, FontStyle::Type )
+0000:7980      int far Font::CalculateWidth( char const far *, FontStyle::Type )
+0000:79e0      int far Font::GetGlyphWidth( char, FontStyle::Type )
 Module: Style.obj(F:\DOS\MICROWEB\dev\src\Style.cpp)
-0000:7b24+     StylePool::PoolChunk far * far Allocator::Alloc<StylePool::PoolChunk far >()
-0000:7a15      StylePool far & far StylePool::Get()
-0000:7a1b      short unsigned far StylePool::AddStyle( ElementStyle const far & )
-0000:7ad7      ElementStyle const far & far StylePool::GetStyle( short unsigned )
-0000:7b0c      void far StylePool::Init()
+0000:7b27+     StylePool::PoolChunk far * far Allocator::Alloc<StylePool::PoolChunk far >()
+0000:7a18      StylePool far & far StylePool::Get()
+0000:7a1e      short unsigned far StylePool::AddStyle( ElementStyle const far & )
+0000:7ada      ElementStyle const far & far StylePool::GetStyle( short unsigned )
+0000:7b0f      void far StylePool::Init()
 Module: Interface.obj(F:\DOS\MICROWEB\dev\src\Interface.cpp)
 3bab:3eac      GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result
-0000:7b53      far AppInterface::AppInterface( App far & )
-0000:7baf      void far AppInterface::Init()
-0000:7c76      void far AppInterface::Reset()
-0000:7da6      void far AppInterface::Update()
-0000:8bb1+     bool far AppInterface::IsOverNode( Node far *, int, int )
-0000:8c4f+     Node far * far AppInterface::PickNode( int, int )
-0000:8d53+     void far AppInterface::TransformScreenToPage( int far &, int far & )
-0000:8d7c+     void far AppInterface::HandleClick( int, int )
-0000:8e49+     void far AppInterface::HandleDrag( int, int )
-0000:8f04+     void far AppInterface::HandleRelease( int, int )
-0000:8f8f      void far AppInterface::UpdateAddressBar( URL const far & )
-0000:8fd3      void far AppInterface::UpdatePageScrollBar()
-0000:9017+     void far AppInterface::GenerateInterfaceNodes()
-0000:9725+     void far AppInterface::DrawInterfaceNodes( DrawContext far & )
-0000:984d      void far AppInterface::SetTitle( char const far * )
-0000:99bc      bool far AppInterface::IsInterfaceNode( Node far * )
-0000:99fd      bool far AppInterface::FocusNode( Node far * )
-0000:9b1f+     void far AppInterface::OnBackButtonPressed( Node far * )
-0000:9b2d+     void far AppInterface::OnForwardButtonPressed( Node far * )
-0000:9b3b+     void far AppInterface::OnAddressBarSubmit( Node far * )
-0000:9b73      void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType )
-0000:9ba5      void far AppInterface::ClearStatusMessage( StatusBarNode::StatusType )
-0000:9bc5      void far AppInterface::ScrollRelative( int )
-0000:9c2e+     void far AppInterface::ScrollAbsolute( int )
-0000:9f4b+     far MemBlockHandle::__ee0i0::__ee0i0( MemBlockHandle::__ee0i0 const far & )
-0000:9f5b      TextElement::Data far * far Allocator::Alloc<TextElement::Data far,MemBlockHandle far >( MemBlockHandle )
-0000:9c3f+     void far AppInterface::CycleNodes( int )
-0000:9e01+     void far AppInterface::OnScrollBarMoved( Node far * )
-0000:9e28+     void far AppInterface::ToggleStatusAndTitleBar()
+0000:7b56      far AppInterface::AppInterface( App far & )
+0000:7bb2      void far AppInterface::Init()
+0000:7c79      void far AppInterface::Reset()
+0000:7da9      void far AppInterface::Update()
+0000:8bb4+     bool far AppInterface::IsOverNode( Node far *, int, int )
+0000:8c52+     Node far * far AppInterface::PickNode( int, int )
+0000:8d56+     void far AppInterface::TransformScreenToPage( int far &, int far & )
+0000:8d7f+     void far AppInterface::HandleClick( int, int )
+0000:8e4c+     void far AppInterface::HandleDrag( int, int )
+0000:8f07+     void far AppInterface::HandleRelease( int, int )
+0000:8f92      void far AppInterface::UpdateAddressBar( URL const far & )
+0000:8fd6      void far AppInterface::UpdatePageScrollBar()
+0000:901a+     void far AppInterface::GenerateInterfaceNodes()
+0000:9728+     void far AppInterface::DrawInterfaceNodes( DrawContext far & )
+0000:9850      void far AppInterface::SetTitle( char const far * )
+0000:99bf      bool far AppInterface::IsInterfaceNode( Node far * )
+0000:9a00      bool far AppInterface::FocusNode( Node far * )
+0000:9b22+     void far AppInterface::OnBackButtonPressed( Node far * )
+0000:9b30+     void far AppInterface::OnForwardButtonPressed( Node far * )
+0000:9b3e+     void far AppInterface::OnAddressBarSubmit( Node far * )
+0000:9b76      void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType )
+0000:9ba8      void far AppInterface::ClearStatusMessage( StatusBarNode::StatusType )
+0000:9bc8      void far AppInterface::ScrollRelative( int )
+0000:9c31+     void far AppInterface::ScrollAbsolute( int )
+0000:9f4e+     far MemBlockHandle::__ee0i0::__ee0i0( MemBlockHandle::__ee0i0 const far & )
+0000:9f5e      TextElement::Data far * far Allocator::Alloc<TextElement::Data far,MemBlockHandle far >( MemBlockHandle )
+0000:9c42+     void far AppInterface::CycleNodes( int )
+0000:9e04+     void far AppInterface::OnScrollBarMoved( Node far * )
+0000:9e2b+     void far AppInterface::ToggleStatusAndTitleBar()
 Module: DOSInput.obj(F:\DOS\MICROWEB\dev\src\DOS\DOSInput.cpp)
-0000:aabe+     void far InputDriver::Update()
-0000:9fbb      far DOSInputDriver::DOSInputDriver()
-0000:a006      void far DOSInputDriver::DisableMouse()
-0000:a011      void far DOSInputDriver::DisableMouseReset()
-0000:a095+     void far DOSInputDriver::Init()
-0000:a313+     void far DOSInputDriver::Shutdown()
-0000:a39b+     void far DOSInputDriver::ShowMouse()
-0000:a3e7+     void far DOSInputDriver::SetMousePosition( int, int )
-0000:a446+     bool far DOSInputDriver::GetMouseButtonPress( int far &, int far & )
-0000:a544+     bool far DOSInputDriver::GetMouseButtonRelease( int far &, int far & )
-0000:a614+     void far DOSInputDriver::HideMouse()
-0000:a6bb+     void far DOSInputDriver::SetMouseCursor( MouseCursor::Type )
-0000:a715+     void far DOSInputDriver::GetMouseStatus( int far &, int far &, int far & )
-0000:a89c+     void far DOSInputDriver::ClearMouseButtonQueues()
-0000:a901+     void far DOSInputDriver::ClampMousePosition( int far &, int far & )
-0000:a962+     short unsigned far DOSInputDriver::GetKeyPress()
-0000:a9d6+     bool far DOSInputDriver::HasInputPending()
-0000:aa21+     void far DOSInputDriver::RefreshMouse()
+0000:aac1+     void far InputDriver::Update()
+0000:9fbe      far DOSInputDriver::DOSInputDriver()
+0000:a009      void far DOSInputDriver::DisableMouse()
+0000:a014      void far DOSInputDriver::DisableMouseReset()
+0000:a098+     void far DOSInputDriver::Init()
+0000:a316+     void far DOSInputDriver::Shutdown()
+0000:a39e+     void far DOSInputDriver::ShowMouse()
+0000:a3ea+     void far DOSInputDriver::SetMousePosition( int, int )
+0000:a449+     bool far DOSInputDriver::GetMouseButtonPress( int far &, int far & )
+0000:a547+     bool far DOSInputDriver::GetMouseButtonRelease( int far &, int far & )
+0000:a617+     void far DOSInputDriver::HideMouse()
+0000:a6be+     void far DOSInputDriver::SetMouseCursor( MouseCursor::Type )
+0000:a718+     void far DOSInputDriver::GetMouseStatus( int far &, int far &, int far & )
+0000:a89f+     void far DOSInputDriver::ClearMouseButtonQueues()
+0000:a904+     void far DOSInputDriver::ClampMousePosition( int far &, int far & )
+0000:a965+     short unsigned far DOSInputDriver::GetKeyPress()
+0000:a9d9+     bool far DOSInputDriver::HasInputPending()
+0000:aa24+     void far DOSInputDriver::RefreshMouse()
 Module: DOSNet.obj(F:\DOS\MICROWEB\dev\src\DOS\DOSNet.cpp)
-0000:b211+     void far DOSNetworkDriver::SetBulkTransferMode( bool )
-0000:b225+     bool far DOSNetworkDriver::IsConnected()
-0000:aabf+     void far ctrlBreakHandler()
-0000:aae5      far DOSNetworkDriver::DOSNetworkDriver()
-0000:ab2b+     void far DOSNetworkDriver::Init()
-0000:ad15+     void far DOSNetworkDriver::Shutdown()
-0000:ae18+     void far DOSNetworkDriver::Update()
-0000:ae44+     void far DOSNetworkDriver::UpdateIdle()
-0000:ae71+     void far DOSNetworkDriver::DriveLegacyNetwork()
-0000:aeec+     void far DOSNetworkDriver::DriveNetwork( bool )
-0000:af3c+     void far DOSNetworkDriver::DriveRequests()
-0000:af66+     void far DOSNetworkDriver::ProcessPackets( bool )
-0000:afcd+     HTTPRequest far * far DOSNetworkDriver::CreateRequest()
-0000:b006+     void far DOSNetworkDriver::DestroyRequest( HTTPRequest far * )
-0000:b017+     int far DOSNetworkDriver::ResolveAddress( char const far *, char unsigned far *, bool )
-0000:b03e+     NetworkTCPSocket far * far DOSNetworkDriver::CreateSocket()
-0000:b0aa+     void far DOSNetworkDriver::DestroySocket( NetworkTCPSocket far * )
-0000:b0b9+     far DOSTCPSocket::DOSTCPSocket()
-0000:b0d3+     void far DOSTCPSocket::SetSock( TcpSocket far * )
-0000:b103+     int far DOSTCPSocket::Send( char unsigned far *, int )
-0000:b130+     int far DOSTCPSocket::Receive( char unsigned far *, int )
-0000:b15a+     int far DOSTCPSocket::Connect( char unsigned far *, int )
-0000:b186+     bool far DOSTCPSocket::IsConnectComplete()
-0000:b1b3+     bool far DOSTCPSocket::IsClosed()
-0000:b1db+     void far DOSTCPSocket::Close()
+0000:b214+     void far DOSNetworkDriver::SetBulkTransferMode( bool )
+0000:b228+     bool far DOSNetworkDriver::IsConnected()
+0000:aac2+     void far ctrlBreakHandler()
+0000:aae8      far DOSNetworkDriver::DOSNetworkDriver()
+0000:ab2e+     void far DOSNetworkDriver::Init()
+0000:ad18+     void far DOSNetworkDriver::Shutdown()
+0000:ae1b+     void far DOSNetworkDriver::Update()
+0000:ae47+     void far DOSNetworkDriver::UpdateIdle()
+0000:ae74+     void far DOSNetworkDriver::DriveLegacyNetwork()
+0000:aeef+     void far DOSNetworkDriver::DriveNetwork( bool )
+0000:af3f+     void far DOSNetworkDriver::DriveRequests()
+0000:af69+     void far DOSNetworkDriver::ProcessPackets( bool )
+0000:afd0+     HTTPRequest far * far DOSNetworkDriver::CreateRequest()
+0000:b009+     void far DOSNetworkDriver::DestroyRequest( HTTPRequest far * )
+0000:b01a+     int far DOSNetworkDriver::ResolveAddress( char const far *, char unsigned far *, bool )
+0000:b041+     NetworkTCPSocket far * far DOSNetworkDriver::CreateSocket()
+0000:b0ad+     void far DOSNetworkDriver::DestroySocket( NetworkTCPSocket far * )
+0000:b0bc+     far DOSTCPSocket::DOSTCPSocket()
+0000:b0d6+     void far DOSTCPSocket::SetSock( TcpSocket far * )
+0000:b106+     int far DOSTCPSocket::Send( char unsigned far *, int )
+0000:b133+     int far DOSTCPSocket::Receive( char unsigned far *, int )
+0000:b15d+     int far DOSTCPSocket::Connect( char unsigned far *, int )
+0000:b189+     bool far DOSTCPSocket::IsConnectComplete()
+0000:b1b6+     bool far DOSTCPSocket::IsClosed()
+0000:b1de+     void far DOSTCPSocket::Close()
 3bab:29d0+     char unsigned volatile far CtrlBreakDetected
 Module: Page.obj(F:\DOS\MICROWEB\dev\src\Page.cpp)
-0000:b955      far MemBlockHandle::__fdhid::__fdhid( MemBlockHandle::__fdhid const far & )
-0000:b235      far Page::Page( App far & )
-0000:b26d      void far Page::Reset()
-0000:b434      void far Page::SetTitle( char const far * )
-0000:b44b*     void far Page::DebugDumpNodeGraph()
-0000:b4f9+     void far Page::DebugDumpNodeGraph( Node far *, int )
-0000:b8cb      Node far * far Page::ProcessNextLoadTask( Node far *, LoadTask far & )
+0000:b958      far MemBlockHandle::__fdhid::__fdhid( MemBlockHandle::__fdhid const far & )
+0000:b238      far Page::Page( App far & )
+0000:b270      void far Page::Reset()
+0000:b437      void far Page::SetTitle( char const far * )
+0000:b44e*     void far Page::DebugDumpNodeGraph()
+0000:b4fc+     void far Page::DebugDumpNodeGraph( Node far *, int )
+0000:b8ce      Node far * far Page::ProcessNextLoadTask( Node far *, LoadTask far & )
 Module: Layout.obj(F:\DOS\MICROWEB\dev\src\Layout.cpp)
-0000:b965      far Layout::Layout( Page far & )
-0000:b9ee      void far Layout::Reset()
-0000:bad6      void far Layout::Update()
-0000:be8e      void far Layout::BreakNewLine()
-0000:bf7b      void far Layout::ProgressCursor( Node far *, int, int )
-0000:bfe5+     void far Layout::TranslateNodes( Node far *, Node far *, int, int )
-0000:c01b      void far Layout::OnNodeEmitted( Node far * )
-0000:c04a      void far Layout::PadHorizontal( int, int )
-0000:c0a1      void far Layout::RestrictHorizontal( int )
-0000:c0c8      void far Layout::PadVertical( int )
-0000:c0ef      void far Layout::RecalculateLayoutForNode( Node far * )
-0000:c1d1*     void far Layout::RecalculateLayout()
-0000:c21e      void far Layout::MarkParsingComplete()
-0000:c22f      int far Layout::CalculateWidth( ExplicitDimension )
-0000:c2a5      int far Layout::CalculateHeight( ExplicitDimension )
+0000:b968      far Layout::Layout( Page far & )
+0000:b9f1      void far Layout::Reset()
+0000:bad9      void far Layout::Update()
+0000:be91      void far Layout::BreakNewLine()
+0000:bf7e      void far Layout::ProgressCursor( Node far *, int, int )
+0000:bfe8+     void far Layout::TranslateNodes( Node far *, Node far *, int, int )
+0000:c01e      void far Layout::OnNodeEmitted( Node far * )
+0000:c04d      void far Layout::PadHorizontal( int, int )
+0000:c0a4      void far Layout::RestrictHorizontal( int )
+0000:c0cb      void far Layout::PadVertical( int )
+0000:c0f2      void far Layout::RecalculateLayoutForNode( Node far * )
+0000:c1d4*     void far Layout::RecalculateLayout()
+0000:c221      void far Layout::MarkParsingComplete()
+0000:c232      int far Layout::CalculateWidth( ExplicitDimension )
+0000:c2a8      int far Layout::CalculateHeight( ExplicitDimension )
 Module: Node.obj(F:\DOS\MICROWEB\dev\src\Node.cpp)
-0000:ce4f+     void far NodeHandler::Draw( DrawContext far &, Node far * )
-0000:ce56+     void far NodeHandler::GenerateLayout( Layout far &, Node far * )
-0000:ce5d+     void far NodeHandler::BeginLayoutContext( Layout far &, Node far * )
-0000:ce64+     void far NodeHandler::ApplyStyle( Node far * )
-0000:ce65+     bool far NodeHandler::CanPick( Node far * )
-0000:ce68+     bool far NodeHandler::HandleEvent( Node far *, Event const far & )
-0000:ce71+     void far NodeHandler::LoadContent( Node far *, LoadTask far & )
-0000:ce78+     bool far NodeHandler::ParseContent( Node far *, char far *, int unsigned )
-0000:ce81+     void far NodeHandler::FinishContent( Node far *, LoadTask far & )
-0000:ce88+     bool far ButtonNode::CanPick( Node far * )
-0000:ce8b+     bool far ScrollBarNode::CanPick( Node far * )
-0000:ce8e+     bool far ImageNode::CanPick( Node far * )
-0000:ce91+     bool far LinkNode::CanPick( Node far * )
-0000:ce94+     bool far TextFieldNode::CanPick( Node far * )
-0000:ce97+     bool far SelectNode::CanPick( Node far * )
-0000:ce9a+     bool far CheckBoxNode::CanPick( Node far * )
-0000:c60c      far Node::Node( Node::Type )
-0000:c668      void far Node::AddChild( Node far * )
-0000:c71f      void far Node::InsertSibling( Node far * )
-0000:c75b      void far Node::CalculateEncapsulatingRect( Rect far & )
-0000:c8c6      bool far Node::IsPointInsideNode( int, int )
-0000:c8f1      bool far Node::IsPointInsideChildren( int, int )
-0000:c981+     Node far * far NodeHandler::Pick( Node far *, int, int )
-0000:ca7d      Node far * far NodeHandler::PickLeafChild( Node far *, int, int )
-0000:cb42+     void far NodeHandler::EndLayoutContext( Layout far &, Node far * )
-0000:cb49      Node far * far Node::FindParentOfType( Node::Type )
-0000:cb7d      void far Node::Redraw()
-0000:cbff      Node far * far Node::GetPreviousInTree()
-0000:cd0c      Node far * far Node::GetNextInTree()
-0000:cd89      bool far Node::IsChildOf( Node far * )
-0000:cdba      ExplicitDimension far ExplicitDimension::Parse( char const far * )
-0000:cdfe      ElementStyle const far & far Node::GetStyle()
-0000:ce9d+     far CheckBoxNode::CheckBoxNode()
-0000:cead+     far ListNode::ListNode()
-0000:cebd+     far ListItemNode::ListItemNode()
-0000:cecd+     far SelectNode::SelectNode()
-0000:cedd+     far OptionNode::OptionNode()
-0000:ceed+     far TableNode::TableNode()
-0000:cefd+     far TableRowNode::TableRowNode()
-0000:cf0d+     far TableCellNode::TableCellNode()
-0000:cf1d+     far FormNode::FormNode()
-0000:cf2d+     far BlockNode::BlockNode()
-0000:cf3d+     far LinkNode::LinkNode()
-0000:cf4d+     far StyleNode::StyleNode()
-0000:cf5d+     far BreakNode::BreakNode()
-0000:cf6d+     far ImageNode::ImageNode()
-0000:cf7d+     far SubTextElement::SubTextElement()
-0000:cf8d+     far TextElement::TextElement()
-0000:cf9d+     far ScrollBarNode::ScrollBarNode()
-0000:cfad+     far StatusBarNode::StatusBarNode()
-0000:cfbd+     far SectionElement::SectionElement()
-0000:cfcd+     NodePtr far & far NodePtr::operator =( NodePtr const far & )
-0000:ce11      void far Node::SetStyle( ElementStyle const far & )
-0000:ce28      Font far * far Node::GetStyleFont()
+0000:ce52+     void far NodeHandler::Draw( DrawContext far &, Node far * )
+0000:ce59+     void far NodeHandler::GenerateLayout( Layout far &, Node far * )
+0000:ce60+     void far NodeHandler::BeginLayoutContext( Layout far &, Node far * )
+0000:ce67+     void far NodeHandler::ApplyStyle( Node far * )
+0000:ce68+     bool far NodeHandler::CanPick( Node far * )
+0000:ce6b+     bool far NodeHandler::HandleEvent( Node far *, Event const far & )
+0000:ce74+     void far NodeHandler::LoadContent( Node far *, LoadTask far & )
+0000:ce7b+     bool far NodeHandler::ParseContent( Node far *, char far *, int unsigned )
+0000:ce84+     void far NodeHandler::FinishContent( Node far *, LoadTask far & )
+0000:ce8b+     bool far ButtonNode::CanPick( Node far * )
+0000:ce8e+     bool far ScrollBarNode::CanPick( Node far * )
+0000:ce91+     bool far ImageNode::CanPick( Node far * )
+0000:ce94+     bool far LinkNode::CanPick( Node far * )
+0000:ce97+     bool far TextFieldNode::CanPick( Node far * )
+0000:ce9a+     bool far SelectNode::CanPick( Node far * )
+0000:ce9d+     bool far CheckBoxNode::CanPick( Node far * )
+0000:c60f      far Node::Node( Node::Type )
+0000:c66b      void far Node::AddChild( Node far * )
+0000:c722      void far Node::InsertSibling( Node far * )
+0000:c75e      void far Node::CalculateEncapsulatingRect( Rect far & )
+0000:c8c9      bool far Node::IsPointInsideNode( int, int )
+0000:c8f4      bool far Node::IsPointInsideChildren( int, int )
+0000:c984+     Node far * far NodeHandler::Pick( Node far *, int, int )
+0000:ca80      Node far * far NodeHandler::PickLeafChild( Node far *, int, int )
+0000:cb45+     void far NodeHandler::EndLayoutContext( Layout far &, Node far * )
+0000:cb4c      Node far * far Node::FindParentOfType( Node::Type )
+0000:cb80      void far Node::Redraw()
+0000:cc02      Node far * far Node::GetPreviousInTree()
+0000:cd0f      Node far * far Node::GetNextInTree()
+0000:cd8c      bool far Node::IsChildOf( Node far * )
+0000:cdbd      ExplicitDimension far ExplicitDimension::Parse( char const far * )
+0000:ce01      ElementStyle const far & far Node::GetStyle()
+0000:cea0+     far CheckBoxNode::CheckBoxNode()
+0000:ceb0+     far ListNode::ListNode()
+0000:cec0+     far ListItemNode::ListItemNode()
+0000:ced0+     far SelectNode::SelectNode()
+0000:cee0+     far OptionNode::OptionNode()
+0000:cef0+     far TableNode::TableNode()
+0000:cf00+     far TableRowNode::TableRowNode()
+0000:cf10+     far TableCellNode::TableCellNode()
+0000:cf20+     far FormNode::FormNode()
+0000:cf30+     far BlockNode::BlockNode()
+0000:cf40+     far LinkNode::LinkNode()
+0000:cf50+     far StyleNode::StyleNode()
+0000:cf60+     far BreakNode::BreakNode()
+0000:cf70+     far ImageNode::ImageNode()
+0000:cf80+     far SubTextElement::SubTextElement()
+0000:cf90+     far TextElement::TextElement()
+0000:cfa0+     far ScrollBarNode::ScrollBarNode()
+0000:cfb0+     far StatusBarNode::StatusBarNode()
+0000:cfc0+     far SectionElement::SectionElement()
+0000:cfd0+     NodePtr far & far NodePtr::operator =( NodePtr const far & )
+0000:ce14      void far Node::SetStyle( ElementStyle const far & )
+0000:ce2b      Font far * far Node::GetStyleFont()
 3bab:29e0      NodeHandler far * far Node::nodeHandlers[]
 Module: Text.obj(F:\DOS\MICROWEB\dev\src\Nodes\Text.cpp)
-0000:cfdc      TextElement::Data far * far TextElement::Construct( Allocator far &, char const far * )
-0000:d02f      void far TextElement::Draw( DrawContext far &, Node far * )
-0000:d1ac      void far TextElement::GenerateLayout( Layout far &, Node far * )
-0000:d652*     SubTextElement::Data far * far SubTextElement::Construct( Allocator far &, int, int )
-0000:d802+     SubTextElement::Data far * far Allocator::Alloc<SubTextElement::Data far,int far,int far >( int, int )
-0000:d657      void far SubTextElement::GenerateLayout( Layout far &, Node far * )
-0000:d65e      void far SubTextElement::Draw( DrawContext far &, Node far * )
+0000:cfdf      TextElement::Data far * far TextElement::Construct( Allocator far &, char const far * )
+0000:d032      void far TextElement::Draw( DrawContext far &, Node far * )
+0000:d1af      void far TextElement::GenerateLayout( Layout far &, Node far * )
+0000:d655*     SubTextElement::Data far * far SubTextElement::Construct( Allocator far &, int, int )
+0000:d805+     SubTextElement::Data far * far Allocator::Alloc<SubTextElement::Data far,int far,int far >( int, int )
+0000:d65a      void far SubTextElement::GenerateLayout( Layout far &, Node far * )
+0000:d661      void far SubTextElement::Draw( DrawContext far &, Node far * )
 Module: Table.obj(F:\DOS\MICROWEB\dev\src\Nodes\Table.cpp)
-0000:d85d      TableNode::Data far * far TableNode::Construct( Allocator far & )
-0000:d881      void far TableNode::Draw( DrawContext far &, Node far * )
-0000:da33      void far TableNode::BeginLayoutContext( Layout far &, Node far * )
-0000:dbf7      void far TableNode::EndLayoutContext( Layout far &, Node far * )
-0000:edf3      TableRowNode::Data far * far TableRowNode::Construct( Allocator far & )
-0000:edf8      void far TableRowNode::BeginLayoutContext( Layout far &, Node far * )
-0000:eff8      void far TableRowNode::EndLayoutContext( Layout far &, Node far * )
-0000:f130      void far TableRowNode::ApplyStyle( Node far * )
-0000:f169      TableCellNode::Data far * far TableCellNode::Construct( Allocator far &, bool )
-0000:f176      void far TableCellNode::ApplyStyle( Node far * )
-0000:f1b6      void far TableCellNode::BeginLayoutContext( Layout far &, Node far * )
-0000:f4a1      void far TableCellNode::EndLayoutContext( Layout far &, Node far * )
-0000:f7b0+     TableNode::Data far * far Allocator::Alloc<TableNode::Data far >()
-0000:f840+     TableRowNode::Data far * far Allocator::Alloc<TableRowNode::Data far >()
-0000:f8a1+     TableCellNode::Data far * far Allocator::Alloc<TableCellNode::Data far,bool far >( bool )
-0000:f93d+     TableNode::Data far * far Node::FindParentDataOfType<TableNode::Data far >( Node::Type )
-0000:f95a+     TableRowNode::Data far * far Node::FindParentDataOfType<TableRowNode::Data far >( Node::Type )
-0000:f596      void far TableCellNode::Draw( DrawContext far &, Node far * )
+0000:d860      TableNode::Data far * far TableNode::Construct( Allocator far & )
+0000:d884      void far TableNode::Draw( DrawContext far &, Node far * )
+0000:da36      void far TableNode::BeginLayoutContext( Layout far &, Node far * )
+0000:dbfa      void far TableNode::EndLayoutContext( Layout far &, Node far * )
+0000:edf6      TableRowNode::Data far * far TableRowNode::Construct( Allocator far & )
+0000:edfb      void far TableRowNode::BeginLayoutContext( Layout far &, Node far * )
+0000:effb      void far TableRowNode::EndLayoutContext( Layout far &, Node far * )
+0000:f133      void far TableRowNode::ApplyStyle( Node far * )
+0000:f16c      TableCellNode::Data far * far TableCellNode::Construct( Allocator far &, bool )
+0000:f179      void far TableCellNode::ApplyStyle( Node far * )
+0000:f1b9      void far TableCellNode::BeginLayoutContext( Layout far &, Node far * )
+0000:f4a4      void far TableCellNode::EndLayoutContext( Layout far &, Node far * )
+0000:f7b3+     TableNode::Data far * far Allocator::Alloc<TableNode::Data far >()
+0000:f843+     TableRowNode::Data far * far Allocator::Alloc<TableRowNode::Data far >()
+0000:f8a4+     TableCellNode::Data far * far Allocator::Alloc<TableCellNode::Data far,bool far >( bool )
+0000:f940+     TableNode::Data far * far Node::FindParentDataOfType<TableNode::Data far >( Node::Type )
+0000:f95d+     TableRowNode::Data far * far Node::FindParentDataOfType<TableRowNode::Data far >( Node::Type )
+0000:f599      void far TableCellNode::Draw( DrawContext far &, Node far * )
 Module: ListItem.obj(F:\DOS\MICROWEB\dev\src\Nodes\ListItem.cpp)
-0000:f977      ListNode::Data far * far ListNode::Construct( Allocator far & )
-0000:f97c      void far ListNode::BeginLayoutContext( Layout far &, Node far * )
-0000:fa64      void far ListNode::EndLayoutContext( Layout far &, Node far * )
-0000:fabe      ListItemNode::Data far * far ListItemNode::Construct( Allocator far & )
-0000:fc93+     ListNode::Data far * far Allocator::Alloc<ListNode::Data far >()
-0000:fcd2+     ListItemNode::Data far * far Allocator::Alloc<ListItemNode::Data far >()
-0000:fac3      void far ListItemNode::Draw( DrawContext far &, Node far * )
-0000:fb43      void far ListItemNode::BeginLayoutContext( Layout far &, Node far * )
-0000:fc50      void far ListItemNode::EndLayoutContext( Layout far &, Node far * )
+0000:f97a      ListNode::Data far * far ListNode::Construct( Allocator far & )
+0000:f97f      void far ListNode::BeginLayoutContext( Layout far &, Node far * )
+0000:fa67      void far ListNode::EndLayoutContext( Layout far &, Node far * )
+0000:fac1      ListItemNode::Data far * far ListItemNode::Construct( Allocator far & )
+0000:fc96+     ListNode::Data far * far Allocator::Alloc<ListNode::Data far >()
+0000:fcd5+     ListItemNode::Data far * far Allocator::Alloc<ListItemNode::Data far >()
+0000:fac6      void far ListItemNode::Draw( DrawContext far &, Node far * )
+0000:fb46      void far ListItemNode::BeginLayoutContext( Layout far &, Node far * )
+0000:fc53      void far ListItemNode::EndLayoutContext( Layout far &, Node far * )
 Module: Section.obj(F:\DOS\MICROWEB\dev\src\Nodes\Section.cpp)
-0000:fd22+     SectionElement::Data far * far Allocator::Alloc<SectionElement::Data far,SectionElement::Type far >( SectionElement::Type )
-0000:fd11      SectionElement::Data far * far SectionElement::Construct( Allocator far &, SectionElement::Type )
+0000:fd25+     SectionElement::Data far * far Allocator::Alloc<SectionElement::Data far,SectionElement::Type far >( SectionElement::Type )
+0000:fd14      SectionElement::Data far * far SectionElement::Construct( Allocator far &, SectionElement::Type )
 Module: ImgNode.obj(F:\DOS\MICROWEB\dev\src\Nodes\ImgNode.cpp)
-0fd7:0167      void far ImageNode::Draw( DrawContext far &, Node far * )
-0fd7:0632+     bool far ImageNode::Data::IsBrokenImageWithoutDimensions()
-0fd7:065e      ImageNode::Data far * far ImageNode::Construct( Allocator far & )
-0fd7:0663      void far ImageNode::BeginLayoutContext( Layout far &, Node far * )
-0fd7:06d1      void far ImageNode::GenerateLayout( Layout far &, Node far * )
-0fd7:07bf      void far ImageNode::LoadContent( Node far *, LoadTask far & )
-0fd7:1115      void far ImageNode::FinishContent( Node far *, LoadTask far & )
-0fd7:1145+     void far ImageNode::ImageLoadError( Node far * )
-0fd7:1474+     ImageNode::Data far * far Allocator::Alloc<ImageNode::Data far >()
-0fd7:1200      bool far ImageNode::ParseContent( Node far *, char far *, int unsigned )
+0fd7:016a      void far ImageNode::Draw( DrawContext far &, Node far * )
+0fd7:0635+     bool far ImageNode::Data::IsBrokenImageWithoutDimensions()
+0fd7:0661      ImageNode::Data far * far ImageNode::Construct( Allocator far & )
+0fd7:0666      void far ImageNode::BeginLayoutContext( Layout far &, Node far * )
+0fd7:06d4      void far ImageNode::GenerateLayout( Layout far &, Node far * )
+0fd7:07c2      void far ImageNode::LoadContent( Node far *, LoadTask far & )
+0fd7:1118      void far ImageNode::FinishContent( Node far *, LoadTask far & )
+0fd7:1148+     void far ImageNode::ImageLoadError( Node far * )
+0fd7:1477+     ImageNode::Data far * far Allocator::Alloc<ImageNode::Data far >()
+0fd7:1203      bool far ImageNode::ParseContent( Node far *, char far *, int unsigned )
 Module: Block.obj(F:\DOS\MICROWEB\dev\src\Nodes\Block.cpp)
-0fd7:16e6+     BlockNode::Data far * far Allocator::Alloc<BlockNode::Data far,int far,int far >( int, int )
-0fd7:150a      BlockNode::Data far * far BlockNode::Construct( Allocator far &, int, int )
-0fd7:150f      void far BlockNode::BeginLayoutContext( Layout far &, Node far * )
-0fd7:160a      void far BlockNode::EndLayoutContext( Layout far &, Node far * )
+0fd7:16e9+     BlockNode::Data far * far Allocator::Alloc<BlockNode::Data far,int far,int far >( int, int )
+0fd7:150d      BlockNode::Data far * far BlockNode::Construct( Allocator far &, int, int )
+0fd7:1512      void far BlockNode::BeginLayoutContext( Layout far &, Node far * )
+0fd7:160d      void far BlockNode::EndLayoutContext( Layout far &, Node far * )
 Module: StyNode.obj(F:\DOS\MICROWEB\dev\src\Nodes\StyNode.cpp)
-0fd7:1741      void far StyleNode::ApplyStyle( Node far * )
-0fd7:17fa      void far StyleNode::GenerateLayout( Layout far &, Node far * )
-0fd7:1819      StyleNode::Data far * far StyleNode::Construct( Allocator far & )
-0fd7:181e      StyleNode::Data far * far StyleNode::ConstructFontStyle( Allocator far &, FontStyle::Type, int )
-0fd7:18ba+     StyleNode::Data far * far Allocator::Alloc<StyleNode::Data far >()
-0fd7:1865      StyleNode::Data far * far StyleNode::ConstructFontSize( Allocator far &, int )
-0fd7:1890      StyleNode::Data far * far StyleNode::ConstructAlignment( Allocator far &, ElementAlignment::Type )
+0fd7:1744      void far StyleNode::ApplyStyle( Node far * )
+0fd7:17fd      void far StyleNode::GenerateLayout( Layout far &, Node far * )
+0fd7:181c      StyleNode::Data far * far StyleNode::Construct( Allocator far & )
+0fd7:1821      StyleNode::Data far * far StyleNode::ConstructFontStyle( Allocator far &, FontStyle::Type, int )
+0fd7:18bd+     StyleNode::Data far * far Allocator::Alloc<StyleNode::Data far >()
+0fd7:1868      StyleNode::Data far * far StyleNode::ConstructFontSize( Allocator far &, int )
+0fd7:1893      StyleNode::Data far * far StyleNode::ConstructAlignment( Allocator far &, ElementAlignment::Type )
 Module: LinkNode.obj(F:\DOS\MICROWEB\dev\src\Nodes\LinkNode.cpp)
-0fd7:3f9c+     far MemBlockHandle::__32gpm::__32gpm( MemBlockHandle::__32gpm const far & )
-0fd7:3fac+     LinkNode::Data far * far Allocator::Alloc<LinkNode::Data far,MemBlockHandle far >( MemBlockHandle )
-0fd7:190a      void far LinkNode::ApplyStyle( Node far * )
-0fd7:195b      LinkNode::Data far * far LinkNode::Construct( Allocator far &, char const far * )
-0fd7:198d      bool far LinkNode::HandleEvent( Node far *, Event const far & )
-0fd7:3ea4+     void far LinkNode::HighlightChildren( Node far * )
+0fd7:3f9f+     far MemBlockHandle::__32gpm::__32gpm( MemBlockHandle::__32gpm const far & )
+0fd7:3faf+     LinkNode::Data far * far Allocator::Alloc<LinkNode::Data far,MemBlockHandle far >( MemBlockHandle )
+0fd7:190d      void far LinkNode::ApplyStyle( Node far * )
+0fd7:195e      LinkNode::Data far * far LinkNode::Construct( Allocator far &, char const far * )
+0fd7:1990      bool far LinkNode::HandleEvent( Node far *, Event const far & )
+0fd7:3ea7+     void far LinkNode::HighlightChildren( Node far * )
 Module: Break.obj(F:\DOS\MICROWEB\dev\src\Nodes\Break.cpp)
-0fd7:4174+     BreakNode::Data far * far Allocator::Alloc<BreakNode::Data far,int far,bool far,bool far >( int, bool, bool )
-0fd7:4001      BreakNode::Data far * far BreakNode::Construct( Allocator far &, int, bool, bool )
-0fd7:4034      void far BreakNode::Draw( DrawContext far &, Node far * )
-0fd7:40a7      void far BreakNode::GenerateLayout( Layout far &, Node far * )
+0fd7:4177+     BreakNode::Data far * far Allocator::Alloc<BreakNode::Data far,int far,bool far,bool far >( int, bool, bool )
+0fd7:4004      BreakNode::Data far * far BreakNode::Construct( Allocator far &, int, bool, bool )
+0fd7:4037      void far BreakNode::Draw( DrawContext far &, Node far * )
+0fd7:40aa      void far BreakNode::GenerateLayout( Layout far &, Node far * )
 Module: Render.obj(F:\DOS\MICROWEB\dev\src\Render.cpp)
-0fd7:4232      far PageRenderer::PageRenderer( App far & )
-0fd7:424e+     void far PageRenderer::InitContext( DrawContext far & )
-0fd7:42a7*     void far PageRenderer::ClampContextToRect( DrawContext far &, Rect far & )
-0fd7:42ee      void far PageRenderer::RefreshAll()
-0fd7:4395      void far PageRenderer::MarkScreenRegionDirty( int, int, int, int )
-0fd7:4460      void far PageRenderer::OnPageScroll( int )
-0fd7:4650+     bool far PageRenderer::IsRenderableNode( Node far * )
-0fd7:4691+     int far PageRenderer::GetDrawOffsetY()
-0fd7:46b3+     void far PageRenderer::FindOverlappingNodesInScreenRegion( int, int )
-0fd7:4792      void far PageRenderer::Reset()
-0fd7:4792      void far PageRenderer::Init()
-0fd7:47bf*     bool far PageRenderer::DoesOverlapWithContext( Node far *, DrawContext far & )
-0fd7:47ef      void far PageRenderer::Update()
-0fd7:4992+     void far PageRenderer::AddToQueue( Node far *, int, int )
-0fd7:4adb+     bool far PageRenderer::IsInRenderQueue( Node far * )
-0fd7:4b1c      void far PageRenderer::DrawAll( DrawContext far &, Node far * )
-0fd7:4b9c      void far PageRenderer::GenerateDrawContext( DrawContext far &, Node far * )
-0fd7:4c71      void far PageRenderer::MarkNodeLayoutComplete( Node far * )
-0fd7:4d8f      void far PageRenderer::MarkNodeDirty( Node far *, int, int )
-0fd7:4f59      void far PageRenderer::MarkPageLayoutComplete()
-0fd7:4fab      void far PageRenderer::InvertNode( Node far * )
+0fd7:4235      far PageRenderer::PageRenderer( App far & )
+0fd7:4251+     void far PageRenderer::InitContext( DrawContext far & )
+0fd7:42aa*     void far PageRenderer::ClampContextToRect( DrawContext far &, Rect far & )
+0fd7:42f1      void far PageRenderer::RefreshAll()
+0fd7:4398      void far PageRenderer::MarkScreenRegionDirty( int, int, int, int )
+0fd7:4463      void far PageRenderer::OnPageScroll( int )
+0fd7:4653+     bool far PageRenderer::IsRenderableNode( Node far * )
+0fd7:4694+     int far PageRenderer::GetDrawOffsetY()
+0fd7:46b6+     void far PageRenderer::FindOverlappingNodesInScreenRegion( int, int )
+0fd7:4795      void far PageRenderer::Reset()
+0fd7:4795      void far PageRenderer::Init()
+0fd7:47c2*     bool far PageRenderer::DoesOverlapWithContext( Node far *, DrawContext far & )
+0fd7:47f2      void far PageRenderer::Update()
+0fd7:4995+     void far PageRenderer::AddToQueue( Node far *, int, int )
+0fd7:4ade+     bool far PageRenderer::IsInRenderQueue( Node far * )
+0fd7:4b1f      void far PageRenderer::DrawAll( DrawContext far &, Node far * )
+0fd7:4b9f      void far PageRenderer::GenerateDrawContext( DrawContext far &, Node far * )
+0fd7:4c74      void far PageRenderer::MarkNodeLayoutComplete( Node far * )
+0fd7:4d92      void far PageRenderer::MarkNodeDirty( Node far *, int, int )
+0fd7:4f5c      void far PageRenderer::MarkPageLayoutComplete()
+0fd7:4fae      void far PageRenderer::InvertNode( Node far * )
 Module: Button.obj(F:\DOS\MICROWEB\dev\src\Nodes\Button.cpp)
-0fd7:5082      void far ButtonNode::Draw( DrawContext far &, Node far * )
-0fd7:53e2      ButtonNode::Data far * far ButtonNode::Construct( Allocator far &, char const far *, void (far *)( ))
-0fd7:5471      Coord far ButtonNode::CalculateSize( Node far * )
-0fd7:54df      void far ButtonNode::GenerateLayout( Layout far &, Node far * )
-0fd7:5817+     ButtonNode::Data far * far Allocator::Alloc<ButtonNode::Data far,char far * far,void (far * far)( Node far * )>( char far *, void (far *)( ))
-0fd7:5563      bool far ButtonNode::HandleEvent( Node far *, Event const far & )
-0fd7:5684+     void far ButtonNode::InvertButton( Node far * )
-0fd7:56ff+     void far ButtonNode::HighlightButton( Node far *, char unsigned )
+0fd7:5085      void far ButtonNode::Draw( DrawContext far &, Node far * )
+0fd7:53e5      ButtonNode::Data far * far ButtonNode::Construct( Allocator far &, char const far *, void (far *)( ))
+0fd7:5474      Coord far ButtonNode::CalculateSize( Node far * )
+0fd7:54e2      void far ButtonNode::GenerateLayout( Layout far &, Node far * )
+0fd7:581a+     ButtonNode::Data far * far Allocator::Alloc<ButtonNode::Data far,char far * far,void (far * far)( Node far * )>( char far *, void (far *)( ))
+0fd7:5566      bool far ButtonNode::HandleEvent( Node far *, Event const far & )
+0fd7:5687+     void far ButtonNode::InvertButton( Node far * )
+0fd7:5702+     void far ButtonNode::HighlightButton( Node far *, char unsigned )
 Module: CheckBox.obj(F:\DOS\MICROWEB\dev\src\Nodes\CheckBox.cpp)
-0fd7:5880      CheckBoxNode::Data far * far CheckBoxNode::Construct( Allocator far &, char const far *, char const far *, bool, bool )
-0fd7:596b      void far CheckBoxNode::Draw( DrawContext far &, Node far * )
-0fd7:5b7e      void far CheckBoxNode::GenerateLayout( Layout far &, Node far * )
-0fd7:5c03+     Node far * far CheckBoxNode::FindPreviousRadioNode( Node far * )
-0fd7:610d+     CheckBoxNode::Data far * far Allocator::Alloc<CheckBoxNode::Data far,char const far * far,char const far * far,bool far,bool far >( char const far *, char const far *, bool, bool )
-0fd7:5c45+     Node far * far CheckBoxNode::FindNextRadioNode( Node far * )
-0fd7:5cfa+     bool far CheckBoxNode::IsPartOfRadioSet( Node far *, Node far * )
-0fd7:5d7b      bool far CheckBoxNode::HandleEvent( Node far *, Event const far & )
-0fd7:600a+     void far CheckBoxNode::DrawHighlight( Node far *, char unsigned )
+0fd7:5883      CheckBoxNode::Data far * far CheckBoxNode::Construct( Allocator far &, char const far *, char const far *, bool, bool )
+0fd7:596e      void far CheckBoxNode::Draw( DrawContext far &, Node far * )
+0fd7:5b81      void far CheckBoxNode::GenerateLayout( Layout far &, Node far * )
+0fd7:5c06+     Node far * far CheckBoxNode::FindPreviousRadioNode( Node far * )
+0fd7:6110+     CheckBoxNode::Data far * far Allocator::Alloc<CheckBoxNode::Data far,char const far * far,char const far * far,bool far,bool far >( char const far *, char const far *, bool, bool )
+0fd7:5c48+     Node far * far CheckBoxNode::FindNextRadioNode( Node far * )
+0fd7:5cfd+     bool far CheckBoxNode::IsPartOfRadioSet( Node far *, Node far * )
+0fd7:5d7e      bool far CheckBoxNode::HandleEvent( Node far *, Event const far & )
+0fd7:600d+     void far CheckBoxNode::DrawHighlight( Node far *, char unsigned )
 Module: Select.obj(F:\DOS\MICROWEB\dev\src\Nodes\Select.cpp)
-0fd7:61bd      SelectNode::Data far * far SelectNode::Construct( Allocator far &, char const far * )
-0fd7:6217      void far SelectNode::ApplyStyle( Node far * )
-0fd7:6250      void far SelectNode::Draw( DrawContext far &, Node far * )
-0fd7:6603+     void far SelectNode::DrawHighlight( Node far *, char unsigned )
-0fd7:6716      void far SelectNode::EndLayoutContext( Layout far &, Node far * )
-0fd7:67ee      OptionNode::Data far * far OptionNode::Construct( Allocator far & )
-0fd7:67f3      void far OptionNode::GenerateLayout( Layout far &, Node far * )
-0fd7:68f3      bool far SelectNode::HandleEvent( Node far *, Event const far & )
-0fd7:7089+     OptionNode::Data far * far Allocator::Alloc<OptionNode::Data far >()
-0fd7:70e4+     SelectNode::Data far * far Allocator::Alloc<SelectNode::Data far,char far * far >( char far * )
-0fd7:6bca      Node far * far SelectNode::Pick( Node far *, int, int )
-0fd7:6c4f      Node far * far SelectNode::GetActiveDropDownNode()
-0fd7:6c77+     void far SelectNode::DrawDropDownMenu()
-0fd7:6ed1+     void far SelectNode::ShowDropDownMenu( Node far * )
-0fd7:6fea+     void far SelectNode::CloseDropDownMenu()
+0fd7:61c0      SelectNode::Data far * far SelectNode::Construct( Allocator far &, char const far * )
+0fd7:621a      void far SelectNode::ApplyStyle( Node far * )
+0fd7:6253      void far SelectNode::Draw( DrawContext far &, Node far * )
+0fd7:6606+     void far SelectNode::DrawHighlight( Node far *, char unsigned )
+0fd7:6719      void far SelectNode::EndLayoutContext( Layout far &, Node far * )
+0fd7:67f1      OptionNode::Data far * far OptionNode::Construct( Allocator far & )
+0fd7:67f6      void far OptionNode::GenerateLayout( Layout far &, Node far * )
+0fd7:68f6      bool far SelectNode::HandleEvent( Node far *, Event const far & )
+0fd7:708c+     OptionNode::Data far * far Allocator::Alloc<OptionNode::Data far >()
+0fd7:70e7+     SelectNode::Data far * far Allocator::Alloc<SelectNode::Data far,char far * far >( char far * )
+0fd7:6bcd      Node far * far SelectNode::Pick( Node far *, int, int )
+0fd7:6c52      Node far * far SelectNode::GetActiveDropDownNode()
+0fd7:6c7a+     void far SelectNode::DrawDropDownMenu()
+0fd7:6ed4+     void far SelectNode::ShowDropDownMenu( Node far * )
+0fd7:6fed+     void far SelectNode::CloseDropDownMenu()
 Module: Field.obj(F:\DOS\MICROWEB\dev\src\Nodes\Field.cpp)
-0fd7:7153      void far TextFieldNode::Draw( DrawContext far &, Node far * )
-0fd7:756a+     void far TextFieldNode::DrawHighlight( Node far *, char unsigned )
-0fd7:7669+     void far TextFieldNode::DrawPasswordString( DrawContext far &, Font far *, char const far *, int, int, char unsigned )
-0fd7:76e9      TextFieldNode::Data far * far TextFieldNode::Construct( Allocator far &, char const far *, void (far *)( ))
-0fd7:7775      TextFieldNode::Data far * far TextFieldNode::Construct( Allocator far &, char far *, int, void (far *)( ))
-0fd7:778a      void far TextFieldNode::GenerateLayout( Layout far &, Node far * )
-0fd7:7875      bool far TextFieldNode::HandleEvent( Node far *, Event const far & )
-0fd7:7d12+     int far TextFieldNode::GetBufferPixelWidth( Node far *, int, int )
-0fd7:7d7d+     void far TextFieldNode::DrawCursor( DrawContext far &, Node far * )
-0fd7:7e13+     void far TextFieldNode::MoveCursorPosition( Node far *, int )
-0fd7:7e93+     void far TextFieldNode::DrawSelection( DrawContext far &, Node far * )
-0fd7:80ab+     void far TextFieldNode::RedrawModified( Node far *, int )
-0fd7:821b+     void far TextFieldNode::ShiftIntoView( Node far * )
-0fd7:829a+     void far TextFieldNode::DeleteSelectionContents( Node far * )
-0fd7:82dd+     void far TextFieldNode::ClearSelection( Node far * )
-0fd7:8365+     TextFieldNode::Data far * far Allocator::Alloc<TextFieldNode::Data far,char far * far,int far,void (far * far)( Node far * )>( char far *, int, void (far *)( ))
-0fd7:82f8+     int far TextFieldNode::PickPosition( Node far *, int, int )
+0fd7:7156      void far TextFieldNode::Draw( DrawContext far &, Node far * )
+0fd7:756d+     void far TextFieldNode::DrawHighlight( Node far *, char unsigned )
+0fd7:766c+     void far TextFieldNode::DrawPasswordString( DrawContext far &, Font far *, char const far *, int, int, char unsigned )
+0fd7:76ec      TextFieldNode::Data far * far TextFieldNode::Construct( Allocator far &, char const far *, void (far *)( ))
+0fd7:7778      TextFieldNode::Data far * far TextFieldNode::Construct( Allocator far &, char far *, int, void (far *)( ))
+0fd7:778d      void far TextFieldNode::GenerateLayout( Layout far &, Node far * )
+0fd7:7878      bool far TextFieldNode::HandleEvent( Node far *, Event const far & )
+0fd7:7d15+     int far TextFieldNode::GetBufferPixelWidth( Node far *, int, int )
+0fd7:7d80+     void far TextFieldNode::DrawCursor( DrawContext far &, Node far * )
+0fd7:7e16+     void far TextFieldNode::MoveCursorPosition( Node far *, int )
+0fd7:7e96+     void far TextFieldNode::DrawSelection( DrawContext far &, Node far * )
+0fd7:80ae+     void far TextFieldNode::RedrawModified( Node far *, int )
+0fd7:821e+     void far TextFieldNode::ShiftIntoView( Node far * )
+0fd7:829d+     void far TextFieldNode::DeleteSelectionContents( Node far * )
+0fd7:82e0+     void far TextFieldNode::ClearSelection( Node far * )
+0fd7:8368+     TextFieldNode::Data far * far Allocator::Alloc<TextFieldNode::Data far,char far * far,int far,void (far * far)( Node far * )>( char far *, int, void (far *)( ))
+0fd7:82fb+     int far TextFieldNode::PickPosition( Node far *, int, int )
 Module: DataPack.obj(F:\DOS\MICROWEB\dev\src\DataPack.cpp)
-0fd7:89dd+     far MemBlockHandle::MemBlockHandle()
-0fd7:83ea      bool far DataPack::LoadPreset( DataPack::Preset )
-0fd7:8412      bool far DataPack::Load( char const far * )
-0fd7:8721*     int far DataPack::FontSizeToIndex( int )
-0fd7:873c      Font far * far DataPack::GetFont( int, FontStyle::Type )
-0fd7:8775      MouseCursorData far * far DataPack::GetMouseCursorData( MouseCursor::Type )
-0fd7:87a5+     Image far * far DataPack::LoadImageAsset( __iobuf far *, DataPackHeader far &, char const far * )
-0fd7:88fa+     void far * far DataPack::LoadAsset( __iobuf far *, DataPackHeader far &, char const far *, void far * )
+0fd7:89e0+     far MemBlockHandle::MemBlockHandle()
+0fd7:83ed      bool far DataPack::LoadPreset( DataPack::Preset )
+0fd7:8415      bool far DataPack::Load( char const far * )
+0fd7:8724*     int far DataPack::FontSizeToIndex( int )
+0fd7:873f      Font far * far DataPack::GetFont( int, FontStyle::Type )
+0fd7:8778      MouseCursorData far * far DataPack::GetMouseCursorData( MouseCursor::Type )
+0fd7:87a8+     Image far * far DataPack::LoadImageAsset( __iobuf far *, DataPackHeader far &, char const far * )
+0fd7:88fd+     void far * far DataPack::LoadAsset( __iobuf far *, DataPackHeader far &, char const far *, void far * )
 3bab:1d20+     char const far * far DataPack::datapackFilenames[]
 3bab:2a70      DataPack far Assets
 Module: Form.obj(F:\DOS\MICROWEB\dev\src\Nodes\Form.cpp)
-0fd7:89e7      FormNode::Data far * far FormNode::Construct( Allocator far & )
-0fd7:89ec      void far FormNode::AddHiddenInput( Node far *, char far *, char far * )
-0fd7:8a99+     void far FormNode::AppendParameter( char far *, char const far *, char const far *, int far &, int unsigned )
-0fd7:8d2c+     void far FormNode::BuildAddressParameterList( Node far *, char far *, int far &, int unsigned )
-0fd7:aab2+     FormNode::Data far * far Allocator::Alloc<FormNode::Data far >()
-0fd7:ab0d+     FormNode::Data::HiddenInput far * far Allocator::Alloc<FormNode::Data::HiddenInput far >()
-0fd7:8e8d+     void far FormNode::SubmitForm( Node far * )
-0fd7:aa9b      void far FormNode::OnSubmitButtonPressed( Node far * )
+0fd7:89ea      FormNode::Data far * far FormNode::Construct( Allocator far & )
+0fd7:89ef      void far FormNode::AddHiddenInput( Node far *, char far *, char far * )
+0fd7:8a9c+     void far FormNode::AppendParameter( char far *, char const far *, char const far *, int far &, int unsigned )
+0fd7:8d2f+     void far FormNode::BuildAddressParameterList( Node far *, char far *, int far &, int unsigned )
+0fd7:aab5+     FormNode::Data far * far Allocator::Alloc<FormNode::Data far >()
+0fd7:ab10+     FormNode::Data::HiddenInput far * far Allocator::Alloc<FormNode::Data::HiddenInput far >()
+0fd7:8e90+     void far FormNode::SubmitForm( Node far * )
+0fd7:aa9e      void far FormNode::OnSubmitButtonPressed( Node far * )
 3bab:03f0+     char const far void far FormAppendUrlEncodedString( char far *, char const far *, int unsigned::.0::hex[]
 Module: Status.obj(F:\DOS\MICROWEB\dev\src\Nodes\Status.cpp)
-0fd7:acf7+     far StatusBarNode::Data::Message::Message()
-0fd7:ad0b+     StatusBarNode::Data far * far Allocator::Alloc<StatusBarNode::Data far >()
-0fd7:ab3c      StatusBarNode::Data far * far StatusBarNode::Construct( Allocator far & )
-0fd7:ab41      void far StatusBarNode::Draw( DrawContext far &, Node far * )
-0fd7:ac69      void far StatusBarNode::SetStatus( Node far *, char const far *, StatusBarNode::StatusType )
+0fd7:acfa+     far StatusBarNode::Data::Message::Message()
+0fd7:ad0e+     StatusBarNode::Data far * far Allocator::Alloc<StatusBarNode::Data far >()
+0fd7:ab3f      StatusBarNode::Data far * far StatusBarNode::Construct( Allocator far & )
+0fd7:ab44      void far StatusBarNode::Draw( DrawContext far &, Node far * )
+0fd7:ac6c      void far StatusBarNode::SetStatus( Node far *, char const far *, StatusBarNode::StatusType )
 Module: Scroll.obj(F:\DOS\MICROWEB\dev\src\Nodes\Scroll.cpp)
-0fd7:ad60      ScrollBarNode::Data far * far ScrollBarNode::Construct( Allocator far &, int, int, void (far *)( ))
-0fd7:ad72+     void far ScrollBarNode::CalculateWidgetParams( Node far *, int far &, int far & )
-0fd7:ae91      void far ScrollBarNode::Draw( DrawContext far &, Node far * )
-0fd7:b09f+     ScrollBarNode::Data far * far Allocator::Alloc<ScrollBarNode::Data far,int far,int far,void (far * far)( Node far * )>( int, int, void (far *)( ))
-0fd7:aef2      bool far ScrollBarNode::HandleEvent( Node far *, Event const far & )
+0fd7:ad63      ScrollBarNode::Data far * far ScrollBarNode::Construct( Allocator far &, int, int, void (far *)( ))
+0fd7:ad75+     void far ScrollBarNode::CalculateWidgetParams( Node far *, int far &, int far & )
+0fd7:ae94      void far ScrollBarNode::Draw( DrawContext far &, Node far * )
+0fd7:b0a2+     ScrollBarNode::Data far * far Allocator::Alloc<ScrollBarNode::Data far,int far,int far,void (far * far)( Node far * )>( int, int, void (far *)( ))
+0fd7:aef5      bool far ScrollBarNode::HandleEvent( Node far *, Event const far & )
 Module: HTTP.obj(F:\DOS\MICROWEB\dev\src\HTTP.cpp)
-0fd7:b108      far HTTPRequest::HTTPRequest()
-0fd7:b13e+     void far HTTPRequest::Reset()
-0fd7:b16e+     void far HTTPRequest::WriteLine( char const far *, ... )
-0fd7:b21b+     bool far HTTPRequest::SendPendingWrites()
-0fd7:b2cc+     void far HTTPRequest::ResetTimeOutTimer()
-0fd7:b2ea      void far HTTPRequest::Open( HTTPRequest::RequestType, char far *, HTTPOptions far * )
-0fd7:b4bb      int unsigned far HTTPRequest::ReadData( char far *, int unsigned )
-0fd7:b5dc      void far HTTPRequest::Stop()
-0fd7:b64d+     void far HTTPRequest::MarkError( HTTPRequest::InternalStatus )
-0fd7:b65a      void far HTTPRequest::Update()
-0fd7:bcc5+     bool far HTTPRequest::ReadLine()
-0fd7:bdc6      char const far * far HTTPRequest::GetStatusString()
+0fd7:b10b      far HTTPRequest::HTTPRequest()
+0fd7:b141+     void far HTTPRequest::Reset()
+0fd7:b171+     void far HTTPRequest::WriteLine( char const far *, ... )
+0fd7:b21e+     bool far HTTPRequest::SendPendingWrites()
+0fd7:b2cf+     void far HTTPRequest::ResetTimeOutTimer()
+0fd7:b2ed      void far HTTPRequest::Open( HTTPRequest::RequestType, char far *, HTTPOptions far * )
+0fd7:b4be      int unsigned far HTTPRequest::ReadData( char far *, int unsigned )
+0fd7:b5df      void far HTTPRequest::Stop()
+0fd7:b650+     void far HTTPRequest::MarkError( HTTPRequest::InternalStatus )
+0fd7:b65d      void far HTTPRequest::Update()
+0fd7:bcc8+     bool far HTTPRequest::ReadLine()
+0fd7:bdc9      char const far * far HTTPRequest::GetStatusString()
 Module: Decoder.obj(F:\DOS\MICROWEB\dev\src\Image\Decoder.cpp)
-0fd7:beb7      void far ImageDecoder::Allocate()
-0fd7:befd      ImageDecoder far * far ImageDecoder::Get()
-0fd7:bf07+     ImageDecoder far * far ImageDecoder::Create( ImageDecoder::DecoderType )
-0fd7:bf7f      ImageDecoder far * far ImageDecoder::CreateFromMIME( char const far * )
-0fd7:bfd5      ImageDecoder far * far ImageDecoder::CreateFromExtension( char const far * )
-0fd7:c051      bool far ImageDecoder::FillStruct( char unsigned far * far *, int unsigned far &, void far *, int unsigned )
-0fd7:c0e0      bool far ImageDecoder::SkipBytes( char unsigned far * far *, int unsigned far &, int unsigned )
-0fd7:c12c      void far ImageDecoder::Begin( Image far *, bool )
-0fd7:c177      void far ImageDecoder::CalculateImageDimensions( int, int )
+0fd7:beba      void far ImageDecoder::Allocate()
+0fd7:bf00      ImageDecoder far * far ImageDecoder::Get()
+0fd7:bf0a+     ImageDecoder far * far ImageDecoder::Create( ImageDecoder::DecoderType )
+0fd7:bf82      ImageDecoder far * far ImageDecoder::CreateFromMIME( char const far * )
+0fd7:bfd8      ImageDecoder far * far ImageDecoder::CreateFromExtension( char const far * )
+0fd7:c054      bool far ImageDecoder::FillStruct( char unsigned far * far *, int unsigned far &, void far *, int unsigned )
+0fd7:c0e3      bool far ImageDecoder::SkipBytes( char unsigned far * far *, int unsigned far &, int unsigned )
+0fd7:c12f      void far ImageDecoder::Begin( Image far *, bool )
+0fd7:c17a      void far ImageDecoder::CalculateImageDimensions( int, int )
 3bab:0410      char signed const far ImageDecoder::colourDitherMatrix[]
 3bab:0420      char unsigned const far ImageDecoder::greyDitherMatrix[]
 Module: Gif.obj(F:\DOS\MICROWEB\dev\src\Image\Gif.cpp)
-0fd7:c2f1      far GifDecoder::GifDecoder()
-0fd7:c34d+     void far GifDecoder::Process( char unsigned far *, int unsigned )
-0fd7:cdcd*     void far GifDecoder::ClearDictionary()
-0fd7:cdde+     void far GifDecoder::BuildXScaleBuffer()
-0fd7:ce66+     void far GifDecoder::BuildPaletteLUT( int )
-0fd7:cf67+     void far GifDecoder::BuildColourDitherLUT( int )
-0fd7:d05b+     int far GifDecoder::CalculateLineIndex( int )
-0fd7:d0bd+     void far GifDecoder::ProcessLineBuffer()
-0fd7:d22b+     void far GifDecoder::EmitLine( int )
+0fd7:c2f4      far GifDecoder::GifDecoder()
+0fd7:c350+     void far GifDecoder::Process( char unsigned far *, int unsigned )
+0fd7:cdd0*     void far GifDecoder::ClearDictionary()
+0fd7:cde1+     void far GifDecoder::BuildXScaleBuffer()
+0fd7:ce69+     void far GifDecoder::BuildPaletteLUT( int )
+0fd7:cf6a+     void far GifDecoder::BuildColourDitherLUT( int )
+0fd7:d05e+     int far GifDecoder::CalculateLineIndex( int )
+0fd7:d0c0+     void far GifDecoder::ProcessLineBuffer()
+0fd7:d22e+     void far GifDecoder::EmitLine( int )
 Module: Jpeg.obj(F:\DOS\MICROWEB\dev\src\Image\Jpeg.cpp)
-1d95:000f      far JpegDecoder::JpegDecoder()
-1d95:00bd+     void far JpegDecoder::Process( char unsigned far *, int unsigned )
-1d95:0c9d+     void far JpegDecoder::CreateWinogradQuant( short far * )
-1d95:0ce9*     short unsigned far JpegDecoder::GetMaxHuffCodes( char unsigned )
-1d95:0d06*     JpegDecoder::HuffTableT far * far JpegDecoder::GetHuffTable( char unsigned )
-1d95:0d32*     char unsigned far * far JpegDecoder::GetHuffVal( char unsigned )
-1d95:0d4e+     void far JpegDecoder::HuffCreate( char unsigned const far *, JpegDecoder::HuffTableT far * )
-1d95:0dbe+     char unsigned far JpegDecoder::CheckHuffTables()
-1d95:0e0d+     char unsigned far JpegDecoder::CheckQuantTables()
-1d95:0e4c+     void far JpegDecoder::FillBitBuffer( char unsigned far * far *, int unsigned far & )
-1d95:0f3a+     bool far JpegDecoder::GetBit( char unsigned far & )
-1d95:0fe6+     bool far JpegDecoder::GetBits( char unsigned, short unsigned far & )
-1d95:1033+     void far JpegDecoder::SaveBitBufferState()
-1d95:104a+     void far JpegDecoder::RestoreBitBufferState()
-1d95:1081*     short unsigned far JpegDecoder::GetExtendTest( char unsigned )
-1d95:10ee*     short far JpegDecoder::GetExtendOffset( char unsigned )
-1d95:113b+     short far JpegDecoder::HuffExtend( short unsigned, char unsigned )
-1d95:116b+     bool far JpegDecoder::HuffDecode( JpegDecoder::HuffTableT const far *, char unsigned const far *, char unsigned far & )
-1d95:120a+     bool far JpegDecoder::FindIntervalMarker()
-1d95:1263+     bool far JpegDecoder::ProcessMCU()
-1d95:15a8+     bool far JpegDecoder::InitFrame()
-1d95:1738+     void far JpegDecoder::idctRows()
-1d95:18ed+     void far JpegDecoder::idctCols()
-1d95:1c03*     void far JpegDecoder::upsampleCb( char unsigned, char unsigned )
-1d95:1dc4*     void far JpegDecoder::upsampleCbH( char unsigned, char unsigned )
-1d95:1ece*     void far JpegDecoder::upsampleCbV( char unsigned, char unsigned )
-1d95:1fd9*     void far JpegDecoder::upsampleCr( char unsigned, char unsigned )
-1d95:2180*     void far JpegDecoder::upsampleCrH( char unsigned, char unsigned )
-1d95:228e*     void far JpegDecoder::upsampleCrV( char unsigned, char unsigned )
-1d95:239f*     void far JpegDecoder::copyY( char unsigned )
-1d95:2402*     void far JpegDecoder::convertCb( char unsigned )
-1d95:24aa*     void far JpegDecoder::convertCr( char unsigned )
-1d95:2557+     void far JpegDecoder::CopyValues( char unsigned far * )
-1d95:2573+     void far JpegDecoder::UpsampleValuesH( int, char unsigned far * )
-1d95:25af+     void far JpegDecoder::UpsampleValuesV( int, char unsigned far * )
-1d95:25ea+     void far JpegDecoder::UpsampleValues( int, char unsigned far * )
-1d95:262d+     void far JpegDecoder::TransformBlock( char unsigned )
-1d95:3230+     uint16_be far & far uint16_be::operator =( uint16_be const far & )
-1d95:2896+     void far JpegDecoder::BlitBlock()
+1d96:0002      far JpegDecoder::JpegDecoder()
+1d96:00b0+     void far JpegDecoder::Process( char unsigned far *, int unsigned )
+1d96:0c90+     void far JpegDecoder::CreateWinogradQuant( short far * )
+1d96:0cdc*     short unsigned far JpegDecoder::GetMaxHuffCodes( char unsigned )
+1d96:0cf9*     JpegDecoder::HuffTableT far * far JpegDecoder::GetHuffTable( char unsigned )
+1d96:0d25*     char unsigned far * far JpegDecoder::GetHuffVal( char unsigned )
+1d96:0d41+     void far JpegDecoder::HuffCreate( char unsigned const far *, JpegDecoder::HuffTableT far * )
+1d96:0db1+     char unsigned far JpegDecoder::CheckHuffTables()
+1d96:0e00+     char unsigned far JpegDecoder::CheckQuantTables()
+1d96:0e3f+     void far JpegDecoder::FillBitBuffer( char unsigned far * far *, int unsigned far & )
+1d96:0f2d+     bool far JpegDecoder::GetBit( char unsigned far & )
+1d96:0fd9+     bool far JpegDecoder::GetBits( char unsigned, short unsigned far & )
+1d96:1026+     void far JpegDecoder::SaveBitBufferState()
+1d96:103d+     void far JpegDecoder::RestoreBitBufferState()
+1d96:1074*     short unsigned far JpegDecoder::GetExtendTest( char unsigned )
+1d96:10e1*     short far JpegDecoder::GetExtendOffset( char unsigned )
+1d96:112e+     short far JpegDecoder::HuffExtend( short unsigned, char unsigned )
+1d96:115e+     bool far JpegDecoder::HuffDecode( JpegDecoder::HuffTableT const far *, char unsigned const far *, char unsigned far & )
+1d96:11fd+     bool far JpegDecoder::FindIntervalMarker()
+1d96:1256+     bool far JpegDecoder::ProcessMCU()
+1d96:159b+     bool far JpegDecoder::InitFrame()
+1d96:172b+     void far JpegDecoder::idctRows()
+1d96:18e0+     void far JpegDecoder::idctCols()
+1d96:1bf6*     void far JpegDecoder::upsampleCb( char unsigned, char unsigned )
+1d96:1db7*     void far JpegDecoder::upsampleCbH( char unsigned, char unsigned )
+1d96:1ec1*     void far JpegDecoder::upsampleCbV( char unsigned, char unsigned )
+1d96:1fcc*     void far JpegDecoder::upsampleCr( char unsigned, char unsigned )
+1d96:2173*     void far JpegDecoder::upsampleCrH( char unsigned, char unsigned )
+1d96:2281*     void far JpegDecoder::upsampleCrV( char unsigned, char unsigned )
+1d96:2392*     void far JpegDecoder::copyY( char unsigned )
+1d96:23f5*     void far JpegDecoder::convertCb( char unsigned )
+1d96:249d*     void far JpegDecoder::convertCr( char unsigned )
+1d96:254a+     void far JpegDecoder::CopyValues( char unsigned far * )
+1d96:2566+     void far JpegDecoder::UpsampleValuesH( int, char unsigned far * )
+1d96:25a2+     void far JpegDecoder::UpsampleValuesV( int, char unsigned far * )
+1d96:25dd+     void far JpegDecoder::UpsampleValues( int, char unsigned far * )
+1d96:2620+     void far JpegDecoder::TransformBlock( char unsigned )
+1d96:3223+     uint16_be far & far uint16_be::operator =( uint16_be const far & )
+1d96:2889+     void far JpegDecoder::BlitBlock()
 Module: Png.obj(F:\DOS\MICROWEB\dev\src\Image\Png.cpp)
-1d95:32b2      far PngDecoder::PngDecoder()
-1d95:33aa+     void far PngDecoder::SetError()
-1d95:33bd+     void far PngDecoder::FinishSuccess()
-1d95:33d0+     void far PngDecoder::Cleanup()
-1d95:3448+     void far PngDecoder::Process( char unsigned far *, int unsigned )
-1d95:37bb+     bool far PngDecoder::BeginImage()
-1d95:39f7+     bool far PngDecoder::AllocateOutputImage()
-1d95:3bde+     bool far PngDecoder::ProcessChunkData( char unsigned far * far *, int unsigned far & )
-1d95:3c80+     bool far PngDecoder::ProcessPalette( char unsigned far * far *, int unsigned far & )
-1d95:3d29+     bool far PngDecoder::ProcessTransparency( char unsigned far * far *, int unsigned far & )
-1d95:3e25+     bool far PngDecoder::AppendIDAT( char unsigned far *, int unsigned )
-1d95:3e92+     bool far PngDecoder::EnsureCompressedCapacity( long unsigned )
-1d95:3f0a+     bool far PngDecoder::DecodeImage()
-1d95:3ff2+     bool far PngDecoder::UnfilterScanlines( char unsigned far * )
-1d95:4272+     void far PngDecoder::EmitSourceRow( char unsigned far *, short unsigned )
-1d95:4306+     void far PngDecoder::EmitRow( char unsigned far *, int )
-1d95:4537+     void far PngDecoder::GetSourcePixel( char unsigned far *, short unsigned, char unsigned far &, char unsigned far &, char unsigned far &, char unsigned far & )
-1d95:4734+     char unsigned far PngDecoder::GetPackedSample( char unsigned far *, short unsigned, char unsigned )
-1d95:4788+     char unsigned far PngDecoder::ScaleSample( char unsigned, char unsigned )
-1d95:47a4+     char unsigned far PngDecoder::MapColour( char unsigned, char unsigned, char unsigned, int )
+1d96:32a5      far PngDecoder::PngDecoder()
+1d96:339d+     void far PngDecoder::SetError()
+1d96:33b0+     void far PngDecoder::FinishSuccess()
+1d96:33c3+     void far PngDecoder::Cleanup()
+1d96:343b+     void far PngDecoder::Process( char unsigned far *, int unsigned )
+1d96:37ae+     bool far PngDecoder::BeginImage()
+1d96:39ea+     bool far PngDecoder::AllocateOutputImage()
+1d96:3bd1+     bool far PngDecoder::ProcessChunkData( char unsigned far * far *, int unsigned far & )
+1d96:3c73+     bool far PngDecoder::ProcessPalette( char unsigned far * far *, int unsigned far & )
+1d96:3d1c+     bool far PngDecoder::ProcessTransparency( char unsigned far * far *, int unsigned far & )
+1d96:3e18+     bool far PngDecoder::AppendIDAT( char unsigned far *, int unsigned )
+1d96:3e85+     bool far PngDecoder::EnsureCompressedCapacity( long unsigned )
+1d96:3efd+     bool far PngDecoder::DecodeImage()
+1d96:3fe5+     bool far PngDecoder::UnfilterScanlines( char unsigned far * )
+1d96:4265+     void far PngDecoder::EmitSourceRow( char unsigned far *, short unsigned )
+1d96:42f9+     void far PngDecoder::EmitRow( char unsigned far *, int )
+1d96:452a+     void far PngDecoder::GetSourcePixel( char unsigned far *, short unsigned, char unsigned far &, char unsigned far &, char unsigned far &, char unsigned far & )
+1d96:4727+     char unsigned far PngDecoder::GetPackedSample( char unsigned far *, short unsigned, char unsigned )
+1d96:477b+     char unsigned far PngDecoder::ScaleSample( char unsigned, char unsigned )
+1d96:4797+     char unsigned far PngDecoder::MapColour( char unsigned, char unsigned, char unsigned, int )
 Module: Inflate.obj(F:\DOS\MICROWEB\dev\lib\inflate\inflate.c)
 3bab:2ce0+     _deflate_next_code_ll
 3bab:2d00+     _deflate_next_code_d
@@ -727,8 +727,8 @@ Module: Inflate.obj(F:\DOS\MICROWEB\dev\lib\inflate\inflate.c)
 3bab:2d48+     _deflate_output_now
 3bab:2d4c+     _deflate_input_end
 3bab:2d50+     _deflate_lld_lengths
-1d95:4d94+     inflate_
-1d95:4e19      inflate_zlib_
+1d96:4d87+     inflate_
+1d96:4e0c      inflate_zlib_
 3bab:05a0+     _deflate_length_offsets
 3bab:05da+     _deflate_length_bits
 3bab:05f7+     _deflate_distance_offsets
@@ -738,47 +738,47 @@ Module: Inflate.obj(F:\DOS\MICROWEB\dev\lib\inflate\inflate.c)
 3bab:2e8e+     _deflate_output_count
 3bab:2e90+     _deflate_hc_lengths
 Module: MemBlock.obj(F:\DOS\MICROWEB\dev\src\Memory\MemBlock.cpp)
-1d95:4f0e      void far * far MemBlockHandle::GetPtr()
-1d95:4f1c      void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned )
-1d95:4fe5      void far MemBlockHandle::Commit()
-1d95:5053      far MemBlockAllocator::MemBlockAllocator()
-1d95:5095      void far MemBlockAllocator::Init()
-1d95:519c      void far MemBlockAllocator::Shutdown()
-1d95:51f6      MemBlockHandle far MemBlockAllocator::AllocString( char const far * )
-1d95:5275      MemBlockHandle far MemBlockAllocator::Allocate( short unsigned )
-1d95:582f+     void far * far MemBlockAllocator::AccessSwap( MemBlockHandle far & )
-1d95:58cf+     void far MemBlockAllocator::CommitSwap( MemBlockHandle far & )
-1d95:595f      void far MemBlockAllocator::Reset()
+1d96:4f01      void far * far MemBlockHandle::GetPtr()
+1d96:4f0f      void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned )
+1d96:4fd8      void far MemBlockHandle::Commit()
+1d96:5046      far MemBlockAllocator::MemBlockAllocator()
+1d96:5088      void far MemBlockAllocator::Init()
+1d96:518f      void far MemBlockAllocator::Shutdown()
+1d96:51e9      MemBlockHandle far MemBlockAllocator::AllocString( char const far * )
+1d96:5268      MemBlockHandle far MemBlockAllocator::Allocate( short unsigned )
+1d96:5822+     void far * far MemBlockAllocator::AccessSwap( MemBlockHandle far & )
+1d96:58c2+     void far MemBlockAllocator::CommitSwap( MemBlockHandle far & )
+1d96:5952      void far MemBlockAllocator::Reset()
 3bab:2eb0      EMSManager far ems
 3bab:2ec6      XMSManager far xms
 Module: Memory.obj(F:\DOS\MICROWEB\dev\src\Memory\Memory.cpp)
-1d95:5d2c+     void far * far MallocWrapper::Allocate( int unsigned )
-1d95:5d41+     far LinearAllocator::LinearAllocator()
-1d95:5d91+     far LinearAllocator::~LinearAllocator()
-1d95:5df4+     void far * far LinearAllocator::Allocate( int unsigned )
-1d95:5a3b      void far MemoryDebugLogSetEnabled( bool )
-1d95:5abe      void far MemoryDebugLogEnableFromArgs( int, char far * far * )
-1d95:5b70*     bool far MemoryDebugLogIsEnabled()
-1d95:5b7b      void far MemoryDebugLog( char const far *, ... )
-1d95:5c10      void far MemoryManager::GenerateMemoryReport( char far * )
+1d96:5d1f+     void far * far MallocWrapper::Allocate( int unsigned )
+1d96:5d34+     far LinearAllocator::LinearAllocator()
+1d96:5d84+     far LinearAllocator::~LinearAllocator()
+1d96:5de7+     void far * far LinearAllocator::Allocate( int unsigned )
+1d96:5a2e      void far MemoryDebugLogSetEnabled( bool )
+1d96:5ab1      void far MemoryDebugLogEnableFromArgs( int, char far * far * )
+1d96:5b63*     bool far MemoryDebugLogIsEnabled()
+1d96:5b6e      void far MemoryDebugLog( char const far *, ... )
+1d96:5c03      void far MemoryManager::GenerateMemoryReport( char far * )
 3bab:2ed6      LinearAllocator far MemoryManager::pageAllocator
 3bab:2ef4      MallocWrapper far MemoryManager::interfaceAllocator
 3bab:2ef8      MemBlockAllocator far MemoryManager::pageBlockAllocator
-1d95:60e5+     far MallocWrapper::MallocWrapper()
-1d95:5d18      long far MemoryManager::GetConventionalMemoryAvailableKB()
+1d96:60d8+     far MallocWrapper::MallocWrapper()
+1d96:5d0b      long far MemoryManager::GetConventionalMemoryAvailableKB()
 Module: EMS.obj(F:\DOS\MICROWEB\dev\src\DOS\EMS.cpp)
-1d95:60f5      void far EMSManager::Init()
-1d95:6244      void far EMSManager::Reset()
-1d95:629c      void far EMSManager::Shutdown()
-1d95:6341      MemBlockHandle far EMSManager::Allocate( int unsigned )
-1d95:639c      void far * far EMSManager::MapBlock( MemBlockHandle far & )
+1d96:60e8      void far EMSManager::Init()
+1d96:6237      void far EMSManager::Reset()
+1d96:628f      void far EMSManager::Shutdown()
+1d96:6334      MemBlockHandle far EMSManager::Allocate( int unsigned )
+1d96:638f      void far * far EMSManager::MapBlock( MemBlockHandle far & )
 Module: XMS.obj(F:\DOS\MICROWEB\dev\src\DOS\XMS.cpp)
-1d95:645b      void far XMSManager::Init()
-1d95:65c6      void far XMSManager::Reset()
-1d95:65f5      void far XMSManager::Shutdown()
-1d95:6689      MemBlockHandle far XMSManager::Allocate( int unsigned )
-1d95:671c      void far * far XMSManager::MapBlock( MemBlockHandle far & )
-1d95:67aa      void far XMSManager::Commit( MemBlockHandle far & )
+1d96:644e      void far XMSManager::Init()
+1d96:65b9      void far XMSManager::Reset()
+1d96:65e8      void far XMSManager::Shutdown()
+1d96:667c      MemBlockHandle far XMSManager::Allocate( int unsigned )
+1d96:670f      void far * far XMSManager::MapBlock( MemBlockHandle far & )
+1d96:679d      void far XMSManager::Commit( MemBlockHandle far & )
 3bab:2f22+     void (far * far XMSEntry)()
 Module: packet.obj(F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\packet.cpp)
 3bab:2fae      char unsigned far Buffer_first
@@ -789,21 +789,21 @@ Module: packet.obj(F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\packet.cpp)
 3bab:3014+     long unsigned far Packets_sent
 3bab:3018+     long unsigned far Packets_send_errs
 3bab:301c+     long unsigned far Packets_send_retries
-1d95:6820      char signed far Buffer_init()
-1d95:68b2      void far Buffer_startReceiving()
-1d95:68ba      void far Buffer_free( char unsigned const far * )
-1d95:691c      void far Buffer_stopReceiving()
-1d95:6924      void far Buffer_stop()
-1d95:6940      char signed far Packet_registerEtherType( short unsigned, void (far *)())
-1d95:6982*     void far Packet_registerDefault( void (far *)())
-1d95:6a6a      char signed far Packet_init( char unsigned )
-1d95:6b16      char signed far Packet_release_type()
-1d95:6b60      void far Packet_get_addr( char unsigned far * )
-1d95:6b9e      void far Packet_send_pkt( void far *, short unsigned )
-1d95:6c06      void far Packet_process_internal()
-1d95:6cbe      void far Packet_dumpStats( __iobuf far * )
-1d95:6d0e*     char unsigned far Packet_getSoftwareInt()
-1d95:6d14*     short unsigned far Packet_getHandle()
+1d96:6810      char signed far Buffer_init()
+1d96:68a2      void far Buffer_startReceiving()
+1d96:68aa      void far Buffer_free( char unsigned const far * )
+1d96:690c      void far Buffer_stopReceiving()
+1d96:6914      void far Buffer_stop()
+1d96:6930      char signed far Packet_registerEtherType( short unsigned, void (far *)())
+1d96:6972*     void far Packet_registerDefault( void (far *)())
+1d96:6a5a      char signed far Packet_init( char unsigned )
+1d96:6b06      char signed far Packet_release_type()
+1d96:6b50      void far Packet_get_addr( char unsigned far * )
+1d96:6b8e      void far Packet_send_pkt( void far *, short unsigned )
+1d96:6bf6      void far Packet_process_internal()
+1d96:6cae      void far Packet_dumpStats( __iobuf far * )
+1d96:6cfe*     char unsigned far Packet_getSoftwareInt()
+1d96:6d04*     short unsigned far Packet_getHandle()
 3bab:1d40+     char const far * far PKT_DRVR_EYE_CATCHER
 3bab:3024+     void (far * far Packet_EtherTypeHandler[])( char unsigned far *, short unsigned )
 3bab:302c+     short unsigned far Packet_EtherTypeVal[]
@@ -816,18 +816,18 @@ Module: arp.obj(F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\arp.cpp)
 3bab:309c+     short unsigned far Arp::entries
 3bab:30a0+     long unsigned far Arp::RequestsReceived
 3bab:30a4+     long unsigned far Arp::RepliesReceived
-1d95:6d20      void far Arp::dumpStats( __iobuf far * )
-1d95:6d72      void far Arp::init()
-1d95:6efe      void far Arp::clearPendingTable()
-1d95:6f24+     char signed far Arp::findEth( char unsigned const far *, char unsigned far * )
-1d95:6fba      void far Arp::processArp( char unsigned far *, short unsigned )
-1d95:7150      void far Arp::driveArp2()
-1d95:71ce+     void far Arp::updateEntry( short unsigned, char unsigned const far * )
-1d95:7212+     void far Arp::updateOrAddCache( char unsigned far *, char unsigned far * )
-1d95:730a+     void far Arp::sendArpRequest( char unsigned far * )
-1d95:73c0+     void far Arp::sendArpRequest2( char unsigned far * )
-1d95:7400+     void far Arp::sendArpResponse( ArpHeader far * )
-1d95:7478      char signed far Arp::resolve( char unsigned far *, char unsigned far * )
+1d96:6d10      void far Arp::dumpStats( __iobuf far * )
+1d96:6d62      void far Arp::init()
+1d96:6eee      void far Arp::clearPendingTable()
+1d96:6f14+     char signed far Arp::findEth( char unsigned const far *, char unsigned far * )
+1d96:6faa      void far Arp::processArp( char unsigned far *, short unsigned )
+1d96:7140      void far Arp::driveArp2()
+1d96:71be+     void far Arp::updateEntry( short unsigned, char unsigned const far * )
+1d96:7202+     void far Arp::updateOrAddCache( char unsigned far *, char unsigned far * )
+1d96:72fa+     void far Arp::sendArpRequest( char unsigned far * )
+1d96:73b0+     void far Arp::sendArpRequest2( char unsigned far * )
+1d96:73f0+     void far Arp::sendArpResponse( ArpHeader far * )
+1d96:7468      char signed far Arp::resolve( char unsigned far *, char unsigned far * )
 3bab:30a8+     long unsigned far Arp::RequestsSent
 3bab:30ac+     long unsigned far Arp::RepliesSent
 3bab:30b0+     long unsigned far Arp::CacheModifiedCount
@@ -860,16 +860,16 @@ Module: ip.obj(F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\ip.cpp)
 3bab:1d88      char unsigned far Netmask[]
 3bab:1d8c      long unsigned far MyIpAddr_u
 3bab:1d90      long unsigned far Netmask_u
-1d95:74a0      void far Ip::dumpStats( __iobuf far * )
-1d95:75c6      int far Ip::initForReassembly()
-1d95:7644      void far Ip::reassemblyStop()
-1d95:7688      void far Ip::returnBigPacket( char unsigned far * )
-1d95:76a4      void far Ip::purgeOverdue()
-1d95:7b22      void far Ip::process( char unsigned far *, short unsigned )
-1d95:7c02      void far IpHeader::set( char unsigned, char unsigned const far *, short unsigned, char unsigned, short unsigned )
-1d95:7cee      char signed far IpHeader::setDestEth( char unsigned far * )
-1d95:7dae      void far Icmp::init()
-1d95:7dda+     void near Icmp::process( char unsigned far *, IpHeader far * )
+1d96:7490      void far Ip::dumpStats( __iobuf far * )
+1d96:75b6      int far Ip::initForReassembly()
+1d96:7634      void far Ip::reassemblyStop()
+1d96:7678      void far Ip::returnBigPacket( char unsigned far * )
+1d96:7694      void far Ip::purgeOverdue()
+1d96:7b12      void far Ip::process( char unsigned far *, short unsigned )
+1d96:7bf2      void far IpHeader::set( char unsigned, char unsigned const far *, short unsigned, char unsigned, short unsigned )
+1d96:7cde      char signed far IpHeader::setDestEth( char unsigned far * )
+1d96:7d9e      void far Icmp::init()
+1d96:7dca+     void near Icmp::process( char unsigned far *, IpHeader far * )
 3bab:0680      char unsigned const far IpBroadcastNonRoutable[]
 3bab:3306+     void (far * far Icmp::icmpCallback)( char unsigned const far *, IcmpHeader const far * )
 3bab:330a+     __oot5mIcmpEchoPacket_t far Icmp::icmpEchoPacket
@@ -886,37 +886,37 @@ Module: tcp.obj(F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\tcp.cpp)
 3bab:3462      short unsigned far Tcp::Pending_Outgoing
 3bab:3464+     TcpBuffer far * far TcpBuffer::xmitBuffers[]
 3bab:348c+     char unsigned far TcpBuffer::freeXmitBuffers
-1d95:7f00      void far Tcp::dumpStats( __iobuf far * )
-1d95:7f52      char signed far TcpBuffer::init( char unsigned )
-1d95:8064      void far TcpBuffer::stop()
-1d95:8080*     far TcpSocket::TcpSocket()
-1d95:8092      void far TcpSocket::reinit()
-1d95:81ac*     char signed far TcpSocket::setRecvBuffer( short unsigned )
-1d95:82ac+     char signed near TcpSocket::connect2( short unsigned, char unsigned far *, short unsigned )
-1d95:83a0*     char signed far TcpSocket::connect( short unsigned, char unsigned far *, short unsigned, long unsigned )
-1d95:84d8      char signed far TcpSocket::connectNonBlocking( short unsigned, char unsigned far *, short unsigned )
-1d95:84ec*     char signed far TcpSocket::shutdown( char unsigned )
-1d95:8556+     char signed near TcpSocket::closeLocal()
-1d95:86b2*     void far TcpSocket::close()
-1d95:875e      void far TcpSocket::closeNonblocking()
-1d95:87ae+     char signed far TcpSocket::isCloseDone()
-1d95:8856+     void near TcpSocket::clearQueues()
-1d95:8986      void far TcpSocket::destroy()
-1d95:8a0a+     void near TcpSocket::setMaxEnqueueSize( TcpHeader far * )
-1d95:8a52+     short far TcpSocket::enqueue( TcpBuffer far * )
-1d95:8c24+     void near TcpSocket::resendPacket( TcpBuffer far * )
-1d95:8cd4+     char signed near TcpSocket::sendPacket( TcpBuffer far * )
-1d95:9192+     void near TcpSocket::sendResetPacket( IpHeader far *, TcpHeader far *, short unsigned )
-1d95:92d2+     void near TcpSocket::sendPureAck( bool )
-1d95:93a4      void far Tcp::process( char unsigned far *, IpHeader far * )
-1d95:9568+     void near Tcp::process2( char unsigned far *, IpHeader far *, TcpHeader far *, TcpSocket far * )
-1d95:9b0a+     int far Tcp::processPacketData( TcpSocket far *, short unsigned, char unsigned far *, IpHeader far *, TcpHeader far * )
-1d95:9d08+     void near TcpSocket::removeSentPackets( long unsigned )
-1d95:9f28+     char signed near TcpSocket::addToRcvBuf( char unsigned far *, short unsigned )
-1d95:a010      short far TcpSocket::recv( char unsigned far *, short unsigned )
-1d95:a1b0      short far TcpSocket::send( char unsigned far *, short unsigned )
-1d95:a2e2      void far Tcp::drivePackets2()
-1d95:a650+     short unsigned near TcpHeader::readMSS( TcpHeader far * )
+1d96:7ef0      void far Tcp::dumpStats( __iobuf far * )
+1d96:7f42      char signed far TcpBuffer::init( char unsigned )
+1d96:8054      void far TcpBuffer::stop()
+1d96:8070*     far TcpSocket::TcpSocket()
+1d96:8082      void far TcpSocket::reinit()
+1d96:819c*     char signed far TcpSocket::setRecvBuffer( short unsigned )
+1d96:829c+     char signed near TcpSocket::connect2( short unsigned, char unsigned far *, short unsigned )
+1d96:8390*     char signed far TcpSocket::connect( short unsigned, char unsigned far *, short unsigned, long unsigned )
+1d96:84c8      char signed far TcpSocket::connectNonBlocking( short unsigned, char unsigned far *, short unsigned )
+1d96:84dc*     char signed far TcpSocket::shutdown( char unsigned )
+1d96:8546+     char signed near TcpSocket::closeLocal()
+1d96:86a2*     void far TcpSocket::close()
+1d96:874e      void far TcpSocket::closeNonblocking()
+1d96:879e+     char signed far TcpSocket::isCloseDone()
+1d96:8846+     void near TcpSocket::clearQueues()
+1d96:8976      void far TcpSocket::destroy()
+1d96:89fa+     void near TcpSocket::setMaxEnqueueSize( TcpHeader far * )
+1d96:8a42+     short far TcpSocket::enqueue( TcpBuffer far * )
+1d96:8c14+     void near TcpSocket::resendPacket( TcpBuffer far * )
+1d96:8cc4+     char signed near TcpSocket::sendPacket( TcpBuffer far * )
+1d96:9182+     void near TcpSocket::sendResetPacket( IpHeader far *, TcpHeader far *, short unsigned )
+1d96:92c2+     void near TcpSocket::sendPureAck( bool )
+1d96:9394      void far Tcp::process( char unsigned far *, IpHeader far * )
+1d96:9558+     void near Tcp::process2( char unsigned far *, IpHeader far *, TcpHeader far *, TcpSocket far * )
+1d96:9afa+     int far Tcp::processPacketData( TcpSocket far *, short unsigned, char unsigned far *, IpHeader far *, TcpHeader far * )
+1d96:9cf8+     void near TcpSocket::removeSentPackets( long unsigned )
+1d96:9f18+     char signed near TcpSocket::addToRcvBuf( char unsigned far *, short unsigned )
+1d96:a000      short far TcpSocket::recv( char unsigned far *, short unsigned )
+1d96:a1a0      short far TcpSocket::send( char unsigned far *, short unsigned )
+1d96:a2d2      void far Tcp::drivePackets2()
+1d96:a640+     short unsigned near TcpHeader::readMSS( TcpHeader far * )
 3bab:1dba+     char far * far TcpSocket::StateDesc[]
 3bab:348d+     char unsigned far TcpBuffer::allocatedXmitBuffers
 3bab:348e+     void far * far TcpBuffer::xmitBuffersMemPtr
@@ -926,13 +926,13 @@ Module: tcpsockm.obj(F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\tcpsockm.cpp)
 3bab:34a2+     TcpSocket far * far TcpSocketMgr::socketsMemPtr
 3bab:34a6      char unsigned far TcpSocketMgr::activeSockets
 3bab:34a7+     char unsigned far TcpSocketMgr::availSockets
-1d95:a6b0      char signed far TcpSocketMgr::init( char unsigned )
-1d95:a7f2      void far TcpSocketMgr::stop()
-1d95:a80e      TcpSocket far * far TcpSocketMgr::getSocket()
-1d95:a886      char signed far TcpSocketMgr::freeSocket( TcpSocket far * )
-1d95:a900*     TcpSocket far * far TcpSocketMgr::accept()
-1d95:aa18      void far TcpSocketMgr::makeActive( TcpSocket far * )
-1d95:aa98      void far TcpSocketMgr::makeInactive( TcpSocket far * )
+1d96:a6a0      char signed far TcpSocketMgr::init( char unsigned )
+1d96:a7e2      void far TcpSocketMgr::stop()
+1d96:a7fe      TcpSocket far * far TcpSocketMgr::getSocket()
+1d96:a876      char signed far TcpSocketMgr::freeSocket( TcpSocket far * )
+1d96:a8f0*     TcpSocket far * far TcpSocketMgr::accept()
+1d96:aa08      void far TcpSocketMgr::makeActive( TcpSocket far * )
+1d96:aa88      void far TcpSocketMgr::makeInactive( TcpSocket far * )
 3bab:34a8+     char unsigned far TcpSocketMgr::allocatedSockets
 3bab:34a9      char unsigned far TcpSocketMgr::pendingAccepts
 3bab:34aa      short unsigned far TcpSocketMgr::MSS_to_advertise
@@ -943,12 +943,12 @@ Module: udp.obj(F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\udp.cpp)
 3bab:34b8+     long unsigned far Udp::Packets_Sent
 3bab:34bc+     long unsigned far Udp::Fragments_Sent
 3bab:34c0+     long unsigned far Udp::Packets_Received
-1d95:ab10      void far Udp::dumpStats( __iobuf far * )
-1d95:ab58*     short unsigned far Udp::getUnusedCallbackPort()
-1d95:ab98      char signed far Udp::registerCallback( short unsigned, void (far *)())
-1d95:abf4      char signed far Udp::unregisterCallback( short unsigned )
-1d95:ac5e      char signed far Udp::sendUdp( char unsigned const far *, short unsigned, short unsigned, short unsigned, char unsigned far *, char unsigned )
-1d95:ada0      void far Udp::process( char unsigned const far *, IpHeader far * )
+1d96:ab00      void far Udp::dumpStats( __iobuf far * )
+1d96:ab48*     short unsigned far Udp::getUnusedCallbackPort()
+1d96:ab88      char signed far Udp::registerCallback( short unsigned, void (far *)())
+1d96:abe4      char signed far Udp::unregisterCallback( short unsigned )
+1d96:ac4e      char signed far Udp::sendUdp( char unsigned const far *, short unsigned, short unsigned, short unsigned, char unsigned far *, char unsigned )
+1d96:ad90      void far Udp::process( char unsigned const far *, IpHeader far * )
 3bab:34c4+     long unsigned far Udp::NoHandler
 3bab:34c8+     long unsigned far Udp::ChecksumErrors
 Module: utils.obj(F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\utils.cpp)
@@ -974,19 +974,19 @@ Module: utils.obj(F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\utils.cpp)
 3bab:34e6+     void (far * far Utils::oldCtrlCHandler)()
 3bab:34f0+     char far Utils::lineBuffer[]
 3bab:3590+     char far Utils::parmName[]
-1d95:ae80*     void far Utils::dumpBytes( __iobuf far *, char unsigned far *, int unsigned )
-1d95:af84+     bool far Utils::rtrim( char far * )
-1d95:afae+     int far Utils::getLine( __iobuf far *, bool, char far *, int, int )
-1d95:b070      char signed far Utils::parseEnv()
-1d95:b78a+     void far Utils::parseOptionalEnvVars()
-1d95:b7ac*     __iobuf far * far Utils::openCfgFile()
-1d95:b808*     void far Utils::closeCfgFile()
-1d95:b81a*     char signed far Utils::getAppValue( char const far *, char far *, short unsigned )
-1d95:b904      char signed far Utils::initStack( char unsigned, char unsigned, void (far *)(), void (far *)())
-1d95:bc08      void far Utils::endStack()
-1d95:bc84*     void far Utils::dumpStats( __iobuf far * )
-1d95:bcb6*     long unsigned far Utils::timeDiff( dostime_t, dostime_t )
-1d95:bdae      char far * far Utils::getNextToken( char far *, char far *, short unsigned )
+1d96:ae70*     void far Utils::dumpBytes( __iobuf far *, char unsigned far *, int unsigned )
+1d96:af74+     bool far Utils::rtrim( char far * )
+1d96:af9e+     int far Utils::getLine( __iobuf far *, bool, char far *, int, int )
+1d96:b060      char signed far Utils::parseEnv()
+1d96:b77a+     void far Utils::parseOptionalEnvVars()
+1d96:b79c*     __iobuf far * far Utils::openCfgFile()
+1d96:b7f8*     void far Utils::closeCfgFile()
+1d96:b80a*     char signed far Utils::getAppValue( char const far *, char far *, short unsigned )
+1d96:b8f4      char signed far Utils::initStack( char unsigned, char unsigned, void (far *)(), void (far *)())
+1d96:bbf8      void far Utils::endStack()
+1d96:bc74*     void far Utils::dumpStats( __iobuf far * )
+1d96:bca6*     long unsigned far Utils::timeDiff( dostime_t, dostime_t )
+1d96:bd9e      char far * far Utils::getNextToken( char far *, char far *, short unsigned )
 3bab:1df6      char unsigned far mTCP_sleepCallEnabled
 Module: dns.obj(F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\dns.cpp)
 3bab:1e00      char far Dns::Domain[]
@@ -997,43 +997,43 @@ Module: dns.obj(F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\dns.cpp)
 3bab:3608+     Dns::__7baff2DNS_Pending_Rec_t far Dns::pendingQuery
 3bab:3716+     Dns::__4rnkjhDNS_Rec_t far Dns::dnsTable[]
 3bab:379e+     char unsigned far Dns::entries
-1d95:bfe0*     void far Dns::flushCache()
-1d95:bfe8+     char signed far Dns::find( char const far * )
-1d95:c04c+     void far Dns::addOrUpdate( char const far *, char unsigned far * )
-1d95:c154*     void far Dns::deleteFromCache( char const far * )
-1d95:c1ac      char signed far Dns::init()
-1d95:c1c0      void far Dns::stop()
-1d95:c1c8      void far Dns::setInitialSendSpin( char unsigned )
-1d95:c1ce      char signed far Dns::resolve( char const far *, char unsigned far *, char unsigned )
-1d95:c44c+     void far Dns::sendRequest( char unsigned far *, char const far *, short unsigned )
-1d95:c6f4+     void far Dns::udpHandler( char unsigned const far *, UdpHeader const far * )
-1d95:c92e      void far Dns::drivePendingQuery1()
-1d95:c97a+     void far Dns::drivePendingQuery2()
-1d95:c9ac+     void far Dns::scanHostsFile( char const far *, char const far *, char unsigned far * )
+1d96:bfd0*     void far Dns::flushCache()
+1d96:bfd8+     char signed far Dns::find( char const far * )
+1d96:c03c+     void far Dns::addOrUpdate( char const far *, char unsigned far * )
+1d96:c144*     void far Dns::deleteFromCache( char const far * )
+1d96:c19c      char signed far Dns::init()
+1d96:c1b0      void far Dns::stop()
+1d96:c1b8      void far Dns::setInitialSendSpin( char unsigned )
+1d96:c1be      char signed far Dns::resolve( char const far *, char unsigned far *, char unsigned )
+1d96:c43c+     void far Dns::sendRequest( char unsigned far *, char const far *, short unsigned )
+1d96:c6e4+     void far Dns::udpHandler( char unsigned const far *, UdpHeader const far * )
+1d96:c91e      void far Dns::drivePendingQuery1()
+1d96:c96a+     void far Dns::drivePendingQuery2()
+1d96:c99c+     void far Dns::scanHostsFile( char const far *, char const far *, char unsigned far * )
 Module: timer.obj(F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\timer.cpp)
 3bab:3920      long unsigned volatile far Timer_CurrentTicks
-1d95:cb20+     void far Timer_tick_handler()
-1d95:cb7e      void far Timer_start()
-1d95:cbbe      void far Timer_stop()
-1d95:cbf2*     void far Timer_manageTimer( short unsigned far * )
-1d95:cc20*     void far Timer_stopManagingTimer( short unsigned far * )
+1d96:cb10+     void far Timer_tick_handler()
+1d96:cb6e      void far Timer_start()
+1d96:cbae      void far Timer_stop()
+1d96:cbe2*     void far Timer_manageTimer( short unsigned far * )
+1d96:cc10*     void far Timer_stopManagingTimer( short unsigned far * )
 3bab:3950+     void (far * far Timer_old_tick_handler)()
 Module: ipasm.obj(IPASM)
-1d95:cc8a      _ipchksum
-1d95:ccba      _ip_p_chksum
-1d95:cd2f*     _ip_p_chksum2
+1d96:cc7a      _ipchksum
+1d96:ccaa      _ip_p_chksum
+1d96:cd1f*     _ip_p_chksum2
 Module: trace.obj(F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\trace.cpp)
-1d95:cdd0*     void far Trace_beginTracing()
-1d95:ce2a*     void far Trace_endTracing()
-1d95:ce3c      void far Trace_tprintf( char far *, ... )
+1d96:cdc0*     void far Trace_beginTracing()
+1d96:ce1a*     void far Trace_endTracing()
+1d96:ce2c      void far Trace_tprintf( char far *, ... )
 3bab:1e98+     __iobuf far * far Trace_Stream
 3bab:1e9c      char far Trace_Severity
 3bab:3954      short unsigned far Trace_Debugging
 3bab:3956+     char far * far Trace_LogFile
 Module: c:\watcom19/lib286\plibl.lib(opnew.cpp)
-1d95:cee0      void far * far operator new( int unsigned )
+1d96:ced0      void far * far operator new( int unsigned )
 Module: c:\watcom19/lib286\plibl.lib(opnewp.cpp)
-1d95:cf60      void far * far operator new( int unsigned, void far * )
+1d96:cf50      void far * far operator new( int unsigned, void far * )
 Module: c:\watcom19/lib286/dos\clibl.lib(cstart)
 3bab:0000*     __nullarea
 3bab:1f78*     __ovlflag
@@ -2184,34 +2184,34 @@ F:\DOS\MICROWEB\dev\src\Tags.cpp
                 Tags_DATA1            FAR_CONST      373e:0160 c      0000000c
                 Tags_DATA1            FAR_CONST      373e:0170 c      0000000c
 F:\DOS\MICROWEB\dev\src\DOS\Platform.cpp
-                Platform_TEXT         CODE           0000:70cd        000007d9
+                Platform_TEXT         CODE           0000:70cd        000007dc
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:0cd0        00000000
                 _BSS                  BSS            3df4:0500        0000000e
                 Platform_DATA1        FAR_CONST      377d:0000        00000000
-                Platform_TEXT         CODE           0000:78a6 c      00000001
-                Platform_TEXT         CODE           0000:78a7 c      00000001
-                Platform_TEXT         CODE           0000:78a8 c      00000001
-                Platform_TEXT         CODE           0000:78a9 c      0000000f
-                Platform_TEXT         CODE           0000:78b8 c      00000001
-                Platform_TEXT         CODE           0000:78b9 c      00000003
-                Platform_TEXT         CODE           0000:78bc c      00000009
-                Platform_TEXT         CODE           0000:78c5 c      00000005
-                Platform_TEXT         CODE           0000:78ca c      00000001
-                Platform_TEXT         CODE           0000:78cb c      00000005
-                Platform_TEXT         CODE           0000:78d0 c      00000001
+                Platform_TEXT         CODE           0000:78a9 c      00000001
+                Platform_TEXT         CODE           0000:78aa c      00000001
+                Platform_TEXT         CODE           0000:78ab c      00000001
+                Platform_TEXT         CODE           0000:78ac c      0000000f
+                Platform_TEXT         CODE           0000:78bb c      00000001
+                Platform_TEXT         CODE           0000:78bc c      00000003
+                Platform_TEXT         CODE           0000:78bf c      00000009
+                Platform_TEXT         CODE           0000:78c8 c      00000005
+                Platform_TEXT         CODE           0000:78cd c      00000001
+                Platform_TEXT         CODE           0000:78ce c      00000005
+                Platform_TEXT         CODE           0000:78d3 c      00000001
                 Platform_DATA2        FAR_CONST      3780:0000        000003be
-                Platform_TEXT         CODE           0000:78d1 c      00000010
+                Platform_TEXT         CODE           0000:78d4 c      00000010
                 Platform_DATA1        FAR_CONST      377d:0000 c      00000030
 F:\DOS\MICROWEB\dev\src\Colour.cpp
-                Colour_TEXT           CODE           0000:78e1        00000000
+                Colour_TEXT           CODE           0000:78e4        00000000
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:0cd0        00000514
                 _BSS                  BSS            3df4:050e        00000000
 F:\DOS\MICROWEB\dev\src\VidModes.cpp
-                VidModes_TEXT         CODE           0000:78e1        0000009c
+                VidModes_TEXT         CODE           0000:78e4        0000009c
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:11e4        00000208
@@ -2219,13 +2219,13 @@ F:\DOS\MICROWEB\dev\src\VidModes.cpp
                 VidModes_DATA1        FAR_CONST      37bb:000e        00000000
                 VidModes_DATA2        FAR_CONST      37bb:000e        0000025c
 F:\DOS\MICROWEB\dev\src\Font.cpp
-                Font_TEXT             CODE           0000:797d        00000091
+                Font_TEXT             CODE           0000:7980        00000091
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:13ec        00000000
                 _BSS                  BSS            3df4:050e        00000000
 F:\DOS\MICROWEB\dev\src\Style.cpp
-                Style_TEXT            CODE           0000:7a0e        00000116
+                Style_TEXT            CODE           0000:7a11        00000116
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:13ec        00000000
@@ -2234,9 +2234,9 @@ F:\DOS\MICROWEB\dev\src\Style.cpp
                 XI                    DATA           3dec:000e        00000006
                 XIE                   DATA           3df1:0000        00000000
                 Style_DATA1           FAR_CONST      37e2:0000        00000000
-                Style_TEXT            CODE           0000:7b24 c      0000002f
+                Style_TEXT            CODE           0000:7b27 c      0000002f
 F:\DOS\MICROWEB\dev\src\Interface.cpp
-                Interface_TEXT        CODE           0000:7b53        000023f8
+                Interface_TEXT        CODE           0000:7b56        000023f8
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:13f0        00000000
@@ -2244,41 +2244,41 @@ F:\DOS\MICROWEB\dev\src\Interface.cpp
                 Interface_DATA1       FAR_CONST      37e2:0000        00000000
                 Interface_DATA2       FAR_CONST      37e2:0000        000003dc
                 c_common              BSS            3f95:000c        00000200
-                Interface_TEXT        CODE           0000:9f4b c      00000010
-                Interface_TEXT        CODE           0000:9f5b c      00000060
+                Interface_TEXT        CODE           0000:9f4e c      00000010
+                Interface_TEXT        CODE           0000:9f5e c      00000060
 F:\DOS\MICROWEB\dev\src\DOS\DOSInput.cpp
-                DOSInput_TEXT         CODE           0000:9fbb        00000b03
+                DOSInput_TEXT         CODE           0000:9fbe        00000b03
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:13f0        00000000
                 _BSS                  BSS            3df4:0531        00000000
                 DOSInput_DATA1        FAR_CONST      381f:000c        00000000
-                DOSInput_TEXT         CODE           0000:aabe c      00000001
+                DOSInput_TEXT         CODE           0000:aac1 c      00000001
                 DOSInput_DATA2        FAR_CONST      3823:0004        00000252
                 DOSInput_DATA1        FAR_CONST      381f:000c c      00000038
 F:\DOS\MICROWEB\dev\src\DOS\DOSNet.cpp
-                DOSNet_TEXT           CODE           0000:aabf        00000752
+                DOSNet_TEXT           CODE           0000:aac2        00000752
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:13f0        00000000
                 _BSS                  BSS            3df4:0540        00000001
                 DOSNet_DATA1          FAR_CONST      3848:0006        00000000
-                DOSNet_TEXT           CODE           0000:b211 c      00000014
-                DOSNet_TEXT           CODE           0000:b225 c      00000010
+                DOSNet_TEXT           CODE           0000:b214 c      00000014
+                DOSNet_TEXT           CODE           0000:b228 c      00000010
                 DOSNet_DATA2          FAR_CONST      384d:0002        00000295
                 DOSNet_DATA1          FAR_CONST      3848:0006 c      00000030
                 DOSNet_DATA1          FAR_CONST      3848:0036 c      0000001c
 F:\DOS\MICROWEB\dev\src\Page.cpp
-                Page_TEXT             CODE           0000:b235        00000720
+                Page_TEXT             CODE           0000:b238        00000720
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:13f0        00000070
                 _BSS                  BSS            3df4:0550        00000000
                 Page_DATA1            FAR_CONST      3877:0000        00000000
                 Page_DATA2            FAR_CONST      3877:0000        000003fe
-                Page_TEXT             CODE           0000:b955 c      00000010
+                Page_TEXT             CODE           0000:b958 c      00000010
 F:\DOS\MICROWEB\dev\src\Layout.cpp
-                Layout_TEXT           CODE           0000:b965        00000a00
+                Layout_TEXT           CODE           0000:b968        00000a00
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:1460        00000000
@@ -2286,7 +2286,7 @@ F:\DOS\MICROWEB\dev\src\Layout.cpp
                 Layout_DATA1          FAR_CONST      38b7:0000        00000000
                 Layout_DATA2          FAR_CONST      38b7:0000        0000002d
 F:\DOS\MICROWEB\dev\src\Node.cpp
-                Node_TEXT             CODE           0000:c365        00000aea
+                Node_TEXT             CODE           0000:c368        00000aea
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:1460        00000000
@@ -2295,42 +2295,42 @@ F:\DOS\MICROWEB\dev\src\Node.cpp
                 XI                    DATA           3dec:0014        00000006
                 XIE                   DATA           3df1:0000        00000000
                 Node_DATA1            FAR_CONST      38ba:0000        00000000
-                Node_TEXT             CODE           0000:ce4f c      00000007
-                Node_TEXT             CODE           0000:ce56 c      00000007
-                Node_TEXT             CODE           0000:ce5d c      00000007
-                Node_TEXT             CODE           0000:ce64 c      00000001
-                Node_TEXT             CODE           0000:ce65 c      00000003
-                Node_TEXT             CODE           0000:ce68 c      00000009
-                Node_TEXT             CODE           0000:ce71 c      00000007
-                Node_TEXT             CODE           0000:ce78 c      00000009
-                Node_TEXT             CODE           0000:ce81 c      00000007
-                Node_TEXT             CODE           0000:ce88 c      00000003
+                Node_TEXT             CODE           0000:ce52 c      00000007
+                Node_TEXT             CODE           0000:ce59 c      00000007
+                Node_TEXT             CODE           0000:ce60 c      00000007
+                Node_TEXT             CODE           0000:ce67 c      00000001
+                Node_TEXT             CODE           0000:ce68 c      00000003
+                Node_TEXT             CODE           0000:ce6b c      00000009
+                Node_TEXT             CODE           0000:ce74 c      00000007
+                Node_TEXT             CODE           0000:ce7b c      00000009
+                Node_TEXT             CODE           0000:ce84 c      00000007
                 Node_TEXT             CODE           0000:ce8b c      00000003
                 Node_TEXT             CODE           0000:ce8e c      00000003
                 Node_TEXT             CODE           0000:ce91 c      00000003
                 Node_TEXT             CODE           0000:ce94 c      00000003
                 Node_TEXT             CODE           0000:ce97 c      00000003
                 Node_TEXT             CODE           0000:ce9a c      00000003
-                Node_TEXT             CODE           0000:ce9d c      00000010
-                Node_TEXT             CODE           0000:cead c      00000010
-                Node_TEXT             CODE           0000:cebd c      00000010
-                Node_TEXT             CODE           0000:cecd c      00000010
-                Node_TEXT             CODE           0000:cedd c      00000010
-                Node_TEXT             CODE           0000:ceed c      00000010
-                Node_TEXT             CODE           0000:cefd c      00000010
-                Node_TEXT             CODE           0000:cf0d c      00000010
-                Node_TEXT             CODE           0000:cf1d c      00000010
-                Node_TEXT             CODE           0000:cf2d c      00000010
-                Node_TEXT             CODE           0000:cf3d c      00000010
-                Node_TEXT             CODE           0000:cf4d c      00000010
-                Node_TEXT             CODE           0000:cf5d c      00000010
-                Node_TEXT             CODE           0000:cf6d c      00000010
-                Node_TEXT             CODE           0000:cf7d c      00000010
-                Node_TEXT             CODE           0000:cf8d c      00000010
-                Node_TEXT             CODE           0000:cf9d c      00000010
-                Node_TEXT             CODE           0000:cfad c      00000010
-                Node_TEXT             CODE           0000:cfbd c      00000010
-                Node_TEXT             CODE           0000:cfcd c      0000000f
+                Node_TEXT             CODE           0000:ce9d c      00000003
+                Node_TEXT             CODE           0000:cea0 c      00000010
+                Node_TEXT             CODE           0000:ceb0 c      00000010
+                Node_TEXT             CODE           0000:cec0 c      00000010
+                Node_TEXT             CODE           0000:ced0 c      00000010
+                Node_TEXT             CODE           0000:cee0 c      00000010
+                Node_TEXT             CODE           0000:cef0 c      00000010
+                Node_TEXT             CODE           0000:cf00 c      00000010
+                Node_TEXT             CODE           0000:cf10 c      00000010
+                Node_TEXT             CODE           0000:cf20 c      00000010
+                Node_TEXT             CODE           0000:cf30 c      00000010
+                Node_TEXT             CODE           0000:cf40 c      00000010
+                Node_TEXT             CODE           0000:cf50 c      00000010
+                Node_TEXT             CODE           0000:cf60 c      00000010
+                Node_TEXT             CODE           0000:cf70 c      00000010
+                Node_TEXT             CODE           0000:cf80 c      00000010
+                Node_TEXT             CODE           0000:cf90 c      00000010
+                Node_TEXT             CODE           0000:cfa0 c      00000010
+                Node_TEXT             CODE           0000:cfb0 c      00000010
+                Node_TEXT             CODE           0000:cfc0 c      00000010
+                Node_TEXT             CODE           0000:cfd0 c      0000000f
                 Node_DATA1            FAR_CONST      38ba:0000 c      00000030
                 Node_DATA1            FAR_CONST      38ba:0030 c      00000030
                 Node_DATA1            FAR_CONST      38ba:0060 c      00000030
@@ -2353,181 +2353,181 @@ F:\DOS\MICROWEB\dev\src\Node.cpp
                 Node_DATA1            FAR_CONST      38ba:0390 c      00000030
                 Node_DATA1            FAR_CONST      38ba:03c0 c      00000030
 F:\DOS\MICROWEB\dev\src\Nodes\Text.cpp
-                Text_TEXT             CODE           0000:cfdc        00000826
+                Text_TEXT             CODE           0000:cfdf        00000826
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:1460        00000000
                 _BSS                  BSS            3df4:05b0        00000000
                 Text_DATA1            FAR_CONST      38ba:03f0        00000000
                 Text_DATA2            FAR_CONST      38f9:0000        0000004b
-                Text_TEXT             CODE           0000:d802 c      0000005b
+                Text_TEXT             CODE           0000:d805 c      0000005b
 F:\DOS\MICROWEB\dev\src\Nodes\Table.cpp
-                Table_TEXT            CODE           0000:d85d        00001f53
+                Table_TEXT            CODE           0000:d860        00001f53
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:1460        00000000
                 _BSS                  BSS            3df4:05b0        00000000
                 Table_DATA1           FAR_CONST      38fe:0000        00000000
                 Table_DATA2           FAR_CONST      38fe:0000        000000fe
-                Table_TEXT            CODE           0000:f7b0 c      00000090
-                Table_TEXT            CODE           0000:f840 c      00000061
-                Table_TEXT            CODE           0000:f8a1 c      0000009c
-                Table_TEXT            CODE           0000:f93d c      0000001d
-                Table_TEXT            CODE           0000:f95a c      0000001d
+                Table_TEXT            CODE           0000:f7b3 c      00000090
+                Table_TEXT            CODE           0000:f843 c      00000061
+                Table_TEXT            CODE           0000:f8a4 c      0000009c
+                Table_TEXT            CODE           0000:f940 c      0000001d
+                Table_TEXT            CODE           0000:f95d c      0000001d
 F:\DOS\MICROWEB\dev\src\Nodes\ListItem.cpp
-                ListItem_TEXT         CODE           0000:f977        0000031c
+                ListItem_TEXT         CODE           0000:f97a        0000031c
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:1460        00000000
                 _BSS                  BSS            3df4:05b0        00000000
                 ListItem_DATA1        FAR_CONST      390e:0000        00000000
                 ListItem_DATA2        FAR_CONST      390e:0000        00000002
-                ListItem_TEXT         CODE           0000:fc93 c      0000003f
-                ListItem_TEXT         CODE           0000:fcd2 c      0000003f
+                ListItem_TEXT         CODE           0000:fc96 c      0000003f
+                ListItem_TEXT         CODE           0000:fcd5 c      0000003f
 F:\DOS\MICROWEB\dev\src\Nodes\Section.cpp
-                Section_TEXT          CODE           0000:fd11        00000011
+                Section_TEXT          CODE           0000:fd14        00000011
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:1460        00000000
                 _BSS                  BSS            3df4:05b0        00000000
                 Section_DATA1         FAR_CONST      390f:0000        00000000
-                Section_TEXT          CODE           0000:fd22 c      00000052
+                Section_TEXT          CODE           0000:fd25 c      00000052
 F:\DOS\MICROWEB\dev\src\Nodes\ImgNode.cpp
-                ImgNode_TEXT          CODE           0fd7:0004        00001470
+                ImgNode_TEXT          CODE           0fd7:0007        00001470
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:1460        00000000
                 _BSS                  BSS            3df4:05b0        00000001
                 ImgNode_DATA1         FAR_CONST      390f:0000        00000000
                 ImgNode_DATA2         FAR_CONST      390f:0000        00000034
-                ImgNode_TEXT          CODE           0fd7:1474 c      00000096
+                ImgNode_TEXT          CODE           0fd7:1477 c      00000096
 F:\DOS\MICROWEB\dev\src\Nodes\Block.cpp
-                Block_TEXT            CODE           0fd7:150a        000001dc
+                Block_TEXT            CODE           0fd7:150d        000001dc
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:1460        00000000
                 _BSS                  BSS            3df4:05b1        00000000
                 Block_DATA1           FAR_CONST      3913:0000        00000000
-                Block_TEXT            CODE           0fd7:16e6 c      0000005b
+                Block_TEXT            CODE           0fd7:16e9 c      0000005b
 F:\DOS\MICROWEB\dev\src\Nodes\StyNode.cpp
-                StyNode_TEXT          CODE           0fd7:1741        00000179
+                StyNode_TEXT          CODE           0fd7:1744        00000179
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:1460        00000000
                 _BSS                  BSS            3df4:05b1        00000000
                 StyNode_DATA1         FAR_CONST      3913:0000        00000000
-                StyNode_TEXT          CODE           0fd7:18ba c      00000050
+                StyNode_TEXT          CODE           0fd7:18bd c      00000050
 F:\DOS\MICROWEB\dev\src\Nodes\LinkNode.cpp
-                LinkNode_TEXT         CODE           0fd7:190a        00002692
+                LinkNode_TEXT         CODE           0fd7:190d        00002692
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:1460        00000000
                 _BSS                  BSS            3df4:05c0        00000001
                 LinkNode_DATA1        FAR_CONST      3913:0000        00000000
                 LinkNode_DATA2        FAR_CONST      3913:0000        00000056
-                LinkNode_TEXT         CODE           0fd7:3f9c c      00000010
-                LinkNode_TEXT         CODE           0fd7:3fac c      00000055
+                LinkNode_TEXT         CODE           0fd7:3f9f c      00000010
+                LinkNode_TEXT         CODE           0fd7:3faf c      00000055
 F:\DOS\MICROWEB\dev\src\Nodes\Break.cpp
-                Break_TEXT            CODE           0fd7:4001        00000173
+                Break_TEXT            CODE           0fd7:4004        00000173
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:1460        00000000
                 _BSS                  BSS            3df4:05d0        00000000
                 Break_DATA1           FAR_CONST      3919:0000        00000000
-                Break_TEXT            CODE           0fd7:4174 c      000000be
+                Break_TEXT            CODE           0fd7:4177 c      000000be
 F:\DOS\MICROWEB\dev\src\Render.cpp
-                Render_TEXT           CODE           0fd7:4232        00000e50
+                Render_TEXT           CODE           0fd7:4235        00000e50
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:1460        00000000
                 _BSS                  BSS            3df4:05d0        00000000
                 Render_DATA1          FAR_CONST      3919:0000        00000000
 F:\DOS\MICROWEB\dev\src\Nodes\Button.cpp
-                Button_TEXT           CODE           0fd7:5082        00000795
+                Button_TEXT           CODE           0fd7:5085        00000795
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:1460        00000000
                 _BSS                  BSS            3df4:05d0        00000000
                 Button_DATA1          FAR_CONST      3919:0000        00000000
-                Button_TEXT           CODE           0fd7:5817 c      00000069
+                Button_TEXT           CODE           0fd7:581a c      00000069
 F:\DOS\MICROWEB\dev\src\Nodes\CheckBox.cpp
-                CheckBox_TEXT         CODE           0fd7:5880        0000088d
+                CheckBox_TEXT         CODE           0fd7:5883        0000088d
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:1460        00000000
                 _BSS                  BSS            3df4:05d0        00000000
                 CheckBox_DATA1        FAR_CONST      3919:0000        00000000
-                CheckBox_TEXT         CODE           0fd7:610d c      000000b0
+                CheckBox_TEXT         CODE           0fd7:6110 c      000000b0
 F:\DOS\MICROWEB\dev\src\Nodes\Select.cpp
-                Select_TEXT           CODE           0fd7:61bd        00000ecc
+                Select_TEXT           CODE           0fd7:61c0        00000ecc
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:1460        00000000
                 _BSS                  BSS            3df4:05d0        00000004
                 Select_DATA1          FAR_CONST      3919:0000        00000000
-                Select_TEXT           CODE           0fd7:7089 c      0000005b
-                Select_TEXT           CODE           0fd7:70e4 c      0000006f
+                Select_TEXT           CODE           0fd7:708c c      0000005b
+                Select_TEXT           CODE           0fd7:70e7 c      0000006f
 F:\DOS\MICROWEB\dev\src\Nodes\Field.cpp
-                Field_TEXT            CODE           0fd7:7153        00001212
+                Field_TEXT            CODE           0fd7:7156        00001212
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:1460        00000000
                 _BSS                  BSS            3df4:05e0        00000000
                 Field_DATA1           FAR_CONST      3919:0000        00000000
                 Field_DATA2           FAR_CONST      3919:0000        00000002
-                Field_TEXT            CODE           0fd7:8365 c      00000085
+                Field_TEXT            CODE           0fd7:8368 c      00000085
 F:\DOS\MICROWEB\dev\src\DataPack.cpp
-                DataPack_TEXT         CODE           0fd7:83ea        000005f3
+                DataPack_TEXT         CODE           0fd7:83ed        000005f3
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:1460        00000010
                 _BSS                  BSS            3df4:05e0        00000040
                 DataPack_DATA1        FAR_CONST      391a:0000        00000000
-                DataPack_TEXT         CODE           0fd7:89dd c      0000000a
+                DataPack_TEXT         CODE           0fd7:89e0 c      0000000a
                 DataPack_DATA2        FAR_CONST      391b:0006        00000176
                 DataPack_DATA3        FAR_DATA       3ba3:001e        00000000
                 DataPack_DATA1        FAR_CONST      391a:0000 c      00000016
                 DataPack_DATA3        FAR_DATA       3ba3:001e c      00000016
 F:\DOS\MICROWEB\dev\src\Nodes\Form.cpp
-                Form_TEXT             CODE           0fd7:89e7        000020cb
+                Form_TEXT             CODE           0fd7:89ea        000020cb
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0000        00000000
                 _DATA                 DATA           3c37:1470        00000000
                 _BSS                  BSS            3df4:0620        00000211
                 Form_DATA1            FAR_CONST      3933:0000        00000000
                 Form_DATA2            FAR_CONST      3933:0000        00000074
-                Form_TEXT             CODE           0fd7:aab2 c      0000005b
-                Form_TEXT             CODE           0fd7:ab0d c      0000002f
+                Form_TEXT             CODE           0fd7:aab5 c      0000005b
+                Form_TEXT             CODE           0fd7:ab10 c      0000002f
                 CONST2                DATA           3bea:0000 c      00000011
 F:\DOS\MICROWEB\dev\src\Nodes\Status.cpp
-                Status_TEXT           CODE           0fd7:ab3c        000001bb
+                Status_TEXT           CODE           0fd7:ab3f        000001bb
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0011        00000000
                 _DATA                 DATA           3c37:1470        00000000
                 _BSS                  BSS            3df4:0840        00000000
                 Status_DATA1          FAR_CONST      393b:0000        00000000
-                Status_TEXT           CODE           0fd7:acf7 c      00000014
-                Status_TEXT           CODE           0fd7:ad0b c      00000055
+                Status_TEXT           CODE           0fd7:acfa c      00000014
+                Status_TEXT           CODE           0fd7:ad0e c      00000055
                 Status_DATA2          FAR_DATA       3ba3:0034        00000000
                 Status_DATA1          FAR_CONST      393b:0000 c      00000016
                 Status_DATA2          FAR_DATA       3ba3:0034 c      00000024
 F:\DOS\MICROWEB\dev\src\Nodes\Scroll.cpp
-                Scroll_TEXT           CODE           0fd7:ad60        0000033f
+                Scroll_TEXT           CODE           0fd7:ad63        0000033f
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0011        00000000
                 _DATA                 DATA           3c37:1470        00000000
                 _BSS                  BSS            3df4:0840        00000000
                 Scroll_DATA1          FAR_CONST      393b:0020        00000000
-                Scroll_TEXT           CODE           0fd7:b09f c      00000069
+                Scroll_TEXT           CODE           0fd7:b0a2 c      00000069
 F:\DOS\MICROWEB\dev\src\HTTP.cpp
-                HTTP_TEXT             CODE           0fd7:b108        00000daf
+                HTTP_TEXT             CODE           0fd7:b10b        00000daf
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0011        00000000
                 _DATA                 DATA           3c37:1470        00000000
                 _BSS                  BSS            3df4:0840        00000000
                 HTTP_DATA1            FAR_CONST      393d:0000        000002fd
 F:\DOS\MICROWEB\dev\src\Image\Decoder.cpp
-                Decoder_TEXT          CODE           0fd7:beb7        0000043a
+                Decoder_TEXT          CODE           0fd7:beba        0000043a
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0020        00000110
                 _DATA                 DATA           3c37:1470        00000000
@@ -2535,7 +2535,7 @@ F:\DOS\MICROWEB\dev\src\Image\Decoder.cpp
                 Decoder_DATA1         FAR_CONST      396d:0000        00000000
                 Decoder_DATA2         FAR_CONST      396d:0000        0000005c
 F:\DOS\MICROWEB\dev\src\Image\Gif.cpp
-                Gif_TEXT              CODE           0fd7:c2f1        000018fe
+                Gif_TEXT              CODE           0fd7:c2f4        000018fe
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0130        00000000
                 _DATA                 DATA           3c37:1470        00000000
@@ -2545,17 +2545,17 @@ F:\DOS\MICROWEB\dev\src\Image\Gif.cpp
                 Gif_DATA1             FAR_CONST      3973:0000 c      00000008
                 Gif_DATA1             FAR_CONST      3973:0010 c      00000008
 F:\DOS\MICROWEB\dev\src\Image\Jpeg.cpp
-                Jpeg_TEXT             CODE           1d95:000f        00003221
+                Jpeg_TEXT             CODE           1d96:0002        00003221
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0130        00000080
                 _DATA                 DATA           3c37:1470        00000000
                 _BSS                  BSS            3df4:0850        00000000
                 Jpeg_DATA1            FAR_CONST      3991:0000        00000000
                 Jpeg_DATA2            FAR_CONST      3991:0008        000000fa
-                Jpeg_TEXT             CODE           1d95:3230 c      0000000e
+                Jpeg_TEXT             CODE           1d96:3223 c      0000000e
                 Jpeg_DATA1            FAR_CONST      3991:0000 c      00000008
 F:\DOS\MICROWEB\dev\src\Image\Png.cpp
-                Png_TEXT              CODE           1d95:323e        000015d8
+                Png_TEXT              CODE           1d96:3231        000015d8
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:01b0        00000000
                 _DATA                 DATA           3c37:1470        00000008
@@ -2564,13 +2564,13 @@ F:\DOS\MICROWEB\dev\src\Image\Png.cpp
                 Png_DATA2             FAR_CONST      39a2:0008        00000091
                 Png_DATA1             FAR_CONST      39a2:0000 c      00000008
 F:\DOS\MICROWEB\dev\lib\inflate\inflate.c
-                inflate_TEXT          CODE           1d95:4816        00000664
+                inflate_TEXT          CODE           1d96:4809        00000664
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:01b0        000000c4
                 _DATA                 DATA           3c37:1478        00000001
                 _BSS                  BSS            3df4:0850        000001c3
 F:\DOS\MICROWEB\dev\src\Memory\MemBlock.cpp
-                MemBlock_TEXT         CODE           1d95:4e7a        00000b56
+                MemBlock_TEXT         CODE           1d96:4e6d        00000b56
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0274        00000000
                 _DATA                 DATA           3c37:1480        00000000
@@ -2581,7 +2581,7 @@ F:\DOS\MICROWEB\dev\src\Memory\MemBlock.cpp
                 MemBlock_DATA1        FAR_CONST      39ac:0000        00000000
                 MemBlock_DATA2        FAR_CONST      39ac:0000        00000447
 F:\DOS\MICROWEB\dev\src\Memory\Memory.cpp
-                Memory_TEXT           CODE           1d95:59d0        0000035c
+                Memory_TEXT           CODE           1d96:59c3        0000035c
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0274        00000000
                 _DATA                 DATA           3c37:1480        00000000
@@ -2591,102 +2591,102 @@ F:\DOS\MICROWEB\dev\src\Memory\Memory.cpp
                 XIE                   DATA           3df1:0000        00000000
                 Memory_DATA1          FAR_CONST      39f1:0000        0000000a
                 Memory_DATA2          FAR_DATA       3ba3:0058        0000000e
-                Memory_TEXT           CODE           1d95:5d2c c      00000015
+                Memory_TEXT           CODE           1d96:5d1f c      00000015
                 Memory_DATA3          FAR_CONST      39f5:0006        00000204
-                Memory_TEXT           CODE           1d95:5d41 c      00000050
-                Memory_TEXT           CODE           1d95:5d91 c      00000063
-                Memory_TEXT           CODE           1d95:5df4 c      000002f1
+                Memory_TEXT           CODE           1d96:5d34 c      00000050
+                Memory_TEXT           CODE           1d96:5d84 c      00000063
+                Memory_TEXT           CODE           1d96:5de7 c      000002f1
                 Memory_DATA1          FAR_CONST      39f1:0010 c      00000008
                 Memory_DATA1          FAR_CONST      39f1:0020 c      00000008
-                Memory_TEXT           CODE           1d95:60e5 c      00000010
+                Memory_TEXT           CODE           1d96:60d8 c      00000010
                 Memory_DATA1          FAR_CONST      39f1:0030 c      00000016
                 Memory_DATA2          FAR_DATA       3ba3:0066 c      00000017
 F:\DOS\MICROWEB\dev\src\DOS\EMS.cpp
-                EMS_TEXT              CODE           1d95:60f5        00000366
+                EMS_TEXT              CODE           1d96:60e8        00000366
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0274        00000000
                 _DATA                 DATA           3c37:1480        00000000
                 _BSS                  BSS            3df4:0a81        00000000
                 EMS_DATA1             FAR_CONST      39f5:020a        00000103
 F:\DOS\MICROWEB\dev\src\DOS\XMS.cpp
-                XMS_TEXT              CODE           1d95:645b        000003bc
+                XMS_TEXT              CODE           1d96:644e        000003bc
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0274        00000000
                 _DATA                 DATA           3c37:1480        00000000
                 _BSS                  BSS            3df4:0a82        00000014
                 XMS_DATA1             FAR_CONST      39f5:030d        000000ce
 F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\packet.cpp
-                packet_TEXT           CODE           1d95:6820        000004f9
+                packet_TEXT           CODE           1d96:6810        000004f9
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0274        00000000
                 _DATA                 DATA           3c37:1480        00000004
                 _BSS                  BSS            3df4:0aa0        00000106
                 packet_DATA1          FAR_CONST      39f5:03db        00000056
 F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\arp.cpp
-                arp_TEXT              CODE           1d95:6d20        00000778
+                arp_TEXT              CODE           1d96:6d10        00000778
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0274        00000000
                 _DATA                 DATA           3c37:1490        00000012
                 _BSS                  BSS            3df4:0bb0        000000f0
                 arp_DATA1             FAR_CONST      39f5:0431        00000076
 F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\eth.cpp
-                eth_TEXT              CODE           1d95:74a0        00000000
+                eth_TEXT              CODE           1d96:7490        00000000
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0280        00000006
                 _DATA                 DATA           3c37:14a2        00000002
                 _BSS                  BSS            3df4:0ca0        00000006
 F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\ip.cpp
-                ip_TEXT               CODE           1d95:74a0        00000a5d
+                ip_TEXT               CODE           1d96:7490        00000a5d
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0290        00000004
                 _DATA                 DATA           3c37:14b0        0000004a
                 _BSS                  BSS            3df4:0cb0        000002f4
                 ip_DATA1              FAR_CONST      39f5:04a7        00000044
 F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\tcp.cpp
-                tcp_TEXT              CODE           1d95:7f00        000027a9
+                tcp_TEXT              CODE           1d96:7ef0        000027a9
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0294        00000000
                 _DATA                 DATA           3c37:14fa        0000003c
                 _BSS                  BSS            3df4:0fb0        00000052
                 tcp_DATA1             FAR_CONST      39f5:04eb        00000b8e
 F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\tcpsockm.cpp
-                tcpsockm_TEXT         CODE           1d95:a6b0        00000454
+                tcpsockm_TEXT         CODE           1d96:a6a0        00000454
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0294        00000000
                 _DATA                 DATA           3c37:1536        00000000
                 _BSS                  BSS            3df4:1002        0000001a
                 tcpsockm_DATA1        FAR_CONST      39f5:1079        000001b0
 F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\udp.cpp
-                udp_TEXT              CODE           1d95:ab10        0000036f
+                udp_TEXT              CODE           1d96:ab00        0000036f
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:0294        00000000
                 _DATA                 DATA           3c37:1536        00000000
                 _BSS                  BSS            3df4:1020        0000001c
                 udp_DATA1             FAR_CONST      39f5:1229        0000004b
 F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\utils.cpp
-                utils_TEXT            CODE           1d95:ae80        00001154
+                utils_TEXT            CODE           1d96:ae70        00001154
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:02a0        00000101
                 _DATA                 DATA           3c37:1536        00000001
                 _BSS                  BSS            3df4:1040        0000012c
                 utils_DATA1           FAR_CONST      39f5:1274        0000031a
 F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\dns.cpp
-                dns_TEXT              CODE           1d95:bfe0        00000b32
+                dns_TEXT              CODE           1d96:bfd0        00000b32
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:03a1        00000000
                 _DATA                 DATA           3c37:1540        00000098
                 _BSS                  BSS            3df4:1170        00000320
                 dns_DATA1             FAR_CONST      39f5:158e        00000074
 F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\timer.cpp
-                timer_TEXT            CODE           1d95:cb20        0000016a
+                timer_TEXT            CODE           1d96:cb10        0000016a
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:03a1        00000000
                 _DATA                 DATA           3c37:15d8        00000000
                 _BSS                  BSS            3df4:1490        00000034
-IPASM           ipasm_TEXT            CODE           1d95:cc8a        0000013b
+IPASM           ipasm_TEXT            CODE           1d96:cc7a        0000013b
                 _DATA                 DATA           3c37:15d8        00000000
 F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\trace.cpp
-                trace_TEXT            CODE           1d95:cdd0        0000010b
+                trace_TEXT            CODE           1d96:cdc0        0000010b
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:03a1        00000000
                 _DATA                 DATA           3c37:15d8        00000005
@@ -2768,13 +2768,13 @@ F:\DOS\MICROWEB\dev\src\DOS\SurfVESA.cpp
                 SurfVESA_DATA1        FAR_CONST      3b95:000c        00000000
                 SurfVESA_DATA2        FAR_CONST      3b98:000c        0000006c
                 SurfVESA_DATA1        FAR_CONST      3b95:000c c      00000030
-opnew.cpp       opnew_TEXT            CODE           1d95:cee0        0000007a
+opnew.cpp       opnew_TEXT            CODE           1d96:ced0        0000007a
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:03c0        00000000
                 _DATA                 DATA           3c37:16b8        00000000
                 _BSS                  BSS            3df4:1710        00000000
                 opnew_DATA1           FAR_CONST      3ba0:0000        00000000
-opnewp.cpp      opnewp_TEXT           CODE           1d95:cf60        00000005
+opnewp.cpp      opnewp_TEXT           CODE           1d96:cf50        00000005
                 CONST                 DATA           3bad:0002        00000000
                 CONST2                DATA           3bea:03c0        00000000
                 _DATA                 DATA           3c37:16b8        00000000
@@ -3602,4 +3602,4 @@ c:\watcom19/lib286/dos\wovl.lib
 Stack size:  0800 (2048.)
 Memory size:  00040362 (263010.)
 Entry point address: 2a8c:82e5
-Link time: 00:00.94
+Link time: 00:00.47

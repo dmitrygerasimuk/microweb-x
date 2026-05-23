@@ -5,7 +5,9 @@
 #include "../Layout.h"
 #include "../Draw/Surface.h"
 #include "../App.h"
+#ifndef HP95LX
 #include "../Image/Decoder.h"
+#endif
 #include "../DataPack.h"
 #include "../HTTP.h"
 #include "Text.h"
@@ -74,6 +76,7 @@ void ImageNode::Draw(DrawContext& context, Node* node)
 	{
 		context.surface->BlitImage(context, &data->image, node->anchor.x, node->anchor.y);
 	}
+#ifndef HP95LX
 	else if (data->state == ImageNode::DownloadingContent && ImageDecoder::Get()->GetLinesDecoded() > 0)
 	{
 		context.surface->HLine(context, node->anchor.x, node->anchor.y, node->size.x, outlineColour);
@@ -85,6 +88,7 @@ void ImageNode::Draw(DrawContext& context, Node* node)
 		croppedContext.Restrict(node->anchor.x, node->anchor.y, node->anchor.x + node->size.x, node->anchor.y + ImageDecoder::Get()->GetLinesDecoded());
 		croppedContext.surface->BlitImage(croppedContext, &data->image, node->anchor.x, node->anchor.y);
 	}
+#endif
 	else
 	{
 		Image* image = data->state == ImageNode::ErrorDownloading ? Assets.brokenImageIcon : Assets.imageIcon;
@@ -260,6 +264,10 @@ void ImageNode::ImageLoadError(Node* node)
 
 bool ImageNode::ParseContent(Node* node, char* buffer, size_t count)
 {
+#ifdef HP95LX
+	ImageLoadError(node);
+	return false;
+#else
 	ImageNode::Data* data = static_cast<ImageNode::Data*>(node);
 
 	if (data->state == ImageNode::DeterminingFormat)
@@ -335,4 +343,5 @@ bool ImageNode::ParseContent(Node* node, char* buffer, size_t count)
 	}
 
 	return decoder->GetState() == ImageDecoder::Decoding;
+#endif
 }

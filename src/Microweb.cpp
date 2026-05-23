@@ -23,6 +23,19 @@ int main(int argc, char* argv[])
 {
 	MemoryDebugLogEnableFromArgs(argc, argv);
 	MemoryDebugLog("BOOT main begin argc=%d", argc);
+
+#ifdef HP95LX
+	MemoryDebugLog("BOOT app alloc begin");
+	App* app = new App();
+	if (!app)
+	{
+		MemoryDebugLog("BOOT app alloc failed");
+		Platform::FatalError("Error allocating memory for application");
+		return 0;
+	}
+	MemoryDebugLog("BOOT app alloc done");
+#endif
+
 	MemoryDebugLog("BOOT platform init begin");
 	if (!Platform::Init(argc, argv))
 	{
@@ -31,6 +44,7 @@ int main(int argc, char* argv[])
 	}
 	MemoryDebugLog("BOOT platform init done");
 
+#ifndef HP95LX
 	App* app = new App();
 
 	if (!app)
@@ -39,6 +53,7 @@ int main(int argc, char* argv[])
 		Platform::FatalError("Error allocating memory for application");
 		return 0;
 	}
+#endif
 
 	MemoryDebugLog("BOOT app run begin");
 	app->Run(argc, argv);

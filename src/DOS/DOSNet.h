@@ -20,7 +20,7 @@
 #include "../URL.h"
 
 #ifdef HP95LX
-#define TCP_RECV_BUFFER_SIZE  (8192)
+#define TCP_RECV_BUFFER_SIZE  (4096)
 #define MAX_CONCURRENT_HTTP_REQUESTS 1
 #else
 #define TCP_RECV_BUFFER_SIZE  (16384)

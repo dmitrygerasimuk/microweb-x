@@ -23,11 +23,13 @@
 #include "../Interface.h"
 #include "../DataPack.h"
 #include "../Draw/Surf1bpp.h"
+#ifndef HP95LX
 #include "../Draw/Surf2bpp.h"
 #include "../Draw/Surf4bpp.h"
 #include "../Draw/Surf8bpp.h"
 #include "Surf1512.h"
 #include "SurfVESA.h"
+#endif
 #include "../VidModes.h"
 
 BIOSVideoDriver::BIOSVideoDriver()
@@ -107,6 +109,7 @@ void BIOSVideoDriver::Init(VideoModeInfo* inVideoModeInfo)
 		colourScheme = monochromeColourScheme;
 		paletteLUT = nullptr;
 		break;
+#ifndef HP95LX
 	case DrawSurface::Format_2BPP:
 		drawSurface = new DrawSurface_2BPP(screenWidth, screenHeight);
 		screenPitch = screenWidth / 4;
@@ -146,6 +149,7 @@ void BIOSVideoDriver::Init(VideoModeInfo* inVideoModeInfo)
 		colourScheme = egaColourScheme;
 		paletteLUT = egaPaletteLUT;
 		break;
+#endif
 
 	default:
 		Platform::FatalError("Unsupported video format");

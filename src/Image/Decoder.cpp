@@ -2,8 +2,10 @@
 #include <memory.h>
 #include <string.h>
 #include "Gif.h"
+#ifndef HP95LX
 #include "Jpeg.h"
 #include "Png.h"
+#endif
 #include "Decoder.h"
 #include "../Platform.h"
 #include "../VidModes.h"
@@ -17,8 +19,10 @@
 typedef union 
 {
 	char gif[sizeof(GifDecoder)];
+#ifndef HP95LX
 	char png[sizeof(PngDecoder)];
 	char jpeg[sizeof(JpegDecoder)];
+#endif
 	char buffer[1];
 } ImageDecoderUnion;
 
@@ -83,12 +87,16 @@ ImageDecoder* ImageDecoder::Create(DecoderType type)
 {
     switch (type)
     {
+#ifndef HP95LX
     case ImageDecoder::Jpeg:
         return new (imageDecoderUnion->buffer) JpegDecoder();
+#endif
     case ImageDecoder::Gif:
         return new (imageDecoderUnion->buffer) GifDecoder();
+#ifndef HP95LX
     case ImageDecoder::Png:
         return new (imageDecoderUnion->buffer) PngDecoder();
+#endif
     default:
         return nullptr;
     }
@@ -102,11 +110,19 @@ ImageDecoder* ImageDecoder::CreateFromMIME(const char* type)
     }
     if (!stricmp(type, "image/png"))
     {
+#ifdef HP95LX
+        return nullptr;
+#else
         return Create(ImageDecoder::Png);
+#endif
     }
     if (!stricmp(type, "image/jpeg"))
     {
+#ifdef HP95LX
+        return nullptr;
+#else
         return Create(ImageDecoder::Jpeg);
+#endif
     }
     return nullptr;
 }
@@ -126,11 +142,19 @@ ImageDecoder* ImageDecoder::CreateFromExtension(const char* path)
             }
             if (!stricmp(extension, "png"))
             {
+#ifdef HP95LX
+                return nullptr;
+#else
                 return Create(ImageDecoder::Png);
+#endif
             }
             if (!stricmp(extension, "jpeg") || !stricmp(extension, "jpg"))
             {
+#ifdef HP95LX
+                return nullptr;
+#else
                 return Create(ImageDecoder::Jpeg);
+#endif
             }
 
             return nullptr;

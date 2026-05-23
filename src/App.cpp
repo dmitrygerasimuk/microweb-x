@@ -20,7 +20,9 @@
 #include "App.h"
 #include "Platform.h"
 #include "HTTP.h"
+#ifndef HP95LX
 #include "Image/Decoder.h"
+#endif
 #include "Memory/Memory.h"
 #include "Memory/MemoryLog.h"
 
@@ -249,7 +251,11 @@ void App::Run(int argc, char* argv[])
 {
 	running = true;
 	char* targetURL = nullptr;
+#ifdef HP95LX
+	config.loadImages = false;
+#else
 	config.loadImages = true;
+#endif
 	config.dumpPage = false;
 	config.useSwap = false;
 	config.useEMS = true;
@@ -365,12 +371,14 @@ void App::Run(int argc, char* argv[])
 	MemoryDebugLog("BOOT memblock init begin");
 	MemoryManager::pageBlockAllocator.Init();
 	MemoryDebugLog("BOOT memblock init done");
+#ifndef HP95LX
 	if (config.loadImages)
 	{
 		MemoryDebugLog("BOOT image decoder allocate begin");
 		ImageDecoder::Allocate();
 		MemoryDebugLog("BOOT image decoder allocate done");
 	}
+#endif
 	MemoryDebugLog("BOOT style pool init begin");
 	StylePool::Get().Init();
 	MemoryDebugLog("BOOT style pool init done");

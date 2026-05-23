@@ -15,7 +15,9 @@
 #include <i86.h>
 #include <stdarg.h>
 #include "../Platform.h"
+#ifndef HP95LX
 #include "Hercules.h"
+#endif
 #include "../VidModes.h"
 #include "BIOSVid.h"
 #include "DOSInput.h"
@@ -149,7 +151,7 @@ unsigned int GetAmstradROSVersion(void);
     value [bx]                                          \
     modify [ax bx];
 
-static const int HP95LX = 13;
+static const int HP95LXMode = 13;
 static const int Hercules = 10;
 static const int CGA = 0;
 static const int CGAPalmtop = 1;
@@ -169,7 +171,7 @@ static int AutoDetectVideoMode()
 	{
 		if (outreg.x.cx == 0x0101)
 		{
-			return HP95LX;
+			return HP95LXMode;
 		}
 		else if (outreg.x.cx == 0x0102)
 		{
@@ -241,18 +243,13 @@ static bool HasCommandLineArg(int argc, char* argv[], const char* arg)
 	}
 	return false;
 }
-bool Platform::Init(int argc, char* argv[])
+
+static void InitDOSNetwork(int argc, char* argv[])
 {
-	MemoryDebugLog("BOOT dos platform init begin");
-	if (!platformExitCleanupRegistered)
-	{
-		atexit(PlatformExitCleanup);
-		platformExitCleanupRegistered = true;
-	}
 	if (HasCommandLineArg(argc, argv, "-nonet"))
 	{
 		MemoryDebugLog("BOOT net skipped by -nonet");
-		network = new NetworkDriver();
+		Platform::network = new NetworkDriver();
 	}
 	else
 	{
@@ -263,20 +260,41 @@ bool Platform::Init(int argc, char* argv[])
 			MemoryDebugLog("BOOT net legacy pump enabled");
 			dosNetwork->SetLegacyPump(true);
 		}
+#ifdef HP95LX
+		if (dosNetwork)
+		{
+			MemoryDebugLog("BOOT hp95lx conservative dns enabled");
+			dosNetwork->SetConservativeDns(true);
+		}
+#else
 		if (dosNetwork && (HasCommandLineArg(argc, argv, "-dnssafe") || HasCommandLineArg(argc, argv, "-dnsconservative")))
 		{
 			MemoryDebugLog("BOOT net conservative dns enabled");
 			dosNetwork->SetConservativeDns(true);
 		}
-		network = dosNetwork;
-		if (network)
+#endif
+		Platform::network = dosNetwork;
+		if (Platform::network)
 		{
 			MemoryDebugLog("BOOT net init begin");
-			network->Init();
-			MemoryDebugLog("BOOT net init done connected=%d", network->IsConnected());
+			Platform::network->Init();
+			MemoryDebugLog("BOOT net init done connected=%d", Platform::network->IsConnected());
 		}
-		else FatalError("Could not create network driver");
+		else Platform::FatalError("Could not create network driver");
 	}
+}
+
+bool Platform::Init(int argc, char* argv[])
+{
+	MemoryDebugLog("BOOT dos platform init begin");
+	if (!platformExitCleanupRegistered)
+	{
+		atexit(PlatformExitCleanup);
+		platformExitCleanupRegistered = true;
+	}
+#ifndef HP95LX
+	InitDOSNetwork(argc, argv);
+#endif
 
 	VideoModeInfo* videoMode = nullptr;
 
@@ -296,11 +314,16 @@ bool Platform::Init(int argc, char* argv[])
 
 	if (!videoMode)
 	{
+#ifdef HP95LX
+		videoMode = &VideoModeList[HP95LXMode];
+		MemoryDebugLog("BOOT hp95lx forced video mode");
+#else
 		MemoryDebugLog("BOOT video picker begin");
 		int suggestedMode = AutoDetectVideoMode();
 		MemoryDebugLog("BOOT video autodetect suggested=%d", suggestedMode);
 		videoMode = ShowVideoModePicker(suggestedMode);
 		MemoryDebugLog("BOOT video picker done mode=%p", videoMode);
+#endif
 	}
 
 	if (!videoMode)
@@ -309,17 +332,19 @@ bool Platform::Init(int argc, char* argv[])
 		return false;
 	}
 
-	if (videoMode == &VideoModeList[HP95LX] || videoMode == &VideoModeList[CGAPalmtop])
+	if (videoMode == &VideoModeList[HP95LXMode] || videoMode == &VideoModeList[CGAPalmtop])
 	{
 		App::config.invertScreen = true;
 	}
 
 	MemoryDebugLog("BOOT video driver alloc begin bios=%u", (unsigned)videoMode->biosVideoMode);
+#ifndef HP95LX
 	if (videoMode->biosVideoMode == HERCULES_MODE)
 	{
 		video = new HerculesDriver();
 	}
 	else
+#endif
 	{
 		video = new BIOSVideoDriver();
 	}
@@ -349,6 +374,10 @@ bool Platform::Init(int argc, char* argv[])
 		MemoryDebugLog("BOOT input init done");
 	}
 	else FatalError("Could not create input driver");
+
+#ifdef HP95LX
+	InitDOSNetwork(argc, argv);
+#endif
 
 	MemoryDebugLog("BOOT dos platform init done");
 	return true;
