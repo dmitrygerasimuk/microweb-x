@@ -133,7 +133,7 @@ void AppInterface::Update()
 
 	int clickX, clickY;
 
-	if (allowContextMenu && (buttons & 2) && !(oldButtons & 2))
+	if (allowContextMenu && (buttons & 2) && !(oldButtons & 2) && mouseY >= titleNode->anchor.y + titleNode->size.y)
 	{
 		bool pageArea = mouseX >= windowRect.x && mouseY >= windowRect.y && mouseX < windowRect.x + windowRect.width && mouseY < windowRect.y + windowRect.height;
 		hoverNode = PickNode(mouseX, mouseY);
@@ -513,6 +513,11 @@ void AppInterface::OpenContextMenu(int mouseX, int mouseY, Node* node, bool page
 	{
 		contextMenuRect.y = 0;
 	}
+	int minMenuY = titleNode->anchor.y + titleNode->size.y;
+	if (contextMenuRect.y < minMenuY)
+	{
+		contextMenuRect.y = minMenuY;
+	}
 
 	MemoryDebugLog("CTX menu open x=%d y=%d node=%p context=%s", mouseX, mouseY, node, contextMenuText);
 	SetStatusMessage(contextMenuText, StatusBarNode::GeneralStatus);
@@ -529,8 +534,10 @@ void AppInterface::OpenContextMenuForKeyboard()
 	if (node)
 	{
 		pageArea = !IsInterfaceNode(node);
-		x = node->anchor.x + 2;
-		y = node->anchor.y + 2;
+		Rect nodeRect;
+		node->CalculateEncapsulatingRect(nodeRect);
+		x = nodeRect.x + 2;
+		y = nodeRect.y + nodeRect.height + 1;
 		if (pageArea)
 		{
 			x += windowRect.x - scrollPositionX;
