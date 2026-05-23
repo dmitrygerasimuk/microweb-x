@@ -567,13 +567,101 @@ void AppInterface::CloseContextMenu(bool redraw)
 
 void AppInterface::RedrawAfterContextMenu()
 {
-	MemoryDebugLog("CTX redraw screen");
-	DrawContext context(Platform::video->drawSurface, 0, 0, Platform::video->screenWidth, Platform::video->screenHeight);
-	Platform::input->HideMouse();
-	context.surface->FillRect(context, 0, 0, Platform::video->screenWidth, Platform::video->screenHeight, app.page.colourScheme.pageColour);
-	Platform::input->ShowMouse();
+	int menuLeft = contextMenuRect.x;
+	int menuTop = contextMenuRect.y;
+	int menuRight = contextMenuRect.x + contextMenuRect.width;
+	int menuBottom = contextMenuRect.y + contextMenuRect.height;
+	if (menuRight <= menuLeft || menuBottom <= menuTop)
+	{
+		return;
+	}
 
-	app.pageRenderer.RefreshAll();
+	if (menuLeft < 0)
+	{
+		menuLeft = 0;
+	}
+	if (menuTop < 0)
+	{
+		menuTop = 0;
+	}
+	if (menuRight > Platform::video->screenWidth)
+	{
+		menuRight = Platform::video->screenWidth;
+	}
+	if (menuBottom > Platform::video->screenHeight)
+	{
+		menuBottom = Platform::video->screenHeight;
+	}
+	if (menuRight <= menuLeft || menuBottom <= menuTop)
+	{
+		return;
+	}
+
+	int pageLeft = menuLeft;
+	int pageTop = menuTop;
+	int pageRight = menuRight;
+	int pageBottom = menuBottom;
+	if (pageLeft < windowRect.x)
+	{
+		pageLeft = windowRect.x;
+	}
+	if (pageTop < windowRect.y)
+	{
+		pageTop = windowRect.y;
+	}
+	if (pageRight > windowRect.x + windowRect.width)
+	{
+		pageRight = windowRect.x + windowRect.width;
+	}
+	if (pageBottom > windowRect.y + windowRect.height)
+	{
+		pageBottom = windowRect.y + windowRect.height;
+	}
+
+	bool hasPageArea = pageRight > pageLeft && pageBottom > pageTop;
+	MemoryDebugLog("CTX redraw rect x=%d y=%d w=%d h=%d page=%d",
+		menuLeft, menuTop, menuRight - menuLeft, menuBottom - menuTop, hasPageArea);
+
+	if (hasPageArea)
+	{
+		app.pageRenderer.MarkScreenRegionDirty(pageLeft, pageTop, pageRight, pageBottom);
+	}
+
+	if (!hasPageArea)
+	{
+		RedrawContextMenuInterfaceArea(menuLeft, menuTop, menuRight, menuBottom);
+		return;
+	}
+
+	if (menuTop < pageTop)
+	{
+		RedrawContextMenuInterfaceArea(menuLeft, menuTop, menuRight, pageTop);
+	}
+	if (pageBottom < menuBottom)
+	{
+		RedrawContextMenuInterfaceArea(menuLeft, pageBottom, menuRight, menuBottom);
+	}
+	if (menuLeft < pageLeft)
+	{
+		RedrawContextMenuInterfaceArea(menuLeft, pageTop, pageLeft, pageBottom);
+	}
+	if (pageRight < menuRight)
+	{
+		RedrawContextMenuInterfaceArea(pageRight, pageTop, menuRight, pageBottom);
+	}
+}
+
+void AppInterface::RedrawContextMenuInterfaceArea(int left, int top, int right, int bottom)
+{
+	if (right <= left || bottom <= top)
+	{
+		return;
+	}
+
+	DrawContext context(Platform::video->drawSurface, left, top, right, bottom);
+	Platform::input->HideMouse();
+	context.surface->FillRect(context, left, top, right - left, bottom - top, Platform::video->colourScheme.pageColour);
+	Platform::input->ShowMouse();
 	DrawInterfaceNodes(context, false);
 }
 

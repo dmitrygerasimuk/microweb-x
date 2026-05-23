@@ -83,6 +83,7 @@ private:
 	void CloseContextMenu(bool redraw);
 	void DrawContextMenu();
 	void RedrawAfterContextMenu();
+	void RedrawContextMenuInterfaceArea(int left, int top, int right, int bottom);
 	void UpdateContextMenu(int mouseX, int mouseY, int buttons);
 	bool HandleContextMenuKey(InputButtonCode keyPress);
 	int PickContextMenuAction(int mouseX, int mouseY);
