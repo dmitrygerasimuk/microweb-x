@@ -209,6 +209,7 @@ App::App()
 {
 	app = this;
 	requestedNewPage = false;
+	requestedDownload = false;
 	bulkTransferActive = false;
 	loadTaskTargetNode = nullptr;
 	running = false;
@@ -440,6 +441,18 @@ void App::Run(int argc, char* argv[])
 				{
 					ui.SetStatusMessage("Downloading content...", StatusBarNode::GeneralStatus);
 				}
+				else if (requestedDownload)
+				{
+					if (pageLoadTask.type == LoadTask::RemoteFile && pageLoadTask.request)
+					{
+						ShowRequestedDownloadDialogPage();
+					}
+					else
+					{
+						ShowErrorPage("Download is only available for remote URLs");
+					}
+					requestedDownload = false;
+				}
 				else
 				{
 					ResetPage();
@@ -585,16 +598,25 @@ void App::Run(int argc, char* argv[])
 							ShowErrorPage("No network interface available");
 						}
 						requestedNewPage = false;
+						requestedDownload = false;
 					}
 					else if (pageLoadTask.request->GetStatus() == HTTPRequest::Error)
 					{
 						ShowErrorPage(pageLoadTask.request->GetStatusString());
 						requestedNewPage = false;
+						requestedDownload = false;
 					}
 					else if (pageLoadTask.request->GetStatus() == HTTPRequest::UnsupportedHTTPS)
 					{
 						ShowNoHTTPSPage();
 						requestedNewPage = false;
+						requestedDownload = false;
+					}
+					else if (requestedDownload && pageLoadTask.request->GetStatus() == HTTPRequest::Finished)
+					{
+						ShowRequestedDownloadDialogPage();
+						requestedNewPage = false;
+						requestedDownload = false;
 					}
 				}
 				else if (pageLoadTask.type == LoadTask::LocalFile)
@@ -602,6 +624,7 @@ void App::Run(int argc, char* argv[])
 					ui.UpdateAddressBar(pageLoadTask.GetURL());
 					ShowErrorPage("File not found");
 					requestedNewPage = false;
+					requestedDownload = false;
 				}
 			}
 			else if (pageLoadTask.downloadFile)
@@ -1039,6 +1062,7 @@ void App::RequestNewPage(HTTPRequest::RequestType requestType, const char* url, 
 	if (!url || !*url)
 		return;
 	StopLoad();
+	requestedDownload = false;
 	pageLoadTask.Load(requestType, url, options);
 	requestedNewPage = true;
 	loadTaskTargetNode = nullptr;
@@ -1052,6 +1076,15 @@ void App::RequestNewPage(HTTPRequest::RequestType requestType, const char* url, 
 void App::OpenURL(HTTPRequest::RequestType requestType, const char* url, HTTPOptions* options)
 {
 	RequestNewPage(requestType, url, options);
+	AddPageHistoryEntry(url);
+}
+
+void App::AddPageHistoryEntry(const char* url)
+{
+	if (!url || !*url)
+	{
+		return;
+	}
 	size_t urlStringLength = strlen(url) + 1;
 	if (*pageHistoryPtr)
 	{
@@ -1074,9 +1107,22 @@ void App::OpenURL(HTTPRequest::RequestType requestType, const char* url, HTTPOpt
 	memset(pageHistoryPtr + urlStringLength, 0, MAX_PAGE_HISTORY_BUFFER_SIZE - (pageHistoryPtr + urlStringLength - pageHistoryBuffer));
 }
 
+void App::DownloadURL(const char* url)
+{
+	if (!url || !*url)
+	{
+		ui.SetStatusMessage("No URL to download", StatusBarNode::GeneralStatus);
+		return;
+	}
+	RequestNewPage(HTTPRequest::Get, url);
+	requestedDownload = true;
+	AddPageHistoryEntry(pageLoadTask.GetURL());
+}
+
 void App::StopLoad()
 {
 	SetBulkTransferActive(false);
+	requestedDownload = false;
 	pageLoadTask.Stop();
 	pageContentLoadTask.Stop();
 }
@@ -1521,6 +1567,17 @@ void App::ShowDownloadDialogPage()
 	parser.Write("</form>");
 	parser.Write("</center></body></html>");
 	parser.Finish();
+}
+
+void App::ShowRequestedDownloadDialogPage()
+{
+	ResetPage();
+	page.pageURL = pageLoadTask.GetURL();
+	ui.UpdateAddressBar(page.pageURL);
+	loadTaskTargetNode = nullptr;
+	ui.SetStatusMessage("Choose download path", StatusBarNode::GeneralStatus);
+	ShowDownloadDialogPage();
+	pageLoadTask.Stop();
 }
 
 void App::BeginFileDownload(const char* savePath)

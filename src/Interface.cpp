@@ -109,6 +109,7 @@ void AppInterface::Update()
 {
 	int buttons, mouseX, mouseY;
 	Platform::input->GetMouseStatus(buttons, mouseX, mouseY);
+	bool allowContextMenu = !app.IsBulkTransferActive();
 
 	if (contextMenuActive)
 	{
@@ -132,7 +133,7 @@ void AppInterface::Update()
 
 	int clickX, clickY;
 
-	if ((buttons & 2) && !(oldButtons & 2))
+	if (allowContextMenu && (buttons & 2) && !(oldButtons & 2))
 	{
 		bool pageArea = mouseX >= windowRect.x && mouseY >= windowRect.y && mouseX < windowRect.x + windowRect.width && mouseY < windowRect.y + windowRect.height;
 		hoverNode = PickNode(mouseX, mouseY);
@@ -240,7 +241,10 @@ void AppInterface::Update()
 	{
 		if (keyPress == KEYCODE_CTRL_SPACE)
 		{
-			OpenContextMenuForKeyboard();
+			if (allowContextMenu)
+			{
+				OpenContextMenuForKeyboard();
+			}
 			continue;
 		}
 
@@ -737,12 +741,22 @@ void AppInterface::ExecuteContextMenuAction(int action)
 			LinkNode::Data* linkData = static_cast<LinkNode::Data*>(actionNode);
 			if (linkData->GetURL())
 			{
-				SetStatusMessage("Download selected link", StatusBarNode::GeneralStatus);
-				MemoryDebugLog("CTX download link url=%s", URL::GenerateFromRelative(app.page.pageURL.url, linkData->GetURL()).url);
+				const URL& targetURL = URL::GenerateFromRelative(app.page.pageURL.url, linkData->GetURL());
+				MemoryDebugLog("CTX download link url=%s", targetURL.url);
+				app.DownloadURL(targetURL.url);
 				break;
 			}
 		}
-		SetStatusMessage("Download unavailable here", StatusBarNode::GeneralStatus);
+		if (app.page.pageURL.url[0])
+		{
+			MemoryDebugLog("CTX download current url=%s", app.page.pageURL.url);
+			app.DownloadURL(app.page.pageURL.url);
+		}
+		else
+		{
+			MemoryDebugLog("CTX download unavailable current URL empty");
+			SetStatusMessage("No current page to download", StatusBarNode::GeneralStatus);
+		}
 		break;
 	case 3:
 		SetStatusMessage("Show HTML selected", StatusBarNode::GeneralStatus);

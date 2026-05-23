@@ -115,6 +115,7 @@ public:
 
 	void BeginFileDownload(const char* savePath);
 	void CancelFileDownload();
+	void DownloadURL(const char* url);
 	void ShowErrorPage(const char* message);
 	bool IsBulkTransferActive() const { return bulkTransferActive; }
 
@@ -134,9 +135,11 @@ public:
 private:
 	void ResetPage();
 	void RequestNewPage(HTTPRequest::RequestType requestType, const char* url, HTTPOptions* options = NULL);
+	void AddPageHistoryEntry(const char* url);
 
 	void ShowNoHTTPSPage();
 	void ShowDownloadDialogPage();
+	void ShowRequestedDownloadDialogPage();
 	void ShowDownloadProgressPage(const char* savePath);
 	void FinishFileDownload();
 	void SetBulkTransferActive(bool active);
@@ -149,6 +152,7 @@ private:
 	void UpdateIdleNetwork();
 
 	bool requestedNewPage;
+	bool requestedDownload;
 	bool bulkTransferActive;
 	Node* loadTaskTargetNode;
 	bool running;
