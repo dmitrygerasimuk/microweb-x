@@ -712,6 +712,48 @@ void AppInterface::DrawContextMenu()
 	Platform::input->ShowMouse();
 }
 
+void AppInterface::DrawContextMenuRow(int row)
+{
+	if (!contextMenuActive || row < 0 || row >= CONTEXT_MENU_ROW_COUNT)
+	{
+		return;
+	}
+
+	Font* font = Assets.GetFont(1, FontStyle::Regular);
+	const char* rows[CONTEXT_MENU_ROW_COUNT] =
+	{
+		"Go Back",
+		"Go Forward",
+		"Download",
+		"Show HTML",
+		"***",
+		"Context:",
+		contextMenuText
+	};
+
+	DrawContext context(Platform::video->drawSurface,
+		contextMenuRect.x + 1,
+		contextMenuRect.y + 1 + row * font->glyphHeight,
+		contextMenuRect.x + contextMenuRect.width - 1,
+		contextMenuRect.y + 1 + (row + 1) * font->glyphHeight);
+	uint8_t clearColour = Platform::video->colourScheme.pageColour;
+	uint8_t textColour = Platform::video->colourScheme.textColour;
+	int rowY = contextMenuRect.y + 1 + row * font->glyphHeight;
+
+	Platform::input->HideMouse();
+	if (row < CONTEXT_MENU_ACTION_COUNT && row == contextMenuSelected)
+	{
+		context.surface->FillRect(context, contextMenuRect.x + 1, rowY, contextMenuRect.width - 2, font->glyphHeight, textColour);
+		context.surface->DrawString(context, font, rows[row], contextMenuRect.x + 3, rowY, clearColour);
+	}
+	else
+	{
+		context.surface->FillRect(context, contextMenuRect.x + 1, rowY, contextMenuRect.width - 2, font->glyphHeight, clearColour);
+		context.surface->DrawString(context, font, rows[row], contextMenuRect.x + 3, rowY, textColour);
+	}
+	Platform::input->ShowMouse();
+}
+
 int AppInterface::PickContextMenuAction(int mouseX, int mouseY)
 {
 	if (!contextMenuActive)
@@ -743,22 +785,30 @@ bool AppInterface::HandleContextMenuKey(InputButtonCode keyPress)
 		return true;
 	case KEYCODE_ARROW_UP:
 	case KEYCODE_ARROW_LEFT:
-		contextMenuSelected--;
-		if (contextMenuSelected < 0)
 		{
-			contextMenuSelected = CONTEXT_MENU_ACTION_COUNT - 1;
+			int oldSelected = contextMenuSelected;
+			contextMenuSelected--;
+			if (contextMenuSelected < 0)
+			{
+				contextMenuSelected = CONTEXT_MENU_ACTION_COUNT - 1;
+			}
+			DrawContextMenuRow(oldSelected);
+			DrawContextMenuRow(contextMenuSelected);
 		}
-		DrawContextMenu();
 		return true;
 	case KEYCODE_ARROW_DOWN:
 	case KEYCODE_ARROW_RIGHT:
 	case KEYCODE_TAB:
-		contextMenuSelected++;
-		if (contextMenuSelected >= CONTEXT_MENU_ACTION_COUNT)
 		{
-			contextMenuSelected = 0;
+			int oldSelected = contextMenuSelected;
+			contextMenuSelected++;
+			if (contextMenuSelected >= CONTEXT_MENU_ACTION_COUNT)
+			{
+				contextMenuSelected = 0;
+			}
+			DrawContextMenuRow(oldSelected);
+			DrawContextMenuRow(contextMenuSelected);
 		}
-		DrawContextMenu();
 		return true;
 	case KEYCODE_ENTER:
 	case KEYCODE_SPACE:
@@ -783,8 +833,10 @@ void AppInterface::UpdateContextMenu(int mouseX, int mouseY, int buttons)
 	int action = PickContextMenuAction(mouseX, mouseY);
 	if (action >= 0 && action != contextMenuSelected)
 	{
+		int oldSelected = contextMenuSelected;
 		contextMenuSelected = action;
-		DrawContextMenu();
+		DrawContextMenuRow(oldSelected);
+		DrawContextMenuRow(contextMenuSelected);
 	}
 
 	if (Platform::input->GetMouseButtonPress(clickX, clickY))
