@@ -40,6 +40,7 @@ public:
 
 private:
 	static void BuildAddressParameterList(Node* node, char* address, int& numParams, size_t bufferLength);
+	static void BuildLooseParameterList(Node* node, Node* formNode, char* address, int& numParams, size_t bufferLength);
 	static void AppendParameter(char* address, const char* name, const char* value, int& numParams, size_t bufferLength);
 };
 

@@ -477,6 +477,10 @@ void InputTagHandler::Open(class HTMLParser& parser, char* attributeStr) const
 	case HTMLInputTag::CheckBox:
 	case HTMLInputTag::Radio:
 	{
+		if (!value)
+		{
+			value = MemoryManager::pageAllocator.AllocString("on");
+		}
 		Node* fieldNode = CheckBoxNode::Construct(MemoryManager::pageAllocator, name, value, type == HTMLInputTag::Radio, checked);
 		if (fieldNode)
 		{

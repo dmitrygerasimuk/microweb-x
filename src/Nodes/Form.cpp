@@ -117,13 +117,78 @@ void FormNode::BuildAddressParameterList(Node* node, char* address, int& numPara
 	}
 }
 
+void FormNode::BuildLooseParameterList(Node* node, Node* formNode, char* address, int& numParams, size_t bufferLength)
+{
+	if (!node || !formNode)
+	{
+		return;
+	}
+
+	bool foundForm = false;
+	for (Node* current = node; current; current = current->GetNextInTree())
+	{
+		if (current == formNode)
+		{
+			foundForm = true;
+			continue;
+		}
+		if (!foundForm)
+		{
+			continue;
+		}
+		if (current->type == Node::Form)
+		{
+			break;
+		}
+
+		Node* parentForm = current->FindParentOfType(Node::Form);
+		if (parentForm && parentForm != formNode)
+		{
+			continue;
+		}
+
+		switch (current->type)
+		{
+			case Node::TextField:
+			{
+				TextFieldNode::Data* fieldData = static_cast<TextFieldNode::Data*>(current);
+				if (fieldData->name && fieldData->buffer)
+				{
+					AppendParameter(address, fieldData->name, fieldData->buffer, numParams, bufferLength);
+				}
+			}
+			break;
+			case Node::CheckBox:
+			{
+				CheckBoxNode::Data* checkboxData = static_cast<CheckBoxNode::Data*>(current);
+				if (checkboxData && checkboxData->isChecked && checkboxData->name && checkboxData->value)
+				{
+					AppendParameter(address, checkboxData->name, checkboxData->value, numParams, bufferLength);
+				}
+			}
+			break;
+			case Node::Select:
+			{
+				SelectNode::Data* selectData = static_cast<SelectNode::Data*>(current);
+				if (selectData && selectData->selected)
+				{
+					AppendParameter(address, selectData->name, selectData->selected->text, numParams, bufferLength);
+				}
+			}
+			break;
+			default:
+			break;
+		}
+	}
+}
+
 void FormNode::SubmitForm(Node* node)
 {
 	FormNode::Data* data = static_cast<FormNode::Data*>(node);
 	App& app = App::Get();
 
 	URL address(app.ui.addressBarURL);
-	if (data->action)
+	if (data->action && data->action[0])
 	{
 		if (!strcmp(data->action, "download://"))
 		{
@@ -159,6 +224,10 @@ void FormNode::SubmitForm(Node* node)
 	char* paramStart = address.url + strlen(address.url);
 
 	BuildAddressParameterList(node, address.url, numParams, MAX_URL_LENGTH);
+	if (numParams == 0 && app.page.GetRootNode())
+	{
+		BuildLooseParameterList(app.page.GetRootNode(), node, address.url, numParams, MAX_URL_LENGTH);
+	}
 
 	if (data->method == FormNode::Data::Post)
 	{
