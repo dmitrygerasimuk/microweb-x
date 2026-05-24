@@ -9,6 +9,7 @@ project/DOS/x64/
 project/DOS/*.exe
 project/Windows/x64/
 project/x64/
+project/DOS/disasm
 project/DOS/capture/
 project/Windows/Debug/
 project/Debug
