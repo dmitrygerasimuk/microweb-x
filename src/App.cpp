@@ -163,7 +163,7 @@ static void NetworkStatsReset()
 	}
 }
 
-static void NetworkStatsLog(const char* fmt, ...)
+static void NetworkStatsVLog(const char* fmt, va_list args)
 {
 	FILE* file = fopen("NETSTAT.TXT", "a");
 	if (!file)
@@ -175,12 +175,25 @@ static void NetworkStatsLog(const char* fmt, ...)
 		return;
 	}
 
-	va_list args;
-	va_start(args, fmt);
 	vfprintf(file, fmt, args);
-	va_end(args);
 	fprintf(file, "\n");
 	fclose(file);
+}
+
+void App::LogNetworkStats(const char* fmt, ...)
+{
+	va_list args;
+	va_start(args, fmt);
+	NetworkStatsVLog(fmt, args);
+	va_end(args);
+}
+
+static void NetworkStatsLog(const char* fmt, ...)
+{
+	va_list args;
+	va_start(args, fmt);
+	NetworkStatsVLog(fmt, args);
+	va_end(args);
 }
 
 static const char* NetworkStatsTaskName(LoadTask* task)

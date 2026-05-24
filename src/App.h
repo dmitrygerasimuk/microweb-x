@@ -120,6 +120,7 @@ public:
 	bool IsBulkTransferActive() const { return bulkTransferActive; }
 
 	static App& Get() { return *app; }
+	static void LogNetworkStats(const char* fmt, ...);
 
 	Page page;
 	PageRenderer pageRenderer;

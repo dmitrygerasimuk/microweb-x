@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "HTTP.h"
+#include "App.h"
 
 #define MAX_HTTP_COOKIES 16
 #define MAX_COOKIE_NAME_LENGTH 32
@@ -168,12 +169,22 @@ bool HTTPRequest::SendRequestContent()
 	return status != HTTPRequest::Error && contentSendPos < contentLength;
 }
 
+void HTTPRequest::LogCookieRejected(const char* reason, const char* headerValue)
+{
+	if (App::config.networkStats)
+	{
+		App::LogNetworkStats("cookie-reject reason=%s host=\"%.80s\" path=\"%.80s\" header=\"%.120s\"",
+			reason, hostname, path, headerValue);
+	}
+}
+
 void HTTPRequest::StoreCookie(const char* headerValue)
 {
 	const char* cookieStart = SkipHeaderSpace(headerValue);
 	const char* equal = strchr(cookieStart, '=');
 	if (!equal || equal == cookieStart)
 	{
+		LogCookieRejected("malformed", headerValue);
 		return;
 	}
 
@@ -187,6 +198,7 @@ void HTTPRequest::StoreCookie(const char* headerValue)
 	if (!CookieTokenFits(cookieStart, equal, MAX_COOKIE_NAME_LENGTH) ||
 		!CookieTokenFits(valueStart, valueEnd, MAX_COOKIE_VALUE_LENGTH))
 	{
+		LogCookieRejected("too-large", headerValue);
 		return;
 	}
 
@@ -210,6 +222,7 @@ void HTTPRequest::StoreCookie(const char* headerValue)
 			}
 			if (!CookieTokenFits(pathStart, pathEnd, MAX_COOKIE_PATH_LENGTH))
 			{
+				LogCookieRejected("path-too-large", headerValue);
 				return;
 			}
 			attr = pathEnd;
@@ -225,7 +238,9 @@ void HTTPRequest::StoreCookie(const char* headerValue)
 
 	int nameLength = (int)(equal - cookieStart);
 	int pathLength = (int)(pathEnd - pathStart);
+	int valueLength = (int)(valueEnd - valueStart);
 	int slot = -1;
+	bool replaced = false;
 	for (int n = 0; n < MAX_HTTP_COOKIES; n++)
 	{
 		if (httpCookies[n].used &&
@@ -236,6 +251,7 @@ void HTTPRequest::StoreCookie(const char* headerValue)
 			!strnicmp(httpCookies[n].name, cookieStart, nameLength))
 		{
 			slot = n;
+			replaced = true;
 			break;
 		}
 	}
@@ -266,12 +282,19 @@ void HTTPRequest::StoreCookie(const char* headerValue)
 	CopyCookieToken(cookie->path, MAX_COOKIE_PATH_LENGTH, pathStart, pathEnd);
 	CopyCookieToken(cookie->name, MAX_COOKIE_NAME_LENGTH, cookieStart, equal);
 	CopyCookieToken(cookie->value, MAX_COOKIE_VALUE_LENGTH, valueStart, valueEnd);
+
+	if (App::config.networkStats)
+	{
+		App::LogNetworkStats("cookie-store slot=%d replaced=%d host=\"%.80s\" path=\"%.*s\" name=\"%.*s\" valueLen=%d",
+			slot, replaced ? 1 : 0, hostname, pathLength, pathStart, nameLength, cookieStart, valueLength);
+	}
 }
 
-void HTTPRequest::AppendMatchingCookies(char* buffer, int bufferLength)
+bool HTTPRequest::AppendMatchingCookies(char* buffer, int bufferLength)
 {
 	buffer[0] = '\0';
 	int numCookies = 0;
+	bool truncated = false;
 
 	for (int n = 0; n < MAX_HTTP_COOKIES; n++)
 	{
@@ -292,6 +315,7 @@ void HTTPRequest::AppendMatchingCookies(char* buffer, int bufferLength)
 		}
 		if (needed >= bufferLength)
 		{
+			truncated = true;
 			break;
 		}
 		if (numCookies)
@@ -303,6 +327,8 @@ void HTTPRequest::AppendMatchingCookies(char* buffer, int bufferLength)
 		strcat(buffer, cookie->value);
 		numCookies++;
 	}
+
+	return truncated;
 }
 
 bool HTTPRequest::IsRedirectResponse() const
@@ -597,10 +623,20 @@ void HTTPRequest::Update()
 					WriteLine("Accept-Encoding: identity");
 
 					static char cookieHeader[MAX_COOKIE_HEADER_LENGTH];
-					AppendMatchingCookies(cookieHeader, sizeof(cookieHeader));
+					bool cookieHeaderTruncated = AppendMatchingCookies(cookieHeader, sizeof(cookieHeader));
 					if (cookieHeader[0])
 					{
+						if (App::config.networkStats)
+						{
+							App::LogNetworkStats("cookie-send host=\"%.80s\" path=\"%.80s\" truncated=%d header=\"%.180s\"",
+								hostname, path, cookieHeaderTruncated ? 1 : 0, cookieHeader);
+						}
 						WriteLine("Cookie: %s", cookieHeader);
+					}
+					else if (App::config.networkStats && cookieHeaderTruncated)
+					{
+						App::LogNetworkStats("cookie-send host=\"%.80s\" path=\"%.80s\" truncated=1 header=\"\"",
+							hostname, path);
 					}
 			
 					if(requestOptions && requestOptions->keepAlive)

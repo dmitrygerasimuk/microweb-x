@@ -107,8 +107,9 @@ private:
 
 	void Reset();
 	void ResetTimeOutTimer();
+	void LogCookieRejected(const char* reason, const char* headerValue);
 	void StoreCookie(const char* headerValue);
-	void AppendMatchingCookies(char* buffer, int bufferLength);
+	bool AppendMatchingCookies(char* buffer, int bufferLength);
 	bool IsRedirectResponse() const;
 
 	HTTPRequest::Status status;
