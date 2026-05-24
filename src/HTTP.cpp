@@ -3,6 +3,75 @@
 #include <stdlib.h>
 #include "HTTP.h"
 
+#define MAX_HTTP_COOKIES 16
+#define MAX_COOKIE_NAME_LENGTH 32
+#define MAX_COOKIE_VALUE_LENGTH 96
+#define MAX_COOKIE_PATH_LENGTH 64
+
+struct StoredCookie
+{
+	bool used;
+	char host[HOSTNAME_LEN];
+	char path[MAX_COOKIE_PATH_LENGTH];
+	char name[MAX_COOKIE_NAME_LENGTH];
+	char value[MAX_COOKIE_VALUE_LENGTH];
+};
+
+static StoredCookie httpCookies[MAX_HTTP_COOKIES];
+static int nextCookieSlot = 0;
+
+static const char* SkipHeaderSpace(const char* text)
+{
+	while (*text == ' ' || *text == '\t')
+	{
+		text++;
+	}
+	return text;
+}
+
+static const char* HeaderValue(const char* text)
+{
+	const char* colon = strchr(text, ':');
+	if (!colon)
+	{
+		return NULL;
+	}
+	return SkipHeaderSpace(colon + 1);
+}
+
+static void CopyCookieToken(char* dest, int destLength, const char* start, const char* end)
+{
+	int length = 0;
+	while (start < end && length < destLength - 1)
+	{
+		dest[length++] = *start++;
+	}
+	dest[length] = '\0';
+}
+
+static bool CookieTokenFits(const char* start, const char* end, int maxLength)
+{
+	return end >= start && end - start < maxLength;
+}
+
+static bool CookiePathMatches(const char* requestPath, const char* cookiePath)
+{
+	size_t cookiePathLength = strlen(cookiePath);
+	if (!cookiePathLength)
+	{
+		return true;
+	}
+	if (strncmp(requestPath, cookiePath, cookiePathLength))
+	{
+		return false;
+	}
+	if (cookiePathLength == 1 || cookiePath[cookiePathLength - 1] == '/')
+	{
+		return true;
+	}
+	return requestPath[cookiePathLength] == '\0' || requestPath[cookiePathLength] == '/';
+}
+
 HTTPRequest::HTTPRequest() : status(HTTPRequest::Stopped), internalStatus(HTTPRequest::InvalidState), sock(NULL), requestOptions(NULL), requestType(HTTPRequest::Get)
 {
 	contentType[0] = '\0';
@@ -12,6 +81,9 @@ void HTTPRequest::Reset()
 {
 	lineBufferSize = 0;
 	lineBufferSendPos = -1;
+	contentSendPos = 0;
+	redirectLocation[0] = '\0';
+	redirectRequestType = requestType;
 	contentType[0] = '\0';
 	contentSize = 0;
 	bytesDownloaded = 0;
@@ -69,6 +141,177 @@ bool HTTPRequest::SendPendingWrites()
 		return lineBufferSendPos >= 0;
 	}
 	return false;
+}
+
+bool HTTPRequest::SendRequestContent()
+{
+	if (!sock || !requestOptions || !requestOptions->contentData)
+	{
+		return false;
+	}
+
+	int contentLength = strlen(requestOptions->contentData);
+	if (contentSendPos >= contentLength)
+	{
+		return false;
+	}
+
+	int rc = sock->Send((uint8_t*)(requestOptions->contentData + contentSendPos), contentLength - contentSendPos);
+	if (rc > 0)
+	{
+		contentSendPos += rc;
+	}
+	else if (rc < 0)
+	{
+		MarkError(WriteLineError);
+	}
+	return status != HTTPRequest::Error && contentSendPos < contentLength;
+}
+
+void HTTPRequest::StoreCookie(const char* headerValue)
+{
+	const char* cookieStart = SkipHeaderSpace(headerValue);
+	const char* equal = strchr(cookieStart, '=');
+	if (!equal || equal == cookieStart)
+	{
+		return;
+	}
+
+	const char* valueStart = equal + 1;
+	const char* valueEnd = valueStart;
+	while (*valueEnd && *valueEnd != ';')
+	{
+		valueEnd++;
+	}
+
+	if (!CookieTokenFits(cookieStart, equal, MAX_COOKIE_NAME_LENGTH) ||
+		!CookieTokenFits(valueStart, valueEnd, MAX_COOKIE_VALUE_LENGTH))
+	{
+		return;
+	}
+
+	const char* pathStart = "/";
+	const char* pathEnd = pathStart + 1;
+	const char* attr = valueEnd;
+	while (*attr)
+	{
+		if (*attr == ';')
+		{
+			attr++;
+		}
+		attr = SkipHeaderSpace(attr);
+		if (!strnicmp(attr, "path=", 5))
+		{
+			pathStart = attr + 5;
+			pathEnd = pathStart;
+			while (*pathEnd && *pathEnd != ';')
+			{
+				pathEnd++;
+			}
+			if (!CookieTokenFits(pathStart, pathEnd, MAX_COOKIE_PATH_LENGTH))
+			{
+				return;
+			}
+			attr = pathEnd;
+		}
+		else
+		{
+			while (*attr && *attr != ';')
+			{
+				attr++;
+			}
+		}
+	}
+
+	int nameLength = (int)(equal - cookieStart);
+	int pathLength = (int)(pathEnd - pathStart);
+	int slot = -1;
+	for (int n = 0; n < MAX_HTTP_COOKIES; n++)
+	{
+		if (httpCookies[n].used &&
+			!stricmp(httpCookies[n].host, hostname) &&
+			(int)strlen(httpCookies[n].path) == pathLength &&
+			!strncmp(httpCookies[n].path, pathStart, pathLength) &&
+			(int)strlen(httpCookies[n].name) == nameLength &&
+			!strnicmp(httpCookies[n].name, cookieStart, nameLength))
+		{
+			slot = n;
+			break;
+		}
+	}
+	if (slot < 0)
+	{
+		for (int n = 0; n < MAX_HTTP_COOKIES; n++)
+		{
+			if (!httpCookies[n].used)
+			{
+				slot = n;
+				break;
+			}
+		}
+	}
+	if (slot < 0)
+	{
+		slot = nextCookieSlot++;
+		if (nextCookieSlot >= MAX_HTTP_COOKIES)
+		{
+			nextCookieSlot = 0;
+		}
+	}
+
+	StoredCookie* cookie = &httpCookies[slot];
+	cookie->used = true;
+	strncpy(cookie->host, hostname, HOSTNAME_LEN);
+	cookie->host[HOSTNAME_LEN - 1] = '\0';
+	CopyCookieToken(cookie->path, MAX_COOKIE_PATH_LENGTH, pathStart, pathEnd);
+	CopyCookieToken(cookie->name, MAX_COOKIE_NAME_LENGTH, cookieStart, equal);
+	CopyCookieToken(cookie->value, MAX_COOKIE_VALUE_LENGTH, valueStart, valueEnd);
+}
+
+void HTTPRequest::AppendMatchingCookies(char* buffer, int bufferLength)
+{
+	buffer[0] = '\0';
+	int numCookies = 0;
+
+	for (int n = 0; n < MAX_HTTP_COOKIES; n++)
+	{
+		StoredCookie* cookie = &httpCookies[n];
+		if (!cookie->used || stricmp(cookie->host, hostname))
+		{
+			continue;
+		}
+		if (!CookiePathMatches(path, cookie->path))
+		{
+			continue;
+		}
+
+		int needed = strlen(buffer) + strlen(cookie->name) + strlen(cookie->value) + 3;
+		if (numCookies)
+		{
+			needed += 2;
+		}
+		if (needed >= bufferLength)
+		{
+			break;
+		}
+		if (numCookies)
+		{
+			strcat(buffer, "; ");
+		}
+		strcat(buffer, cookie->name);
+		strcat(buffer, "=");
+		strcat(buffer, cookie->value);
+		numCookies++;
+	}
+}
+
+bool HTTPRequest::IsRedirectResponse() const
+{
+	return responseCode == RESPONSE_MOVED_PERMANENTLY ||
+		responseCode == RESPONSE_MOVED_TEMPORARILY ||
+		responseCode == RESPONSE_SEE_OTHER ||
+		responseCode == RESPONSE_TEMPORARY_REDIRECTION ||
+		responseCode == RESPONSE_PERMANENT_REDIRECT;
 }
 
 void HTTPRequest::ResetTimeOutTimer()
@@ -249,6 +492,19 @@ void HTTPRequest::Update()
 	{
 		return;
 	}
+	if (internalStatus == SendContent)
+	{
+		if (SendRequestContent())
+		{
+			return;
+		}
+		if (status != HTTPRequest::Error)
+		{
+			internalStatus = ReceiveHeaderResponse;
+			ResetTimeOutTimer();
+		}
+		return;
+	}
 
 	switch (status)
 	{
@@ -330,8 +586,22 @@ void HTTPRequest::Update()
 						break;
 					}
 					WriteLine("User-Agent: MicroWeb 2.1");
-					WriteLine("Host: %s", hostname);
+					if (serverPort != 80)
+					{
+						WriteLine("Host: %s:%u", hostname, (unsigned)serverPort);
+					}
+					else
+					{
+						WriteLine("Host: %s", hostname);
+					}
 					WriteLine("Accept-Encoding: identity");
+
+					static char cookieHeader[MAX_COOKIE_HEADER_LENGTH];
+					AppendMatchingCookies(cookieHeader, sizeof(cookieHeader));
+					if (cookieHeader[0])
+					{
+						WriteLine("Cookie: %s", cookieHeader);
+					}
 			
 					if(requestOptions && requestOptions->keepAlive)
 					{
@@ -352,8 +622,6 @@ void HTTPRequest::Update()
 						WriteLine("Content-Type: %s", requestOptions->postContentType);
 						WriteLine("Content-Length: %d", strlen(requestOptions->contentData));
 						WriteLine("");
-						WriteLine("%s", requestOptions->contentData);
-						WriteLine("");
 					}
 					else
 					{
@@ -362,7 +630,15 @@ void HTTPRequest::Update()
 			
 					if(status != HTTPRequest::Error)
 					{
-						internalStatus = ReceiveHeaderResponse;
+						contentSendPos = 0;
+						if (requestOptions && requestOptions->contentData && requestOptions->contentData[0])
+						{
+							internalStatus = SendContent;
+						}
+						else
+						{
+							internalStatus = ReceiveHeaderResponse;
+						}
 					}
 				}
 				break;
@@ -406,7 +682,15 @@ void HTTPRequest::Update()
 					{
 						if (lineBuffer[0] == '\0')
 						{
-							if (contentRemaining == 0)
+							if (redirectLocation[0])
+							{
+								URL redirectedURL(redirectLocation);
+								RequestType redirectedRequestType = redirectRequestType;
+								HTTPOptions* redirectedOptions = redirectedRequestType == requestType ? requestOptions : NULL;
+								Stop();
+								Open(redirectedRequestType, redirectedURL.url, redirectedOptions);
+							}
+							else if (contentRemaining == 0)
 							{
 								// Received header with zero content
 								MarkError(ContentReceiveError);
@@ -426,15 +710,15 @@ void HTTPRequest::Update()
 							}
 							break;
 						}
-						else if (!strnicmp(lineBuffer, "Location: ", 10))
+						else if (!strnicmp(lineBuffer, "Location:", 9))
 						{
-							if (responseCode == RESPONSE_MOVED_PERMANENTLY || responseCode == RESPONSE_MOVED_TEMPORARILY || responseCode == RESPONSE_TEMPORARY_REDIRECTION || responseCode == RESPONSE_PERMANENT_REDIRECT)
+							if (IsRedirectResponse())
 							{
-								//printf("Redirecting to %s", lineBuffer + 10);
-								//getchar();
-								Stop();
-
-								char* redirectedAddress = lineBuffer + 10;
+								char* redirectedAddress = (char*)HeaderValue(lineBuffer);
+								if (!redirectedAddress)
+								{
+									break;
+								}
 								if (!strnicmp(redirectedAddress, "https://", 8) && !strnicmp(url.url, "http://", 7))
 								{
 									// Check if the redirected address is http -> https
@@ -451,8 +735,15 @@ void HTTPRequest::Update()
 									}
 								}
 
-								Open(requestType, redirectedAddress);
-								break;
+								URL redirectedURL(URL::GenerateFromRelative(url.url, redirectedAddress));
+								strncpy(redirectLocation, redirectedURL.url, MAX_URL_LENGTH);
+								redirectLocation[MAX_URL_LENGTH - 1] = '\0';
+								redirectRequestType = requestType;
+								if (responseCode == RESPONSE_SEE_OTHER ||
+									((responseCode == RESPONSE_MOVED_PERMANENTLY || responseCode == RESPONSE_MOVED_TEMPORARILY) && requestType == HTTPRequest::Post))
+								{
+									redirectRequestType = HTTPRequest::Get;
+								}
 							}
 						}
 						else if (!strnicmp(lineBuffer, "Content-Length:", 15))
@@ -466,6 +757,10 @@ void HTTPRequest::Update()
 						else if (!strnicmp(lineBuffer, "Content-Type:", 13))
 						{
 							strncpy(contentType, lineBuffer + 14, MAX_CONTENT_TYPE_LENGTH);
+						}
+						else if (!strnicmp(lineBuffer, "Set-Cookie:", 11))
+						{
+							StoreCookie(lineBuffer + 11);
 						}
 
 						//printf("Header: %s  -- \n", lineBuffer);
@@ -610,6 +905,7 @@ const char* HTTPRequest::GetStatusString()
 			return "Connecting to server";
 		case ConnectingSocket:
 		case SendHeaders:
+		case SendContent:
 			return "Sending headers";
 		case ReceiveHeaderResponse:
 		case ReceiveHeaderContent:

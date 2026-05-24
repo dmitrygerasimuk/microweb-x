@@ -11,10 +11,12 @@
 
 #define RESPONSE_MOVED_PERMANENTLY 301
 #define RESPONSE_MOVED_TEMPORARILY 302
+#define RESPONSE_SEE_OTHER 303
 #define RESPONSE_TEMPORARY_REDIRECTION 307
 #define RESPONSE_PERMANENT_REDIRECT 308
 
 #define MAX_CONTENT_TYPE_LENGTH 32
+#define MAX_COOKIE_HEADER_LENGTH 256
 
 #define HTTP_RESPONSE_TIMEOUT_SECONDS 20
 #define HTTP_RESPONSE_TIMEOUT (HTTP_RESPONSE_TIMEOUT_SECONDS * CLOCKS_PER_SEC)
@@ -89,6 +91,7 @@ private:
 		OpeningSocket,
 		ConnectingSocket,
 		SendHeaders,
+		SendContent,
 		ReceiveHeaderResponse,
 		ReceiveHeaderContent,
 		ReceiveContent,
@@ -100,9 +103,13 @@ private:
 	bool ReadLine();
 	void WriteLine(const char* fmt, ...);
 	bool SendPendingWrites();
+	bool SendRequestContent();
 
 	void Reset();
 	void ResetTimeOutTimer();
+	void StoreCookie(const char* headerValue);
+	void AppendMatchingCookies(char* buffer, int bufferLength);
+	bool IsRedirectResponse() const;
 
 	HTTPRequest::Status status;
 	InternalStatus internalStatus;
@@ -114,6 +121,8 @@ private:
 	uint16_t serverPort;
 	NetworkTCPSocket* sock;
 	int responseCode;
+	char redirectLocation[MAX_URL_LENGTH];
+	RequestType redirectRequestType;
 	char contentType[MAX_CONTENT_TYPE_LENGTH];
 
 	HTTPOptions* requestOptions;
@@ -121,6 +130,7 @@ private:
 	char lineBuffer[LINE_BUFFER_SIZE];
 	int lineBufferSize;
 	int lineBufferSendPos;
+	int contentSendPos;
 
 	long contentRemaining;
 	long contentSize;
