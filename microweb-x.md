@@ -579,3 +579,29 @@ MICROWEB -netstats -netlegacy
 - Добавить минимальные image decoder tests на маленьких GIF/PNG fixtures.
 - Отдельно протестировать CGA 320x200 4-colour на реальном железе и нескольких эмуляторах.
 - При желании сделать отдельную legacy Windows-конфигурацию для XP, но текущая Windows-сборка на это не рассчитана.
+
+## 2026-05-24 TJpgDec JPEG path
+
+- Applied `lib/tjpgdec/fix.patch` manually to `lib/tjpgdec/src/tjpgd.c`.
+- Replaced the old in-tree JPEG decoder implementation with a TJpgDec-backed adapter.
+- The adapter keeps the existing `ImageDecoder` push API, stores incoming JPEG bytes in 1 KiB `MemBlock` chunks, and exposes them to TJpgDec through `jd_prepare`/`jd_decomp` input callbacks.
+- JPEG dimensions are taken from `jd_prepare`; full decode uses TJpgDec scaling (`scale` 0..3) and maps RGB888 callback rectangles into MicroWeb 8bpp or 1bpp image lines.
+- Added `Tjpgd.obj` to the DOS Makefile and `MicroWeb.lnk`.
+- Debug breadcrumbs go to `MEMLOG.TXT` when `-debug`, `-debugmem`, `-memlog`, or `-bootlog` enables `MemoryDebugLog`.
+- Verified with `project/DOS/build.bat`; Open Watcom 1.9 build and DOS overlay link completed.
+
+## 2026-05-24 JPEG surface follow-up
+
+- `logs/320CGM.TXT` showed a CGA crash in `Surf2bpp.cpp` after `JPEG decode ok`: the 2bpp blitter kept an EMS pointer to the image line-handle table while mapping image pixel rows. On real EMS page frames that pointer can become stale and read pixel bytes as `MemBlockHandle` values.
+- Fixed `Surf2bpp` to remap the image line-handle table for every output row before reading the row handle.
+- Added a VESA 8bpp fast path for non-transparent images: copy whole spans with `memcpy`, splitting only at VESA bank boundaries, instead of calling `VESAPtr::Set()` per pixel. This should matter most for large JPEGs.
+- Verified again with `project/DOS/build.bat`; build completed with the existing `SurfVESA.cpp` unused `edge` warning.
+
+## 2026-05-24 JPEG decode status and direct output
+
+- Added a visible `Decoding JPEG...` status before the final blocking TJpgDec decode pass. The status bar redraws immediately via the existing status node redraw path.
+- Added a direct JPEG output path for `decompWidth == outputImage->width && decompHeight == outputImage->height`, avoiding per-pixel source coordinate divisions in the common 1:1 decode case.
+- Verified with `project/DOS/build.bat`; DOS overlay link completed.
+- Follow-up: `Node::Redraw()` now refreshes the software mouse immediately after `ShowMouse()`. This keeps the cursor visible during the blocking JPEG decode that follows the status redraw.
+- Tried JPEG colour channel LUTs for RGB+dither -> palette mapping, but dropped the static table because it made the DOS build too fat. Kept the smaller x-scale lookup table for scaled output up to 1024 pixels wide, avoiding per-pixel source-X division for large scaled JPEGs.
+- Verified after dropping the JPEG LUT with `project/DOS/build.bat`; `project/DOS/MicroWeb.exe` is 336528 bytes.

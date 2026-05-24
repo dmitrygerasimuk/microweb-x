@@ -2,6 +2,8 @@
 system dos
 option MAP=map.map
 option VERBOSE
+option Statics
+
 
 # Always loaded
 file MicroWeb.obj 
@@ -41,6 +43,7 @@ file HTTP.obj
 file Decoder.obj 
 file Gif.obj 
 file Jpeg.obj 
+file Tjpgd.obj
 file Png.obj 
 file Inflate.obj
 file MemBlock.obj 

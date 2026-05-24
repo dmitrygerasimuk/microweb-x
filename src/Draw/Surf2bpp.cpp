@@ -409,10 +409,15 @@ void DrawSurface_2BPP::BlitImage(DrawContext& context, Image* image, int x, int 
 
 	if (image->bpp == 8)
 	{
-		MemBlockHandle* imageLines = image->lines.GetDebug<MemBlockHandle*>(__FILE__, __LINE__);
 		for (int j = 0; j < destHeight; j++)
 		{
+			MemBlockHandle* imageLines = image->lines.GetDebug<MemBlockHandle*>(__FILE__, __LINE__);
 			MemBlockHandle imageLine = imageLines[j + srcY];
+			if (!imageLine.IsAllocated())
+			{
+				return;
+			}
+
 			uint8_t* src = imageLine.GetDebug<uint8_t*>(__FILE__, __LINE__) + srcX;
 			uint8_t* dest = lines[y + j] + (x >> 2);
 			uint8_t destMask = bitmaskTable[x & 3];
@@ -505,10 +510,15 @@ void DrawSurface_2BPP::BlitImage(DrawContext& context, Image* image, int x, int 
 	}
 	else if (image->bpp == 1)
 	{
-		MemBlockHandle* imageLines = image->lines.GetDebug<MemBlockHandle*>(__FILE__, __LINE__);
 		for (int j = 0; j < destHeight; j++)
 		{
+			MemBlockHandle* imageLines = image->lines.GetDebug<MemBlockHandle*>(__FILE__, __LINE__);
 			MemBlockHandle imageLine = imageLines[j + srcY];
+			if (!imageLine.IsAllocated())
+			{
+				return;
+			}
+
 			uint8_t* src = imageLine.GetDebug<uint8_t*>(__FILE__, __LINE__) + (srcX >> 3);
 			uint8_t* dest = lines[y + j] + (x >> 2);
 			uint8_t srcMask = 0x80 >> (srcX & 7);

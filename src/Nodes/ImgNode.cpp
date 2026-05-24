@@ -16,6 +16,45 @@ static bool CanReuseImageState(ImageNode::Data* data)
 		|| data->state == ImageNode::FinishedDownloadingContent;
 }
 
+static bool IsJpegSource(const char* source)
+{
+	if (!source)
+	{
+		return false;
+	}
+
+	const char* extension = source + strlen(source);
+	while (extension > source)
+	{
+		extension--;
+		if (*extension == '.')
+		{
+			extension++;
+			return !stricmp(extension, "jpg") || !stricmp(extension, "jpeg");
+		}
+		if (*extension == '/' || *extension == '\\' || *extension == '?')
+		{
+			break;
+		}
+	}
+
+	return false;
+}
+
+static bool IsJpegLoad(ImageNode::Data* data, LoadTask& loadTask)
+{
+	if (loadTask.type == LoadTask::RemoteFile && loadTask.request)
+	{
+		const char* contentType = loadTask.request->GetContentType();
+		if (contentType && !stricmp(contentType, "image/jpeg"))
+		{
+			return true;
+		}
+	}
+
+	return IsJpegSource(data->source);
+}
+
 static bool TryReuseImageContent(Node* node)
 {
 	ImageNode::Data* data = static_cast<ImageNode::Data*>(node);
@@ -283,6 +322,17 @@ bool ImageNode::ParseContent(Node* node, char* buffer, size_t count)
 	}
 
 	ImageDecoder* decoder = ImageDecoder::Get();
+
+	if (data->state == ImageNode::DownloadingContent)
+	{
+		LoadTask& loadTask = App::Get().pageContentLoadTask;
+		bool jpegBytesFinished = loadTask.IsDownloadComplete()
+			|| (loadTask.type == LoadTask::LocalFile && !loadTask.HasContent());
+		if (jpegBytesFinished && IsJpegLoad(data, loadTask))
+		{
+			App::Get().ui.SetStatusMessage("Decoding JPEG...", StatusBarNode::GeneralStatus);
+		}
+	}
 
 	decoder->Process((uint8_t*) buffer, count);
 	if (decoder->GetState() == ImageDecoder::Success)
