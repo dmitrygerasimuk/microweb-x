@@ -75,6 +75,7 @@ public:
 	static ImageDecoder* Create(DecoderType type);
 	static ImageDecoder* CreateFromExtension(const char* path);
 	static ImageDecoder* CreateFromMIME(const char* type);
+	static void CalculateImageDimensions(Image* image, int sourceWidth, int sourceHeight);
 
 protected:
 	bool FillStruct(uint8_t** data, size_t& dataLength, void* dest, size_t size);

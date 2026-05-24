@@ -47,6 +47,12 @@ void JpegDecoder::Process(uint8_t* data, size_t dataLength)
 		return;
 	}
 
+	if (onlyDownloadDimensions)
+	{
+		TryReadDimensions();
+		return;
+	}
+
 	if (!prepared)
 	{
 		if (!TryPrepare())
@@ -120,6 +126,171 @@ bool JpegDecoder::AppendInput(uint8_t* data, size_t dataLength)
 	}
 
 	return true;
+}
+
+bool JpegDecoder::GetInputByte(uint32_t offset, uint8_t& value)
+{
+	uint16_t chunkIndex;
+	uint16_t chunkOffset;
+	uint8_t* chunk;
+
+	if (offset >= inputSize)
+	{
+		return false;
+	}
+
+	chunkIndex = (uint16_t)(offset / InputChunkSize);
+	chunkOffset = (uint16_t)(offset % InputChunkSize);
+	if (chunkIndex >= inputChunkCount || chunkOffset >= inputChunkSizes[chunkIndex])
+	{
+		return false;
+	}
+
+	chunk = inputChunks[chunkIndex].GetDebug<uint8_t*>(__FILE__, __LINE__);
+	if (!chunk)
+	{
+		return false;
+	}
+
+	value = chunk[chunkOffset];
+	return true;
+}
+
+static bool IsJpegStartOfFrame(uint8_t marker)
+{
+	return (marker >= 0xc0 && marker <= 0xc3)
+		|| (marker >= 0xc5 && marker <= 0xc7)
+		|| (marker >= 0xc9 && marker <= 0xcb)
+		|| (marker >= 0xcd && marker <= 0xcf);
+}
+
+bool JpegDecoder::TryReadDimensions()
+{
+	uint8_t b0, b1;
+	uint32_t offset = 2;
+
+	if (inputSize < 2)
+	{
+		return false;
+	}
+
+	if (!GetInputByte(0, b0) || !GetInputByte(1, b1) || b0 != 0xff || b1 != 0xd8)
+	{
+		SetError(JDR_FMT1);
+		return false;
+	}
+
+	while (offset + 1 < inputSize)
+	{
+		uint8_t marker;
+
+		do
+		{
+			if (!GetInputByte(offset, b0))
+			{
+				return false;
+			}
+			offset++;
+		}
+		while (b0 != 0xff && offset < inputSize);
+
+		if (b0 != 0xff)
+		{
+			break;
+		}
+
+		do
+		{
+			if (!GetInputByte(offset, marker))
+			{
+				return false;
+			}
+			offset++;
+		}
+		while (marker == 0xff && offset < inputSize);
+
+		if (marker == 0xff)
+		{
+			return false;
+		}
+		if (marker == 0x00)
+		{
+			continue;
+		}
+		if (marker == 0xd9)
+		{
+			SetError(JDR_FMT1);
+			return false;
+		}
+		if (marker == 0xd8 || marker == 0x01 || (marker >= 0xd0 && marker <= 0xd7))
+		{
+			continue;
+		}
+
+		if (offset + 1 >= inputSize)
+		{
+			return false;
+		}
+		if (!GetInputByte(offset, b0) || !GetInputByte(offset + 1, b1))
+		{
+			return false;
+		}
+
+		uint16_t segmentLength = (uint16_t)(((uint16_t)b0 << 8) | b1);
+		if (segmentLength < 2)
+		{
+			SetError(JDR_FMT1);
+			return false;
+		}
+
+		if (IsJpegStartOfFrame(marker))
+		{
+			uint8_t heightHigh, heightLow, widthHigh, widthLow;
+			uint16_t width, height;
+
+			if (segmentLength < 7)
+			{
+				SetError(JDR_FMT1);
+				return false;
+			}
+			if (offset + 6 >= inputSize)
+			{
+				return false;
+			}
+			if (!GetInputByte(offset + 3, heightHigh) || !GetInputByte(offset + 4, heightLow)
+				|| !GetInputByte(offset + 5, widthHigh) || !GetInputByte(offset + 6, widthLow))
+			{
+				return false;
+			}
+
+			height = (uint16_t)(((uint16_t)heightHigh << 8) | heightLow);
+			width = (uint16_t)(((uint16_t)widthHigh << 8) | widthLow);
+			if (width == 0 || height == 0)
+			{
+				SetError(JDR_FMT1);
+				return false;
+			}
+
+			sourceWidth = width;
+			sourceHeight = height;
+			CalculateImageDimensions(sourceWidth, sourceHeight);
+			prepared = true;
+			state = ImageDecoder::Success;
+			MemoryDebugLog("JPEG dimensions ok src=%ux%u out=%ux%u bytes=%lu marker=%02x",
+				(unsigned)sourceWidth, (unsigned)sourceHeight,
+				(unsigned)outputImage->width, (unsigned)outputImage->height,
+				(unsigned long)inputSize, (unsigned)marker);
+			return true;
+		}
+
+		offset += segmentLength;
+	}
+
+	if (sawEOI)
+	{
+		SetError(JDR_FMT1);
+	}
+	return false;
 }
 
 size_t JpegDecoder::ReadInput(uint8_t* buffer, size_t bytes)

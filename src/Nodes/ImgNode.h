@@ -37,6 +37,8 @@ public:
 	};
 
 	static ImageNode::Data* Construct(Allocator& allocator);
+	ImageNode();
+	static bool ShouldLoadDimensionsWhenImagesDisabled(Node* node);
 	virtual void Draw(DrawContext& context, Node* element) override;
 	virtual void BeginLayoutContext(Layout& layout, Node* node) override;
 	virtual void GenerateLayout(Layout& layout, Node* node) override;
@@ -50,7 +52,41 @@ public:
 	void ImageLoadError(Node* node);
 
 private:
+	enum JpegDimensionScanState
+	{
+		JpegDimStartFF,
+		JpegDimStartD8,
+		JpegDimFindMarker,
+		JpegDimMarker,
+		JpegDimLengthHigh,
+		JpegDimLengthLow,
+		JpegDimSkipSegment,
+		JpegDimSofPrecision,
+		JpegDimSofHeightHigh,
+		JpegDimSofHeightLow,
+		JpegDimSofWidthHigh,
+		JpegDimSofWidthLow,
+		JpegDimDone,
+		JpegDimError
+	};
+
+	enum JpegDimensionScanResult
+	{
+		JpegDimScanning,
+		JpegDimSuccess,
+		JpegDimFailure
+	};
+
+	void ResetJpegDimensionScanner();
+	uint8_t ScanJpegDimensions(Image* image, uint8_t* buffer, size_t count);
+	void FinishImageLoadSuccess(Node* node);
+
 	int lastLinesDecoded;
+	uint8_t jpegDimensionState;
+	uint8_t jpegDimensionMarker;
+	uint16_t jpegDimensionSegmentLeft;
+	uint16_t jpegDimensionWidth;
+	uint16_t jpegDimensionHeight;
 };
 
 #endif

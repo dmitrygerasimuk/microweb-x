@@ -8,6 +8,7 @@
 #include "../Image/Decoder.h"
 #include "../DataPack.h"
 #include "../HTTP.h"
+#include "../Memory/MemoryLog.h"
 #include "Text.h"
 
 static bool CanReuseImageState(ImageNode::Data* data)
@@ -23,16 +24,28 @@ static bool IsJpegSource(const char* source)
 		return false;
 	}
 
-	const char* extension = source + strlen(source);
+	const char* extension = source;
+	const char* end = source + strlen(source);
+	for (const char* c = source; c < end; c++)
+	{
+		if (*c == '?' || *c == '#')
+		{
+			end = c;
+			break;
+		}
+	}
+
+	extension = end;
 	while (extension > source)
 	{
 		extension--;
 		if (*extension == '.')
 		{
 			extension++;
-			return !stricmp(extension, "jpg") || !stricmp(extension, "jpeg");
+			return ((end - extension) == 3 && !strnicmp(extension, "jpg", 3))
+				|| ((end - extension) == 4 && !strnicmp(extension, "jpeg", 4));
 		}
-		if (*extension == '/' || *extension == '\\' || *extension == '?')
+		if (*extension == '/' || *extension == '\\')
 		{
 			break;
 		}
@@ -41,18 +54,224 @@ static bool IsJpegSource(const char* source)
 	return false;
 }
 
+static bool IsJpegStartOfFrameMarker(uint8_t marker)
+{
+	return (marker >= 0xc0 && marker <= 0xc3)
+		|| (marker >= 0xc5 && marker <= 0xc7)
+		|| (marker >= 0xc9 && marker <= 0xcb)
+		|| (marker >= 0xcd && marker <= 0xcf);
+}
+
 static bool IsJpegLoad(ImageNode::Data* data, LoadTask& loadTask)
 {
 	if (loadTask.type == LoadTask::RemoteFile && loadTask.request)
 	{
 		const char* contentType = loadTask.request->GetContentType();
-		if (contentType && !stricmp(contentType, "image/jpeg"))
+		if (contentType && !strnicmp(contentType, "image/jpeg", 10))
 		{
 			return true;
 		}
 	}
 
 	return IsJpegSource(data->source);
+}
+
+ImageNode::ImageNode()
+	: lastLinesDecoded(0)
+	, jpegDimensionState(JpegDimStartFF)
+	, jpegDimensionMarker(0)
+	, jpegDimensionSegmentLeft(0)
+	, jpegDimensionWidth(0)
+	, jpegDimensionHeight(0)
+{
+}
+
+void ImageNode::ResetJpegDimensionScanner()
+{
+	jpegDimensionState = JpegDimStartFF;
+	jpegDimensionMarker = 0;
+	jpegDimensionSegmentLeft = 0;
+	jpegDimensionWidth = 0;
+	jpegDimensionHeight = 0;
+}
+
+uint8_t ImageNode::ScanJpegDimensions(Image* image, uint8_t* buffer, size_t count)
+{
+	for (size_t i = 0; i < count; i++)
+	{
+		uint8_t b = buffer[i];
+
+		switch ((JpegDimensionScanState)jpegDimensionState)
+		{
+		case JpegDimStartFF:
+			jpegDimensionState = (b == 0xff) ? JpegDimStartD8 : JpegDimError;
+			break;
+
+		case JpegDimStartD8:
+			jpegDimensionState = (b == 0xd8) ? JpegDimFindMarker : JpegDimError;
+			break;
+
+		case JpegDimFindMarker:
+			if (b == 0xff)
+			{
+				jpegDimensionState = JpegDimMarker;
+			}
+			break;
+
+		case JpegDimMarker:
+			if (b == 0xff)
+			{
+				break;
+			}
+			if (b == 0x00)
+			{
+				jpegDimensionState = JpegDimFindMarker;
+				break;
+			}
+
+			jpegDimensionMarker = b;
+			if (b == 0xd9 || b == 0xda)
+			{
+				jpegDimensionState = JpegDimError;
+			}
+			else if (b == 0xd8 || b == 0x01 || (b >= 0xd0 && b <= 0xd7))
+			{
+				jpegDimensionState = JpegDimFindMarker;
+			}
+			else
+			{
+				jpegDimensionState = JpegDimLengthHigh;
+			}
+			break;
+
+		case JpegDimLengthHigh:
+			jpegDimensionSegmentLeft = ((uint16_t)b << 8);
+			jpegDimensionState = JpegDimLengthLow;
+			break;
+
+		case JpegDimLengthLow:
+			jpegDimensionSegmentLeft |= b;
+			if (jpegDimensionSegmentLeft < 2)
+			{
+				jpegDimensionState = JpegDimError;
+				break;
+			}
+			jpegDimensionSegmentLeft -= 2;
+			if (IsJpegStartOfFrameMarker(jpegDimensionMarker))
+			{
+				jpegDimensionState = JpegDimSofPrecision;
+			}
+			else if (jpegDimensionSegmentLeft == 0)
+			{
+				jpegDimensionState = JpegDimFindMarker;
+			}
+			else
+			{
+				jpegDimensionState = JpegDimSkipSegment;
+			}
+			break;
+
+		case JpegDimSkipSegment:
+			if (jpegDimensionSegmentLeft > 0)
+			{
+				jpegDimensionSegmentLeft--;
+			}
+			if (jpegDimensionSegmentLeft == 0)
+			{
+				jpegDimensionState = JpegDimFindMarker;
+			}
+			break;
+
+		case JpegDimSofPrecision:
+			if (jpegDimensionSegmentLeft < 5)
+			{
+				jpegDimensionState = JpegDimError;
+				break;
+			}
+			jpegDimensionSegmentLeft--;
+			jpegDimensionState = JpegDimSofHeightHigh;
+			break;
+
+		case JpegDimSofHeightHigh:
+			jpegDimensionHeight = ((uint16_t)b << 8);
+			jpegDimensionSegmentLeft--;
+			jpegDimensionState = JpegDimSofHeightLow;
+			break;
+
+		case JpegDimSofHeightLow:
+			jpegDimensionHeight |= b;
+			jpegDimensionSegmentLeft--;
+			jpegDimensionState = JpegDimSofWidthHigh;
+			break;
+
+		case JpegDimSofWidthHigh:
+			jpegDimensionWidth = ((uint16_t)b << 8);
+			jpegDimensionSegmentLeft--;
+			jpegDimensionState = JpegDimSofWidthLow;
+			break;
+
+		case JpegDimSofWidthLow:
+			jpegDimensionWidth |= b;
+			jpegDimensionSegmentLeft--;
+			if (jpegDimensionWidth == 0 || jpegDimensionHeight == 0)
+			{
+				jpegDimensionState = JpegDimError;
+				break;
+			}
+
+			ImageDecoder::CalculateImageDimensions(image, jpegDimensionWidth, jpegDimensionHeight);
+			jpegDimensionState = JpegDimDone;
+			MemoryDebugLog("JPEG dimensions ok src=%ux%u out=%ux%u light=1",
+				(unsigned)jpegDimensionWidth, (unsigned)jpegDimensionHeight,
+				(unsigned)image->width, (unsigned)image->height);
+			return JpegDimSuccess;
+
+		case JpegDimDone:
+			return JpegDimSuccess;
+
+		case JpegDimError:
+			return JpegDimFailure;
+		}
+
+		if (jpegDimensionState == JpegDimError)
+		{
+			return JpegDimFailure;
+		}
+	}
+
+	return jpegDimensionState == JpegDimDone ? JpegDimSuccess : JpegDimScanning;
+}
+
+static ImageDecoder* CreateDecoderForImageLoad(ImageNode::Data* data, LoadTask& loadTask)
+{
+	ImageDecoder* decoder = NULL;
+
+	if (IsJpegLoad(data, loadTask))
+	{
+		return ImageDecoder::Create(ImageDecoder::Jpeg);
+	}
+
+	if (loadTask.type == LoadTask::RemoteFile && loadTask.request)
+	{
+		const char* contentType = loadTask.request->GetContentType();
+		if (contentType)
+		{
+			if (!strnicmp(contentType, "image/gif", 9))
+			{
+				return ImageDecoder::Create(ImageDecoder::Gif);
+			}
+			if (!strnicmp(contentType, "image/png", 9))
+			{
+				return ImageDecoder::Create(ImageDecoder::Png);
+			}
+		}
+	}
+
+	if (data && data->source)
+	{
+		decoder = ImageDecoder::CreateFromExtension(data->source);
+	}
+	return decoder;
 }
 
 static bool TryReuseImageContent(Node* node)
@@ -103,28 +322,78 @@ static bool TryReuseImageContent(Node* node)
 	return false;
 }
 
+void ImageNode::FinishImageLoadSuccess(Node* node)
+{
+	ImageNode::Data* data = static_cast<ImageNode::Data*>(node);
+
+	if (data->state == ImageNode::DownloadingDimensions)
+	{
+		data->state = ImageNode::FinishedDownloadingDimensions;
+		if (!App::config.loadImages && App::Get().page.layout.IsFinished())
+		{
+			App::Get().page.layout.RecalculateLayout();
+		}
+	}
+	else
+	{
+		data->state = ImageNode::FinishedDownloadingContent;
+		App::Get().pageRenderer.MarkNodeDirty(node, lastLinesDecoded, node->size.y);
+	}
+
+	// Loop through image nodes in case this image is used multiple times
+	for (Node* n = node; n; n = n->GetNextInTree())
+	{
+		if (n->type == Node::Image)
+		{
+			ImageNode::Data* otherData = static_cast<ImageNode::Data*>(n);
+
+			if (otherData->source && !strcmp(data->source, otherData->source) && n != node)
+			{
+				if (!otherData->HasDimensions() || (otherData->image.width == data->image.width && otherData->image.height == data->image.height))
+				{
+					otherData->image = data->image;
+					otherData->state = data->state;
+
+					if (data->state == ImageNode::FinishedDownloadingContent)
+					{
+						App::Get().pageRenderer.MarkNodeDirty(n);
+					}
+				}
+			}
+		}
+	}
+}
+
 void ImageNode::Draw(DrawContext& context, Node* node)
 {
 	ImageNode::Data* data = static_cast<ImageNode::Data*>(node);
 	//printf("--IMG [%d, %d]\n", node->anchor.x, node->anchor.y);
 	uint8_t outlineColour = App::Get().page.colourScheme.textColour;
+	bool drewProgressiveImage = false;
 
 	if (data->state == ImageNode::FinishedDownloadingContent && data->image.lines.IsAllocated())
 	{
 		context.surface->BlitImage(context, &data->image, node->anchor.x, node->anchor.y);
 	}
-	else if (data->state == ImageNode::DownloadingContent && ImageDecoder::Get()->GetLinesDecoded() > 0)
+	else if (data->state == ImageNode::DownloadingContent)
 	{
-		context.surface->HLine(context, node->anchor.x, node->anchor.y, node->size.x, outlineColour);
-		context.surface->HLine(context, node->anchor.x, node->anchor.y + node->size.y - 1, node->size.x, outlineColour);
-		context.surface->VLine(context, node->anchor.x, node->anchor.y + 1, node->size.y - 2, outlineColour);
-		context.surface->VLine(context, node->anchor.x + node->size.x - 1, node->anchor.y + 1, node->size.y - 2, outlineColour);
+		ImageDecoder* decoder = ImageDecoder::Get();
+		if (decoder && decoder->GetLinesDecoded() > 0)
+		{
+			context.surface->HLine(context, node->anchor.x, node->anchor.y, node->size.x, outlineColour);
+			context.surface->HLine(context, node->anchor.x, node->anchor.y + node->size.y - 1, node->size.x, outlineColour);
+			context.surface->VLine(context, node->anchor.x, node->anchor.y + 1, node->size.y - 2, outlineColour);
+			context.surface->VLine(context, node->anchor.x + node->size.x - 1, node->anchor.y + 1, node->size.y - 2, outlineColour);
 
-		DrawContext croppedContext = context;
-		croppedContext.Restrict(node->anchor.x, node->anchor.y, node->anchor.x + node->size.x, node->anchor.y + ImageDecoder::Get()->GetLinesDecoded());
-		croppedContext.surface->BlitImage(croppedContext, &data->image, node->anchor.x, node->anchor.y);
+			DrawContext croppedContext = context;
+			croppedContext.Restrict(node->anchor.x, node->anchor.y, node->anchor.x + node->size.x, node->anchor.y + decoder->GetLinesDecoded());
+			croppedContext.surface->BlitImage(croppedContext, &data->image, node->anchor.x, node->anchor.y);
+			drewProgressiveImage = true;
+		}
 	}
-	else
+
+	if (!(data->state == ImageNode::FinishedDownloadingContent && data->image.lines.IsAllocated())
+		&& !drewProgressiveImage)
 	{
 		Image* image = data->state == ImageNode::ErrorDownloading ? Assets.brokenImageIcon : Assets.imageIcon;
 
@@ -168,6 +437,17 @@ bool ImageNode::Data::IsBrokenImageWithoutDimensions()
 ImageNode::Data* ImageNode::Construct(Allocator& allocator)
 {
 	return allocator.Alloc<ImageNode::Data>();
+}
+
+bool ImageNode::ShouldLoadDimensionsWhenImagesDisabled(Node* node)
+{
+	if (!node || node->type != Node::Image)
+	{
+		return false;
+	}
+
+	ImageNode::Data* data = static_cast<ImageNode::Data*>(node);
+	return data && !data->HasDimensions() && IsJpegSource(data->source);
 }
 
 void ImageNode::BeginLayoutContext(Layout& layout, Node* node)
@@ -220,14 +500,15 @@ void ImageNode::GenerateLayout(Layout& layout, Node* node)
 
 void ImageNode::LoadContent(Node* node, LoadTask& loadTask)
 {
-	if (!App::config.loadImages)
-	{
-		return;
-	}
-
 	ImageNode::Data* data = static_cast<ImageNode::Data*>(node);
 	if (data && data->state != ImageNode::ErrorDownloading && data->state != ImageNode::FinishedDownloadingContent) 
 	{
+		bool dimensionsOnlyForNoImages = !App::config.loadImages;
+		if (dimensionsOnlyForNoImages && (data->HasDimensions() || !IsJpegSource(data->source)))
+		{
+			return;
+		}
+
 		if (TryReuseImageContent(node))
 		{
 			return;
@@ -245,6 +526,10 @@ void ImageNode::LoadContent(Node* node, LoadTask& loadTask)
 		else 
 		{
 			bool loadDimensionsOnly = !data->HasDimensions();
+			if (dimensionsOnlyForNoImages && !loadDimensionsOnly)
+			{
+				return;
+			}
 			if (!loadDimensionsOnly && App::Get().pageLoadTask.HasContent())
 				return;
 
@@ -306,8 +591,20 @@ bool ImageNode::ParseContent(Node* node, char* buffer, size_t count)
 		bool loadDimensionsOnly = !data->HasDimensions();
 		LoadTask& loadTask = App::Get().pageContentLoadTask;
 		
-		if((loadTask.type == LoadTask::RemoteFile && ImageDecoder::CreateFromMIME(loadTask.request->GetContentType()))
-			|| ImageDecoder::CreateFromExtension(data->source))
+		if (!App::config.loadImages && !loadDimensionsOnly)
+		{
+			data->state = ImageNode::DownloadingDimensions;
+			FinishImageLoadSuccess(node);
+			return false;
+		}
+		else if(!App::config.loadImages && loadDimensionsOnly && IsJpegLoad(data, loadTask))
+		{
+			ResetJpegDimensionScanner();
+			data->state = ImageNode::DownloadingDimensions;
+			lastLinesDecoded = 0;
+			App::Get().ui.SetStatusMessage("Reading JPEG size...", StatusBarNode::GeneralStatus);
+		}
+		else if(CreateDecoderForImageLoad(data, loadTask))
 		{
 			ImageDecoder::Get()->Begin(&data->image, loadDimensionsOnly);
 			data->state = loadDimensionsOnly ? ImageNode::DownloadingDimensions : ImageNode::DownloadingContent;
@@ -321,7 +618,27 @@ bool ImageNode::ParseContent(Node* node, char* buffer, size_t count)
 		}
 	}
 
+	if (!App::config.loadImages && data->state == ImageNode::DownloadingDimensions)
+	{
+		uint8_t scanState = ScanJpegDimensions(&data->image, (uint8_t*)buffer, count);
+		if (scanState == JpegDimSuccess)
+		{
+			FinishImageLoadSuccess(node);
+		}
+		else if (scanState == JpegDimFailure)
+		{
+			ImageLoadError(node);
+		}
+
+		return scanState == JpegDimScanning;
+	}
+
 	ImageDecoder* decoder = ImageDecoder::Get();
+	if (!decoder)
+	{
+		ImageLoadError(node);
+		return false;
+	}
 
 	if (data->state == ImageNode::DownloadingContent)
 	{
@@ -337,38 +654,7 @@ bool ImageNode::ParseContent(Node* node, char* buffer, size_t count)
 	decoder->Process((uint8_t*) buffer, count);
 	if (decoder->GetState() == ImageDecoder::Success)
 	{
-		if (data->state == ImageNode::DownloadingDimensions)
-		{
-			data->state = ImageNode::FinishedDownloadingDimensions;
-		}
-		else
-		{
-			data->state = ImageNode::FinishedDownloadingContent;
-			App::Get().pageRenderer.MarkNodeDirty(node, lastLinesDecoded, node->size.y);
-		}
-
-		// Loop through image nodes in case this image is used multiple times
-		for (Node* n = node; n; n = n->GetNextInTree())
-		{
-			if (n->type == Node::Image)
-			{
-				ImageNode::Data* otherData = static_cast<ImageNode::Data*>(n);
-
-				if (otherData->source && !strcmp(data->source, otherData->source) && n != node)
-				{
-					if (!otherData->HasDimensions() || (otherData->image.width == data->image.width && otherData->image.height == data->image.height))
-					{
-						otherData->image = data->image;
-						otherData->state = data->state;
-
-						if (data->state == ImageNode::FinishedDownloadingContent)
-						{
-							App::Get().pageRenderer.MarkNodeDirty(n);
-						}
-					}
-				}
-			}
-		}
+		FinishImageLoadSuccess(node);
 	}
 	else if (decoder->GetState() == ImageDecoder::Decoding)
 	{

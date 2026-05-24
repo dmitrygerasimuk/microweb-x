@@ -76,11 +76,20 @@ void ImageDecoder::Allocate()
 
 ImageDecoder* ImageDecoder::Get()
 {
+	if (!imageDecoderUnion)
+	{
+		return nullptr;
+	}
 	return (ImageDecoder*)(imageDecoderUnion->buffer);
 }
 
 ImageDecoder* ImageDecoder::Create(DecoderType type)
 {
+    if (!imageDecoderUnion)
+    {
+        return nullptr;
+    }
+
     switch (type)
     {
     case ImageDecoder::Jpeg:
@@ -189,10 +198,10 @@ void ImageDecoder::Begin(Image* image, bool dimensionsOnly)
     outputImage->hasTransparency = false;
 }
 
-void ImageDecoder::CalculateImageDimensions(int sourceWidth, int sourceHeight)
+void ImageDecoder::CalculateImageDimensions(Image* image, int sourceWidth, int sourceHeight)
 {
-    outputImage->sourceWidth = sourceWidth;
-    outputImage->sourceHeight = sourceHeight;
+    image->sourceWidth = sourceWidth;
+    image->sourceHeight = sourceHeight;
     
     VideoModeInfo* modeInfo = Platform::video->GetVideoModeInfo();
 
@@ -214,31 +223,36 @@ void ImageDecoder::CalculateImageDimensions(int sourceWidth, int sourceHeight)
     int calculatedWidth = sourceWidth;
     int calculatedHeight = sourceHeight;
 
-    if (outputImage->width != 0)
+    if (image->width != 0)
     {
         // Specified by layout
-        calculatedWidth = outputImage->width;
+        calculatedWidth = image->width;
         
-        if (outputImage->height == 0)
+        if (image->height == 0)
         {
-            calculatedHeight = ((long)sourceHeight * outputImage->width) / sourceWidth;
+            calculatedHeight = ((long)sourceHeight * image->width) / sourceWidth;
             if (calculatedHeight <= 0)
                 calculatedHeight = 1;
         }
     }
-    if (outputImage->height != 0)
+    if (image->height != 0)
     {
         // Specified by layout
-        calculatedHeight = outputImage->height;
+        calculatedHeight = image->height;
 
-        if (outputImage->width == 0)
+        if (image->width == 0)
         {
-            calculatedWidth = ((long)sourceWidth * outputImage->height) / sourceHeight;
+            calculatedWidth = ((long)sourceWidth * image->height) / sourceHeight;
             if (calculatedWidth <= 0)
                 calculatedWidth = 1;
         }
     }
 
-    outputImage->width = calculatedWidth;
-    outputImage->height = calculatedHeight;
+    image->width = calculatedWidth;
+    image->height = calculatedHeight;
+}
+
+void ImageDecoder::CalculateImageDimensions(int sourceWidth, int sourceHeight)
+{
+    CalculateImageDimensions(outputImage, sourceWidth, sourceHeight);
 }

@@ -21,6 +21,8 @@ private:
 	};
 
 	bool AppendInput(uint8_t* data, size_t dataLength);
+	bool GetInputByte(uint32_t offset, uint8_t& value);
+	bool TryReadDimensions();
 	size_t ReadInput(uint8_t* buffer, size_t bytes);
 	bool TryPrepare();
 	bool AllocateOutputImage();
