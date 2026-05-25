@@ -137,13 +137,13 @@ Png.obj: $(SRC_PATH)\Image\Png.cpp
 	 $(CC) -fo=$@ $(CFLAGS) $<
 
 Inflate.obj: ..\..\lib\inflate\inflate.c
-	 wcc -fo=$@ -zq -0 -os -oh -ok -ol -oi -s -bt=DOS $(memory_model) $<
+	 wcc -fo=$@ -zq -0 -os -oh -ok -ol -oi -s -fpc -D__NO_87 -bt=DOS $(memory_model) $<
 
 Jpeg.obj: $(SRC_PATH)\Image\Jpeg.cpp
 	 $(CC) -fo=$@ $(CFLAGS) $<
 
 Tjpgd.obj: ..\..\lib\tjpgdec\src\tjpgd.c
-	 wcc -fo=$@ -zq -0 -os -oh -ok -ol -oi -s -bt=DOS $(memory_model) -i=..\..\lib\tjpgdec\src $<
+	 wcc -fo=$@ -zq -0 -os -oh -ok -ol -oi -s -fpc -D__NO_87 -bt=DOS $(memory_model) -i=..\..\lib\tjpgdec\src $<
 
 MemBlock.obj: $(SRC_PATH)\Memory\MemBlock.cpp
 	 $(CC) -fo=$@ $(CFLAGS) $<

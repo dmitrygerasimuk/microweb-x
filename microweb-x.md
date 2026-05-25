@@ -605,3 +605,164 @@ MICROWEB -netstats -netlegacy
 - Follow-up: `Node::Redraw()` now refreshes the software mouse immediately after `ShowMouse()`. This keeps the cursor visible during the blocking JPEG decode that follows the status redraw.
 - Tried JPEG colour channel LUTs for RGB+dither -> palette mapping, but dropped the static table because it made the DOS build too fat. Kept the smaller x-scale lookup table for scaled output up to 1024 pixels wide, avoiding per-pixel source-X division for large scaled JPEGs.
 - Verified after dropping the JPEG LUT with `project/DOS/build.bat`; `project/DOS/MicroWeb.exe` is 336528 bytes.
+
+## 2026-05-25 no-FPU / no-emu87 DOS build
+
+Goal for this pass:
+- Build `MicroWeb.exe` for DOS/Open Watcom 1.9 without pulling `emu87.lib`, `math87l.lib`, `8087` startup/emulator code, or scanf floating-point support into the binary.
+- Keep the changes narrow and DOS-friendly: no large refactor, no new runtime allocation, no modern C++.
+
+Initial branch state:
+- Branch: `feat-no-fpu`.
+- `git status` was clean before edits.
+- Recent log head was JPEG-related work:
+  - `296bbf9 Show JPEG dimensions with noimages`
+  - `fc6cd3d Use TJpgDec for JPEG decoding`
+  - `2476505 add tjpgdec lib@`
+
+### Removed `sscanf` from MicroWeb and mTCP TCPLIB path
+
+The first suspect was `sscanf`, because Watcom can pull large formatted-input runtime support and floating-point related code through scanf-family helpers.
+
+Replaced these call sites with small local parsers:
+- `src/HTTP.cpp`
+  - HTTP response status line parsing now uses `ParseHTTPStatusCode()`.
+  - Replaces `sscanf(s, "%3d", &responseCode)`.
+- `src/Parser.cpp`
+  - CSS colour parsing now uses `HexDigitValue()`, `ParseHexByte()`, and `ParseHexNibble()`.
+  - Replaces `#RRGGBB` / `#RGB` parsing through `sscanf`.
+- `lib/mTCP/TCPLIB/DNS.CPP`
+  - Numeric DNS input and hosts-file IP parsing now use a tiny local `parseIpv4Address()`.
+- `lib/mTCP/TCPLIB/UTILS.CPP`
+  - mTCP config parsing now uses small local helpers:
+    - `parseUnsignedDecimal()`
+    - `parseUnsignedHex()`
+    - `parsePrefixedHex()`
+    - `parseWord()`
+    - `parseIpv4Address()`
+    - `parseParenUnsignedLong()`
+  - Covers packet interrupt, hostname, IP/netmask/gateway/nameserver, domain, hosts filename, MTU, DHCP timestamp/lease fields, and `DEBUGGING=0x...`.
+- `lib/mTCP/TCPLIB/UNICODE.CPP`
+  - Unicode translation table loading now uses `parseHexToken()` instead of `sscanf(lineBuffer, "%x %x", ...)`.
+
+After this step:
+- `rg -n "\bsscanf\s*\(" src lib/mTCP/TCPLIB` returned no matches.
+- Full repo still has `sscanf` in standalone mTCP apps/tools, but those are not linked into MicroWeb:
+  - `lib/mTCP/APPS/...`
+  - `lib/mTCP/UTILS/PATCH.CPP`
+
+### First rebuild after removing `sscanf`
+
+Command:
+
+```bat
+cd project\DOS
+rebuild.bat
+```
+
+Result:
+- DOS build completed.
+- `project/DOS/MicroWeb.exe` size after this stage: `334128` bytes.
+- `project/DOS/map.map` still showed FPU/emulator symbols:
+  - `c:\watcom19/lib286/dos\emu87.lib`
+  - `c:\watcom19/lib286\math87l.lib`
+  - `__init_8087_emu`
+  - `__8087`
+  - `___EFG_scanf`
+
+Conclusion:
+- Removing `sscanf` was necessary but not sufficient.
+
+### Found TJpgDec as the remaining FPU source
+
+Binary search via object/string scan showed the real remaining anchor:
+
+```bat
+rg -a -n "__init_87|__8087|__CHP|FJSRQQ|FIWRQQ" project\DOS -g "*.obj" -g "*.exe"
+```
+
+It pointed at:
+- `project/DOS/Tjpgd.obj`
+
+The Makefile was compiling C-only objects differently from the C++ objects:
+- C++ objects used `-fpc -D__NO_87`.
+- `Tjpgd.obj` and `Inflate.obj` were built with `wcc` without those no-FPU flags.
+
+Changed `project/DOS/Makefile`:
+- `Inflate.obj` now builds with `-fpc -D__NO_87`.
+- `Tjpgd.obj` now builds with `-fpc -D__NO_87`.
+
+After rebuilding:
+- `emu87.lib` and `math87l.lib` disappeared from the map.
+- `FJSRQQ`, `FIWRQQ`, `FIDRQQ`, `FISRQQ`, `__CHP`, and `__init_87_emulator` disappeared from OBJ/EXE scans.
+- `MicroWeb.exe` size dropped to `327136` bytes.
+
+### Removed compile-time floating literals from TJpgDec
+
+Even with `-fpc -D__NO_87`, `Tjpgd.obj` still contained Watcom float conversion/math helper references:
+- `__I4FD`
+- `__FDM`
+- `__FDI4`
+
+Cause:
+- `lib/tjpgdec/src/tjpgd.c` had compile-time floating literals in fixed-point tables and colour conversion constants, for example:
+  - `(uint16_t)(1.38704*8192)`
+  - `(int32_t)(1.41421*4096)`
+  - `(int)(1.402 * CVACC)`
+
+Fix:
+- Replaced TJpgDec floating expressions with precomputed integer fixed-point constants.
+- `Ipsf[64]` now stores the already-computed `value * 8192` integer table.
+- IDCT constants now use integers:
+  - `M13 = 5792`
+  - `M2 = 4433`
+  - `M4 = 10703`
+  - `M5 = 7568`
+- YCbCr conversion constants now use integer values for both Watcom 16-bit and wider-int builds:
+  - for `CVACC == 128`: `179`, `44`, `91`, `226`
+  - for `CVACC == 1024`: `1435`, `352`, `731`, `1814`
+
+This preserves the same fixed-point algorithm, but avoids asking Watcom to evaluate floating-point constants in the DOS build.
+
+### Final verification
+
+Command:
+
+```bat
+cd project\DOS
+rebuild.bat
+```
+
+Result:
+- Open Watcom 1.9 DOS build completed.
+- `project/DOS/MicroWeb.exe` final size: `320560` bytes.
+- `project/DOS/map.map` final size: `248826` bytes.
+
+Checks that returned no matches:
+
+```bat
+rg -n -i "emu87|math87|8087|__87|__I4FD|__U4FD|__FDA|__FDM|__FDD|__FDI4|__FDU4|__RDI4|__RDU4|__CHP|FJSRQQ|FIWRQQ|FIDRQQ|FISRQQ|__init_87_emulator|sscanf|\bscanf\b" project\DOS\map.map
+rg -a -n "__I4FD|__U4FD|__FDA|__FDM|__FDD|__FDI4|__FDU4|__RDI4|__RDU4|__CHP|FJSRQQ|FIWRQQ|FIDRQQ|FISRQQ|__init_87_emulator" project\DOS -g "*.obj" -g "*.exe"
+rg -n "\bsscanf\s*\(" src lib\mTCP\TCPLIB lib\tjpgdec\src project\DOS\Makefile
+```
+
+Existing non-blocking Watcom warnings still appear:
+- `Parser.cpp`: unreachable code.
+- `Interface.cpp`: unreachable code.
+- `DOSNet.cpp`: no reference to `__static_assert`.
+- `Surf8bpp.cpp` / `SurfVESA.cpp`: unused `edge`.
+- `Surf1512.cpp`: unused `SetBorderColour`.
+
+### Files touched in this pass
+
+- `src/HTTP.cpp`
+- `src/Parser.cpp`
+- `lib/mTCP/TCPLIB/DNS.CPP`
+- `lib/mTCP/TCPLIB/UTILS.CPP`
+- `lib/mTCP/TCPLIB/UNICODE.CPP`
+- `lib/tjpgdec/src/tjpgd.c`
+- `project/DOS/Makefile`
+- `project/DOS/map.map`
+
+Note:
+- `project/DOS/map.map` is tracked and changed because it is regenerated by the DOS build. Decide at commit time whether to include it in the no-FPU commit or keep generated map updates separate.

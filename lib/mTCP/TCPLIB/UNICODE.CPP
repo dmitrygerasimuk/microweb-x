@@ -26,6 +26,7 @@
 
 #include "unicode.h"
 
+#include <ctype.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -44,6 +45,32 @@ uint16_t Unicode::XlateTableItems = 0;
 // a code page glyph should only map to one Unicode code point.  We
 // use the first Unicode code point to appear for a code page glyph.
 small_cp_t Unicode::UpperAsciiCodepoints[128];
+
+static int hexDigitValue( char c ) {
+  if ( (c >= '0') && (c <= '9') ) return c - '0';
+  if ( (c >= 'a') && (c <= 'f') ) return c - 'a' + 10;
+  if ( (c >= 'A') && (c <= 'F') ) return c - 'A' + 10;
+  return -1;
+}
+
+static int parseHexToken( const char *text, int *value, const char **endPtr ) {
+  int result = 0;
+  int digit;
+  uint8_t digits = 0;
+
+  while ( isspace( *text ) ) text++;
+
+  while ( (digit = hexDigitValue( *text )) >= 0 ) {
+    result = (result << 4) | digit;
+    text++;
+    digits++;
+  }
+
+  if ( digits == 0 ) return 0;
+  *value = result;
+  if ( endPtr ) *endPtr = text;
+  return 1;
+}
 
 
 
@@ -80,11 +107,14 @@ void Unicode::loadXlateTable( const char *filename ) {
     if ( (lineBuffer[0] != '\n') && (lineBuffer[0] != '#') ) {
 
       int u, c;
-      int rc = sscanf( lineBuffer, "%x %x", &u, &c );
+      const char *next;
+      int rc = 0;
 
-      if ( rc == EOF ) {
-        // eof, no problem
-      } else if (rc != 2 ) {
+      if ( parseHexToken( lineBuffer, &u, &next ) && parseHexToken( next, &c, NULL ) ) {
+        rc = 2;
+      }
+
+      if (rc != 2 ) {
         printf( "Failed to read two values on a line." );
       } else {
 

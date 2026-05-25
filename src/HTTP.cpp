@@ -1,6 +1,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <ctype.h>
 #include "HTTP.h"
 #include "App.h"
 
@@ -71,6 +72,24 @@ static bool CookiePathMatches(const char* requestPath, const char* cookiePath)
 		return true;
 	}
 	return requestPath[cookiePathLength] == '\0' || requestPath[cookiePathLength] == '/';
+}
+
+static bool ParseHTTPStatusCode(const char* text, int& code)
+{
+	int value = 0;
+	int digits = 0;
+	while (*text && digits < 3 && isdigit((unsigned char)*text))
+	{
+		value = value * 10 + (*text - '0');
+		text++;
+		digits++;
+	}
+	if (!digits)
+	{
+		return false;
+	}
+	code = value;
+	return true;
 }
 
 HTTPRequest::HTTPRequest() : status(HTTPRequest::Stopped), internalStatus(HTTPRequest::InvalidState), sock(NULL), requestOptions(NULL), requestType(HTTPRequest::Get)
@@ -697,7 +716,7 @@ void HTTPRequest::Update()
 							s++;
 						}
 
-						if ((s == s2) || (*s == 0) || (sscanf(s, "%3d", &responseCode) != 1)) {
+						if ((s == s2) || (*s == 0) || !ParseHTTPStatusCode(s, responseCode)) {
 							MarkError(MalformedHTTPVersionLineError);
 							return;
 						}

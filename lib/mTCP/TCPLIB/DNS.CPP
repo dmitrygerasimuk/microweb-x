@@ -71,6 +71,33 @@ Dns::DNS_Pending_Rec_t Dns::pendingQuery;
 
 static uint8_t Dns_initialSendSpin = 1;
 
+static int parseIpv4Address( const char *text, uint16_t *octets ) {
+
+  uint8_t part = 0;
+
+  while ( part < 4 ) {
+    uint16_t value = 0;
+    uint8_t digits = 0;
+
+    while ( isdigit( *text ) ) {
+      value = (value * 10) + (*text - '0');
+      if ( value > 255 ) return 0;
+      text++;
+      digits++;
+    }
+
+    if ( digits == 0 ) return 0;
+
+    octets[part++] = value;
+
+    if ( part == 4 ) break;
+    if ( *text != '.' ) return 0;
+    text++;
+  }
+
+  return (*text == 0) || isspace( *text );
+}
+
 
 
 // DNS cache table data and functions
@@ -276,13 +303,12 @@ int8_t Dns::resolve( const char *serverName, IpAddr_t target, uint8_t sendReq ) 
   }
 
   if ( allNumeric ) {
-    uint16_t tmp1, tmp2, tmp3, tmp4;
-    int rc = sscanf( serverName, "%d.%d.%d.%d", &tmp1, &tmp2, &tmp3, &tmp4 );
-    if ( rc == 4 ) {
-      target[0] = tmp1;
-      target[1] = tmp2;
-      target[2] = tmp3;
-      target[3] = tmp4;
+    uint16_t octets[4];
+    if ( parseIpv4Address( serverName, octets ) ) {
+      target[0] = octets[0];
+      target[1] = octets[1];
+      target[2] = octets[2];
+      target[3] = octets[3];
       return 0;
     }
   }
@@ -1025,7 +1051,7 @@ void Dns::scanHostsFile( const char *target1, const char *target2, IpAddr_t resu
     return;
   }
 
-  uint16_t tmp1, tmp2, tmp3, tmp4;
+  uint16_t octets[4];
 
   bool found = false;
 
@@ -1049,8 +1075,7 @@ void Dns::scanHostsFile( const char *target1, const char *target2, IpAddr_t resu
     }
 
 
-    int rc = sscanf( token, "%d.%d.%d.%d", &tmp1, &tmp2, &tmp3, &tmp4 );
-    if ( rc != 4 ) {
+    if ( !parseIpv4Address( token, octets ) ) {
       puts( "Skipping invalid IP address in hosts file." );
       continue;
     }
@@ -1066,7 +1091,7 @@ void Dns::scanHostsFile( const char *target1, const char *target2, IpAddr_t resu
 
       if ( (stricmp( token, target1 ) == 0) || ((*target2 != 0) && (stricmp( token, target2) == 0)) ) {
         found = true;
-        result[0] = tmp1; result[1] = tmp2; result[2] = tmp3; result[3] = tmp4;
+        result[0] = octets[0]; result[1] = octets[1]; result[2] = octets[2]; result[3] = octets[3];
         // printf( "Match: %d.%d.%d.%d\n", tmp1, tmp2, tmp3, tmp4 );
         break;
       }

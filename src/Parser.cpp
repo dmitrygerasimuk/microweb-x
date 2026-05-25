@@ -1340,6 +1340,46 @@ NamedColour namedColours[] =
 
 #define NUM_NAMED_COLOURS (sizeof(namedColours) / sizeof(NamedColour))
 
+static int HexDigitValue(char c)
+{
+	if (c >= '0' && c <= '9')
+	{
+		return c - '0';
+	}
+	if (c >= 'a' && c <= 'f')
+	{
+		return c - 'a' + 10;
+	}
+	if (c >= 'A' && c <= 'F')
+	{
+		return c - 'A' + 10;
+	}
+	return -1;
+}
+
+static bool ParseHexByte(const char* text, uint8_t& value)
+{
+	int high = HexDigitValue(text[0]);
+	int low = HexDigitValue(text[1]);
+	if (high < 0 || low < 0)
+	{
+		return false;
+	}
+	value = (uint8_t)((high << 4) | low);
+	return true;
+}
+
+static bool ParseHexNibble(const char* text, uint8_t& value)
+{
+	int digit = HexDigitValue(*text);
+	if (digit < 0)
+	{
+		return false;
+	}
+	value = (uint8_t)(digit | (digit << 4));
+	return true;
+}
+
 uint8_t HTMLParser::ParseColourCode(const char* colourCode)
 {
 	if (colourCode[0] == '#')
@@ -1348,14 +1388,15 @@ uint8_t HTMLParser::ParseColourCode(const char* colourCode)
 		int codeLength = (int)strlen(colourCode + 1);
 		if (codeLength == 6 || codeLength == 8)
 		{
-			sscanf(colourCode, "#%02hhx%02hhx%02hhx", &red, &green, &blue);
+			ParseHexByte(colourCode + 1, red);
+			ParseHexByte(colourCode + 3, green);
+			ParseHexByte(colourCode + 5, blue);
 		}
 		else if (codeLength == 3 || codeLength == 4)
 		{
-			sscanf(colourCode, "#%1hhx%1hhx%1hhx", &red, &green, &blue);
-			red += red * 16;
-			green += green * 16;
-			blue += blue * 16;
+			ParseHexNibble(colourCode + 1, red);
+			ParseHexNibble(colourCode + 2, green);
+			ParseHexNibble(colourCode + 3, blue);
 		}
 
 		if (Platform::video->paletteLUT)
