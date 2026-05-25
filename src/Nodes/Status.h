@@ -19,7 +19,7 @@ public:
 	class Data : public Node
 	{
 	public:
-		Data() : Node(Node::StatusBar) {}
+		Data() : Node(Node::StatusBar) { networkStatus[0] = '\0'; }
 
 		struct Message
 		{
@@ -37,12 +37,14 @@ public:
 			char message[STATUS_MESSAGE_BUFFER_SIZE];
 		};
 		Message messages[NumStatusTypes];
+		char networkStatus[20];
 	};
 
 	static StatusBarNode::Data* Construct(Allocator& allocator);
 	virtual void Draw(DrawContext& context, Node* node) override;
 
 	static void SetStatus(Node* node, const char* message, StatusType type);
+	static void UpdateNetworkStatus(Node* node);
 };
 
 #endif

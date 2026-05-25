@@ -65,6 +65,8 @@ public:
 	const char* GetContentType() { return contentType; }
 	long GetContentSize() { return contentSize;  }
 	long GetBytesDownloaded() { return bytesDownloaded; }
+	bool IsSending() const;
+	bool IsReceiving() const;
 
 private:
 	enum InternalStatus
@@ -132,6 +134,8 @@ private:
 	int lineBufferSize;
 	int lineBufferSendPos;
 	int contentSendPos;
+	clock_t lastSendActivityTime;
+	clock_t lastReceiveActivityTime;
 
 	long contentRemaining;
 	long contentSize;

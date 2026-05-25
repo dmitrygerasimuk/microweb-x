@@ -104,6 +104,45 @@ static void FormatDownloadResult(char* buffer, int bufferSize, long bytes, clock
 	snprintf(buffer, bufferSize, "Download complete: %s in %ld.%ld sec (%ld KB/s)", downloaded, seconds, tenths, speedKbps);
 }
 
+static void UpdateNetworkStatusTaskActivity(LoadTask& task, bool& sending, bool& receiving)
+{
+	if (task.type != LoadTask::RemoteFile)
+	{
+		return;
+	}
+	if (!task.request)
+	{
+		return;
+	}
+
+	bool taskSending = task.request->IsSending();
+	bool taskReceiving = task.request->IsReceiving();
+	sending = sending || taskSending;
+	receiving = receiving || taskReceiving;
+}
+
+static long GetNetworkStatusTaskBytes(LoadTask& task)
+{
+	if (task.type == LoadTask::RemoteFile)
+	{
+		return task.GetBytesDownloaded();
+	}
+	return 0;
+}
+
+void App::GetNetworkStatusBarInfo(long& bytesReceived, bool& sending, bool& receiving)
+{
+	long pageLoadBytes = GetNetworkStatusTaskBytes(pageLoadTask);
+	long contentBytes = GetNetworkStatusTaskBytes(pageContentLoadTask);
+
+	sending = false;
+	receiving = false;
+	UpdateNetworkStatusTaskActivity(pageLoadTask, sending, receiving);
+	UpdateNetworkStatusTaskActivity(pageContentLoadTask, sending, receiving);
+
+	bytesReceived = pageNetworkCompletedBytes + pageLoadBytes + contentBytes;
+}
+
 static unsigned long ParseByteSize(const char* value)
 {
 	if (!value || !*value)
@@ -230,6 +269,7 @@ App::App()
 	bulkTransferFirstByteTime = 0;
 	bulkTransferLastStatsTime = 0;
 	bulkTransferLastStatsBytes = 0;
+	pageNetworkCompletedBytes = 0;
 	bulkTransferReadCalls = 0;
 	bulkTransferZeroReads = 0;
 	bulkTransferPumpCalls = 0;
@@ -750,6 +790,10 @@ void App::Run(int argc, char* argv[])
 						(long)clock(), loadTaskTargetNode, page.layout.IsFinished());
 				}
 				loadTaskTargetNode->Handler().FinishContent(loadTaskTargetNode, pageContentLoadTask);
+				pageNetworkCompletedBytes += GetNetworkStatusTaskBytes(pageContentLoadTask);
+				pageContentLoadTask.Stop();
+				pageContentLoadTask.bytesDownloaded = 0;
+				pageContentLoadTask.contentSize = 0;
 				loadTaskTargetNode = page.ProcessNextLoadTask(loadTaskTargetNode, pageContentLoadTask);
 				if (config.networkStats)
 				{
@@ -802,6 +846,7 @@ void App::Run(int argc, char* argv[])
 
 		UpdateIdleNetwork();
 		MaybeLogLoopNetStats();
+		ui.UpdateStatusBarNetwork();
 		if (firstLoop)
 		{
 			MemoryDebugLog("BOOT first loop ui update done");
@@ -1090,6 +1135,7 @@ void App::RequestNewPage(HTTPRequest::RequestType requestType, const char* url, 
 	if (!url || !*url)
 		return;
 	StopLoad();
+	pageNetworkCompletedBytes = 0;
 	requestedDownload = false;
 	pageLoadTask.Load(requestType, url, options);
 	requestedNewPage = true;

@@ -42,6 +42,7 @@ public:
 
 	void SetStatusMessage(const char* message, StatusBarNode::StatusType type);
 	void ClearStatusMessage(StatusBarNode::StatusType type);
+	void UpdateStatusBarNetwork();
 
 	void UpdatePageScrollBar();
 

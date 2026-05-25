@@ -1254,6 +1254,11 @@ void AppInterface::ClearStatusMessage(StatusBarNode::StatusType type)
 	StatusBarNode::SetStatus(statusBarNode, "", type);
 }
 
+void AppInterface::UpdateStatusBarNetwork()
+{
+	StatusBarNode::UpdateNetworkStatus(statusBarNode);
+}
+
 void AppInterface::ScrollRelative(int delta)
 {
 	int oldScrollPositionY = scrollPositionY;

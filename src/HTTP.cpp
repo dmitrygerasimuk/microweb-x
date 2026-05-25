@@ -9,6 +9,7 @@
 #define MAX_COOKIE_NAME_LENGTH 32
 #define MAX_COOKIE_VALUE_LENGTH 96
 #define MAX_COOKIE_PATH_LENGTH 64
+#define HTTP_ACTIVITY_DISPLAY_TICKS (CLOCKS_PER_SEC / 2)
 
 struct StoredCookie
 {
@@ -92,6 +93,11 @@ static bool ParseHTTPStatusCode(const char* text, int& code)
 	return true;
 }
 
+static bool IsRecentHTTPActivity(clock_t activityTime)
+{
+	return activityTime && clock() - activityTime <= HTTP_ACTIVITY_DISPLAY_TICKS;
+}
+
 HTTPRequest::HTTPRequest() : status(HTTPRequest::Stopped), internalStatus(HTTPRequest::InvalidState), sock(NULL), requestOptions(NULL), requestType(HTTPRequest::Get)
 {
 	contentType[0] = '\0';
@@ -102,6 +108,8 @@ void HTTPRequest::Reset()
 	lineBufferSize = 0;
 	lineBufferSendPos = -1;
 	contentSendPos = 0;
+	lastSendActivityTime = 0;
+	lastReceiveActivityTime = 0;
 	redirectLocation[0] = '\0';
 	redirectRequestType = requestType;
 	contentType[0] = '\0';
@@ -146,6 +154,7 @@ bool HTTPRequest::SendPendingWrites()
 		int rc = sock->Send((uint8_t*)(lineBuffer + lineBufferSendPos), lineBufferSize - lineBufferSendPos);
 		if (rc > 0)
 		{
+			lastSendActivityTime = clock();
 			lineBufferSendPos += rc;
 			if (lineBufferSendPos >= lineBufferSize)
 			{
@@ -179,6 +188,7 @@ bool HTTPRequest::SendRequestContent()
 	int rc = sock->Send((uint8_t*)(requestOptions->contentData + contentSendPos), contentLength - contentSendPos);
 	if (rc > 0)
 	{
+		lastSendActivityTime = clock();
 		contentSendPos += rc;
 	}
 	else if (rc < 0)
@@ -186,6 +196,23 @@ bool HTTPRequest::SendRequestContent()
 		MarkError(WriteLineError);
 	}
 	return status != HTTPRequest::Error && contentSendPos < contentLength;
+}
+
+bool HTTPRequest::IsSending() const
+{
+	return IsRecentHTTPActivity(lastSendActivityTime) ||
+		(sock && (lineBufferSendPos >= 0 || internalStatus == SendHeaders || internalStatus == SendContent));
+}
+
+bool HTTPRequest::IsReceiving() const
+{
+	return IsRecentHTTPActivity(lastReceiveActivityTime) ||
+		(sock && (status == HTTPRequest::Downloading ||
+		internalStatus == ReceiveHeaderResponse ||
+		internalStatus == ReceiveHeaderContent ||
+		internalStatus == ReceiveContent ||
+		internalStatus == ParseChunkHeaderLineBreak ||
+		internalStatus == ParseChunkHeader));
 }
 
 void HTTPRequest::LogCookieRejected(const char* reason, const char* headerValue)
@@ -466,6 +493,7 @@ size_t HTTPRequest::ReadData(char* buffer, size_t count)
 		}
 		else if(rc > 0)
 		{
+			lastReceiveActivityTime = clock();
 			ResetTimeOutTimer();
 
 			int bytesRead = rc;
@@ -880,6 +908,7 @@ bool HTTPRequest::ReadLine()
 			MarkError(ContentReceiveError);
 			return false;
 		}
+		lastReceiveActivityTime = clock();
 
 		if (lineBufferSize >= LINE_BUFFER_SIZE)
 		{

@@ -119,6 +119,7 @@ public:
 	void DownloadURL(const char* url);
 	void ShowErrorPage(const char* message);
 	bool IsBulkTransferActive() const { return bulkTransferActive; }
+	void GetNetworkStatusBarInfo(long& bytesReceived, bool& sending, bool& receiving);
 
 	static App& Get() { return *app; }
 	static void LogNetworkStats(const char* fmt, ...);
@@ -168,6 +169,7 @@ private:
 	clock_t bulkTransferFirstByteTime;
 	clock_t bulkTransferLastStatsTime;
 	long bulkTransferLastStatsBytes;
+	long pageNetworkCompletedBytes;
 	unsigned long bulkTransferReadCalls;
 	unsigned long bulkTransferZeroReads;
 	unsigned long bulkTransferPumpCalls;
