@@ -153,6 +153,118 @@ void ( __interrupt __far *Utils::oldCtrlCHandler)( );
 char Utils::lineBuffer[UTILS_LINEBUFFER_LEN];
 char Utils::parmName[UTILS_PARAMETER_LEN];
 
+static const char *skipSpace( const char *text ) {
+  while ( text && isspace( *text ) ) text++;
+  return text;
+}
+
+static int hexDigitValue( char c ) {
+  if ( (c >= '0') && (c <= '9') ) return c - '0';
+  if ( (c >= 'a') && (c <= 'f') ) return c - 'a' + 10;
+  if ( (c >= 'A') && (c <= 'F') ) return c - 'A' + 10;
+  return -1;
+}
+
+static int parseUnsignedDecimal( const char *text, unsigned long *value, const char **endPtr ) {
+  unsigned long result = 0;
+  uint8_t digits = 0;
+
+  text = skipSpace( text );
+  if ( text == NULL ) return 0;
+
+  while ( isdigit( *text ) ) {
+    result = (result * 10ul) + (unsigned long)(*text - '0');
+    text++;
+    digits++;
+  }
+
+  if ( digits == 0 ) return 0;
+  *value = result;
+  if ( endPtr ) *endPtr = text;
+  return 1;
+}
+
+static int parseUnsignedHex( const char *text, unsigned int *value ) {
+  unsigned int result = 0;
+  uint8_t digits = 0;
+  int digit;
+
+  text = skipSpace( text );
+  if ( text == NULL ) return 0;
+
+  if ( (text[0] == '0') && ((text[1] == 'x') || (text[1] == 'X')) ) {
+    text += 2;
+  }
+
+  while ( (digit = hexDigitValue( *text )) >= 0 ) {
+    result = (result << 4) | (unsigned int)digit;
+    text++;
+    digits++;
+  }
+
+  if ( digits == 0 ) return 0;
+  *value = result;
+  return 1;
+}
+
+static int parsePrefixedHex( const char *text, unsigned int *value ) {
+  text = skipSpace( text );
+  if ( text == NULL ) return 0;
+  if ( (text[0] != '0') || ((text[1] != 'x') && (text[1] != 'X')) ) return 0;
+  return parseUnsignedHex( text + 2, value );
+}
+
+static int parseWord( const char *text, char *target, uint16_t targetLen ) {
+  uint16_t len = 0;
+
+  text = skipSpace( text );
+  if ( (text == NULL) || (*text == 0) || (targetLen == 0) ) return 0;
+
+  while ( *text && !isspace( *text ) ) {
+    if ( len + 1 < targetLen ) target[len++] = *text;
+    text++;
+  }
+
+  target[len] = 0;
+  return len != 0;
+}
+
+static int parseIpv4Address( const char *text, uint16_t *octets ) {
+  uint8_t part = 0;
+
+  text = skipSpace( text );
+  if ( text == NULL ) return 0;
+
+  while ( part < 4 ) {
+    unsigned long value;
+    const char *end;
+
+    if ( !parseUnsignedDecimal( text, &value, &end ) || (value > 255ul) ) return 0;
+
+    octets[part++] = (uint16_t)value;
+    text = end;
+
+    if ( part == 4 ) break;
+    if ( *text != '.' ) return 0;
+    text++;
+  }
+
+  return 1;
+}
+
+static int parseParenUnsignedLong( const char *text, unsigned long *value ) {
+  const char *end;
+
+  text = skipSpace( text );
+  if ( (text == NULL) || (*text != '(') ) return 0;
+  text++;
+
+  if ( !parseUnsignedDecimal( text, value, &end ) ) return 0;
+  end = skipSpace( end );
+
+  return *end == ')';
+}
+
 
 
 
@@ -314,7 +426,7 @@ int8_t Utils::parseEnv( void ) {
   time_t dhcpLease = 0;
   time_t dhcpLeaseThreshold = DHCP_LEASE_THRESHOLD;
 
-  uint16_t tmp1, tmp2, tmp3, tmp4;
+  uint16_t tmp[4];
 
   const char *errorParm = NULL;
 
@@ -340,72 +452,71 @@ int8_t Utils::parseEnv( void ) {
     if ( *parmName == 0 ) continue; // Blank line
 
     if ( stricmp( parmName, Parm_PacketInt ) == 0 ) {
-      int rc = sscanf( nextTokenPtr, "%x", &packetInt );
-      if ( rc != 1 ) {
+      unsigned int value;
+      if ( !parseUnsignedHex( nextTokenPtr, &value ) || (value > 0xffu) ) {
         errorParm = Parm_PacketInt;
+      } else {
+        packetInt = (uint8_t)value;
       }
     }
 
     else if ( stricmp( parmName, Parm_Hostname ) == 0 ) {
-      int rc = sscanf( nextTokenPtr, "%s", MyHostname );
-      if ( rc != 1 ) {
+      if ( !parseWord( nextTokenPtr, MyHostname, 20 ) ) {
         errorParm = Parm_Hostname;
       }
     }
 
     else if ( stricmp( parmName, Parm_IpAddr ) == 0 ) {
-      int rc = sscanf( nextTokenPtr, "%d.%d.%d.%d\n", &tmp1, &tmp2, &tmp3, &tmp4 );
-      if ( rc != 4 ) {
+      if ( !parseIpv4Address( nextTokenPtr, tmp ) ) {
         errorParm = Parm_IpAddr;
+      } else {
+        Ip::setMyIpAddr( tmp[0], tmp[1], tmp[2], tmp[3] );
       }
-      Ip::setMyIpAddr( tmp1, tmp2, tmp3, tmp4 );
     }
 
     else if ( stricmp( parmName, Parm_Netmask ) == 0 ) {
-      int rc = sscanf( nextTokenPtr, "%d.%d.%d.%d\n", &tmp1, &tmp2, &tmp3, &tmp4 );
-      if ( rc != 4 ) {
+      if ( !parseIpv4Address( nextTokenPtr, tmp ) ) {
         errorParm = Parm_Netmask;
+      } else {
+        Ip::setMyNetmask( tmp[0], tmp[1], tmp[2], tmp[3] );
       }
-      Ip::setMyNetmask( tmp1, tmp2, tmp3, tmp4 );
     }
 
     else if ( stricmp( parmName, Parm_Gateway ) == 0 ) {
-      int rc = sscanf( nextTokenPtr, "%d.%d.%d.%d\n", &tmp1, &tmp2, &tmp3, &tmp4 );
-      if ( rc != 4 ) {
+      if ( !parseIpv4Address( nextTokenPtr, tmp ) ) {
         errorParm = Parm_Gateway;
+      } else {
+        Gateway[0] = tmp[0]; Gateway[1] = tmp[1];
+        Gateway[2] = tmp[2]; Gateway[3] = tmp[3];
       }
-      Gateway[0] = tmp1; Gateway[1] = tmp2;
-      Gateway[2] = tmp3; Gateway[3] = tmp4;
     }
 
 
     #ifdef COMPILE_DNS
     else if ( stricmp( parmName, Parm_Nameserver ) == 0 ) {
-      int rc = sscanf( nextTokenPtr, "%d.%d.%d.%d\n", &tmp1, &tmp2, &tmp3, &tmp4 );
-      if ( rc != 4 ) {
+      if ( !parseIpv4Address( nextTokenPtr, tmp ) ) {
         errorParm = Parm_Nameserver;
+      } else {
+        Dns::NameServer[0] = tmp[0]; Dns::NameServer[1] = tmp[1];
+        Dns::NameServer[2] = tmp[2]; Dns::NameServer[3] = tmp[3];
       }
-      Dns::NameServer[0] = tmp1; Dns::NameServer[1] = tmp2;
-      Dns::NameServer[2] = tmp3; Dns::NameServer[3] = tmp4;
     }
     else if ( stricmp( parmName, Parm_Nameserver_preferred ) == 0 ) {
-      int rc = sscanf( nextTokenPtr, "%d.%d.%d.%d\n", &tmp1, &tmp2, &tmp3, &tmp4 );
-      if ( rc != 4 ) {
+      if ( !parseIpv4Address( nextTokenPtr, tmp ) ) {
         errorParm = Parm_Nameserver_preferred;
+      } else {
+        Preferred_nameserver[0] = tmp[0]; Preferred_nameserver[1] = tmp[1];
+        Preferred_nameserver[2] = tmp[2]; Preferred_nameserver[3] = tmp[3];
+        Preferred_nameserver_set = true;
       }
-      Preferred_nameserver[0] = tmp1; Preferred_nameserver[1] = tmp2;
-      Preferred_nameserver[2] = tmp3; Preferred_nameserver[3] = tmp4;
-      Preferred_nameserver_set = true;
     }
     else if ( stricmp( parmName, Parm_Domain ) == 0 ) {
-      int rc = sscanf( nextTokenPtr, "%s", Dns::Domain );
-      if ( rc != 1 ) {
+      if ( !parseWord( nextTokenPtr, Dns::Domain, DNS_MAX_DOMAIN_LEN ) ) {
         errorParm = Parm_Domain;
       }
     }
     else if ( stricmp( parmName, Parm_HostsFilename ) == 0 ) {
-      int rc = sscanf( nextTokenPtr, "%s", Dns::HostsFilename );
-      if ( rc != 1 ) {
+      if ( !parseWord( nextTokenPtr, Dns::HostsFilename, DOS_MAX_PATHFILE_LENGTH ) ) {
         errorParm = Parm_HostsFilename;
       }
     }
@@ -413,8 +524,14 @@ int8_t Utils::parseEnv( void ) {
 
     else if ( stricmp( parmName, Parm_Mtu ) == 0 ) {
       uint16_t newMtu;
-      int rc = sscanf( nextTokenPtr, "%d\n", &newMtu );
-      if ( (rc != 1) || (newMtu < ETH_MTU_MIN) || (newMtu > ETH_MTU_MAX) ) {
+      unsigned long value;
+      if ( !parseUnsignedDecimal( nextTokenPtr, &value, NULL ) || (value > 0xfffful) ) {
+        errorParm = Parm_Mtu;
+        newMtu = MyMTU;
+      } else {
+        newMtu = (uint16_t)value;
+      }
+      if ( (newMtu < ETH_MTU_MIN) || (newMtu > ETH_MTU_MAX) ) {
         errorParm = Parm_Mtu;
       }
       MyMTU = newMtu;
@@ -422,18 +539,21 @@ int8_t Utils::parseEnv( void ) {
 
     else if ( stricmp( parmName, "TIMESTAMP" ) == 0 ) {
       // Note the leading whitespace before the paren ... it needs to be there.
-      int rc = sscanf( nextTokenPtr, " ( %lu )", &dhcpTimestamp );
-      if ( rc != 1 ) dhcpTimestamp = 0;
+      unsigned long value;
+      if ( parseParenUnsignedLong( nextTokenPtr, &value ) ) dhcpTimestamp = (time_t)value;
+      else dhcpTimestamp = 0;
     }
 
     else if ( stricmp( parmName, "LEASE_TIME" ) == 0 ) {
-      int rc = sscanf( nextTokenPtr, "%lu", &dhcpLease );
-      if ( rc != 1 ) dhcpLease = 0;
+      unsigned long value;
+      if ( parseUnsignedDecimal( nextTokenPtr, &value, NULL ) ) dhcpLease = (time_t)value;
+      else dhcpLease = 0;
     }
 
     else if ( stricmp( parmName, "DHCP_LEASE_THRESHOLD" ) == 0 ) {
-      int rc = sscanf( nextTokenPtr, "%lu", &dhcpLeaseThreshold );
-      if ( rc != 1 ) dhcpLeaseThreshold = DHCP_LEASE_THRESHOLD;
+      unsigned long value;
+      if ( parseUnsignedDecimal( nextTokenPtr, &value, NULL ) ) dhcpLeaseThreshold = (time_t)value;
+      else dhcpLeaseThreshold = DHCP_LEASE_THRESHOLD;
     }
 
   }
@@ -540,10 +660,10 @@ void Utils::parseOptionalEnvVars( void ) {
     // Why is setting Trace_Debugging done with an or operation?  Because a
     // program may have set it at startup.
 
-    uint16_t tmp;
+    unsigned int tmp;
 
-    if ( sscanf( debugging, "0x%x", &tmp ) == 1 ) {
-      Trace_Debugging |= tmp;
+    if ( parsePrefixedHex( debugging, &tmp ) ) {
+      Trace_Debugging |= (uint16_t)tmp;
     } else {
       Trace_Debugging |= atoi( debugging );
     }

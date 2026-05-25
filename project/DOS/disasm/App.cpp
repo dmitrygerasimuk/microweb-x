@@ -163,7 +163,7 @@ static void NetworkStatsReset()
 	}
 }
 
-static void NetworkStatsLog(const char* fmt, ...)
+static void NetworkStatsVLog(const char* fmt, va_list args)
 {
 	FILE* file = fopen("NETSTAT.TXT", "a");
 	if (!file)
@@ -175,12 +175,25 @@ static void NetworkStatsLog(const char* fmt, ...)
 		return;
 	}
 
-	va_list args;
-	va_start(args, fmt);
 	vfprintf(file, fmt, args);
-	va_end(args);
 	fprintf(file, "\n");
 	fclose(file);
+}
+
+void App::LogNetworkStats(const char* fmt, ...)
+{
+	va_list args;
+	va_start(args, fmt);
+	NetworkStatsVLog(fmt, args);
+	va_end(args);
+}
+
+static void NetworkStatsLog(const char* fmt, ...)
+{
+	va_list args;
+	va_start(args, fmt);
+	NetworkStatsVLog(fmt, args);
+	va_end(args);
 }
 
 static const char* NetworkStatsTaskName(LoadTask* task)
@@ -262,6 +275,7 @@ void App::Run(int argc, char* argv[])
 	config.legacyNetworkPump = false;
 	config.pageDrain = false;
 	config.networkStats = false;
+	config.fastJpegPalette = true;
 	config.bulkPumpBytes = DEFAULT_BULK_PUMP_BYTES;
 	config.linearAllocatorChunkSize = LinearAllocator::DefaultChunkSize();
 	if (argc > 1)
@@ -321,6 +335,14 @@ void App::Run(int argc, char* argv[])
 			{
 				config.pageDrain = true;
 			}
+			else if (IsCommandLineArg(argv[n], "jpegfast") || IsCommandLineArg(argv[n], "jpgfast"))
+			{
+				config.fastJpegPalette = true;
+			}
+			else if (IsCommandLineArg(argv[n], "jpegbest") || IsCommandLineArg(argv[n], "jpgbest"))
+			{
+				config.fastJpegPalette = false;
+			}
 			else if (strstr(argv[n], "-bulkpump=") == argv[n] || strstr(argv[n], "/bulkpump=") == argv[n])
 			{
 				config.bulkPumpBytes = ParseByteSize(argv[n] + 10);
@@ -348,8 +370,9 @@ void App::Run(int argc, char* argv[])
 	if (config.networkStats)
 	{
 		NetworkStatsReset();
-		NetworkStatsLog("config netlegacy=%d pagedrain=%d bulkpump=%lu clocksPerSec=%ld",
-			config.legacyNetworkPump, config.pageDrain, config.bulkPumpBytes, (long)CLOCKS_PER_SEC);
+		NetworkStatsLog("config netlegacy=%d pagedrain=%d jpegfast=%d bulkpump=%lu clocksPerSec=%ld",
+			config.legacyNetworkPump, config.pageDrain, config.fastJpegPalette,
+			config.bulkPumpBytes, (long)CLOCKS_PER_SEC);
 		pageLoadStatsStatus = -1;
 		pageContentStatsStatus = -1;
 		pageLoadStatsText[0] = '\0';
@@ -360,9 +383,9 @@ void App::Run(int argc, char* argv[])
 		pageContentStatsTime = pageLoadStatsTime;
 		loopStatsTime = pageLoadStatsTime;
 	}
-	MemoryDebugLog("BOOT app config parsed images=%d ems=%d xms=%d swap=%d netlegacy=%d pagedrain=%d netstats=%d bulkpump=%lu",
+	MemoryDebugLog("BOOT app config parsed images=%d ems=%d xms=%d swap=%d netlegacy=%d pagedrain=%d netstats=%d jpegfast=%d bulkpump=%lu",
 		config.loadImages, config.useEMS, config.useXMS, config.useSwap, config.legacyNetworkPump,
-		config.pageDrain, config.networkStats, config.bulkPumpBytes);
+		config.pageDrain, config.networkStats, config.fastJpegPalette, config.bulkPumpBytes);
 	MemoryManager::pageAllocator.SetChunkSize(config.linearAllocatorChunkSize);
 	MemoryDebugLog("LINALLOC config chunk=%u", (unsigned)MemoryManager::pageAllocator.GetChunkSize());
 	MemoryDebugLog("BOOT memblock init begin");
@@ -692,7 +715,12 @@ void App::Run(int argc, char* argv[])
 			if (totalBytesRead && pageContentLoadTask.type == LoadTask::RemoteFile)
 			{
 				char statusMessage[64];
-				if (pageContentLoadTask.IsDownloadComplete())
+				ImageDecoder* decoder = ImageDecoder::Get();
+				if (decoder && decoder->GetState() == ImageDecoder::Cancelled)
+				{
+					ui.SetStatusMessage("JPEG decode cancelled", StatusBarNode::GeneralStatus);
+				}
+				else if (pageContentLoadTask.IsDownloadComplete())
 				{
 					ui.SetStatusMessage("Image loaded", StatusBarNode::GeneralStatus);
 					if (config.networkStats)

@@ -261,6 +261,7 @@ void Node::Redraw()
 	Handler().Draw(context, this);
 
 	Platform::input->ShowMouse();
+	Platform::input->RefreshMouse();
 }
 
 Node* Node::GetPreviousInTree()

@@ -2,7 +2,7 @@ Module: F:\DOS\MICROWEB\dev\src\Tags.cpp
 GROUP: 'DGROUP' CONST,CONST2,_DATA,_BSS,XIB,XI,XIE
 
 File contains no line numbers.
-Segment: Tags_TEXT BYTE USE16 00001E89 bytes
+Segment: Tags_TEXT BYTE USE16 00001EC1 bytes
 0000                          void far .fn_init():
 0000    53                        PUSH        BX 
 0001    52                        PUSH        DX 
@@ -18,7 +18,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0017    74 15                     JE          L$2 
 0019                          L$1:
 0019    8E DA                     MOV         DS,DX 
-001B    C7 07 00 00               MOV         word ptr [BX],offset L$269 
+001B    C7 07 00 00               MOV         word ptr [BX],offset L$274 
 001F    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0024    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0029    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -35,7 +35,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0048    74 23                     JE          L$4 
 004A                          L$3:
 004A    8E DA                     MOV         DS,DX 
-004C    C7 07 08 00               MOV         word ptr [BX],offset L$270 
+004C    C7 07 08 00               MOV         word ptr [BX],offset L$275 
 0050    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0055    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 005A    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -55,7 +55,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0087    74 23                     JE          L$6 
 0089                          L$5:
 0089    8E DA                     MOV         DS,DX 
-008B    C7 07 0D 00               MOV         word ptr [BX],offset L$271 
+008B    C7 07 0D 00               MOV         word ptr [BX],offset L$276 
 008F    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0094    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0099    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -75,7 +75,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 00C6    74 23                     JE          L$8 
 00C8                          L$7:
 00C8    8E DA                     MOV         DS,DX 
-00CA    C7 07 12 00               MOV         word ptr [BX],offset L$272 
+00CA    C7 07 12 00               MOV         word ptr [BX],offset L$277 
 00CE    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 00D3    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 00D8    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -95,7 +95,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0105    74 23                     JE          L$10 
 0107                          L$9:
 0107    8E DA                     MOV         DS,DX 
-0109    C7 07 17 00               MOV         word ptr [BX],offset L$273 
+0109    C7 07 17 00               MOV         word ptr [BX],offset L$278 
 010D    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0112    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0117    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -115,7 +115,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0144    74 23                     JE          L$12 
 0146                          L$11:
 0146    8E DA                     MOV         DS,DX 
-0148    C7 07 1E 00               MOV         word ptr [BX],offset L$274 
+0148    C7 07 1E 00               MOV         word ptr [BX],offset L$279 
 014C    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0151    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0156    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -135,7 +135,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0183    74 23                     JE          L$14 
 0185                          L$13:
 0185    8E DA                     MOV         DS,DX 
-0187    C7 07 24 00               MOV         word ptr [BX],offset L$275 
+0187    C7 07 24 00               MOV         word ptr [BX],offset L$280 
 018B    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0190    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0195    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -155,7 +155,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 01C2    74 24                     JE          L$16 
 01C4                          L$15:
 01C4    8E DA                     MOV         DS,DX 
-01C6    C7 07 2A 00               MOV         word ptr [BX],offset L$276 
+01C6    C7 07 2A 00               MOV         word ptr [BX],offset L$281 
 01CA    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 01CF    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 01D4    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -175,7 +175,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0202    74 24                     JE          L$18 
 0204                          L$17:
 0204    8E DA                     MOV         DS,DX 
-0206    C7 07 2D 00               MOV         word ptr [BX],offset L$277 
+0206    C7 07 2D 00               MOV         word ptr [BX],offset L$282 
 020A    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 020F    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0214    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -195,7 +195,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0242    74 24                     JE          L$20 
 0244                          L$19:
 0244    8E DA                     MOV         DS,DX 
-0246    C7 07 30 00               MOV         word ptr [BX],offset L$278 
+0246    C7 07 30 00               MOV         word ptr [BX],offset L$283 
 024A    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 024F    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0254    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -215,7 +215,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0282    74 24                     JE          L$22 
 0284                          L$21:
 0284    8E DA                     MOV         DS,DX 
-0286    C7 07 33 00               MOV         word ptr [BX],offset L$279 
+0286    C7 07 33 00               MOV         word ptr [BX],offset L$284 
 028A    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 028F    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0294    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -235,7 +235,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 02C2    74 24                     JE          L$24 
 02C4                          L$23:
 02C4    8E DA                     MOV         DS,DX 
-02C6    C7 07 36 00               MOV         word ptr [BX],offset L$280 
+02C6    C7 07 36 00               MOV         word ptr [BX],offset L$285 
 02CA    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 02CF    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 02D4    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -255,7 +255,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0302    74 24                     JE          L$26 
 0304                          L$25:
 0304    8E DA                     MOV         DS,DX 
-0306    C7 07 39 00               MOV         word ptr [BX],offset L$281 
+0306    C7 07 39 00               MOV         word ptr [BX],offset L$286 
 030A    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 030F    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0314    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -275,7 +275,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0342    74 28                     JE          L$28 
 0344                          L$27:
 0344    8E DA                     MOV         DS,DX 
-0346    C7 07 3C 00               MOV         word ptr [BX],offset L$282 
+0346    C7 07 3C 00               MOV         word ptr [BX],offset L$287 
 034A    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 034F    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0354    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -296,7 +296,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0386    74 28                     JE          L$30 
 0388                          L$29:
 0388    8E DA                     MOV         DS,DX 
-038A    C7 07 47 00               MOV         word ptr [BX],offset L$283 
+038A    C7 07 47 00               MOV         word ptr [BX],offset L$288 
 038E    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0393    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0398    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -317,7 +317,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 03CA    74 28                     JE          L$32 
 03CC                          L$31:
 03CC    8E DA                     MOV         DS,DX 
-03CE    C7 07 4F 00               MOV         word ptr [BX],offset L$284 
+03CE    C7 07 4F 00               MOV         word ptr [BX],offset L$289 
 03D2    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 03D7    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 03DC    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -338,7 +338,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 040E    74 28                     JE          L$34 
 0410                          L$33:
 0410    8E DA                     MOV         DS,DX 
-0412    C7 07 51 00               MOV         word ptr [BX],offset L$285 
+0412    C7 07 51 00               MOV         word ptr [BX],offset L$290 
 0416    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 041B    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0420    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -359,7 +359,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0452    74 28                     JE          L$36 
 0454                          L$35:
 0454    8E DA                     MOV         DS,DX 
-0456    C7 07 55 00               MOV         word ptr [BX],offset L$286 
+0456    C7 07 55 00               MOV         word ptr [BX],offset L$291 
 045A    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 045F    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0464    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -380,7 +380,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0496    74 28                     JE          L$38 
 0498                          L$37:
 0498    8E DA                     MOV         DS,DX 
-049A    C7 07 58 00               MOV         word ptr [BX],offset L$287 
+049A    C7 07 58 00               MOV         word ptr [BX],offset L$292 
 049E    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 04A3    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 04A8    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -401,7 +401,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 04DA    74 15                     JE          L$40 
 04DC                          L$39:
 04DC    8E DA                     MOV         DS,DX 
-04DE    C7 07 5B 00               MOV         word ptr [BX],offset L$288 
+04DE    C7 07 5B 00               MOV         word ptr [BX],offset L$293 
 04E2    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 04E7    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 04EC    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -418,7 +418,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 050B    74 23                     JE          L$42 
 050D                          L$41:
 050D    8E DA                     MOV         DS,DX 
-050F    C7 07 5E 00               MOV         word ptr [BX],offset L$289 
+050F    C7 07 5E 00               MOV         word ptr [BX],offset L$294 
 0513    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0518    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 051D    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -438,7 +438,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 054A    74 15                     JE          L$44 
 054C                          L$43:
 054C    8E DA                     MOV         DS,DX 
-054E    C7 07 65 00               MOV         word ptr [BX],offset L$290 
+054E    C7 07 65 00               MOV         word ptr [BX],offset L$295 
 0552    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0557    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 055C    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -455,7 +455,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 057B    74 23                     JE          L$46 
 057D                          L$45:
 057D    8E DA                     MOV         DS,DX 
-057F    C7 07 6A 00               MOV         word ptr [BX],offset L$291 
+057F    C7 07 6A 00               MOV         word ptr [BX],offset L$296 
 0583    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0588    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 058D    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -475,7 +475,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 05BA    74 23                     JE          L$48 
 05BC                          L$47:
 05BC    8E DA                     MOV         DS,DX 
-05BE    C7 07 6C 00               MOV         word ptr [BX],offset L$292 
+05BE    C7 07 6C 00               MOV         word ptr [BX],offset L$297 
 05C2    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 05C7    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 05CC    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -495,7 +495,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 05F9    74 23                     JE          L$50 
 05FB                          L$49:
 05FB    8E DA                     MOV         DS,DX 
-05FD    C7 07 73 00               MOV         word ptr [BX],offset L$293 
+05FD    C7 07 73 00               MOV         word ptr [BX],offset L$298 
 0601    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0606    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 060B    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -515,7 +515,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0638    74 23                     JE          L$52 
 063A                          L$51:
 063A    8E DA                     MOV         DS,DX 
-063C    C7 07 75 00               MOV         word ptr [BX],offset L$294 
+063C    C7 07 75 00               MOV         word ptr [BX],offset L$299 
 0640    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0645    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 064A    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -535,7 +535,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0677    74 23                     JE          L$54 
 0679                          L$53:
 0679    8E DA                     MOV         DS,DX 
-067B    C7 07 78 00               MOV         word ptr [BX],offset L$295 
+067B    C7 07 78 00               MOV         word ptr [BX],offset L$300 
 067F    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0684    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0689    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -555,7 +555,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 06B6    74 23                     JE          L$56 
 06B8                          L$55:
 06B8    8E DA                     MOV         DS,DX 
-06BA    C7 07 7D 00               MOV         word ptr [BX],offset L$296 
+06BA    C7 07 7D 00               MOV         word ptr [BX],offset L$301 
 06BE    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 06C3    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 06C8    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -575,7 +575,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 06F5    74 23                     JE          L$58 
 06F7                          L$57:
 06F7    8E DA                     MOV         DS,DX 
-06F9    C7 07 81 00               MOV         word ptr [BX],offset L$297 
+06F9    C7 07 81 00               MOV         word ptr [BX],offset L$302 
 06FD    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0702    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0707    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -595,7 +595,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0734    74 23                     JE          L$60 
 0736                          L$59:
 0736    8E DA                     MOV         DS,DX 
-0738    C7 07 83 00               MOV         word ptr [BX],offset L$298 
+0738    C7 07 83 00               MOV         word ptr [BX],offset L$303 
 073C    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0741    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0746    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -615,7 +615,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0773    74 15                     JE          L$62 
 0775                          L$61:
 0775    8E DA                     MOV         DS,DX 
-0777    C7 07 88 00               MOV         word ptr [BX],offset L$299 
+0777    C7 07 88 00               MOV         word ptr [BX],offset L$304 
 077B    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0780    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0785    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -632,7 +632,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 07A4    74 15                     JE          L$64 
 07A6                          L$63:
 07A6    8E DA                     MOV         DS,DX 
-07A8    C7 07 8A 00               MOV         word ptr [BX],offset L$300 
+07A8    C7 07 8A 00               MOV         word ptr [BX],offset L$305 
 07AC    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 07B1    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 07B6    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -649,7 +649,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 07D5    74 15                     JE          L$66 
 07D7                          L$65:
 07D7    8E DA                     MOV         DS,DX 
-07D9    C7 07 8D 00               MOV         word ptr [BX],offset L$301 
+07D9    C7 07 8D 00               MOV         word ptr [BX],offset L$306 
 07DD    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 07E2    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 07E7    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -666,7 +666,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0806    74 15                     JE          L$68 
 0808                          L$67:
 0808    8E DA                     MOV         DS,DX 
-080A    C7 07 90 00               MOV         word ptr [BX],offset L$302 
+080A    C7 07 90 00               MOV         word ptr [BX],offset L$307 
 080E    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0813    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0818    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -683,7 +683,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0837    74 15                     JE          L$70 
 0839                          L$69:
 0839    8E DA                     MOV         DS,DX 
-083B    C7 07 95 00               MOV         word ptr [BX],offset L$303 
+083B    C7 07 95 00               MOV         word ptr [BX],offset L$308 
 083F    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0844    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0849    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -700,7 +700,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0868    74 15                     JE          L$72 
 086A                          L$71:
 086A    8E DA                     MOV         DS,DX 
-086C    C7 07 98 00               MOV         word ptr [BX],offset L$304 
+086C    C7 07 98 00               MOV         word ptr [BX],offset L$309 
 0870    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0875    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 087A    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -717,7 +717,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0899    74 24                     JE          L$74 
 089B                          L$73:
 089B    8E DA                     MOV         DS,DX 
-089D    C7 07 9B 00               MOV         word ptr [BX],offset L$305 
+089D    C7 07 9B 00               MOV         word ptr [BX],offset L$310 
 08A1    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 08A6    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 08AB    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -737,7 +737,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 08D9    74 15                     JE          L$76 
 08DB                          L$75:
 08DB    8E DA                     MOV         DS,DX 
-08DD    C7 07 A1 00               MOV         word ptr [BX],offset L$306 
+08DD    C7 07 A1 00               MOV         word ptr [BX],offset L$311 
 08E1    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 08E6    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 08EB    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -754,7 +754,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 090A    74 15                     JE          L$78 
 090C                          L$77:
 090C    8E DA                     MOV         DS,DX 
-090E    C7 07 A7 00               MOV         word ptr [BX],offset L$307 
+090E    C7 07 A7 00               MOV         word ptr [BX],offset L$312 
 0912    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0917    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 091C    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -771,7 +771,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 093B    74 15                     JE          L$80 
 093D                          L$79:
 093D    8E DA                     MOV         DS,DX 
-093F    C7 07 B0 00               MOV         word ptr [BX],offset L$308 
+093F    C7 07 B0 00               MOV         word ptr [BX],offset L$313 
 0943    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0948    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 094D    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -788,7 +788,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 096C    74 15                     JE          L$82 
 096E                          L$81:
 096E    8E DA                     MOV         DS,DX 
-0970    C7 07 B7 00               MOV         word ptr [BX],offset L$309 
+0970    C7 07 B7 00               MOV         word ptr [BX],offset L$314 
 0974    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0979    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 097E    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -805,7 +805,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 099D    74 15                     JE          L$84 
 099F                          L$83:
 099F    8E DA                     MOV         DS,DX 
-09A1    C7 07 BC 00               MOV         word ptr [BX],offset L$310 
+09A1    C7 07 BC 00               MOV         word ptr [BX],offset L$315 
 09A5    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 09AA    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 09AF    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -822,7 +822,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 09CE    74 15                     JE          L$86 
 09D0                          L$85:
 09D0    8E DA                     MOV         DS,DX 
-09D2    C7 07 C0 00               MOV         word ptr [BX],offset L$311 
+09D2    C7 07 C0 00               MOV         word ptr [BX],offset L$316 
 09D6    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 09DB    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 09E0    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -839,7 +839,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 09FF    74 15                     JE          L$88 
 0A01                          L$87:
 0A01    8E DA                     MOV         DS,DX 
-0A03    C7 07 C5 00               MOV         word ptr [BX],offset L$312 
+0A03    C7 07 C5 00               MOV         word ptr [BX],offset L$317 
 0A07    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0A0C    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0A11    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -856,7 +856,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0A30    74 15                     JE          L$90 
 0A32                          L$89:
 0A32    8E DA                     MOV         DS,DX 
-0A34    C7 07 C9 00               MOV         word ptr [BX],offset L$313 
+0A34    C7 07 C9 00               MOV         word ptr [BX],offset L$318 
 0A38    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0A3D    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0A42    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -873,7 +873,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0A61    74 15                     JE          L$92 
 0A63                          L$91:
 0A63    8E DA                     MOV         DS,DX 
-0A65    C7 07 CF 00               MOV         word ptr [BX],offset L$314 
+0A65    C7 07 CF 00               MOV         word ptr [BX],offset L$319 
 0A69    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0A6E    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0A73    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -890,7 +890,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0A92    74 23                     JE          L$94 
 0A94                          L$93:
 0A94    8E DA                     MOV         DS,DX 
-0A96    C7 07 D2 00               MOV         word ptr [BX],offset L$315 
+0A96    C7 07 D2 00               MOV         word ptr [BX],offset L$320 
 0A9A    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0A9F    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0AA4    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -910,7 +910,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0AD1    74 23                     JE          L$96 
 0AD3                          L$95:
 0AD3    8E DA                     MOV         DS,DX 
-0AD5    C7 07 D5 00               MOV         word ptr [BX],offset L$316 
+0AD5    C7 07 D5 00               MOV         word ptr [BX],offset L$321 
 0AD9    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0ADE    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0AE3    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -930,7 +930,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0B10    74 15                     JE          L$98 
 0B12                          L$97:
 0B12    8E DA                     MOV         DS,DX 
-0B14    C7 07 D8 00               MOV         word ptr [BX],offset L$317 
+0B14    C7 07 D8 00               MOV         word ptr [BX],offset L$322 
 0B18    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0B1D    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0B22    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -947,7 +947,7 @@ Segment: Tags_TEXT BYTE USE16 00001E89 bytes
 0B41    74 15                     JE          L$100 
 0B43                          L$99:
 0B43    8E DA                     MOV         DS,DX 
-0B45    C7 07 DF 00               MOV         word ptr [BX],offset L$318 
+0B45    C7 07 DF 00               MOV         word ptr [BX],offset L$323 
 0B49    C7 47 02 00 00            MOV         word ptr 0x2[BX],Tags_DATA2 
 0B4E    C7 47 04 04 00            MOV         word ptr 0x4[BX],offset void (far * const far __vftbl[])()+0x4 
 0B53    C7 47 06 00 00            MOV         word ptr 0x6[BX],seg void (far * const far __vftbl[])() 
@@ -1002,7 +1002,7 @@ Routine Size: 2916 bytes,    Routine Base: Tags_TEXT + 0000
 0BB5    36 F6 06 00 00 01         TEST        byte ptr SS:char unsigned far HTMLTagHandler const far * far DetermineTag( char const far * )::.0::__onceonly[],0x01 
 0BBB    75 22                     JNE         L$105 
 0BBD    36 80 0E 00 00 01         OR          byte ptr SS:char unsigned far HTMLTagHandler const far * far DetermineTag( char const far * )::.0::__onceonly[],0x01 
-0BC3    36 C7 06 00 00 E6 00      MOV         word ptr SS:DetermineTag const far HTMLTagHandler const far * far DetermineTag( char const far * )::.0::genericTag,offset L$319 
+0BC3    36 C7 06 00 00 E6 00      MOV         word ptr SS:DetermineTag const far HTMLTagHandler const far * far DetermineTag( char const far * )::.0::genericTag,offset L$324 
 0BCA    36 C7 06 02 00 00 00      MOV         word ptr SS:DetermineTag const far HTMLTagHandler const far * far DetermineTag( char const far * )::.0::genericTag+0x2,Tags_DATA2 
 0BD1    36 C7 06 04 00 04 00      MOV         word ptr SS:DetermineTag const far HTMLTagHandler const far * far DetermineTag( char const far * )::.0::genericTag+0x4,offset void (far * const far __vftbl[])()+0x4 
 0BD8    36 C7 06 06 00 00 00      MOV         word ptr SS:DetermineTag const far HTMLTagHandler const far * far DetermineTag( char const far * )::.0::genericTag+0x6,seg void (far * const far __vftbl[])() 
@@ -1026,14 +1026,14 @@ Routine Size: 2916 bytes,    Routine Base: Tags_TEXT + 0000
 0BF2    52                        PUSH        DX 
 0BF3    89 DF                     MOV         DI,BX 
 0BF5    89 CE                     MOV         SI,CX 
-0BF7    BB EE 00                  MOV         BX,offset L$320 
+0BF7    BB EE 00                  MOV         BX,offset L$325 
 0BFA    B9 00 00                  MOV         CX,Tags_DATA2 
 0BFD    89 F8                     MOV         AX,DI 
 0BFF    89 F2                     MOV         DX,SI 
 0C01    9A 00 00 00 00            CALL        stricmp_ 
 0C06    85 C0                     TEST        AX,AX 
 0C08    74 13                     JE          L$107 
-0C0A    BB F4 00                  MOV         BX,offset L$321 
+0C0A    BB F4 00                  MOV         BX,offset L$326 
 0C0D    B9 00 00                  MOV         CX,Tags_DATA2 
 0C10    89 F8                     MOV         AX,DI 
 0C12    89 F2                     MOV         DX,SI 
@@ -1044,14 +1044,14 @@ Routine Size: 2916 bytes,    Routine Base: Tags_TEXT + 0000
 0C1D    31 DB                     XOR         BX,BX 
 0C1F    E9 E5 00                  JMP         L$116 
 0C22                          L$108:
-0C22    BB F9 00                  MOV         BX,offset L$322 
+0C22    BB F9 00                  MOV         BX,offset L$327 
 0C25    B9 00 00                  MOV         CX,Tags_DATA2 
 0C28    89 F8                     MOV         AX,DI 
 0C2A    89 F2                     MOV         DX,SI 
 0C2C    9A 00 00 00 00            CALL        stricmp_ 
 0C31    85 C0                     TEST        AX,AX 
 0C33    74 13                     JE          L$109 
-0C35    BB 04 01                  MOV         BX,offset L$323 
+0C35    BB 04 01                  MOV         BX,offset L$328 
 0C38    B9 00 00                  MOV         CX,Tags_DATA2 
 0C3B    89 F8                     MOV         AX,DI 
 0C3D    89 F2                     MOV         DX,SI 
@@ -1062,14 +1062,14 @@ Routine Size: 2916 bytes,    Routine Base: Tags_TEXT + 0000
 0C48    BB 01 00                  MOV         BX,0x0001 
 0C4B    E9 B9 00                  JMP         L$116 
 0C4E                          L$110:
-0C4E    BB 11 01                  MOV         BX,offset L$324 
+0C4E    BB 11 01                  MOV         BX,offset L$329 
 0C51    B9 00 00                  MOV         CX,Tags_DATA2 
 0C54    89 F8                     MOV         AX,DI 
 0C56    89 F2                     MOV         DX,SI 
 0C58    9A 00 00 00 00            CALL        stricmp_ 
 0C5D    85 C0                     TEST        AX,AX 
 0C5F    74 13                     JE          L$111 
-0C61    BB 1C 01                  MOV         BX,offset L$325 
+0C61    BB 1C 01                  MOV         BX,offset L$330 
 0C64    B9 00 00                  MOV         CX,Tags_DATA2 
 0C67    89 F8                     MOV         AX,DI 
 0C69    89 F2                     MOV         DX,SI 
@@ -1080,21 +1080,21 @@ Routine Size: 2916 bytes,    Routine Base: Tags_TEXT + 0000
 0C74    BB 02 00                  MOV         BX,0x0002 
 0C77    E9 8D 00                  JMP         L$116 
 0C7A                          L$112:
-0C7A    BB 29 01                  MOV         BX,offset L$326 
+0C7A    BB 29 01                  MOV         BX,offset L$331 
 0C7D    B9 00 00                  MOV         CX,Tags_DATA2 
 0C80    89 F8                     MOV         AX,DI 
 0C82    89 F2                     MOV         DX,SI 
 0C84    9A 00 00 00 00            CALL        stricmp_ 
 0C89    85 C0                     TEST        AX,AX 
 0C8B    74 26                     JE          L$113 
-0C8D    BB 36 01                  MOV         BX,offset L$327 
+0C8D    BB 36 01                  MOV         BX,offset L$332 
 0C90    B9 00 00                  MOV         CX,Tags_DATA2 
 0C93    89 F8                     MOV         AX,DI 
 0C95    89 F2                     MOV         DX,SI 
 0C97    9A 00 00 00 00            CALL        stricmp_ 
 0C9C    85 C0                     TEST        AX,AX 
 0C9E    74 13                     JE          L$113 
-0CA0    BB 3D 01                  MOV         BX,offset L$328 
+0CA0    BB 3D 01                  MOV         BX,offset L$333 
 0CA3    B9 00 00                  MOV         CX,Tags_DATA2 
 0CA6    89 F8                     MOV         AX,DI 
 0CA8    89 F2                     MOV         DX,SI 
@@ -1105,28 +1105,28 @@ Routine Size: 2916 bytes,    Routine Base: Tags_TEXT + 0000
 0CB3    BB 03 00                  MOV         BX,0x0003 
 0CB6    EB 4F                     JMP         L$116 
 0CB8                          L$114:
-0CB8    BB 45 01                  MOV         BX,offset L$329 
+0CB8    BB 45 01                  MOV         BX,offset L$334 
 0CBB    B9 00 00                  MOV         CX,Tags_DATA2 
 0CBE    89 F8                     MOV         AX,DI 
 0CC0    89 F2                     MOV         DX,SI 
 0CC2    9A 00 00 00 00            CALL        stricmp_ 
 0CC7    85 C0                     TEST        AX,AX 
 0CC9    74 39                     JE          L$115 
-0CCB    BB 4B 01                  MOV         BX,offset L$330 
+0CCB    BB 4B 01                  MOV         BX,offset L$335 
 0CCE    B9 00 00                  MOV         CX,Tags_DATA2 
 0CD1    89 F8                     MOV         AX,DI 
 0CD3    89 F2                     MOV         DX,SI 
 0CD5    9A 00 00 00 00            CALL        stricmp_ 
 0CDA    85 C0                     TEST        AX,AX 
 0CDC    74 26                     JE          L$115 
-0CDE    BB 52 01                  MOV         BX,offset L$331 
+0CDE    BB 52 01                  MOV         BX,offset L$336 
 0CE1    B9 00 00                  MOV         CX,Tags_DATA2 
 0CE4    89 F8                     MOV         AX,DI 
 0CE6    89 F2                     MOV         DX,SI 
 0CE8    9A 00 00 00 00            CALL        stricmp_ 
 0CED    85 C0                     TEST        AX,AX 
 0CEF    74 13                     JE          L$115 
-0CF1    BB 59 01                  MOV         BX,offset L$332 
+0CF1    BB 59 01                  MOV         BX,offset L$337 
 0CF4    B9 00 00                  MOV         CX,Tags_DATA2 
 0CF7    89 F8                     MOV         AX,DI 
 0CF9    89 F2                     MOV         DX,SI 
@@ -1490,7 +1490,7 @@ Routine Size: 78 bytes,    Routine Base: Tags_TEXT + 0EF1
 0F67    9A 00 00 00 00            CALL        bool far AttributeParser::Parse() 
 0F6C    84 C0                     TEST        AL,AL 
 0F6E    74 58                     JE          L$130 
-0F70    BB 5D 01                  MOV         BX,offset L$333 
+0F70    BB 5D 01                  MOV         BX,offset L$338 
 0F73    B9 00 00                  MOV         CX,Tags_DATA2 
 0F76    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
 0F79    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
@@ -1536,7 +1536,7 @@ Routine Size: 78 bytes,    Routine Base: Tags_TEXT + 0EF1
 0FD8    89 F0                     MOV         AX,SI 
 0FDA    EB 06                     JMP         L$133 
 0FDC                          L$132:
-0FDC    BA 62 01                  MOV         DX,offset L$334 
+0FDC    BA 62 01                  MOV         DX,offset L$339 
 0FDF    B8 00 00                  MOV         AX,Tags_DATA2 
 0FE2                          L$133:
 0FE2    89 D3                     MOV         BX,DX 
@@ -1640,7 +1640,7 @@ Routine Size: 87 bytes,    Routine Base: Tags_TEXT + 0FFD
 10B2    9A 00 00 00 00            CALL        bool far AttributeParser::Parse() 
 10B7    84 C0                     TEST        AL,AL 
 10B9    74 DC                     JE          L$137 
-10BB    BB 63 01                  MOV         BX,offset L$335 
+10BB    BB 63 01                  MOV         BX,offset L$340 
 10BE    B9 00 00                  MOV         CX,Tags_DATA2 
 10C1    8B 46 E4                  MOV         AX,word ptr -0x1c[BP] 
 10C4    8B 56 E6                  MOV         DX,word ptr -0x1a[BP] 
@@ -1657,7 +1657,7 @@ Routine Size: 87 bytes,    Routine Base: Tags_TEXT + 0FFD
 10E6    8E 5C 02                  MOV         DS,word ptr 0x2[SI] 
 10E9    88 87 44 02               MOV         byte ptr 0x244[BX],AL 
 10ED                          L$140:
-10ED    BB 68 01                  MOV         BX,offset L$336 
+10ED    BB 68 01                  MOV         BX,offset L$341 
 10F0    B9 00 00                  MOV         CX,Tags_DATA2 
 10F3    8B 46 E4                  MOV         AX,word ptr -0x1c[BP] 
 10F6    8B 56 E6                  MOV         DX,word ptr -0x1a[BP] 
@@ -1674,7 +1674,7 @@ Routine Size: 87 bytes,    Routine Base: Tags_TEXT + 0FFD
 1118    8E 5C 02                  MOV         DS,word ptr 0x2[SI] 
 111B    88 87 43 02               MOV         byte ptr 0x243[BX],AL 
 111F                          L$141:
-111F    BB 6D 01                  MOV         BX,offset L$337 
+111F    BB 6D 01                  MOV         BX,offset L$342 
 1122    B9 00 00                  MOV         CX,Tags_DATA2 
 1125    8B 46 E4                  MOV         AX,word ptr -0x1c[BP] 
 1128    8B 56 E6                  MOV         DX,word ptr -0x1a[BP] 
@@ -1871,7 +1871,7 @@ Routine Size: 62 bytes,    Routine Base: Tags_TEXT + 121D
 129B    9A 00 00 00 00            CALL        bool far AttributeParser::Parse() 
 12A0    84 C0                     TEST        AL,AL 
 12A2    74 64                     JE          L$159 
-12A4    BB 75 01                  MOV         BX,offset L$338 
+12A4    BB 75 01                  MOV         BX,offset L$343 
 12A7    B9 00 00                  MOV         CX,Tags_DATA2 
 12AA    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
 12AD    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
@@ -1926,7 +1926,7 @@ Routine Size: 62 bytes,    Routine Base: Tags_TEXT + 121D
 1327    D1 E3                     SHL         BX,0x01 
 1329    2E FF A7 51 12            JMP         word ptr CS:L$153[BX] 
 132E                          L$163:
-132E    BB 7A 01                  MOV         BX,offset L$339 
+132E    BB 7A 01                  MOV         BX,offset L$344 
 1331    B9 00 00                  MOV         CX,Tags_DATA2 
 1334    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
 1337    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
@@ -2031,1134 +2031,1163 @@ Routine Size: 86 bytes,    Routine Base: Tags_TEXT + 13A6
 13FD    57                        PUSH        DI 
 13FE    55                        PUSH        BP 
 13FF    89 E5                     MOV         BP,SP 
-1401    83 EC 26                  SUB         SP,0x0026 
+1401    83 EC 22                  SUB         SP,0x0022 
 1404    53                        PUSH        BX 
-1405    89 CE                     MOV         SI,CX 
-1407    31 C0                     XOR         AX,AX 
-1409    89 46 F8                  MOV         word ptr -0x8[BP],AX 
-140C    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-140F    89 46 F4                  MOV         word ptr -0xc[BP],AX 
-1412    89 46 F6                  MOV         word ptr -0xa[BP],AX 
-1415    88 46 FC                  MOV         byte ptr -0x4[BP],AL 
-1418    C6 46 FE 02               MOV         byte ptr -0x2[BP],0x02 
-141C    89 46 F2                  MOV         word ptr -0xe[BP],AX 
-141F    50                        PUSH        AX 
-1420    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
-1423    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
-1426    8C D2                     MOV         DX,SS 
-1428    8D 46 DA                  LEA         AX,-0x26[BP] 
-142B    9A 00 00 00 00            CALL        far AttributeParser::AttributeParser( char const far *, bool ) 
-1430                          L$171:
-1430    8C D2                     MOV         DX,SS 
-1432    8D 46 DA                  LEA         AX,-0x26[BP] 
-1435    9A 00 00 00 00            CALL        bool far AttributeParser::Parse() 
-143A    84 C0                     TEST        AL,AL 
-143C    74 45                     JE          L$173 
-143E    BB 80 01                  MOV         BX,offset L$340 
-1441    B9 00 00                  MOV         CX,Tags_DATA2 
-1444    8B 46 DA                  MOV         AX,word ptr -0x26[BP] 
-1447    8B 56 DC                  MOV         DX,word ptr -0x24[BP] 
-144A    9A 00 00 00 00            CALL        stricmp_ 
-144F    85 C0                     TEST        AX,AX 
-1451    75 61                     JNE         L$176 
-1453    BB 85 01                  MOV         BX,offset L$341 
-1456    B9 00 00                  MOV         CX,Tags_DATA2 
-1459    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
-145C    8B 56 E0                  MOV         DX,word ptr -0x20[BP] 
-145F    9A 00 00 00 00            CALL        stricmp_ 
-1464    85 C0                     TEST        AX,AX 
-1466    74 15                     JE          L$172 
-1468    BB 8C 01                  MOV         BX,offset L$342 
-146B    B9 00 00                  MOV         CX,Tags_DATA2 
-146E    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
-1471    8B 56 E0                  MOV         DX,word ptr -0x20[BP] 
-1474    9A 00 00 00 00            CALL        stricmp_ 
-1479    85 C0                     TEST        AX,AX 
-147B    75 09                     JNE         L$174 
-147D                          L$172:
-147D    C6 46 FE 01               MOV         byte ptr -0x2[BP],0x01 
-1481    EB 31                     JMP         L$176 
-1483                          L$173:
-1483    E9 96 02                  JMP         L$212 
-1486                          L$174:
-1486    BB 93 01                  MOV         BX,offset L$343 
-1489    B9 00 00                  MOV         CX,Tags_DATA2 
-148C    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
-148F    8B 56 E0                  MOV         DX,word ptr -0x20[BP] 
-1492    9A 00 00 00 00            CALL        stricmp_ 
-1497    85 C0                     TEST        AX,AX 
-1499    74 15                     JE          L$175 
-149B    BB 98 01                  MOV         BX,offset L$344 
-149E    B9 00 00                  MOV         CX,Tags_DATA2 
-14A1    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
-14A4    8B 56 E0                  MOV         DX,word ptr -0x20[BP] 
-14A7    9A 00 00 00 00            CALL        stricmp_ 
-14AC    85 C0                     TEST        AX,AX 
-14AE    75 07                     JNE         L$177 
-14B0                          L$175:
-14B0    C6 46 FE 02               MOV         byte ptr -0x2[BP],0x02 
-14B4                          L$176:
-14B4    E9 70 00                  JMP         L$182 
-14B7                          L$177:
-14B7    BB 9F 01                  MOV         BX,offset L$345 
-14BA    B9 00 00                  MOV         CX,Tags_DATA2 
-14BD    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
-14C0    8B 56 E0                  MOV         DX,word ptr -0x20[BP] 
-14C3    9A 00 00 00 00            CALL        stricmp_ 
-14C8    85 C0                     TEST        AX,AX 
-14CA    75 06                     JNE         L$178 
-14CC    C6 46 FE 05               MOV         byte ptr -0x2[BP],0x05 
-14D0    EB 55                     JMP         L$182 
-14D2                          L$178:
-14D2    BB A8 01                  MOV         BX,offset L$346 
-14D5    B9 00 00                  MOV         CX,Tags_DATA2 
-14D8    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
-14DB    8B 56 E0                  MOV         DX,word ptr -0x20[BP] 
-14DE    9A 00 00 00 00            CALL        stricmp_ 
-14E3    85 C0                     TEST        AX,AX 
-14E5    75 06                     JNE         L$179 
-14E7    C6 46 FE 06               MOV         byte ptr -0x2[BP],0x06 
-14EB    EB 3A                     JMP         L$182 
-14ED                          L$179:
-14ED    BB AF 01                  MOV         BX,offset L$347 
-14F0    B9 00 00                  MOV         CX,Tags_DATA2 
-14F3    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
-14F6    8B 56 E0                  MOV         DX,word ptr -0x20[BP] 
-14F9    9A 00 00 00 00            CALL        stricmp_ 
-14FE    85 C0                     TEST        AX,AX 
-1500    75 06                     JNE         L$180 
-1502    C6 46 FE 03               MOV         byte ptr -0x2[BP],0x03 
-1506    EB 1F                     JMP         L$182 
-1508                          L$180:
-1508    BB B8 01                  MOV         BX,offset L$348 
-150B    B9 00 00                  MOV         CX,Tags_DATA2 
-150E    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
-1511    8B 56 E0                  MOV         DX,word ptr -0x20[BP] 
-1514    9A 00 00 00 00            CALL        stricmp_ 
-1519    85 C0                     TEST        AX,AX 
-151B    75 06                     JNE         L$181 
-151D    C6 46 FE 04               MOV         byte ptr -0x2[BP],0x04 
-1521    EB 04                     JMP         L$182 
-1523                          L$181:
-1523    C6 46 FE 00               MOV         byte ptr -0x2[BP],0x00 
-1527                          L$182:
-1527    BB BE 01                  MOV         BX,offset L$349 
-152A    B9 00 00                  MOV         CX,Tags_DATA2 
-152D    8B 46 DA                  MOV         AX,word ptr -0x26[BP] 
-1530    8B 56 DC                  MOV         DX,word ptr -0x24[BP] 
-1533    9A 00 00 00 00            CALL        stricmp_ 
-1538    85 C0                     TEST        AX,AX 
-153A    75 4A                     JNE         L$185 
-153C    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
-153F    89 46 F0                  MOV         word ptr -0x10[BP],AX 
-1542    8B 4E E0                  MOV         CX,word ptr -0x20[BP] 
-1545    36 8B 3E 00 00            MOV         DI,word ptr SS:LinearAllocator far MemoryManager::pageAllocator 
-154A    36 A1 02 00               MOV         AX,word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x2 
-154E    89 46 E8                  MOV         word ptr -0x18[BP],AX 
-1551    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
-1554    89 CA                     MOV         DX,CX 
-1556    9A 00 00 00 00            CALL        strlen_ 
-155B    89 C3                     MOV         BX,AX 
-155D    43                        INC         BX 
-155E    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-1561    8C D2                     MOV         DX,SS 
-1563    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
-1566    FF 1D                     CALL        dword ptr [DI] 
-1568    89 46 EA                  MOV         word ptr -0x16[BP],AX 
-156B    89 D7                     MOV         DI,DX 
-156D    85 D2                     TEST        DX,DX 
-156F    75 04                     JNE         L$183 
-1571    85 C0                     TEST        AX,AX 
-1573    74 08                     JE          L$184 
-1575                          L$183:
-1575    8B 5E F0                  MOV         BX,word ptr -0x10[BP] 
-1578    9A 00 00 00 00            CALL        strcpy_ 
-157D                          L$184:
-157D    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-1580    89 46 F8                  MOV         word ptr -0x8[BP],AX 
-1583    89 7E FA                  MOV         word ptr -0x6[BP],DI 
-1586                          L$185:
-1586    BB C4 01                  MOV         BX,offset L$350 
-1589    B9 00 00                  MOV         CX,Tags_DATA2 
-158C    8B 46 DA                  MOV         AX,word ptr -0x26[BP] 
-158F    8B 56 DC                  MOV         DX,word ptr -0x24[BP] 
-1592    9A 00 00 00 00            CALL        stricmp_ 
-1597    85 C0                     TEST        AX,AX 
-1599    75 4A                     JNE         L$188 
-159B    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
-159E    89 46 EC                  MOV         word ptr -0x14[BP],AX 
-15A1    8B 4E E0                  MOV         CX,word ptr -0x20[BP] 
-15A4    36 8B 3E 00 00            MOV         DI,word ptr SS:LinearAllocator far MemoryManager::pageAllocator 
-15A9    36 A1 02 00               MOV         AX,word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x2 
-15AD    89 46 E8                  MOV         word ptr -0x18[BP],AX 
-15B0    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
-15B3    89 CA                     MOV         DX,CX 
-15B5    9A 00 00 00 00            CALL        strlen_ 
-15BA    89 C3                     MOV         BX,AX 
-15BC    43                        INC         BX 
-15BD    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-15C0    8C D2                     MOV         DX,SS 
-15C2    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
-15C5    FF 1D                     CALL        dword ptr [DI] 
-15C7    89 46 EE                  MOV         word ptr -0x12[BP],AX 
-15CA    89 D7                     MOV         DI,DX 
-15CC    85 D2                     TEST        DX,DX 
-15CE    75 04                     JNE         L$186 
-15D0    85 C0                     TEST        AX,AX 
-15D2    74 08                     JE          L$187 
-15D4                          L$186:
-15D4    8B 5E EC                  MOV         BX,word ptr -0x14[BP] 
-15D7    9A 00 00 00 00            CALL        strcpy_ 
-15DC                          L$187:
-15DC    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
-15DF    89 46 F4                  MOV         word ptr -0xc[BP],AX 
-15E2    89 7E F6                  MOV         word ptr -0xa[BP],DI 
-15E5                          L$188:
-15E5    BB C9 01                  MOV         BX,offset L$351 
-15E8    B9 00 00                  MOV         CX,Tags_DATA2 
-15EB    8B 46 DA                  MOV         AX,word ptr -0x26[BP] 
-15EE    8B 56 DC                  MOV         DX,word ptr -0x24[BP] 
-15F1    9A 00 00 00 00            CALL        stricmp_ 
-15F6    85 C0                     TEST        AX,AX 
-15F8    75 0E                     JNE         L$189 
-15FA    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
-15FD    8B 56 E0                  MOV         DX,word ptr -0x20[BP] 
-1600    9A 00 00 00 00            CALL        ExplicitDimension far ExplicitDimension::Parse( char const far * ) 
-1605    89 46 F2                  MOV         word ptr -0xe[BP],AX 
-1608                          L$189:
-1608    BB CF 01                  MOV         BX,offset L$352 
-160B    B9 00 00                  MOV         CX,Tags_DATA2 
-160E    8B 46 DA                  MOV         AX,word ptr -0x26[BP] 
-1611    8B 56 DC                  MOV         DX,word ptr -0x24[BP] 
-1614    9A 00 00 00 00            CALL        stricmp_ 
-1619    85 C0                     TEST        AX,AX 
-161B    74 03                     JE          L$191 
-161D                          L$190:
-161D    E9 10 FE                  JMP         L$171 
-1620                          L$191:
-1620    C6 46 FC 01               MOV         byte ptr -0x4[BP],0x01 
-1624    EB F7                     JMP         L$190 
-1626                          L$192:
-1626    BB 0A 00                  MOV         BX,0x000a 
-1629    8B 46 D8                  MOV         AX,word ptr -0x28[BP] 
-162C    89 F2                     MOV         DX,SI 
-162E    9A 00 00 00 00            CALL        HTMLParseContext far * far HTMLParser::FindContextInStack( Node::Type ) 
-1633    89 C3                     MOV         BX,AX 
-1635    85 D2                     TEST        DX,DX 
-1637    75 07                     JNE         L$194 
-1639    85 C0                     TEST        AX,AX 
-163B    75 03                     JNE         L$194 
-163D                          L$193:
-163D    E9 D5 FB                  JMP         L$151 
-1640                          L$194:
-1640    FF 76 FA                  PUSH        word ptr -0x6[BP] 
-1643    FF 76 F8                  PUSH        word ptr -0x8[BP] 
-1646    8E DA                     MOV         DS,DX 
-1648    8B 07                     MOV         AX,word ptr [BX] 
-164A    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
-164D    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
-1650    8B 4E F6                  MOV         CX,word ptr -0xa[BP] 
-1653    9A 00 00 00 00            CALL        void far FormNode::AddHiddenInput( Node far *, char far *, char far * ) 
-1658    EB E3                     JMP         L$193 
-165A                          L$195:
-165A    83 7E FA 00               CMP         word ptr -0x6[BP],0x0000 
-165E    75 06                     JNE         L$196 
-1660    83 7E F8 00               CMP         word ptr -0x8[BP],0x0000 
-1664    74 D7                     JE          L$193 
-1666                          L$196:
-1666    B8 00 00                  MOV         AX,seg void far FormNode::OnSubmitButtonPressed( Node far * ) 
-1669    50                        PUSH        AX 
-166A    B8 00 00                  MOV         AX,offset void far FormNode::OnSubmitButtonPressed( Node far * ) 
-166D    50                        PUSH        AX 
-166E    8B 5E F8                  MOV         BX,word ptr -0x8[BP] 
-1671    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-1674    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-1677    8C D2                     MOV         DX,SS 
-1679    9A 00 00 00 00            CALL        ButtonNode::Data far * far ButtonNode::Construct( Allocator far &, char const far *, void (far *)( )) 
-167E                          L$197:
-167E    89 C3                     MOV         BX,AX 
-1680    89 D1                     MOV         CX,DX 
-1682                          L$198:
-1682    8B 46 D8                  MOV         AX,word ptr -0x28[BP] 
-1685    89 F2                     MOV         DX,SI 
-1687                          L$199:
-1687    9A 00 00 00 00            CALL        void far HTMLParser::EmitNode( Node far * ) 
-168C    EB AF                     JMP         L$193 
-168E                          L$200:
-168E    B8 00 00                  MOV         AX,seg void far FormNode::OnSubmitButtonPressed( Node far * ) 
-1691    50                        PUSH        AX 
-1692    B8 00 00                  MOV         AX,offset void far FormNode::OnSubmitButtonPressed( Node far * ) 
-1695    50                        PUSH        AX 
-1696    8B 5E F8                  MOV         BX,word ptr -0x8[BP] 
-1699    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-169C    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-169F    8C D2                     MOV         DX,SS 
-16A1    9A 00 00 00 00            CALL        TextFieldNode::Data far * far TextFieldNode::Construct( Allocator far &, char const far *, void (far *)( )) 
-16A6    89 C3                     MOV         BX,AX 
-16A8    89 C7                     MOV         DI,AX 
-16AA    8E DA                     MOV         DS,DX 
-16AC    85 D2                     TEST        DX,DX 
-16AE    75 04                     JNE         L$201 
-16B0    85 C0                     TEST        AX,AX 
-16B2    74 89                     JE          L$193 
-16B4                          L$201:
-16B4    8B 46 F4                  MOV         AX,word ptr -0xc[BP] 
-16B7    89 47 1A                  MOV         word ptr 0x1a[BX],AX 
-16BA    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
-16BD    89 47 1C                  MOV         word ptr 0x1c[BX],AX 
-16C0    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
-16C3    89 47 24                  MOV         word ptr 0x24[BX],AX 
-16C6    80 7E FE 05               CMP         byte ptr -0x2[BP],0x05 
-16CA    75 04                     JNE         L$202 
-16CC    B0 01                     MOV         AL,0x01 
-16CE    EB 02                     JMP         L$203 
-16D0                          L$202:
-16D0    30 C0                     XOR         AL,AL 
-16D2                          L$203:
-16D2    88 45 1E                  MOV         byte ptr 0x1e[DI],AL 
-16D5    89 FB                     MOV         BX,DI 
-16D7    8C D9                     MOV         CX,DS 
-16D9    EB A7                     JMP         L$198 
-16DB                          L$204:
-16DB    8A 46 FC                  MOV         AL,byte ptr -0x4[BP] 
-16DE    84 C0                     TEST        AL,AL 
-16E0    74 02                     JE          L$205 
-16E2    B0 01                     MOV         AL,0x01 
-16E4                          L$205:
-16E4    30 E4                     XOR         AH,AH 
-16E6    50                        PUSH        AX 
-16E7    80 7E FE 04               CMP         byte ptr -0x2[BP],0x04 
-16EB    75 04                     JNE         L$206 
-16ED    B0 01                     MOV         AL,0x01 
-16EF    EB 02                     JMP         L$207 
-16F1                          L$206:
-16F1    30 C0                     XOR         AL,AL 
-16F3                          L$207:
-16F3    30 E4                     XOR         AH,AH 
-16F5    50                        PUSH        AX 
-16F6    FF 76 FA                  PUSH        word ptr -0x6[BP] 
-16F9    FF 76 F8                  PUSH        word ptr -0x8[BP] 
-16FC    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
-16FF    8B 4E F6                  MOV         CX,word ptr -0xa[BP] 
-1702    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-1705    8C D2                     MOV         DX,SS 
-1707    9A 00 00 00 00            CALL        CheckBoxNode::Data far * far CheckBoxNode::Construct( Allocator far &, char const far *, char const far *, bool, bool ) 
-170C    85 D2                     TEST        DX,DX 
-170E    74 03                     JE          L$209 
-1710                          L$208:
-1710    E9 6B FF                  JMP         L$197 
-1713                          L$209:
-1713    85 C0                     TEST        AX,AX 
-1715    75 03                     JNE         L$211 
-1717                          L$210:
-1717    E9 FB FA                  JMP         L$151 
-171A                          L$211:
-171A    EB F4                     JMP         L$208 
-171C                          L$212:
-171C    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
-171F    3C 03                     CMP         AL,0x03 
-1721    72 16                     JB          L$216 
-1723    76 B6                     JBE         L$204 
-1725    3C 06                     CMP         AL,0x06 
-1727    75 03                     JNE         L$213 
-1729    E9 FA FE                  JMP         L$192 
-172C                          L$213:
-172C    3C 05                     CMP         AL,0x05 
-172E    75 03                     JNE         L$215 
-1730                          L$214:
-1730    E9 5B FF                  JMP         L$200 
-1733                          L$215:
-1733    3C 04                     CMP         AL,0x04 
-1735    74 A4                     JE          L$204 
-1737    EB DE                     JMP         L$210 
-1739                          L$216:
-1739    3C 02                     CMP         AL,0x02 
-173B    74 F3                     JE          L$214 
-173D    3C 01                     CMP         AL,0x01 
-173F    75 03                     JNE         L$217 
-1741    E9 16 FF                  JMP         L$195 
-1744                          L$217:
-1744    EB D1                     JMP         L$210 
+1405    51                        PUSH        CX 
+1406    31 F6                     XOR         SI,SI 
+1408    31 C0                     XOR         AX,AX 
+140A    89 76 FA                  MOV         word ptr -0x6[BP],SI 
+140D    89 76 F6                  MOV         word ptr -0xa[BP],SI 
+1410    89 76 F8                  MOV         word ptr -0x8[BP],SI 
+1413    88 46 FC                  MOV         byte ptr -0x4[BP],AL 
+1416    C6 46 FE 02               MOV         byte ptr -0x2[BP],0x02 
+141A    89 76 F4                  MOV         word ptr -0xc[BP],SI 
+141D    56                        PUSH        SI 
+141E    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
+1421    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
+1424    8C D2                     MOV         DX,SS 
+1426    8D 46 DE                  LEA         AX,-0x22[BP] 
+1429    9A 00 00 00 00            CALL        far AttributeParser::AttributeParser( char const far *, bool ) 
+142E                          L$171:
+142E    8C D2                     MOV         DX,SS 
+1430    8D 46 DE                  LEA         AX,-0x22[BP] 
+1433    9A 00 00 00 00            CALL        bool far AttributeParser::Parse() 
+1438    84 C0                     TEST        AL,AL 
+143A    74 45                     JE          L$173 
+143C    BB 80 01                  MOV         BX,offset L$345 
+143F    B9 00 00                  MOV         CX,Tags_DATA2 
+1442    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
+1445    8B 56 E0                  MOV         DX,word ptr -0x20[BP] 
+1448    9A 00 00 00 00            CALL        stricmp_ 
+144D    85 C0                     TEST        AX,AX 
+144F    75 61                     JNE         L$176 
+1451    BB 85 01                  MOV         BX,offset L$346 
+1454    B9 00 00                  MOV         CX,Tags_DATA2 
+1457    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
+145A    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
+145D    9A 00 00 00 00            CALL        stricmp_ 
+1462    85 C0                     TEST        AX,AX 
+1464    74 15                     JE          L$172 
+1466    BB 8C 01                  MOV         BX,offset L$347 
+1469    B9 00 00                  MOV         CX,Tags_DATA2 
+146C    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
+146F    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
+1472    9A 00 00 00 00            CALL        stricmp_ 
+1477    85 C0                     TEST        AX,AX 
+1479    75 09                     JNE         L$174 
+147B                          L$172:
+147B    C6 46 FE 01               MOV         byte ptr -0x2[BP],0x01 
+147F    EB 31                     JMP         L$176 
+1481                          L$173:
+1481    E9 CD 02                  JMP         L$215 
+1484                          L$174:
+1484    BB 93 01                  MOV         BX,offset L$348 
+1487    B9 00 00                  MOV         CX,Tags_DATA2 
+148A    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
+148D    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
+1490    9A 00 00 00 00            CALL        stricmp_ 
+1495    85 C0                     TEST        AX,AX 
+1497    74 15                     JE          L$175 
+1499    BB 98 01                  MOV         BX,offset L$349 
+149C    B9 00 00                  MOV         CX,Tags_DATA2 
+149F    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
+14A2    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
+14A5    9A 00 00 00 00            CALL        stricmp_ 
+14AA    85 C0                     TEST        AX,AX 
+14AC    75 07                     JNE         L$177 
+14AE                          L$175:
+14AE    C6 46 FE 02               MOV         byte ptr -0x2[BP],0x02 
+14B2                          L$176:
+14B2    E9 70 00                  JMP         L$182 
+14B5                          L$177:
+14B5    BB 9F 01                  MOV         BX,offset L$350 
+14B8    B9 00 00                  MOV         CX,Tags_DATA2 
+14BB    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
+14BE    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
+14C1    9A 00 00 00 00            CALL        stricmp_ 
+14C6    85 C0                     TEST        AX,AX 
+14C8    75 06                     JNE         L$178 
+14CA    C6 46 FE 05               MOV         byte ptr -0x2[BP],0x05 
+14CE    EB 55                     JMP         L$182 
+14D0                          L$178:
+14D0    BB A8 01                  MOV         BX,offset L$351 
+14D3    B9 00 00                  MOV         CX,Tags_DATA2 
+14D6    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
+14D9    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
+14DC    9A 00 00 00 00            CALL        stricmp_ 
+14E1    85 C0                     TEST        AX,AX 
+14E3    75 06                     JNE         L$179 
+14E5    C6 46 FE 06               MOV         byte ptr -0x2[BP],0x06 
+14E9    EB 3A                     JMP         L$182 
+14EB                          L$179:
+14EB    BB AF 01                  MOV         BX,offset L$352 
+14EE    B9 00 00                  MOV         CX,Tags_DATA2 
+14F1    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
+14F4    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
+14F7    9A 00 00 00 00            CALL        stricmp_ 
+14FC    85 C0                     TEST        AX,AX 
+14FE    75 06                     JNE         L$180 
+1500    C6 46 FE 03               MOV         byte ptr -0x2[BP],0x03 
+1504    EB 1F                     JMP         L$182 
+1506                          L$180:
+1506    BB B8 01                  MOV         BX,offset L$353 
+1509    B9 00 00                  MOV         CX,Tags_DATA2 
+150C    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
+150F    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
+1512    9A 00 00 00 00            CALL        stricmp_ 
+1517    85 C0                     TEST        AX,AX 
+1519    75 06                     JNE         L$181 
+151B    C6 46 FE 04               MOV         byte ptr -0x2[BP],0x04 
+151F    EB 04                     JMP         L$182 
+1521                          L$181:
+1521    C6 46 FE 00               MOV         byte ptr -0x2[BP],0x00 
+1525                          L$182:
+1525    BB BE 01                  MOV         BX,offset L$354 
+1528    B9 00 00                  MOV         CX,Tags_DATA2 
+152B    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
+152E    8B 56 E0                  MOV         DX,word ptr -0x20[BP] 
+1531    9A 00 00 00 00            CALL        stricmp_ 
+1536    85 C0                     TEST        AX,AX 
+1538    75 42                     JNE         L$185 
+153A    8B 7E E2                  MOV         DI,word ptr -0x1e[BP] 
+153D    8B 4E E4                  MOV         CX,word ptr -0x1c[BP] 
+1540    36 8B 36 00 00            MOV         SI,word ptr SS:LinearAllocator far MemoryManager::pageAllocator 
+1545    36 A1 02 00               MOV         AX,word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x2 
+1549    89 46 EC                  MOV         word ptr -0x14[BP],AX 
+154C    89 F8                     MOV         AX,DI 
+154E    89 CA                     MOV         DX,CX 
+1550    9A 00 00 00 00            CALL        strlen_ 
+1555    89 C3                     MOV         BX,AX 
+1557    43                        INC         BX 
+1558    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+155B    8C D2                     MOV         DX,SS 
+155D    8E 5E EC                  MOV         DS,word ptr -0x14[BP] 
+1560    FF 1C                     CALL        dword ptr [SI] 
+1562    89 C6                     MOV         SI,AX 
+1564    89 56 F2                  MOV         word ptr -0xe[BP],DX 
+1567    85 D2                     TEST        DX,DX 
+1569    75 04                     JNE         L$183 
+156B    85 C0                     TEST        AX,AX 
+156D    74 07                     JE          L$184 
+156F                          L$183:
+156F    89 FB                     MOV         BX,DI 
+1571    9A 00 00 00 00            CALL        strcpy_ 
+1576                          L$184:
+1576    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
+1579    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+157C                          L$185:
+157C    BB C4 01                  MOV         BX,offset L$355 
+157F    B9 00 00                  MOV         CX,Tags_DATA2 
+1582    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
+1585    8B 56 E0                  MOV         DX,word ptr -0x20[BP] 
+1588    9A 00 00 00 00            CALL        stricmp_ 
+158D    85 C0                     TEST        AX,AX 
+158F    75 4A                     JNE         L$188 
+1591    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
+1594    89 46 F0                  MOV         word ptr -0x10[BP],AX 
+1597    8B 4E E4                  MOV         CX,word ptr -0x1c[BP] 
+159A    36 8B 3E 00 00            MOV         DI,word ptr SS:LinearAllocator far MemoryManager::pageAllocator 
+159F    36 A1 02 00               MOV         AX,word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x2 
+15A3    89 46 EC                  MOV         word ptr -0x14[BP],AX 
+15A6    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
+15A9    89 CA                     MOV         DX,CX 
+15AB    9A 00 00 00 00            CALL        strlen_ 
+15B0    89 C3                     MOV         BX,AX 
+15B2    43                        INC         BX 
+15B3    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+15B6    8C D2                     MOV         DX,SS 
+15B8    8E 5E EC                  MOV         DS,word ptr -0x14[BP] 
+15BB    FF 1D                     CALL        dword ptr [DI] 
+15BD    89 C7                     MOV         DI,AX 
+15BF    89 56 EE                  MOV         word ptr -0x12[BP],DX 
+15C2    85 D2                     TEST        DX,DX 
+15C4    75 04                     JNE         L$186 
+15C6    85 C0                     TEST        AX,AX 
+15C8    74 08                     JE          L$187 
+15CA                          L$186:
+15CA    8B 5E F0                  MOV         BX,word ptr -0x10[BP] 
+15CD    9A 00 00 00 00            CALL        strcpy_ 
+15D2                          L$187:
+15D2    89 7E F6                  MOV         word ptr -0xa[BP],DI 
+15D5    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
+15D8    89 46 F8                  MOV         word ptr -0x8[BP],AX 
+15DB                          L$188:
+15DB    BB C9 01                  MOV         BX,offset L$356 
+15DE    B9 00 00                  MOV         CX,Tags_DATA2 
+15E1    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
+15E4    8B 56 E0                  MOV         DX,word ptr -0x20[BP] 
+15E7    9A 00 00 00 00            CALL        stricmp_ 
+15EC    85 C0                     TEST        AX,AX 
+15EE    75 0E                     JNE         L$189 
+15F0    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
+15F3    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
+15F6    9A 00 00 00 00            CALL        ExplicitDimension far ExplicitDimension::Parse( char const far * ) 
+15FB    89 46 F4                  MOV         word ptr -0xc[BP],AX 
+15FE                          L$189:
+15FE    BB CF 01                  MOV         BX,offset L$357 
+1601    B9 00 00                  MOV         CX,Tags_DATA2 
+1604    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
+1607    8B 56 E0                  MOV         DX,word ptr -0x20[BP] 
+160A    9A 00 00 00 00            CALL        stricmp_ 
+160F    85 C0                     TEST        AX,AX 
+1611    74 03                     JE          L$191 
+1613                          L$190:
+1613    E9 18 FE                  JMP         L$171 
+1616                          L$191:
+1616    C6 46 FC 01               MOV         byte ptr -0x4[BP],0x01 
+161A    EB F7                     JMP         L$190 
+161C                          L$192:
+161C    BB 0A 00                  MOV         BX,0x000a 
+161F    8B 46 DC                  MOV         AX,word ptr -0x24[BP] 
+1622    8B 56 DA                  MOV         DX,word ptr -0x26[BP] 
+1625    9A 00 00 00 00            CALL        HTMLParseContext far * far HTMLParser::FindContextInStack( Node::Type ) 
+162A    89 C3                     MOV         BX,AX 
+162C    85 D2                     TEST        DX,DX 
+162E    75 07                     JNE         L$194 
+1630    85 C0                     TEST        AX,AX 
+1632    75 03                     JNE         L$194 
+1634                          L$193:
+1634    E9 DE FB                  JMP         L$151 
+1637                          L$194:
+1637    FF 76 FA                  PUSH        word ptr -0x6[BP] 
+163A    56                        PUSH        SI 
+163B    8E DA                     MOV         DS,DX 
+163D    8B 07                     MOV         AX,word ptr [BX] 
+163F    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
+1642    8B 5E F6                  MOV         BX,word ptr -0xa[BP] 
+1645    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
+1648    9A 00 00 00 00            CALL        void far FormNode::AddHiddenInput( Node far *, char far *, char far * ) 
+164D    EB E5                     JMP         L$193 
+164F                          L$195:
+164F    83 7E FA 00               CMP         word ptr -0x6[BP],0x0000 
+1653    75 04                     JNE         L$196 
+1655    85 F6                     TEST        SI,SI 
+1657    74 DB                     JE          L$193 
+1659                          L$196:
+1659    B8 00 00                  MOV         AX,seg void far FormNode::OnSubmitButtonPressed( Node far * ) 
+165C    50                        PUSH        AX 
+165D    B8 00 00                  MOV         AX,offset void far FormNode::OnSubmitButtonPressed( Node far * ) 
+1660    50                        PUSH        AX 
+1661    89 F3                     MOV         BX,SI 
+1663    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+1666    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+1669    8C D2                     MOV         DX,SS 
+166B    9A 00 00 00 00            CALL        ButtonNode::Data far * far ButtonNode::Construct( Allocator far &, char const far *, void (far *)( )) 
+1670                          L$197:
+1670    89 C3                     MOV         BX,AX 
+1672    89 D1                     MOV         CX,DX 
+1674                          L$198:
+1674    8B 46 DC                  MOV         AX,word ptr -0x24[BP] 
+1677    8B 56 DA                  MOV         DX,word ptr -0x26[BP] 
+167A                          L$199:
+167A    9A 00 00 00 00            CALL        void far HTMLParser::EmitNode( Node far * ) 
+167F    EB B3                     JMP         L$193 
+1681                          L$200:
+1681    B8 00 00                  MOV         AX,seg void far FormNode::OnSubmitButtonPressed( Node far * ) 
+1684    50                        PUSH        AX 
+1685    B8 00 00                  MOV         AX,offset void far FormNode::OnSubmitButtonPressed( Node far * ) 
+1688    50                        PUSH        AX 
+1689    89 F3                     MOV         BX,SI 
+168B    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+168E    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+1691    8C D2                     MOV         DX,SS 
+1693    9A 00 00 00 00            CALL        TextFieldNode::Data far * far TextFieldNode::Construct( Allocator far &, char const far *, void (far *)( )) 
+1698    89 C3                     MOV         BX,AX 
+169A    89 C6                     MOV         SI,AX 
+169C    8E DA                     MOV         DS,DX 
+169E    85 D2                     TEST        DX,DX 
+16A0    75 04                     JNE         L$201 
+16A2    85 C0                     TEST        AX,AX 
+16A4    74 8E                     JE          L$193 
+16A6                          L$201:
+16A6    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
+16A9    89 47 1A                  MOV         word ptr 0x1a[BX],AX 
+16AC    8B 46 F8                  MOV         AX,word ptr -0x8[BP] 
+16AF    89 47 1C                  MOV         word ptr 0x1c[BX],AX 
+16B2    8B 46 F4                  MOV         AX,word ptr -0xc[BP] 
+16B5    89 47 24                  MOV         word ptr 0x24[BX],AX 
+16B8    80 7E FE 05               CMP         byte ptr -0x2[BP],0x05 
+16BC    75 04                     JNE         L$202 
+16BE    B0 01                     MOV         AL,0x01 
+16C0    EB 02                     JMP         L$203 
+16C2                          L$202:
+16C2    30 C0                     XOR         AL,AL 
+16C4                          L$203:
+16C4    88 44 1E                  MOV         byte ptr 0x1e[SI],AL 
+16C7    89 F3                     MOV         BX,SI 
+16C9    8C D9                     MOV         CX,DS 
+16CB    EB A7                     JMP         L$198 
+16CD                          L$204:
+16CD    83 7E FA 00               CMP         word ptr -0x6[BP],0x0000 
+16D1    75 3F                     JNE         L$207 
+16D3    85 F6                     TEST        SI,SI 
+16D5    75 3B                     JNE         L$207 
+16D7    36 8B 36 00 00            MOV         SI,word ptr SS:LinearAllocator far MemoryManager::pageAllocator 
+16DC    36 8B 0E 02 00            MOV         CX,word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x2 
+16E1    B8 D7 01                  MOV         AX,offset L$358 
+16E4    BA 00 00                  MOV         DX,Tags_DATA2 
+16E7    9A 00 00 00 00            CALL        strlen_ 
+16EC    89 C3                     MOV         BX,AX 
+16EE    43                        INC         BX 
+16EF    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+16F2    8C D2                     MOV         DX,SS 
+16F4    8E D9                     MOV         DS,CX 
+16F6    FF 1C                     CALL        dword ptr [SI] 
+16F8    89 C6                     MOV         SI,AX 
+16FA    89 D7                     MOV         DI,DX 
+16FC    85 D2                     TEST        DX,DX 
+16FE    75 04                     JNE         L$205 
+1700    85 C0                     TEST        AX,AX 
+1702    74 0B                     JE          L$206 
+1704                          L$205:
+1704    BB D7 01                  MOV         BX,offset L$358 
+1707    B9 00 00                  MOV         CX,Tags_DATA2 
+170A    9A 00 00 00 00            CALL        strcpy_ 
+170F                          L$206:
+170F    89 7E FA                  MOV         word ptr -0x6[BP],DI 
+1712                          L$207:
+1712    8A 46 FC                  MOV         AL,byte ptr -0x4[BP] 
+1715    84 C0                     TEST        AL,AL 
+1717    74 02                     JE          L$208 
+1719    B0 01                     MOV         AL,0x01 
+171B                          L$208:
+171B    30 E4                     XOR         AH,AH 
+171D    50                        PUSH        AX 
+171E    80 7E FE 04               CMP         byte ptr -0x2[BP],0x04 
+1722    75 04                     JNE         L$209 
+1724    B0 01                     MOV         AL,0x01 
+1726    EB 02                     JMP         L$210 
+1728                          L$209:
+1728    30 C0                     XOR         AL,AL 
+172A                          L$210:
+172A    30 E4                     XOR         AH,AH 
+172C    50                        PUSH        AX 
+172D    FF 76 FA                  PUSH        word ptr -0x6[BP] 
+1730    56                        PUSH        SI 
+1731    8B 5E F6                  MOV         BX,word ptr -0xa[BP] 
+1734    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
+1737    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+173A    8C D2                     MOV         DX,SS 
+173C    9A 00 00 00 00            CALL        CheckBoxNode::Data far * far CheckBoxNode::Construct( Allocator far &, char const far *, char const far *, bool, bool ) 
+1741    85 D2                     TEST        DX,DX 
+1743    74 03                     JE          L$212 
+1745                          L$211:
+1745    E9 28 FF                  JMP         L$197 
+1748                          L$212:
+1748    85 C0                     TEST        AX,AX 
+174A    75 03                     JNE         L$214 
+174C                          L$213:
+174C    E9 C6 FA                  JMP         L$151 
+174F                          L$214:
+174F    EB F4                     JMP         L$211 
+1751                          L$215:
+1751    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
+1754    3C 03                     CMP         AL,0x03 
+1756    72 19                     JB          L$221 
+1758    77 03                     JA          L$217 
+175A                          L$216:
+175A    E9 70 FF                  JMP         L$204 
+175D                          L$217:
+175D    3C 06                     CMP         AL,0x06 
+175F    75 03                     JNE         L$218 
+1761    E9 B8 FE                  JMP         L$192 
+1764                          L$218:
+1764    3C 05                     CMP         AL,0x05 
+1766    75 03                     JNE         L$220 
+1768                          L$219:
+1768    E9 16 FF                  JMP         L$200 
+176B                          L$220:
+176B    3C 04                     CMP         AL,0x04 
+176D    74 EB                     JE          L$216 
+176F    EB DB                     JMP         L$213 
+1771                          L$221:
+1771    3C 02                     CMP         AL,0x02 
+1773    74 F3                     JE          L$219 
+1775    3C 01                     CMP         AL,0x01 
+1777    75 03                     JNE         L$222 
+1779    E9 D3 FE                  JMP         L$195 
+177C                          L$222:
+177C    EB CE                     JMP         L$213 
 
-Routine Size: 842 bytes,    Routine Base: Tags_TEXT + 13FC
+Routine Size: 898 bytes,    Routine Base: Tags_TEXT + 13FC
 
-1746                          void far FormTagHandler::Open( HTMLParser far &, char far * ) const:
-1746    56                        PUSH        SI 
-1747    57                        PUSH        DI 
-1748    55                        PUSH        BP 
-1749    89 E5                     MOV         BP,SP 
-174B    83 EC 18                  SUB         SP,0x0018 
-174E    50                        PUSH        AX 
-174F    52                        PUSH        DX 
-1750    89 DF                     MOV         DI,BX 
-1752    89 4E FC                  MOV         word ptr -0x4[BP],CX 
-1755    31 C0                     XOR         AX,AX 
-1757    50                        PUSH        AX 
-1758    31 C9                     XOR         CX,CX 
-175A    31 DB                     XOR         BX,BX 
-175C    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-175F    8C D2                     MOV         DX,SS 
-1761    9A 00 00 00 00            CALL        BreakNode::Data far * far BreakNode::Construct( Allocator far &, int, bool, bool ) 
-1766    89 C3                     MOV         BX,AX 
-1768    89 D1                     MOV         CX,DX 
-176A    89 F8                     MOV         AX,DI 
-176C    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
-176F    9A 00 00 00 00            CALL        void far HTMLParser::EmitNode( Node far * ) 
-1774    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-1777    8C D2                     MOV         DX,SS 
-1779    9A 00 00 00 00            CALL        FormNode::Data far * far FormNode::Construct( Allocator far & ) 
-177E    89 C6                     MOV         SI,AX 
-1780    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-1783    85 D2                     TEST        DX,DX 
-1785    75 04                     JNE         L$218 
-1787    85 C0                     TEST        AX,AX 
-1789    74 8C                     JE          L$210 
-178B                          L$218:
-178B    FF 76 E4                  PUSH        word ptr -0x1c[BP] 
-178E    FF 76 E6                  PUSH        word ptr -0x1a[BP] 
-1791    89 C3                     MOV         BX,AX 
-1793    89 D1                     MOV         CX,DX 
-1795    89 F8                     MOV         AX,DI 
-1797    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
-179A    9A 00 00 00 00            CALL        void far HTMLParser::PushContext( Node far *, HTMLTagHandler const far * ) 
-179F    31 C0                     XOR         AX,AX 
-17A1    50                        PUSH        AX 
-17A2    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
-17A5    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
-17A8    8C D2                     MOV         DX,SS 
-17AA    8D 46 E8                  LEA         AX,-0x18[BP] 
-17AD    9A 00 00 00 00            CALL        far AttributeParser::AttributeParser( char const far *, bool ) 
-17B2                          L$219:
-17B2    8C D2                     MOV         DX,SS 
-17B4    8D 46 E8                  LEA         AX,-0x18[BP] 
-17B7    9A 00 00 00 00            CALL        bool far AttributeParser::Parse() 
-17BC    84 C0                     TEST        AL,AL 
-17BE    75 03                     JNE         L$220 
-17C0    E9 52 FA                  JMP         L$151 
-17C3                          L$220:
-17C3    BB D7 01                  MOV         BX,offset L$353 
-17C6    B9 00 00                  MOV         CX,Tags_DATA2 
-17C9    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
-17CC    8B 56 EA                  MOV         DX,word ptr -0x16[BP] 
-17CF    9A 00 00 00 00            CALL        stricmp_ 
-17D4    85 C0                     TEST        AX,AX 
-17D6    75 4F                     JNE         L$223 
-17D8    8B 4E EC                  MOV         CX,word ptr -0x14[BP] 
-17DB    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
-17DE    89 46 F8                  MOV         word ptr -0x8[BP],AX 
-17E1    36 8B 3E 00 00            MOV         DI,word ptr SS:LinearAllocator far MemoryManager::pageAllocator 
-17E6    36 A1 02 00               MOV         AX,word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x2 
-17EA    89 46 F6                  MOV         word ptr -0xa[BP],AX 
-17ED    89 C8                     MOV         AX,CX 
-17EF    8B 56 EE                  MOV         DX,word ptr -0x12[BP] 
-17F2    9A 00 00 00 00            CALL        strlen_ 
-17F7    89 C3                     MOV         BX,AX 
-17F9    43                        INC         BX 
-17FA    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-17FD    8C D2                     MOV         DX,SS 
-17FF    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
-1802    FF 1D                     CALL        dword ptr [DI] 
-1804    89 C7                     MOV         DI,AX 
-1806    89 56 FA                  MOV         word ptr -0x6[BP],DX 
-1809    85 D2                     TEST        DX,DX 
-180B    75 04                     JNE         L$221 
-180D    85 C0                     TEST        AX,AX 
-180F    74 0A                     JE          L$222 
-1811                          L$221:
-1811    89 CB                     MOV         BX,CX 
-1813    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
-1816    9A 00 00 00 00            CALL        strcpy_ 
-181B                          L$222:
-181B    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-181E    89 7C 14                  MOV         word ptr 0x14[SI],DI 
-1821    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-1824    89 44 16                  MOV         word ptr 0x16[SI],AX 
-1827                          L$223:
-1827    BB DE 01                  MOV         BX,offset L$354 
-182A    B9 00 00                  MOV         CX,Tags_DATA2 
-182D    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
-1830    8B 56 EA                  MOV         DX,word ptr -0x16[BP] 
-1833    9A 00 00 00 00            CALL        stricmp_ 
-1838    85 C0                     TEST        AX,AX 
-183A    74 03                     JE          L$225 
-183C                          L$224:
-183C    E9 73 FF                  JMP         L$219 
-183F                          L$225:
-183F    BB E5 01                  MOV         BX,offset L$355 
-1842    B9 00 00                  MOV         CX,Tags_DATA2 
-1845    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
-1848    8B 56 EE                  MOV         DX,word ptr -0x12[BP] 
-184B    9A 00 00 00 00            CALL        stricmp_ 
-1850    85 C0                     TEST        AX,AX 
-1852    75 09                     JNE         L$226 
-1854    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-1857    C6 44 18 01               MOV         byte ptr 0x18[SI],0x01 
-185B    EB DF                     JMP         L$224 
-185D                          L$226:
-185D    BB EA 01                  MOV         BX,offset L$356 
-1860    B9 00 00                  MOV         CX,Tags_DATA2 
-1863    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
-1866    8B 56 EE                  MOV         DX,word ptr -0x12[BP] 
-1869    9A 00 00 00 00            CALL        stricmp_ 
-186E    85 C0                     TEST        AX,AX 
-1870    75 CA                     JNE         L$224 
-1872    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-1875    88 44 18                  MOV         byte ptr 0x18[SI],AL 
-1878    EB C2                     JMP         L$224 
+177E                          void far FormTagHandler::Open( HTMLParser far &, char far * ) const:
+177E    56                        PUSH        SI 
+177F    57                        PUSH        DI 
+1780    55                        PUSH        BP 
+1781    89 E5                     MOV         BP,SP 
+1783    83 EC 18                  SUB         SP,0x0018 
+1786    50                        PUSH        AX 
+1787    52                        PUSH        DX 
+1788    89 DF                     MOV         DI,BX 
+178A    89 4E FC                  MOV         word ptr -0x4[BP],CX 
+178D    31 C0                     XOR         AX,AX 
+178F    50                        PUSH        AX 
+1790    31 C9                     XOR         CX,CX 
+1792    31 DB                     XOR         BX,BX 
+1794    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+1797    8C D2                     MOV         DX,SS 
+1799    9A 00 00 00 00            CALL        BreakNode::Data far * far BreakNode::Construct( Allocator far &, int, bool, bool ) 
+179E    89 C3                     MOV         BX,AX 
+17A0    89 D1                     MOV         CX,DX 
+17A2    89 F8                     MOV         AX,DI 
+17A4    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
+17A7    9A 00 00 00 00            CALL        void far HTMLParser::EmitNode( Node far * ) 
+17AC    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+17AF    8C D2                     MOV         DX,SS 
+17B1    9A 00 00 00 00            CALL        FormNode::Data far * far FormNode::Construct( Allocator far & ) 
+17B6    89 C6                     MOV         SI,AX 
+17B8    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+17BB    85 D2                     TEST        DX,DX 
+17BD    75 04                     JNE         L$223 
+17BF    85 C0                     TEST        AX,AX 
+17C1    74 89                     JE          L$213 
+17C3                          L$223:
+17C3    FF 76 E4                  PUSH        word ptr -0x1c[BP] 
+17C6    FF 76 E6                  PUSH        word ptr -0x1a[BP] 
+17C9    89 C3                     MOV         BX,AX 
+17CB    89 D1                     MOV         CX,DX 
+17CD    89 F8                     MOV         AX,DI 
+17CF    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
+17D2    9A 00 00 00 00            CALL        void far HTMLParser::PushContext( Node far *, HTMLTagHandler const far * ) 
+17D7    31 C0                     XOR         AX,AX 
+17D9    50                        PUSH        AX 
+17DA    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
+17DD    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
+17E0    8C D2                     MOV         DX,SS 
+17E2    8D 46 E8                  LEA         AX,-0x18[BP] 
+17E5    9A 00 00 00 00            CALL        far AttributeParser::AttributeParser( char const far *, bool ) 
+17EA                          L$224:
+17EA    8C D2                     MOV         DX,SS 
+17EC    8D 46 E8                  LEA         AX,-0x18[BP] 
+17EF    9A 00 00 00 00            CALL        bool far AttributeParser::Parse() 
+17F4    84 C0                     TEST        AL,AL 
+17F6    75 03                     JNE         L$225 
+17F8    E9 1A FA                  JMP         L$151 
+17FB                          L$225:
+17FB    BB DA 01                  MOV         BX,offset L$359 
+17FE    B9 00 00                  MOV         CX,Tags_DATA2 
+1801    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
+1804    8B 56 EA                  MOV         DX,word ptr -0x16[BP] 
+1807    9A 00 00 00 00            CALL        stricmp_ 
+180C    85 C0                     TEST        AX,AX 
+180E    75 4F                     JNE         L$228 
+1810    8B 4E EC                  MOV         CX,word ptr -0x14[BP] 
+1813    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
+1816    89 46 F8                  MOV         word ptr -0x8[BP],AX 
+1819    36 8B 3E 00 00            MOV         DI,word ptr SS:LinearAllocator far MemoryManager::pageAllocator 
+181E    36 A1 02 00               MOV         AX,word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x2 
+1822    89 46 F6                  MOV         word ptr -0xa[BP],AX 
+1825    89 C8                     MOV         AX,CX 
+1827    8B 56 EE                  MOV         DX,word ptr -0x12[BP] 
+182A    9A 00 00 00 00            CALL        strlen_ 
+182F    89 C3                     MOV         BX,AX 
+1831    43                        INC         BX 
+1832    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+1835    8C D2                     MOV         DX,SS 
+1837    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
+183A    FF 1D                     CALL        dword ptr [DI] 
+183C    89 C7                     MOV         DI,AX 
+183E    89 56 FA                  MOV         word ptr -0x6[BP],DX 
+1841    85 D2                     TEST        DX,DX 
+1843    75 04                     JNE         L$226 
+1845    85 C0                     TEST        AX,AX 
+1847    74 0A                     JE          L$227 
+1849                          L$226:
+1849    89 CB                     MOV         BX,CX 
+184B    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
+184E    9A 00 00 00 00            CALL        strcpy_ 
+1853                          L$227:
+1853    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1856    89 7C 14                  MOV         word ptr 0x14[SI],DI 
+1859    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+185C    89 44 16                  MOV         word ptr 0x16[SI],AX 
+185F                          L$228:
+185F    BB E1 01                  MOV         BX,offset L$360 
+1862    B9 00 00                  MOV         CX,Tags_DATA2 
+1865    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
+1868    8B 56 EA                  MOV         DX,word ptr -0x16[BP] 
+186B    9A 00 00 00 00            CALL        stricmp_ 
+1870    85 C0                     TEST        AX,AX 
+1872    74 03                     JE          L$230 
+1874                          L$229:
+1874    E9 73 FF                  JMP         L$224 
+1877                          L$230:
+1877    BB E8 01                  MOV         BX,offset L$361 
+187A    B9 00 00                  MOV         CX,Tags_DATA2 
+187D    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
+1880    8B 56 EE                  MOV         DX,word ptr -0x12[BP] 
+1883    9A 00 00 00 00            CALL        stricmp_ 
+1888    85 C0                     TEST        AX,AX 
+188A    75 09                     JNE         L$231 
+188C    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+188F    C6 44 18 01               MOV         byte ptr 0x18[SI],0x01 
+1893    EB DF                     JMP         L$229 
+1895                          L$231:
+1895    BB ED 01                  MOV         BX,offset L$362 
+1898    B9 00 00                  MOV         CX,Tags_DATA2 
+189B    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
+189E    8B 56 EE                  MOV         DX,word ptr -0x12[BP] 
+18A1    9A 00 00 00 00            CALL        stricmp_ 
+18A6    85 C0                     TEST        AX,AX 
+18A8    75 CA                     JNE         L$229 
+18AA    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+18AD    88 44 18                  MOV         byte ptr 0x18[SI],AL 
+18B0    EB C2                     JMP         L$229 
 
-Routine Size: 308 bytes,    Routine Base: Tags_TEXT + 1746
+Routine Size: 308 bytes,    Routine Base: Tags_TEXT + 177E
 
-187A                          void far ImgTagHandler::Open( HTMLParser far &, char far * ) const:
-187A    56                        PUSH        SI 
-187B    57                        PUSH        DI 
-187C    55                        PUSH        BP 
-187D    89 E5                     MOV         BP,SP 
-187F    83 EC 1A                  SUB         SP,0x001a 
-1882    53                        PUSH        BX 
-1883    51                        PUSH        CX 
-1884    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-1887    8C D2                     MOV         DX,SS 
-1889    9A 00 00 00 00            CALL        ImageNode::Data far * far ImageNode::Construct( Allocator far & ) 
-188E    89 C6                     MOV         SI,AX 
-1890    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-1893    85 D2                     TEST        DX,DX 
-1895    75 07                     JNE         L$227 
-1897    85 C0                     TEST        AX,AX 
-1899    75 03                     JNE         L$227 
-189B    E9 77 F9                  JMP         L$151 
-189E                          L$227:
-189E    31 C0                     XOR         AX,AX 
-18A0    50                        PUSH        AX 
-18A1    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
-18A4    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
-18A7    8C D2                     MOV         DX,SS 
-18A9    8D 46 E6                  LEA         AX,-0x1a[BP] 
-18AC    9A 00 00 00 00            CALL        far AttributeParser::AttributeParser( char const far *, bool ) 
-18B1                          L$228:
-18B1    8C D2                     MOV         DX,SS 
-18B3    8D 46 E6                  LEA         AX,-0x1a[BP] 
-18B6    9A 00 00 00 00            CALL        bool far AttributeParser::Parse() 
-18BB    84 C0                     TEST        AL,AL 
-18BD    75 03                     JNE         L$229 
-18BF    E9 59 01                  JMP         L$241 
-18C2                          L$229:
-18C2    BB EE 01                  MOV         BX,offset L$357 
-18C5    B9 00 00                  MOV         CX,Tags_DATA2 
-18C8    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
-18CB    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
-18CE    9A 00 00 00 00            CALL        stricmp_ 
-18D3    85 C0                     TEST        AX,AX 
-18D5    75 6A                     JNE         L$233 
-18D7    8B 4E EA                  MOV         CX,word ptr -0x16[BP] 
-18DA    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
-18DD    89 46 F6                  MOV         word ptr -0xa[BP],AX 
-18E0    36 8B 3E 00 00            MOV         DI,word ptr SS:LinearAllocator far MemoryManager::pageAllocator 
-18E5    36 A1 02 00               MOV         AX,word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x2 
-18E9    89 46 F4                  MOV         word ptr -0xc[BP],AX 
-18EC    89 C8                     MOV         AX,CX 
-18EE    8B 56 EC                  MOV         DX,word ptr -0x14[BP] 
-18F1    9A 00 00 00 00            CALL        strlen_ 
-18F6    89 C3                     MOV         BX,AX 
-18F8    43                        INC         BX 
-18F9    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-18FC    8C D2                     MOV         DX,SS 
-18FE    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
-1901    FF 1D                     CALL        dword ptr [DI] 
-1903    89 C7                     MOV         DI,AX 
-1905    89 56 FA                  MOV         word ptr -0x6[BP],DX 
-1908    85 D2                     TEST        DX,DX 
-190A    75 04                     JNE         L$230 
-190C    85 C0                     TEST        AX,AX 
-190E    74 0A                     JE          L$231 
-1910                          L$230:
-1910    89 CB                     MOV         BX,CX 
-1912    8B 4E F6                  MOV         CX,word ptr -0xa[BP] 
-1915    9A 00 00 00 00            CALL        strcpy_ 
-191A                          L$231:
-191A    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-191D    89 7C 2E                  MOV         word ptr 0x2e[SI],DI 
-1920    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-1923    89 44 30                  MOV         word ptr 0x30[SI],AX 
-1926    8B 54 2E                  MOV         DX,word ptr 0x2e[SI] 
-1929    85 C0                     TEST        AX,AX 
-192B    75 04                     JNE         L$232 
-192D    85 D2                     TEST        DX,DX 
-192F    74 80                     JE          L$228 
-1931                          L$232:
-1931    89 D0                     MOV         AX,DX 
-1933    8B 54 30                  MOV         DX,word ptr 0x30[SI] 
-1936    BB 01 00                  MOV         BX,0x0001 
-1939    9A 00 00 00 00            CALL        void far HTMLParser::ReplaceAmpersandEscapeSequences( char far *, bool ) 
-193E    E9 70 FF                  JMP         L$228 
-1941                          L$233:
-1941    BB F2 01                  MOV         BX,offset L$358 
-1944    B9 00 00                  MOV         CX,Tags_DATA2 
-1947    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
-194A    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
-194D    9A 00 00 00 00            CALL        stricmp_ 
-1952    85 C0                     TEST        AX,AX 
-1954    75 52                     JNE         L$236 
-1956    8B 4E EA                  MOV         CX,word ptr -0x16[BP] 
-1959    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
-195C    89 46 F8                  MOV         word ptr -0x8[BP],AX 
-195F    36 8B 3E 00 00            MOV         DI,word ptr SS:LinearAllocator far MemoryManager::pageAllocator 
-1964    36 A1 02 00               MOV         AX,word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x2 
-1968    89 46 F4                  MOV         word ptr -0xc[BP],AX 
-196B    89 C8                     MOV         AX,CX 
-196D    8B 56 EC                  MOV         DX,word ptr -0x14[BP] 
-1970    9A 00 00 00 00            CALL        strlen_ 
-1975    89 C3                     MOV         BX,AX 
-1977    43                        INC         BX 
-1978    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-197B    8C D2                     MOV         DX,SS 
-197D    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
-1980    FF 1D                     CALL        dword ptr [DI] 
-1982    89 C7                     MOV         DI,AX 
-1984    89 56 FC                  MOV         word ptr -0x4[BP],DX 
-1987    85 D2                     TEST        DX,DX 
-1989    75 04                     JNE         L$234 
-198B    85 C0                     TEST        AX,AX 
-198D    74 0A                     JE          L$235 
-198F                          L$234:
-198F    89 CB                     MOV         BX,CX 
-1991    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
-1994    9A 00 00 00 00            CALL        strcpy_ 
-1999                          L$235:
-1999    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-199C    89 7C 2A                  MOV         word ptr 0x2a[SI],DI 
-199F    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-19A2    89 44 2C                  MOV         word ptr 0x2c[SI],AX 
-19A5    E9 09 FF                  JMP         L$228 
-19A8                          L$236:
-19A8    BB F6 01                  MOV         BX,offset L$359 
-19AB    B9 00 00                  MOV         CX,Tags_DATA2 
-19AE    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
-19B1    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
-19B4    9A 00 00 00 00            CALL        stricmp_ 
-19B9    85 C0                     TEST        AX,AX 
-19BB    75 14                     JNE         L$237 
-19BD    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-19C0    8B 56 EC                  MOV         DX,word ptr -0x14[BP] 
-19C3    9A 00 00 00 00            CALL        ExplicitDimension far ExplicitDimension::Parse( char const far * ) 
-19C8    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-19CB    89 44 34                  MOV         word ptr 0x34[SI],AX 
-19CE    E9 E0 FE                  JMP         L$228 
-19D1                          L$237:
-19D1    BB FC 01                  MOV         BX,offset L$360 
-19D4    B9 00 00                  MOV         CX,Tags_DATA2 
-19D7    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
-19DA    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
-19DD    9A 00 00 00 00            CALL        stricmp_ 
-19E2    85 C0                     TEST        AX,AX 
-19E4    75 14                     JNE         L$238 
-19E6    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-19E9    8B 56 EC                  MOV         DX,word ptr -0x14[BP] 
-19EC    9A 00 00 00 00            CALL        ExplicitDimension far ExplicitDimension::Parse( char const far * ) 
-19F1    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-19F4    89 44 36                  MOV         word ptr 0x36[SI],AX 
-19F7    E9 B7 FE                  JMP         L$228 
-19FA                          L$238:
-19FA    BB 03 02                  MOV         BX,offset L$361 
-19FD    B9 00 00                  MOV         CX,Tags_DATA2 
-1A00    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
-1A03    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
-1A06    9A 00 00 00 00            CALL        stricmp_ 
-1A0B    85 C0                     TEST        AX,AX 
-1A0D    74 03                     JE          L$240 
-1A0F                          L$239:
-1A0F    E9 9F FE                  JMP         L$228 
-1A12                          L$240:
-1A12    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-1A15    C6 44 33 01               MOV         byte ptr 0x33[SI],0x01 
-1A19    EB F4                     JMP         L$239 
-1A1B                          L$241:
-1A1B    89 F3                     MOV         BX,SI 
-1A1D    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
-1A20    8B 46 E4                  MOV         AX,word ptr -0x1c[BP] 
-1A23    8B 56 E2                  MOV         DX,word ptr -0x1e[BP] 
-1A26    E9 5E FC                  JMP         L$199 
+18B2                          void far ImgTagHandler::Open( HTMLParser far &, char far * ) const:
+18B2    56                        PUSH        SI 
+18B3    57                        PUSH        DI 
+18B4    55                        PUSH        BP 
+18B5    89 E5                     MOV         BP,SP 
+18B7    83 EC 1A                  SUB         SP,0x001a 
+18BA    53                        PUSH        BX 
+18BB    51                        PUSH        CX 
+18BC    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+18BF    8C D2                     MOV         DX,SS 
+18C1    9A 00 00 00 00            CALL        ImageNode::Data far * far ImageNode::Construct( Allocator far & ) 
+18C6    89 C6                     MOV         SI,AX 
+18C8    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+18CB    85 D2                     TEST        DX,DX 
+18CD    75 07                     JNE         L$232 
+18CF    85 C0                     TEST        AX,AX 
+18D1    75 03                     JNE         L$232 
+18D3    E9 3F F9                  JMP         L$151 
+18D6                          L$232:
+18D6    31 C0                     XOR         AX,AX 
+18D8    50                        PUSH        AX 
+18D9    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
+18DC    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
+18DF    8C D2                     MOV         DX,SS 
+18E1    8D 46 E6                  LEA         AX,-0x1a[BP] 
+18E4    9A 00 00 00 00            CALL        far AttributeParser::AttributeParser( char const far *, bool ) 
+18E9                          L$233:
+18E9    8C D2                     MOV         DX,SS 
+18EB    8D 46 E6                  LEA         AX,-0x1a[BP] 
+18EE    9A 00 00 00 00            CALL        bool far AttributeParser::Parse() 
+18F3    84 C0                     TEST        AL,AL 
+18F5    75 03                     JNE         L$234 
+18F7    E9 59 01                  JMP         L$246 
+18FA                          L$234:
+18FA    BB F1 01                  MOV         BX,offset L$363 
+18FD    B9 00 00                  MOV         CX,Tags_DATA2 
+1900    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
+1903    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
+1906    9A 00 00 00 00            CALL        stricmp_ 
+190B    85 C0                     TEST        AX,AX 
+190D    75 6A                     JNE         L$238 
+190F    8B 4E EA                  MOV         CX,word ptr -0x16[BP] 
+1912    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
+1915    89 46 F6                  MOV         word ptr -0xa[BP],AX 
+1918    36 8B 3E 00 00            MOV         DI,word ptr SS:LinearAllocator far MemoryManager::pageAllocator 
+191D    36 A1 02 00               MOV         AX,word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x2 
+1921    89 46 F4                  MOV         word ptr -0xc[BP],AX 
+1924    89 C8                     MOV         AX,CX 
+1926    8B 56 EC                  MOV         DX,word ptr -0x14[BP] 
+1929    9A 00 00 00 00            CALL        strlen_ 
+192E    89 C3                     MOV         BX,AX 
+1930    43                        INC         BX 
+1931    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+1934    8C D2                     MOV         DX,SS 
+1936    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
+1939    FF 1D                     CALL        dword ptr [DI] 
+193B    89 C7                     MOV         DI,AX 
+193D    89 56 FA                  MOV         word ptr -0x6[BP],DX 
+1940    85 D2                     TEST        DX,DX 
+1942    75 04                     JNE         L$235 
+1944    85 C0                     TEST        AX,AX 
+1946    74 0A                     JE          L$236 
+1948                          L$235:
+1948    89 CB                     MOV         BX,CX 
+194A    8B 4E F6                  MOV         CX,word ptr -0xa[BP] 
+194D    9A 00 00 00 00            CALL        strcpy_ 
+1952                          L$236:
+1952    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1955    89 7C 2E                  MOV         word ptr 0x2e[SI],DI 
+1958    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+195B    89 44 30                  MOV         word ptr 0x30[SI],AX 
+195E    8B 54 2E                  MOV         DX,word ptr 0x2e[SI] 
+1961    85 C0                     TEST        AX,AX 
+1963    75 04                     JNE         L$237 
+1965    85 D2                     TEST        DX,DX 
+1967    74 80                     JE          L$233 
+1969                          L$237:
+1969    89 D0                     MOV         AX,DX 
+196B    8B 54 30                  MOV         DX,word ptr 0x30[SI] 
+196E    BB 01 00                  MOV         BX,0x0001 
+1971    9A 00 00 00 00            CALL        void far HTMLParser::ReplaceAmpersandEscapeSequences( char far *, bool ) 
+1976    E9 70 FF                  JMP         L$233 
+1979                          L$238:
+1979    BB F5 01                  MOV         BX,offset L$364 
+197C    B9 00 00                  MOV         CX,Tags_DATA2 
+197F    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
+1982    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
+1985    9A 00 00 00 00            CALL        stricmp_ 
+198A    85 C0                     TEST        AX,AX 
+198C    75 52                     JNE         L$241 
+198E    8B 4E EA                  MOV         CX,word ptr -0x16[BP] 
+1991    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
+1994    89 46 F8                  MOV         word ptr -0x8[BP],AX 
+1997    36 8B 3E 00 00            MOV         DI,word ptr SS:LinearAllocator far MemoryManager::pageAllocator 
+199C    36 A1 02 00               MOV         AX,word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x2 
+19A0    89 46 F4                  MOV         word ptr -0xc[BP],AX 
+19A3    89 C8                     MOV         AX,CX 
+19A5    8B 56 EC                  MOV         DX,word ptr -0x14[BP] 
+19A8    9A 00 00 00 00            CALL        strlen_ 
+19AD    89 C3                     MOV         BX,AX 
+19AF    43                        INC         BX 
+19B0    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+19B3    8C D2                     MOV         DX,SS 
+19B5    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
+19B8    FF 1D                     CALL        dword ptr [DI] 
+19BA    89 C7                     MOV         DI,AX 
+19BC    89 56 FC                  MOV         word ptr -0x4[BP],DX 
+19BF    85 D2                     TEST        DX,DX 
+19C1    75 04                     JNE         L$239 
+19C3    85 C0                     TEST        AX,AX 
+19C5    74 0A                     JE          L$240 
+19C7                          L$239:
+19C7    89 CB                     MOV         BX,CX 
+19C9    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
+19CC    9A 00 00 00 00            CALL        strcpy_ 
+19D1                          L$240:
+19D1    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+19D4    89 7C 2A                  MOV         word ptr 0x2a[SI],DI 
+19D7    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
+19DA    89 44 2C                  MOV         word ptr 0x2c[SI],AX 
+19DD    E9 09 FF                  JMP         L$233 
+19E0                          L$241:
+19E0    BB F9 01                  MOV         BX,offset L$365 
+19E3    B9 00 00                  MOV         CX,Tags_DATA2 
+19E6    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
+19E9    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
+19EC    9A 00 00 00 00            CALL        stricmp_ 
+19F1    85 C0                     TEST        AX,AX 
+19F3    75 14                     JNE         L$242 
+19F5    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
+19F8    8B 56 EC                  MOV         DX,word ptr -0x14[BP] 
+19FB    9A 00 00 00 00            CALL        ExplicitDimension far ExplicitDimension::Parse( char const far * ) 
+1A00    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1A03    89 44 34                  MOV         word ptr 0x34[SI],AX 
+1A06    E9 E0 FE                  JMP         L$233 
+1A09                          L$242:
+1A09    BB FF 01                  MOV         BX,offset L$366 
+1A0C    B9 00 00                  MOV         CX,Tags_DATA2 
+1A0F    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
+1A12    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
+1A15    9A 00 00 00 00            CALL        stricmp_ 
+1A1A    85 C0                     TEST        AX,AX 
+1A1C    75 14                     JNE         L$243 
+1A1E    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
+1A21    8B 56 EC                  MOV         DX,word ptr -0x14[BP] 
+1A24    9A 00 00 00 00            CALL        ExplicitDimension far ExplicitDimension::Parse( char const far * ) 
+1A29    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1A2C    89 44 36                  MOV         word ptr 0x36[SI],AX 
+1A2F    E9 B7 FE                  JMP         L$233 
+1A32                          L$243:
+1A32    BB 06 02                  MOV         BX,offset L$367 
+1A35    B9 00 00                  MOV         CX,Tags_DATA2 
+1A38    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
+1A3B    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
+1A3E    9A 00 00 00 00            CALL        stricmp_ 
+1A43    85 C0                     TEST        AX,AX 
+1A45    74 03                     JE          L$245 
+1A47                          L$244:
+1A47    E9 9F FE                  JMP         L$233 
+1A4A                          L$245:
+1A4A    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1A4D    C6 44 33 01               MOV         byte ptr 0x33[SI],0x01 
+1A51    EB F4                     JMP         L$244 
+1A53                          L$246:
+1A53    89 F3                     MOV         BX,SI 
+1A55    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
+1A58    8B 46 E4                  MOV         AX,word ptr -0x1c[BP] 
+1A5B    8B 56 E2                  MOV         DX,word ptr -0x1e[BP] 
+1A5E    E9 19 FC                  JMP         L$199 
 
-Routine Size: 431 bytes,    Routine Base: Tags_TEXT + 187A
+Routine Size: 431 bytes,    Routine Base: Tags_TEXT + 18B2
 
-1A29                          void far MetaTagHandler::Open( HTMLParser far &, char far * ) const:
-1A29    56                        PUSH        SI 
-1A2A    57                        PUSH        DI 
-1A2B    55                        PUSH        BP 
-1A2C    89 E5                     MOV         BP,SP 
-1A2E    83 EC 0E                  SUB         SP,0x000e 
-1A31    89 DE                     MOV         SI,BX 
-1A33    89 CF                     MOV         DI,CX 
-1A35    31 C0                     XOR         AX,AX 
-1A37    50                        PUSH        AX 
-1A38    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
-1A3B    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
-1A3E    8C D2                     MOV         DX,SS 
-1A40    8D 46 F2                  LEA         AX,-0xe[BP] 
-1A43    9A 00 00 00 00            CALL        far AttributeParser::AttributeParser( char const far *, bool ) 
-1A48                          L$242:
-1A48    8C D2                     MOV         DX,SS 
-1A4A    8D 46 F2                  LEA         AX,-0xe[BP] 
-1A4D    9A 00 00 00 00            CALL        bool far AttributeParser::Parse() 
-1A52    84 C0                     TEST        AL,AL 
-1A54    75 03                     JNE         L$243 
-1A56    E9 BC F7                  JMP         L$151 
-1A59                          L$243:
-1A59    BB 09 02                  MOV         BX,offset L$362 
-1A5C    B9 00 00                  MOV         CX,Tags_DATA2 
-1A5F    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
-1A62    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
-1A65    9A 00 00 00 00            CALL        stricmp_ 
-1A6A    85 C0                     TEST        AX,AX 
-1A6C    75 0F                     JNE         L$244 
-1A6E    8B 5E F6                  MOV         BX,word ptr -0xa[BP] 
-1A71    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
-1A74    89 F0                     MOV         AX,SI 
-1A76    89 FA                     MOV         DX,DI 
-1A78    E8 00 00                  CALL        void far ApplyCharset( HTMLParser far &, char const far * ) 
-1A7B    EB CB                     JMP         L$242 
-1A7D                          L$244:
-1A7D    BB 11 02                  MOV         BX,offset L$363 
-1A80    B9 00 00                  MOV         CX,Tags_DATA2 
-1A83    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
-1A86    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
-1A89    9A 00 00 00 00            CALL        stricmp_ 
-1A8E    85 C0                     TEST        AX,AX 
-1A90    75 B6                     JNE         L$242 
-1A92    8B 5E F6                  MOV         BX,word ptr -0xa[BP] 
-1A95    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
-1A98    89 F0                     MOV         AX,SI 
-1A9A    89 FA                     MOV         DX,DI 
-1A9C    9A 00 00 00 00            CALL        bool far HTMLParser::SetContentType( char const far * ) 
-1AA1    EB A5                     JMP         L$242 
+1A61                          void far MetaTagHandler::Open( HTMLParser far &, char far * ) const:
+1A61    56                        PUSH        SI 
+1A62    57                        PUSH        DI 
+1A63    55                        PUSH        BP 
+1A64    89 E5                     MOV         BP,SP 
+1A66    83 EC 0E                  SUB         SP,0x000e 
+1A69    89 DE                     MOV         SI,BX 
+1A6B    89 CF                     MOV         DI,CX 
+1A6D    31 C0                     XOR         AX,AX 
+1A6F    50                        PUSH        AX 
+1A70    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
+1A73    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
+1A76    8C D2                     MOV         DX,SS 
+1A78    8D 46 F2                  LEA         AX,-0xe[BP] 
+1A7B    9A 00 00 00 00            CALL        far AttributeParser::AttributeParser( char const far *, bool ) 
+1A80                          L$247:
+1A80    8C D2                     MOV         DX,SS 
+1A82    8D 46 F2                  LEA         AX,-0xe[BP] 
+1A85    9A 00 00 00 00            CALL        bool far AttributeParser::Parse() 
+1A8A    84 C0                     TEST        AL,AL 
+1A8C    75 03                     JNE         L$248 
+1A8E    E9 84 F7                  JMP         L$151 
+1A91                          L$248:
+1A91    BB 0C 02                  MOV         BX,offset L$368 
+1A94    B9 00 00                  MOV         CX,Tags_DATA2 
+1A97    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
+1A9A    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
+1A9D    9A 00 00 00 00            CALL        stricmp_ 
+1AA2    85 C0                     TEST        AX,AX 
+1AA4    75 0F                     JNE         L$249 
+1AA6    8B 5E F6                  MOV         BX,word ptr -0xa[BP] 
+1AA9    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
+1AAC    89 F0                     MOV         AX,SI 
+1AAE    89 FA                     MOV         DX,DI 
+1AB0    E8 00 00                  CALL        void far ApplyCharset( HTMLParser far &, char const far * ) 
+1AB3    EB CB                     JMP         L$247 
+1AB5                          L$249:
+1AB5    BB 14 02                  MOV         BX,offset L$369 
+1AB8    B9 00 00                  MOV         CX,Tags_DATA2 
+1ABB    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
+1ABE    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
+1AC1    9A 00 00 00 00            CALL        stricmp_ 
+1AC6    85 C0                     TEST        AX,AX 
+1AC8    75 B6                     JNE         L$247 
+1ACA    8B 5E F6                  MOV         BX,word ptr -0xa[BP] 
+1ACD    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
+1AD0    89 F0                     MOV         AX,SI 
+1AD2    89 FA                     MOV         DX,DI 
+1AD4    9A 00 00 00 00            CALL        bool far HTMLParser::SetContentType( char const far * ) 
+1AD9    EB A5                     JMP         L$247 
 
-Routine Size: 122 bytes,    Routine Base: Tags_TEXT + 1A29
+Routine Size: 122 bytes,    Routine Base: Tags_TEXT + 1A61
 
-1AA3                          void far PreformattedTagHandler::Open( HTMLParser far &, char far * ) const:
-1AA3    56                        PUSH        SI 
-1AA4    57                        PUSH        DI 
-1AA5    55                        PUSH        BP 
-1AA6    89 E5                     MOV         BP,SP 
-1AA8    50                        PUSH        AX 
-1AA9    52                        PUSH        DX 
-1AAA    89 DF                     MOV         DI,BX 
-1AAC    89 CE                     MOV         SI,CX 
-1AAE    89 D8                     MOV         AX,BX 
-1AB0    89 CA                     MOV         DX,CX 
-1AB2    9A 00 00 00 00            CALL        void far HTMLParser::PushPreFormatted() 
-1AB7    31 D2                     XOR         DX,DX 
-1AB9    52                        PUSH        DX 
-1ABA    31 C9                     XOR         CX,CX 
-1ABC    31 DB                     XOR         BX,BX 
-1ABE    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-1AC1    8C D2                     MOV         DX,SS 
-1AC3    9A 00 00 00 00            CALL        BreakNode::Data far * far BreakNode::Construct( Allocator far &, int, bool, bool ) 
-1AC8    89 C3                     MOV         BX,AX 
-1ACA    89 D1                     MOV         CX,DX 
-1ACC    89 F8                     MOV         AX,DI 
-1ACE    89 F2                     MOV         DX,SI 
-1AD0    9A 00 00 00 00            CALL        void far HTMLParser::EmitNode( Node far * ) 
-1AD5    31 C9                     XOR         CX,CX 
-1AD7    BB 01 00                  MOV         BX,0x0001 
-1ADA    B8 00 00                  MOV         AX,offset DataPack far Assets 
-1ADD    8C D2                     MOV         DX,SS 
-1ADF    9A 00 00 00 00            CALL        Font far * far DataPack::GetFont( int, FontStyle::Type ) 
-1AE4    89 C3                     MOV         BX,AX 
-1AE6    8E DA                     MOV         DS,DX 
-1AE8    8A 9F 60 04               MOV         BL,byte ptr 0x460[BX] 
-1AEC    30 E7                     XOR         BH,AH 
-1AEE    D1 FB                     SAR         BX,0x01 
-1AF0    FF 76 FC                  PUSH        word ptr -0x4[BP] 
-1AF3    FF 76 FE                  PUSH        word ptr -0x2[BP] 
-1AF6    89 D9                     MOV         CX,BX 
-1AF8    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-1AFB    8C D2                     MOV         DX,SS 
-1AFD    9A 00 00 00 00            CALL        BlockNode::Data far * far BlockNode::Construct( Allocator far &, int, int ) 
-1B02    89 C3                     MOV         BX,AX 
-1B04    89 D1                     MOV         CX,DX 
-1B06    89 F8                     MOV         AX,DI 
-1B08    89 F2                     MOV         DX,SI 
-1B0A    9A 00 00 00 00            CALL        void far HTMLParser::PushContext( Node far *, HTMLTagHandler const far * ) 
-1B0F    FF 76 FC                  PUSH        word ptr -0x4[BP] 
-1B12    FF 76 FE                  PUSH        word ptr -0x2[BP] 
-1B15    B9 FF FF                  MOV         CX,0xffff 
-1B18    BB 08 00                  MOV         BX,0x0008 
-1B1B    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-1B1E    8C D2                     MOV         DX,SS 
-1B20    9A 00 00 00 00            CALL        StyleNode::Data far * far StyleNode::ConstructFontStyle( Allocator far &, FontStyle::Type, int ) 
-1B25    E9 C9 F8                  JMP         L$170 
+1ADB                          void far PreformattedTagHandler::Open( HTMLParser far &, char far * ) const:
+1ADB    56                        PUSH        SI 
+1ADC    57                        PUSH        DI 
+1ADD    55                        PUSH        BP 
+1ADE    89 E5                     MOV         BP,SP 
+1AE0    50                        PUSH        AX 
+1AE1    52                        PUSH        DX 
+1AE2    89 DF                     MOV         DI,BX 
+1AE4    89 CE                     MOV         SI,CX 
+1AE6    89 D8                     MOV         AX,BX 
+1AE8    89 CA                     MOV         DX,CX 
+1AEA    9A 00 00 00 00            CALL        void far HTMLParser::PushPreFormatted() 
+1AEF    31 D2                     XOR         DX,DX 
+1AF1    52                        PUSH        DX 
+1AF2    31 C9                     XOR         CX,CX 
+1AF4    31 DB                     XOR         BX,BX 
+1AF6    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+1AF9    8C D2                     MOV         DX,SS 
+1AFB    9A 00 00 00 00            CALL        BreakNode::Data far * far BreakNode::Construct( Allocator far &, int, bool, bool ) 
+1B00    89 C3                     MOV         BX,AX 
+1B02    89 D1                     MOV         CX,DX 
+1B04    89 F8                     MOV         AX,DI 
+1B06    89 F2                     MOV         DX,SI 
+1B08    9A 00 00 00 00            CALL        void far HTMLParser::EmitNode( Node far * ) 
+1B0D    31 C9                     XOR         CX,CX 
+1B0F    BB 01 00                  MOV         BX,0x0001 
+1B12    B8 00 00                  MOV         AX,offset DataPack far Assets 
+1B15    8C D2                     MOV         DX,SS 
+1B17    9A 00 00 00 00            CALL        Font far * far DataPack::GetFont( int, FontStyle::Type ) 
+1B1C    89 C3                     MOV         BX,AX 
+1B1E    8E DA                     MOV         DS,DX 
+1B20    8A 9F 60 04               MOV         BL,byte ptr 0x460[BX] 
+1B24    30 E7                     XOR         BH,AH 
+1B26    D1 FB                     SAR         BX,0x01 
+1B28    FF 76 FC                  PUSH        word ptr -0x4[BP] 
+1B2B    FF 76 FE                  PUSH        word ptr -0x2[BP] 
+1B2E    89 D9                     MOV         CX,BX 
+1B30    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+1B33    8C D2                     MOV         DX,SS 
+1B35    9A 00 00 00 00            CALL        BlockNode::Data far * far BlockNode::Construct( Allocator far &, int, int ) 
+1B3A    89 C3                     MOV         BX,AX 
+1B3C    89 D1                     MOV         CX,DX 
+1B3E    89 F8                     MOV         AX,DI 
+1B40    89 F2                     MOV         DX,SI 
+1B42    9A 00 00 00 00            CALL        void far HTMLParser::PushContext( Node far *, HTMLTagHandler const far * ) 
+1B47    FF 76 FC                  PUSH        word ptr -0x4[BP] 
+1B4A    FF 76 FE                  PUSH        word ptr -0x2[BP] 
+1B4D    B9 FF FF                  MOV         CX,0xffff 
+1B50    BB 08 00                  MOV         BX,0x0008 
+1B53    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+1B56    8C D2                     MOV         DX,SS 
+1B58    9A 00 00 00 00            CALL        StyleNode::Data far * far StyleNode::ConstructFontStyle( Allocator far &, FontStyle::Type, int ) 
+1B5D    E9 91 F8                  JMP         L$170 
 
-Routine Size: 133 bytes,    Routine Base: Tags_TEXT + 1AA3
+Routine Size: 133 bytes,    Routine Base: Tags_TEXT + 1ADB
 
-1B28                          void far PreformattedTagHandler::Close( HTMLParser far & ) const:
-1B28    56                        PUSH        SI 
-1B29    57                        PUSH        DI 
-1B2A    55                        PUSH        BP 
-1B2B    89 E5                     MOV         BP,SP 
-1B2D    50                        PUSH        AX 
-1B2E    52                        PUSH        DX 
-1B2F    89 DE                     MOV         SI,BX 
-1B31    89 CF                     MOV         DI,CX 
-1B33    89 D8                     MOV         AX,BX 
-1B35    89 CA                     MOV         DX,CX 
-1B37    9A 00 00 00 00            CALL        void far HTMLParser::PopPreFormatted() 
-1B3C    8B 5E FE                  MOV         BX,word ptr -0x2[BP] 
-1B3F    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-1B42    89 F0                     MOV         AX,SI 
-1B44    89 FA                     MOV         DX,DI 
-1B46    9A 00 00 00 00            CALL        void far HTMLParser::PopContext( HTMLTagHandler const far * ) 
-1B4B    8B 5E FE                  MOV         BX,word ptr -0x2[BP] 
-1B4E    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-1B51    89 F0                     MOV         AX,SI 
-1B53    89 FA                     MOV         DX,DI 
-1B55    9A 00 00 00 00            CALL        void far HTMLParser::PopContext( HTMLTagHandler const far * ) 
-1B5A    E9 4E F3                  JMP         L$124 
-
-Routine Size: 53 bytes,    Routine Base: Tags_TEXT + 1B28
-
-1B5D                          void far TableTagHandler::Open( HTMLParser far &, char far * ) const:
-1B5D    56                        PUSH        SI 
-1B5E    57                        PUSH        DI 
-1B5F    55                        PUSH        BP 
-1B60    89 E5                     MOV         BP,SP 
-1B62    83 EC 12                  SUB         SP,0x0012 
+1B60                          void far PreformattedTagHandler::Close( HTMLParser far & ) const:
+1B60    56                        PUSH        SI 
+1B61    57                        PUSH        DI 
+1B62    55                        PUSH        BP 
+1B63    89 E5                     MOV         BP,SP 
 1B65    50                        PUSH        AX 
 1B66    52                        PUSH        DX 
-1B67    89 DF                     MOV         DI,BX 
-1B69    89 4E FC                  MOV         word ptr -0x4[BP],CX 
-1B6C    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-1B6F    8C D2                     MOV         DX,SS 
-1B71    9A 00 00 00 00            CALL        TableNode::Data far * far TableNode::Construct( Allocator far & ) 
-1B76    89 C6                     MOV         SI,AX 
-1B78    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-1B7B    85 D2                     TEST        DX,DX 
-1B7D    75 07                     JNE         L$245 
-1B7F    85 C0                     TEST        AX,AX 
-1B81    75 03                     JNE         L$245 
-1B83    E9 8F F6                  JMP         L$151 
-1B86                          L$245:
-1B86    31 C0                     XOR         AX,AX 
-1B88    50                        PUSH        AX 
-1B89    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
-1B8C    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
-1B8F    8C D2                     MOV         DX,SS 
-1B91    8D 46 EE                  LEA         AX,-0x12[BP] 
-1B94    9A 00 00 00 00            CALL        far AttributeParser::AttributeParser( char const far *, bool ) 
-1B99                          L$246:
-1B99    8C D2                     MOV         DX,SS 
-1B9B    8D 46 EE                  LEA         AX,-0x12[BP] 
-1B9E    9A 00 00 00 00            CALL        bool far AttributeParser::Parse() 
-1BA3    84 C0                     TEST        AL,AL 
-1BA5    74 50                     JE          L$248 
-1BA7    BB 19 02                  MOV         BX,offset L$364 
-1BAA    B9 00 00                  MOV         CX,Tags_DATA2 
-1BAD    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
-1BB0    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
-1BB3    9A 00 00 00 00            CALL        stricmp_ 
-1BB8    85 C0                     TEST        AX,AX 
-1BBA    75 13                     JNE         L$247 
-1BBC    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
-1BBF    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
-1BC2    9A 00 00 00 00            CALL        atoi_ 
-1BC7    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-1BCA    88 44 1E                  MOV         byte ptr 0x1e[SI],AL 
-1BCD    EB CA                     JMP         L$246 
-1BCF                          L$247:
-1BCF    BB 20 02                  MOV         BX,offset L$365 
-1BD2    B9 00 00                  MOV         CX,Tags_DATA2 
-1BD5    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
-1BD8    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
-1BDB    9A 00 00 00 00            CALL        stricmp_ 
-1BE0    85 C0                     TEST        AX,AX 
-1BE2    75 16                     JNE         L$249 
-1BE4    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
-1BE7    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
-1BEA    9A 00 00 00 00            CALL        atoi_ 
-1BEF    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-1BF2    89 44 1C                  MOV         word ptr 0x1c[SI],AX 
-1BF5    EB A2                     JMP         L$246 
-1BF7                          L$248:
-1BF7    E9 7D 00                  JMP         L$254 
-1BFA                          L$249:
-1BFA    BB 2C 02                  MOV         BX,offset L$366 
-1BFD    B9 00 00                  MOV         CX,Tags_DATA2 
-1C00    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
-1C03    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
-1C06    9A 00 00 00 00            CALL        stricmp_ 
-1C0B    85 C0                     TEST        AX,AX 
-1C0D    75 14                     JNE         L$250 
-1C0F    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
-1C12    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
-1C15    9A 00 00 00 00            CALL        atoi_ 
-1C1A    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-1C1D    89 44 1A                  MOV         word ptr 0x1a[SI],AX 
-1C20    E9 76 FF                  JMP         L$246 
-1C23                          L$250:
-1C23    BB 38 02                  MOV         BX,offset L$367 
-1C26    B9 00 00                  MOV         CX,Tags_DATA2 
-1C29    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
-1C2C    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
-1C2F    9A 00 00 00 00            CALL        stricmp_ 
-1C34    85 C0                     TEST        AX,AX 
-1C36    75 14                     JNE         L$251 
-1C38    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
-1C3B    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
-1C3E    9A 00 00 00 00            CALL        char unsigned far HTMLParser::ParseColourCode( char const far * ) 
-1C43    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-1C46    88 44 2E                  MOV         byte ptr 0x2e[SI],AL 
-1C49    E9 4D FF                  JMP         L$246 
-1C4C                          L$251:
-1C4C    BB 40 02                  MOV         BX,offset L$368 
-1C4F    B9 00 00                  MOV         CX,Tags_DATA2 
-1C52    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
-1C55    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
-1C58    9A 00 00 00 00            CALL        stricmp_ 
-1C5D    85 C0                     TEST        AX,AX 
-1C5F    74 03                     JE          L$253 
-1C61                          L$252:
-1C61    E9 35 FF                  JMP         L$246 
-1C64                          L$253:
-1C64    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
-1C67    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
-1C6A    9A 00 00 00 00            CALL        ExplicitDimension far ExplicitDimension::Parse( char const far * ) 
-1C6F    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-1C72    89 44 32                  MOV         word ptr 0x32[SI],AX 
-1C75    EB EA                     JMP         L$252 
-1C77                          L$254:
-1C77    FF 76 EA                  PUSH        word ptr -0x16[BP] 
-1C7A    FF 76 EC                  PUSH        word ptr -0x14[BP] 
-1C7D    89 F3                     MOV         BX,SI 
-1C7F    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
-1C82    E9 AE F1                  JMP         L$121 
+1B67    89 DE                     MOV         SI,BX 
+1B69    89 CF                     MOV         DI,CX 
+1B6B    89 D8                     MOV         AX,BX 
+1B6D    89 CA                     MOV         DX,CX 
+1B6F    9A 00 00 00 00            CALL        void far HTMLParser::PopPreFormatted() 
+1B74    8B 5E FE                  MOV         BX,word ptr -0x2[BP] 
+1B77    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+1B7A    89 F0                     MOV         AX,SI 
+1B7C    89 FA                     MOV         DX,DI 
+1B7E    9A 00 00 00 00            CALL        void far HTMLParser::PopContext( HTMLTagHandler const far * ) 
+1B83    8B 5E FE                  MOV         BX,word ptr -0x2[BP] 
+1B86    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+1B89    89 F0                     MOV         AX,SI 
+1B8B    89 FA                     MOV         DX,DI 
+1B8D    9A 00 00 00 00            CALL        void far HTMLParser::PopContext( HTMLTagHandler const far * ) 
+1B92    E9 16 F3                  JMP         L$124 
 
-Routine Size: 296 bytes,    Routine Base: Tags_TEXT + 1B5D
+Routine Size: 53 bytes,    Routine Base: Tags_TEXT + 1B60
 
-1C85                          void far TableRowTagHandler::Open( HTMLParser far &, char far * ) const:
-1C85    56                        PUSH        SI 
-1C86    57                        PUSH        DI 
-1C87    55                        PUSH        BP 
-1C88    89 E5                     MOV         BP,SP 
-1C8A    89 DF                     MOV         DI,BX 
-1C8C    89 CE                     MOV         SI,CX 
-1C8E    52                        PUSH        DX 
-1C8F    50                        PUSH        AX 
-1C90    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-1C93    8C D2                     MOV         DX,SS 
-1C95    9A 00 00 00 00            CALL        TableRowNode::Data far * far TableRowNode::Construct( Allocator far & ) 
-1C9A    E9 F9 F6                  JMP         L$168 
+1B95                          void far TableTagHandler::Open( HTMLParser far &, char far * ) const:
+1B95    56                        PUSH        SI 
+1B96    57                        PUSH        DI 
+1B97    55                        PUSH        BP 
+1B98    89 E5                     MOV         BP,SP 
+1B9A    83 EC 12                  SUB         SP,0x0012 
+1B9D    50                        PUSH        AX 
+1B9E    52                        PUSH        DX 
+1B9F    89 DF                     MOV         DI,BX 
+1BA1    89 4E FC                  MOV         word ptr -0x4[BP],CX 
+1BA4    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+1BA7    8C D2                     MOV         DX,SS 
+1BA9    9A 00 00 00 00            CALL        TableNode::Data far * far TableNode::Construct( Allocator far & ) 
+1BAE    89 C6                     MOV         SI,AX 
+1BB0    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+1BB3    85 D2                     TEST        DX,DX 
+1BB5    75 07                     JNE         L$250 
+1BB7    85 C0                     TEST        AX,AX 
+1BB9    75 03                     JNE         L$250 
+1BBB    E9 57 F6                  JMP         L$151 
+1BBE                          L$250:
+1BBE    31 C0                     XOR         AX,AX 
+1BC0    50                        PUSH        AX 
+1BC1    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
+1BC4    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
+1BC7    8C D2                     MOV         DX,SS 
+1BC9    8D 46 EE                  LEA         AX,-0x12[BP] 
+1BCC    9A 00 00 00 00            CALL        far AttributeParser::AttributeParser( char const far *, bool ) 
+1BD1                          L$251:
+1BD1    8C D2                     MOV         DX,SS 
+1BD3    8D 46 EE                  LEA         AX,-0x12[BP] 
+1BD6    9A 00 00 00 00            CALL        bool far AttributeParser::Parse() 
+1BDB    84 C0                     TEST        AL,AL 
+1BDD    74 50                     JE          L$253 
+1BDF    BB 1C 02                  MOV         BX,offset L$370 
+1BE2    B9 00 00                  MOV         CX,Tags_DATA2 
+1BE5    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
+1BE8    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
+1BEB    9A 00 00 00 00            CALL        stricmp_ 
+1BF0    85 C0                     TEST        AX,AX 
+1BF2    75 13                     JNE         L$252 
+1BF4    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
+1BF7    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
+1BFA    9A 00 00 00 00            CALL        atoi_ 
+1BFF    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1C02    88 44 1E                  MOV         byte ptr 0x1e[SI],AL 
+1C05    EB CA                     JMP         L$251 
+1C07                          L$252:
+1C07    BB 23 02                  MOV         BX,offset L$371 
+1C0A    B9 00 00                  MOV         CX,Tags_DATA2 
+1C0D    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
+1C10    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
+1C13    9A 00 00 00 00            CALL        stricmp_ 
+1C18    85 C0                     TEST        AX,AX 
+1C1A    75 16                     JNE         L$254 
+1C1C    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
+1C1F    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
+1C22    9A 00 00 00 00            CALL        atoi_ 
+1C27    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1C2A    89 44 1C                  MOV         word ptr 0x1c[SI],AX 
+1C2D    EB A2                     JMP         L$251 
+1C2F                          L$253:
+1C2F    E9 7D 00                  JMP         L$259 
+1C32                          L$254:
+1C32    BB 2F 02                  MOV         BX,offset L$372 
+1C35    B9 00 00                  MOV         CX,Tags_DATA2 
+1C38    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
+1C3B    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
+1C3E    9A 00 00 00 00            CALL        stricmp_ 
+1C43    85 C0                     TEST        AX,AX 
+1C45    75 14                     JNE         L$255 
+1C47    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
+1C4A    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
+1C4D    9A 00 00 00 00            CALL        atoi_ 
+1C52    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1C55    89 44 1A                  MOV         word ptr 0x1a[SI],AX 
+1C58    E9 76 FF                  JMP         L$251 
+1C5B                          L$255:
+1C5B    BB 3B 02                  MOV         BX,offset L$373 
+1C5E    B9 00 00                  MOV         CX,Tags_DATA2 
+1C61    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
+1C64    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
+1C67    9A 00 00 00 00            CALL        stricmp_ 
+1C6C    85 C0                     TEST        AX,AX 
+1C6E    75 14                     JNE         L$256 
+1C70    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
+1C73    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
+1C76    9A 00 00 00 00            CALL        char unsigned far HTMLParser::ParseColourCode( char const far * ) 
+1C7B    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1C7E    88 44 2E                  MOV         byte ptr 0x2e[SI],AL 
+1C81    E9 4D FF                  JMP         L$251 
+1C84                          L$256:
+1C84    BB 43 02                  MOV         BX,offset L$374 
+1C87    B9 00 00                  MOV         CX,Tags_DATA2 
+1C8A    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
+1C8D    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
+1C90    9A 00 00 00 00            CALL        stricmp_ 
+1C95    85 C0                     TEST        AX,AX 
+1C97    74 03                     JE          L$258 
+1C99                          L$257:
+1C99    E9 35 FF                  JMP         L$251 
+1C9C                          L$258:
+1C9C    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
+1C9F    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
+1CA2    9A 00 00 00 00            CALL        ExplicitDimension far ExplicitDimension::Parse( char const far * ) 
+1CA7    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1CAA    89 44 32                  MOV         word ptr 0x32[SI],AX 
+1CAD    EB EA                     JMP         L$257 
+1CAF                          L$259:
+1CAF    FF 76 EA                  PUSH        word ptr -0x16[BP] 
+1CB2    FF 76 EC                  PUSH        word ptr -0x14[BP] 
+1CB5    89 F3                     MOV         BX,SI 
+1CB7    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
+1CBA    E9 76 F1                  JMP         L$121 
 
-Routine Size: 24 bytes,    Routine Base: Tags_TEXT + 1C85
+Routine Size: 296 bytes,    Routine Base: Tags_TEXT + 1B95
 
-1C9D                          void far TableCellTagHandler::Open( HTMLParser far &, char far * ) const:
-1C9D    56                        PUSH        SI 
-1C9E    57                        PUSH        DI 
-1C9F    55                        PUSH        BP 
-1CA0    89 E5                     MOV         BP,SP 
-1CA2    83 EC 16                  SUB         SP,0x0016 
-1CA5    89 C7                     MOV         DI,AX 
-1CA7    89 56 F8                  MOV         word ptr -0x8[BP],DX 
-1CAA    89 5E FC                  MOV         word ptr -0x4[BP],BX 
-1CAD    89 4E FE                  MOV         word ptr -0x2[BP],CX 
-1CB0    8E DA                     MOV         DS,DX 
-1CB2    80 7D 08 00               CMP         byte ptr 0x8[DI],0x00 
-1CB6    74 04                     JE          L$255 
-1CB8    B3 01                     MOV         BL,0x01 
-1CBA    EB 02                     JMP         L$256 
-1CBC                          L$255:
-1CBC    30 DB                     XOR         BL,BL 
-1CBE                          L$256:
-1CBE    30 FF                     XOR         BH,BH 
-1CC0    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-1CC3    8C D2                     MOV         DX,SS 
-1CC5    9A 00 00 00 00            CALL        TableCellNode::Data far * far TableCellNode::Construct( Allocator far &, bool ) 
-1CCA    89 C6                     MOV         SI,AX 
-1CCC    89 56 FA                  MOV         word ptr -0x6[BP],DX 
-1CCF    85 D2                     TEST        DX,DX 
-1CD1    75 07                     JNE         L$257 
-1CD3    85 C0                     TEST        AX,AX 
-1CD5    75 03                     JNE         L$257 
-1CD7    E9 3B F5                  JMP         L$151 
-1CDA                          L$257:
-1CDA    31 C0                     XOR         AX,AX 
-1CDC    50                        PUSH        AX 
-1CDD    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
-1CE0    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
-1CE3    8C D2                     MOV         DX,SS 
-1CE5    8D 46 EA                  LEA         AX,-0x16[BP] 
-1CE8    9A 00 00 00 00            CALL        far AttributeParser::AttributeParser( char const far *, bool ) 
-1CED                          L$258:
-1CED    8C D2                     MOV         DX,SS 
-1CEF    8D 46 EA                  LEA         AX,-0x16[BP] 
-1CF2    9A 00 00 00 00            CALL        bool far AttributeParser::Parse() 
-1CF7    84 C0                     TEST        AL,AL 
-1CF9    74 59                     JE          L$260 
-1CFB    BB 46 02                  MOV         BX,offset L$369 
-1CFE    B9 00 00                  MOV         CX,Tags_DATA2 
-1D01    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-1D04    8B 56 EC                  MOV         DX,word ptr -0x14[BP] 
-1D07    9A 00 00 00 00            CALL        stricmp_ 
-1D0C    85 C0                     TEST        AX,AX 
-1D0E    75 13                     JNE         L$259 
-1D10    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
-1D13    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
-1D16    9A 00 00 00 00            CALL        char unsigned far HTMLParser::ParseColourCode( char const far * ) 
-1D1B    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-1D1E    88 44 1E                  MOV         byte ptr 0x1e[SI],AL 
-1D21    EB CA                     JMP         L$258 
-1D23                          L$259:
-1D23    BB 4E 02                  MOV         BX,offset L$370 
-1D26    B9 00 00                  MOV         CX,Tags_DATA2 
-1D29    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-1D2C    8B 56 EC                  MOV         DX,word ptr -0x14[BP] 
-1D2F    9A 00 00 00 00            CALL        stricmp_ 
-1D34    85 C0                     TEST        AX,AX 
-1D36    75 1E                     JNE         L$261 
-1D38    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
-1D3B    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
-1D3E    9A 00 00 00 00            CALL        atoi_ 
-1D43    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-1D46    89 44 1A                  MOV         word ptr 0x1a[SI],AX 
-1D49    85 C0                     TEST        AX,AX 
-1D4B    7F A0                     JG          L$258 
-1D4D    C7 44 1A 01 00            MOV         word ptr 0x1a[SI],0x0001 
-1D52    EB 99                     JMP         L$258 
-1D54                          L$260:
-1D54    EB 29                     JMP         L$262 
-1D56                          L$261:
-1D56    BB 56 02                  MOV         BX,offset L$371 
-1D59    B9 00 00                  MOV         CX,Tags_DATA2 
-1D5C    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-1D5F    8B 56 EC                  MOV         DX,word ptr -0x14[BP] 
-1D62    9A 00 00 00 00            CALL        stricmp_ 
-1D67    85 C0                     TEST        AX,AX 
-1D69    75 82                     JNE         L$258 
-1D6B    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
-1D6E    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
-1D71    9A 00 00 00 00            CALL        ExplicitDimension far ExplicitDimension::Parse( char const far * ) 
-1D76    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-1D79    89 44 24                  MOV         word ptr 0x24[SI],AX 
-1D7C    E9 6E FF                  JMP         L$258 
-1D7F                          L$262:
-1D7F    FF 76 F8                  PUSH        word ptr -0x8[BP] 
-1D82    57                        PUSH        DI 
-1D83    89 F3                     MOV         BX,SI 
-1D85    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-1D88    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-1D8B    E9 7F F4                  JMP         L$149 
+1CBD                          void far TableRowTagHandler::Open( HTMLParser far &, char far * ) const:
+1CBD    56                        PUSH        SI 
+1CBE    57                        PUSH        DI 
+1CBF    55                        PUSH        BP 
+1CC0    89 E5                     MOV         BP,SP 
+1CC2    89 DF                     MOV         DI,BX 
+1CC4    89 CE                     MOV         SI,CX 
+1CC6    52                        PUSH        DX 
+1CC7    50                        PUSH        AX 
+1CC8    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+1CCB    8C D2                     MOV         DX,SS 
+1CCD    9A 00 00 00 00            CALL        TableRowNode::Data far * far TableRowNode::Construct( Allocator far & ) 
+1CD2    E9 C1 F6                  JMP         L$168 
 
-Routine Size: 241 bytes,    Routine Base: Tags_TEXT + 1C9D
+Routine Size: 24 bytes,    Routine Base: Tags_TEXT + 1CBD
 
-1D8E                          void far SelectTagHandler::Open( HTMLParser far &, char far * ) const:
-1D8E    56                        PUSH        SI 
-1D8F    57                        PUSH        DI 
-1D90    55                        PUSH        BP 
-1D91    89 E5                     MOV         BP,SP 
-1D93    83 EC 12                  SUB         SP,0x0012 
-1D96    50                        PUSH        AX 
-1D97    52                        PUSH        DX 
-1D98    89 DF                     MOV         DI,BX 
-1D9A    89 4E FE                  MOV         word ptr -0x2[BP],CX 
-1D9D    31 F6                     XOR         SI,SI 
-1D9F    89 76 FC                  MOV         word ptr -0x4[BP],SI 
-1DA2    56                        PUSH        SI 
-1DA3    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
-1DA6    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
-1DA9    8C D2                     MOV         DX,SS 
-1DAB    8D 46 EE                  LEA         AX,-0x12[BP] 
-1DAE    9A 00 00 00 00            CALL        far AttributeParser::AttributeParser( char const far *, bool ) 
-1DB3                          L$263:
-1DB3    8C D2                     MOV         DX,SS 
-1DB5    8D 46 EE                  LEA         AX,-0x12[BP] 
-1DB8    9A 00 00 00 00            CALL        bool far AttributeParser::Parse() 
-1DBD    84 C0                     TEST        AL,AL 
-1DBF    74 20                     JE          L$264 
-1DC1    BB 5C 02                  MOV         BX,offset L$372 
-1DC4    B9 00 00                  MOV         CX,Tags_DATA2 
-1DC7    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
-1DCA    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
-1DCD    9A 00 00 00 00            CALL        stricmp_ 
-1DD2    85 C0                     TEST        AX,AX 
-1DD4    75 DD                     JNE         L$263 
-1DD6    8B 76 F2                  MOV         SI,word ptr -0xe[BP] 
-1DD9    8B 46 F4                  MOV         AX,word ptr -0xc[BP] 
-1DDC    89 46 FC                  MOV         word ptr -0x4[BP],AX 
-1DDF    EB D2                     JMP         L$263 
-1DE1                          L$264:
-1DE1    FF 76 EA                  PUSH        word ptr -0x16[BP] 
-1DE4    FF 76 EC                  PUSH        word ptr -0x14[BP] 
-1DE7    89 F3                     MOV         BX,SI 
-1DE9    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-1DEC    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-1DEF    8C D2                     MOV         DX,SS 
-1DF1    9A 00 00 00 00            CALL        SelectNode::Data far * far SelectNode::Construct( Allocator far &, char const far * ) 
-1DF6    E9 0E F4                  JMP         L$148 
+1CD5                          void far TableCellTagHandler::Open( HTMLParser far &, char far * ) const:
+1CD5    56                        PUSH        SI 
+1CD6    57                        PUSH        DI 
+1CD7    55                        PUSH        BP 
+1CD8    89 E5                     MOV         BP,SP 
+1CDA    83 EC 16                  SUB         SP,0x0016 
+1CDD    89 C7                     MOV         DI,AX 
+1CDF    89 56 F8                  MOV         word ptr -0x8[BP],DX 
+1CE2    89 5E FC                  MOV         word ptr -0x4[BP],BX 
+1CE5    89 4E FE                  MOV         word ptr -0x2[BP],CX 
+1CE8    8E DA                     MOV         DS,DX 
+1CEA    80 7D 08 00               CMP         byte ptr 0x8[DI],0x00 
+1CEE    74 04                     JE          L$260 
+1CF0    B3 01                     MOV         BL,0x01 
+1CF2    EB 02                     JMP         L$261 
+1CF4                          L$260:
+1CF4    30 DB                     XOR         BL,BL 
+1CF6                          L$261:
+1CF6    30 FF                     XOR         BH,BH 
+1CF8    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+1CFB    8C D2                     MOV         DX,SS 
+1CFD    9A 00 00 00 00            CALL        TableCellNode::Data far * far TableCellNode::Construct( Allocator far &, bool ) 
+1D02    89 C6                     MOV         SI,AX 
+1D04    89 56 FA                  MOV         word ptr -0x6[BP],DX 
+1D07    85 D2                     TEST        DX,DX 
+1D09    75 07                     JNE         L$262 
+1D0B    85 C0                     TEST        AX,AX 
+1D0D    75 03                     JNE         L$262 
+1D0F    E9 03 F5                  JMP         L$151 
+1D12                          L$262:
+1D12    31 C0                     XOR         AX,AX 
+1D14    50                        PUSH        AX 
+1D15    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
+1D18    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
+1D1B    8C D2                     MOV         DX,SS 
+1D1D    8D 46 EA                  LEA         AX,-0x16[BP] 
+1D20    9A 00 00 00 00            CALL        far AttributeParser::AttributeParser( char const far *, bool ) 
+1D25                          L$263:
+1D25    8C D2                     MOV         DX,SS 
+1D27    8D 46 EA                  LEA         AX,-0x16[BP] 
+1D2A    9A 00 00 00 00            CALL        bool far AttributeParser::Parse() 
+1D2F    84 C0                     TEST        AL,AL 
+1D31    74 59                     JE          L$265 
+1D33    BB 49 02                  MOV         BX,offset L$375 
+1D36    B9 00 00                  MOV         CX,Tags_DATA2 
+1D39    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
+1D3C    8B 56 EC                  MOV         DX,word ptr -0x14[BP] 
+1D3F    9A 00 00 00 00            CALL        stricmp_ 
+1D44    85 C0                     TEST        AX,AX 
+1D46    75 13                     JNE         L$264 
+1D48    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
+1D4B    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
+1D4E    9A 00 00 00 00            CALL        char unsigned far HTMLParser::ParseColourCode( char const far * ) 
+1D53    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+1D56    88 44 1E                  MOV         byte ptr 0x1e[SI],AL 
+1D59    EB CA                     JMP         L$263 
+1D5B                          L$264:
+1D5B    BB 51 02                  MOV         BX,offset L$376 
+1D5E    B9 00 00                  MOV         CX,Tags_DATA2 
+1D61    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
+1D64    8B 56 EC                  MOV         DX,word ptr -0x14[BP] 
+1D67    9A 00 00 00 00            CALL        stricmp_ 
+1D6C    85 C0                     TEST        AX,AX 
+1D6E    75 1E                     JNE         L$266 
+1D70    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
+1D73    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
+1D76    9A 00 00 00 00            CALL        atoi_ 
+1D7B    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+1D7E    89 44 1A                  MOV         word ptr 0x1a[SI],AX 
+1D81    85 C0                     TEST        AX,AX 
+1D83    7F A0                     JG          L$263 
+1D85    C7 44 1A 01 00            MOV         word ptr 0x1a[SI],0x0001 
+1D8A    EB 99                     JMP         L$263 
+1D8C                          L$265:
+1D8C    EB 29                     JMP         L$267 
+1D8E                          L$266:
+1D8E    BB 59 02                  MOV         BX,offset L$377 
+1D91    B9 00 00                  MOV         CX,Tags_DATA2 
+1D94    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
+1D97    8B 56 EC                  MOV         DX,word ptr -0x14[BP] 
+1D9A    9A 00 00 00 00            CALL        stricmp_ 
+1D9F    85 C0                     TEST        AX,AX 
+1DA1    75 82                     JNE         L$263 
+1DA3    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
+1DA6    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
+1DA9    9A 00 00 00 00            CALL        ExplicitDimension far ExplicitDimension::Parse( char const far * ) 
+1DAE    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+1DB1    89 44 24                  MOV         word ptr 0x24[SI],AX 
+1DB4    E9 6E FF                  JMP         L$263 
+1DB7                          L$267:
+1DB7    FF 76 F8                  PUSH        word ptr -0x8[BP] 
+1DBA    57                        PUSH        DI 
+1DBB    89 F3                     MOV         BX,SI 
+1DBD    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+1DC0    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
+1DC3    E9 47 F4                  JMP         L$149 
 
-Routine Size: 107 bytes,    Routine Base: Tags_TEXT + 1D8E
+Routine Size: 241 bytes,    Routine Base: Tags_TEXT + 1CD5
 
-1DF9                          void far OptionTagHandler::Open( HTMLParser far &, char far * ) const:
-1DF9    56                        PUSH        SI 
-1DFA    57                        PUSH        DI 
-1DFB    55                        PUSH        BP 
-1DFC    89 E5                     MOV         BP,SP 
-1DFE    83 EC 0E                  SUB         SP,0x000e 
-1E01    50                        PUSH        AX 
-1E02    52                        PUSH        DX 
-1E03    53                        PUSH        BX 
-1E04    51                        PUSH        CX 
-1E05    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-1E08    8C D2                     MOV         DX,SS 
-1E0A    9A 00 00 00 00            CALL        OptionNode::Data far * far OptionNode::Construct( Allocator far & ) 
-1E0F    89 C3                     MOV         BX,AX 
-1E11    89 C7                     MOV         DI,AX 
-1E13    89 D6                     MOV         SI,DX 
-1E15    85 D2                     TEST        DX,DX 
-1E17    75 07                     JNE         L$266 
-1E19    85 C0                     TEST        AX,AX 
-1E1B    75 03                     JNE         L$266 
-1E1D                          L$265:
-1E1D    E9 F5 F3                  JMP         L$151 
-1E20                          L$266:
-1E20    FF 76 EE                  PUSH        word ptr -0x12[BP] 
-1E23    FF 76 F0                  PUSH        word ptr -0x10[BP] 
-1E26    89 D1                     MOV         CX,DX 
-1E28    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
-1E2B    8B 56 EA                  MOV         DX,word ptr -0x16[BP] 
-1E2E    9A 00 00 00 00            CALL        void far HTMLParser::PushContext( Node far *, HTMLTagHandler const far * ) 
-1E33    31 C0                     XOR         AX,AX 
-1E35    50                        PUSH        AX 
-1E36    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
-1E39    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
-1E3C    8C D2                     MOV         DX,SS 
-1E3E    8D 46 F2                  LEA         AX,-0xe[BP] 
-1E41    9A 00 00 00 00            CALL        far AttributeParser::AttributeParser( char const far *, bool ) 
-1E46                          L$267:
-1E46    8C D2                     MOV         DX,SS 
-1E48    8D 46 F2                  LEA         AX,-0xe[BP] 
-1E4B    9A 00 00 00 00            CALL        bool far AttributeParser::Parse() 
-1E50    84 C0                     TEST        AL,AL 
-1E52    74 C9                     JE          L$265 
-1E54    BB 61 02                  MOV         BX,offset L$373 
-1E57    B9 00 00                  MOV         CX,Tags_DATA2 
-1E5A    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
-1E5D    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
-1E60    9A 00 00 00 00            CALL        stricmp_ 
-1E65    85 C0                     TEST        AX,AX 
-1E67    75 DD                     JNE         L$267 
-1E69    BB 10 00                  MOV         BX,0x0010 
-1E6C    89 F8                     MOV         AX,DI 
-1E6E    89 F2                     MOV         DX,SI 
-1E70    9A 00 00 00 00            CALL        SelectNode::Data far * far Node::FindParentDataOfType<SelectNode::Data far >( Node::Type ) 
-1E75    89 C3                     MOV         BX,AX 
-1E77    85 D2                     TEST        DX,DX 
-1E79    75 04                     JNE         L$268 
-1E7B    85 C0                     TEST        AX,AX 
-1E7D    74 C7                     JE          L$267 
-1E7F                          L$268:
-1E7F    8E DA                     MOV         DS,DX 
-1E81    89 7F 1C                  MOV         word ptr 0x1c[BX],DI 
-1E84    89 77 1E                  MOV         word ptr 0x1e[BX],SI 
-1E87    EB BD                     JMP         L$267 
+1DC6                          void far SelectTagHandler::Open( HTMLParser far &, char far * ) const:
+1DC6    56                        PUSH        SI 
+1DC7    57                        PUSH        DI 
+1DC8    55                        PUSH        BP 
+1DC9    89 E5                     MOV         BP,SP 
+1DCB    83 EC 12                  SUB         SP,0x0012 
+1DCE    50                        PUSH        AX 
+1DCF    52                        PUSH        DX 
+1DD0    89 DF                     MOV         DI,BX 
+1DD2    89 4E FE                  MOV         word ptr -0x2[BP],CX 
+1DD5    31 F6                     XOR         SI,SI 
+1DD7    89 76 FC                  MOV         word ptr -0x4[BP],SI 
+1DDA    56                        PUSH        SI 
+1DDB    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
+1DDE    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
+1DE1    8C D2                     MOV         DX,SS 
+1DE3    8D 46 EE                  LEA         AX,-0x12[BP] 
+1DE6    9A 00 00 00 00            CALL        far AttributeParser::AttributeParser( char const far *, bool ) 
+1DEB                          L$268:
+1DEB    8C D2                     MOV         DX,SS 
+1DED    8D 46 EE                  LEA         AX,-0x12[BP] 
+1DF0    9A 00 00 00 00            CALL        bool far AttributeParser::Parse() 
+1DF5    84 C0                     TEST        AL,AL 
+1DF7    74 20                     JE          L$269 
+1DF9    BB 5F 02                  MOV         BX,offset L$378 
+1DFC    B9 00 00                  MOV         CX,Tags_DATA2 
+1DFF    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
+1E02    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
+1E05    9A 00 00 00 00            CALL        stricmp_ 
+1E0A    85 C0                     TEST        AX,AX 
+1E0C    75 DD                     JNE         L$268 
+1E0E    8B 76 F2                  MOV         SI,word ptr -0xe[BP] 
+1E11    8B 46 F4                  MOV         AX,word ptr -0xc[BP] 
+1E14    89 46 FC                  MOV         word ptr -0x4[BP],AX 
+1E17    EB D2                     JMP         L$268 
+1E19                          L$269:
+1E19    FF 76 EA                  PUSH        word ptr -0x16[BP] 
+1E1C    FF 76 EC                  PUSH        word ptr -0x14[BP] 
+1E1F    89 F3                     MOV         BX,SI 
+1E21    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+1E24    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+1E27    8C D2                     MOV         DX,SS 
+1E29    9A 00 00 00 00            CALL        SelectNode::Data far * far SelectNode::Construct( Allocator far &, char const far * ) 
+1E2E    E9 D6 F3                  JMP         L$148 
 
-Routine Size: 144 bytes,    Routine Base: Tags_TEXT + 1DF9
+Routine Size: 107 bytes,    Routine Base: Tags_TEXT + 1DC6
+
+1E31                          void far OptionTagHandler::Open( HTMLParser far &, char far * ) const:
+1E31    56                        PUSH        SI 
+1E32    57                        PUSH        DI 
+1E33    55                        PUSH        BP 
+1E34    89 E5                     MOV         BP,SP 
+1E36    83 EC 0E                  SUB         SP,0x000e 
+1E39    50                        PUSH        AX 
+1E3A    52                        PUSH        DX 
+1E3B    53                        PUSH        BX 
+1E3C    51                        PUSH        CX 
+1E3D    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+1E40    8C D2                     MOV         DX,SS 
+1E42    9A 00 00 00 00            CALL        OptionNode::Data far * far OptionNode::Construct( Allocator far & ) 
+1E47    89 C3                     MOV         BX,AX 
+1E49    89 C7                     MOV         DI,AX 
+1E4B    89 D6                     MOV         SI,DX 
+1E4D    85 D2                     TEST        DX,DX 
+1E4F    75 07                     JNE         L$271 
+1E51    85 C0                     TEST        AX,AX 
+1E53    75 03                     JNE         L$271 
+1E55                          L$270:
+1E55    E9 BD F3                  JMP         L$151 
+1E58                          L$271:
+1E58    FF 76 EE                  PUSH        word ptr -0x12[BP] 
+1E5B    FF 76 F0                  PUSH        word ptr -0x10[BP] 
+1E5E    89 D1                     MOV         CX,DX 
+1E60    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
+1E63    8B 56 EA                  MOV         DX,word ptr -0x16[BP] 
+1E66    9A 00 00 00 00            CALL        void far HTMLParser::PushContext( Node far *, HTMLTagHandler const far * ) 
+1E6B    31 C0                     XOR         AX,AX 
+1E6D    50                        PUSH        AX 
+1E6E    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
+1E71    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
+1E74    8C D2                     MOV         DX,SS 
+1E76    8D 46 F2                  LEA         AX,-0xe[BP] 
+1E79    9A 00 00 00 00            CALL        far AttributeParser::AttributeParser( char const far *, bool ) 
+1E7E                          L$272:
+1E7E    8C D2                     MOV         DX,SS 
+1E80    8D 46 F2                  LEA         AX,-0xe[BP] 
+1E83    9A 00 00 00 00            CALL        bool far AttributeParser::Parse() 
+1E88    84 C0                     TEST        AL,AL 
+1E8A    74 C9                     JE          L$270 
+1E8C    BB 64 02                  MOV         BX,offset L$379 
+1E8F    B9 00 00                  MOV         CX,Tags_DATA2 
+1E92    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
+1E95    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
+1E98    9A 00 00 00 00            CALL        stricmp_ 
+1E9D    85 C0                     TEST        AX,AX 
+1E9F    75 DD                     JNE         L$272 
+1EA1    BB 10 00                  MOV         BX,0x0010 
+1EA4    89 F8                     MOV         AX,DI 
+1EA6    89 F2                     MOV         DX,SI 
+1EA8    9A 00 00 00 00            CALL        SelectNode::Data far * far Node::FindParentDataOfType<SelectNode::Data far >( Node::Type ) 
+1EAD    89 C3                     MOV         BX,AX 
+1EAF    85 D2                     TEST        DX,DX 
+1EB1    75 04                     JNE         L$273 
+1EB3    85 C0                     TEST        AX,AX 
+1EB5    74 C7                     JE          L$272 
+1EB7                          L$273:
+1EB7    8E DA                     MOV         DS,DX 
+1EB9    89 7F 1C                  MOV         word ptr 0x1c[BX],DI 
+1EBC    89 77 1E                  MOV         word ptr 0x1e[BX],SI 
+1EBF    EB BD                     JMP         L$272 
+
+Routine Size: 144 bytes,    Routine Base: Tags_TEXT + 1E31
 
 No disassembly errors
 
@@ -3167,44 +3196,44 @@ List of external references
 SYMBOL
 -------
 App far * far App::app	1156 115B 
-atoi_			12C0 1BC3 1BEB 1C16 1D3F 
+atoi_			12C0 1BFB 1C23 1C4E 1D77 
 BlockNode::Data far * far BlockNode::Construct( Allocator far &, int, int )
-			1046 1AFE 
+			1046 1B36 
 bool far AttributeParser::Parse()
-			0F68 10B3 129C 13CD 1436 17B8 18B7 1A4E 1B9F 1CF3 1DB9 1E4C 
+			0F68 10B3 129C 13CD 1434 17F0 18EF 1A86 1BD7 1D2B 1DF1 1E84 
 bool far HTMLParser::SetContentType( char const far * )
-			1A9D 
+			1AD5 
 BreakNode::Data far * far BreakNode::Construct( Allocator far &, int, bool, bool )
-			0D46 0DA2 0E09 0E99 123D 1762 1AC4 
+			0D46 0DA2 0E09 0E99 123D 179A 1AFC 
 ButtonNode::Data far * far ButtonNode::Construct( Allocator far &, char const far *, void (far *)( ))
-			13ED 167A 
+			13ED 166C 
 char unsigned far HTMLParser::ParseColourCode( char const far * )
-			10D7 1109 113E 1360 1C3F 1D17 
+			10D7 1109 113E 1360 1C77 1D4F 
 char unsigned far HTMLTagHandler const far * far DetermineTag( char const far * )::.0::__onceonly[]
 			0BB8 0BC0 
 CheckBoxNode::Data far * far CheckBoxNode::Construct( Allocator far &, char const far *, char const far *, bool, bool )
-			1708 
-DataPack far Assets	0D27 0D83 0DE4 0E61 1014 1ADB 
+			173D 
+DataPack far Assets	0D27 0D83 0DE4 0E61 1014 1B13 
 DetermineTag const far HTMLTagHandler const far * far DetermineTag( char const far * )::.0::genericTag
 			0BC6 0BCD 0BD4 0BDB 0BE0 
 ElementStyle const far & far Node::GetStyle()
 			0D73 117A 
 ExplicitDimension far ExplicitDimension::Parse( char const far * )
-			1601 19C4 19ED 1C6B 1D72 
+			15F7 19FC 1A25 1CA3 1DAA 
 far AttributeParser::AttributeParser( char const far *, bool )
-			0F5A 10A9 1292 13C3 142C 17AE 18AD 1A44 1B95 1CE9 1DAF 1E42 
+			0F5A 10A9 1292 13C3 142A 17E6 18E5 1A7C 1BCD 1D21 1DE7 1E7A 
 Font far * far DataPack::GetFont( int, FontStyle::Type )
-			0D2C 0D88 0DE9 0E66 1019 1AE0 
+			0D2C 0D88 0DE9 0E66 1019 1B18 
 FormNode::Data far * far FormNode::Construct( Allocator far & )
-			177A 
+			17B2 
 HTMLParseContext far * far HTMLParser::FindContextInStack( Node::Type )
-			162F 
+			1626 
 HTMLTagHandler const far * far tagHandlers[]
 			0030 0034 006F 0073 00AE 00B2 00ED 00F1 012C 0130 016B 016F 01AA 01AE 01EA 01EE 022A 022E 026A 026E 02AA 02AE 02EA 02EE 032A 032E 036E 0372 03B2 03B6 03F6 03FA 043A 043E 047E 0482 04C2 04C6 04F3 04F7 0532 0536 0563 0567 05A2 05A6 05E1 05E5 0620 0624 065F 0663 069E 06A2 06DD 06E1 071C 0720 075B 075F 078C 0790 07BD 07C1 07EE 07F2 081F 0823 0850 0854 0881 0885 08C1 08C5 08F2 08F6 0923 0927 0954 0958 0985 0989 09B6 09BA 09E7 09EB 0A18 0A1C 0A49 0A4D 0A7A 0A7E 0AB9 0ABD 0AF8 0AFC 0B29 0B2D 0B5A 0B5E 0B87 0B8C 
 ImageNode::Data far * far ImageNode::Construct( Allocator far & )
-			188A 
+			18C2 
 LinearAllocator far MemoryManager::pageAllocator
-			0D41 0D9D 0E04 0E26 0E94 0EC6 0F2D 0F8E 0F92 0FA4 0FE7 1041 106F 11CE 11FE 1238 1268 138D 13E8 1548 154C 155F 15A7 15AB 15BE 1675 169D 1703 175D 1775 17E4 17E8 17FB 1885 18E3 18E7 18FA 1962 1966 1979 1ABF 1AF9 1B1C 1B6D 1C91 1CC1 1DED 1E06 
+			0D41 0D9D 0E04 0E26 0E94 0EC6 0F2D 0F8E 0F92 0FA4 0FE7 1041 106F 11CE 11FE 1238 1268 138D 13E8 1543 1547 1559 159D 15A1 15B4 1667 168F 16DA 16DF 16F0 1738 1795 17AD 181C 1820 1833 18BD 191B 191F 1932 199A 199E 19B1 1AF7 1B31 1B54 1BA5 1CC9 1CF9 1E25 1E3E 
 LinkNode::Data far * far LinkNode::Construct( Allocator far &, char const far * )
 			0FEC 
 ListItemNode::Data far * far ListItemNode::Construct( Allocator far & )
@@ -3212,16 +3241,16 @@ ListItemNode::Data far * far ListItemNode::Construct( Allocator far & )
 ListNode::Data far * far ListNode::Construct( Allocator far & )
 			1392 
 OptionNode::Data far * far OptionNode::Construct( Allocator far & )
-			1E0B 
+			1E43 
 SectionElement::Data far * far SectionElement::Construct( Allocator far &, SectionElement::Type )
 			1074 
 SelectNode::Data far * far Node::FindParentDataOfType<SelectNode::Data far >( Node::Type )
-			1E71 
+			1EA9 
 SelectNode::Data far * far SelectNode::Construct( Allocator far &, char const far * )
-			1DF2 
-strcpy_			0FBD 1579 15D8 1817 1916 1995 
-stricmp_		0BA6 0C02 0C15 0C2D 0C40 0C59 0C6C 0C85 0C98 0CAB 0CC3 0CD6 0CE9 0CFC 0F7D 10C8 10FA 112C 12B1 133B 144B 1460 1475 1493 14A8 14C4 14DF 14FA 1515 1534 1593 15F2 1615 17D0 1834 184C 186A 18CF 194E 19B5 19DE 1A07 1A66 1A8A 1BB4 1BDC 1C07 1C30 1C59 1D08 1D30 1D63 1DCE 1E61 
-strlen_			0F9C 1557 15B6 17F3 18F2 1971 
+			1E2A 
+strcpy_			0FBD 1572 15CE 170B 184F 194E 19CD 
+stricmp_		0BA6 0C02 0C15 0C2D 0C40 0C59 0C6C 0C85 0C98 0CAB 0CC3 0CD6 0CE9 0CFC 0F7D 10C8 10FA 112C 12B1 133B 1449 145E 1473 1491 14A6 14C2 14DD 14F8 1513 1532 1589 15E8 160B 1808 186C 1884 18A2 1907 1986 19ED 1A16 1A3F 1A9E 1AC2 1BEC 1C14 1C3F 1C68 1C91 1D40 1D68 1D9B 1E06 1E99 
+strlen_			0F9C 1551 15AC 16E8 182B 192A 19A9 
 StyleNode::Data far * far StyleNode::Construct( Allocator far & )
 			126D 
 StyleNode::Data far * far StyleNode::ConstructAlignment( Allocator far &, ElementAlignment::Type )
@@ -3229,15 +3258,15 @@ StyleNode::Data far * far StyleNode::ConstructAlignment( Allocator far &, Elemen
 StyleNode::Data far * far StyleNode::ConstructFontSize( Allocator far &, int )
 			0ECB 
 StyleNode::Data far * far StyleNode::ConstructFontStyle( Allocator far &, FontStyle::Type, int )
-			0E2B 11D3 1B21 
+			0E2B 11D3 1B59 
 TableCellNode::Data far * far TableCellNode::Construct( Allocator far &, bool )
-			1CC6 
+			1CFE 
 TableNode::Data far * far TableNode::Construct( Allocator far & )
-			1B72 
+			1BAA 
 TableRowNode::Data far * far TableRowNode::Construct( Allocator far & )
-			1C96 
+			1CCE 
 TextFieldNode::Data far * far TextFieldNode::Construct( Allocator far &, char const far *, void (far *)( ))
-			16A2 
+			1694 
 VideoDriver far * far Platform::video
 			1349 
 void (far * const far __vftbl[])()
@@ -3397,23 +3426,23 @@ void (far * const far __vftbl[])()
 void far * far operator new( int unsigned )
 			0009 003A 0079 00B8 00F7 0136 0175 01B4 01F4 0234 0274 02B4 02F4 0334 0378 03BC 0400 0444 0488 04CC 04FD 053C 056D 05AC 05EB 062A 0669 06A8 06E7 0726 0765 0796 07C7 07F8 0829 085A 088B 08CB 08FC 092D 095E 098F 09C0 09F1 0A22 0A53 0A84 0AC3 0B02 0B33 
 void far ApplyCharset( HTMLParser far &, char const far * )
-			1A79 
+			1AB1 
 void far FormNode::AddHiddenInput( Node far *, char far *, char far * )
-			1654 
+			1649 
 void far FormNode::OnSubmitButtonPressed( Node far * )
-			13DC 13E0 1667 166B 168F 1693 
+			13DC 13E0 165A 165E 1682 1686 
 void far HTMLParser::EmitNode( Node far * )
-			0D53 0DB0 0E17 0EA7 124A 1688 1770 1AD1 
+			0D53 0DB0 0E17 0EA7 124A 167B 17A8 1B09 
 void far HTMLParser::PopContext( HTMLTagHandler const far * )
-			0E87 0EEA 0F22 122C 1B47 1B56 
+			0E87 0EEA 0F22 122C 1B7F 1B8E 
 void far HTMLParser::PopPreFormatted()
-			1B38 
+			1B70 
 void far HTMLParser::PushContext( Node far *, HTMLTagHandler const far * )
-			108B 1211 139F 179B 1B0B 1E2F 
+			108B 1211 139F 17D3 1B43 1E67 
 void far HTMLParser::PushPreFormatted()
-			1AB3 
+			1AEB 
 void far HTMLParser::ReplaceAmpersandEscapeSequences( char far *, bool )
-			193A 
+			1972 
 void far HTMLParser::SetTextEncoding( TextEncoding::Type )
 			0D0E 
 void far Node::SetStyle( ElementStyle const far & )
@@ -3445,221 +3474,223 @@ Segment: XIE WORD USE16 00000000 bytes
 
 Segment: Tags_DATA1 PARA USE16 00000000 bytes
 
-Segment: Tags_DATA2 BYTE USE16 0000026A bytes
-0000                          L$269:
+Segment: Tags_DATA2 BYTE USE16 0000026D bytes
+0000                          L$274:
 0000    67 65 6E 65 72 69 63 00                         generic.
-0008                          L$270:
+0008                          L$275:
 0008    68 74 6D 6C 00                                  html.
-000D                          L$271:
+000D                          L$276:
 000D    68 65 61 64 00                                  head.
-0012                          L$272:
+0012                          L$277:
 0012    62 6F 64 79 00                                  body.
-0017                          L$273:
+0017                          L$278:
 0017    73 63 72 69 70 74 00                            script.
-001E                          L$274:
+001E                          L$279:
 001E    73 74 79 6C 65 00                               style.
-0024                          L$275:
+0024                          L$280:
 0024    74 69 74 6C 65 00                               title.
-002A                          L$276:
+002A                          L$281:
 002A    68 31 00                                        h1.
-002D                          L$277:
+002D                          L$282:
 002D    68 32 00                                        h2.
-0030                          L$278:
+0030                          L$283:
 0030    68 33 00                                        h3.
-0033                          L$279:
+0033                          L$284:
 0033    68 34 00                                        h4.
-0036                          L$280:
+0036                          L$285:
 0036    68 35 00                                        h5.
-0039                          L$281:
+0039                          L$286:
 0039    68 36 00                                        h6.
-003C                          L$282:
+003C                          L$287:
 003C    62 6C 6F 63 6B 71 75 6F 74 65 00                blockquote.
-0047                          L$283:
+0047                          L$288:
 0047    73 65 63 74 69 6F 6E 00                         section.
-004F                          L$284:
+004F                          L$289:
 004F    70 00                                           p.
-0051                          L$285:
+0051                          L$290:
 0051    64 69 76 00                                     div.
-0055                          L$286:
+0055                          L$291:
 0055    64 74 00                                        dt.
-0058                          L$287:
+0058                          L$292:
 0058    64 64 00                                        dd.
-005B                          L$288:
+005B                          L$293:
 005B    62 72 00                                        br.
-005E                          L$289:
+005E                          L$294:
 005E    63 65 6E 74 65 72 00                            center.
-0065                          L$290:
+0065                          L$295:
 0065    66 6F 6E 74 00                                  font.
-006A                          L$291:
+006A                          L$296:
 006A    62 00                                           b.
-006C                          L$292:
+006C                          L$297:
 006C    73 74 72 6F 6E 67 00                            strong.
-0073                          L$293:
+0073                          L$298:
 0073    69 00                                           i.
-0075                          L$294:
+0075                          L$299:
 0075    65 6D 00                                        em.
-0078                          L$295:
+0078                          L$300:
 0078    63 69 74 65 00                                  cite.
-007D                          L$296:
+007D                          L$301:
 007D    76 61 72 00                                     var.
-0081                          L$297:
+0081                          L$302:
 0081    75 00                                           u.
-0083                          L$298:
+0083                          L$303:
 0083    63 6F 64 65 00                                  code.
-0088                          L$299:
+0088                          L$304:
 0088    61 00                                           a.
-008A                          L$300:
+008A                          L$305:
 008A    75 6C 00                                        ul.
-008D                          L$301:
+008D                          L$306:
 008D    6F 6C 00                                        ol.
-0090                          L$302:
+0090                          L$307:
 0090    6D 65 6E 75 00                                  menu.
-0095                          L$303:
+0095                          L$308:
 0095    6C 69 00                                        li.
-0098                          L$304:
+0098                          L$309:
 0098    68 72 00                                        hr.
-009B                          L$305:
+009B                          L$310:
 009B    73 6D 61 6C 6C 00                               small.
-00A1                          L$306:
+00A1                          L$311:
 00A1    69 6E 70 75 74 00                               input.
-00A7                          L$307:
+00A7                          L$312:
 00A7    74 65 78 74 61 72 65 61 00                      textarea.
-00B0                          L$308:
+00B0                          L$313:
 00B0    62 75 74 74 6F 6E 00                            button.
-00B7                          L$309:
+00B7                          L$314:
 00B7    66 6F 72 6D 00                                  form.
-00BC                          L$310:
+00BC                          L$315:
 00BC    69 6D 67 00                                     img.
-00C0                          L$311:
+00C0                          L$316:
 00C0    6D 65 74 61 00                                  meta.
-00C5                          L$312:
+00C5                          L$317:
 00C5    70 72 65 00                                     pre.
-00C9                          L$313:
+00C9                          L$318:
 00C9    74 61 62 6C 65 00                               table.
-00CF                          L$314:
+00CF                          L$319:
 00CF    74 72 00                                        tr.
-00D2                          L$315:
+00D2                          L$320:
 00D2    74 64 00                                        td.
-00D5                          L$316:
+00D5                          L$321:
 00D5    74 68 00                                        th.
-00D8                          L$317:
+00D8                          L$322:
 00D8    73 65 6C 65 63 74 00                            select.
-00DF                          L$318:
+00DF                          L$323:
 00DF    6F 70 74 69 6F 6E 00                            option.
-00E6                          L$319:
+00E6                          L$324:
 00E6    67 65 6E 65 72 69 63 00                         generic.
-00EE                          L$320:
+00EE                          L$325:
 00EE    75 74 66 2D 38 00                               utf-8.
-00F4                          L$321:
+00F4                          L$326:
 00F4    75 74 66 38 00                                  utf8.
-00F9                          L$322:
+00F9                          L$327:
 00F9    49 53 4F 2D 38 38 35 39 2D 31 00                ISO-8859-1.
-0104                          L$323:
+0104                          L$328:
 0104    77 69 6E 64 6F 77 73 2D 31 32 35 32 00          windows-1252.
-0111                          L$324:
+0111                          L$329:
 0111    49 53 4F 2D 38 38 35 39 2D 32 00                ISO-8859-2.
-011C                          L$325:
+011C                          L$330:
 011C    77 69 6E 64 6F 77 73 2D 31 32 35 30 00          windows-1250.
-0129                          L$326:
+0129                          L$331:
 0129    77 69 6E 64 6F 77 73 2D 31 32 35 31 00          windows-1251.
-0136                          L$327:
+0136                          L$332:
 0136    63 70 31 32 35 31 00                            cp1251.
-013D                          L$328:
+013D                          L$333:
 013D    63 70 2D 31 32 35 31 00                         cp-1251.
-0145                          L$329:
+0145                          L$334:
 0145    63 70 38 36 36 00                               cp866.
-014B                          L$330:
+014B                          L$335:
 014B    63 70 2D 38 36 36 00                            cp-866.
-0152                          L$331:
+0152                          L$336:
 0152    69 62 6D 38 36 36 00                            ibm866.
-0159                          L$332:
+0159                          L$337:
 0159    38 36 36 00                                     866.
-015D                          L$333:
+015D                          L$338:
 015D    68 72 65 66 00                                  href.
-0162                          L$334:
+0162                          L$339:
 0162    00                                              .
-0163                          L$335:
+0163                          L$340:
 0163    6C 69 6E 6B 00                                  link.
-0168                          L$336:
+0168                          L$341:
 0168    74 65 78 74 00                                  text.
-016D                          L$337:
+016D                          L$342:
 016D    62 67 63 6F 6C 6F 72 00                         bgcolor.
-0175                          L$338:
+0175                          L$343:
 0175    73 69 7A 65 00                                  size.
-017A                          L$339:
+017A                          L$344:
 017A    63 6F 6C 6F 72 00                               color.
-0180                          L$340:
+0180                          L$345:
 0180    74 79 70 65 00                                  type.
-0185                          L$341:
+0185                          L$346:
 0185    73 75 62 6D 69 74 00                            submit.
-018C                          L$342:
+018C                          L$347:
 018C    62 75 74 74 6F 6E 00                            button.
-0193                          L$343:
+0193                          L$348:
 0193    74 65 78 74 00                                  text.
-0198                          L$344:
+0198                          L$349:
 0198    73 65 61 72 63 68 00                            search.
-019F                          L$345:
+019F                          L$350:
 019F    70 61 73 73 77 6F 72 64 00                      password.
-01A8                          L$346:
+01A8                          L$351:
 01A8    68 69 64 64 65 6E 00                            hidden.
-01AF                          L$347:
+01AF                          L$352:
 01AF    63 68 65 63 6B 62 6F 78 00                      checkbox.
-01B8                          L$348:
+01B8                          L$353:
 01B8    72 61 64 69 6F 00                               radio.
-01BE                          L$349:
+01BE                          L$354:
 01BE    76 61 6C 75 65 00                               value.
-01C4                          L$350:
+01C4                          L$355:
 01C4    6E 61 6D 65 00                                  name.
-01C9                          L$351:
+01C9                          L$356:
 01C9    77 69 64 74 68 00                               width.
-01CF                          L$352:
+01CF                          L$357:
 01CF    63 68 65 63 6B 65 64 00                         checked.
-01D7                          L$353:
-01D7    61 63 74 69 6F 6E 00                            action.
-01DE                          L$354:
-01DE    6D 65 74 68 6F 64 00                            method.
-01E5                          L$355:
-01E5    70 6F 73 74 00                                  post.
-01EA                          L$356:
-01EA    67 65 74 00                                     get.
-01EE                          L$357:
-01EE    61 6C 74 00                                     alt.
-01F2                          L$358:
-01F2    73 72 63 00                                     src.
-01F6                          L$359:
-01F6    77 69 64 74 68 00                               width.
-01FC                          L$360:
-01FC    68 65 69 67 68 74 00                            height.
-0203                          L$361:
-0203    69 73 6D 61 70 00                               ismap.
-0209                          L$362:
-0209    63 68 61 72 73 65 74 00                         charset.
-0211                          L$363:
-0211    63 6F 6E 74 65 6E 74 00                         content.
-0219                          L$364:
-0219    62 6F 72 64 65 72 00                            border.
-0220                          L$365:
-0220    63 65 6C 6C 70 61 64 64 69 6E 67 00             cellpadding.
-022C                          L$366:
-022C    63 65 6C 6C 53 70 61 63 69 6E 67 00             cellSpacing.
-0238                          L$367:
-0238    62 67 63 6F 6C 6F 72 00                         bgcolor.
-0240                          L$368:
-0240    77 69 64 74 68 00                               width.
-0246                          L$369:
-0246    62 67 63 6F 6C 6F 72 00                         bgcolor.
-024E                          L$370:
-024E    63 6F 6C 73 70 61 6E 00                         colspan.
-0256                          L$371:
-0256    77 69 64 74 68 00                               width.
-025C                          L$372:
-025C    6E 61 6D 65 00                                  name.
-0261                          L$373:
-0261    73 65 6C 65 63 74 65 64 00                      selected.
+01D7                          L$358:
+01D7    6F 6E 00                                        on.
+01DA                          L$359:
+01DA    61 63 74 69 6F 6E 00                            action.
+01E1                          L$360:
+01E1    6D 65 74 68 6F 64 00                            method.
+01E8                          L$361:
+01E8    70 6F 73 74 00                                  post.
+01ED                          L$362:
+01ED    67 65 74 00                                     get.
+01F1                          L$363:
+01F1    61 6C 74 00                                     alt.
+01F5                          L$364:
+01F5    73 72 63 00                                     src.
+01F9                          L$365:
+01F9    77 69 64 74 68 00                               width.
+01FF                          L$366:
+01FF    68 65 69 67 68 74 00                            height.
+0206                          L$367:
+0206    69 73 6D 61 70 00                               ismap.
+020C                          L$368:
+020C    63 68 61 72 73 65 74 00                         charset.
+0214                          L$369:
+0214    63 6F 6E 74 65 6E 74 00                         content.
+021C                          L$370:
+021C    62 6F 72 64 65 72 00                            border.
+0223                          L$371:
+0223    63 65 6C 6C 70 61 64 64 69 6E 67 00             cellpadding.
+022F                          L$372:
+022F    63 65 6C 6C 53 70 61 63 69 6E 67 00             cellSpacing.
+023B                          L$373:
+023B    62 67 63 6F 6C 6F 72 00                         bgcolor.
+0243                          L$374:
+0243    77 69 64 74 68 00                               width.
+0249                          L$375:
+0249    62 67 63 6F 6C 6F 72 00                         bgcolor.
+0251                          L$376:
+0251    63 6F 6C 73 70 61 6E 00                         colspan.
+0259                          L$377:
+0259    77 69 64 74 68 00                               width.
+025F                          L$378:
+025F    6E 61 6D 65 00                                  name.
+0264                          L$379:
+0264    73 65 6C 65 63 74 65 64 00                      selected.
 
 File contains no line numbers.
 Comdat: void far HTMLTagHandler::Open( HTMLParser far &, char far * ) const SEGMENT ANY 'Tags_TEXT' 00000007 bytes
-0000                          L$374:
+0000                          L$380:
 0000                          void far HTMLTagHandler::Open( HTMLParser far &, char far * ) const:
 0000    55                        PUSH        BP 
 0001    89 E5                     MOV         BP,SP 
@@ -3677,7 +3708,7 @@ SYMBOL
 
 File contains no line numbers.
 Comdat: void far HTMLTagHandler::Close( HTMLParser far & ) const SEGMENT ANY 'Tags_TEXT' 00000001 bytes
-0000                          L$375:
+0000                          L$381:
 0000                          void far HTMLTagHandler::Close( HTMLParser far & ) const:
 0000    CB                        RETF        
 
@@ -3753,12 +3784,12 @@ Comdat: SelectNode::Data far * far Node::FindParentDataOfType<SelectNode::Data f
 0008    89 C8                     MOV         AX,CX 
 000A    9A 00 00 00 00            CALL        Node far * far Node::FindParentOfType( Node::Type ) 
 000F    85 D2                     TEST        DX,DX 
-0011    75 08                     JNE         L$376 
+0011    75 08                     JNE         L$382 
 0013    85 C0                     TEST        AX,AX 
-0015    75 04                     JNE         L$376 
+0015    75 04                     JNE         L$382 
 0017    31 C0                     XOR         AX,AX 
 0019    31 D2                     XOR         DX,DX 
-001B                          L$376:
+001B                          L$382:
 001B    59                        POP         CX 
 001C    CB                        RETF        
 
@@ -3776,8 +3807,8 @@ Node far * far Node::FindParentOfType( Node::Type )
 Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Tags_DATA1' 0000000C bytes
 0000                          void (far * const far __vftbl[])():
 0000    00 00 00 00                                     ....
-0004    00 00 00 00                                     DD	L$374
-0008    00 00 00 00                                     DD	L$375
+0004    00 00 00 00                                     DD	L$380
+0008    00 00 00 00                                     DD	L$381
 
 Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Tags_DATA1' 0000000C bytes
 0000                          void (far * const far __vftbl[])():
@@ -3807,13 +3838,13 @@ Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Tags_DATA1' 0000000C byt
 0000                          void (far * const far __vftbl[])():
 0000    00 00 00 00                                     ....
 0004    00 00 00 00                                     DD	void far BrTagHandler::Open( HTMLParser far &, char far * ) const
-0008    00 00 00 00                                     DD	L$375
+0008    00 00 00 00                                     DD	L$381
 
 Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Tags_DATA1' 0000000C bytes
 0000                          void (far * const far __vftbl[])():
 0000    00 00 00 00                                     ....
 0004    00 00 00 00                                     DD	void far HrTagHandler::Open( HTMLParser far &, char far * ) const
-0008    00 00 00 00                                     DD	L$375
+0008    00 00 00 00                                     DD	L$381
 
 Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Tags_DATA1' 0000000C bytes
 0000                          void (far * const far __vftbl[])():
@@ -3861,7 +3892,7 @@ Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Tags_DATA1' 0000000C byt
 0000                          void (far * const far __vftbl[])():
 0000    00 00 00 00                                     ....
 0004    00 00 00 00                                     DD	void far InputTagHandler::Open( HTMLParser far &, char far * ) const
-0008    00 00 00 00                                     DD	L$375
+0008    00 00 00 00                                     DD	L$381
 
 Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Tags_DATA1' 0000000C bytes
 0000                          void (far * const far __vftbl[])():
@@ -3873,13 +3904,13 @@ Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Tags_DATA1' 0000000C byt
 0000                          void (far * const far __vftbl[])():
 0000    00 00 00 00                                     ....
 0004    00 00 00 00                                     DD	void far ImgTagHandler::Open( HTMLParser far &, char far * ) const
-0008    00 00 00 00                                     DD	L$375
+0008    00 00 00 00                                     DD	L$381
 
 Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Tags_DATA1' 0000000C bytes
 0000                          void (far * const far __vftbl[])():
 0000    00 00 00 00                                     ....
 0004    00 00 00 00                                     DD	void far MetaTagHandler::Open( HTMLParser far &, char far * ) const
-0008    00 00 00 00                                     DD	L$375
+0008    00 00 00 00                                     DD	L$381
 
 Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Tags_DATA1' 0000000C bytes
 0000                          void (far * const far __vftbl[])():
@@ -3924,19 +3955,19 @@ Comdat: Stack<Coord far >::Entry far * far Allocator::Alloc<Stack<Coord far >::E
 000A    BB 0C 00                  MOV         BX,0x000c 
 000D    26 FF 1D                  CALL        dword ptr ES:[DI] 
 0010    85 D2                     TEST        DX,DX 
-0012    75 04                     JNE         L$377 
+0012    75 04                     JNE         L$383 
 0014    85 C0                     TEST        AX,AX 
-0016    74 0E                     JE          L$378 
-0018                          L$377:
+0016    74 0E                     JE          L$384 
+0018                          L$383:
 0018    89 C3                     MOV         BX,AX 
 001A    89 D1                     MOV         CX,DX 
 001C    B8 0C 00                  MOV         AX,0x000c 
 001F    9A 00 00 00 00            CALL        void far * far operator new( int unsigned, void far * ) 
-0024    EB 04                     JMP         L$379 
-0026                          L$378:
+0024    EB 04                     JMP         L$385 
+0026                          L$384:
 0026    31 C0                     XOR         AX,AX 
 0028    31 D2                     XOR         DX,DX 
-002A                          L$379:
+002A                          L$385:
 002A    5F                        POP         DI 
 002B    5E                        POP         SI 
 002C    59                        POP         CX 
@@ -3967,19 +3998,19 @@ Comdat: Stack<LayoutParams far >::Entry far * far Allocator::Alloc<Stack<LayoutP
 000A    BB 0C 00                  MOV         BX,0x000c 
 000D    26 FF 1D                  CALL        dword ptr ES:[DI] 
 0010    85 D2                     TEST        DX,DX 
-0012    75 04                     JNE         L$380 
+0012    75 04                     JNE         L$386 
 0014    85 C0                     TEST        AX,AX 
-0016    74 0E                     JE          L$381 
-0018                          L$380:
+0016    74 0E                     JE          L$387 
+0018                          L$386:
 0018    89 C3                     MOV         BX,AX 
 001A    89 D1                     MOV         CX,DX 
 001C    B8 0C 00                  MOV         AX,0x000c 
 001F    9A 00 00 00 00            CALL        void far * far operator new( int unsigned, void far * ) 
-0024    EB 04                     JMP         L$382 
-0026                          L$381:
+0024    EB 04                     JMP         L$388 
+0026                          L$387:
 0026    31 C0                     XOR         AX,AX 
 0028    31 D2                     XOR         DX,DX 
-002A                          L$382:
+002A                          L$388:
 002A    5F                        POP         DI 
 002B    5E                        POP         SI 
 002C    59                        POP         CX 
@@ -4038,7 +4069,7 @@ void far FontTagHandler::Open( HTMLParser far &, char far * ) const
 void far FormTagHandler::Close( HTMLParser far & ) const
 			Tags_TEXT		0000121D
 void far FormTagHandler::Open( HTMLParser far &, char far * ) const
-			Tags_TEXT		00001746
+			Tags_TEXT		0000177E
 void far HrTagHandler::Open( HTMLParser far &, char far * ) const
 			Tags_TEXT		00000D18
 void far HTagHandler::Close( HTMLParser far & ) const
@@ -4046,7 +4077,7 @@ void far HTagHandler::Close( HTMLParser far & ) const
 void far HTagHandler::Open( HTMLParser far &, char far * ) const
 			Tags_TEXT		00000DB7
 void far ImgTagHandler::Open( HTMLParser far &, char far * ) const
-			Tags_TEXT		0000187A
+			Tags_TEXT		000018B2
 void far InputTagHandler::Open( HTMLParser far &, char far * ) const
 			Tags_TEXT		000013FC
 void far ListTagHandler::Close( HTMLParser far & ) const
@@ -4058,15 +4089,15 @@ void far LiTagHandler::Close( HTMLParser far & ) const
 void far LiTagHandler::Open( HTMLParser far &, char far * ) const
 			Tags_TEXT		00000EF1
 void far MetaTagHandler::Open( HTMLParser far &, char far * ) const
-			Tags_TEXT		00001A29
+			Tags_TEXT		00001A61
 void far OptionTagHandler::Close( HTMLParser far & ) const
 			Tags_TEXT		00000EDB
 void far OptionTagHandler::Open( HTMLParser far &, char far * ) const
-			Tags_TEXT		00001DF9
+			Tags_TEXT		00001E31
 void far PreformattedTagHandler::Close( HTMLParser far & ) const
-			Tags_TEXT		00001B28
+			Tags_TEXT		00001B60
 void far PreformattedTagHandler::Open( HTMLParser far &, char far * ) const
-			Tags_TEXT		00001AA3
+			Tags_TEXT		00001ADB
 void far SectionTagHandler::Close( HTMLParser far & ) const
 			Tags_TEXT		00000EDB
 void far SectionTagHandler::Open( HTMLParser far &, char far * ) const
@@ -4074,7 +4105,7 @@ void far SectionTagHandler::Open( HTMLParser far &, char far * ) const
 void far SelectTagHandler::Close( HTMLParser far & ) const
 			Tags_TEXT		00000EDB
 void far SelectTagHandler::Open( HTMLParser far &, char far * ) const
-			Tags_TEXT		00001D8E
+			Tags_TEXT		00001DC6
 void far SizeTagHandler::Close( HTMLParser far & ) const
 			Tags_TEXT		00000EDB
 void far SizeTagHandler::Open( HTMLParser far &, char far * ) const
@@ -4086,12 +4117,12 @@ void far StyleTagHandler::Open( HTMLParser far &, char far * ) const
 void far TableCellTagHandler::Close( HTMLParser far & ) const
 			Tags_TEXT		00000EDB
 void far TableCellTagHandler::Open( HTMLParser far &, char far * ) const
-			Tags_TEXT		00001C9D
+			Tags_TEXT		00001CD5
 void far TableRowTagHandler::Close( HTMLParser far & ) const
 			Tags_TEXT		00000EDB
 void far TableRowTagHandler::Open( HTMLParser far &, char far * ) const
-			Tags_TEXT		00001C85
+			Tags_TEXT		00001CBD
 void far TableTagHandler::Close( HTMLParser far & ) const
 			Tags_TEXT		00000EDB
 void far TableTagHandler::Open( HTMLParser far &, char far * ) const
-			Tags_TEXT		00001B5D
+			Tags_TEXT		00001B95

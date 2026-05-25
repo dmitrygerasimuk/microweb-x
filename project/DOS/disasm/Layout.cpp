@@ -38,10 +38,11 @@ void Layout::Update()
 			break;
 		}
 
-		if (currentNodeToProcess->type == Node::Image && App::config.loadImages)
+		if (currentNodeToProcess->type == Node::Image)
 		{
 			ImageNode::Data* imageData = static_cast<ImageNode::Data*>(currentNodeToProcess);
-			if (!imageData->HasDimensions())
+			if (!imageData->HasDimensions()
+				&& (App::config.loadImages || ImageNode::ShouldLoadDimensionsWhenImagesDisabled(currentNodeToProcess)))
 			{
 				// Waiting to first determine image size
 				if (!App::Get().pageContentLoadTask.IsBusy())

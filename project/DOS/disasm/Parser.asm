@@ -2,7 +2,7 @@ Module: F:\DOS\MICROWEB\dev\src\Parser.cpp
 GROUP: 'DGROUP' CONST,CONST2,_DATA,_BSS
 
 File contains no line numbers.
-Segment: Parser_TEXT BYTE USE16 00001AA1 bytes
+Segment: Parser_TEXT BYTE USE16 00001B36 bytes
 0000                          far HTMLParser::HTMLParser( Page far & ):
 0000    56                        PUSH        SI 
 0001    57                        PUSH        DI 
@@ -370,7 +370,7 @@ Routine Size: 332 bytes,    Routine Base: Parser_TEXT + 013F
 033C                          L$26:
 033C    B8 00 00                  MOV         AX,Parser_DATA2 
 033F    50                        PUSH        AX 
-0340    B8 00 00                  MOV         AX,offset L$320 
+0340    B8 00 00                  MOV         AX,offset L$327 
 0343    50                        PUSH        AX 
 0344    9A 00 00 00 00            CALL        void far Platform::FatalError( char const far *, ... ) 
 0349    83 C4 04                  ADD         SP,0x0004 
@@ -396,7 +396,7 @@ Routine Size: 199 bytes,    Routine Base: Parser_TEXT + 028B
 0363    50                        PUSH        AX 
 0364    B8 00 00                  MOV         AX,Parser_DATA2 
 0367    50                        PUSH        AX 
-0368    B8 25 00                  MOV         AX,offset L$321 
+0368    B8 25 00                  MOV         AX,offset L$328 
 036B    50                        PUSH        AX 
 036C    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 0371    83 C4 08                  ADD         SP,0x0008 
@@ -405,7 +405,7 @@ Routine Size: 199 bytes,    Routine Base: Parser_TEXT + 028B
 0377    E8 00 00                  CALL        void far HTMLParser::FlushTextBuffer() 
 037A    B8 00 00                  MOV         AX,Parser_DATA2 
 037D    50                        PUSH        AX 
-037E    B8 4F 00                  MOV         AX,offset L$322 
+037E    B8 4F 00                  MOV         AX,offset L$329 
 0381    50                        PUSH        AX 
 0382    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 0387    83 C4 04                  ADD         SP,0x0004 
@@ -413,7 +413,7 @@ Routine Size: 199 bytes,    Routine Base: Parser_TEXT + 028B
 038C    C6 47 04 05               MOV         byte ptr 0x4[BX],0x05 
 0390    B8 00 00                  MOV         AX,Parser_DATA2 
 0393    50                        PUSH        AX 
-0394    B8 6A 00                  MOV         AX,offset L$323 
+0394    B8 6A 00                  MOV         AX,offset L$330 
 0397    50                        PUSH        AX 
 0398    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 039D    83 C4 04                  ADD         SP,0x0004 
@@ -423,7 +423,7 @@ Routine Size: 199 bytes,    Routine Base: Parser_TEXT + 028B
 03A7    9A 00 00 00 00            CALL        void far Layout::MarkParsingComplete() 
 03AC    B8 00 00                  MOV         AX,Parser_DATA2 
 03AF    50                        PUSH        AX 
-03B0    B8 8F 00                  MOV         AX,offset L$324 
+03B0    B8 8F 00                  MOV         AX,offset L$331 
 03B3    50                        PUSH        AX 
 03B4    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 03B9    83 C4 04                  ADD         SP,0x0004 
@@ -435,7 +435,7 @@ Routine Size: 199 bytes,    Routine Base: Parser_TEXT + 028B
 03CB    9A 00 00 00 00            CALL        void far LoadTask::Stop() 
 03D0    B8 00 00                  MOV         AX,Parser_DATA2 
 03D3    50                        PUSH        AX 
-03D4    B8 B2 00                  MOV         AX,offset L$325 
+03D4    B8 B2 00                  MOV         AX,offset L$332 
 03D7    50                        PUSH        AX 
 03D8    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 03DD    83 C4 04                  ADD         SP,0x0004 
@@ -931,7 +931,7 @@ Routine Size: 58 bytes,    Routine Base: Parser_TEXT + 058E
 07FC    74 35                     JE          L$75 
 07FE    8B 07                     MOV         AX,word ptr [BX] 
 0800    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
-0803    BB CA 00                  MOV         BX,offset L$326 
+0803    BB CA 00                  MOV         BX,offset L$333 
 0806    B9 00 00                  MOV         CX,Parser_DATA2 
 0809    9A 00 00 00 00            CALL        stricmp_ 
 080E    85 C0                     TEST        AX,AX 
@@ -995,7 +995,7 @@ Routine Size: 58 bytes,    Routine Base: Parser_TEXT + 058E
 089A    E8 00 00                  CALL        bool far AttributeParser::Parse() 
 089D    84 C0                     TEST        AL,AL 
 089F    74 92                     JE          L$75 
-08A1    BB D1 00                  MOV         BX,offset L$327 
+08A1    BB D1 00                  MOV         BX,offset L$334 
 08A4    B9 00 00                  MOV         CX,Parser_DATA2 
 08A7    8B 46 CE                  MOV         AX,word ptr -0x32[BP] 
 08AA    8B 56 D0                  MOV         DX,word ptr -0x30[BP] 
@@ -1017,7 +1017,7 @@ Routine Size: 58 bytes,    Routine Base: Parser_TEXT + 058E
 08D5    A5                        MOVSW       
 08D6    A5                        MOVSW       
 08D7    A4                        MOVSB       
-08D8    BB D7 00                  MOV         BX,offset L$328 
+08D8    BB D7 00                  MOV         BX,offset L$335 
 08DB    B9 00 00                  MOV         CX,Parser_DATA2 
 08DE    8B 46 D2                  MOV         AX,word ptr -0x2e[BP] 
 08E1    8B 56 D4                  MOV         DX,word ptr -0x2c[BP] 
@@ -1028,7 +1028,7 @@ Routine Size: 58 bytes,    Routine Base: Parser_TEXT + 058E
 08F1    80 4E DF 01               OR          byte ptr -0x21[BP],0x01 
 08F5    EB 3A                     JMP         L$82 
 08F7                          L$79:
-08F7    BB DE 00                  MOV         BX,offset L$329 
+08F7    BB DE 00                  MOV         BX,offset L$336 
 08FA    B9 00 00                  MOV         CX,Parser_DATA2 
 08FD    8B 46 D2                  MOV         AX,word ptr -0x2e[BP] 
 0900    8B 56 D4                  MOV         DX,word ptr -0x2c[BP] 
@@ -1040,7 +1040,7 @@ Routine Size: 58 bytes,    Routine Base: Parser_TEXT + 058E
 0912                          L$80:
 0912    EB 38                     JMP         L$83 
 0914                          L$81:
-0914    BB E3 00                  MOV         BX,offset L$330 
+0914    BB E3 00                  MOV         BX,offset L$337 
 0917    B9 00 00                  MOV         CX,Parser_DATA2 
 091A    8B 46 D2                  MOV         AX,word ptr -0x2e[BP] 
 091D    8B 56 D4                  MOV         DX,word ptr -0x2c[BP] 
@@ -1060,7 +1060,7 @@ Routine Size: 58 bytes,    Routine Base: Parser_TEXT + 058E
 0944    8D 5E DC                  LEA         BX,-0x24[BP] 
 0947    9A 00 00 00 00            CALL        void far Node::SetStyle( ElementStyle const far & ) 
 094C                          L$83:
-094C    BB E9 00                  MOV         BX,offset L$331 
+094C    BB E9 00                  MOV         BX,offset L$338 
 094F    B9 00 00                  MOV         CX,Parser_DATA2 
 0952    8B 46 CE                  MOV         AX,word ptr -0x32[BP] 
 0955    8B 56 D0                  MOV         DX,word ptr -0x30[BP] 
@@ -1120,12 +1120,12 @@ Routine Size: 58 bytes,    Routine Base: Parser_TEXT + 058E
 09DD    57                        PUSH        DI 
 09DE    89 C7                     MOV         DI,AX 
 09E0    89 D6                     MOV         SI,DX 
-09E2    BB EE 00                  MOV         BX,offset L$332 
+09E2    BB EE 00                  MOV         BX,offset L$339 
 09E5    B9 00 00                  MOV         CX,Parser_DATA2 
 09E8    9A 00 00 00 00            CALL        stricmp_ 
 09ED    85 C0                     TEST        AX,AX 
 09EF    74 13                     JE          L$91 
-09F1    BB F4 00                  MOV         BX,offset L$333 
+09F1    BB F4 00                  MOV         BX,offset L$340 
 09F4                          L$90:
 09F4    B9 00 00                  MOV         CX,Parser_DATA2 
 09F7    89 F8                     MOV         AX,DI 
@@ -1151,12 +1151,12 @@ Routine Size: 58 bytes,    Routine Base: Parser_TEXT + 058E
 0A12    57                        PUSH        DI 
 0A13    89 C7                     MOV         DI,AX 
 0A15    89 D6                     MOV         SI,DX 
-0A17    BB F9 00                  MOV         BX,offset L$334 
+0A17    BB F9 00                  MOV         BX,offset L$341 
 0A1A    B9 00 00                  MOV         CX,Parser_DATA2 
 0A1D    9A 00 00 00 00            CALL        stricmp_ 
 0A22    85 C0                     TEST        AX,AX 
 0A24    74 DE                     JE          L$91 
-0A26    BB 04 01                  MOV         BX,offset L$335 
+0A26    BB 04 01                  MOV         BX,offset L$342 
 0A29    EB C9                     JMP         L$90 
 0A2B                          bool far IsLatin2Charset( char const far * ):
 0A2B    53                        PUSH        BX 
@@ -1165,12 +1165,12 @@ Routine Size: 58 bytes,    Routine Base: Parser_TEXT + 058E
 0A2E    57                        PUSH        DI 
 0A2F    89 C7                     MOV         DI,AX 
 0A31    89 D6                     MOV         SI,DX 
-0A33    BB 11 01                  MOV         BX,offset L$336 
+0A33    BB 11 01                  MOV         BX,offset L$343 
 0A36    B9 00 00                  MOV         CX,Parser_DATA2 
 0A39    9A 00 00 00 00            CALL        stricmp_ 
 0A3E    85 C0                     TEST        AX,AX 
 0A40    74 C2                     JE          L$91 
-0A42    BB 1C 01                  MOV         BX,offset L$337 
+0A42    BB 1C 01                  MOV         BX,offset L$344 
 0A45    EB AD                     JMP         L$90 
 0A47                          bool far IsCP1251Charset( char const far * ):
 0A47    53                        PUSH        BX 
@@ -1179,19 +1179,19 @@ Routine Size: 58 bytes,    Routine Base: Parser_TEXT + 058E
 0A4A    57                        PUSH        DI 
 0A4B    89 C7                     MOV         DI,AX 
 0A4D    89 D6                     MOV         SI,DX 
-0A4F    BB 29 01                  MOV         BX,offset L$338 
+0A4F    BB 29 01                  MOV         BX,offset L$345 
 0A52    B9 00 00                  MOV         CX,Parser_DATA2 
 0A55    9A 00 00 00 00            CALL        stricmp_ 
 0A5A    85 C0                     TEST        AX,AX 
 0A5C    74 A6                     JE          L$91 
-0A5E    BB 36 01                  MOV         BX,offset L$339 
+0A5E    BB 36 01                  MOV         BX,offset L$346 
 0A61    B9 00 00                  MOV         CX,Parser_DATA2 
 0A64    89 F8                     MOV         AX,DI 
 0A66    89 F2                     MOV         DX,SI 
 0A68    9A 00 00 00 00            CALL        stricmp_ 
 0A6D    85 C0                     TEST        AX,AX 
 0A6F    74 93                     JE          L$91 
-0A71    BB 3D 01                  MOV         BX,offset L$340 
+0A71    BB 3D 01                  MOV         BX,offset L$347 
 0A74    E9 7D FF                  JMP         L$90 
 0A77                          bool far IsCP866Charset( char const far * ):
 0A77    53                        PUSH        BX 
@@ -1200,7 +1200,7 @@ Routine Size: 58 bytes,    Routine Base: Parser_TEXT + 058E
 0A7A    57                        PUSH        DI 
 0A7B    89 C7                     MOV         DI,AX 
 0A7D    89 D6                     MOV         SI,DX 
-0A7F    BB 45 01                  MOV         BX,offset L$341 
+0A7F    BB 45 01                  MOV         BX,offset L$348 
 0A82    B9 00 00                  MOV         CX,Parser_DATA2 
 0A85    9A 00 00 00 00            CALL        stricmp_ 
 0A8A    85 C0                     TEST        AX,AX 
@@ -1208,27 +1208,27 @@ Routine Size: 58 bytes,    Routine Base: Parser_TEXT + 058E
 0A8E                          L$94:
 0A8E    E9 73 FF                  JMP         L$91 
 0A91                          L$95:
-0A91    BB 4B 01                  MOV         BX,offset L$342 
+0A91    BB 4B 01                  MOV         BX,offset L$349 
 0A94    B9 00 00                  MOV         CX,Parser_DATA2 
 0A97    89 F8                     MOV         AX,DI 
 0A99    89 F2                     MOV         DX,SI 
 0A9B    9A 00 00 00 00            CALL        stricmp_ 
 0AA0    85 C0                     TEST        AX,AX 
 0AA2    74 EA                     JE          L$94 
-0AA4    BB 52 01                  MOV         BX,offset L$343 
+0AA4    BB 52 01                  MOV         BX,offset L$350 
 0AA7    B9 00 00                  MOV         CX,Parser_DATA2 
 0AAA    89 F8                     MOV         AX,DI 
 0AAC    89 F2                     MOV         DX,SI 
 0AAE    9A 00 00 00 00            CALL        stricmp_ 
 0AB3    85 C0                     TEST        AX,AX 
 0AB5    74 D7                     JE          L$94 
-0AB7    BB 59 01                  MOV         BX,offset L$344 
+0AB7    BB 59 01                  MOV         BX,offset L$351 
 0ABA    E9 37 FF                  JMP         L$90 
 0ABD                          char const far * far GetCyrillicTransliteration( int ):
 0ABD    53                        PUSH        BX 
 0ABE    3D 01 04                  CMP         AX,0x0401 
 0AC1    75 08                     JNE         L$97 
-0AC3    B8 EB 01                  MOV         AX,offset L$409 
+0AC3    B8 EB 01                  MOV         AX,offset L$416 
 0AC6                          L$96:
 0AC6    BA 00 00                  MOV         DX,Parser_DATA2 
 0AC9    5B                        POP         BX 
@@ -1236,7 +1236,7 @@ Routine Size: 58 bytes,    Routine Base: Parser_TEXT + 058E
 0ACB                          L$97:
 0ACB    3D 51 04                  CMP         AX,0x0451 
 0ACE    75 05                     JNE         L$98 
-0AD0    B8 EE 01                  MOV         AX,offset L$410 
+0AD0    B8 EE 01                  MOV         AX,offset L$417 
 0AD3    EB F1                     JMP         L$96 
 0AD5                          L$98:
 0AD5    3D 10 04                  CMP         AX,0x0410 
@@ -1347,12 +1347,12 @@ Routine Size: 58 bytes,    Routine Base: Parser_TEXT + 058E
 0B9C                          L$112:
 0B9C    3C A8                     CMP         AL,0xa8 
 0B9E    75 05                     JNE         L$113 
-0BA0    B8 F1 01                  MOV         AX,offset L$411 
+0BA0    B8 F1 01                  MOV         AX,offset L$418 
 0BA3    EB 22                     JMP         L$117 
 0BA5                          L$113:
 0BA5    3C B8                     CMP         AL,0xb8 
 0BA7    75 05                     JNE         L$114 
-0BA9    B8 F4 01                  MOV         AX,offset L$412 
+0BA9    B8 F4 01                  MOV         AX,offset L$419 
 0BAC    EB 19                     JMP         L$117 
 0BAE                          L$114:
 0BAE    3C C0                     CMP         AL,0xc0 
@@ -1368,7 +1368,7 @@ Routine Size: 58 bytes,    Routine Base: Parser_TEXT + 058E
 0BC0                          L$116:
 0BC0    3C E0                     CMP         AL,0xe0 
 0BC2    73 F2                     JAE         L$115 
-0BC4    B8 F7 01                  MOV         AX,offset L$413 
+0BC4    B8 F7 01                  MOV         AX,offset L$420 
 0BC7                          L$117:
 0BC7    BA 00 00                  MOV         DX,Parser_DATA2 
 0BCA    59                        POP         CX 
@@ -1398,7 +1398,7 @@ Routine Size: 58 bytes,    Routine Base: Parser_TEXT + 058E
 0BF5                          L$119:
 0BF5    84 DB                     TEST        BL,BL 
 0BF7    74 09                     JE          L$120 
-0BF9    B8 F9 01                  MOV         AX,offset L$414 
+0BF9    B8 F9 01                  MOV         AX,offset L$421 
 0BFC    BA 00 00                  MOV         DX,Parser_DATA2 
 0BFF    59                        POP         CX 
 0C00    5B                        POP         BX 
@@ -1474,7 +1474,7 @@ Routine Size: 1602 bytes,    Routine Base: Parser_TEXT + 05C8
 0C83    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
 0C86    EB 06                     JMP         L$128 
 0C88                          L$127:
-0C88    B8 FB 01                  MOV         AX,offset L$415 
+0C88    B8 FB 01                  MOV         AX,offset L$422 
 0C8B    BA 00 00                  MOV         DX,Parser_DATA2 
 0C8E                          L$128:
 0C8E    89 EC                     MOV         SP,BP 
@@ -2059,7 +2059,7 @@ Routine Size: 27 bytes,    Routine Base: Parser_TEXT + 0F03
 1153    8B 87 46 02               MOV         AX,word ptr 0x246[BX] 
 1157    8B 97 48 02               MOV         DX,word ptr 0x248[BX] 
 115B    05 22 1D                  ADD         AX,0x1d22 
-115E    BB FD 01                  MOV         BX,offset L$416 
+115E    BB FD 01                  MOV         BX,offset L$423 
 1161    B9 00 00                  MOV         CX,Parser_DATA2 
 1164    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
 1169    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
@@ -2303,7 +2303,7 @@ Routine Size: 18 bytes,    Routine Base: Parser_TEXT + 11AA
 1333    B8 07 00                  MOV         AX,0x0007 
 1336    50                        PUSH        AX 
 1337    8D 44 05                  LEA         AX,0x5[SI] 
-133A    BB 18 02                  MOV         BX,offset L$417 
+133A    BB 18 02                  MOV         BX,offset L$424 
 133D    B9 00 00                  MOV         CX,Parser_DATA2 
 1340    8C DA                     MOV         DX,DS 
 1342    9A 00 00 00 00            CALL        strnicmp_ 
@@ -2791,384 +2791,465 @@ Routine Size: 570 bytes,    Routine Base: Parser_TEXT + 14ED
 174A    30 C0                     XOR         AL,AL 
 174C    5E                        POP         SI 
 174D    CB                        RETF        
+174E                          int far HexDigitValue( char ):
+174E    3C 30                     CMP         AL,0x30 
+1750    72 0A                     JB          L$284 
+1752    3C 39                     CMP         AL,0x39 
+1754    77 06                     JA          L$284 
+1756    30 E4                     XOR         AH,AH 
+1758    2D 30 00                  SUB         AX,0x0030 
+175B    C3                        RET         
+175C                          L$284:
+175C    3C 61                     CMP         AL,0x61 
+175E    72 0A                     JB          L$285 
+1760    3C 66                     CMP         AL,0x66 
+1762    77 06                     JA          L$285 
+1764    30 E4                     XOR         AH,AH 
+1766    2D 57 00                  SUB         AX,0x0057 
+1769    C3                        RET         
+176A                          L$285:
+176A    3C 41                     CMP         AL,0x41 
+176C    72 0A                     JB          L$286 
+176E    3C 46                     CMP         AL,0x46 
+1770    77 06                     JA          L$286 
+1772    30 E4                     XOR         AH,AH 
+1774    2D 37 00                  SUB         AX,0x0037 
+1777    C3                        RET         
+1778                          L$286:
+1778    B8 FF FF                  MOV         AX,0xffff 
+177B    C3                        RET         
+177C                          bool far ParseHexByte( char const far *, char unsigned far & ):
+177C    56                        PUSH        SI 
+177D    57                        PUSH        DI 
+177E    55                        PUSH        BP 
+177F    89 E5                     MOV         BP,SP 
+1781    50                        PUSH        AX 
+1782    50                        PUSH        AX 
+1783    89 C6                     MOV         SI,AX 
+1785    89 D7                     MOV         DI,DX 
+1787    89 4E FC                  MOV         word ptr -0x4[BP],CX 
+178A    8E DA                     MOV         DS,DX 
+178C    8A 04                     MOV         AL,byte ptr [SI] 
+178E    30 E4                     XOR         AH,AH 
+1790    E8 00 00                  CALL        int far HexDigitValue( char ) 
+1793    89 C2                     MOV         DX,AX 
+1795    8E DF                     MOV         DS,DI 
+1797    8A 44 01                  MOV         AL,byte ptr 0x1[SI] 
+179A    30 E4                     XOR         AH,AH 
+179C    E8 00 00                  CALL        int far HexDigitValue( char ) 
+179F    89 46 FE                  MOV         word ptr -0x2[BP],AX 
+17A2    85 D2                     TEST        DX,DX 
+17A4    7C 04                     JL          L$287 
+17A6    85 C0                     TEST        AX,AX 
+17A8    7D 04                     JGE         L$288 
+17AA                          L$287:
+17AA    30 C0                     XOR         AL,AL 
+17AC    EB 12                     JMP         L$289 
+17AE                          L$288:
+17AE    B1 04                     MOV         CL,0x04 
+17B0    88 D0                     MOV         AL,DL 
+17B2    D2 E0                     SHL         AL,CL 
+17B4    8A 66 FE                  MOV         AH,byte ptr -0x2[BP] 
+17B7    08 C4                     OR          AH,AL 
+17B9    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
+17BC    88 27                     MOV         byte ptr [BX],AH 
+17BE    B0 01                     MOV         AL,0x01 
+17C0                          L$289:
+17C0    89 EC                     MOV         SP,BP 
+17C2    5D                        POP         BP 
+17C3    5F                        POP         DI 
+17C4    5E                        POP         SI 
+17C5    C3                        RET         
+17C6                          bool far ParseHexNibble( char const far *, char unsigned far & ):
+17C6    56                        PUSH        SI 
+17C7    57                        PUSH        DI 
+17C8    89 C6                     MOV         SI,AX 
+17CA    8E DA                     MOV         DS,DX 
+17CC    89 CF                     MOV         DI,CX 
+17CE    8A 04                     MOV         AL,byte ptr [SI] 
+17D0    30 E4                     XOR         AH,AH 
+17D2    E8 00 00                  CALL        int far HexDigitValue( char ) 
+17D5    89 C2                     MOV         DX,AX 
+17D7    85 C0                     TEST        AX,AX 
+17D9    7D 05                     JGE         L$290 
+17DB    30 C0                     XOR         AL,AL 
+17DD    5F                        POP         DI 
+17DE    5E                        POP         SI 
+17DF    C3                        RET         
+17E0                          L$290:
+17E0    B1 04                     MOV         CL,0x04 
+17E2    D2 E0                     SHL         AL,CL 
+17E4    08 C2                     OR          DL,AL 
+17E6    8E DF                     MOV         DS,DI 
+17E8    88 17                     MOV         byte ptr [BX],DL 
+17EA    B0 01                     MOV         AL,0x01 
+17EC    5F                        POP         DI 
+17ED    5E                        POP         SI 
+17EE    C3                        RET         
 
-Routine Size: 39 bytes,    Routine Base: Parser_TEXT + 1727
+Routine Size: 200 bytes,    Routine Base: Parser_TEXT + 1727
 
-174E                          char unsigned far HTMLParser::ParseColourCode( char const far * ):
-174E    53                        PUSH        BX 
-174F    51                        PUSH        CX 
-1750    56                        PUSH        SI 
-1751    57                        PUSH        DI 
-1752    55                        PUSH        BP 
-1753    89 E5                     MOV         BP,SP 
-1755    83 EC 0A                  SUB         SP,0x000a 
-1758    89 C7                     MOV         DI,AX 
-175A    89 56 F6                  MOV         word ptr -0xa[BP],DX 
-175D    8E DA                     MOV         DS,DX 
-175F    80 3D 23                  CMP         byte ptr [DI],0x23 
-1762    75 42                     JNE         L$285 
-1764    30 C0                     XOR         AL,AL 
-1766    88 46 FA                  MOV         byte ptr -0x6[BP],AL 
-1769    88 46 FC                  MOV         byte ptr -0x4[BP],AL 
-176C    88 46 FE                  MOV         byte ptr -0x2[BP],AL 
-176F    8D 45 01                  LEA         AX,0x1[DI] 
-1772    9A 00 00 00 00            CALL        strlen_ 
-1777    3D 06 00                  CMP         AX,0x0006 
-177A    74 05                     JE          L$284 
-177C    3D 08 00                  CMP         AX,0x0008 
-177F    75 28                     JNE         L$286 
-1781                          L$284:
-1781    8D 56 FE                  LEA         DX,-0x2[BP] 
-1784    16                        PUSH        SS 
-1785    52                        PUSH        DX 
-1786    8D 56 FC                  LEA         DX,-0x4[BP] 
-1789    16                        PUSH        SS 
-178A    52                        PUSH        DX 
-178B    8D 56 FA                  LEA         DX,-0x6[BP] 
-178E    16                        PUSH        SS 
-178F    52                        PUSH        DX 
-1790    B8 00 00                  MOV         AX,Parser_DATA2 
-1793    50                        PUSH        AX 
-1794    B8 20 02                  MOV         AX,offset L$418 
-1797    50                        PUSH        AX 
-1798    FF 76 F6                  PUSH        word ptr -0xa[BP] 
-179B    57                        PUSH        DI 
-179C    9A 00 00 00 00            CALL        sscanf_ 
-17A1    83 C4 14                  ADD         SP,0x0014 
-17A4    EB 4A                     JMP         L$288 
-17A6                          L$285:
-17A6    E9 A6 00                  JMP         L$293 
-17A9                          L$286:
-17A9    3D 03 00                  CMP         AX,0x0003 
-17AC    74 05                     JE          L$287 
-17AE    3D 04 00                  CMP         AX,0x0004 
-17B1    75 3D                     JNE         L$288 
-17B3                          L$287:
-17B3    8D 56 FE                  LEA         DX,-0x2[BP] 
-17B6    16                        PUSH        SS 
-17B7    52                        PUSH        DX 
-17B8    8D 56 FC                  LEA         DX,-0x4[BP] 
-17BB    16                        PUSH        SS 
-17BC    52                        PUSH        DX 
-17BD    8D 56 FA                  LEA         DX,-0x6[BP] 
-17C0    16                        PUSH        SS 
-17C1    52                        PUSH        DX 
-17C2    B8 00 00                  MOV         AX,Parser_DATA2 
-17C5    50                        PUSH        AX 
-17C6    B8 34 02                  MOV         AX,offset L$419 
-17C9    50                        PUSH        AX 
-17CA    FF 76 F6                  PUSH        word ptr -0xa[BP] 
-17CD    57                        PUSH        DI 
-17CE    9A 00 00 00 00            CALL        sscanf_ 
-17D3    83 C4 14                  ADD         SP,0x0014 
-17D6    B1 04                     MOV         CL,0x04 
-17D8    8A 46 FA                  MOV         AL,byte ptr -0x6[BP] 
-17DB    D2 E0                     SHL         AL,CL 
-17DD    00 46 FA                  ADD         byte ptr -0x6[BP],AL 
-17E0    8A 46 FC                  MOV         AL,byte ptr -0x4[BP] 
-17E3    D2 E0                     SHL         AL,CL 
-17E5    00 46 FC                  ADD         byte ptr -0x4[BP],AL 
-17E8    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
-17EB    D2 E0                     SHL         AL,CL 
-17ED    00 46 FE                  ADD         byte ptr -0x2[BP],AL 
-17F0                          L$288:
-17F0    36 C5 1E 00 00            LDS         BX,dword ptr SS:VideoDriver far * far Platform::video 
-17F5    8B 47 0C                  MOV         AX,word ptr 0xc[BX] 
-17F8    8B 57 0E                  MOV         DX,word ptr 0xe[BX] 
-17FB    85 D2                     TEST        DX,DX 
-17FD    75 04                     JNE         L$289 
-17FF    85 C0                     TEST        AX,AX 
-1801    74 2B                     JE          L$291 
-1803                          L$289:
-1803    8A 46 FC                  MOV         AL,byte ptr -0x4[BP] 
-1806    24 E0                     AND         AL,0xe0 
-1808    30 E4                     XOR         AH,AH 
-180A    B1 03                     MOV         CL,0x03 
-180C    89 C2                     MOV         DX,AX 
-180E    D3 FA                     SAR         DX,CL 
-1810    8A 46 FA                  MOV         AL,byte ptr -0x6[BP] 
-1813    24 E0                     AND         AL,0xe0 
-1815    09 C2                     OR          DX,AX 
-1817    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
-181A    24 C0                     AND         AL,0xc0 
-181C    B1 06                     MOV         CL,0x06 
-181E    D3 F8                     SAR         AX,CL 
-1820    09 C2                     OR          DX,AX 
-1822    C5 77 0C                  LDS         SI,dword ptr 0xc[BX] 
-1825    89 F3                     MOV         BX,SI 
-1827    01 D3                     ADD         BX,DX 
-1829                          L$290:
-1829    8A 07                     MOV         AL,byte ptr [BX] 
-182B    E9 B8 E8                  JMP         L$1 
-182E                          L$291:
-182E    8A 46 FA                  MOV         AL,byte ptr -0x6[BP] 
-1831    30 E4                     XOR         AH,AH 
-1833    8A 56 FC                  MOV         DL,byte ptr -0x4[BP] 
-1836    30 F6                     XOR         DH,DH 
-1838    01 C2                     ADD         DX,AX 
-183A    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
-183D    01 D0                     ADD         AX,DX 
-183F    3D 7D 01                  CMP         AX,0x017d 
-1842    7E 06                     JLE         L$292 
-1844    B8 01 00                  MOV         AX,0x0001 
-1847    E9 9C E8                  JMP         L$1 
-184A                          L$292:
-184A    31 C0                     XOR         AX,AX 
-184C    E9 97 E8                  JMP         L$1 
-184F                          L$293:
-184F    C7 46 F8 00 00            MOV         word ptr -0x8[BP],0x0000 
-1854    EB 09                     JMP         L$295 
-1856                          L$294:
-1856    FF 46 F8                  INC         word ptr -0x8[BP] 
-1859    83 7E F8 12               CMP         word ptr -0x8[BP],0x0012 
-185D    73 4B                     JAE         L$298 
-185F                          L$295:
-185F    8B 46 F8                  MOV         AX,word ptr -0x8[BP] 
-1862    BA 06 00                  MOV         DX,0x0006 
-1865    F7 EA                     IMUL        DX 
-1867    89 C6                     MOV         SI,AX 
-1869    36 8B 84 00 00            MOV         AX,word ptr SS:NamedColour far namedColours[][SI] 
-186E    36 8B 94 02 00            MOV         DX,word ptr SS:NamedColour far namedColours[]+0x2[SI] 
-1873    89 FB                     MOV         BX,DI 
-1875    8B 4E F6                  MOV         CX,word ptr -0xa[BP] 
-1878    9A 00 00 00 00            CALL        stricmp_ 
-187D    85 C0                     TEST        AX,AX 
-187F    75 D5                     JNE         L$294 
-1881    36 8A 84 04 00            MOV         AL,byte ptr SS:NamedColour far namedColours[]+0x4[SI] 
-1886    36 C5 1E 00 00            LDS         BX,dword ptr SS:VideoDriver far * far Platform::video 
-188B    8B 77 0C                  MOV         SI,word ptr 0xc[BX] 
-188E    8B 57 0E                  MOV         DX,word ptr 0xe[BX] 
-1891    85 D2                     TEST        DX,DX 
-1893    75 04                     JNE         L$296 
-1895    85 F6                     TEST        SI,SI 
-1897    74 08                     JE          L$297 
-1899                          L$296:
-1899    8E DA                     MOV         DS,DX 
-189B    89 F3                     MOV         BX,SI 
-189D    01 C3                     ADD         BX,AX 
-189F    EB 88                     JMP         L$290 
-18A1                          L$297:
-18A1    A8 DA                     TEST        AL,0xda 
-18A3    74 05                     JE          L$298 
-18A5    B0 01                     MOV         AL,0x01 
-18A7    E9 3C E8                  JMP         L$1 
-18AA                          L$298:
-18AA    30 C0                     XOR         AL,AL 
-18AC    E9 37 E8                  JMP         L$1 
+17EF                          char unsigned far HTMLParser::ParseColourCode( char const far * ):
+17EF    53                        PUSH        BX 
+17F0    51                        PUSH        CX 
+17F1    56                        PUSH        SI 
+17F2    57                        PUSH        DI 
+17F3    55                        PUSH        BP 
+17F4    89 E5                     MOV         BP,SP 
+17F6    83 EC 0A                  SUB         SP,0x000a 
+17F9    89 C6                     MOV         SI,AX 
+17FB    89 56 F8                  MOV         word ptr -0x8[BP],DX 
+17FE    8E DA                     MOV         DS,DX 
+1800    80 3C 23                  CMP         byte ptr [SI],0x23 
+1803    75 49                     JNE         L$292 
+1805    30 C0                     XOR         AL,AL 
+1807    88 46 FC                  MOV         byte ptr -0x4[BP],AL 
+180A    88 46 FA                  MOV         byte ptr -0x6[BP],AL 
+180D    88 46 FE                  MOV         byte ptr -0x2[BP],AL 
+1810    8D 44 01                  LEA         AX,0x1[SI] 
+1813    9A 00 00 00 00            CALL        strlen_ 
+1818    3D 06 00                  CMP         AX,0x0006 
+181B    74 05                     JE          L$291 
+181D    3D 08 00                  CMP         AX,0x0008 
+1820    75 2F                     JNE         L$293 
+1822                          L$291:
+1822    8D 44 01                  LEA         AX,0x1[SI] 
+1825    8C D1                     MOV         CX,SS 
+1827    8D 5E FC                  LEA         BX,-0x4[BP] 
+182A    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
+182D    E8 00 00                  CALL        bool far ParseHexByte( char const far *, char unsigned far & ) 
+1830    8D 44 03                  LEA         AX,0x3[SI] 
+1833    8C D1                     MOV         CX,SS 
+1835    8D 5E FA                  LEA         BX,-0x6[BP] 
+1838    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
+183B    E8 00 00                  CALL        bool far ParseHexByte( char const far *, char unsigned far & ) 
+183E    8D 44 05                  LEA         AX,0x5[SI] 
+1841    8C D1                     MOV         CX,SS 
+1843    8D 5E FE                  LEA         BX,-0x2[BP] 
+1846    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
+1849    E8 00 00                  CALL        bool far ParseHexByte( char const far *, char unsigned far & ) 
+184C    EB 37                     JMP         L$295 
+184E                          L$292:
+184E    E9 93 00                  JMP         L$300 
+1851                          L$293:
+1851    3D 03 00                  CMP         AX,0x0003 
+1854    74 05                     JE          L$294 
+1856    3D 04 00                  CMP         AX,0x0004 
+1859    75 2A                     JNE         L$295 
+185B                          L$294:
+185B    8D 44 01                  LEA         AX,0x1[SI] 
+185E    8C D1                     MOV         CX,SS 
+1860    8D 5E FC                  LEA         BX,-0x4[BP] 
+1863    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
+1866    E8 00 00                  CALL        bool far ParseHexNibble( char const far *, char unsigned far & ) 
+1869    8D 44 02                  LEA         AX,0x2[SI] 
+186C    8C D1                     MOV         CX,SS 
+186E    8D 5E FA                  LEA         BX,-0x6[BP] 
+1871    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
+1874    E8 00 00                  CALL        bool far ParseHexNibble( char const far *, char unsigned far & ) 
+1877    8D 44 03                  LEA         AX,0x3[SI] 
+187A    8C D1                     MOV         CX,SS 
+187C    8D 5E FE                  LEA         BX,-0x2[BP] 
+187F    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
+1882    E8 00 00                  CALL        bool far ParseHexNibble( char const far *, char unsigned far & ) 
+1885                          L$295:
+1885    36 C5 36 00 00            LDS         SI,dword ptr SS:VideoDriver far * far Platform::video 
+188A    8B 54 0C                  MOV         DX,word ptr 0xc[SI] 
+188D    8B 44 0E                  MOV         AX,word ptr 0xe[SI] 
+1890    85 C0                     TEST        AX,AX 
+1892    75 04                     JNE         L$296 
+1894    85 D2                     TEST        DX,DX 
+1896    74 2B                     JE          L$298 
+1898                          L$296:
+1898    8A 46 FA                  MOV         AL,byte ptr -0x6[BP] 
+189B    24 E0                     AND         AL,0xe0 
+189D    30 E4                     XOR         AH,AH 
+189F    B1 03                     MOV         CL,0x03 
+18A1    89 C2                     MOV         DX,AX 
+18A3    D3 FA                     SAR         DX,CL 
+18A5    8A 46 FC                  MOV         AL,byte ptr -0x4[BP] 
+18A8    24 E0                     AND         AL,0xe0 
+18AA    09 C2                     OR          DX,AX 
+18AC    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
+18AF    24 C0                     AND         AL,0xc0 
+18B1    B1 06                     MOV         CL,0x06 
+18B3    D3 F8                     SAR         AX,CL 
+18B5    09 C2                     OR          DX,AX 
+18B7    C5 5C 0C                  LDS         BX,dword ptr 0xc[SI] 
+18BA    89 DE                     MOV         SI,BX 
+18BC    01 D6                     ADD         SI,DX 
+18BE                          L$297:
+18BE    8A 04                     MOV         AL,byte ptr [SI] 
+18C0    E9 23 E8                  JMP         L$1 
+18C3                          L$298:
+18C3    8A 56 FC                  MOV         DL,byte ptr -0x4[BP] 
+18C6    30 F6                     XOR         DH,DH 
+18C8    8A 46 FA                  MOV         AL,byte ptr -0x6[BP] 
+18CB    30 E4                     XOR         AH,AH 
+18CD    01 C2                     ADD         DX,AX 
+18CF    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
+18D2    01 D0                     ADD         AX,DX 
+18D4    3D 7D 01                  CMP         AX,0x017d 
+18D7    7E 06                     JLE         L$299 
+18D9    B8 01 00                  MOV         AX,0x0001 
+18DC    E9 07 E8                  JMP         L$1 
+18DF                          L$299:
+18DF    31 C0                     XOR         AX,AX 
+18E1    E9 02 E8                  JMP         L$1 
+18E4                          L$300:
+18E4    C7 46 F6 00 00            MOV         word ptr -0xa[BP],0x0000 
+18E9    EB 09                     JMP         L$302 
+18EB                          L$301:
+18EB    FF 46 F6                  INC         word ptr -0xa[BP] 
+18EE    83 7E F6 12               CMP         word ptr -0xa[BP],0x0012 
+18F2    73 4B                     JAE         L$305 
+18F4                          L$302:
+18F4    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
+18F7    BA 06 00                  MOV         DX,0x0006 
+18FA    F7 EA                     IMUL        DX 
+18FC    89 C7                     MOV         DI,AX 
+18FE    36 8B 85 00 00            MOV         AX,word ptr SS:NamedColour far namedColours[][DI] 
+1903    36 8B 95 02 00            MOV         DX,word ptr SS:NamedColour far namedColours[]+0x2[DI] 
+1908    89 F3                     MOV         BX,SI 
+190A    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
+190D    9A 00 00 00 00            CALL        stricmp_ 
+1912    85 C0                     TEST        AX,AX 
+1914    75 D5                     JNE         L$301 
+1916    36 8A 85 04 00            MOV         AL,byte ptr SS:NamedColour far namedColours[]+0x4[DI] 
+191B    36 C5 36 00 00            LDS         SI,dword ptr SS:VideoDriver far * far Platform::video 
+1920    8B 5C 0C                  MOV         BX,word ptr 0xc[SI] 
+1923    8B 54 0E                  MOV         DX,word ptr 0xe[SI] 
+1926    85 D2                     TEST        DX,DX 
+1928    75 04                     JNE         L$303 
+192A    85 DB                     TEST        BX,BX 
+192C    74 08                     JE          L$304 
+192E                          L$303:
+192E    8E DA                     MOV         DS,DX 
+1930    89 DE                     MOV         SI,BX 
+1932    01 C6                     ADD         SI,AX 
+1934    EB 88                     JMP         L$297 
+1936                          L$304:
+1936    A8 DA                     TEST        AL,0xda 
+1938    74 05                     JE          L$305 
+193A    B0 01                     MOV         AL,0x01 
+193C    E9 A7 E7                  JMP         L$1 
+193F                          L$305:
+193F    30 C0                     XOR         AL,AL 
+1941    E9 A2 E7                  JMP         L$1 
 
-Routine Size: 353 bytes,    Routine Base: Parser_TEXT + 174E
+Routine Size: 341 bytes,    Routine Base: Parser_TEXT + 17EF
 
-18AF                          bool far HTMLParser::SetContentType( char const far * ):
-18AF    56                        PUSH        SI 
-18B0    57                        PUSH        DI 
-18B1    55                        PUSH        BP 
-18B2    89 E5                     MOV         BP,SP 
-18B4    83 EC 1E                  SUB         SP,0x001e 
-18B7    89 C6                     MOV         SI,AX 
-18B9    89 56 FC                  MOV         word ptr -0x4[BP],DX 
-18BC    89 DF                     MOV         DI,BX 
-18BE    89 4E F6                  MOV         word ptr -0xa[BP],CX 
-18C1    B8 01 00                  MOV         AX,0x0001 
-18C4    50                        PUSH        AX 
-18C5    8C D2                     MOV         DX,SS 
-18C7    8D 46 E2                  LEA         AX,-0x1e[BP] 
-18CA    0E                        PUSH        CS 
-18CB    E8 00 00                  CALL        far AttributeParser::AttributeParser( char const far *, bool ) 
-18CE    C6 46 FE 00               MOV         byte ptr -0x2[BP],0x00 
-18D2    89 F8                     MOV         AX,DI 
-18D4    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
-18D7    9A 00 00 00 00            CALL        strlen_ 
-18DC    85 C0                     TEST        AX,AX 
-18DE    74 60                     JE          L$303 
-18E0                          L$299:
-18E0    8C D2                     MOV         DX,SS 
-18E2    8D 46 E2                  LEA         AX,-0x1e[BP] 
-18E5    0E                        PUSH        CS 
-18E6    E8 00 00                  CALL        bool far AttributeParser::Parse() 
-18E9    84 C0                     TEST        AL,AL 
-18EB    74 68                     JE          L$305 
-18ED    BB 45 02                  MOV         BX,offset L$420 
-18F0    B9 00 00                  MOV         CX,Parser_DATA2 
-18F3    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
-18F6    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
-18F9    9A 00 00 00 00            CALL        stricmp_ 
-18FE    85 C0                     TEST        AX,AX 
-1900    75 6B                     JNE         L$309 
-1902    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
-1905    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
-1908    E8 00 00                  CALL        bool far IsUTF8Charset( char const far * ) 
-190B    84 C0                     TEST        AL,AL 
-190D    74 0D                     JE          L$301 
-190F    31 DB                     XOR         BX,BX 
-1911                          L$300:
-1911    89 F0                     MOV         AX,SI 
-1913    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
-1916    0E                        PUSH        CS 
-1917    E8 00 00                  CALL        void far HTMLParser::SetTextEncoding( TextEncoding::Type ) 
-191A    EB C4                     JMP         L$299 
-191C                          L$301:
-191C    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
-191F    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
-1922    E8 00 00                  CALL        bool far IsLatin1Charset( char const far * ) 
-1925    84 C0                     TEST        AL,AL 
-1927    74 05                     JE          L$302 
-1929    BB 01 00                  MOV         BX,0x0001 
-192C    EB E3                     JMP         L$300 
-192E                          L$302:
-192E    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
-1931    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
-1934    E8 00 00                  CALL        bool far IsLatin2Charset( char const far * ) 
-1937    84 C0                     TEST        AL,AL 
-1939    74 08                     JE          L$304 
-193B    BB 02 00                  MOV         BX,0x0002 
-193E    EB D1                     JMP         L$300 
-1940                          L$303:
-1940    E9 5A 01                  JMP         L$319 
-1943                          L$304:
-1943    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
-1946    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
-1949    E8 00 00                  CALL        bool far IsCP1251Charset( char const far * ) 
-194C    84 C0                     TEST        AL,AL 
-194E    74 08                     JE          L$306 
-1950    BB 03 00                  MOV         BX,0x0003 
-1953    EB BC                     JMP         L$300 
-1955                          L$305:
-1955    E9 3B 01                  JMP         L$317 
-1958                          L$306:
-1958    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
-195B    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
-195E    E8 00 00                  CALL        bool far IsCP866Charset( char const far * ) 
-1961    84 C0                     TEST        AL,AL 
-1963    75 03                     JNE         L$308 
-1965                          L$307:
-1965    E9 78 FF                  JMP         L$299 
-1968                          L$308:
-1968    BB 04 00                  MOV         BX,0x0004 
-196B    EB A4                     JMP         L$300 
-196D                          L$309:
-196D    BB 4D 02                  MOV         BX,offset L$421 
-1970    B9 00 00                  MOV         CX,Parser_DATA2 
-1973    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
-1976    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
-1979    9A 00 00 00 00            CALL        stricmp_ 
-197E    85 C0                     TEST        AX,AX 
-1980    75 34                     JNE         L$310 
-1982    C6 46 FE 01               MOV         byte ptr -0x2[BP],0x01 
-1986    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
-1989    C6 44 04 06               MOV         byte ptr 0x4[SI],0x06 
-198D    50                        PUSH        AX 
-198E    50                        PUSH        AX 
-198F    31 C9                     XOR         CX,CX 
-1991    BB 08 00                  MOV         BX,0x0008 
-1994    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-1997    8C D2                     MOV         DX,SS 
-1999    9A 00 00 00 00            CALL        StyleNode::Data far * far StyleNode::ConstructFontStyle( Allocator far &, FontStyle::Type, int ) 
-199E    89 C3                     MOV         BX,AX 
-19A0    89 D1                     MOV         CX,DX 
-19A2    89 F0                     MOV         AX,SI 
-19A4    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
-19A7    0E                        PUSH        CS 
-19A8    E8 00 00                  CALL        void far HTMLParser::PushContext( Node far *, HTMLTagHandler const far * ) 
-19AB    89 F0                     MOV         AX,SI 
-19AD    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
-19B0    0E                        PUSH        CS 
-19B1    E8 00 00                  CALL        void far HTMLParser::PushPreFormatted() 
-19B4    EB AF                     JMP         L$307 
-19B6                          L$310:
-19B6    BB 58 02                  MOV         BX,offset L$422 
-19B9    B9 00 00                  MOV         CX,Parser_DATA2 
-19BC    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
-19BF    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
-19C2    9A 00 00 00 00            CALL        stricmp_ 
-19C7    85 C0                     TEST        AX,AX 
-19C9    74 2D                     JE          L$311 
-19CB    BB 62 02                  MOV         BX,offset L$423 
-19CE    B9 00 00                  MOV         CX,Parser_DATA2 
-19D1    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
-19D4    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
-19D7    9A 00 00 00 00            CALL        stricmp_ 
-19DC    85 C0                     TEST        AX,AX 
-19DE    74 18                     JE          L$311 
-19E0    BB 6C 02                  MOV         BX,offset L$424 
-19E3    B9 00 00                  MOV         CX,Parser_DATA2 
-19E6    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
-19E9    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
-19EC    9A 00 00 00 00            CALL        stricmp_ 
-19F1    85 C0                     TEST        AX,AX 
-19F3    74 03                     JE          L$311 
-19F5    E9 7D 00                  JMP         L$314 
-19F8                          L$311:
-19F8    C6 46 FE 01               MOV         byte ptr -0x2[BP],0x01 
-19FC    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-19FF    8C D2                     MOV         DX,SS 
-1A01    9A 00 00 00 00            CALL        ImageNode::Data far * far ImageNode::Construct( Allocator far & ) 
-1A06    89 46 F8                  MOV         word ptr -0x8[BP],AX 
-1A09    89 56 FA                  MOV         word ptr -0x6[BP],DX 
-1A0C    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
-1A0F    8B 04                     MOV         AX,word ptr [SI] 
-1A11    8B 4C 02                  MOV         CX,word ptr 0x2[SI] 
-1A14    05 42 00                  ADD         AX,0x0042 
-1A17    89 46 F4                  MOV         word ptr -0xc[BP],AX 
-1A1A    36 8B 3E 00 00            MOV         DI,word ptr SS:LinearAllocator far MemoryManager::pageAllocator 
-1A1F    36 A1 02 00               MOV         AX,word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x2 
-1A23    89 46 F2                  MOV         word ptr -0xe[BP],AX 
-1A26    8B 46 F4                  MOV         AX,word ptr -0xc[BP] 
-1A29    89 CA                     MOV         DX,CX 
-1A2B    9A 00 00 00 00            CALL        strlen_ 
-1A30    89 C3                     MOV         BX,AX 
-1A32    43                        INC         BX 
-1A33    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-1A36    8C D2                     MOV         DX,SS 
-1A38    8E 5E F2                  MOV         DS,word ptr -0xe[BP] 
-1A3B    FF 1D                     CALL        dword ptr [DI] 
-1A3D    89 C7                     MOV         DI,AX 
-1A3F    89 56 F0                  MOV         word ptr -0x10[BP],DX 
-1A42    85 D2                     TEST        DX,DX 
-1A44    75 04                     JNE         L$312 
-1A46    85 C0                     TEST        AX,AX 
-1A48    74 08                     JE          L$313 
-1A4A                          L$312:
-1A4A    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
-1A4D    9A 00 00 00 00            CALL        strcpy_ 
-1A52                          L$313:
-1A52    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
-1A55    89 7F 2A                  MOV         word ptr 0x2a[BX],DI 
-1A58    8B 46 F0                  MOV         AX,word ptr -0x10[BP] 
-1A5B    89 47 2C                  MOV         word ptr 0x2c[BX],AX 
-1A5E    8C D9                     MOV         CX,DS 
-1A60    89 F0                     MOV         AX,SI 
-1A62    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
-1A65    0E                        PUSH        CS 
-1A66    E8 00 00                  CALL        void far HTMLParser::EmitNode( Node far * ) 
-1A69    89 F0                     MOV         AX,SI 
-1A6B    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
-1A6E    0E                        PUSH        CS 
-1A6F    E8 00 00                  CALL        void far HTMLParser::Finish() 
-1A72    E9 6B FE                  JMP         L$299 
-1A75                          L$314:
-1A75    BB 77 02                  MOV         BX,offset L$425 
+1944                          bool far HTMLParser::SetContentType( char const far * ):
+1944    56                        PUSH        SI 
+1945    57                        PUSH        DI 
+1946    55                        PUSH        BP 
+1947    89 E5                     MOV         BP,SP 
+1949    83 EC 1E                  SUB         SP,0x001e 
+194C    89 C6                     MOV         SI,AX 
+194E    89 56 FC                  MOV         word ptr -0x4[BP],DX 
+1951    89 DF                     MOV         DI,BX 
+1953    89 4E F6                  MOV         word ptr -0xa[BP],CX 
+1956    B8 01 00                  MOV         AX,0x0001 
+1959    50                        PUSH        AX 
+195A    8C D2                     MOV         DX,SS 
+195C    8D 46 E2                  LEA         AX,-0x1e[BP] 
+195F    0E                        PUSH        CS 
+1960    E8 00 00                  CALL        far AttributeParser::AttributeParser( char const far *, bool ) 
+1963    C6 46 FE 00               MOV         byte ptr -0x2[BP],0x00 
+1967    89 F8                     MOV         AX,DI 
+1969    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
+196C    9A 00 00 00 00            CALL        strlen_ 
+1971    85 C0                     TEST        AX,AX 
+1973    74 60                     JE          L$310 
+1975                          L$306:
+1975    8C D2                     MOV         DX,SS 
+1977    8D 46 E2                  LEA         AX,-0x1e[BP] 
+197A    0E                        PUSH        CS 
+197B    E8 00 00                  CALL        bool far AttributeParser::Parse() 
+197E    84 C0                     TEST        AL,AL 
+1980    74 68                     JE          L$312 
+1982    BB 20 02                  MOV         BX,offset L$425 
+1985    B9 00 00                  MOV         CX,Parser_DATA2 
+1988    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
+198B    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
+198E    9A 00 00 00 00            CALL        stricmp_ 
+1993    85 C0                     TEST        AX,AX 
+1995    75 6B                     JNE         L$316 
+1997    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
+199A    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
+199D    E8 00 00                  CALL        bool far IsUTF8Charset( char const far * ) 
+19A0    84 C0                     TEST        AL,AL 
+19A2    74 0D                     JE          L$308 
+19A4    31 DB                     XOR         BX,BX 
+19A6                          L$307:
+19A6    89 F0                     MOV         AX,SI 
+19A8    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
+19AB    0E                        PUSH        CS 
+19AC    E8 00 00                  CALL        void far HTMLParser::SetTextEncoding( TextEncoding::Type ) 
+19AF    EB C4                     JMP         L$306 
+19B1                          L$308:
+19B1    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
+19B4    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
+19B7    E8 00 00                  CALL        bool far IsLatin1Charset( char const far * ) 
+19BA    84 C0                     TEST        AL,AL 
+19BC    74 05                     JE          L$309 
+19BE    BB 01 00                  MOV         BX,0x0001 
+19C1    EB E3                     JMP         L$307 
+19C3                          L$309:
+19C3    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
+19C6    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
+19C9    E8 00 00                  CALL        bool far IsLatin2Charset( char const far * ) 
+19CC    84 C0                     TEST        AL,AL 
+19CE    74 08                     JE          L$311 
+19D0    BB 02 00                  MOV         BX,0x0002 
+19D3    EB D1                     JMP         L$307 
+19D5                          L$310:
+19D5    E9 5A 01                  JMP         L$326 
+19D8                          L$311:
+19D8    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
+19DB    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
+19DE    E8 00 00                  CALL        bool far IsCP1251Charset( char const far * ) 
+19E1    84 C0                     TEST        AL,AL 
+19E3    74 08                     JE          L$313 
+19E5    BB 03 00                  MOV         BX,0x0003 
+19E8    EB BC                     JMP         L$307 
+19EA                          L$312:
+19EA    E9 3B 01                  JMP         L$324 
+19ED                          L$313:
+19ED    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
+19F0    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
+19F3    E8 00 00                  CALL        bool far IsCP866Charset( char const far * ) 
+19F6    84 C0                     TEST        AL,AL 
+19F8    75 03                     JNE         L$315 
+19FA                          L$314:
+19FA    E9 78 FF                  JMP         L$306 
+19FD                          L$315:
+19FD    BB 04 00                  MOV         BX,0x0004 
+1A00    EB A4                     JMP         L$307 
+1A02                          L$316:
+1A02    BB 28 02                  MOV         BX,offset L$426 
+1A05    B9 00 00                  MOV         CX,Parser_DATA2 
+1A08    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
+1A0B    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
+1A0E    9A 00 00 00 00            CALL        stricmp_ 
+1A13    85 C0                     TEST        AX,AX 
+1A15    75 34                     JNE         L$317 
+1A17    C6 46 FE 01               MOV         byte ptr -0x2[BP],0x01 
+1A1B    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
+1A1E    C6 44 04 06               MOV         byte ptr 0x4[SI],0x06 
+1A22    50                        PUSH        AX 
+1A23    50                        PUSH        AX 
+1A24    31 C9                     XOR         CX,CX 
+1A26    BB 08 00                  MOV         BX,0x0008 
+1A29    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+1A2C    8C D2                     MOV         DX,SS 
+1A2E    9A 00 00 00 00            CALL        StyleNode::Data far * far StyleNode::ConstructFontStyle( Allocator far &, FontStyle::Type, int ) 
+1A33    89 C3                     MOV         BX,AX 
+1A35    89 D1                     MOV         CX,DX 
+1A37    89 F0                     MOV         AX,SI 
+1A39    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
+1A3C    0E                        PUSH        CS 
+1A3D    E8 00 00                  CALL        void far HTMLParser::PushContext( Node far *, HTMLTagHandler const far * ) 
+1A40    89 F0                     MOV         AX,SI 
+1A42    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
+1A45    0E                        PUSH        CS 
+1A46    E8 00 00                  CALL        void far HTMLParser::PushPreFormatted() 
+1A49    EB AF                     JMP         L$314 
+1A4B                          L$317:
+1A4B    BB 33 02                  MOV         BX,offset L$427 
+1A4E    B9 00 00                  MOV         CX,Parser_DATA2 
+1A51    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
+1A54    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
+1A57    9A 00 00 00 00            CALL        stricmp_ 
+1A5C    85 C0                     TEST        AX,AX 
+1A5E    74 2D                     JE          L$318 
+1A60    BB 3D 02                  MOV         BX,offset L$428 
+1A63    B9 00 00                  MOV         CX,Parser_DATA2 
+1A66    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
+1A69    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
+1A6C    9A 00 00 00 00            CALL        stricmp_ 
+1A71    85 C0                     TEST        AX,AX 
+1A73    74 18                     JE          L$318 
+1A75    BB 47 02                  MOV         BX,offset L$429 
 1A78    B9 00 00                  MOV         CX,Parser_DATA2 
 1A7B    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
 1A7E    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
 1A81    9A 00 00 00 00            CALL        stricmp_ 
 1A86    85 C0                     TEST        AX,AX 
-1A88    74 03                     JE          L$316 
-1A8A                          L$315:
-1A8A    E9 53 FE                  JMP         L$299 
-1A8D                          L$316:
+1A88    74 03                     JE          L$318 
+1A8A    E9 7D 00                  JMP         L$321 
+1A8D                          L$318:
 1A8D    C6 46 FE 01               MOV         byte ptr -0x2[BP],0x01 
-1A91    EB F7                     JMP         L$315 
-1A93                          L$317:
-1A93    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
-1A96    84 C0                     TEST        AL,AL 
-1A98    75 03                     JNE         L$319 
-1A9A                          L$318:
-1A9A    E9 AF E8                  JMP         L$27 
-1A9D                          L$319:
-1A9D    B0 01                     MOV         AL,0x01 
-1A9F    EB F9                     JMP         L$318 
+1A91    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+1A94    8C D2                     MOV         DX,SS 
+1A96    9A 00 00 00 00            CALL        ImageNode::Data far * far ImageNode::Construct( Allocator far & ) 
+1A9B    89 46 F8                  MOV         word ptr -0x8[BP],AX 
+1A9E    89 56 FA                  MOV         word ptr -0x6[BP],DX 
+1AA1    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
+1AA4    8B 04                     MOV         AX,word ptr [SI] 
+1AA6    8B 4C 02                  MOV         CX,word ptr 0x2[SI] 
+1AA9    05 42 00                  ADD         AX,0x0042 
+1AAC    89 46 F4                  MOV         word ptr -0xc[BP],AX 
+1AAF    36 8B 3E 00 00            MOV         DI,word ptr SS:LinearAllocator far MemoryManager::pageAllocator 
+1AB4    36 A1 02 00               MOV         AX,word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x2 
+1AB8    89 46 F2                  MOV         word ptr -0xe[BP],AX 
+1ABB    8B 46 F4                  MOV         AX,word ptr -0xc[BP] 
+1ABE    89 CA                     MOV         DX,CX 
+1AC0    9A 00 00 00 00            CALL        strlen_ 
+1AC5    89 C3                     MOV         BX,AX 
+1AC7    43                        INC         BX 
+1AC8    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+1ACB    8C D2                     MOV         DX,SS 
+1ACD    8E 5E F2                  MOV         DS,word ptr -0xe[BP] 
+1AD0    FF 1D                     CALL        dword ptr [DI] 
+1AD2    89 C7                     MOV         DI,AX 
+1AD4    89 56 F0                  MOV         word ptr -0x10[BP],DX 
+1AD7    85 D2                     TEST        DX,DX 
+1AD9    75 04                     JNE         L$319 
+1ADB    85 C0                     TEST        AX,AX 
+1ADD    74 08                     JE          L$320 
+1ADF                          L$319:
+1ADF    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
+1AE2    9A 00 00 00 00            CALL        strcpy_ 
+1AE7                          L$320:
+1AE7    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
+1AEA    89 7F 2A                  MOV         word ptr 0x2a[BX],DI 
+1AED    8B 46 F0                  MOV         AX,word ptr -0x10[BP] 
+1AF0    89 47 2C                  MOV         word ptr 0x2c[BX],AX 
+1AF3    8C D9                     MOV         CX,DS 
+1AF5    89 F0                     MOV         AX,SI 
+1AF7    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
+1AFA    0E                        PUSH        CS 
+1AFB    E8 00 00                  CALL        void far HTMLParser::EmitNode( Node far * ) 
+1AFE    89 F0                     MOV         AX,SI 
+1B00    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
+1B03    0E                        PUSH        CS 
+1B04    E8 00 00                  CALL        void far HTMLParser::Finish() 
+1B07    E9 6B FE                  JMP         L$306 
+1B0A                          L$321:
+1B0A    BB 52 02                  MOV         BX,offset L$430 
+1B0D    B9 00 00                  MOV         CX,Parser_DATA2 
+1B10    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
+1B13    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
+1B16    9A 00 00 00 00            CALL        stricmp_ 
+1B1B    85 C0                     TEST        AX,AX 
+1B1D    74 03                     JE          L$323 
+1B1F                          L$322:
+1B1F    E9 53 FE                  JMP         L$306 
+1B22                          L$323:
+1B22    C6 46 FE 01               MOV         byte ptr -0x2[BP],0x01 
+1B26    EB F7                     JMP         L$322 
+1B28                          L$324:
+1B28    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
+1B2B    84 C0                     TEST        AL,AL 
+1B2D    75 03                     JNE         L$326 
+1B2F                          L$325:
+1B2F    E9 1A E8                  JMP         L$27 
+1B32                          L$326:
+1B32    B0 01                     MOV         AL,0x01 
+1B34    EB F9                     JMP         L$325 
 
-Routine Size: 498 bytes,    Routine Base: Parser_TEXT + 18AF
+Routine Size: 498 bytes,    Routine Base: Parser_TEXT + 1944
 
 No disassembly errors
 
@@ -3183,17 +3264,21 @@ atoi_			0D2C
 bool far AttributeParser::IsWhiteSpace( char )
 			1521 15C4 1622 165B 1703 
 bool far AttributeParser::Parse()
-			089B 18E7 
+			089B 197C 
 bool far IsCP1251Charset( char const far * )
-			194A 
+			19DF 
 bool far IsCP866Charset( char const far * )
-			195F 
+			19F4 
 bool far IsLatin1Charset( char const far * )
-			1923 
+			19B8 
 bool far IsLatin2Charset( char const far * )
-			1935 
+			19CA 
 bool far IsUTF8Charset( char const far * )
-			1909 
+			199E 
+bool far ParseHexByte( char const far *, char unsigned far & )
+			182E 183C 184A 
+bool far ParseHexNibble( char const far *, char unsigned far & )
+			1867 1875 1883 
 BreakNode::Data far * far BreakNode::Construct( Allocator far &, int, bool, bool )
 			1270 1446 
 char const far * far ampersandEscapeSequences[]
@@ -3220,7 +3305,7 @@ DataPack far Assets	1420
 ElementStyle const far & far Node::GetStyle()
 			08C8 
 far AttributeParser::AttributeParser( char const far *, bool )
-			0892 18CC 
+			0892 1961 
 Font far * far DataPack::GetFont( int, FontStyle::Type )
 			1425 
 HTMLParseContext far * far HTMLParser::FindContextInStack( Node::Type )
@@ -3228,29 +3313,30 @@ HTMLParseContext far * far HTMLParser::FindContextInStack( Node::Type )
 HTMLTagHandler const far * far DetermineTag( char const far * )
 			07D3 
 ImageNode::Data far * far ImageNode::Construct( Allocator far & )
-			059D 1A02 
+			059D 1A97 
 int far CP866ToUnicode( char unsigned )
 			0BD5 
+int far HexDigitValue( char )
+			1791 179D 17D3 
 int far UnicodeToCP1251( int )
 			0BEF 0C17 
 LinearAllocator far MemoryManager::pageAllocator
-			001C 0457 0598 068E 0693 06A3 06EC 06F1 0701 0FC0 113E 1267 1441 1995 19FD 1A1D 1A21 1A34 
+			001C 0457 0598 068E 0693 06A3 06EC 06F1 0701 0FC0 113E 1267 1441 1A2A 1A92 1AB2 1AB6 1AC9 
 memcpy_			0D74 0EBC 
 NamedColour far namedColours[]
-			186C 1871 1884 
+			1901 1906 1919 
 NodeHandler far * far Node::nodeHandlers[]
 			018C 055D 
-sscanf_			179D 17CF 
 Stack<HTMLParseContext far >::Entry far * far Allocator::Alloc<Stack<HTMLParseContext far >::Entry far >()
 			01E5 
-strcpy_			0641 06BE 071C 0D52 0D86 0ECE 1A4E 
-stricmp_		080A 08AE 08E5 0904 0921 0959 0985 09E9 09FC 0A1E 0A3A 0A56 0A69 0A86 0A9C 0AAF 1879 18FA 197A 19C3 19D8 19ED 1A82 
-strlen_			069B 06F9 0D67 0EA9 0F0E 13A4 1630 1773 18D8 1A2C 
+strcpy_			0641 06BE 071C 0D52 0D86 0ECE 1AE3 
+stricmp_		080A 08AE 08E5 0904 0921 0959 0985 09E9 09FC 0A1E 0A3A 0A56 0A69 0A86 0A9C 0AAF 190E 198F 1A0F 1A58 1A6D 1A82 1B17 
+strlen_			069B 06F9 0D67 0EA9 0F0E 13A4 1630 1814 196D 1AC1 
 strncpy_		14D2 
 strnicmp_		1343 
 strtol_			0D20 
 StyleNode::Data far * far StyleNode::ConstructFontStyle( Allocator far &, FontStyle::Type, int )
-			199A 
+			1A2F 
 TextElement::Data far * far TextElement::Construct( Allocator far &, char const far * )
 			045C 
 TextEncodingPage far ISO_8859_1_Encoding
@@ -3263,17 +3349,17 @@ TextEncodingPage far UTF8_LatinExtendedA
 			0C67 
 tolower_		0E54 0E64 
 VideoDriver far * far Platform::video
-			17F3 1889 
+			1888 191E 
 void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType )
 			1165 
 void far HTMLParser::AppendTextBuffer( char )
 			1210 12B3 12EE 1368 1475 
 void far HTMLParser::EmitNode( Node far * )
-			046A 05C4 1283 1A67 
+			046A 05C4 1283 1AFC 
 void far HTMLParser::EmitText( char const far * )
 			077A 
 void far HTMLParser::Finish()
-			1185 1A70 
+			1185 1B05 
 void far HTMLParser::FlushTextBuffer()
 			0378 0435 061C 125D 12BE 12DD 1418 
 void far HTMLParser::Parse( char far *, int unsigned )
@@ -3281,13 +3367,13 @@ void far HTMLParser::Parse( char far *, int unsigned )
 void far HTMLParser::ParseChar( char )
 			1008 1045 107F 10AE 10DD 1138 
 void far HTMLParser::PushContext( Node far *, HTMLTagHandler const far * )
-			00E4 19A9 
+			00E4 1A3E 
 void far HTMLParser::PushPreFormatted()
-			19B2 
+			1A47 
 void far HTMLParser::ReplaceAmpersandEscapeSequences( char far *, bool )
 			1396 
 void far HTMLParser::SetTextEncoding( TextEncoding::Type )
-			008E 1918 
+			008E 19AD 
 void far HTMLParser::UnwindContextStack()
 			117C 
 void far Layout::MarkParsingComplete()
@@ -3313,830 +3399,830 @@ Segment: CONST2 BYTE USE16 00000000 bytes
 
 Segment: _DATA PARA USE16 00000CA4 bytes
 0000                          char const far * far char const far * far GetCyrillicTransliteration( int )::.0::upper[]:
-0000    5D 01 00 00                                     DD	L$345
-0004    5F 01 00 00                                     DD	L$346
-0008    61 01 00 00                                     DD	L$347
-000C    63 01 00 00                                     DD	L$348
-0010    65 01 00 00                                     DD	L$349
-0014    67 01 00 00                                     DD	L$350
-0018    69 01 00 00                                     DD	L$351
-001C    6C 01 00 00                                     DD	L$352
-0020    6E 01 00 00                                     DD	L$353
-0024    70 01 00 00                                     DD	L$354
-0028    72 01 00 00                                     DD	L$355
-002C    74 01 00 00                                     DD	L$356
-0030    76 01 00 00                                     DD	L$357
-0034    78 01 00 00                                     DD	L$358
-0038    7A 01 00 00                                     DD	L$359
-003C    7C 01 00 00                                     DD	L$360
-0040    7E 01 00 00                                     DD	L$361
-0044    80 01 00 00                                     DD	L$362
-0048    82 01 00 00                                     DD	L$363
-004C    84 01 00 00                                     DD	L$364
-0050    86 01 00 00                                     DD	L$365
-0054    88 01 00 00                                     DD	L$366
-0058    8B 01 00 00                                     DD	L$367
-005C    8E 01 00 00                                     DD	L$368
-0060    91 01 00 00                                     DD	L$369
-0064    94 01 00 00                                     DD	L$370
-0068    98 01 00 00                                     DD	L$371
-006C    99 01 00 00                                     DD	L$372
-0070    9B 01 00 00                                     DD	L$373
-0074    9C 01 00 00                                     DD	L$374
-0078    9E 01 00 00                                     DD	L$375
-007C    A1 01 00 00                                     DD	L$376
+0000    5D 01 00 00                                     DD	L$352
+0004    5F 01 00 00                                     DD	L$353
+0008    61 01 00 00                                     DD	L$354
+000C    63 01 00 00                                     DD	L$355
+0010    65 01 00 00                                     DD	L$356
+0014    67 01 00 00                                     DD	L$357
+0018    69 01 00 00                                     DD	L$358
+001C    6C 01 00 00                                     DD	L$359
+0020    6E 01 00 00                                     DD	L$360
+0024    70 01 00 00                                     DD	L$361
+0028    72 01 00 00                                     DD	L$362
+002C    74 01 00 00                                     DD	L$363
+0030    76 01 00 00                                     DD	L$364
+0034    78 01 00 00                                     DD	L$365
+0038    7A 01 00 00                                     DD	L$366
+003C    7C 01 00 00                                     DD	L$367
+0040    7E 01 00 00                                     DD	L$368
+0044    80 01 00 00                                     DD	L$369
+0048    82 01 00 00                                     DD	L$370
+004C    84 01 00 00                                     DD	L$371
+0050    86 01 00 00                                     DD	L$372
+0054    88 01 00 00                                     DD	L$373
+0058    8B 01 00 00                                     DD	L$374
+005C    8E 01 00 00                                     DD	L$375
+0060    91 01 00 00                                     DD	L$376
+0064    94 01 00 00                                     DD	L$377
+0068    98 01 00 00                                     DD	L$378
+006C    99 01 00 00                                     DD	L$379
+0070    9B 01 00 00                                     DD	L$380
+0074    9C 01 00 00                                     DD	L$381
+0078    9E 01 00 00                                     DD	L$382
+007C    A1 01 00 00                                     DD	L$383
 0080                          char const far * far char const far * far GetCyrillicTransliteration( int )::.0::lower[]:
-0080    A4 01 00 00                                     DD	L$377
-0084    A6 01 00 00                                     DD	L$378
-0088    A8 01 00 00                                     DD	L$379
-008C    AA 01 00 00                                     DD	L$380
-0090    AC 01 00 00                                     DD	L$381
-0094    AE 01 00 00                                     DD	L$382
-0098    B0 01 00 00                                     DD	L$383
-009C    B3 01 00 00                                     DD	L$384
-00A0    B5 01 00 00                                     DD	L$385
-00A4    B7 01 00 00                                     DD	L$386
-00A8    B9 01 00 00                                     DD	L$387
-00AC    BB 01 00 00                                     DD	L$388
-00B0    BD 01 00 00                                     DD	L$389
-00B4    BF 01 00 00                                     DD	L$390
-00B8    C1 01 00 00                                     DD	L$391
-00BC    C3 01 00 00                                     DD	L$392
-00C0    C5 01 00 00                                     DD	L$393
-00C4    C7 01 00 00                                     DD	L$394
-00C8    C9 01 00 00                                     DD	L$395
-00CC    CB 01 00 00                                     DD	L$396
-00D0    CD 01 00 00                                     DD	L$397
-00D4    CF 01 00 00                                     DD	L$398
-00D8    D2 01 00 00                                     DD	L$399
-00DC    D5 01 00 00                                     DD	L$400
-00E0    D8 01 00 00                                     DD	L$401
-00E4    DB 01 00 00                                     DD	L$402
-00E8    DF 01 00 00                                     DD	L$403
-00EC    E0 01 00 00                                     DD	L$404
-00F0    E2 01 00 00                                     DD	L$405
-00F4    E3 01 00 00                                     DD	L$406
-00F8    E5 01 00 00                                     DD	L$407
-00FC    E8 01 00 00                                     DD	L$408
+0080    A4 01 00 00                                     DD	L$384
+0084    A6 01 00 00                                     DD	L$385
+0088    A8 01 00 00                                     DD	L$386
+008C    AA 01 00 00                                     DD	L$387
+0090    AC 01 00 00                                     DD	L$388
+0094    AE 01 00 00                                     DD	L$389
+0098    B0 01 00 00                                     DD	L$390
+009C    B3 01 00 00                                     DD	L$391
+00A0    B5 01 00 00                                     DD	L$392
+00A4    B7 01 00 00                                     DD	L$393
+00A8    B9 01 00 00                                     DD	L$394
+00AC    BB 01 00 00                                     DD	L$395
+00B0    BD 01 00 00                                     DD	L$396
+00B4    BF 01 00 00                                     DD	L$397
+00B8    C1 01 00 00                                     DD	L$398
+00BC    C3 01 00 00                                     DD	L$399
+00C0    C5 01 00 00                                     DD	L$400
+00C4    C7 01 00 00                                     DD	L$401
+00C8    C9 01 00 00                                     DD	L$402
+00CC    CB 01 00 00                                     DD	L$403
+00D0    CD 01 00 00                                     DD	L$404
+00D4    CF 01 00 00                                     DD	L$405
+00D8    D2 01 00 00                                     DD	L$406
+00DC    D5 01 00 00                                     DD	L$407
+00E0    D8 01 00 00                                     DD	L$408
+00E4    DB 01 00 00                                     DD	L$409
+00E8    DF 01 00 00                                     DD	L$410
+00EC    E0 01 00 00                                     DD	L$411
+00F0    E2 01 00 00                                     DD	L$412
+00F4    E3 01 00 00                                     DD	L$413
+00F8    E5 01 00 00                                     DD	L$414
+00FC    E8 01 00 00                                     DD	L$415
 0100                          TextEncodingPage far UTF8_Latin1Supplement:
-0100    81 02 00 00                                     DD	L$426
-0104    82 02 00 00                                     DD	L$427
-0108    83 02 00 00                                     DD	L$428
-010C    84 02 00 00                                     DD	L$429
-0110    85 02 00 00                                     DD	L$430
-0114    86 02 00 00                                     DD	L$431
-0118    88 02 00 00                                     DD	L$432
-011C    89 02 00 00                                     DD	L$433
-0120    8A 02 00 00                                     DD	L$434
-0124    8B 02 00 00                                     DD	L$435
-0128    8C 02 00 00                                     DD	L$436
-012C    8D 02 00 00                                     DD	L$437
-0130    8E 02 00 00                                     DD	L$438
-0134    8F 02 00 00                                     DD	L$439
-0138    90 02 00 00                                     DD	L$440
-013C    91 02 00 00                                     DD	L$441
-0140    92 02 00 00                                     DD	L$442
-0144    93 02 00 00                                     DD	L$443
-0148    94 02 00 00                                     DD	L$444
-014C    95 02 00 00                                     DD	L$445
-0150    96 02 00 00                                     DD	L$446
-0154    97 02 00 00                                     DD	L$447
-0158    98 02 00 00                                     DD	L$448
-015C    99 02 00 00                                     DD	L$449
-0160    9A 02 00 00                                     DD	L$450
-0164    9B 02 00 00                                     DD	L$451
-0168    9C 02 00 00                                     DD	L$452
-016C    9D 02 00 00                                     DD	L$453
-0170    9E 02 00 00                                     DD	L$454
-0174    9F 02 00 00                                     DD	L$455
-0178    A0 02 00 00                                     DD	L$456
-017C    A1 02 00 00                                     DD	L$457
-0180    A2 02 00 00                                     DD	L$458
-0184    A4 02 00 00                                     DD	L$459
-0188    A6 02 00 00                                     DD	L$460
-018C    A8 02 00 00                                     DD	L$461
-0190    AA 02 00 00                                     DD	L$462
-0194    AC 02 00 00                                     DD	L$463
-0198    AE 02 00 00                                     DD	L$464
-019C    B0 02 00 00                                     DD	L$465
-01A0    B2 02 00 00                                     DD	L$466
-01A4    B4 02 00 00                                     DD	L$467
-01A8    B6 02 00 00                                     DD	L$468
-01AC    B8 02 00 00                                     DD	L$469
-01B0    BA 02 00 00                                     DD	L$470
-01B4    BC 02 00 00                                     DD	L$471
-01B8    BE 02 00 00                                     DD	L$472
-01BC    C0 02 00 00                                     DD	L$473
-01C0    C2 02 00 00                                     DD	L$474
-01C4    C4 02 00 00                                     DD	L$475
-01C8    C6 02 00 00                                     DD	L$476
-01CC    C8 02 00 00                                     DD	L$477
-01D0    CA 02 00 00                                     DD	L$478
-01D4    CC 02 00 00                                     DD	L$479
-01D8    CE 02 00 00                                     DD	L$480
-01DC    D0 02 00 00                                     DD	L$481
-01E0    D2 02 00 00                                     DD	L$482
-01E4    D4 02 00 00                                     DD	L$483
-01E8    D6 02 00 00                                     DD	L$484
-01EC    D8 02 00 00                                     DD	L$485
-01F0    DA 02 00 00                                     DD	L$486
-01F4    DC 02 00 00                                     DD	L$487
-01F8    DE 02 00 00                                     DD	L$488
-01FC    E0 02 00 00                                     DD	L$489
-0200    E2 02 00 00                                     DD	L$490
-0204    E4 02 00 00                                     DD	L$491
-0208    E6 02 00 00                                     DD	L$492
-020C    E8 02 00 00                                     DD	L$493
-0210    EA 02 00 00                                     DD	L$494
-0214    EC 02 00 00                                     DD	L$495
-0218    EE 02 00 00                                     DD	L$496
-021C    F0 02 00 00                                     DD	L$497
-0220    F2 02 00 00                                     DD	L$498
-0224    F4 02 00 00                                     DD	L$499
-0228    F6 02 00 00                                     DD	L$500
-022C    F8 02 00 00                                     DD	L$501
-0230    FA 02 00 00                                     DD	L$502
-0234    FC 02 00 00                                     DD	L$503
-0238    FE 02 00 00                                     DD	L$504
-023C    00 03 00 00                                     DD	L$505
-0240    02 03 00 00                                     DD	L$506
-0244    04 03 00 00                                     DD	L$507
-0248    06 03 00 00                                     DD	L$508
-024C    08 03 00 00                                     DD	L$509
-0250    0A 03 00 00                                     DD	L$510
-0254    0C 03 00 00                                     DD	L$511
-0258    0E 03 00 00                                     DD	L$512
-025C    10 03 00 00                                     DD	L$513
-0260    12 03 00 00                                     DD	L$514
-0264    14 03 00 00                                     DD	L$515
-0268    16 03 00 00                                     DD	L$516
-026C    18 03 00 00                                     DD	L$517
-0270    1A 03 00 00                                     DD	L$518
-0274    1C 03 00 00                                     DD	L$519
-0278    1E 03 00 00                                     DD	L$520
-027C    20 03 00 00                                     DD	L$521
-0280    22 03 00 00                                     DD	L$522
-0284    24 03 00 00                                     DD	L$523
-0288    26 03 00 00                                     DD	L$524
-028C    28 03 00 00                                     DD	L$525
-0290    2A 03 00 00                                     DD	L$526
-0294    2C 03 00 00                                     DD	L$527
-0298    2E 03 00 00                                     DD	L$528
-029C    30 03 00 00                                     DD	L$529
-02A0    32 03 00 00                                     DD	L$530
-02A4    34 03 00 00                                     DD	L$531
-02A8    36 03 00 00                                     DD	L$532
-02AC    38 03 00 00                                     DD	L$533
-02B0    3A 03 00 00                                     DD	L$534
-02B4    3C 03 00 00                                     DD	L$535
-02B8    3E 03 00 00                                     DD	L$536
-02BC    40 03 00 00                                     DD	L$537
-02C0    42 03 00 00                                     DD	L$538
-02C4    44 03 00 00                                     DD	L$539
-02C8    46 03 00 00                                     DD	L$540
-02CC    48 03 00 00                                     DD	L$541
-02D0    4A 03 00 00                                     DD	L$542
-02D4    4C 03 00 00                                     DD	L$543
-02D8    4E 03 00 00                                     DD	L$544
-02DC    50 03 00 00                                     DD	L$545
-02E0    52 03 00 00                                     DD	L$546
-02E4    54 03 00 00                                     DD	L$547
-02E8    56 03 00 00                                     DD	L$548
-02EC    58 03 00 00                                     DD	L$549
-02F0    5A 03 00 00                                     DD	L$550
-02F4    5C 03 00 00                                     DD	L$551
-02F8    5E 03 00 00                                     DD	L$552
-02FC    60 03 00 00                                     DD	L$553
+0100    5C 02 00 00                                     DD	L$431
+0104    5D 02 00 00                                     DD	L$432
+0108    5E 02 00 00                                     DD	L$433
+010C    5F 02 00 00                                     DD	L$434
+0110    60 02 00 00                                     DD	L$435
+0114    61 02 00 00                                     DD	L$436
+0118    63 02 00 00                                     DD	L$437
+011C    64 02 00 00                                     DD	L$438
+0120    65 02 00 00                                     DD	L$439
+0124    66 02 00 00                                     DD	L$440
+0128    67 02 00 00                                     DD	L$441
+012C    68 02 00 00                                     DD	L$442
+0130    69 02 00 00                                     DD	L$443
+0134    6A 02 00 00                                     DD	L$444
+0138    6B 02 00 00                                     DD	L$445
+013C    6C 02 00 00                                     DD	L$446
+0140    6D 02 00 00                                     DD	L$447
+0144    6E 02 00 00                                     DD	L$448
+0148    6F 02 00 00                                     DD	L$449
+014C    70 02 00 00                                     DD	L$450
+0150    71 02 00 00                                     DD	L$451
+0154    72 02 00 00                                     DD	L$452
+0158    73 02 00 00                                     DD	L$453
+015C    74 02 00 00                                     DD	L$454
+0160    75 02 00 00                                     DD	L$455
+0164    76 02 00 00                                     DD	L$456
+0168    77 02 00 00                                     DD	L$457
+016C    78 02 00 00                                     DD	L$458
+0170    79 02 00 00                                     DD	L$459
+0174    7A 02 00 00                                     DD	L$460
+0178    7B 02 00 00                                     DD	L$461
+017C    7C 02 00 00                                     DD	L$462
+0180    7D 02 00 00                                     DD	L$463
+0184    7F 02 00 00                                     DD	L$464
+0188    81 02 00 00                                     DD	L$465
+018C    83 02 00 00                                     DD	L$466
+0190    85 02 00 00                                     DD	L$467
+0194    87 02 00 00                                     DD	L$468
+0198    89 02 00 00                                     DD	L$469
+019C    8B 02 00 00                                     DD	L$470
+01A0    8D 02 00 00                                     DD	L$471
+01A4    8F 02 00 00                                     DD	L$472
+01A8    91 02 00 00                                     DD	L$473
+01AC    93 02 00 00                                     DD	L$474
+01B0    95 02 00 00                                     DD	L$475
+01B4    97 02 00 00                                     DD	L$476
+01B8    99 02 00 00                                     DD	L$477
+01BC    9B 02 00 00                                     DD	L$478
+01C0    9D 02 00 00                                     DD	L$479
+01C4    9F 02 00 00                                     DD	L$480
+01C8    A1 02 00 00                                     DD	L$481
+01CC    A3 02 00 00                                     DD	L$482
+01D0    A5 02 00 00                                     DD	L$483
+01D4    A7 02 00 00                                     DD	L$484
+01D8    A9 02 00 00                                     DD	L$485
+01DC    AB 02 00 00                                     DD	L$486
+01E0    AD 02 00 00                                     DD	L$487
+01E4    AF 02 00 00                                     DD	L$488
+01E8    B1 02 00 00                                     DD	L$489
+01EC    B3 02 00 00                                     DD	L$490
+01F0    B5 02 00 00                                     DD	L$491
+01F4    B7 02 00 00                                     DD	L$492
+01F8    B9 02 00 00                                     DD	L$493
+01FC    BB 02 00 00                                     DD	L$494
+0200    BD 02 00 00                                     DD	L$495
+0204    BF 02 00 00                                     DD	L$496
+0208    C1 02 00 00                                     DD	L$497
+020C    C3 02 00 00                                     DD	L$498
+0210    C5 02 00 00                                     DD	L$499
+0214    C7 02 00 00                                     DD	L$500
+0218    C9 02 00 00                                     DD	L$501
+021C    CB 02 00 00                                     DD	L$502
+0220    CD 02 00 00                                     DD	L$503
+0224    CF 02 00 00                                     DD	L$504
+0228    D1 02 00 00                                     DD	L$505
+022C    D3 02 00 00                                     DD	L$506
+0230    D5 02 00 00                                     DD	L$507
+0234    D7 02 00 00                                     DD	L$508
+0238    D9 02 00 00                                     DD	L$509
+023C    DB 02 00 00                                     DD	L$510
+0240    DD 02 00 00                                     DD	L$511
+0244    DF 02 00 00                                     DD	L$512
+0248    E1 02 00 00                                     DD	L$513
+024C    E3 02 00 00                                     DD	L$514
+0250    E5 02 00 00                                     DD	L$515
+0254    E7 02 00 00                                     DD	L$516
+0258    E9 02 00 00                                     DD	L$517
+025C    EB 02 00 00                                     DD	L$518
+0260    ED 02 00 00                                     DD	L$519
+0264    EF 02 00 00                                     DD	L$520
+0268    F1 02 00 00                                     DD	L$521
+026C    F3 02 00 00                                     DD	L$522
+0270    F5 02 00 00                                     DD	L$523
+0274    F7 02 00 00                                     DD	L$524
+0278    F9 02 00 00                                     DD	L$525
+027C    FB 02 00 00                                     DD	L$526
+0280    FD 02 00 00                                     DD	L$527
+0284    FF 02 00 00                                     DD	L$528
+0288    01 03 00 00                                     DD	L$529
+028C    03 03 00 00                                     DD	L$530
+0290    05 03 00 00                                     DD	L$531
+0294    07 03 00 00                                     DD	L$532
+0298    09 03 00 00                                     DD	L$533
+029C    0B 03 00 00                                     DD	L$534
+02A0    0D 03 00 00                                     DD	L$535
+02A4    0F 03 00 00                                     DD	L$536
+02A8    11 03 00 00                                     DD	L$537
+02AC    13 03 00 00                                     DD	L$538
+02B0    15 03 00 00                                     DD	L$539
+02B4    17 03 00 00                                     DD	L$540
+02B8    19 03 00 00                                     DD	L$541
+02BC    1B 03 00 00                                     DD	L$542
+02C0    1D 03 00 00                                     DD	L$543
+02C4    1F 03 00 00                                     DD	L$544
+02C8    21 03 00 00                                     DD	L$545
+02CC    23 03 00 00                                     DD	L$546
+02D0    25 03 00 00                                     DD	L$547
+02D4    27 03 00 00                                     DD	L$548
+02D8    29 03 00 00                                     DD	L$549
+02DC    2B 03 00 00                                     DD	L$550
+02E0    2D 03 00 00                                     DD	L$551
+02E4    2F 03 00 00                                     DD	L$552
+02E8    31 03 00 00                                     DD	L$553
+02EC    33 03 00 00                                     DD	L$554
+02F0    35 03 00 00                                     DD	L$555
+02F4    37 03 00 00                                     DD	L$556
+02F8    39 03 00 00                                     DD	L$557
+02FC    3B 03 00 00                                     DD	L$558
 0300                          TextEncodingPage far UTF8_LatinExtendedA:
-0300    62 03 00 00                                     DD	L$554
-0304    64 03 00 00                                     DD	L$555
-0308    66 03 00 00                                     DD	L$556
-030C    68 03 00 00                                     DD	L$557
-0310    6A 03 00 00                                     DD	L$558
-0314    6C 03 00 00                                     DD	L$559
-0318    6E 03 00 00                                     DD	L$560
-031C    70 03 00 00                                     DD	L$561
-0320    72 03 00 00                                     DD	L$562
-0324    74 03 00 00                                     DD	L$563
-0328    76 03 00 00                                     DD	L$564
-032C    78 03 00 00                                     DD	L$565
-0330    7A 03 00 00                                     DD	L$566
-0334    7C 03 00 00                                     DD	L$567
-0338    7E 03 00 00                                     DD	L$568
-033C    80 03 00 00                                     DD	L$569
-0340    82 03 00 00                                     DD	L$570
-0344    84 03 00 00                                     DD	L$571
-0348    86 03 00 00                                     DD	L$572
-034C    88 03 00 00                                     DD	L$573
-0350    8A 03 00 00                                     DD	L$574
-0354    8C 03 00 00                                     DD	L$575
-0358    8E 03 00 00                                     DD	L$576
-035C    90 03 00 00                                     DD	L$577
-0360    92 03 00 00                                     DD	L$578
-0364    94 03 00 00                                     DD	L$579
-0368    96 03 00 00                                     DD	L$580
-036C    98 03 00 00                                     DD	L$581
-0370    9A 03 00 00                                     DD	L$582
-0374    9C 03 00 00                                     DD	L$583
-0378    9E 03 00 00                                     DD	L$584
-037C    A0 03 00 00                                     DD	L$585
-0380    A2 03 00 00                                     DD	L$586
-0384    A4 03 00 00                                     DD	L$587
-0388    A6 03 00 00                                     DD	L$588
-038C    A8 03 00 00                                     DD	L$589
-0390    AA 03 00 00                                     DD	L$590
-0394    AC 03 00 00                                     DD	L$591
-0398    AE 03 00 00                                     DD	L$592
-039C    B0 03 00 00                                     DD	L$593
-03A0    B2 03 00 00                                     DD	L$594
-03A4    B4 03 00 00                                     DD	L$595
-03A8    B6 03 00 00                                     DD	L$596
-03AC    B8 03 00 00                                     DD	L$597
-03B0    BA 03 00 00                                     DD	L$598
-03B4    BC 03 00 00                                     DD	L$599
-03B8    BE 03 00 00                                     DD	L$600
-03BC    C0 03 00 00                                     DD	L$601
-03C0    C2 03 00 00                                     DD	L$602
-03C4    C4 03 00 00                                     DD	L$603
-03C8    C6 03 00 00                                     DD	L$604
-03CC    C9 03 00 00                                     DD	L$605
-03D0    CC 03 00 00                                     DD	L$606
-03D4    CE 03 00 00                                     DD	L$607
-03D8    D0 03 00 00                                     DD	L$608
-03DC    D2 03 00 00                                     DD	L$609
-03E0    D4 03 00 00                                     DD	L$610
-03E4    D6 03 00 00                                     DD	L$611
-03E8    D8 03 00 00                                     DD	L$612
-03EC    DA 03 00 00                                     DD	L$613
-03F0    DC 03 00 00                                     DD	L$614
-03F4    DE 03 00 00                                     DD	L$615
-03F8    E0 03 00 00                                     DD	L$616
-03FC    E2 03 00 00                                     DD	L$617
-0400    E4 03 00 00                                     DD	L$618
-0404    E6 03 00 00                                     DD	L$619
-0408    E8 03 00 00                                     DD	L$620
-040C    EA 03 00 00                                     DD	L$621
-0410    EC 03 00 00                                     DD	L$622
-0414    EE 03 00 00                                     DD	L$623
-0418    F0 03 00 00                                     DD	L$624
-041C    F2 03 00 00                                     DD	L$625
-0420    F4 03 00 00                                     DD	L$626
-0424    F6 03 00 00                                     DD	L$627
-0428    F9 03 00 00                                     DD	L$628
-042C    FB 03 00 00                                     DD	L$629
-0430    FD 03 00 00                                     DD	L$630
-0434    FF 03 00 00                                     DD	L$631
-0438    01 04 00 00                                     DD	L$632
-043C    03 04 00 00                                     DD	L$633
-0440    05 04 00 00                                     DD	L$634
-0444    07 04 00 00                                     DD	L$635
-0448    09 04 00 00                                     DD	L$636
-044C    0C 04 00 00                                     DD	L$637
-0450    0F 04 00 00                                     DD	L$638
-0454    11 04 00 00                                     DD	L$639
-0458    13 04 00 00                                     DD	L$640
-045C    15 04 00 00                                     DD	L$641
-0460    17 04 00 00                                     DD	L$642
-0464    19 04 00 00                                     DD	L$643
-0468    1B 04 00 00                                     DD	L$644
-046C    1D 04 00 00                                     DD	L$645
-0470    1F 04 00 00                                     DD	L$646
-0474    21 04 00 00                                     DD	L$647
-0478    23 04 00 00                                     DD	L$648
-047C    25 04 00 00                                     DD	L$649
-0480    27 04 00 00                                     DD	L$650
-0484    29 04 00 00                                     DD	L$651
-0488    2B 04 00 00                                     DD	L$652
-048C    2D 04 00 00                                     DD	L$653
-0490    2F 04 00 00                                     DD	L$654
-0494    31 04 00 00                                     DD	L$655
-0498    33 04 00 00                                     DD	L$656
-049C    35 04 00 00                                     DD	L$657
-04A0    37 04 00 00                                     DD	L$658
-04A4    39 04 00 00                                     DD	L$659
-04A8    3B 04 00 00                                     DD	L$660
-04AC    3D 04 00 00                                     DD	L$661
-04B0    3F 04 00 00                                     DD	L$662
-04B4    41 04 00 00                                     DD	L$663
-04B8    43 04 00 00                                     DD	L$664
-04BC    45 04 00 00                                     DD	L$665
-04C0    47 04 00 00                                     DD	L$666
-04C4    49 04 00 00                                     DD	L$667
-04C8    4B 04 00 00                                     DD	L$668
-04CC    4D 04 00 00                                     DD	L$669
-04D0    4F 04 00 00                                     DD	L$670
-04D4    51 04 00 00                                     DD	L$671
-04D8    53 04 00 00                                     DD	L$672
-04DC    55 04 00 00                                     DD	L$673
-04E0    57 04 00 00                                     DD	L$674
-04E4    59 04 00 00                                     DD	L$675
-04E8    5B 04 00 00                                     DD	L$676
-04EC    5D 04 00 00                                     DD	L$677
-04F0    5F 04 00 00                                     DD	L$678
-04F4    61 04 00 00                                     DD	L$679
-04F8    63 04 00 00                                     DD	L$680
-04FC    65 04 00 00                                     DD	L$681
+0300    3D 03 00 00                                     DD	L$559
+0304    3F 03 00 00                                     DD	L$560
+0308    41 03 00 00                                     DD	L$561
+030C    43 03 00 00                                     DD	L$562
+0310    45 03 00 00                                     DD	L$563
+0314    47 03 00 00                                     DD	L$564
+0318    49 03 00 00                                     DD	L$565
+031C    4B 03 00 00                                     DD	L$566
+0320    4D 03 00 00                                     DD	L$567
+0324    4F 03 00 00                                     DD	L$568
+0328    51 03 00 00                                     DD	L$569
+032C    53 03 00 00                                     DD	L$570
+0330    55 03 00 00                                     DD	L$571
+0334    57 03 00 00                                     DD	L$572
+0338    59 03 00 00                                     DD	L$573
+033C    5B 03 00 00                                     DD	L$574
+0340    5D 03 00 00                                     DD	L$575
+0344    5F 03 00 00                                     DD	L$576
+0348    61 03 00 00                                     DD	L$577
+034C    63 03 00 00                                     DD	L$578
+0350    65 03 00 00                                     DD	L$579
+0354    67 03 00 00                                     DD	L$580
+0358    69 03 00 00                                     DD	L$581
+035C    6B 03 00 00                                     DD	L$582
+0360    6D 03 00 00                                     DD	L$583
+0364    6F 03 00 00                                     DD	L$584
+0368    71 03 00 00                                     DD	L$585
+036C    73 03 00 00                                     DD	L$586
+0370    75 03 00 00                                     DD	L$587
+0374    77 03 00 00                                     DD	L$588
+0378    79 03 00 00                                     DD	L$589
+037C    7B 03 00 00                                     DD	L$590
+0380    7D 03 00 00                                     DD	L$591
+0384    7F 03 00 00                                     DD	L$592
+0388    81 03 00 00                                     DD	L$593
+038C    83 03 00 00                                     DD	L$594
+0390    85 03 00 00                                     DD	L$595
+0394    87 03 00 00                                     DD	L$596
+0398    89 03 00 00                                     DD	L$597
+039C    8B 03 00 00                                     DD	L$598
+03A0    8D 03 00 00                                     DD	L$599
+03A4    8F 03 00 00                                     DD	L$600
+03A8    91 03 00 00                                     DD	L$601
+03AC    93 03 00 00                                     DD	L$602
+03B0    95 03 00 00                                     DD	L$603
+03B4    97 03 00 00                                     DD	L$604
+03B8    99 03 00 00                                     DD	L$605
+03BC    9B 03 00 00                                     DD	L$606
+03C0    9D 03 00 00                                     DD	L$607
+03C4    9F 03 00 00                                     DD	L$608
+03C8    A1 03 00 00                                     DD	L$609
+03CC    A4 03 00 00                                     DD	L$610
+03D0    A7 03 00 00                                     DD	L$611
+03D4    A9 03 00 00                                     DD	L$612
+03D8    AB 03 00 00                                     DD	L$613
+03DC    AD 03 00 00                                     DD	L$614
+03E0    AF 03 00 00                                     DD	L$615
+03E4    B1 03 00 00                                     DD	L$616
+03E8    B3 03 00 00                                     DD	L$617
+03EC    B5 03 00 00                                     DD	L$618
+03F0    B7 03 00 00                                     DD	L$619
+03F4    B9 03 00 00                                     DD	L$620
+03F8    BB 03 00 00                                     DD	L$621
+03FC    BD 03 00 00                                     DD	L$622
+0400    BF 03 00 00                                     DD	L$623
+0404    C1 03 00 00                                     DD	L$624
+0408    C3 03 00 00                                     DD	L$625
+040C    C5 03 00 00                                     DD	L$626
+0410    C7 03 00 00                                     DD	L$627
+0414    C9 03 00 00                                     DD	L$628
+0418    CB 03 00 00                                     DD	L$629
+041C    CD 03 00 00                                     DD	L$630
+0420    CF 03 00 00                                     DD	L$631
+0424    D1 03 00 00                                     DD	L$632
+0428    D4 03 00 00                                     DD	L$633
+042C    D6 03 00 00                                     DD	L$634
+0430    D8 03 00 00                                     DD	L$635
+0434    DA 03 00 00                                     DD	L$636
+0438    DC 03 00 00                                     DD	L$637
+043C    DE 03 00 00                                     DD	L$638
+0440    E0 03 00 00                                     DD	L$639
+0444    E2 03 00 00                                     DD	L$640
+0448    E4 03 00 00                                     DD	L$641
+044C    E7 03 00 00                                     DD	L$642
+0450    EA 03 00 00                                     DD	L$643
+0454    EC 03 00 00                                     DD	L$644
+0458    EE 03 00 00                                     DD	L$645
+045C    F0 03 00 00                                     DD	L$646
+0460    F2 03 00 00                                     DD	L$647
+0464    F4 03 00 00                                     DD	L$648
+0468    F6 03 00 00                                     DD	L$649
+046C    F8 03 00 00                                     DD	L$650
+0470    FA 03 00 00                                     DD	L$651
+0474    FC 03 00 00                                     DD	L$652
+0478    FE 03 00 00                                     DD	L$653
+047C    00 04 00 00                                     DD	L$654
+0480    02 04 00 00                                     DD	L$655
+0484    04 04 00 00                                     DD	L$656
+0488    06 04 00 00                                     DD	L$657
+048C    08 04 00 00                                     DD	L$658
+0490    0A 04 00 00                                     DD	L$659
+0494    0C 04 00 00                                     DD	L$660
+0498    0E 04 00 00                                     DD	L$661
+049C    10 04 00 00                                     DD	L$662
+04A0    12 04 00 00                                     DD	L$663
+04A4    14 04 00 00                                     DD	L$664
+04A8    16 04 00 00                                     DD	L$665
+04AC    18 04 00 00                                     DD	L$666
+04B0    1A 04 00 00                                     DD	L$667
+04B4    1C 04 00 00                                     DD	L$668
+04B8    1E 04 00 00                                     DD	L$669
+04BC    20 04 00 00                                     DD	L$670
+04C0    22 04 00 00                                     DD	L$671
+04C4    24 04 00 00                                     DD	L$672
+04C8    26 04 00 00                                     DD	L$673
+04CC    28 04 00 00                                     DD	L$674
+04D0    2A 04 00 00                                     DD	L$675
+04D4    2C 04 00 00                                     DD	L$676
+04D8    2E 04 00 00                                     DD	L$677
+04DC    30 04 00 00                                     DD	L$678
+04E0    32 04 00 00                                     DD	L$679
+04E4    34 04 00 00                                     DD	L$680
+04E8    36 04 00 00                                     DD	L$681
+04EC    38 04 00 00                                     DD	L$682
+04F0    3A 04 00 00                                     DD	L$683
+04F4    3C 04 00 00                                     DD	L$684
+04F8    3E 04 00 00                                     DD	L$685
+04FC    40 04 00 00                                     DD	L$686
 0500                          TextEncodingPage far ISO_8859_2_Encoding:
-0500    67 04 00 00                                     DD	L$682
-0504    69 04 00 00                                     DD	L$683
-0508    6A 04 00 00                                     DD	L$684
-050C    6C 04 00 00                                     DD	L$685
-0510    6D 04 00 00                                     DD	L$686
-0514    70 04 00 00                                     DD	L$687
-0518    74 04 00 00                                     DD	L$688
-051C    76 04 00 00                                     DD	L$689
-0520    78 04 00 00                                     DD	L$690
-0524    79 04 00 00                                     DD	L$691
-0528    7B 04 00 00                                     DD	L$692
-052C    7D 04 00 00                                     DD	L$693
-0530    7F 04 00 00                                     DD	L$694
-0534    81 04 00 00                                     DD	L$695
-0538    83 04 00 00                                     DD	L$696
-053C    85 04 00 00                                     DD	L$697
-0540    87 04 00 00                                     DD	L$698
-0544    88 04 00 00                                     DD	L$699
-0548    8A 04 00 00                                     DD	L$700
-054C    8C 04 00 00                                     DD	L$701
-0550    8E 04 00 00                                     DD	L$702
-0554    90 04 00 00                                     DD	L$703
-0558    92 04 00 00                                     DD	L$704
-055C    94 04 00 00                                     DD	L$705
-0560    96 04 00 00                                     DD	L$706
-0564    97 04 00 00                                     DD	L$707
-0568    9A 04 00 00                                     DD	L$708
-056C    9C 04 00 00                                     DD	L$709
-0570    9E 04 00 00                                     DD	L$710
-0574    A0 04 00 00                                     DD	L$711
-0578    A2 04 00 00                                     DD	L$712
-057C    A4 04 00 00                                     DD	L$713
-0580    A6 04 00 00                                     DD	L$714
-0584    A8 04 00 00                                     DD	L$715
-0588    AA 04 00 00                                     DD	L$716
-058C    AC 04 00 00                                     DD	L$717
-0590    AE 04 00 00                                     DD	L$718
-0594    B0 04 00 00                                     DD	L$719
-0598    B2 04 00 00                                     DD	L$720
-059C    B4 04 00 00                                     DD	L$721
-05A0    B6 04 00 00                                     DD	L$722
-05A4    B8 04 00 00                                     DD	L$723
-05A8    BA 04 00 00                                     DD	L$724
-05AC    BC 04 00 00                                     DD	L$725
-05B0    BE 04 00 00                                     DD	L$726
-05B4    C0 04 00 00                                     DD	L$727
-05B8    C2 04 00 00                                     DD	L$728
-05BC    C4 04 00 00                                     DD	L$729
-05C0    C6 04 00 00                                     DD	L$730
-05C4    C8 04 00 00                                     DD	L$731
-05C8    CA 04 00 00                                     DD	L$732
-05CC    CC 04 00 00                                     DD	L$733
-05D0    CE 04 00 00                                     DD	L$734
-05D4    D0 04 00 00                                     DD	L$735
-05D8    D2 04 00 00                                     DD	L$736
-05DC    D4 04 00 00                                     DD	L$737
-05E0    D6 04 00 00                                     DD	L$738
-05E4    D8 04 00 00                                     DD	L$739
-05E8    DA 04 00 00                                     DD	L$740
-05EC    DC 04 00 00                                     DD	L$741
-05F0    DE 04 00 00                                     DD	L$742
-05F4    E0 04 00 00                                     DD	L$743
-05F8    E2 04 00 00                                     DD	L$744
-05FC    E4 04 00 00                                     DD	L$745
-0600    E6 04 00 00                                     DD	L$746
-0604    E8 04 00 00                                     DD	L$747
-0608    EA 04 00 00                                     DD	L$748
-060C    EC 04 00 00                                     DD	L$749
-0610    EE 04 00 00                                     DD	L$750
-0614    F0 04 00 00                                     DD	L$751
-0618    F2 04 00 00                                     DD	L$752
-061C    F4 04 00 00                                     DD	L$753
-0620    F6 04 00 00                                     DD	L$754
-0624    F8 04 00 00                                     DD	L$755
-0628    FA 04 00 00                                     DD	L$756
-062C    FC 04 00 00                                     DD	L$757
-0630    FE 04 00 00                                     DD	L$758
-0634    00 05 00 00                                     DD	L$759
-0638    02 05 00 00                                     DD	L$760
-063C    04 05 00 00                                     DD	L$761
-0640    06 05 00 00                                     DD	L$762
-0644    08 05 00 00                                     DD	L$763
-0648    0A 05 00 00                                     DD	L$764
-064C    0C 05 00 00                                     DD	L$765
-0650    0E 05 00 00                                     DD	L$766
-0654    10 05 00 00                                     DD	L$767
-0658    12 05 00 00                                     DD	L$768
-065C    14 05 00 00                                     DD	L$769
-0660    16 05 00 00                                     DD	L$770
-0664    18 05 00 00                                     DD	L$771
-0668    1A 05 00 00                                     DD	L$772
-066C    1C 05 00 00                                     DD	L$773
-0670    1E 05 00 00                                     DD	L$774
-0674    20 05 00 00                                     DD	L$775
-0678    22 05 00 00                                     DD	L$776
-067C    24 05 00 00                                     DD	L$777
-0680    26 05 00 00                                     DD	L$778
-0684    28 05 00 00                                     DD	L$779
-0688    2A 05 00 00                                     DD	L$780
-068C    2C 05 00 00                                     DD	L$781
-0690    2E 05 00 00                                     DD	L$782
-0694    30 05 00 00                                     DD	L$783
-0698    32 05 00 00                                     DD	L$784
-069C    34 05 00 00                                     DD	L$785
-06A0    36 05 00 00                                     DD	L$786
-06A4    38 05 00 00                                     DD	L$787
-06A8    3A 05 00 00                                     DD	L$788
-06AC    3C 05 00 00                                     DD	L$789
-06B0    3E 05 00 00                                     DD	L$790
-06B4    40 05 00 00                                     DD	L$791
-06B8    42 05 00 00                                     DD	L$792
-06BC    44 05 00 00                                     DD	L$793
-06C0    46 05 00 00                                     DD	L$794
-06C4    48 05 00 00                                     DD	L$795
-06C8    4A 05 00 00                                     DD	L$796
-06CC    4C 05 00 00                                     DD	L$797
-06D0    4E 05 00 00                                     DD	L$798
-06D4    50 05 00 00                                     DD	L$799
-06D8    52 05 00 00                                     DD	L$800
-06DC    54 05 00 00                                     DD	L$801
-06E0    56 05 00 00                                     DD	L$802
-06E4    58 05 00 00                                     DD	L$803
-06E8    5A 05 00 00                                     DD	L$804
-06EC    5C 05 00 00                                     DD	L$805
-06F0    5E 05 00 00                                     DD	L$806
-06F4    60 05 00 00                                     DD	L$807
-06F8    62 05 00 00                                     DD	L$808
-06FC    64 05 00 00                                     DD	L$809
+0500    42 04 00 00                                     DD	L$687
+0504    44 04 00 00                                     DD	L$688
+0508    45 04 00 00                                     DD	L$689
+050C    47 04 00 00                                     DD	L$690
+0510    48 04 00 00                                     DD	L$691
+0514    4B 04 00 00                                     DD	L$692
+0518    4F 04 00 00                                     DD	L$693
+051C    51 04 00 00                                     DD	L$694
+0520    53 04 00 00                                     DD	L$695
+0524    54 04 00 00                                     DD	L$696
+0528    56 04 00 00                                     DD	L$697
+052C    58 04 00 00                                     DD	L$698
+0530    5A 04 00 00                                     DD	L$699
+0534    5C 04 00 00                                     DD	L$700
+0538    5E 04 00 00                                     DD	L$701
+053C    60 04 00 00                                     DD	L$702
+0540    62 04 00 00                                     DD	L$703
+0544    63 04 00 00                                     DD	L$704
+0548    65 04 00 00                                     DD	L$705
+054C    67 04 00 00                                     DD	L$706
+0550    69 04 00 00                                     DD	L$707
+0554    6B 04 00 00                                     DD	L$708
+0558    6D 04 00 00                                     DD	L$709
+055C    6F 04 00 00                                     DD	L$710
+0560    71 04 00 00                                     DD	L$711
+0564    72 04 00 00                                     DD	L$712
+0568    75 04 00 00                                     DD	L$713
+056C    77 04 00 00                                     DD	L$714
+0570    79 04 00 00                                     DD	L$715
+0574    7B 04 00 00                                     DD	L$716
+0578    7D 04 00 00                                     DD	L$717
+057C    7F 04 00 00                                     DD	L$718
+0580    81 04 00 00                                     DD	L$719
+0584    83 04 00 00                                     DD	L$720
+0588    85 04 00 00                                     DD	L$721
+058C    87 04 00 00                                     DD	L$722
+0590    89 04 00 00                                     DD	L$723
+0594    8B 04 00 00                                     DD	L$724
+0598    8D 04 00 00                                     DD	L$725
+059C    8F 04 00 00                                     DD	L$726
+05A0    91 04 00 00                                     DD	L$727
+05A4    93 04 00 00                                     DD	L$728
+05A8    95 04 00 00                                     DD	L$729
+05AC    97 04 00 00                                     DD	L$730
+05B0    99 04 00 00                                     DD	L$731
+05B4    9B 04 00 00                                     DD	L$732
+05B8    9D 04 00 00                                     DD	L$733
+05BC    9F 04 00 00                                     DD	L$734
+05C0    A1 04 00 00                                     DD	L$735
+05C4    A3 04 00 00                                     DD	L$736
+05C8    A5 04 00 00                                     DD	L$737
+05CC    A7 04 00 00                                     DD	L$738
+05D0    A9 04 00 00                                     DD	L$739
+05D4    AB 04 00 00                                     DD	L$740
+05D8    AD 04 00 00                                     DD	L$741
+05DC    AF 04 00 00                                     DD	L$742
+05E0    B1 04 00 00                                     DD	L$743
+05E4    B3 04 00 00                                     DD	L$744
+05E8    B5 04 00 00                                     DD	L$745
+05EC    B7 04 00 00                                     DD	L$746
+05F0    B9 04 00 00                                     DD	L$747
+05F4    BB 04 00 00                                     DD	L$748
+05F8    BD 04 00 00                                     DD	L$749
+05FC    BF 04 00 00                                     DD	L$750
+0600    C1 04 00 00                                     DD	L$751
+0604    C3 04 00 00                                     DD	L$752
+0608    C5 04 00 00                                     DD	L$753
+060C    C7 04 00 00                                     DD	L$754
+0610    C9 04 00 00                                     DD	L$755
+0614    CB 04 00 00                                     DD	L$756
+0618    CD 04 00 00                                     DD	L$757
+061C    CF 04 00 00                                     DD	L$758
+0620    D1 04 00 00                                     DD	L$759
+0624    D3 04 00 00                                     DD	L$760
+0628    D5 04 00 00                                     DD	L$761
+062C    D7 04 00 00                                     DD	L$762
+0630    D9 04 00 00                                     DD	L$763
+0634    DB 04 00 00                                     DD	L$764
+0638    DD 04 00 00                                     DD	L$765
+063C    DF 04 00 00                                     DD	L$766
+0640    E1 04 00 00                                     DD	L$767
+0644    E3 04 00 00                                     DD	L$768
+0648    E5 04 00 00                                     DD	L$769
+064C    E7 04 00 00                                     DD	L$770
+0650    E9 04 00 00                                     DD	L$771
+0654    EB 04 00 00                                     DD	L$772
+0658    ED 04 00 00                                     DD	L$773
+065C    EF 04 00 00                                     DD	L$774
+0660    F1 04 00 00                                     DD	L$775
+0664    F3 04 00 00                                     DD	L$776
+0668    F5 04 00 00                                     DD	L$777
+066C    F7 04 00 00                                     DD	L$778
+0670    F9 04 00 00                                     DD	L$779
+0674    FB 04 00 00                                     DD	L$780
+0678    FD 04 00 00                                     DD	L$781
+067C    FF 04 00 00                                     DD	L$782
+0680    01 05 00 00                                     DD	L$783
+0684    03 05 00 00                                     DD	L$784
+0688    05 05 00 00                                     DD	L$785
+068C    07 05 00 00                                     DD	L$786
+0690    09 05 00 00                                     DD	L$787
+0694    0B 05 00 00                                     DD	L$788
+0698    0D 05 00 00                                     DD	L$789
+069C    0F 05 00 00                                     DD	L$790
+06A0    11 05 00 00                                     DD	L$791
+06A4    13 05 00 00                                     DD	L$792
+06A8    15 05 00 00                                     DD	L$793
+06AC    17 05 00 00                                     DD	L$794
+06B0    19 05 00 00                                     DD	L$795
+06B4    1B 05 00 00                                     DD	L$796
+06B8    1D 05 00 00                                     DD	L$797
+06BC    1F 05 00 00                                     DD	L$798
+06C0    21 05 00 00                                     DD	L$799
+06C4    23 05 00 00                                     DD	L$800
+06C8    25 05 00 00                                     DD	L$801
+06CC    27 05 00 00                                     DD	L$802
+06D0    29 05 00 00                                     DD	L$803
+06D4    2B 05 00 00                                     DD	L$804
+06D8    2D 05 00 00                                     DD	L$805
+06DC    2F 05 00 00                                     DD	L$806
+06E0    31 05 00 00                                     DD	L$807
+06E4    33 05 00 00                                     DD	L$808
+06E8    35 05 00 00                                     DD	L$809
+06EC    37 05 00 00                                     DD	L$810
+06F0    39 05 00 00                                     DD	L$811
+06F4    3B 05 00 00                                     DD	L$812
+06F8    3D 05 00 00                                     DD	L$813
+06FC    3F 05 00 00                                     DD	L$814
 0700                          TextEncodingPage far ISO_8859_1_Encoding:
-0700    66 05 00 00                                     DD	L$810
-0704    68 05 00 00                                     DD	L$811
-0708    69 05 00 00                                     DD	L$812
-070C    6B 05 00 00                                     DD	L$813
-0710    6D 05 00 00                                     DD	L$814
-0714    70 05 00 00                                     DD	L$815
-0718    74 05 00 00                                     DD	L$816
-071C    76 05 00 00                                     DD	L$817
-0720    78 05 00 00                                     DD	L$818
-0724    7A 05 00 00                                     DD	L$819
-0728    7C 05 00 00                                     DD	L$820
-072C    7E 05 00 00                                     DD	L$821
-0730    80 05 00 00                                     DD	L$822
-0734    83 05 00 00                                     DD	L$823
-0738    84 05 00 00                                     DD	L$824
-073C    86 05 00 00                                     DD	L$825
-0740    87 05 00 00                                     DD	L$826
-0744    88 05 00 00                                     DD	L$827
-0748    8A 05 00 00                                     DD	L$828
-074C    8C 05 00 00                                     DD	L$829
-0750    8E 05 00 00                                     DD	L$830
-0754    90 05 00 00                                     DD	L$831
-0758    92 05 00 00                                     DD	L$832
-075C    94 05 00 00                                     DD	L$833
-0760    96 05 00 00                                     DD	L$834
-0764    98 05 00 00                                     DD	L$835
-0768    9B 05 00 00                                     DD	L$836
-076C    9D 05 00 00                                     DD	L$837
-0770    9F 05 00 00                                     DD	L$838
-0774    A2 05 00 00                                     DD	L$839
-0778    A3 05 00 00                                     DD	L$840
-077C    A5 05 00 00                                     DD	L$841
-0780    A7 05 00 00                                     DD	L$842
-0784    A9 05 00 00                                     DD	L$843
-0788    AB 05 00 00                                     DD	L$844
-078C    AD 05 00 00                                     DD	L$845
-0790    AF 05 00 00                                     DD	L$846
-0794    B1 05 00 00                                     DD	L$847
-0798    B3 05 00 00                                     DD	L$848
-079C    B5 05 00 00                                     DD	L$849
-07A0    B7 05 00 00                                     DD	L$850
-07A4    B9 05 00 00                                     DD	L$851
-07A8    BB 05 00 00                                     DD	L$852
-07AC    BD 05 00 00                                     DD	L$853
-07B0    BF 05 00 00                                     DD	L$854
-07B4    C1 05 00 00                                     DD	L$855
-07B8    C3 05 00 00                                     DD	L$856
-07BC    C5 05 00 00                                     DD	L$857
-07C0    C7 05 00 00                                     DD	L$858
-07C4    C9 05 00 00                                     DD	L$859
-07C8    CB 05 00 00                                     DD	L$860
-07CC    CD 05 00 00                                     DD	L$861
-07D0    CF 05 00 00                                     DD	L$862
-07D4    D1 05 00 00                                     DD	L$863
-07D8    D3 05 00 00                                     DD	L$864
-07DC    D5 05 00 00                                     DD	L$865
-07E0    D7 05 00 00                                     DD	L$866
-07E4    D9 05 00 00                                     DD	L$867
-07E8    DB 05 00 00                                     DD	L$868
-07EC    DD 05 00 00                                     DD	L$869
-07F0    DF 05 00 00                                     DD	L$870
-07F4    E1 05 00 00                                     DD	L$871
-07F8    E3 05 00 00                                     DD	L$872
-07FC    E5 05 00 00                                     DD	L$873
-0800    E7 05 00 00                                     DD	L$874
-0804    E9 05 00 00                                     DD	L$875
-0808    EB 05 00 00                                     DD	L$876
-080C    ED 05 00 00                                     DD	L$877
-0810    EF 05 00 00                                     DD	L$878
-0814    F1 05 00 00                                     DD	L$879
-0818    F3 05 00 00                                     DD	L$880
-081C    F5 05 00 00                                     DD	L$881
-0820    F7 05 00 00                                     DD	L$882
-0824    F9 05 00 00                                     DD	L$883
-0828    FB 05 00 00                                     DD	L$884
-082C    FD 05 00 00                                     DD	L$885
-0830    FF 05 00 00                                     DD	L$886
-0834    01 06 00 00                                     DD	L$887
-0838    03 06 00 00                                     DD	L$888
-083C    05 06 00 00                                     DD	L$889
-0840    07 06 00 00                                     DD	L$890
-0844    09 06 00 00                                     DD	L$891
-0848    0B 06 00 00                                     DD	L$892
-084C    0D 06 00 00                                     DD	L$893
-0850    0F 06 00 00                                     DD	L$894
-0854    11 06 00 00                                     DD	L$895
-0858    13 06 00 00                                     DD	L$896
-085C    15 06 00 00                                     DD	L$897
-0860    17 06 00 00                                     DD	L$898
-0864    19 06 00 00                                     DD	L$899
-0868    1B 06 00 00                                     DD	L$900
-086C    1D 06 00 00                                     DD	L$901
-0870    1F 06 00 00                                     DD	L$902
-0874    21 06 00 00                                     DD	L$903
-0878    23 06 00 00                                     DD	L$904
-087C    25 06 00 00                                     DD	L$905
-0880    27 06 00 00                                     DD	L$906
-0884    29 06 00 00                                     DD	L$907
-0888    2B 06 00 00                                     DD	L$908
-088C    2D 06 00 00                                     DD	L$909
-0890    2F 06 00 00                                     DD	L$910
-0894    31 06 00 00                                     DD	L$911
-0898    33 06 00 00                                     DD	L$912
-089C    35 06 00 00                                     DD	L$913
-08A0    37 06 00 00                                     DD	L$914
-08A4    39 06 00 00                                     DD	L$915
-08A8    3B 06 00 00                                     DD	L$916
-08AC    3D 06 00 00                                     DD	L$917
-08B0    3F 06 00 00                                     DD	L$918
-08B4    41 06 00 00                                     DD	L$919
-08B8    43 06 00 00                                     DD	L$920
-08BC    45 06 00 00                                     DD	L$921
-08C0    47 06 00 00                                     DD	L$922
-08C4    49 06 00 00                                     DD	L$923
-08C8    4B 06 00 00                                     DD	L$924
-08CC    4D 06 00 00                                     DD	L$925
-08D0    4F 06 00 00                                     DD	L$926
-08D4    51 06 00 00                                     DD	L$927
-08D8    53 06 00 00                                     DD	L$928
-08DC    55 06 00 00                                     DD	L$929
-08E0    57 06 00 00                                     DD	L$930
-08E4    59 06 00 00                                     DD	L$931
-08E8    5B 06 00 00                                     DD	L$932
-08EC    5D 06 00 00                                     DD	L$933
-08F0    5F 06 00 00                                     DD	L$934
-08F4    61 06 00 00                                     DD	L$935
-08F8    63 06 00 00                                     DD	L$936
-08FC    65 06 00 00                                     DD	L$937
+0700    41 05 00 00                                     DD	L$815
+0704    43 05 00 00                                     DD	L$816
+0708    44 05 00 00                                     DD	L$817
+070C    46 05 00 00                                     DD	L$818
+0710    48 05 00 00                                     DD	L$819
+0714    4B 05 00 00                                     DD	L$820
+0718    4F 05 00 00                                     DD	L$821
+071C    51 05 00 00                                     DD	L$822
+0720    53 05 00 00                                     DD	L$823
+0724    55 05 00 00                                     DD	L$824
+0728    57 05 00 00                                     DD	L$825
+072C    59 05 00 00                                     DD	L$826
+0730    5B 05 00 00                                     DD	L$827
+0734    5E 05 00 00                                     DD	L$828
+0738    5F 05 00 00                                     DD	L$829
+073C    61 05 00 00                                     DD	L$830
+0740    62 05 00 00                                     DD	L$831
+0744    63 05 00 00                                     DD	L$832
+0748    65 05 00 00                                     DD	L$833
+074C    67 05 00 00                                     DD	L$834
+0750    69 05 00 00                                     DD	L$835
+0754    6B 05 00 00                                     DD	L$836
+0758    6D 05 00 00                                     DD	L$837
+075C    6F 05 00 00                                     DD	L$838
+0760    71 05 00 00                                     DD	L$839
+0764    73 05 00 00                                     DD	L$840
+0768    76 05 00 00                                     DD	L$841
+076C    78 05 00 00                                     DD	L$842
+0770    7A 05 00 00                                     DD	L$843
+0774    7D 05 00 00                                     DD	L$844
+0778    7E 05 00 00                                     DD	L$845
+077C    80 05 00 00                                     DD	L$846
+0780    82 05 00 00                                     DD	L$847
+0784    84 05 00 00                                     DD	L$848
+0788    86 05 00 00                                     DD	L$849
+078C    88 05 00 00                                     DD	L$850
+0790    8A 05 00 00                                     DD	L$851
+0794    8C 05 00 00                                     DD	L$852
+0798    8E 05 00 00                                     DD	L$853
+079C    90 05 00 00                                     DD	L$854
+07A0    92 05 00 00                                     DD	L$855
+07A4    94 05 00 00                                     DD	L$856
+07A8    96 05 00 00                                     DD	L$857
+07AC    98 05 00 00                                     DD	L$858
+07B0    9A 05 00 00                                     DD	L$859
+07B4    9C 05 00 00                                     DD	L$860
+07B8    9E 05 00 00                                     DD	L$861
+07BC    A0 05 00 00                                     DD	L$862
+07C0    A2 05 00 00                                     DD	L$863
+07C4    A4 05 00 00                                     DD	L$864
+07C8    A6 05 00 00                                     DD	L$865
+07CC    A8 05 00 00                                     DD	L$866
+07D0    AA 05 00 00                                     DD	L$867
+07D4    AC 05 00 00                                     DD	L$868
+07D8    AE 05 00 00                                     DD	L$869
+07DC    B0 05 00 00                                     DD	L$870
+07E0    B2 05 00 00                                     DD	L$871
+07E4    B4 05 00 00                                     DD	L$872
+07E8    B6 05 00 00                                     DD	L$873
+07EC    B8 05 00 00                                     DD	L$874
+07F0    BA 05 00 00                                     DD	L$875
+07F4    BC 05 00 00                                     DD	L$876
+07F8    BE 05 00 00                                     DD	L$877
+07FC    C0 05 00 00                                     DD	L$878
+0800    C2 05 00 00                                     DD	L$879
+0804    C4 05 00 00                                     DD	L$880
+0808    C6 05 00 00                                     DD	L$881
+080C    C8 05 00 00                                     DD	L$882
+0810    CA 05 00 00                                     DD	L$883
+0814    CC 05 00 00                                     DD	L$884
+0818    CE 05 00 00                                     DD	L$885
+081C    D0 05 00 00                                     DD	L$886
+0820    D2 05 00 00                                     DD	L$887
+0824    D4 05 00 00                                     DD	L$888
+0828    D6 05 00 00                                     DD	L$889
+082C    D8 05 00 00                                     DD	L$890
+0830    DA 05 00 00                                     DD	L$891
+0834    DC 05 00 00                                     DD	L$892
+0838    DE 05 00 00                                     DD	L$893
+083C    E0 05 00 00                                     DD	L$894
+0840    E2 05 00 00                                     DD	L$895
+0844    E4 05 00 00                                     DD	L$896
+0848    E6 05 00 00                                     DD	L$897
+084C    E8 05 00 00                                     DD	L$898
+0850    EA 05 00 00                                     DD	L$899
+0854    EC 05 00 00                                     DD	L$900
+0858    EE 05 00 00                                     DD	L$901
+085C    F0 05 00 00                                     DD	L$902
+0860    F2 05 00 00                                     DD	L$903
+0864    F4 05 00 00                                     DD	L$904
+0868    F6 05 00 00                                     DD	L$905
+086C    F8 05 00 00                                     DD	L$906
+0870    FA 05 00 00                                     DD	L$907
+0874    FC 05 00 00                                     DD	L$908
+0878    FE 05 00 00                                     DD	L$909
+087C    00 06 00 00                                     DD	L$910
+0880    02 06 00 00                                     DD	L$911
+0884    04 06 00 00                                     DD	L$912
+0888    06 06 00 00                                     DD	L$913
+088C    08 06 00 00                                     DD	L$914
+0890    0A 06 00 00                                     DD	L$915
+0894    0C 06 00 00                                     DD	L$916
+0898    0E 06 00 00                                     DD	L$917
+089C    10 06 00 00                                     DD	L$918
+08A0    12 06 00 00                                     DD	L$919
+08A4    14 06 00 00                                     DD	L$920
+08A8    16 06 00 00                                     DD	L$921
+08AC    18 06 00 00                                     DD	L$922
+08B0    1A 06 00 00                                     DD	L$923
+08B4    1C 06 00 00                                     DD	L$924
+08B8    1E 06 00 00                                     DD	L$925
+08BC    20 06 00 00                                     DD	L$926
+08C0    22 06 00 00                                     DD	L$927
+08C4    24 06 00 00                                     DD	L$928
+08C8    26 06 00 00                                     DD	L$929
+08CC    28 06 00 00                                     DD	L$930
+08D0    2A 06 00 00                                     DD	L$931
+08D4    2C 06 00 00                                     DD	L$932
+08D8    2E 06 00 00                                     DD	L$933
+08DC    30 06 00 00                                     DD	L$934
+08E0    32 06 00 00                                     DD	L$935
+08E4    34 06 00 00                                     DD	L$936
+08E8    36 06 00 00                                     DD	L$937
+08EC    38 06 00 00                                     DD	L$938
+08F0    3A 06 00 00                                     DD	L$939
+08F4    3C 06 00 00                                     DD	L$940
+08F8    3E 06 00 00                                     DD	L$941
+08FC    40 06 00 00                                     DD	L$942
 0900                          char const far * far ampersandEscapeSequences[]:
-0900    67 06 00 00                                     DD	L$938
-0904    6C 06 00 00                                     DD	L$939
-0908    6E 06 00 00                                     DD	L$940
-090C    72 06 00 00                                     DD	L$941
-0910    74 06 00 00                                     DD	L$942
-0914    77 06 00 00                                     DD	L$943
-0918    79 06 00 00                                     DD	L$944
-091C    7C 06 00 00                                     DD	L$945
-0920    7E 06 00 00                                     DD	L$946
-0924    83 06 00 00                                     DD	L$947
-0928    85 06 00 00                                     DD	L$948
-092C    8B 06 00 00                                     DD	L$949
-0930    8E 06 00 00                                     DD	L$950
-0934    94 06 00 00                                     DD	L$951
-0938    97 06 00 00                                     DD	L$952
-093C    9C 06 00 00                                     DD	L$953
-0940    9E 06 00 00                                     DD	L$954
-0944    A4 06 00 00                                     DD	L$955
-0948    A6 06 00 00                                     DD	L$956
-094C    AB 06 00 00                                     DD	L$957
-0950    AD 06 00 00                                     DD	L$958
-0954    B3 06 00 00                                     DD	L$959
-0958    B5 06 00 00                                     DD	L$960
-095C    BC 06 00 00                                     DD	L$961
-0960    BE 06 00 00                                     DD	L$962
-0964    C2 06 00 00                                     DD	L$963
-0968    C4 06 00 00                                     DD	L$964
-096C    CB 06 00 00                                     DD	L$965
-0970    CD 06 00 00                                     DD	L$966
-0974    D2 06 00 00                                     DD	L$967
-0978    D4 06 00 00                                     DD	L$968
-097C    D8 06 00 00                                     DD	L$969
-0980    DA 06 00 00                                     DD	L$970
-0984    DF 06 00 00                                     DD	L$971
-0988    E1 06 00 00                                     DD	L$972
-098C    E6 06 00 00                                     DD	L$973
-0990    E8 06 00 00                                     DD	L$974
-0994    EE 06 00 00                                     DD	L$975
-0998    F0 06 00 00                                     DD	L$976
-099C    F4 06 00 00                                     DD	L$977
-09A0    F6 06 00 00                                     DD	L$978
-09A4    FA 06 00 00                                     DD	L$979
-09A8    FC 06 00 00                                     DD	L$980
-09AC    00 07 00 00                                     DD	L$981
-09B0    02 07 00 00                                     DD	L$982
-09B4    07 07 00 00                                     DD	L$983
-09B8    09 07 00 00                                     DD	L$984
-09BC    0D 07 00 00                                     DD	L$985
-09C0    0F 07 00 00                                     DD	L$986
-09C4    16 07 00 00                                     DD	L$987
-09C8    18 07 00 00                                     DD	L$988
-09CC    1D 07 00 00                                     DD	L$989
-09D0    1F 07 00 00                                     DD	L$990
-09D4    24 07 00 00                                     DD	L$991
-09D8    26 07 00 00                                     DD	L$992
-09DC    2C 07 00 00                                     DD	L$993
-09E0    2E 07 00 00                                     DD	L$994
-09E4    34 07 00 00                                     DD	L$995
-09E8    36 07 00 00                                     DD	L$996
-09EC    3B 07 00 00                                     DD	L$997
-09F0    3D 07 00 00                                     DD	L$998
-09F4    44 07 00 00                                     DD	L$999
-09F8    46 07 00 00                                     DD	L$1000
-09FC    4C 07 00 00                                     DD	L$1001
-0A00    4E 07 00 00                                     DD	L$1002
-0A04    53 07 00 00                                     DD	L$1003
-0A08    55 07 00 00                                     DD	L$1004
-0A0C    5A 07 00 00                                     DD	L$1005
-0A10    5C 07 00 00                                     DD	L$1006
-0A14    62 07 00 00                                     DD	L$1007
-0A18    64 07 00 00                                     DD	L$1008
-0A1C    6B 07 00 00                                     DD	L$1009
-0A20    6D 07 00 00                                     DD	L$1010
-0A24    74 07 00 00                                     DD	L$1011
-0A28    76 07 00 00                                     DD	L$1012
-0A2C    7D 07 00 00                                     DD	L$1013
-0A30    7F 07 00 00                                     DD	L$1014
-0A34    86 07 00 00                                     DD	L$1015
-0A38    88 07 00 00                                     DD	L$1016
-0A3C    8F 07 00 00                                     DD	L$1017
-0A40    91 07 00 00                                     DD	L$1018
-0A44    98 07 00 00                                     DD	L$1019
-0A48    9A 07 00 00                                     DD	L$1020
-0A4C    A0 07 00 00                                     DD	L$1021
-0A50    A2 07 00 00                                     DD	L$1022
-0A54    A9 07 00 00                                     DD	L$1023
-0A58    AB 07 00 00                                     DD	L$1024
-0A5C    B0 07 00 00                                     DD	L$1025
-0A60    B2 07 00 00                                     DD	L$1026
-0A64    B8 07 00 00                                     DD	L$1027
-0A68    BA 07 00 00                                     DD	L$1028
-0A6C    C0 07 00 00                                     DD	L$1029
-0A70    C2 07 00 00                                     DD	L$1030
-0A74    C9 07 00 00                                     DD	L$1031
-0A78    CB 07 00 00                                     DD	L$1032
-0A7C    D2 07 00 00                                     DD	L$1033
-0A80    D4 07 00 00                                     DD	L$1034
-0A84    DB 07 00 00                                     DD	L$1035
-0A88    DD 07 00 00                                     DD	L$1036
-0A8C    E3 07 00 00                                     DD	L$1037
-0A90    E5 07 00 00                                     DD	L$1038
-0A94    EA 07 00 00                                     DD	L$1039
-0A98    EC 07 00 00                                     DD	L$1040
-0A9C    F3 07 00 00                                     DD	L$1041
-0AA0    F5 07 00 00                                     DD	L$1042
-0AA4    FC 07 00 00                                     DD	L$1043
-0AA8    FE 07 00 00                                     DD	L$1044
-0AAC    04 08 00 00                                     DD	L$1045
-0AB0    06 08 00 00                                     DD	L$1046
-0AB4    0B 08 00 00                                     DD	L$1047
-0AB8    0D 08 00 00                                     DD	L$1048
-0ABC    11 08 00 00                                     DD	L$1049
-0AC0    13 08 00 00                                     DD	L$1050
-0AC4    1A 08 00 00                                     DD	L$1051
-0AC8    1C 08 00 00                                     DD	L$1052
-0ACC    23 08 00 00                                     DD	L$1053
-0AD0    25 08 00 00                                     DD	L$1054
-0AD4    2C 08 00 00                                     DD	L$1055
-0AD8    2E 08 00 00                                     DD	L$1056
-0ADC    34 08 00 00                                     DD	L$1057
-0AE0    36 08 00 00                                     DD	L$1058
-0AE4    3D 08 00 00                                     DD	L$1059
-0AE8    3F 08 00 00                                     DD	L$1060
-0AEC    44 08 00 00                                     DD	L$1061
-0AF0    46 08 00 00                                     DD	L$1062
-0AF4    4C 08 00 00                                     DD	L$1063
-0AF8    4E 08 00 00                                     DD	L$1064
-0AFC    55 08 00 00                                     DD	L$1065
-0B00    57 08 00 00                                     DD	L$1066
-0B04    5E 08 00 00                                     DD	L$1067
-0B08    60 08 00 00                                     DD	L$1068
-0B0C    67 08 00 00                                     DD	L$1069
-0B10    69 08 00 00                                     DD	L$1070
-0B14    6F 08 00 00                                     DD	L$1071
-0B18    71 08 00 00                                     DD	L$1072
-0B1C    76 08 00 00                                     DD	L$1073
-0B20    78 08 00 00                                     DD	L$1074
-0B24    7F 08 00 00                                     DD	L$1075
-0B28    81 08 00 00                                     DD	L$1076
-0B2C    87 08 00 00                                     DD	L$1077
-0B30    89 08 00 00                                     DD	L$1078
-0B34    8F 08 00 00                                     DD	L$1079
-0B38    91 08 00 00                                     DD	L$1080
-0B3C    98 08 00 00                                     DD	L$1081
-0B40    9A 08 00 00                                     DD	L$1082
-0B44    A1 08 00 00                                     DD	L$1083
-0B48    A3 08 00 00                                     DD	L$1084
-0B4C    A9 08 00 00                                     DD	L$1085
-0B50    AB 08 00 00                                     DD	L$1086
-0B54    B2 08 00 00                                     DD	L$1087
-0B58    B4 08 00 00                                     DD	L$1088
-0B5C    B9 08 00 00                                     DD	L$1089
-0B60    BB 08 00 00                                     DD	L$1090
-0B64    C1 08 00 00                                     DD	L$1091
-0B68    C3 08 00 00                                     DD	L$1092
-0B6C    C9 08 00 00                                     DD	L$1093
-0B70    CB 08 00 00                                     DD	L$1094
-0B74    D2 08 00 00                                     DD	L$1095
-0B78    D4 08 00 00                                     DD	L$1096
-0B7C    DB 08 00 00                                     DD	L$1097
-0B80    DD 08 00 00                                     DD	L$1098
-0B84    E4 08 00 00                                     DD	L$1099
-0B88    E6 08 00 00                                     DD	L$1100
-0B8C    EC 08 00 00                                     DD	L$1101
-0B90    EE 08 00 00                                     DD	L$1102
-0B94    F3 08 00 00                                     DD	L$1103
-0B98    F5 08 00 00                                     DD	L$1104
-0B9C    FC 08 00 00                                     DD	L$1105
-0BA0    FE 08 00 00                                     DD	L$1106
-0BA4    05 09 00 00                                     DD	L$1107
-0BA8    07 09 00 00                                     DD	L$1108
-0BAC    0D 09 00 00                                     DD	L$1109
-0BB0    0F 09 00 00                                     DD	L$1110
-0BB4    14 09 00 00                                     DD	L$1111
-0BB8    16 09 00 00                                     DD	L$1112
-0BBC    1A 09 00 00                                     DD	L$1113
-0BC0    1C 09 00 00                                     DD	L$1114
-0BC4    23 09 00 00                                     DD	L$1115
-0BC8    25 09 00 00                                     DD	L$1116
-0BCC    2C 09 00 00                                     DD	L$1117
-0BD0    2E 09 00 00                                     DD	L$1118
-0BD4    35 09 00 00                                     DD	L$1119
-0BD8    37 09 00 00                                     DD	L$1120
-0BDC    3D 09 00 00                                     DD	L$1121
-0BE0    3F 09 00 00                                     DD	L$1122
-0BE4    46 09 00 00                                     DD	L$1123
-0BE8    48 09 00 00                                     DD	L$1124
-0BEC    4D 09 00 00                                     DD	L$1125
-0BF0    4F 09 00 00                                     DD	L$1126
-0BF4    56 09 00 00                                     DD	L$1127
-0BF8    58 09 00 00                                     DD	L$1128
-0BFC    5F 09 00 00                                     DD	L$1129
-0C00    61 09 00 00                                     DD	L$1130
-0C04    68 09 00 00                                     DD	L$1131
-0C08    6A 09 00 00                                     DD	L$1132
-0C0C    71 09 00 00                                     DD	L$1133
-0C10    73 09 00 00                                     DD	L$1134
-0C14    79 09 00 00                                     DD	L$1135
-0C18    7B 09 00 00                                     DD	L$1136
-0C1C    80 09 00 00                                     DD	L$1137
-0C20    82 09 00 00                                     DD	L$1138
-0C24    89 09 00 00                                     DD	L$1139
-0C28    8B 09 00 00                                     DD	L$1140
-0C2C    91 09 00 00                                     DD	L$1141
-0C30    93 09 00 00                                     DD	L$1142
-0C34    98 09 00 00                                     DD	L$1143
+0900    42 06 00 00                                     DD	L$943
+0904    47 06 00 00                                     DD	L$944
+0908    49 06 00 00                                     DD	L$945
+090C    4D 06 00 00                                     DD	L$946
+0910    4F 06 00 00                                     DD	L$947
+0914    52 06 00 00                                     DD	L$948
+0918    54 06 00 00                                     DD	L$949
+091C    57 06 00 00                                     DD	L$950
+0920    59 06 00 00                                     DD	L$951
+0924    5E 06 00 00                                     DD	L$952
+0928    60 06 00 00                                     DD	L$953
+092C    66 06 00 00                                     DD	L$954
+0930    69 06 00 00                                     DD	L$955
+0934    6F 06 00 00                                     DD	L$956
+0938    72 06 00 00                                     DD	L$957
+093C    77 06 00 00                                     DD	L$958
+0940    79 06 00 00                                     DD	L$959
+0944    7F 06 00 00                                     DD	L$960
+0948    81 06 00 00                                     DD	L$961
+094C    86 06 00 00                                     DD	L$962
+0950    88 06 00 00                                     DD	L$963
+0954    8E 06 00 00                                     DD	L$964
+0958    90 06 00 00                                     DD	L$965
+095C    97 06 00 00                                     DD	L$966
+0960    99 06 00 00                                     DD	L$967
+0964    9D 06 00 00                                     DD	L$968
+0968    9F 06 00 00                                     DD	L$969
+096C    A6 06 00 00                                     DD	L$970
+0970    A8 06 00 00                                     DD	L$971
+0974    AD 06 00 00                                     DD	L$972
+0978    AF 06 00 00                                     DD	L$973
+097C    B3 06 00 00                                     DD	L$974
+0980    B5 06 00 00                                     DD	L$975
+0984    BA 06 00 00                                     DD	L$976
+0988    BC 06 00 00                                     DD	L$977
+098C    C1 06 00 00                                     DD	L$978
+0990    C3 06 00 00                                     DD	L$979
+0994    C9 06 00 00                                     DD	L$980
+0998    CB 06 00 00                                     DD	L$981
+099C    CF 06 00 00                                     DD	L$982
+09A0    D1 06 00 00                                     DD	L$983
+09A4    D5 06 00 00                                     DD	L$984
+09A8    D7 06 00 00                                     DD	L$985
+09AC    DB 06 00 00                                     DD	L$986
+09B0    DD 06 00 00                                     DD	L$987
+09B4    E2 06 00 00                                     DD	L$988
+09B8    E4 06 00 00                                     DD	L$989
+09BC    E8 06 00 00                                     DD	L$990
+09C0    EA 06 00 00                                     DD	L$991
+09C4    F1 06 00 00                                     DD	L$992
+09C8    F3 06 00 00                                     DD	L$993
+09CC    F8 06 00 00                                     DD	L$994
+09D0    FA 06 00 00                                     DD	L$995
+09D4    FF 06 00 00                                     DD	L$996
+09D8    01 07 00 00                                     DD	L$997
+09DC    07 07 00 00                                     DD	L$998
+09E0    09 07 00 00                                     DD	L$999
+09E4    0F 07 00 00                                     DD	L$1000
+09E8    11 07 00 00                                     DD	L$1001
+09EC    16 07 00 00                                     DD	L$1002
+09F0    18 07 00 00                                     DD	L$1003
+09F4    1F 07 00 00                                     DD	L$1004
+09F8    21 07 00 00                                     DD	L$1005
+09FC    27 07 00 00                                     DD	L$1006
+0A00    29 07 00 00                                     DD	L$1007
+0A04    2E 07 00 00                                     DD	L$1008
+0A08    30 07 00 00                                     DD	L$1009
+0A0C    35 07 00 00                                     DD	L$1010
+0A10    37 07 00 00                                     DD	L$1011
+0A14    3D 07 00 00                                     DD	L$1012
+0A18    3F 07 00 00                                     DD	L$1013
+0A1C    46 07 00 00                                     DD	L$1014
+0A20    48 07 00 00                                     DD	L$1015
+0A24    4F 07 00 00                                     DD	L$1016
+0A28    51 07 00 00                                     DD	L$1017
+0A2C    58 07 00 00                                     DD	L$1018
+0A30    5A 07 00 00                                     DD	L$1019
+0A34    61 07 00 00                                     DD	L$1020
+0A38    63 07 00 00                                     DD	L$1021
+0A3C    6A 07 00 00                                     DD	L$1022
+0A40    6C 07 00 00                                     DD	L$1023
+0A44    73 07 00 00                                     DD	L$1024
+0A48    75 07 00 00                                     DD	L$1025
+0A4C    7B 07 00 00                                     DD	L$1026
+0A50    7D 07 00 00                                     DD	L$1027
+0A54    84 07 00 00                                     DD	L$1028
+0A58    86 07 00 00                                     DD	L$1029
+0A5C    8B 07 00 00                                     DD	L$1030
+0A60    8D 07 00 00                                     DD	L$1031
+0A64    93 07 00 00                                     DD	L$1032
+0A68    95 07 00 00                                     DD	L$1033
+0A6C    9B 07 00 00                                     DD	L$1034
+0A70    9D 07 00 00                                     DD	L$1035
+0A74    A4 07 00 00                                     DD	L$1036
+0A78    A6 07 00 00                                     DD	L$1037
+0A7C    AD 07 00 00                                     DD	L$1038
+0A80    AF 07 00 00                                     DD	L$1039
+0A84    B6 07 00 00                                     DD	L$1040
+0A88    B8 07 00 00                                     DD	L$1041
+0A8C    BE 07 00 00                                     DD	L$1042
+0A90    C0 07 00 00                                     DD	L$1043
+0A94    C5 07 00 00                                     DD	L$1044
+0A98    C7 07 00 00                                     DD	L$1045
+0A9C    CE 07 00 00                                     DD	L$1046
+0AA0    D0 07 00 00                                     DD	L$1047
+0AA4    D7 07 00 00                                     DD	L$1048
+0AA8    D9 07 00 00                                     DD	L$1049
+0AAC    DF 07 00 00                                     DD	L$1050
+0AB0    E1 07 00 00                                     DD	L$1051
+0AB4    E6 07 00 00                                     DD	L$1052
+0AB8    E8 07 00 00                                     DD	L$1053
+0ABC    EC 07 00 00                                     DD	L$1054
+0AC0    EE 07 00 00                                     DD	L$1055
+0AC4    F5 07 00 00                                     DD	L$1056
+0AC8    F7 07 00 00                                     DD	L$1057
+0ACC    FE 07 00 00                                     DD	L$1058
+0AD0    00 08 00 00                                     DD	L$1059
+0AD4    07 08 00 00                                     DD	L$1060
+0AD8    09 08 00 00                                     DD	L$1061
+0ADC    0F 08 00 00                                     DD	L$1062
+0AE0    11 08 00 00                                     DD	L$1063
+0AE4    18 08 00 00                                     DD	L$1064
+0AE8    1A 08 00 00                                     DD	L$1065
+0AEC    1F 08 00 00                                     DD	L$1066
+0AF0    21 08 00 00                                     DD	L$1067
+0AF4    27 08 00 00                                     DD	L$1068
+0AF8    29 08 00 00                                     DD	L$1069
+0AFC    30 08 00 00                                     DD	L$1070
+0B00    32 08 00 00                                     DD	L$1071
+0B04    39 08 00 00                                     DD	L$1072
+0B08    3B 08 00 00                                     DD	L$1073
+0B0C    42 08 00 00                                     DD	L$1074
+0B10    44 08 00 00                                     DD	L$1075
+0B14    4A 08 00 00                                     DD	L$1076
+0B18    4C 08 00 00                                     DD	L$1077
+0B1C    51 08 00 00                                     DD	L$1078
+0B20    53 08 00 00                                     DD	L$1079
+0B24    5A 08 00 00                                     DD	L$1080
+0B28    5C 08 00 00                                     DD	L$1081
+0B2C    62 08 00 00                                     DD	L$1082
+0B30    64 08 00 00                                     DD	L$1083
+0B34    6A 08 00 00                                     DD	L$1084
+0B38    6C 08 00 00                                     DD	L$1085
+0B3C    73 08 00 00                                     DD	L$1086
+0B40    75 08 00 00                                     DD	L$1087
+0B44    7C 08 00 00                                     DD	L$1088
+0B48    7E 08 00 00                                     DD	L$1089
+0B4C    84 08 00 00                                     DD	L$1090
+0B50    86 08 00 00                                     DD	L$1091
+0B54    8D 08 00 00                                     DD	L$1092
+0B58    8F 08 00 00                                     DD	L$1093
+0B5C    94 08 00 00                                     DD	L$1094
+0B60    96 08 00 00                                     DD	L$1095
+0B64    9C 08 00 00                                     DD	L$1096
+0B68    9E 08 00 00                                     DD	L$1097
+0B6C    A4 08 00 00                                     DD	L$1098
+0B70    A6 08 00 00                                     DD	L$1099
+0B74    AD 08 00 00                                     DD	L$1100
+0B78    AF 08 00 00                                     DD	L$1101
+0B7C    B6 08 00 00                                     DD	L$1102
+0B80    B8 08 00 00                                     DD	L$1103
+0B84    BF 08 00 00                                     DD	L$1104
+0B88    C1 08 00 00                                     DD	L$1105
+0B8C    C7 08 00 00                                     DD	L$1106
+0B90    C9 08 00 00                                     DD	L$1107
+0B94    CE 08 00 00                                     DD	L$1108
+0B98    D0 08 00 00                                     DD	L$1109
+0B9C    D7 08 00 00                                     DD	L$1110
+0BA0    D9 08 00 00                                     DD	L$1111
+0BA4    E0 08 00 00                                     DD	L$1112
+0BA8    E2 08 00 00                                     DD	L$1113
+0BAC    E8 08 00 00                                     DD	L$1114
+0BB0    EA 08 00 00                                     DD	L$1115
+0BB4    EF 08 00 00                                     DD	L$1116
+0BB8    F1 08 00 00                                     DD	L$1117
+0BBC    F5 08 00 00                                     DD	L$1118
+0BC0    F7 08 00 00                                     DD	L$1119
+0BC4    FE 08 00 00                                     DD	L$1120
+0BC8    00 09 00 00                                     DD	L$1121
+0BCC    07 09 00 00                                     DD	L$1122
+0BD0    09 09 00 00                                     DD	L$1123
+0BD4    10 09 00 00                                     DD	L$1124
+0BD8    12 09 00 00                                     DD	L$1125
+0BDC    18 09 00 00                                     DD	L$1126
+0BE0    1A 09 00 00                                     DD	L$1127
+0BE4    21 09 00 00                                     DD	L$1128
+0BE8    23 09 00 00                                     DD	L$1129
+0BEC    28 09 00 00                                     DD	L$1130
+0BF0    2A 09 00 00                                     DD	L$1131
+0BF4    31 09 00 00                                     DD	L$1132
+0BF8    33 09 00 00                                     DD	L$1133
+0BFC    3A 09 00 00                                     DD	L$1134
+0C00    3C 09 00 00                                     DD	L$1135
+0C04    43 09 00 00                                     DD	L$1136
+0C08    45 09 00 00                                     DD	L$1137
+0C0C    4C 09 00 00                                     DD	L$1138
+0C10    4E 09 00 00                                     DD	L$1139
+0C14    54 09 00 00                                     DD	L$1140
+0C18    56 09 00 00                                     DD	L$1141
+0C1C    5B 09 00 00                                     DD	L$1142
+0C20    5D 09 00 00                                     DD	L$1143
+0C24    64 09 00 00                                     DD	L$1144
+0C28    66 09 00 00                                     DD	L$1145
+0C2C    6C 09 00 00                                     DD	L$1146
+0C30    6E 09 00 00                                     DD	L$1147
+0C34    73 09 00 00                                     DD	L$1148
 0C38                          NamedColour far namedColours[]:
-0C38    9A 09 00 00                                     DD	L$1144
+0C38    75 09 00 00                                     DD	L$1149
 0C3C    00 00                                           ..
-0C3E    A0 09 00 00                                     DD	L$1145
+0C3E    7B 09 00 00                                     DD	L$1150
 0C42    FF 00                                           ..
-0C44    A6 09 00 00                                     DD	L$1146
+0C44    81 09 00 00                                     DD	L$1151
 0C48    92 00                                           ..
-0C4A    AB 09 00 00                                     DD	L$1147
+0C4A    86 09 00 00                                     DD	L$1152
 0C4E    92 00                                           ..
-0C50    B0 09 00 00                                     DD	L$1148
+0C50    8B 09 00 00                                     DD	L$1153
 0C54    B6 00                                           ..
-0C56    B7 09 00 00                                     DD	L$1149
+0C56    92 09 00 00                                     DD	L$1154
 0C5A    E0 00                                           ..
-0C5C    BB 09 00 00                                     DD	L$1150
+0C5C    96 09 00 00                                     DD	L$1155
 0C60    80 00                                           ..
-0C62    C2 09 00 00                                     DD	L$1151
+0C62    9D 09 00 00                                     DD	L$1156
 0C66    FC 00                                           ..
-0C68    C9 09 00 00                                     DD	L$1152
+0C68    A4 09 00 00                                     DD	L$1157
 0C6C    90 00                                           ..
-0C6E    CF 09 00 00                                     DD	L$1153
+0C6E    AA 09 00 00                                     DD	L$1158
 0C72    1C 00                                           ..
-0C74    D4 09 00 00                                     DD	L$1154
+0C74    AF 09 00 00                                     DD	L$1159
 0C78    10 00                                           ..
-0C7A    DA 09 00 00                                     DD	L$1155
+0C7A    B5 09 00 00                                     DD	L$1160
 0C7E    1F 00                                           ..
-0C80    DF 09 00 00                                     DD	L$1156
+0C80    BA 09 00 00                                     DD	L$1161
 0C84    12 00                                           ..
-0C86    E4 09 00 00                                     DD	L$1157
+0C86    BF 09 00 00                                     DD	L$1162
 0C8A    03 00                                           ..
-0C8C    E9 09 00 00                                     DD	L$1158
+0C8C    C4 09 00 00                                     DD	L$1163
 0C90    02 00                                           ..
-0C92    EE 09 00 00                                     DD	L$1159
+0C92    C9 09 00 00                                     DD	L$1164
 0C96    E3 00                                           ..
-0C98    F6 09 00 00                                     DD	L$1160
+0C98    D1 09 00 00                                     DD	L$1165
 0C9C    82 00                                           ..
-0C9E    FD 09 00 00                                     DD	L$1161
+0C9E    D8 09 00 00                                     DD	L$1166
 0CA2    F4 00                                           ..
 
 Segment: _BSS PARA USE16 00000408 bytes
@@ -4147,1704 +4233,1698 @@ BSS Size: 1032 bytes
 
 Segment: Parser_DATA1 PARA USE16 00000000 bytes
 
-Segment: Parser_DATA2 BYTE USE16 00000A04 bytes
-0000                          L$320:
+Segment: Parser_DATA2 BYTE USE16 000009DF bytes
+0000                          L$327:
 0000    45 72 72 6F 72 20 70 6F 70 70 69 6E 67 20 63 6F Error popping co
 0010    6E 74 65 78 74 20 69 6E 20 48 54 4D 4C 20 70 61 ntext in HTML pa
 0020    72 73 65 72 00                                  rser.
-0025                          L$321:
+0025                          L$328:
 0025    42 4F 4F 54 20 70 61 72 73 65 72 20 66 69 6E 69 BOOT parser fini
 0035    73 68 20 62 65 67 69 6E 20 73 74 61 74 65 3D 25 sh begin state=%
 0045    64 20 74 65 78 74 3D 25 75 00                   d text=%u.
-004F                          L$322:
+004F                          L$329:
 004F    42 4F 4F 54 20 70 61 72 73 65 72 20 66 69 6E 69 BOOT parser fini
 005F    73 68 20 66 6C 75 73 68 65 64 00                sh flushed.
-006A                          L$323:
+006A                          L$330:
 006A    42 4F 4F 54 20 70 61 72 73 65 72 20 66 69 6E 69 BOOT parser fini
 007A    73 68 20 6D 61 72 6B 20 6C 61 79 6F 75 74 20 62 sh mark layout b
 008A    65 67 69 6E 00                                  egin.
-008F                          L$324:
+008F                          L$331:
 008F    42 4F 4F 54 20 70 61 72 73 65 72 20 66 69 6E 69 BOOT parser fini
 009F    73 68 20 73 74 6F 70 20 6C 6F 61 64 20 62 65 67 sh stop load beg
 00AF    69 6E 00                                        in.
-00B2                          L$325:
+00B2                          L$332:
 00B2    42 4F 4F 54 20 70 61 72 73 65 72 20 66 69 6E 69 BOOT parser fini
 00C2    73 68 20 64 6F 6E 65 00                         sh done.
-00CA                          L$326:
+00CA                          L$333:
 00CA    73 63 72 69 70 74 00                            script.
-00D1                          L$327:
+00D1                          L$334:
 00D1    61 6C 69 67 6E 00                               align.
-00D7                          L$328:
+00D7                          L$335:
 00D7    63 65 6E 74 65 72 00                            center.
-00DE                          L$329:
+00DE                          L$336:
 00DE    6C 65 66 74 00                                  left.
-00E3                          L$330:
+00E3                          L$337:
 00E3    72 69 67 68 74 00                               right.
-00E9                          L$331:
+00E9                          L$338:
 00E9    6E 61 6D 65 00                                  name.
-00EE                          L$332:
+00EE                          L$339:
 00EE    75 74 66 2D 38 00                               utf-8.
-00F4                          L$333:
+00F4                          L$340:
 00F4    75 74 66 38 00                                  utf8.
-00F9                          L$334:
+00F9                          L$341:
 00F9    49 53 4F 2D 38 38 35 39 2D 31 00                ISO-8859-1.
-0104                          L$335:
+0104                          L$342:
 0104    57 69 6E 64 6F 77 73 2D 31 32 35 32 00          Windows-1252.
-0111                          L$336:
+0111                          L$343:
 0111    49 53 4F 2D 38 38 35 39 2D 32 00                ISO-8859-2.
-011C                          L$337:
+011C                          L$344:
 011C    57 69 6E 64 6F 77 73 2D 31 32 35 30 00          Windows-1250.
-0129                          L$338:
+0129                          L$345:
 0129    57 69 6E 64 6F 77 73 2D 31 32 35 31 00          Windows-1251.
-0136                          L$339:
+0136                          L$346:
 0136    43 50 31 32 35 31 00                            CP1251.
-013D                          L$340:
+013D                          L$347:
 013D    43 50 2D 31 32 35 31 00                         CP-1251.
-0145                          L$341:
+0145                          L$348:
 0145    43 50 38 36 36 00                               CP866.
-014B                          L$342:
+014B                          L$349:
 014B    43 50 2D 38 36 36 00                            CP-866.
-0152                          L$343:
+0152                          L$350:
 0152    49 42 4D 38 36 36 00                            IBM866.
-0159                          L$344:
+0159                          L$351:
 0159    38 36 36 00                                     866.
-015D                          L$345:
+015D                          L$352:
 015D    41 00                                           A.
-015F                          L$346:
+015F                          L$353:
 015F    42 00                                           B.
-0161                          L$347:
+0161                          L$354:
 0161    56 00                                           V.
-0163                          L$348:
+0163                          L$355:
 0163    47 00                                           G.
-0165                          L$349:
+0165                          L$356:
 0165    44 00                                           D.
-0167                          L$350:
+0167                          L$357:
 0167    45 00                                           E.
-0169                          L$351:
+0169                          L$358:
 0169    5A 68 00                                        Zh.
-016C                          L$352:
+016C                          L$359:
 016C    5A 00                                           Z.
-016E                          L$353:
+016E                          L$360:
 016E    49 00                                           I.
-0170                          L$354:
+0170                          L$361:
 0170    59 00                                           Y.
-0172                          L$355:
+0172                          L$362:
 0172    4B 00                                           K.
-0174                          L$356:
+0174                          L$363:
 0174    4C 00                                           L.
-0176                          L$357:
+0176                          L$364:
 0176    4D 00                                           M.
-0178                          L$358:
+0178                          L$365:
 0178    4E 00                                           N.
-017A                          L$359:
+017A                          L$366:
 017A    4F 00                                           O.
-017C                          L$360:
+017C                          L$367:
 017C    50 00                                           P.
-017E                          L$361:
+017E                          L$368:
 017E    52 00                                           R.
-0180                          L$362:
+0180                          L$369:
 0180    53 00                                           S.
-0182                          L$363:
+0182                          L$370:
 0182    54 00                                           T.
-0184                          L$364:
+0184                          L$371:
 0184    55 00                                           U.
-0186                          L$365:
+0186                          L$372:
 0186    46 00                                           F.
-0188                          L$366:
+0188                          L$373:
 0188    4B 68 00                                        Kh.
-018B                          L$367:
+018B                          L$374:
 018B    54 73 00                                        Ts.
-018E                          L$368:
+018E                          L$375:
 018E    43 68 00                                        Ch.
-0191                          L$369:
+0191                          L$376:
 0191    53 68 00                                        Sh.
-0194                          L$370:
+0194                          L$377:
 0194    53 63 68 00                                     Sch.
-0198                          L$371:
+0198                          L$378:
 0198    00                                              .
-0199                          L$372:
+0199                          L$379:
 0199    59 00                                           Y.
-019B                          L$373:
+019B                          L$380:
 019B    00                                              .
-019C                          L$374:
+019C                          L$381:
 019C    45 00                                           E.
-019E                          L$375:
+019E                          L$382:
 019E    59 75 00                                        Yu.
-01A1                          L$376:
+01A1                          L$383:
 01A1    59 61 00                                        Ya.
-01A4                          L$377:
+01A4                          L$384:
 01A4    61 00                                           a.
-01A6                          L$378:
+01A6                          L$385:
 01A6    62 00                                           b.
-01A8                          L$379:
+01A8                          L$386:
 01A8    76 00                                           v.
-01AA                          L$380:
+01AA                          L$387:
 01AA    67 00                                           g.
-01AC                          L$381:
+01AC                          L$388:
 01AC    64 00                                           d.
-01AE                          L$382:
+01AE                          L$389:
 01AE    65 00                                           e.
-01B0                          L$383:
+01B0                          L$390:
 01B0    7A 68 00                                        zh.
-01B3                          L$384:
+01B3                          L$391:
 01B3    7A 00                                           z.
-01B5                          L$385:
+01B5                          L$392:
 01B5    69 00                                           i.
-01B7                          L$386:
+01B7                          L$393:
 01B7    79 00                                           y.
-01B9                          L$387:
+01B9                          L$394:
 01B9    6B 00                                           k.
-01BB                          L$388:
+01BB                          L$395:
 01BB    6C 00                                           l.
-01BD                          L$389:
+01BD                          L$396:
 01BD    6D 00                                           m.
-01BF                          L$390:
+01BF                          L$397:
 01BF    6E 00                                           n.
-01C1                          L$391:
+01C1                          L$398:
 01C1    6F 00                                           o.
-01C3                          L$392:
+01C3                          L$399:
 01C3    70 00                                           p.
-01C5                          L$393:
+01C5                          L$400:
 01C5    72 00                                           r.
-01C7                          L$394:
+01C7                          L$401:
 01C7    73 00                                           s.
-01C9                          L$395:
+01C9                          L$402:
 01C9    74 00                                           t.
-01CB                          L$396:
+01CB                          L$403:
 01CB    75 00                                           u.
-01CD                          L$397:
+01CD                          L$404:
 01CD    66 00                                           f.
-01CF                          L$398:
+01CF                          L$405:
 01CF    6B 68 00                                        kh.
-01D2                          L$399:
+01D2                          L$406:
 01D2    74 73 00                                        ts.
-01D5                          L$400:
+01D5                          L$407:
 01D5    63 68 00                                        ch.
-01D8                          L$401:
+01D8                          L$408:
 01D8    73 68 00                                        sh.
-01DB                          L$402:
+01DB                          L$409:
 01DB    73 63 68 00                                     sch.
-01DF                          L$403:
+01DF                          L$410:
 01DF    00                                              .
-01E0                          L$404:
+01E0                          L$411:
 01E0    79 00                                           y.
-01E2                          L$405:
+01E2                          L$412:
 01E2    00                                              .
-01E3                          L$406:
+01E3                          L$413:
 01E3    65 00                                           e.
-01E5                          L$407:
+01E5                          L$414:
 01E5    79 75 00                                        yu.
-01E8                          L$408:
+01E8                          L$415:
 01E8    79 61 00                                        ya.
-01EB                          L$409:
+01EB                          L$416:
 01EB    59 6F 00                                        Yo.
-01EE                          L$410:
+01EE                          L$417:
 01EE    79 6F 00                                        yo.
-01F1                          L$411:
+01F1                          L$418:
 01F1    59 6F 00                                        Yo.
-01F4                          L$412:
+01F4                          L$419:
 01F4    79 6F 00                                        yo.
-01F7                          L$413:
+01F7                          L$420:
 01F7    3F 00                                           ?.
-01F9                          L$414:
+01F9                          L$421:
 01F9    3F 00                                           ?.
-01FB                          L$415:
+01FB                          L$422:
 01FB    3F 00                                           ?.
-01FD                          L$416:
+01FD                          L$423:
 01FD    4F 75 74 20 6F 66 20 6D 65 6D 6F 72 79 20 6C 6F Out of memory lo
 020D    61 64 69 6E 67 20 70 61 67 65 00                ading page.
-0218                          L$417:
+0218                          L$424:
 0218    2F 73 63 72 69 70 74 00                         /script.
-0220                          L$418:
-0220    23 25 30 32 68 68 78 25 30 32 68 68 78 25 30 32 #%02hhx%02hhx%02
-0230    68 68 78 00                                     hhx.
-0234                          L$419:
-0234    23 25 31 68 68 78 25 31 68 68 78 25 31 68 68 78 #%1hhx%1hhx%1hhx
-0244    00                                              .
-0245                          L$420:
-0245    63 68 61 72 73 65 74 00                         charset.
-024D                          L$421:
-024D    74 65 78 74 2F 70 6C 61 69 6E 00                text/plain.
-0258                          L$422:
-0258    69 6D 61 67 65 2F 67 69 66 00                   image/gif.
-0262                          L$423:
-0262    69 6D 61 67 65 2F 70 6E 67 00                   image/png.
-026C                          L$424:
-026C    69 6D 61 67 65 2F 6A 70 65 67 00                image/jpeg.
-0277                          L$425:
-0277    74 65 78 74 2F 68 74 6D 6C 00                   text/html.
-0281                          L$426:
-0281    00                                              .
-0282                          L$427:
-0282    00                                              .
-0283                          L$428:
-0283    00                                              .
-0284                          L$429:
-0284    00                                              .
-0285                          L$430:
-0285    00                                              .
-0286                          L$431:
-0286    0A 00                                           ..
-0288                          L$432:
-0288    00                                              .
-0289                          L$433:
-0289    00                                              .
-028A                          L$434:
-028A    00                                              .
-028B                          L$435:
-028B    00                                              .
-028C                          L$436:
-028C    00                                              .
-028D                          L$437:
-028D    00                                              .
-028E                          L$438:
-028E    00                                              .
-028F                          L$439:
-028F    00                                              .
-0290                          L$440:
-0290    00                                              .
-0291                          L$441:
-0291    00                                              .
-0292                          L$442:
-0292    00                                              .
-0293                          L$443:
-0293    00                                              .
-0294                          L$444:
-0294    00                                              .
-0295                          L$445:
-0295    00                                              .
-0296                          L$446:
-0296    00                                              .
-0297                          L$447:
-0297    00                                              .
-0298                          L$448:
-0298    00                                              .
-0299                          L$449:
-0299    00                                              .
-029A                          L$450:
-029A    00                                              .
-029B                          L$451:
-029B    00                                              .
-029C                          L$452:
-029C    00                                              .
-029D                          L$453:
-029D    00                                              .
-029E                          L$454:
-029E    00                                              .
-029F                          L$455:
-029F    00                                              .
-02A0                          L$456:
-02A0    00                                              .
-02A1                          L$457:
-02A1    00                                              .
-02A2                          L$458:
-02A2    A0 00                                           ..
-02A4                          L$459:
-02A4    A1 00                                           ..
-02A6                          L$460:
-02A6    A2 00                                           ..
-02A8                          L$461:
-02A8    A3 00                                           ..
-02AA                          L$462:
-02AA    A4 00                                           ..
-02AC                          L$463:
-02AC    A5 00                                           ..
-02AE                          L$464:
-02AE    A6 00                                           ..
-02B0                          L$465:
-02B0    A7 00                                           ..
-02B2                          L$466:
-02B2    A8 00                                           ..
-02B4                          L$467:
-02B4    A9 00                                           ..
-02B6                          L$468:
-02B6    AA 00                                           ..
-02B8                          L$469:
-02B8    AB 00                                           ..
-02BA                          L$470:
-02BA    AC 00                                           ..
-02BC                          L$471:
-02BC    AD 00                                           ..
-02BE                          L$472:
-02BE    AE 00                                           ..
-02C0                          L$473:
-02C0    AF 00                                           ..
-02C2                          L$474:
-02C2    B0 00                                           ..
-02C4                          L$475:
-02C4    B1 00                                           ..
-02C6                          L$476:
-02C6    B2 00                                           ..
-02C8                          L$477:
-02C8    B3 00                                           ..
-02CA                          L$478:
-02CA    B4 00                                           ..
-02CC                          L$479:
-02CC    B5 00                                           ..
-02CE                          L$480:
-02CE    B6 00                                           ..
-02D0                          L$481:
-02D0    B7 00                                           ..
-02D2                          L$482:
-02D2    B8 00                                           ..
-02D4                          L$483:
-02D4    B9 00                                           ..
-02D6                          L$484:
-02D6    BA 00                                           ..
-02D8                          L$485:
-02D8    BB 00                                           ..
-02DA                          L$486:
-02DA    BC 00                                           ..
-02DC                          L$487:
-02DC    BD 00                                           ..
-02DE                          L$488:
-02DE    BE 00                                           ..
-02E0                          L$489:
-02E0    BF 00                                           ..
-02E2                          L$490:
-02E2    C0 00                                           ..
-02E4                          L$491:
-02E4    C1 00                                           ..
-02E6                          L$492:
-02E6    C2 00                                           ..
-02E8                          L$493:
-02E8    C3 00                                           ..
-02EA                          L$494:
-02EA    C4 00                                           ..
-02EC                          L$495:
-02EC    C5 00                                           ..
-02EE                          L$496:
-02EE    C6 00                                           ..
-02F0                          L$497:
-02F0    C7 00                                           ..
-02F2                          L$498:
-02F2    C8 00                                           ..
-02F4                          L$499:
-02F4    C9 00                                           ..
-02F6                          L$500:
-02F6    CA 00                                           ..
-02F8                          L$501:
-02F8    CB 00                                           ..
-02FA                          L$502:
-02FA    CC 00                                           ..
-02FC                          L$503:
-02FC    CD 00                                           ..
-02FE                          L$504:
-02FE    CE 00                                           ..
-0300                          L$505:
-0300    CF 00                                           ..
-0302                          L$506:
-0302    D0 00                                           ..
-0304                          L$507:
-0304    D1 00                                           ..
-0306                          L$508:
-0306    D2 00                                           ..
-0308                          L$509:
-0308    D3 00                                           ..
-030A                          L$510:
-030A    D4 00                                           ..
-030C                          L$511:
-030C    D5 00                                           ..
-030E                          L$512:
-030E    D6 00                                           ..
-0310                          L$513:
-0310    D7 00                                           ..
-0312                          L$514:
-0312    D8 00                                           ..
-0314                          L$515:
-0314    D9 00                                           ..
-0316                          L$516:
-0316    DA 00                                           ..
-0318                          L$517:
-0318    DB 00                                           ..
-031A                          L$518:
-031A    DC 00                                           ..
-031C                          L$519:
-031C    DD 00                                           ..
-031E                          L$520:
-031E    DE 00                                           ..
-0320                          L$521:
-0320    DF 00                                           ..
-0322                          L$522:
-0322    E0 00                                           ..
-0324                          L$523:
-0324    E1 00                                           ..
-0326                          L$524:
-0326    E2 00                                           ..
-0328                          L$525:
-0328    E3 00                                           ..
-032A                          L$526:
-032A    E4 00                                           ..
-032C                          L$527:
-032C    E5 00                                           ..
-032E                          L$528:
-032E    E6 00                                           ..
-0330                          L$529:
-0330    E7 00                                           ..
-0332                          L$530:
-0332    E8 00                                           ..
-0334                          L$531:
-0334    E9 00                                           ..
-0336                          L$532:
-0336    EA 00                                           ..
-0338                          L$533:
-0338    EB 00                                           ..
-033A                          L$534:
-033A    EC 00                                           ..
-033C                          L$535:
-033C    ED 00                                           ..
-033E                          L$536:
-033E    EE 00                                           ..
-0340                          L$537:
-0340    EF 00                                           ..
-0342                          L$538:
-0342    F0 00                                           ..
-0344                          L$539:
-0344    F1 00                                           ..
-0346                          L$540:
-0346    F2 00                                           ..
-0348                          L$541:
-0348    F3 00                                           ..
-034A                          L$542:
-034A    F4 00                                           ..
-034C                          L$543:
-034C    F5 00                                           ..
-034E                          L$544:
-034E    F6 00                                           ..
-0350                          L$545:
-0350    F7 00                                           ..
-0352                          L$546:
-0352    F8 00                                           ..
-0354                          L$547:
-0354    F9 00                                           ..
-0356                          L$548:
-0356    FA 00                                           ..
-0358                          L$549:
-0358    FB 00                                           ..
-035A                          L$550:
-035A    FC 00                                           ..
-035C                          L$551:
-035C    FD 00                                           ..
-035E                          L$552:
-035E    FE 00                                           ..
-0360                          L$553:
-0360    FF 00                                           ..
-0362                          L$554:
-0362    41 00                                           A.
-0364                          L$555:
-0364    61 00                                           a.
-0366                          L$556:
-0366    41 00                                           A.
-0368                          L$557:
-0368    61 00                                           a.
-036A                          L$558:
-036A    41 00                                           A.
-036C                          L$559:
-036C    61 00                                           a.
-036E                          L$560:
-036E    43 00                                           C.
-0370                          L$561:
-0370    63 00                                           c.
-0372                          L$562:
-0372    43 00                                           C.
-0374                          L$563:
-0374    63 00                                           c.
-0376                          L$564:
-0376    43 00                                           C.
-0378                          L$565:
-0378    63 00                                           c.
-037A                          L$566:
-037A    43 00                                           C.
-037C                          L$567:
-037C    63 00                                           c.
-037E                          L$568:
-037E    44 00                                           D.
-0380                          L$569:
-0380    64 00                                           d.
-0382                          L$570:
-0382    44 00                                           D.
-0384                          L$571:
-0384    64 00                                           d.
-0386                          L$572:
-0386    45 00                                           E.
-0388                          L$573:
-0388    65 00                                           e.
-038A                          L$574:
-038A    45 00                                           E.
-038C                          L$575:
-038C    65 00                                           e.
-038E                          L$576:
-038E    45 00                                           E.
-0390                          L$577:
-0390    65 00                                           e.
-0392                          L$578:
-0392    45 00                                           E.
-0394                          L$579:
-0394    65 00                                           e.
-0396                          L$580:
-0396    45 00                                           E.
-0398                          L$581:
-0398    65 00                                           e.
-039A                          L$582:
-039A    47 00                                           G.
-039C                          L$583:
-039C    67 00                                           g.
-039E                          L$584:
-039E    47 00                                           G.
-03A0                          L$585:
-03A0    67 00                                           g.
-03A2                          L$586:
-03A2    47 00                                           G.
-03A4                          L$587:
-03A4    67 00                                           g.
-03A6                          L$588:
-03A6    47 00                                           G.
-03A8                          L$589:
-03A8    67 00                                           g.
-03AA                          L$590:
-03AA    48 00                                           H.
-03AC                          L$591:
-03AC    68 00                                           h.
-03AE                          L$592:
-03AE    48 00                                           H.
-03B0                          L$593:
-03B0    68 00                                           h.
-03B2                          L$594:
-03B2    49 00                                           I.
-03B4                          L$595:
-03B4    69 00                                           i.
-03B6                          L$596:
-03B6    49 00                                           I.
-03B8                          L$597:
-03B8    69 00                                           i.
-03BA                          L$598:
-03BA    49 00                                           I.
-03BC                          L$599:
-03BC    69 00                                           i.
-03BE                          L$600:
-03BE    49 00                                           I.
-03C0                          L$601:
-03C0    69 00                                           i.
-03C2                          L$602:
-03C2    49 00                                           I.
-03C4                          L$603:
-03C4    69 00                                           i.
-03C6                          L$604:
-03C6    49 4A 00                                        IJ.
-03C9                          L$605:
-03C9    69 6A 00                                        ij.
-03CC                          L$606:
-03CC    4A 00                                           J.
-03CE                          L$607:
-03CE    6A 00                                           j.
-03D0                          L$608:
-03D0    4B 00                                           K.
-03D2                          L$609:
-03D2    6B 00                                           k.
-03D4                          L$610:
-03D4    6B 00                                           k.
-03D6                          L$611:
-03D6    4C 00                                           L.
-03D8                          L$612:
-03D8    6C 00                                           l.
-03DA                          L$613:
-03DA    4C 00                                           L.
-03DC                          L$614:
-03DC    6C 00                                           l.
-03DE                          L$615:
-03DE    4C 00                                           L.
-03E0                          L$616:
-03E0    6C 00                                           l.
-03E2                          L$617:
-03E2    4C 00                                           L.
-03E4                          L$618:
-03E4    6C 00                                           l.
-03E6                          L$619:
-03E6    4C 00                                           L.
-03E8                          L$620:
-03E8    6C 00                                           l.
-03EA                          L$621:
-03EA    4E 00                                           N.
-03EC                          L$622:
-03EC    6E 00                                           n.
-03EE                          L$623:
-03EE    4E 00                                           N.
-03F0                          L$624:
-03F0    6E 00                                           n.
-03F2                          L$625:
-03F2    4E 00                                           N.
-03F4                          L$626:
-03F4    6E 00                                           n.
-03F6                          L$627:
-03F6    27 6E 00                                        'n.
-03F9                          L$628:
-03F9    4E 00                                           N.
-03FB                          L$629:
-03FB    6E 00                                           n.
-03FD                          L$630:
-03FD    4F 00                                           O.
-03FF                          L$631:
-03FF    6F 00                                           o.
-0401                          L$632:
-0401    4F 00                                           O.
-0403                          L$633:
-0403    6F 00                                           o.
-0405                          L$634:
-0405    4F 00                                           O.
-0407                          L$635:
-0407    6F 00                                           o.
-0409                          L$636:
-0409    4F 45 00                                        OE.
-040C                          L$637:
-040C    6F 65 00                                        oe.
-040F                          L$638:
-040F    52 00                                           R.
-0411                          L$639:
-0411    72 00                                           r.
-0413                          L$640:
-0413    52 00                                           R.
-0415                          L$641:
-0415    72 00                                           r.
-0417                          L$642:
-0417    52 00                                           R.
-0419                          L$643:
-0419    72 00                                           r.
-041B                          L$644:
-041B    53 00                                           S.
-041D                          L$645:
-041D    73 00                                           s.
-041F                          L$646:
-041F    53 00                                           S.
-0421                          L$647:
-0421    73 00                                           s.
-0423                          L$648:
-0423    53 00                                           S.
-0425                          L$649:
-0425    73 00                                           s.
-0427                          L$650:
-0427    53 00                                           S.
-0429                          L$651:
-0429    73 00                                           s.
-042B                          L$652:
-042B    54 00                                           T.
-042D                          L$653:
-042D    74 00                                           t.
-042F                          L$654:
-042F    54 00                                           T.
-0431                          L$655:
-0431    74 00                                           t.
-0433                          L$656:
-0433    54 00                                           T.
-0435                          L$657:
-0435    74 00                                           t.
-0437                          L$658:
-0437    55 00                                           U.
-0439                          L$659:
-0439    75 00                                           u.
-043B                          L$660:
-043B    55 00                                           U.
-043D                          L$661:
-043D    75 00                                           u.
-043F                          L$662:
-043F    55 00                                           U.
-0441                          L$663:
-0441    75 00                                           u.
-0443                          L$664:
-0443    55 00                                           U.
-0445                          L$665:
-0445    75 00                                           u.
-0447                          L$666:
-0447    55 00                                           U.
-0449                          L$667:
-0449    75 00                                           u.
-044B                          L$668:
-044B    55 00                                           U.
-044D                          L$669:
-044D    75 00                                           u.
-044F                          L$670:
-044F    57 00                                           W.
-0451                          L$671:
-0451    77 00                                           w.
-0453                          L$672:
-0453    59 00                                           Y.
-0455                          L$673:
-0455    79 00                                           y.
-0457                          L$674:
-0457    59 00                                           Y.
-0459                          L$675:
-0459    5A 00                                           Z.
-045B                          L$676:
-045B    7A 00                                           z.
-045D                          L$677:
-045D    5A 00                                           Z.
-045F                          L$678:
-045F    7A 00                                           z.
-0461                          L$679:
-0461    5A 00                                           Z.
-0463                          L$680:
-0463    7A 00                                           z.
-0465                          L$681:
-0465    73 00                                           s.
-0467                          L$682:
-0467    45 00                                           E.
-0469                          L$683:
-0469    00                                              .
-046A                          L$684:
-046A    2C 00                                           ,.
-046C                          L$685:
-046C    00                                              .
-046D                          L$686:
-046D    2C 2C 00                                        ,,.
-0470                          L$687:
-0470    2E 2E 2E 00                                     ....
-0474                          L$688:
-0474    2B 00                                           +.
-0476                          L$689:
-0476    2B 00                                           +.
-0478                          L$690:
-0478    00                                              .
-0479                          L$691:
-0479    25 00                                           %.
-047B                          L$692:
-047B    53 00                                           S.
-047D                          L$693:
-047D    3C 00                                           <.
-047F                          L$694:
-047F    53 00                                           S.
-0481                          L$695:
-0481    54 00                                           T.
-0483                          L$696:
-0483    5A 00                                           Z.
-0485                          L$697:
-0485    5A 00                                           Z.
-0487                          L$698:
-0487    00                                              .
-0488                          L$699:
-0488    27 00                                           '.
-048A                          L$700:
-048A    27 00                                           '.
-048C                          L$701:
-048C    22 00                                           ".
-048E                          L$702:
-048E    22 00                                           ".
-0490                          L$703:
-0490    95 00                                           ..
-0492                          L$704:
-0492    2D 00                                           -.
-0494                          L$705:
-0494    2D 00                                           -.
-0496                          L$706:
-0496    00                                              .
-0497                          L$707:
-0497    54 4D 00                                        TM.
-049A                          L$708:
-049A    73 00                                           s.
-049C                          L$709:
-049C    3E 00                                           >.
-049E                          L$710:
-049E    73 00                                           s.
-04A0                          L$711:
-04A0    74 00                                           t.
-04A2                          L$712:
-04A2    7A 00                                           z.
-04A4                          L$713:
-04A4    7A 00                                           z.
-04A6                          L$714:
-04A6    20 00                                            .
-04A8                          L$715:
-04A8    5E 00                                           ^.
-04AA                          L$716:
-04AA    5E 00                                           ^.
-04AC                          L$717:
-04AC    4C 00                                           L.
-04AE                          L$718:
-04AE    A4 00                                           ..
-04B0                          L$719:
-04B0    41 00                                           A.
-04B2                          L$720:
-04B2    A6 00                                           ..
-04B4                          L$721:
-04B4    A7 00                                           ..
-04B6                          L$722:
-04B6    A8 00                                           ..
-04B8                          L$723:
-04B8    A9 00                                           ..
-04BA                          L$724:
-04BA    53 00                                           S.
-04BC                          L$725:
-04BC    AB 00                                           ..
-04BE                          L$726:
-04BE    AC 00                                           ..
-04C0                          L$727:
-04C0    AD 00                                           ..
-04C2                          L$728:
-04C2    AE 00                                           ..
-04C4                          L$729:
-04C4    5A 00                                           Z.
-04C6                          L$730:
-04C6    B0 00                                           ..
-04C8                          L$731:
-04C8    B1 00                                           ..
-04CA                          L$732:
-04CA    2C 00                                           ,.
-04CC                          L$733:
-04CC    6C 00                                           l.
-04CE                          L$734:
-04CE    B4 00                                           ..
-04D0                          L$735:
-04D0    B5 00                                           ..
-04D2                          L$736:
-04D2    B6 00                                           ..
-04D4                          L$737:
-04D4    B7 00                                           ..
-04D6                          L$738:
-04D6    B8 00                                           ..
-04D8                          L$739:
-04D8    61 00                                           a.
-04DA                          L$740:
-04DA    73 00                                           s.
-04DC                          L$741:
-04DC    BB 00                                           ..
-04DE                          L$742:
-04DE    4C 00                                           L.
-04E0                          L$743:
-04E0    22 00                                           ".
-04E2                          L$744:
-04E2    6C 00                                           l.
-04E4                          L$745:
-04E4    7A 00                                           z.
-04E6                          L$746:
-04E6    52 00                                           R.
-04E8                          L$747:
-04E8    C1 00                                           ..
-04EA                          L$748:
-04EA    C2 00                                           ..
-04EC                          L$749:
-04EC    41 00                                           A.
-04EE                          L$750:
-04EE    C4 00                                           ..
-04F0                          L$751:
-04F0    4C 00                                           L.
-04F2                          L$752:
-04F2    43 00                                           C.
-04F4                          L$753:
-04F4    C7 00                                           ..
-04F6                          L$754:
-04F6    43 00                                           C.
-04F8                          L$755:
-04F8    C9 00                                           ..
-04FA                          L$756:
-04FA    45 00                                           E.
-04FC                          L$757:
-04FC    CB 00                                           ..
-04FE                          L$758:
-04FE    45 00                                           E.
-0500                          L$759:
-0500    CD 00                                           ..
-0502                          L$760:
-0502    CE 00                                           ..
-0504                          L$761:
-0504    44 00                                           D.
-0506                          L$762:
-0506    44 00                                           D.
-0508                          L$763:
-0508    4E 00                                           N.
-050A                          L$764:
-050A    4E 00                                           N.
-050C                          L$765:
-050C    D3 00                                           ..
-050E                          L$766:
-050E    D4 00                                           ..
-0510                          L$767:
-0510    4F 00                                           O.
-0512                          L$768:
-0512    D6 00                                           ..
-0514                          L$769:
-0514    D7 00                                           ..
-0516                          L$770:
-0516    52 00                                           R.
-0518                          L$771:
-0518    55 00                                           U.
-051A                          L$772:
-051A    DA 00                                           ..
-051C                          L$773:
-051C    55 00                                           U.
-051E                          L$774:
-051E    DC 00                                           ..
-0520                          L$775:
-0520    DD 00                                           ..
-0522                          L$776:
-0522    54 00                                           T.
-0524                          L$777:
-0524    DF 00                                           ..
-0526                          L$778:
-0526    72 00                                           r.
-0528                          L$779:
-0528    E1 00                                           ..
-052A                          L$780:
-052A    E2 00                                           ..
-052C                          L$781:
-052C    61 00                                           a.
-052E                          L$782:
-052E    E4 00                                           ..
-0530                          L$783:
-0530    6C 00                                           l.
-0532                          L$784:
-0532    63 00                                           c.
-0534                          L$785:
-0534    E7 00                                           ..
-0536                          L$786:
-0536    63 00                                           c.
-0538                          L$787:
-0538    E9 00                                           ..
-053A                          L$788:
-053A    65 00                                           e.
-053C                          L$789:
-053C    EB 00                                           ..
-053E                          L$790:
-053E    65 00                                           e.
-0540                          L$791:
-0540    ED 00                                           ..
-0542                          L$792:
-0542    EE 00                                           ..
-0544                          L$793:
-0544    64 00                                           d.
-0546                          L$794:
-0546    64 00                                           d.
-0548                          L$795:
-0548    6E 00                                           n.
-054A                          L$796:
-054A    6E 00                                           n.
-054C                          L$797:
-054C    F3 00                                           ..
-054E                          L$798:
-054E    F4 00                                           ..
-0550                          L$799:
-0550    6F 00                                           o.
-0552                          L$800:
-0552    F6 00                                           ..
-0554                          L$801:
-0554    F7 00                                           ..
-0556                          L$802:
-0556    72 00                                           r.
-0558                          L$803:
-0558    75 00                                           u.
-055A                          L$804:
-055A    FA 00                                           ..
-055C                          L$805:
-055C    75 00                                           u.
-055E                          L$806:
-055E    75 00                                           u.
-0560                          L$807:
-0560    FD 00                                           ..
-0562                          L$808:
-0562    74 00                                           t.
-0564                          L$809:
-0564    27 00                                           '.
-0566                          L$810:
-0566    45 00                                           E.
-0568                          L$811:
-0568    00                                              .
-0569                          L$812:
-0569    2C 00                                           ,.
-056B                          L$813:
-056B    66 00                                           f.
-056D                          L$814:
-056D    2C 2C 00                                        ,,.
-0570                          L$815:
-0570    2E 2E 2E 00                                     ....
-0574                          L$816:
-0574    2B 00                                           +.
-0576                          L$817:
-0576    2B 00                                           +.
-0578                          L$818:
-0578    5E 00                                           ^.
-057A                          L$819:
-057A    25 00                                           %.
-057C                          L$820:
-057C    53 00                                           S.
-057E                          L$821:
-057E    3C 00                                           <.
-0580                          L$822:
-0580    4F 45 00                                        OE.
-0583                          L$823:
-0583    00                                              .
-0584                          L$824:
-0584    5A 00                                           Z.
-0586                          L$825:
-0586    00                                              .
-0587                          L$826:
-0587    00                                              .
-0588                          L$827:
-0588    27 00                                           '.
-058A                          L$828:
-058A    27 00                                           '.
-058C                          L$829:
-058C    22 00                                           ".
-058E                          L$830:
-058E    22 00                                           ".
-0590                          L$831:
-0590    95 00                                           ..
-0592                          L$832:
-0592    2D 00                                           -.
-0594                          L$833:
-0594    2D 00                                           -.
-0596                          L$834:
-0596    7E 00                                           ~.
-0598                          L$835:
-0598    54 4D 00                                        TM.
-059B                          L$836:
-059B    73 00                                           s.
-059D                          L$837:
-059D    3E 00                                           >.
-059F                          L$838:
-059F    6F 65 00                                        oe.
-05A2                          L$839:
-05A2    00                                              .
-05A3                          L$840:
-05A3    7A 00                                           z.
-05A5                          L$841:
-05A5    59 00                                           Y.
-05A7                          L$842:
-05A7    A0 00                                           ..
-05A9                          L$843:
-05A9    A1 00                                           ..
-05AB                          L$844:
-05AB    A2 00                                           ..
-05AD                          L$845:
-05AD    A3 00                                           ..
-05AF                          L$846:
-05AF    A4 00                                           ..
-05B1                          L$847:
-05B1    A5 00                                           ..
-05B3                          L$848:
-05B3    A6 00                                           ..
-05B5                          L$849:
-05B5    A7 00                                           ..
-05B7                          L$850:
-05B7    A8 00                                           ..
-05B9                          L$851:
-05B9    A9 00                                           ..
-05BB                          L$852:
-05BB    AA 00                                           ..
-05BD                          L$853:
-05BD    AB 00                                           ..
-05BF                          L$854:
-05BF    AC 00                                           ..
-05C1                          L$855:
-05C1    AD 00                                           ..
-05C3                          L$856:
-05C3    AE 00                                           ..
-05C5                          L$857:
-05C5    AF 00                                           ..
-05C7                          L$858:
-05C7    B0 00                                           ..
-05C9                          L$859:
-05C9    B1 00                                           ..
-05CB                          L$860:
-05CB    B2 00                                           ..
-05CD                          L$861:
-05CD    B3 00                                           ..
-05CF                          L$862:
-05CF    B4 00                                           ..
-05D1                          L$863:
-05D1    B5 00                                           ..
-05D3                          L$864:
-05D3    B6 00                                           ..
-05D5                          L$865:
-05D5    B7 00                                           ..
-05D7                          L$866:
-05D7    B8 00                                           ..
-05D9                          L$867:
-05D9    B9 00                                           ..
-05DB                          L$868:
-05DB    BA 00                                           ..
-05DD                          L$869:
-05DD    BB 00                                           ..
-05DF                          L$870:
-05DF    BC 00                                           ..
-05E1                          L$871:
-05E1    BD 00                                           ..
-05E3                          L$872:
-05E3    BE 00                                           ..
-05E5                          L$873:
-05E5    BF 00                                           ..
-05E7                          L$874:
-05E7    C0 00                                           ..
-05E9                          L$875:
-05E9    C1 00                                           ..
-05EB                          L$876:
-05EB    C2 00                                           ..
-05ED                          L$877:
-05ED    C3 00                                           ..
-05EF                          L$878:
-05EF    C4 00                                           ..
-05F1                          L$879:
-05F1    C5 00                                           ..
-05F3                          L$880:
-05F3    C6 00                                           ..
-05F5                          L$881:
-05F5    C7 00                                           ..
-05F7                          L$882:
-05F7    C8 00                                           ..
-05F9                          L$883:
-05F9    C9 00                                           ..
-05FB                          L$884:
-05FB    CA 00                                           ..
-05FD                          L$885:
-05FD    CB 00                                           ..
-05FF                          L$886:
-05FF    CC 00                                           ..
-0601                          L$887:
-0601    CD 00                                           ..
-0603                          L$888:
-0603    CE 00                                           ..
-0605                          L$889:
-0605    CF 00                                           ..
-0607                          L$890:
-0607    D0 00                                           ..
-0609                          L$891:
-0609    D1 00                                           ..
-060B                          L$892:
-060B    D2 00                                           ..
-060D                          L$893:
-060D    D3 00                                           ..
-060F                          L$894:
-060F    D4 00                                           ..
-0611                          L$895:
-0611    D5 00                                           ..
-0613                          L$896:
-0613    D6 00                                           ..
-0615                          L$897:
-0615    D7 00                                           ..
-0617                          L$898:
-0617    D8 00                                           ..
-0619                          L$899:
-0619    D9 00                                           ..
-061B                          L$900:
-061B    DA 00                                           ..
-061D                          L$901:
-061D    DB 00                                           ..
-061F                          L$902:
-061F    DC 00                                           ..
-0621                          L$903:
-0621    DD 00                                           ..
-0623                          L$904:
-0623    DE 00                                           ..
-0625                          L$905:
-0625    DF 00                                           ..
-0627                          L$906:
-0627    E0 00                                           ..
-0629                          L$907:
-0629    E1 00                                           ..
-062B                          L$908:
-062B    E2 00                                           ..
-062D                          L$909:
-062D    E3 00                                           ..
-062F                          L$910:
-062F    E4 00                                           ..
-0631                          L$911:
-0631    E5 00                                           ..
-0633                          L$912:
-0633    E6 00                                           ..
-0635                          L$913:
-0635    E7 00                                           ..
-0637                          L$914:
-0637    E8 00                                           ..
-0639                          L$915:
-0639    E9 00                                           ..
-063B                          L$916:
-063B    EA 00                                           ..
-063D                          L$917:
-063D    EB 00                                           ..
-063F                          L$918:
-063F    EC 00                                           ..
-0641                          L$919:
-0641    ED 00                                           ..
-0643                          L$920:
-0643    EE 00                                           ..
-0645                          L$921:
-0645    EF 00                                           ..
-0647                          L$922:
-0647    F0 00                                           ..
-0649                          L$923:
-0649    F1 00                                           ..
-064B                          L$924:
-064B    F2 00                                           ..
-064D                          L$925:
-064D    F3 00                                           ..
-064F                          L$926:
-064F    F4 00                                           ..
-0651                          L$927:
-0651    F5 00                                           ..
-0653                          L$928:
-0653    F6 00                                           ..
-0655                          L$929:
-0655    F7 00                                           ..
-0657                          L$930:
-0657    F8 00                                           ..
-0659                          L$931:
-0659    F9 00                                           ..
-065B                          L$932:
-065B    FA 00                                           ..
-065D                          L$933:
-065D    FB 00                                           ..
-065F                          L$934:
-065F    FC 00                                           ..
-0661                          L$935:
-0661    FD 00                                           ..
-0663                          L$936:
-0663    FE 00                                           ..
-0665                          L$937:
-0665    FF 00                                           ..
-0667                          L$938:
-0667    71 75 6F 74 00                                  quot.
-066C                          L$939:
-066C    22 00                                           ".
-066E                          L$940:
-066E    61 6D 70 00                                     amp.
-0672                          L$941:
-0672    26 00                                           &.
-0674                          L$942:
-0674    6C 74 00                                        lt.
-0677                          L$943:
-0677    3C 00                                           <.
-0679                          L$944:
-0679    67 74 00                                        gt.
-067C                          L$945:
-067C    3E 00                                           >.
-067E                          L$946:
-067E    6E 62 73 70 00                                  nbsp.
-0683                          L$947:
-0683    1F 00                                           ..
-0685                          L$948:
-0685    6C 61 71 75 6F 00                               laquo.
-068B                          L$949:
-068B    3C 3C 00                                        <<.
-068E                          L$950:
-068E    72 61 71 75 6F 00                               raquo.
-0694                          L$951:
-0694    3E 3E 00                                        >>.
-0697                          L$952:
-0697    62 75 6C 6C 00                                  bull.
-069C                          L$953:
-069C    95 00                                           ..
-069E                          L$954:
-069E    69 65 78 63 6C 00                               iexcl.
-06A4                          L$955:
-06A4    A1 00                                           ..
-06A6                          L$956:
-06A6    63 65 6E 74 00                                  cent.
-06AB                          L$957:
-06AB    A2 00                                           ..
-06AD                          L$958:
-06AD    70 6F 75 6E 64 00                               pound.
-06B3                          L$959:
-06B3    A3 00                                           ..
-06B5                          L$960:
-06B5    63 75 72 72 65 6E 00                            curren.
-06BC                          L$961:
-06BC    A4 00                                           ..
-06BE                          L$962:
-06BE    79 65 6E 00                                     yen.
-06C2                          L$963:
-06C2    A5 00                                           ..
-06C4                          L$964:
-06C4    62 72 76 62 61 72 00                            brvbar.
-06CB                          L$965:
-06CB    A6 00                                           ..
-06CD                          L$966:
-06CD    73 65 63 74 00                                  sect.
-06D2                          L$967:
-06D2    A7 00                                           ..
-06D4                          L$968:
-06D4    75 6D 6C 00                                     uml.
-06D8                          L$969:
-06D8    A8 00                                           ..
-06DA                          L$970:
-06DA    63 6F 70 79 00                                  copy.
-06DF                          L$971:
-06DF    A9 00                                           ..
-06E1                          L$972:
-06E1    6F 72 64 66 00                                  ordf.
-06E6                          L$973:
-06E6    AA 00                                           ..
-06E8                          L$974:
-06E8    6C 61 71 75 6F 00                               laquo.
-06EE                          L$975:
-06EE    AB 00                                           ..
-06F0                          L$976:
-06F0    6E 6F 74 00                                     not.
-06F4                          L$977:
-06F4    AC 00                                           ..
-06F6                          L$978:
-06F6    73 68 79 00                                     shy.
-06FA                          L$979:
-06FA    AD 00                                           ..
-06FC                          L$980:
-06FC    72 65 67 00                                     reg.
-0700                          L$981:
-0700    AE 00                                           ..
-0702                          L$982:
-0702    6D 61 63 72 00                                  macr.
-0707                          L$983:
-0707    AF 00                                           ..
-0709                          L$984:
-0709    64 65 67 00                                     deg.
-070D                          L$985:
-070D    B0 00                                           ..
-070F                          L$986:
-070F    70 6C 75 73 6D 6E 00                            plusmn.
-0716                          L$987:
-0716    B1 00                                           ..
-0718                          L$988:
-0718    73 75 70 32 00                                  sup2.
-071D                          L$989:
-071D    B2 00                                           ..
-071F                          L$990:
-071F    73 75 70 33 00                                  sup3.
-0724                          L$991:
-0724    B3 00                                           ..
-0726                          L$992:
-0726    61 63 75 74 65 00                               acute.
-072C                          L$993:
-072C    B4 00                                           ..
-072E                          L$994:
-072E    6D 69 63 72 6F 00                               micro.
-0734                          L$995:
-0734    B5 00                                           ..
-0736                          L$996:
-0736    70 61 72 61 00                                  para.
-073B                          L$997:
-073B    B6 00                                           ..
-073D                          L$998:
-073D    6D 69 64 64 6F 74 00                            middot.
-0744                          L$999:
-0744    B7 00                                           ..
-0746                          L$1000:
-0746    63 65 64 69 6C 00                               cedil.
-074C                          L$1001:
-074C    B8 00                                           ..
-074E                          L$1002:
-074E    73 75 70 31 00                                  sup1.
-0753                          L$1003:
-0753    B9 00                                           ..
-0755                          L$1004:
-0755    6F 72 64 6D 00                                  ordm.
-075A                          L$1005:
-075A    BA 00                                           ..
-075C                          L$1006:
-075C    72 61 71 75 6F 00                               raquo.
-0762                          L$1007:
-0762    BB 00                                           ..
-0764                          L$1008:
-0764    66 72 61 63 31 34 00                            frac14.
-076B                          L$1009:
-076B    BC 00                                           ..
-076D                          L$1010:
-076D    66 72 61 63 31 32 00                            frac12.
-0774                          L$1011:
-0774    BD 00                                           ..
-0776                          L$1012:
-0776    66 72 61 63 33 34 00                            frac34.
-077D                          L$1013:
-077D    BE 00                                           ..
-077F                          L$1014:
-077F    69 71 75 65 73 74 00                            iquest.
-0786                          L$1015:
-0786    BF 00                                           ..
-0788                          L$1016:
-0788    41 67 72 61 76 65 00                            Agrave.
-078F                          L$1017:
-078F    C0 00                                           ..
-0791                          L$1018:
-0791    41 61 63 75 74 65 00                            Aacute.
-0798                          L$1019:
-0798    C1 00                                           ..
-079A                          L$1020:
-079A    41 63 69 72 63 00                               Acirc.
-07A0                          L$1021:
-07A0    C2 00                                           ..
-07A2                          L$1022:
-07A2    41 74 69 6C 64 65 00                            Atilde.
-07A9                          L$1023:
-07A9    C3 00                                           ..
-07AB                          L$1024:
-07AB    41 75 6D 6C 00                                  Auml.
-07B0                          L$1025:
-07B0    C4 00                                           ..
-07B2                          L$1026:
-07B2    41 72 69 6E 67 00                               Aring.
-07B8                          L$1027:
-07B8    C5 00                                           ..
-07BA                          L$1028:
-07BA    41 45 6C 69 67 00                               AElig.
-07C0                          L$1029:
-07C0    C6 00                                           ..
-07C2                          L$1030:
-07C2    43 63 65 64 69 6C 00                            Ccedil.
-07C9                          L$1031:
-07C9    C7 00                                           ..
-07CB                          L$1032:
-07CB    45 67 72 61 76 65 00                            Egrave.
-07D2                          L$1033:
-07D2    C8 00                                           ..
-07D4                          L$1034:
-07D4    45 61 63 75 74 65 00                            Eacute.
-07DB                          L$1035:
-07DB    C9 00                                           ..
-07DD                          L$1036:
-07DD    45 63 69 72 63 00                               Ecirc.
-07E3                          L$1037:
-07E3    CA 00                                           ..
-07E5                          L$1038:
-07E5    45 75 6D 6C 00                                  Euml.
-07EA                          L$1039:
-07EA    CB 00                                           ..
-07EC                          L$1040:
-07EC    49 67 72 61 76 65 00                            Igrave.
-07F3                          L$1041:
-07F3    CC 00                                           ..
-07F5                          L$1042:
-07F5    49 61 63 75 74 65 00                            Iacute.
-07FC                          L$1043:
-07FC    CD 00                                           ..
-07FE                          L$1044:
-07FE    49 63 69 72 63 00                               Icirc.
-0804                          L$1045:
-0804    CE 00                                           ..
-0806                          L$1046:
-0806    49 75 6D 6C 00                                  Iuml.
-080B                          L$1047:
-080B    CF 00                                           ..
-080D                          L$1048:
-080D    45 54 48 00                                     ETH.
-0811                          L$1049:
-0811    D0 00                                           ..
-0813                          L$1050:
-0813    4E 74 69 6C 64 65 00                            Ntilde.
-081A                          L$1051:
-081A    D1 00                                           ..
-081C                          L$1052:
-081C    4F 67 72 61 76 65 00                            Ograve.
-0823                          L$1053:
-0823    D2 00                                           ..
-0825                          L$1054:
-0825    4F 61 63 75 74 65 00                            Oacute.
-082C                          L$1055:
-082C    D3 00                                           ..
-082E                          L$1056:
-082E    4F 63 69 72 63 00                               Ocirc.
-0834                          L$1057:
-0834    D4 00                                           ..
-0836                          L$1058:
-0836    4F 74 69 6C 64 65 00                            Otilde.
-083D                          L$1059:
-083D    D5 00                                           ..
-083F                          L$1060:
-083F    4F 75 6D 6C 00                                  Ouml.
-0844                          L$1061:
-0844    D6 00                                           ..
-0846                          L$1062:
-0846    74 69 6D 65 73 00                               times.
-084C                          L$1063:
-084C    D7 00                                           ..
-084E                          L$1064:
-084E    4F 73 6C 61 73 68 00                            Oslash.
-0855                          L$1065:
-0855    D8 00                                           ..
-0857                          L$1066:
-0857    55 67 72 61 76 65 00                            Ugrave.
-085E                          L$1067:
-085E    D9 00                                           ..
-0860                          L$1068:
-0860    55 61 63 75 74 65 00                            Uacute.
-0867                          L$1069:
-0867    DA 00                                           ..
-0869                          L$1070:
-0869    55 63 69 72 63 00                               Ucirc.
-086F                          L$1071:
-086F    DB 00                                           ..
-0871                          L$1072:
-0871    55 75 6D 6C 00                                  Uuml.
-0876                          L$1073:
-0876    DC 00                                           ..
-0878                          L$1074:
-0878    59 61 63 75 74 65 00                            Yacute.
-087F                          L$1075:
-087F    DD 00                                           ..
-0881                          L$1076:
-0881    54 48 4F 52 4E 00                               THORN.
-0887                          L$1077:
-0887    DE 00                                           ..
-0889                          L$1078:
-0889    73 7A 6C 69 67 00                               szlig.
-088F                          L$1079:
-088F    DF 00                                           ..
-0891                          L$1080:
-0891    61 67 72 61 76 65 00                            agrave.
-0898                          L$1081:
-0898    E0 00                                           ..
-089A                          L$1082:
-089A    61 61 63 75 74 65 00                            aacute.
-08A1                          L$1083:
-08A1    E1 00                                           ..
-08A3                          L$1084:
-08A3    61 63 69 72 63 00                               acirc.
-08A9                          L$1085:
-08A9    E2 00                                           ..
-08AB                          L$1086:
-08AB    61 74 69 6C 64 65 00                            atilde.
-08B2                          L$1087:
-08B2    E3 00                                           ..
-08B4                          L$1088:
-08B4    61 75 6D 6C 00                                  auml.
-08B9                          L$1089:
-08B9    E4 00                                           ..
-08BB                          L$1090:
-08BB    61 72 69 6E 67 00                               aring.
-08C1                          L$1091:
-08C1    E5 00                                           ..
-08C3                          L$1092:
-08C3    61 65 6C 69 67 00                               aelig.
-08C9                          L$1093:
-08C9    E6 00                                           ..
-08CB                          L$1094:
-08CB    63 63 65 64 69 6C 00                            ccedil.
-08D2                          L$1095:
-08D2    E7 00                                           ..
-08D4                          L$1096:
-08D4    65 67 72 61 76 65 00                            egrave.
-08DB                          L$1097:
-08DB    E8 00                                           ..
-08DD                          L$1098:
-08DD    65 61 63 75 74 65 00                            eacute.
-08E4                          L$1099:
-08E4    E9 00                                           ..
-08E6                          L$1100:
-08E6    65 63 69 72 63 00                               ecirc.
-08EC                          L$1101:
-08EC    EA 00                                           ..
-08EE                          L$1102:
-08EE    65 75 6D 6C 00                                  euml.
-08F3                          L$1103:
-08F3    EB 00                                           ..
-08F5                          L$1104:
-08F5    69 67 72 61 76 65 00                            igrave.
-08FC                          L$1105:
-08FC    EC 00                                           ..
-08FE                          L$1106:
-08FE    69 61 63 75 74 65 00                            iacute.
-0905                          L$1107:
-0905    ED 00                                           ..
-0907                          L$1108:
-0907    69 63 69 72 63 00                               icirc.
-090D                          L$1109:
-090D    EE 00                                           ..
-090F                          L$1110:
-090F    69 75 6D 6C 00                                  iuml.
-0914                          L$1111:
-0914    EF 00                                           ..
-0916                          L$1112:
-0916    65 74 68 00                                     eth.
-091A                          L$1113:
-091A    F0 00                                           ..
-091C                          L$1114:
-091C    6E 74 69 6C 64 65 00                            ntilde.
-0923                          L$1115:
-0923    F1 00                                           ..
-0925                          L$1116:
-0925    6F 67 72 61 76 65 00                            ograve.
-092C                          L$1117:
-092C    F2 00                                           ..
-092E                          L$1118:
-092E    6F 61 63 75 74 65 00                            oacute.
-0935                          L$1119:
-0935    F3 00                                           ..
-0937                          L$1120:
-0937    6F 63 69 72 63 00                               ocirc.
-093D                          L$1121:
-093D    F4 00                                           ..
-093F                          L$1122:
-093F    6F 74 69 6C 64 65 00                            otilde.
-0946                          L$1123:
-0946    F5 00                                           ..
-0948                          L$1124:
-0948    6F 75 6D 6C 00                                  ouml.
-094D                          L$1125:
-094D    F6 00                                           ..
-094F                          L$1126:
-094F    64 69 76 69 64 65 00                            divide.
-0956                          L$1127:
-0956    F7 00                                           ..
-0958                          L$1128:
-0958    6F 73 6C 61 73 68 00                            oslash.
-095F                          L$1129:
-095F    F8 00                                           ..
-0961                          L$1130:
-0961    75 67 72 61 76 65 00                            ugrave.
-0968                          L$1131:
-0968    F9 00                                           ..
-096A                          L$1132:
-096A    75 61 63 75 74 65 00                            uacute.
-0971                          L$1133:
-0971    FA 00                                           ..
-0973                          L$1134:
-0973    75 63 69 72 63 00                               ucirc.
-0979                          L$1135:
-0979    FB 00                                           ..
-097B                          L$1136:
-097B    75 75 6D 6C 00                                  uuml.
-0980                          L$1137:
-0980    FC 00                                           ..
-0982                          L$1138:
-0982    79 61 63 75 74 65 00                            yacute.
-0989                          L$1139:
-0989    FD 00                                           ..
-098B                          L$1140:
-098B    74 68 6F 72 6E 00                               thorn.
-0991                          L$1141:
-0991    FE 00                                           ..
-0993                          L$1142:
-0993    79 75 6D 6C 00                                  yuml.
-0998                          L$1143:
-0998    FF 00                                           ..
-099A                          L$1144:
-099A    62 6C 61 63 6B 00                               black.
-09A0                          L$1145:
-09A0    77 68 69 74 65 00                               white.
-09A6                          L$1146:
-09A6    67 72 61 79 00                                  gray.
-09AB                          L$1147:
-09AB    67 72 65 79 00                                  grey.
-09B0                          L$1148:
-09B0    73 69 6C 76 65 72 00                            silver.
-09B7                          L$1149:
-09B7    72 65 64 00                                     red.
-09BB                          L$1150:
-09BB    6D 61 72 6F 6F 6E 00                            maroon.
-09C2                          L$1151:
-09C2    79 65 6C 6C 6F 77 00                            yellow.
-09C9                          L$1152:
-09C9    6F 6C 69 76 65 00                               olive.
-09CF                          L$1153:
-09CF    6C 69 6D 65 00                                  lime.
-09D4                          L$1154:
-09D4    67 72 65 65 6E 00                               green.
-09DA                          L$1155:
-09DA    61 71 75 61 00                                  aqua.
-09DF                          L$1156:
-09DF    74 65 61 6C 00                                  teal.
-09E4                          L$1157:
-09E4    62 6C 75 65 00                                  blue.
-09E9                          L$1158:
-09E9    6E 61 76 79 00                                  navy.
-09EE                          L$1159:
-09EE    66 75 63 68 73 69 61 00                         fuchsia.
-09F6                          L$1160:
-09F6    70 75 72 70 6C 65 00                            purple.
-09FD                          L$1161:
-09FD    6F 72 61 6E 67 65 00                            orange.
+0220                          L$425:
+0220    63 68 61 72 73 65 74 00                         charset.
+0228                          L$426:
+0228    74 65 78 74 2F 70 6C 61 69 6E 00                text/plain.
+0233                          L$427:
+0233    69 6D 61 67 65 2F 67 69 66 00                   image/gif.
+023D                          L$428:
+023D    69 6D 61 67 65 2F 70 6E 67 00                   image/png.
+0247                          L$429:
+0247    69 6D 61 67 65 2F 6A 70 65 67 00                image/jpeg.
+0252                          L$430:
+0252    74 65 78 74 2F 68 74 6D 6C 00                   text/html.
+025C                          L$431:
+025C    00                                              .
+025D                          L$432:
+025D    00                                              .
+025E                          L$433:
+025E    00                                              .
+025F                          L$434:
+025F    00                                              .
+0260                          L$435:
+0260    00                                              .
+0261                          L$436:
+0261    0A 00                                           ..
+0263                          L$437:
+0263    00                                              .
+0264                          L$438:
+0264    00                                              .
+0265                          L$439:
+0265    00                                              .
+0266                          L$440:
+0266    00                                              .
+0267                          L$441:
+0267    00                                              .
+0268                          L$442:
+0268    00                                              .
+0269                          L$443:
+0269    00                                              .
+026A                          L$444:
+026A    00                                              .
+026B                          L$445:
+026B    00                                              .
+026C                          L$446:
+026C    00                                              .
+026D                          L$447:
+026D    00                                              .
+026E                          L$448:
+026E    00                                              .
+026F                          L$449:
+026F    00                                              .
+0270                          L$450:
+0270    00                                              .
+0271                          L$451:
+0271    00                                              .
+0272                          L$452:
+0272    00                                              .
+0273                          L$453:
+0273    00                                              .
+0274                          L$454:
+0274    00                                              .
+0275                          L$455:
+0275    00                                              .
+0276                          L$456:
+0276    00                                              .
+0277                          L$457:
+0277    00                                              .
+0278                          L$458:
+0278    00                                              .
+0279                          L$459:
+0279    00                                              .
+027A                          L$460:
+027A    00                                              .
+027B                          L$461:
+027B    00                                              .
+027C                          L$462:
+027C    00                                              .
+027D                          L$463:
+027D    A0 00                                           ..
+027F                          L$464:
+027F    A1 00                                           ..
+0281                          L$465:
+0281    A2 00                                           ..
+0283                          L$466:
+0283    A3 00                                           ..
+0285                          L$467:
+0285    A4 00                                           ..
+0287                          L$468:
+0287    A5 00                                           ..
+0289                          L$469:
+0289    A6 00                                           ..
+028B                          L$470:
+028B    A7 00                                           ..
+028D                          L$471:
+028D    A8 00                                           ..
+028F                          L$472:
+028F    A9 00                                           ..
+0291                          L$473:
+0291    AA 00                                           ..
+0293                          L$474:
+0293    AB 00                                           ..
+0295                          L$475:
+0295    AC 00                                           ..
+0297                          L$476:
+0297    AD 00                                           ..
+0299                          L$477:
+0299    AE 00                                           ..
+029B                          L$478:
+029B    AF 00                                           ..
+029D                          L$479:
+029D    B0 00                                           ..
+029F                          L$480:
+029F    B1 00                                           ..
+02A1                          L$481:
+02A1    B2 00                                           ..
+02A3                          L$482:
+02A3    B3 00                                           ..
+02A5                          L$483:
+02A5    B4 00                                           ..
+02A7                          L$484:
+02A7    B5 00                                           ..
+02A9                          L$485:
+02A9    B6 00                                           ..
+02AB                          L$486:
+02AB    B7 00                                           ..
+02AD                          L$487:
+02AD    B8 00                                           ..
+02AF                          L$488:
+02AF    B9 00                                           ..
+02B1                          L$489:
+02B1    BA 00                                           ..
+02B3                          L$490:
+02B3    BB 00                                           ..
+02B5                          L$491:
+02B5    BC 00                                           ..
+02B7                          L$492:
+02B7    BD 00                                           ..
+02B9                          L$493:
+02B9    BE 00                                           ..
+02BB                          L$494:
+02BB    BF 00                                           ..
+02BD                          L$495:
+02BD    C0 00                                           ..
+02BF                          L$496:
+02BF    C1 00                                           ..
+02C1                          L$497:
+02C1    C2 00                                           ..
+02C3                          L$498:
+02C3    C3 00                                           ..
+02C5                          L$499:
+02C5    C4 00                                           ..
+02C7                          L$500:
+02C7    C5 00                                           ..
+02C9                          L$501:
+02C9    C6 00                                           ..
+02CB                          L$502:
+02CB    C7 00                                           ..
+02CD                          L$503:
+02CD    C8 00                                           ..
+02CF                          L$504:
+02CF    C9 00                                           ..
+02D1                          L$505:
+02D1    CA 00                                           ..
+02D3                          L$506:
+02D3    CB 00                                           ..
+02D5                          L$507:
+02D5    CC 00                                           ..
+02D7                          L$508:
+02D7    CD 00                                           ..
+02D9                          L$509:
+02D9    CE 00                                           ..
+02DB                          L$510:
+02DB    CF 00                                           ..
+02DD                          L$511:
+02DD    D0 00                                           ..
+02DF                          L$512:
+02DF    D1 00                                           ..
+02E1                          L$513:
+02E1    D2 00                                           ..
+02E3                          L$514:
+02E3    D3 00                                           ..
+02E5                          L$515:
+02E5    D4 00                                           ..
+02E7                          L$516:
+02E7    D5 00                                           ..
+02E9                          L$517:
+02E9    D6 00                                           ..
+02EB                          L$518:
+02EB    D7 00                                           ..
+02ED                          L$519:
+02ED    D8 00                                           ..
+02EF                          L$520:
+02EF    D9 00                                           ..
+02F1                          L$521:
+02F1    DA 00                                           ..
+02F3                          L$522:
+02F3    DB 00                                           ..
+02F5                          L$523:
+02F5    DC 00                                           ..
+02F7                          L$524:
+02F7    DD 00                                           ..
+02F9                          L$525:
+02F9    DE 00                                           ..
+02FB                          L$526:
+02FB    DF 00                                           ..
+02FD                          L$527:
+02FD    E0 00                                           ..
+02FF                          L$528:
+02FF    E1 00                                           ..
+0301                          L$529:
+0301    E2 00                                           ..
+0303                          L$530:
+0303    E3 00                                           ..
+0305                          L$531:
+0305    E4 00                                           ..
+0307                          L$532:
+0307    E5 00                                           ..
+0309                          L$533:
+0309    E6 00                                           ..
+030B                          L$534:
+030B    E7 00                                           ..
+030D                          L$535:
+030D    E8 00                                           ..
+030F                          L$536:
+030F    E9 00                                           ..
+0311                          L$537:
+0311    EA 00                                           ..
+0313                          L$538:
+0313    EB 00                                           ..
+0315                          L$539:
+0315    EC 00                                           ..
+0317                          L$540:
+0317    ED 00                                           ..
+0319                          L$541:
+0319    EE 00                                           ..
+031B                          L$542:
+031B    EF 00                                           ..
+031D                          L$543:
+031D    F0 00                                           ..
+031F                          L$544:
+031F    F1 00                                           ..
+0321                          L$545:
+0321    F2 00                                           ..
+0323                          L$546:
+0323    F3 00                                           ..
+0325                          L$547:
+0325    F4 00                                           ..
+0327                          L$548:
+0327    F5 00                                           ..
+0329                          L$549:
+0329    F6 00                                           ..
+032B                          L$550:
+032B    F7 00                                           ..
+032D                          L$551:
+032D    F8 00                                           ..
+032F                          L$552:
+032F    F9 00                                           ..
+0331                          L$553:
+0331    FA 00                                           ..
+0333                          L$554:
+0333    FB 00                                           ..
+0335                          L$555:
+0335    FC 00                                           ..
+0337                          L$556:
+0337    FD 00                                           ..
+0339                          L$557:
+0339    FE 00                                           ..
+033B                          L$558:
+033B    FF 00                                           ..
+033D                          L$559:
+033D    41 00                                           A.
+033F                          L$560:
+033F    61 00                                           a.
+0341                          L$561:
+0341    41 00                                           A.
+0343                          L$562:
+0343    61 00                                           a.
+0345                          L$563:
+0345    41 00                                           A.
+0347                          L$564:
+0347    61 00                                           a.
+0349                          L$565:
+0349    43 00                                           C.
+034B                          L$566:
+034B    63 00                                           c.
+034D                          L$567:
+034D    43 00                                           C.
+034F                          L$568:
+034F    63 00                                           c.
+0351                          L$569:
+0351    43 00                                           C.
+0353                          L$570:
+0353    63 00                                           c.
+0355                          L$571:
+0355    43 00                                           C.
+0357                          L$572:
+0357    63 00                                           c.
+0359                          L$573:
+0359    44 00                                           D.
+035B                          L$574:
+035B    64 00                                           d.
+035D                          L$575:
+035D    44 00                                           D.
+035F                          L$576:
+035F    64 00                                           d.
+0361                          L$577:
+0361    45 00                                           E.
+0363                          L$578:
+0363    65 00                                           e.
+0365                          L$579:
+0365    45 00                                           E.
+0367                          L$580:
+0367    65 00                                           e.
+0369                          L$581:
+0369    45 00                                           E.
+036B                          L$582:
+036B    65 00                                           e.
+036D                          L$583:
+036D    45 00                                           E.
+036F                          L$584:
+036F    65 00                                           e.
+0371                          L$585:
+0371    45 00                                           E.
+0373                          L$586:
+0373    65 00                                           e.
+0375                          L$587:
+0375    47 00                                           G.
+0377                          L$588:
+0377    67 00                                           g.
+0379                          L$589:
+0379    47 00                                           G.
+037B                          L$590:
+037B    67 00                                           g.
+037D                          L$591:
+037D    47 00                                           G.
+037F                          L$592:
+037F    67 00                                           g.
+0381                          L$593:
+0381    47 00                                           G.
+0383                          L$594:
+0383    67 00                                           g.
+0385                          L$595:
+0385    48 00                                           H.
+0387                          L$596:
+0387    68 00                                           h.
+0389                          L$597:
+0389    48 00                                           H.
+038B                          L$598:
+038B    68 00                                           h.
+038D                          L$599:
+038D    49 00                                           I.
+038F                          L$600:
+038F    69 00                                           i.
+0391                          L$601:
+0391    49 00                                           I.
+0393                          L$602:
+0393    69 00                                           i.
+0395                          L$603:
+0395    49 00                                           I.
+0397                          L$604:
+0397    69 00                                           i.
+0399                          L$605:
+0399    49 00                                           I.
+039B                          L$606:
+039B    69 00                                           i.
+039D                          L$607:
+039D    49 00                                           I.
+039F                          L$608:
+039F    69 00                                           i.
+03A1                          L$609:
+03A1    49 4A 00                                        IJ.
+03A4                          L$610:
+03A4    69 6A 00                                        ij.
+03A7                          L$611:
+03A7    4A 00                                           J.
+03A9                          L$612:
+03A9    6A 00                                           j.
+03AB                          L$613:
+03AB    4B 00                                           K.
+03AD                          L$614:
+03AD    6B 00                                           k.
+03AF                          L$615:
+03AF    6B 00                                           k.
+03B1                          L$616:
+03B1    4C 00                                           L.
+03B3                          L$617:
+03B3    6C 00                                           l.
+03B5                          L$618:
+03B5    4C 00                                           L.
+03B7                          L$619:
+03B7    6C 00                                           l.
+03B9                          L$620:
+03B9    4C 00                                           L.
+03BB                          L$621:
+03BB    6C 00                                           l.
+03BD                          L$622:
+03BD    4C 00                                           L.
+03BF                          L$623:
+03BF    6C 00                                           l.
+03C1                          L$624:
+03C1    4C 00                                           L.
+03C3                          L$625:
+03C3    6C 00                                           l.
+03C5                          L$626:
+03C5    4E 00                                           N.
+03C7                          L$627:
+03C7    6E 00                                           n.
+03C9                          L$628:
+03C9    4E 00                                           N.
+03CB                          L$629:
+03CB    6E 00                                           n.
+03CD                          L$630:
+03CD    4E 00                                           N.
+03CF                          L$631:
+03CF    6E 00                                           n.
+03D1                          L$632:
+03D1    27 6E 00                                        'n.
+03D4                          L$633:
+03D4    4E 00                                           N.
+03D6                          L$634:
+03D6    6E 00                                           n.
+03D8                          L$635:
+03D8    4F 00                                           O.
+03DA                          L$636:
+03DA    6F 00                                           o.
+03DC                          L$637:
+03DC    4F 00                                           O.
+03DE                          L$638:
+03DE    6F 00                                           o.
+03E0                          L$639:
+03E0    4F 00                                           O.
+03E2                          L$640:
+03E2    6F 00                                           o.
+03E4                          L$641:
+03E4    4F 45 00                                        OE.
+03E7                          L$642:
+03E7    6F 65 00                                        oe.
+03EA                          L$643:
+03EA    52 00                                           R.
+03EC                          L$644:
+03EC    72 00                                           r.
+03EE                          L$645:
+03EE    52 00                                           R.
+03F0                          L$646:
+03F0    72 00                                           r.
+03F2                          L$647:
+03F2    52 00                                           R.
+03F4                          L$648:
+03F4    72 00                                           r.
+03F6                          L$649:
+03F6    53 00                                           S.
+03F8                          L$650:
+03F8    73 00                                           s.
+03FA                          L$651:
+03FA    53 00                                           S.
+03FC                          L$652:
+03FC    73 00                                           s.
+03FE                          L$653:
+03FE    53 00                                           S.
+0400                          L$654:
+0400    73 00                                           s.
+0402                          L$655:
+0402    53 00                                           S.
+0404                          L$656:
+0404    73 00                                           s.
+0406                          L$657:
+0406    54 00                                           T.
+0408                          L$658:
+0408    74 00                                           t.
+040A                          L$659:
+040A    54 00                                           T.
+040C                          L$660:
+040C    74 00                                           t.
+040E                          L$661:
+040E    54 00                                           T.
+0410                          L$662:
+0410    74 00                                           t.
+0412                          L$663:
+0412    55 00                                           U.
+0414                          L$664:
+0414    75 00                                           u.
+0416                          L$665:
+0416    55 00                                           U.
+0418                          L$666:
+0418    75 00                                           u.
+041A                          L$667:
+041A    55 00                                           U.
+041C                          L$668:
+041C    75 00                                           u.
+041E                          L$669:
+041E    55 00                                           U.
+0420                          L$670:
+0420    75 00                                           u.
+0422                          L$671:
+0422    55 00                                           U.
+0424                          L$672:
+0424    75 00                                           u.
+0426                          L$673:
+0426    55 00                                           U.
+0428                          L$674:
+0428    75 00                                           u.
+042A                          L$675:
+042A    57 00                                           W.
+042C                          L$676:
+042C    77 00                                           w.
+042E                          L$677:
+042E    59 00                                           Y.
+0430                          L$678:
+0430    79 00                                           y.
+0432                          L$679:
+0432    59 00                                           Y.
+0434                          L$680:
+0434    5A 00                                           Z.
+0436                          L$681:
+0436    7A 00                                           z.
+0438                          L$682:
+0438    5A 00                                           Z.
+043A                          L$683:
+043A    7A 00                                           z.
+043C                          L$684:
+043C    5A 00                                           Z.
+043E                          L$685:
+043E    7A 00                                           z.
+0440                          L$686:
+0440    73 00                                           s.
+0442                          L$687:
+0442    45 00                                           E.
+0444                          L$688:
+0444    00                                              .
+0445                          L$689:
+0445    2C 00                                           ,.
+0447                          L$690:
+0447    00                                              .
+0448                          L$691:
+0448    2C 2C 00                                        ,,.
+044B                          L$692:
+044B    2E 2E 2E 00                                     ....
+044F                          L$693:
+044F    2B 00                                           +.
+0451                          L$694:
+0451    2B 00                                           +.
+0453                          L$695:
+0453    00                                              .
+0454                          L$696:
+0454    25 00                                           %.
+0456                          L$697:
+0456    53 00                                           S.
+0458                          L$698:
+0458    3C 00                                           <.
+045A                          L$699:
+045A    53 00                                           S.
+045C                          L$700:
+045C    54 00                                           T.
+045E                          L$701:
+045E    5A 00                                           Z.
+0460                          L$702:
+0460    5A 00                                           Z.
+0462                          L$703:
+0462    00                                              .
+0463                          L$704:
+0463    27 00                                           '.
+0465                          L$705:
+0465    27 00                                           '.
+0467                          L$706:
+0467    22 00                                           ".
+0469                          L$707:
+0469    22 00                                           ".
+046B                          L$708:
+046B    95 00                                           ..
+046D                          L$709:
+046D    2D 00                                           -.
+046F                          L$710:
+046F    2D 00                                           -.
+0471                          L$711:
+0471    00                                              .
+0472                          L$712:
+0472    54 4D 00                                        TM.
+0475                          L$713:
+0475    73 00                                           s.
+0477                          L$714:
+0477    3E 00                                           >.
+0479                          L$715:
+0479    73 00                                           s.
+047B                          L$716:
+047B    74 00                                           t.
+047D                          L$717:
+047D    7A 00                                           z.
+047F                          L$718:
+047F    7A 00                                           z.
+0481                          L$719:
+0481    20 00                                            .
+0483                          L$720:
+0483    5E 00                                           ^.
+0485                          L$721:
+0485    5E 00                                           ^.
+0487                          L$722:
+0487    4C 00                                           L.
+0489                          L$723:
+0489    A4 00                                           ..
+048B                          L$724:
+048B    41 00                                           A.
+048D                          L$725:
+048D    A6 00                                           ..
+048F                          L$726:
+048F    A7 00                                           ..
+0491                          L$727:
+0491    A8 00                                           ..
+0493                          L$728:
+0493    A9 00                                           ..
+0495                          L$729:
+0495    53 00                                           S.
+0497                          L$730:
+0497    AB 00                                           ..
+0499                          L$731:
+0499    AC 00                                           ..
+049B                          L$732:
+049B    AD 00                                           ..
+049D                          L$733:
+049D    AE 00                                           ..
+049F                          L$734:
+049F    5A 00                                           Z.
+04A1                          L$735:
+04A1    B0 00                                           ..
+04A3                          L$736:
+04A3    B1 00                                           ..
+04A5                          L$737:
+04A5    2C 00                                           ,.
+04A7                          L$738:
+04A7    6C 00                                           l.
+04A9                          L$739:
+04A9    B4 00                                           ..
+04AB                          L$740:
+04AB    B5 00                                           ..
+04AD                          L$741:
+04AD    B6 00                                           ..
+04AF                          L$742:
+04AF    B7 00                                           ..
+04B1                          L$743:
+04B1    B8 00                                           ..
+04B3                          L$744:
+04B3    61 00                                           a.
+04B5                          L$745:
+04B5    73 00                                           s.
+04B7                          L$746:
+04B7    BB 00                                           ..
+04B9                          L$747:
+04B9    4C 00                                           L.
+04BB                          L$748:
+04BB    22 00                                           ".
+04BD                          L$749:
+04BD    6C 00                                           l.
+04BF                          L$750:
+04BF    7A 00                                           z.
+04C1                          L$751:
+04C1    52 00                                           R.
+04C3                          L$752:
+04C3    C1 00                                           ..
+04C5                          L$753:
+04C5    C2 00                                           ..
+04C7                          L$754:
+04C7    41 00                                           A.
+04C9                          L$755:
+04C9    C4 00                                           ..
+04CB                          L$756:
+04CB    4C 00                                           L.
+04CD                          L$757:
+04CD    43 00                                           C.
+04CF                          L$758:
+04CF    C7 00                                           ..
+04D1                          L$759:
+04D1    43 00                                           C.
+04D3                          L$760:
+04D3    C9 00                                           ..
+04D5                          L$761:
+04D5    45 00                                           E.
+04D7                          L$762:
+04D7    CB 00                                           ..
+04D9                          L$763:
+04D9    45 00                                           E.
+04DB                          L$764:
+04DB    CD 00                                           ..
+04DD                          L$765:
+04DD    CE 00                                           ..
+04DF                          L$766:
+04DF    44 00                                           D.
+04E1                          L$767:
+04E1    44 00                                           D.
+04E3                          L$768:
+04E3    4E 00                                           N.
+04E5                          L$769:
+04E5    4E 00                                           N.
+04E7                          L$770:
+04E7    D3 00                                           ..
+04E9                          L$771:
+04E9    D4 00                                           ..
+04EB                          L$772:
+04EB    4F 00                                           O.
+04ED                          L$773:
+04ED    D6 00                                           ..
+04EF                          L$774:
+04EF    D7 00                                           ..
+04F1                          L$775:
+04F1    52 00                                           R.
+04F3                          L$776:
+04F3    55 00                                           U.
+04F5                          L$777:
+04F5    DA 00                                           ..
+04F7                          L$778:
+04F7    55 00                                           U.
+04F9                          L$779:
+04F9    DC 00                                           ..
+04FB                          L$780:
+04FB    DD 00                                           ..
+04FD                          L$781:
+04FD    54 00                                           T.
+04FF                          L$782:
+04FF    DF 00                                           ..
+0501                          L$783:
+0501    72 00                                           r.
+0503                          L$784:
+0503    E1 00                                           ..
+0505                          L$785:
+0505    E2 00                                           ..
+0507                          L$786:
+0507    61 00                                           a.
+0509                          L$787:
+0509    E4 00                                           ..
+050B                          L$788:
+050B    6C 00                                           l.
+050D                          L$789:
+050D    63 00                                           c.
+050F                          L$790:
+050F    E7 00                                           ..
+0511                          L$791:
+0511    63 00                                           c.
+0513                          L$792:
+0513    E9 00                                           ..
+0515                          L$793:
+0515    65 00                                           e.
+0517                          L$794:
+0517    EB 00                                           ..
+0519                          L$795:
+0519    65 00                                           e.
+051B                          L$796:
+051B    ED 00                                           ..
+051D                          L$797:
+051D    EE 00                                           ..
+051F                          L$798:
+051F    64 00                                           d.
+0521                          L$799:
+0521    64 00                                           d.
+0523                          L$800:
+0523    6E 00                                           n.
+0525                          L$801:
+0525    6E 00                                           n.
+0527                          L$802:
+0527    F3 00                                           ..
+0529                          L$803:
+0529    F4 00                                           ..
+052B                          L$804:
+052B    6F 00                                           o.
+052D                          L$805:
+052D    F6 00                                           ..
+052F                          L$806:
+052F    F7 00                                           ..
+0531                          L$807:
+0531    72 00                                           r.
+0533                          L$808:
+0533    75 00                                           u.
+0535                          L$809:
+0535    FA 00                                           ..
+0537                          L$810:
+0537    75 00                                           u.
+0539                          L$811:
+0539    75 00                                           u.
+053B                          L$812:
+053B    FD 00                                           ..
+053D                          L$813:
+053D    74 00                                           t.
+053F                          L$814:
+053F    27 00                                           '.
+0541                          L$815:
+0541    45 00                                           E.
+0543                          L$816:
+0543    00                                              .
+0544                          L$817:
+0544    2C 00                                           ,.
+0546                          L$818:
+0546    66 00                                           f.
+0548                          L$819:
+0548    2C 2C 00                                        ,,.
+054B                          L$820:
+054B    2E 2E 2E 00                                     ....
+054F                          L$821:
+054F    2B 00                                           +.
+0551                          L$822:
+0551    2B 00                                           +.
+0553                          L$823:
+0553    5E 00                                           ^.
+0555                          L$824:
+0555    25 00                                           %.
+0557                          L$825:
+0557    53 00                                           S.
+0559                          L$826:
+0559    3C 00                                           <.
+055B                          L$827:
+055B    4F 45 00                                        OE.
+055E                          L$828:
+055E    00                                              .
+055F                          L$829:
+055F    5A 00                                           Z.
+0561                          L$830:
+0561    00                                              .
+0562                          L$831:
+0562    00                                              .
+0563                          L$832:
+0563    27 00                                           '.
+0565                          L$833:
+0565    27 00                                           '.
+0567                          L$834:
+0567    22 00                                           ".
+0569                          L$835:
+0569    22 00                                           ".
+056B                          L$836:
+056B    95 00                                           ..
+056D                          L$837:
+056D    2D 00                                           -.
+056F                          L$838:
+056F    2D 00                                           -.
+0571                          L$839:
+0571    7E 00                                           ~.
+0573                          L$840:
+0573    54 4D 00                                        TM.
+0576                          L$841:
+0576    73 00                                           s.
+0578                          L$842:
+0578    3E 00                                           >.
+057A                          L$843:
+057A    6F 65 00                                        oe.
+057D                          L$844:
+057D    00                                              .
+057E                          L$845:
+057E    7A 00                                           z.
+0580                          L$846:
+0580    59 00                                           Y.
+0582                          L$847:
+0582    A0 00                                           ..
+0584                          L$848:
+0584    A1 00                                           ..
+0586                          L$849:
+0586    A2 00                                           ..
+0588                          L$850:
+0588    A3 00                                           ..
+058A                          L$851:
+058A    A4 00                                           ..
+058C                          L$852:
+058C    A5 00                                           ..
+058E                          L$853:
+058E    A6 00                                           ..
+0590                          L$854:
+0590    A7 00                                           ..
+0592                          L$855:
+0592    A8 00                                           ..
+0594                          L$856:
+0594    A9 00                                           ..
+0596                          L$857:
+0596    AA 00                                           ..
+0598                          L$858:
+0598    AB 00                                           ..
+059A                          L$859:
+059A    AC 00                                           ..
+059C                          L$860:
+059C    AD 00                                           ..
+059E                          L$861:
+059E    AE 00                                           ..
+05A0                          L$862:
+05A0    AF 00                                           ..
+05A2                          L$863:
+05A2    B0 00                                           ..
+05A4                          L$864:
+05A4    B1 00                                           ..
+05A6                          L$865:
+05A6    B2 00                                           ..
+05A8                          L$866:
+05A8    B3 00                                           ..
+05AA                          L$867:
+05AA    B4 00                                           ..
+05AC                          L$868:
+05AC    B5 00                                           ..
+05AE                          L$869:
+05AE    B6 00                                           ..
+05B0                          L$870:
+05B0    B7 00                                           ..
+05B2                          L$871:
+05B2    B8 00                                           ..
+05B4                          L$872:
+05B4    B9 00                                           ..
+05B6                          L$873:
+05B6    BA 00                                           ..
+05B8                          L$874:
+05B8    BB 00                                           ..
+05BA                          L$875:
+05BA    BC 00                                           ..
+05BC                          L$876:
+05BC    BD 00                                           ..
+05BE                          L$877:
+05BE    BE 00                                           ..
+05C0                          L$878:
+05C0    BF 00                                           ..
+05C2                          L$879:
+05C2    C0 00                                           ..
+05C4                          L$880:
+05C4    C1 00                                           ..
+05C6                          L$881:
+05C6    C2 00                                           ..
+05C8                          L$882:
+05C8    C3 00                                           ..
+05CA                          L$883:
+05CA    C4 00                                           ..
+05CC                          L$884:
+05CC    C5 00                                           ..
+05CE                          L$885:
+05CE    C6 00                                           ..
+05D0                          L$886:
+05D0    C7 00                                           ..
+05D2                          L$887:
+05D2    C8 00                                           ..
+05D4                          L$888:
+05D4    C9 00                                           ..
+05D6                          L$889:
+05D6    CA 00                                           ..
+05D8                          L$890:
+05D8    CB 00                                           ..
+05DA                          L$891:
+05DA    CC 00                                           ..
+05DC                          L$892:
+05DC    CD 00                                           ..
+05DE                          L$893:
+05DE    CE 00                                           ..
+05E0                          L$894:
+05E0    CF 00                                           ..
+05E2                          L$895:
+05E2    D0 00                                           ..
+05E4                          L$896:
+05E4    D1 00                                           ..
+05E6                          L$897:
+05E6    D2 00                                           ..
+05E8                          L$898:
+05E8    D3 00                                           ..
+05EA                          L$899:
+05EA    D4 00                                           ..
+05EC                          L$900:
+05EC    D5 00                                           ..
+05EE                          L$901:
+05EE    D6 00                                           ..
+05F0                          L$902:
+05F0    D7 00                                           ..
+05F2                          L$903:
+05F2    D8 00                                           ..
+05F4                          L$904:
+05F4    D9 00                                           ..
+05F6                          L$905:
+05F6    DA 00                                           ..
+05F8                          L$906:
+05F8    DB 00                                           ..
+05FA                          L$907:
+05FA    DC 00                                           ..
+05FC                          L$908:
+05FC    DD 00                                           ..
+05FE                          L$909:
+05FE    DE 00                                           ..
+0600                          L$910:
+0600    DF 00                                           ..
+0602                          L$911:
+0602    E0 00                                           ..
+0604                          L$912:
+0604    E1 00                                           ..
+0606                          L$913:
+0606    E2 00                                           ..
+0608                          L$914:
+0608    E3 00                                           ..
+060A                          L$915:
+060A    E4 00                                           ..
+060C                          L$916:
+060C    E5 00                                           ..
+060E                          L$917:
+060E    E6 00                                           ..
+0610                          L$918:
+0610    E7 00                                           ..
+0612                          L$919:
+0612    E8 00                                           ..
+0614                          L$920:
+0614    E9 00                                           ..
+0616                          L$921:
+0616    EA 00                                           ..
+0618                          L$922:
+0618    EB 00                                           ..
+061A                          L$923:
+061A    EC 00                                           ..
+061C                          L$924:
+061C    ED 00                                           ..
+061E                          L$925:
+061E    EE 00                                           ..
+0620                          L$926:
+0620    EF 00                                           ..
+0622                          L$927:
+0622    F0 00                                           ..
+0624                          L$928:
+0624    F1 00                                           ..
+0626                          L$929:
+0626    F2 00                                           ..
+0628                          L$930:
+0628    F3 00                                           ..
+062A                          L$931:
+062A    F4 00                                           ..
+062C                          L$932:
+062C    F5 00                                           ..
+062E                          L$933:
+062E    F6 00                                           ..
+0630                          L$934:
+0630    F7 00                                           ..
+0632                          L$935:
+0632    F8 00                                           ..
+0634                          L$936:
+0634    F9 00                                           ..
+0636                          L$937:
+0636    FA 00                                           ..
+0638                          L$938:
+0638    FB 00                                           ..
+063A                          L$939:
+063A    FC 00                                           ..
+063C                          L$940:
+063C    FD 00                                           ..
+063E                          L$941:
+063E    FE 00                                           ..
+0640                          L$942:
+0640    FF 00                                           ..
+0642                          L$943:
+0642    71 75 6F 74 00                                  quot.
+0647                          L$944:
+0647    22 00                                           ".
+0649                          L$945:
+0649    61 6D 70 00                                     amp.
+064D                          L$946:
+064D    26 00                                           &.
+064F                          L$947:
+064F    6C 74 00                                        lt.
+0652                          L$948:
+0652    3C 00                                           <.
+0654                          L$949:
+0654    67 74 00                                        gt.
+0657                          L$950:
+0657    3E 00                                           >.
+0659                          L$951:
+0659    6E 62 73 70 00                                  nbsp.
+065E                          L$952:
+065E    1F 00                                           ..
+0660                          L$953:
+0660    6C 61 71 75 6F 00                               laquo.
+0666                          L$954:
+0666    3C 3C 00                                        <<.
+0669                          L$955:
+0669    72 61 71 75 6F 00                               raquo.
+066F                          L$956:
+066F    3E 3E 00                                        >>.
+0672                          L$957:
+0672    62 75 6C 6C 00                                  bull.
+0677                          L$958:
+0677    95 00                                           ..
+0679                          L$959:
+0679    69 65 78 63 6C 00                               iexcl.
+067F                          L$960:
+067F    A1 00                                           ..
+0681                          L$961:
+0681    63 65 6E 74 00                                  cent.
+0686                          L$962:
+0686    A2 00                                           ..
+0688                          L$963:
+0688    70 6F 75 6E 64 00                               pound.
+068E                          L$964:
+068E    A3 00                                           ..
+0690                          L$965:
+0690    63 75 72 72 65 6E 00                            curren.
+0697                          L$966:
+0697    A4 00                                           ..
+0699                          L$967:
+0699    79 65 6E 00                                     yen.
+069D                          L$968:
+069D    A5 00                                           ..
+069F                          L$969:
+069F    62 72 76 62 61 72 00                            brvbar.
+06A6                          L$970:
+06A6    A6 00                                           ..
+06A8                          L$971:
+06A8    73 65 63 74 00                                  sect.
+06AD                          L$972:
+06AD    A7 00                                           ..
+06AF                          L$973:
+06AF    75 6D 6C 00                                     uml.
+06B3                          L$974:
+06B3    A8 00                                           ..
+06B5                          L$975:
+06B5    63 6F 70 79 00                                  copy.
+06BA                          L$976:
+06BA    A9 00                                           ..
+06BC                          L$977:
+06BC    6F 72 64 66 00                                  ordf.
+06C1                          L$978:
+06C1    AA 00                                           ..
+06C3                          L$979:
+06C3    6C 61 71 75 6F 00                               laquo.
+06C9                          L$980:
+06C9    AB 00                                           ..
+06CB                          L$981:
+06CB    6E 6F 74 00                                     not.
+06CF                          L$982:
+06CF    AC 00                                           ..
+06D1                          L$983:
+06D1    73 68 79 00                                     shy.
+06D5                          L$984:
+06D5    AD 00                                           ..
+06D7                          L$985:
+06D7    72 65 67 00                                     reg.
+06DB                          L$986:
+06DB    AE 00                                           ..
+06DD                          L$987:
+06DD    6D 61 63 72 00                                  macr.
+06E2                          L$988:
+06E2    AF 00                                           ..
+06E4                          L$989:
+06E4    64 65 67 00                                     deg.
+06E8                          L$990:
+06E8    B0 00                                           ..
+06EA                          L$991:
+06EA    70 6C 75 73 6D 6E 00                            plusmn.
+06F1                          L$992:
+06F1    B1 00                                           ..
+06F3                          L$993:
+06F3    73 75 70 32 00                                  sup2.
+06F8                          L$994:
+06F8    B2 00                                           ..
+06FA                          L$995:
+06FA    73 75 70 33 00                                  sup3.
+06FF                          L$996:
+06FF    B3 00                                           ..
+0701                          L$997:
+0701    61 63 75 74 65 00                               acute.
+0707                          L$998:
+0707    B4 00                                           ..
+0709                          L$999:
+0709    6D 69 63 72 6F 00                               micro.
+070F                          L$1000:
+070F    B5 00                                           ..
+0711                          L$1001:
+0711    70 61 72 61 00                                  para.
+0716                          L$1002:
+0716    B6 00                                           ..
+0718                          L$1003:
+0718    6D 69 64 64 6F 74 00                            middot.
+071F                          L$1004:
+071F    B7 00                                           ..
+0721                          L$1005:
+0721    63 65 64 69 6C 00                               cedil.
+0727                          L$1006:
+0727    B8 00                                           ..
+0729                          L$1007:
+0729    73 75 70 31 00                                  sup1.
+072E                          L$1008:
+072E    B9 00                                           ..
+0730                          L$1009:
+0730    6F 72 64 6D 00                                  ordm.
+0735                          L$1010:
+0735    BA 00                                           ..
+0737                          L$1011:
+0737    72 61 71 75 6F 00                               raquo.
+073D                          L$1012:
+073D    BB 00                                           ..
+073F                          L$1013:
+073F    66 72 61 63 31 34 00                            frac14.
+0746                          L$1014:
+0746    BC 00                                           ..
+0748                          L$1015:
+0748    66 72 61 63 31 32 00                            frac12.
+074F                          L$1016:
+074F    BD 00                                           ..
+0751                          L$1017:
+0751    66 72 61 63 33 34 00                            frac34.
+0758                          L$1018:
+0758    BE 00                                           ..
+075A                          L$1019:
+075A    69 71 75 65 73 74 00                            iquest.
+0761                          L$1020:
+0761    BF 00                                           ..
+0763                          L$1021:
+0763    41 67 72 61 76 65 00                            Agrave.
+076A                          L$1022:
+076A    C0 00                                           ..
+076C                          L$1023:
+076C    41 61 63 75 74 65 00                            Aacute.
+0773                          L$1024:
+0773    C1 00                                           ..
+0775                          L$1025:
+0775    41 63 69 72 63 00                               Acirc.
+077B                          L$1026:
+077B    C2 00                                           ..
+077D                          L$1027:
+077D    41 74 69 6C 64 65 00                            Atilde.
+0784                          L$1028:
+0784    C3 00                                           ..
+0786                          L$1029:
+0786    41 75 6D 6C 00                                  Auml.
+078B                          L$1030:
+078B    C4 00                                           ..
+078D                          L$1031:
+078D    41 72 69 6E 67 00                               Aring.
+0793                          L$1032:
+0793    C5 00                                           ..
+0795                          L$1033:
+0795    41 45 6C 69 67 00                               AElig.
+079B                          L$1034:
+079B    C6 00                                           ..
+079D                          L$1035:
+079D    43 63 65 64 69 6C 00                            Ccedil.
+07A4                          L$1036:
+07A4    C7 00                                           ..
+07A6                          L$1037:
+07A6    45 67 72 61 76 65 00                            Egrave.
+07AD                          L$1038:
+07AD    C8 00                                           ..
+07AF                          L$1039:
+07AF    45 61 63 75 74 65 00                            Eacute.
+07B6                          L$1040:
+07B6    C9 00                                           ..
+07B8                          L$1041:
+07B8    45 63 69 72 63 00                               Ecirc.
+07BE                          L$1042:
+07BE    CA 00                                           ..
+07C0                          L$1043:
+07C0    45 75 6D 6C 00                                  Euml.
+07C5                          L$1044:
+07C5    CB 00                                           ..
+07C7                          L$1045:
+07C7    49 67 72 61 76 65 00                            Igrave.
+07CE                          L$1046:
+07CE    CC 00                                           ..
+07D0                          L$1047:
+07D0    49 61 63 75 74 65 00                            Iacute.
+07D7                          L$1048:
+07D7    CD 00                                           ..
+07D9                          L$1049:
+07D9    49 63 69 72 63 00                               Icirc.
+07DF                          L$1050:
+07DF    CE 00                                           ..
+07E1                          L$1051:
+07E1    49 75 6D 6C 00                                  Iuml.
+07E6                          L$1052:
+07E6    CF 00                                           ..
+07E8                          L$1053:
+07E8    45 54 48 00                                     ETH.
+07EC                          L$1054:
+07EC    D0 00                                           ..
+07EE                          L$1055:
+07EE    4E 74 69 6C 64 65 00                            Ntilde.
+07F5                          L$1056:
+07F5    D1 00                                           ..
+07F7                          L$1057:
+07F7    4F 67 72 61 76 65 00                            Ograve.
+07FE                          L$1058:
+07FE    D2 00                                           ..
+0800                          L$1059:
+0800    4F 61 63 75 74 65 00                            Oacute.
+0807                          L$1060:
+0807    D3 00                                           ..
+0809                          L$1061:
+0809    4F 63 69 72 63 00                               Ocirc.
+080F                          L$1062:
+080F    D4 00                                           ..
+0811                          L$1063:
+0811    4F 74 69 6C 64 65 00                            Otilde.
+0818                          L$1064:
+0818    D5 00                                           ..
+081A                          L$1065:
+081A    4F 75 6D 6C 00                                  Ouml.
+081F                          L$1066:
+081F    D6 00                                           ..
+0821                          L$1067:
+0821    74 69 6D 65 73 00                               times.
+0827                          L$1068:
+0827    D7 00                                           ..
+0829                          L$1069:
+0829    4F 73 6C 61 73 68 00                            Oslash.
+0830                          L$1070:
+0830    D8 00                                           ..
+0832                          L$1071:
+0832    55 67 72 61 76 65 00                            Ugrave.
+0839                          L$1072:
+0839    D9 00                                           ..
+083B                          L$1073:
+083B    55 61 63 75 74 65 00                            Uacute.
+0842                          L$1074:
+0842    DA 00                                           ..
+0844                          L$1075:
+0844    55 63 69 72 63 00                               Ucirc.
+084A                          L$1076:
+084A    DB 00                                           ..
+084C                          L$1077:
+084C    55 75 6D 6C 00                                  Uuml.
+0851                          L$1078:
+0851    DC 00                                           ..
+0853                          L$1079:
+0853    59 61 63 75 74 65 00                            Yacute.
+085A                          L$1080:
+085A    DD 00                                           ..
+085C                          L$1081:
+085C    54 48 4F 52 4E 00                               THORN.
+0862                          L$1082:
+0862    DE 00                                           ..
+0864                          L$1083:
+0864    73 7A 6C 69 67 00                               szlig.
+086A                          L$1084:
+086A    DF 00                                           ..
+086C                          L$1085:
+086C    61 67 72 61 76 65 00                            agrave.
+0873                          L$1086:
+0873    E0 00                                           ..
+0875                          L$1087:
+0875    61 61 63 75 74 65 00                            aacute.
+087C                          L$1088:
+087C    E1 00                                           ..
+087E                          L$1089:
+087E    61 63 69 72 63 00                               acirc.
+0884                          L$1090:
+0884    E2 00                                           ..
+0886                          L$1091:
+0886    61 74 69 6C 64 65 00                            atilde.
+088D                          L$1092:
+088D    E3 00                                           ..
+088F                          L$1093:
+088F    61 75 6D 6C 00                                  auml.
+0894                          L$1094:
+0894    E4 00                                           ..
+0896                          L$1095:
+0896    61 72 69 6E 67 00                               aring.
+089C                          L$1096:
+089C    E5 00                                           ..
+089E                          L$1097:
+089E    61 65 6C 69 67 00                               aelig.
+08A4                          L$1098:
+08A4    E6 00                                           ..
+08A6                          L$1099:
+08A6    63 63 65 64 69 6C 00                            ccedil.
+08AD                          L$1100:
+08AD    E7 00                                           ..
+08AF                          L$1101:
+08AF    65 67 72 61 76 65 00                            egrave.
+08B6                          L$1102:
+08B6    E8 00                                           ..
+08B8                          L$1103:
+08B8    65 61 63 75 74 65 00                            eacute.
+08BF                          L$1104:
+08BF    E9 00                                           ..
+08C1                          L$1105:
+08C1    65 63 69 72 63 00                               ecirc.
+08C7                          L$1106:
+08C7    EA 00                                           ..
+08C9                          L$1107:
+08C9    65 75 6D 6C 00                                  euml.
+08CE                          L$1108:
+08CE    EB 00                                           ..
+08D0                          L$1109:
+08D0    69 67 72 61 76 65 00                            igrave.
+08D7                          L$1110:
+08D7    EC 00                                           ..
+08D9                          L$1111:
+08D9    69 61 63 75 74 65 00                            iacute.
+08E0                          L$1112:
+08E0    ED 00                                           ..
+08E2                          L$1113:
+08E2    69 63 69 72 63 00                               icirc.
+08E8                          L$1114:
+08E8    EE 00                                           ..
+08EA                          L$1115:
+08EA    69 75 6D 6C 00                                  iuml.
+08EF                          L$1116:
+08EF    EF 00                                           ..
+08F1                          L$1117:
+08F1    65 74 68 00                                     eth.
+08F5                          L$1118:
+08F5    F0 00                                           ..
+08F7                          L$1119:
+08F7    6E 74 69 6C 64 65 00                            ntilde.
+08FE                          L$1120:
+08FE    F1 00                                           ..
+0900                          L$1121:
+0900    6F 67 72 61 76 65 00                            ograve.
+0907                          L$1122:
+0907    F2 00                                           ..
+0909                          L$1123:
+0909    6F 61 63 75 74 65 00                            oacute.
+0910                          L$1124:
+0910    F3 00                                           ..
+0912                          L$1125:
+0912    6F 63 69 72 63 00                               ocirc.
+0918                          L$1126:
+0918    F4 00                                           ..
+091A                          L$1127:
+091A    6F 74 69 6C 64 65 00                            otilde.
+0921                          L$1128:
+0921    F5 00                                           ..
+0923                          L$1129:
+0923    6F 75 6D 6C 00                                  ouml.
+0928                          L$1130:
+0928    F6 00                                           ..
+092A                          L$1131:
+092A    64 69 76 69 64 65 00                            divide.
+0931                          L$1132:
+0931    F7 00                                           ..
+0933                          L$1133:
+0933    6F 73 6C 61 73 68 00                            oslash.
+093A                          L$1134:
+093A    F8 00                                           ..
+093C                          L$1135:
+093C    75 67 72 61 76 65 00                            ugrave.
+0943                          L$1136:
+0943    F9 00                                           ..
+0945                          L$1137:
+0945    75 61 63 75 74 65 00                            uacute.
+094C                          L$1138:
+094C    FA 00                                           ..
+094E                          L$1139:
+094E    75 63 69 72 63 00                               ucirc.
+0954                          L$1140:
+0954    FB 00                                           ..
+0956                          L$1141:
+0956    75 75 6D 6C 00                                  uuml.
+095B                          L$1142:
+095B    FC 00                                           ..
+095D                          L$1143:
+095D    79 61 63 75 74 65 00                            yacute.
+0964                          L$1144:
+0964    FD 00                                           ..
+0966                          L$1145:
+0966    74 68 6F 72 6E 00                               thorn.
+096C                          L$1146:
+096C    FE 00                                           ..
+096E                          L$1147:
+096E    79 75 6D 6C 00                                  yuml.
+0973                          L$1148:
+0973    FF 00                                           ..
+0975                          L$1149:
+0975    62 6C 61 63 6B 00                               black.
+097B                          L$1150:
+097B    77 68 69 74 65 00                               white.
+0981                          L$1151:
+0981    67 72 61 79 00                                  gray.
+0986                          L$1152:
+0986    67 72 65 79 00                                  grey.
+098B                          L$1153:
+098B    73 69 6C 76 65 72 00                            silver.
+0992                          L$1154:
+0992    72 65 64 00                                     red.
+0996                          L$1155:
+0996    6D 61 72 6F 6F 6E 00                            maroon.
+099D                          L$1156:
+099D    79 65 6C 6C 6F 77 00                            yellow.
+09A4                          L$1157:
+09A4    6F 6C 69 76 65 00                               olive.
+09AA                          L$1158:
+09AA    6C 69 6D 65 00                                  lime.
+09AF                          L$1159:
+09AF    67 72 65 65 6E 00                               green.
+09B5                          L$1160:
+09B5    61 71 75 61 00                                  aqua.
+09BA                          L$1161:
+09BA    74 65 61 6C 00                                  teal.
+09BF                          L$1162:
+09BF    62 6C 75 65 00                                  blue.
+09C4                          L$1163:
+09C4    6E 61 76 79 00                                  navy.
+09C9                          L$1164:
+09C9    66 75 63 68 73 69 61 00                         fuchsia.
+09D1                          L$1165:
+09D1    70 75 72 70 6C 65 00                            purple.
+09D8                          L$1166:
+09D8    6F 72 61 6E 67 65 00                            orange.
 
 File contains no line numbers.
 Comdat: far MemBlockHandle::MemBlockHandle( MemBlockHandle const far & ) SEGMENT ANY 'Parser_TEXT' 00000018 bytes
@@ -5911,19 +5991,19 @@ Comdat: Stack<HTMLParseContext far >::Entry far * far Allocator::Alloc<Stack<HTM
 000A    BB 12 00                  MOV         BX,0x0012 
 000D    26 FF 1D                  CALL        dword ptr ES:[DI] 
 0010    85 D2                     TEST        DX,DX 
-0012    75 04                     JNE         L$1162 
+0012    75 04                     JNE         L$1167 
 0014    85 C0                     TEST        AX,AX 
-0016    74 0E                     JE          L$1163 
-0018                          L$1162:
+0016    74 0E                     JE          L$1168 
+0018                          L$1167:
 0018    89 C3                     MOV         BX,AX 
 001A    89 D1                     MOV         CX,DX 
 001C    B8 12 00                  MOV         AX,0x0012 
 001F    9A 00 00 00 00            CALL        void far * far operator new( int unsigned, void far * ) 
-0024    EB 04                     JMP         L$1164 
-0026                          L$1163:
+0024    EB 04                     JMP         L$1169 
+0026                          L$1168:
 0026    31 C0                     XOR         AX,AX 
 0028    31 D2                     XOR         DX,DX 
-002A                          L$1164:
+002A                          L$1169:
 002A    5F                        POP         DI 
 002B    5E                        POP         SI 
 002C    59                        POP         CX 
@@ -5958,19 +6038,19 @@ Comdat: Stack<Coord far >::Entry far * far Allocator::Alloc<Stack<Coord far >::E
 000A    BB 0C 00                  MOV         BX,0x000c 
 000D    26 FF 1D                  CALL        dword ptr ES:[DI] 
 0010    85 D2                     TEST        DX,DX 
-0012    75 04                     JNE         L$1165 
+0012    75 04                     JNE         L$1170 
 0014    85 C0                     TEST        AX,AX 
-0016    74 0E                     JE          L$1166 
-0018                          L$1165:
+0016    74 0E                     JE          L$1171 
+0018                          L$1170:
 0018    89 C3                     MOV         BX,AX 
 001A    89 D1                     MOV         CX,DX 
 001C    B8 0C 00                  MOV         AX,0x000c 
 001F    9A 00 00 00 00            CALL        void far * far operator new( int unsigned, void far * ) 
-0024    EB 04                     JMP         L$1167 
-0026                          L$1166:
+0024    EB 04                     JMP         L$1172 
+0026                          L$1171:
 0026    31 C0                     XOR         AX,AX 
 0028    31 D2                     XOR         DX,DX 
-002A                          L$1167:
+002A                          L$1172:
 002A    5F                        POP         DI 
 002B    5E                        POP         SI 
 002C    59                        POP         CX 
@@ -6001,19 +6081,19 @@ Comdat: Stack<LayoutParams far >::Entry far * far Allocator::Alloc<Stack<LayoutP
 000A    BB 0C 00                  MOV         BX,0x000c 
 000D    26 FF 1D                  CALL        dword ptr ES:[DI] 
 0010    85 D2                     TEST        DX,DX 
-0012    75 04                     JNE         L$1168 
+0012    75 04                     JNE         L$1173 
 0014    85 C0                     TEST        AX,AX 
-0016    74 0E                     JE          L$1169 
-0018                          L$1168:
+0016    74 0E                     JE          L$1174 
+0018                          L$1173:
 0018    89 C3                     MOV         BX,AX 
 001A    89 D1                     MOV         CX,DX 
 001C    B8 0C 00                  MOV         AX,0x000c 
 001F    9A 00 00 00 00            CALL        void far * far operator new( int unsigned, void far * ) 
-0024    EB 04                     JMP         L$1170 
-0026                          L$1169:
+0024    EB 04                     JMP         L$1175 
+0026                          L$1174:
 0026    31 C0                     XOR         AX,AX 
 0028    31 D2                     XOR         DX,DX 
-002A                          L$1170:
+002A                          L$1175:
 002A    5F                        POP         DI 
 002B    5E                        POP         SI 
 002C    59                        POP         CX 
@@ -6042,7 +6122,7 @@ bool far AttributeParser::Parse()
 bool far HTMLParser::IsWhiteSpace( char )
 			Parser_TEXT		00000EED
 bool far HTMLParser::SetContentType( char const far * )
-			Parser_TEXT		000018AF
+			Parser_TEXT		00001944
 char const far * far ampersandEscapeSequences[]
 			_DATA			00000900
 char const far * far HTMLParser::GetUnicodeString( int )
@@ -6050,7 +6130,7 @@ char const far * far HTMLParser::GetUnicodeString( int )
 char far AttributeParser::attributeStringBuffer[]
 			_BSS			00000008
 char unsigned far HTMLParser::ParseColourCode( char const far * )
-			Parser_TEXT		0000174E
+			Parser_TEXT		000017EF
 far AttributeParser::AttributeParser( char const far *, bool )
 			Parser_TEXT		0000149C
 far HTMLParser::HTMLParser( Page far & )

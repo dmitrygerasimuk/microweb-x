@@ -2,7 +2,7 @@ Module: F:\DOS\MICROWEB\dev\src\Node.cpp
 GROUP: 'DGROUP' CONST,CONST2,_DATA,_BSS,XIB,XI,XIE
 
 File contains no line numbers.
-Segment: Node_TEXT BYTE USE16 00000AEA bytes
+Segment: Node_TEXT BYTE USE16 00000AF9 bytes
 0000                          void far .fn_init():
 0000    53                        PUSH        BX 
 0001    52                        PUSH        DX 
@@ -43,7 +43,7 @@ Segment: Node_TEXT BYTE USE16 00000AEA bytes
 0058                          L$6:
 0058    36 A3 08 00               MOV         word ptr SS:NodeHandler far * far Node::nodeHandlers[]+0x8,AX 
 005C    89 96 0A 00               MOV         word ptr NodeHandler far * far Node::nodeHandlers[]+0xa[BP],DX 
-0060    B8 06 00                  MOV         AX,0x0006 
+0060    B8 0E 00                  MOV         AX,0x000e 
 0063    9A 00 00 00 00            CALL        void far * far operator new( int unsigned ) 
 0068    85 D2                     TEST        DX,DX 
 006A    75 04                     JNE         L$7 
@@ -955,13 +955,13 @@ Routine Size: 52 bytes,    Routine Base: Node_TEXT + 07E4
 081D    89 E5                     MOV         BP,SP 
 081F    83 EC 14                  SUB         SP,0x0014 
 0822    89 C7                     MOV         DI,AX 
-0824    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+0824    89 56 FC                  MOV         word ptr -0x4[BP],DX 
 0827    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
 082C    C4 37                     LES         SI,dword ptr [BX] 
 082E    89 D8                     MOV         AX,BX 
 0830    8C DA                     MOV         DX,DS 
 0832    26 FF 5C 0C               CALL        dword ptr ES:0xc[SI] 
-0836    FF 76 FE                  PUSH        word ptr -0x2[BP] 
+0836    FF 76 FC                  PUSH        word ptr -0x4[BP] 
 0839    57                        PUSH        DI 
 083A    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
 083E    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
@@ -969,7 +969,7 @@ Routine Size: 52 bytes,    Routine Base: Node_TEXT + 07E4
 0846    8C D1                     MOV         CX,SS 
 0848    8D 5E EC                  LEA         BX,-0x14[BP] 
 084B    9A 00 00 00 00            CALL        void far PageRenderer::GenerateDrawContext( DrawContext far &, Node far * ) 
-0850    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0850    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
 0853    8A 45 02                  MOV         AL,byte ptr 0x2[DI] 
 0856    24 7F                     AND         AL,0x7f 
 0858    34 C0                     XOR         AL,0xc0 
@@ -980,349 +980,354 @@ Routine Size: 52 bytes,    Routine Base: Node_TEXT + 07E4
 0861    D1 E3                     SHL         BX,0x01 
 0863    36 C5 B7 00 00            LDS         SI,dword ptr SS:NodeHandler far * far Node::nodeHandlers[][BX] 
 0868    8B 04                     MOV         AX,word ptr [SI] 
-086A    89 46 FC                  MOV         word ptr -0x4[BP],AX 
+086A    89 46 FE                  MOV         word ptr -0x2[BP],AX 
 086D    8E 44 02                  MOV         ES,word ptr 0x2[SI] 
-0870    FF 76 FE                  PUSH        word ptr -0x2[BP] 
+0870    FF 76 FC                  PUSH        word ptr -0x4[BP] 
 0873    57                        PUSH        DI 
 0874    8C D1                     MOV         CX,SS 
 0876    8D 5E EC                  LEA         BX,-0x14[BP] 
 0879    89 F0                     MOV         AX,SI 
 087B    8C DA                     MOV         DX,DS 
-087D    8B 76 FC                  MOV         SI,word ptr -0x4[BP] 
+087D    8B 76 FE                  MOV         SI,word ptr -0x2[BP] 
 0880    26 FF 1C                  CALL        dword ptr ES:[SI] 
 0883    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
 0888    C4 37                     LES         SI,dword ptr [BX] 
 088A    89 D8                     MOV         AX,BX 
 088C    8C DA                     MOV         DX,DS 
 088E    26 FF 5C 10               CALL        dword ptr ES:0x10[SI] 
-0892                          L$104:
-0892    89 EC                     MOV         SP,BP 
-0894    5D                        POP         BP 
-0895    5F                        POP         DI 
-0896    5E                        POP         SI 
-0897    59                        POP         CX 
-0898    5B                        POP         BX 
-0899    CB                        RETF        
+0892    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
+0897    C4 37                     LES         SI,dword ptr [BX] 
+0899    89 D8                     MOV         AX,BX 
+089B    8C DA                     MOV         DX,DS 
+089D    26 FF 5C 28               CALL        dword ptr ES:0x28[SI] 
+08A1                          L$104:
+08A1    89 EC                     MOV         SP,BP 
+08A3    5D                        POP         BP 
+08A4    5F                        POP         DI 
+08A5    5E                        POP         SI 
+08A6    59                        POP         CX 
+08A7    5B                        POP         BX 
+08A8    CB                        RETF        
 
-Routine Size: 130 bytes,    Routine Base: Node_TEXT + 0818
+Routine Size: 145 bytes,    Routine Base: Node_TEXT + 0818
 
-089A                          Node far * far Node::GetPreviousInTree():
-089A    53                        PUSH        BX 
-089B    51                        PUSH        CX 
-089C    56                        PUSH        SI 
-089D    57                        PUSH        DI 
-089E    55                        PUSH        BP 
-089F    89 E5                     MOV         BP,SP 
-08A1    50                        PUSH        AX 
-08A2    8E DA                     MOV         DS,DX 
-08A4    89 C3                     MOV         BX,AX 
-08A6    83 C3 0B                  ADD         BX,0x000b 
-08A9    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
-08AC    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
-08AF    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
-08B3    8B 1F                     MOV         BX,word ptr [BX] 
-08B5    85 DB                     TEST        BX,BX 
-08B7    75 06                     JNE         L$105 
-08B9    83 7E FE 00               CMP         word ptr -0x2[BP],0x0000 
-08BD    74 57                     JE          L$107 
-08BF                          L$105:
-08BF    89 C3                     MOV         BX,AX 
-08C1    83 C3 0B                  ADD         BX,0x000b 
-08C4    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
-08C7    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
-08CA    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
-08CE    8E 1F                     MOV         DS,word ptr [BX] 
-08D0    8B 5E FE                  MOV         BX,word ptr -0x2[BP] 
-08D3    83 C3 11                  ADD         BX,0x0011 
-08D6    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
-08D9    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
-08DC    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
-08E0    8B 1F                     MOV         BX,word ptr [BX] 
-08E2    39 D3                     CMP         BX,DX 
-08E4    75 15                     JNE         L$106 
-08E6    3B 46 FE                  CMP         AX,word ptr -0x2[BP] 
-08E9    75 10                     JNE         L$106 
-08EB    8E DA                     MOV         DS,DX 
-08ED    89 C3                     MOV         BX,AX 
-08EF    83 C3 0B                  ADD         BX,0x000b 
-08F2    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
-08F5    30 E4                     XOR         AH,AH 
-08F7    8B 17                     MOV         DX,word ptr [BX] 
-08F9    EB 97                     JMP         L$104 
-08FB                          L$106:
-08FB    8E DA                     MOV         DS,DX 
-08FD    89 C3                     MOV         BX,AX 
-08FF    83 C3 0B                  ADD         BX,0x000b 
-0902    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
-0905    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
-0908    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
-090C    8E 1F                     MOV         DS,word ptr [BX] 
-090E    8B 5E FE                  MOV         BX,word ptr -0x2[BP] 
-0911    83 C3 11                  ADD         BX,0x0011 
-0914    EB 06                     JMP         L$109 
-0916                          L$107:
-0916    E9 88 00                  JMP         L$116 
-0919                          L$108:
-0919    8D 5C 0E                  LEA         BX,0xe[SI] 
-091C                          L$109:
-091C    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
-091F    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
-0922    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
-0926    8B 3F                     MOV         DI,word ptr [BX] 
-0928    8B 76 FE                  MOV         SI,word ptr -0x2[BP] 
-092B    85 FF                     TEST        DI,DI 
-092D    75 04                     JNE         L$110 
-092F    85 F6                     TEST        SI,SI 
-0931    74 E3                     JE          L$107 
-0933                          L$110:
-0933    8E DF                     MOV         DS,DI 
-0935    8D 5C 0E                  LEA         BX,0xe[SI] 
-0938    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
-093B    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
-093E    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
-0942    8B 1F                     MOV         BX,word ptr [BX] 
-0944    39 D3                     CMP         BX,DX 
-0946    75 D1                     JNE         L$108 
-0948    3B 46 FE                  CMP         AX,word ptr -0x2[BP] 
-094B    75 CC                     JNE         L$108 
-094D    89 F0                     MOV         AX,SI 
-094F    89 FA                     MOV         DX,DI 
-0951                          L$111:
-0951    8E DA                     MOV         DS,DX 
-0953    89 C3                     MOV         BX,AX 
-0955    83 C3 11                  ADD         BX,0x0011 
-0958    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
-095B    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
-095E    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
-0962    8B 1F                     MOV         BX,word ptr [BX] 
-0964    85 DB                     TEST        BX,BX 
-0966    75 09                     JNE         L$113 
-0968    83 7E FE 00               CMP         word ptr -0x2[BP],0x0000 
-096C    75 03                     JNE         L$113 
-096E                          L$112:
-096E    E9 21 FF                  JMP         L$104 
-0971                          L$113:
-0971    89 C3                     MOV         BX,AX 
-0973    83 C3 11                  ADD         BX,0x0011 
-0976                          L$114:
-0976    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
-0979    30 E4                     XOR         AH,AH 
-097B    8B 17                     MOV         DX,word ptr [BX] 
-097D    8E DA                     MOV         DS,DX 
-097F    89 C3                     MOV         BX,AX 
-0981    83 C3 0E                  ADD         BX,0x000e 
-0984    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
-0987    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
-098A    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
-098E    8B 1F                     MOV         BX,word ptr [BX] 
-0990    85 DB                     TEST        BX,BX 
-0992    75 06                     JNE         L$115 
-0994    83 7E FE 00               CMP         word ptr -0x2[BP],0x0000 
-0998    74 B7                     JE          L$111 
-099A                          L$115:
-099A    89 C3                     MOV         BX,AX 
-099C    83 C3 0E                  ADD         BX,0x000e 
-099F    EB D5                     JMP         L$114 
-09A1                          L$116:
-09A1    31 C0                     XOR         AX,AX 
-09A3    31 D2                     XOR         DX,DX 
-09A5    EB C7                     JMP         L$112 
+08A9                          Node far * far Node::GetPreviousInTree():
+08A9    53                        PUSH        BX 
+08AA    51                        PUSH        CX 
+08AB    56                        PUSH        SI 
+08AC    57                        PUSH        DI 
+08AD    55                        PUSH        BP 
+08AE    89 E5                     MOV         BP,SP 
+08B0    50                        PUSH        AX 
+08B1    8E DA                     MOV         DS,DX 
+08B3    89 C3                     MOV         BX,AX 
+08B5    83 C3 0B                  ADD         BX,0x000b 
+08B8    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
+08BB    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
+08BE    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
+08C2    8B 1F                     MOV         BX,word ptr [BX] 
+08C4    85 DB                     TEST        BX,BX 
+08C6    75 06                     JNE         L$105 
+08C8    83 7E FE 00               CMP         word ptr -0x2[BP],0x0000 
+08CC    74 57                     JE          L$107 
+08CE                          L$105:
+08CE    89 C3                     MOV         BX,AX 
+08D0    83 C3 0B                  ADD         BX,0x000b 
+08D3    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
+08D6    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
+08D9    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
+08DD    8E 1F                     MOV         DS,word ptr [BX] 
+08DF    8B 5E FE                  MOV         BX,word ptr -0x2[BP] 
+08E2    83 C3 11                  ADD         BX,0x0011 
+08E5    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
+08E8    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
+08EB    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
+08EF    8B 1F                     MOV         BX,word ptr [BX] 
+08F1    39 D3                     CMP         BX,DX 
+08F3    75 15                     JNE         L$106 
+08F5    3B 46 FE                  CMP         AX,word ptr -0x2[BP] 
+08F8    75 10                     JNE         L$106 
+08FA    8E DA                     MOV         DS,DX 
+08FC    89 C3                     MOV         BX,AX 
+08FE    83 C3 0B                  ADD         BX,0x000b 
+0901    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
+0904    30 E4                     XOR         AH,AH 
+0906    8B 17                     MOV         DX,word ptr [BX] 
+0908    EB 97                     JMP         L$104 
+090A                          L$106:
+090A    8E DA                     MOV         DS,DX 
+090C    89 C3                     MOV         BX,AX 
+090E    83 C3 0B                  ADD         BX,0x000b 
+0911    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
+0914    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
+0917    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
+091B    8E 1F                     MOV         DS,word ptr [BX] 
+091D    8B 5E FE                  MOV         BX,word ptr -0x2[BP] 
+0920    83 C3 11                  ADD         BX,0x0011 
+0923    EB 06                     JMP         L$109 
+0925                          L$107:
+0925    E9 88 00                  JMP         L$116 
+0928                          L$108:
+0928    8D 5C 0E                  LEA         BX,0xe[SI] 
+092B                          L$109:
+092B    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
+092E    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
+0931    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
+0935    8B 3F                     MOV         DI,word ptr [BX] 
+0937    8B 76 FE                  MOV         SI,word ptr -0x2[BP] 
+093A    85 FF                     TEST        DI,DI 
+093C    75 04                     JNE         L$110 
+093E    85 F6                     TEST        SI,SI 
+0940    74 E3                     JE          L$107 
+0942                          L$110:
+0942    8E DF                     MOV         DS,DI 
+0944    8D 5C 0E                  LEA         BX,0xe[SI] 
+0947    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
+094A    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
+094D    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
+0951    8B 1F                     MOV         BX,word ptr [BX] 
+0953    39 D3                     CMP         BX,DX 
+0955    75 D1                     JNE         L$108 
+0957    3B 46 FE                  CMP         AX,word ptr -0x2[BP] 
+095A    75 CC                     JNE         L$108 
+095C    89 F0                     MOV         AX,SI 
+095E    89 FA                     MOV         DX,DI 
+0960                          L$111:
+0960    8E DA                     MOV         DS,DX 
+0962    89 C3                     MOV         BX,AX 
+0964    83 C3 11                  ADD         BX,0x0011 
+0967    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
+096A    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
+096D    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
+0971    8B 1F                     MOV         BX,word ptr [BX] 
+0973    85 DB                     TEST        BX,BX 
+0975    75 09                     JNE         L$113 
+0977    83 7E FE 00               CMP         word ptr -0x2[BP],0x0000 
+097B    75 03                     JNE         L$113 
+097D                          L$112:
+097D    E9 21 FF                  JMP         L$104 
+0980                          L$113:
+0980    89 C3                     MOV         BX,AX 
+0982    83 C3 11                  ADD         BX,0x0011 
+0985                          L$114:
+0985    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
+0988    30 E4                     XOR         AH,AH 
+098A    8B 17                     MOV         DX,word ptr [BX] 
+098C    8E DA                     MOV         DS,DX 
+098E    89 C3                     MOV         BX,AX 
+0990    83 C3 0E                  ADD         BX,0x000e 
+0993    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
+0996    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
+0999    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
+099D    8B 1F                     MOV         BX,word ptr [BX] 
+099F    85 DB                     TEST        BX,BX 
+09A1    75 06                     JNE         L$115 
+09A3    83 7E FE 00               CMP         word ptr -0x2[BP],0x0000 
+09A7    74 B7                     JE          L$111 
+09A9                          L$115:
+09A9    89 C3                     MOV         BX,AX 
+09AB    83 C3 0E                  ADD         BX,0x000e 
+09AE    EB D5                     JMP         L$114 
+09B0                          L$116:
+09B0    31 C0                     XOR         AX,AX 
+09B2    31 D2                     XOR         DX,DX 
+09B4    EB C7                     JMP         L$112 
 
-Routine Size: 269 bytes,    Routine Base: Node_TEXT + 089A
+Routine Size: 269 bytes,    Routine Base: Node_TEXT + 08A9
 
-09A7                          Node far * far Node::GetNextInTree():
-09A7    53                        PUSH        BX 
-09A8    51                        PUSH        CX 
-09A9    55                        PUSH        BP 
-09AA    89 E5                     MOV         BP,SP 
-09AC    50                        PUSH        AX 
-09AD    B3 01                     MOV         BL,0x01 
-09AF                          L$117:
-09AF    85 D2                     TEST        DX,DX 
-09B1    75 04                     JNE         L$118 
-09B3    85 C0                     TEST        AX,AX 
-09B5    74 63                     JE          L$124 
-09B7                          L$118:
-09B7    84 DB                     TEST        BL,BL 
-09B9    74 2B                     JE          L$121 
-09BB    8E DA                     MOV         DS,DX 
-09BD    89 C3                     MOV         BX,AX 
-09BF    83 C3 11                  ADD         BX,0x0011 
-09C2    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
-09C5    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
-09C8    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
-09CC    8B 1F                     MOV         BX,word ptr [BX] 
-09CE    85 DB                     TEST        BX,BX 
-09D0    75 06                     JNE         L$119 
-09D2    83 7E FE 00               CMP         word ptr -0x2[BP],0x0000 
-09D6    74 0E                     JE          L$121 
-09D8                          L$119:
-09D8    89 C3                     MOV         BX,AX 
-09DA    83 C3 11                  ADD         BX,0x0011 
-09DD                          L$120:
-09DD    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
-09E0    30 E4                     XOR         AH,AH 
-09E2    8B 17                     MOV         DX,word ptr [BX] 
-09E4    EB 38                     JMP         L$125 
-09E6                          L$121:
-09E6    8E DA                     MOV         DS,DX 
-09E8    89 C3                     MOV         BX,AX 
-09EA    83 C3 0E                  ADD         BX,0x000e 
-09ED    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
-09F0    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
-09F3    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
-09F7    8B 1F                     MOV         BX,word ptr [BX] 
-09F9    85 DB                     TEST        BX,BX 
-09FB    75 06                     JNE         L$122 
-09FD    83 7E FE 00               CMP         word ptr -0x2[BP],0x0000 
-0A01    74 07                     JE          L$123 
-0A03                          L$122:
-0A03    89 C3                     MOV         BX,AX 
-0A05    83 C3 0E                  ADD         BX,0x000e 
-0A08    EB D3                     JMP         L$120 
-0A0A                          L$123:
-0A0A    89 C3                     MOV         BX,AX 
-0A0C    83 C3 0B                  ADD         BX,0x000b 
-0A0F    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
-0A12    30 E4                     XOR         AH,AH 
-0A14    8B 17                     MOV         DX,word ptr [BX] 
-0A16    30 DB                     XOR         BL,BL 
-0A18    EB 95                     JMP         L$117 
-0A1A                          L$124:
-0A1A    31 C0                     XOR         AX,AX 
-0A1C    31 D2                     XOR         DX,DX 
-0A1E                          L$125:
-0A1E    89 EC                     MOV         SP,BP 
-0A20    5D                        POP         BP 
-0A21    59                        POP         CX 
-0A22    5B                        POP         BX 
-0A23    CB                        RETF        
+09B6                          Node far * far Node::GetNextInTree():
+09B6    53                        PUSH        BX 
+09B7    51                        PUSH        CX 
+09B8    55                        PUSH        BP 
+09B9    89 E5                     MOV         BP,SP 
+09BB    50                        PUSH        AX 
+09BC    B3 01                     MOV         BL,0x01 
+09BE                          L$117:
+09BE    85 D2                     TEST        DX,DX 
+09C0    75 04                     JNE         L$118 
+09C2    85 C0                     TEST        AX,AX 
+09C4    74 63                     JE          L$124 
+09C6                          L$118:
+09C6    84 DB                     TEST        BL,BL 
+09C8    74 2B                     JE          L$121 
+09CA    8E DA                     MOV         DS,DX 
+09CC    89 C3                     MOV         BX,AX 
+09CE    83 C3 11                  ADD         BX,0x0011 
+09D1    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
+09D4    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
+09D7    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
+09DB    8B 1F                     MOV         BX,word ptr [BX] 
+09DD    85 DB                     TEST        BX,BX 
+09DF    75 06                     JNE         L$119 
+09E1    83 7E FE 00               CMP         word ptr -0x2[BP],0x0000 
+09E5    74 0E                     JE          L$121 
+09E7                          L$119:
+09E7    89 C3                     MOV         BX,AX 
+09E9    83 C3 11                  ADD         BX,0x0011 
+09EC                          L$120:
+09EC    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
+09EF    30 E4                     XOR         AH,AH 
+09F1    8B 17                     MOV         DX,word ptr [BX] 
+09F3    EB 38                     JMP         L$125 
+09F5                          L$121:
+09F5    8E DA                     MOV         DS,DX 
+09F7    89 C3                     MOV         BX,AX 
+09F9    83 C3 0E                  ADD         BX,0x000e 
+09FC    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
+09FF    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
+0A02    C6 46 FF 00               MOV         byte ptr -0x1[BP],0x00 
+0A06    8B 1F                     MOV         BX,word ptr [BX] 
+0A08    85 DB                     TEST        BX,BX 
+0A0A    75 06                     JNE         L$122 
+0A0C    83 7E FE 00               CMP         word ptr -0x2[BP],0x0000 
+0A10    74 07                     JE          L$123 
+0A12                          L$122:
+0A12    89 C3                     MOV         BX,AX 
+0A14    83 C3 0E                  ADD         BX,0x000e 
+0A17    EB D3                     JMP         L$120 
+0A19                          L$123:
+0A19    89 C3                     MOV         BX,AX 
+0A1B    83 C3 0B                  ADD         BX,0x000b 
+0A1E    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
+0A21    30 E4                     XOR         AH,AH 
+0A23    8B 17                     MOV         DX,word ptr [BX] 
+0A25    30 DB                     XOR         BL,BL 
+0A27    EB 95                     JMP         L$117 
+0A29                          L$124:
+0A29    31 C0                     XOR         AX,AX 
+0A2B    31 D2                     XOR         DX,DX 
+0A2D                          L$125:
+0A2D    89 EC                     MOV         SP,BP 
+0A2F    5D                        POP         BP 
+0A30    59                        POP         CX 
+0A31    5B                        POP         BX 
+0A32    CB                        RETF        
 
-Routine Size: 125 bytes,    Routine Base: Node_TEXT + 09A7
+Routine Size: 125 bytes,    Routine Base: Node_TEXT + 09B6
 
-0A24                          bool far Node::IsChildOf( Node far * ):
-0A24    56                        PUSH        SI 
-0A25    89 DE                     MOV         SI,BX 
-0A27    8E DA                     MOV         DS,DX 
-0A29    89 C3                     MOV         BX,AX 
-0A2B    EB 02                     JMP         L$127 
-0A2D                          L$126:
-0A2D    8E D8                     MOV         DS,AX 
-0A2F                          L$127:
-0A2F    83 C3 0B                  ADD         BX,0x000b 
-0A32    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
-0A35    30 E4                     XOR         AH,AH 
-0A37    8B 17                     MOV         DX,word ptr [BX] 
-0A39    89 C3                     MOV         BX,AX 
-0A3B    89 D0                     MOV         AX,DX 
-0A3D    85 C0                     TEST        AX,AX 
-0A3F    75 04                     JNE         L$128 
-0A41    85 DB                     TEST        BX,BX 
-0A43    74 0C                     JE          L$129 
-0A45                          L$128:
-0A45    39 C8                     CMP         AX,CX 
-0A47    75 E4                     JNE         L$126 
-0A49    39 F3                     CMP         BX,SI 
-0A4B    75 E0                     JNE         L$126 
-0A4D    B0 01                     MOV         AL,0x01 
-0A4F    5E                        POP         SI 
-0A50    CB                        RETF        
-0A51                          L$129:
-0A51    30 C0                     XOR         AL,AL 
-0A53    5E                        POP         SI 
-0A54    CB                        RETF        
+0A33                          bool far Node::IsChildOf( Node far * ):
+0A33    56                        PUSH        SI 
+0A34    89 DE                     MOV         SI,BX 
+0A36    8E DA                     MOV         DS,DX 
+0A38    89 C3                     MOV         BX,AX 
+0A3A    EB 02                     JMP         L$127 
+0A3C                          L$126:
+0A3C    8E D8                     MOV         DS,AX 
+0A3E                          L$127:
+0A3E    83 C3 0B                  ADD         BX,0x000b 
+0A41    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
+0A44    30 E4                     XOR         AH,AH 
+0A46    8B 17                     MOV         DX,word ptr [BX] 
+0A48    89 C3                     MOV         BX,AX 
+0A4A    89 D0                     MOV         AX,DX 
+0A4C    85 C0                     TEST        AX,AX 
+0A4E    75 04                     JNE         L$128 
+0A50    85 DB                     TEST        BX,BX 
+0A52    74 0C                     JE          L$129 
+0A54                          L$128:
+0A54    39 C8                     CMP         AX,CX 
+0A56    75 E4                     JNE         L$126 
+0A58    39 F3                     CMP         BX,SI 
+0A5A    75 E0                     JNE         L$126 
+0A5C    B0 01                     MOV         AL,0x01 
+0A5E    5E                        POP         SI 
+0A5F    CB                        RETF        
+0A60                          L$129:
+0A60    30 C0                     XOR         AL,AL 
+0A62    5E                        POP         SI 
+0A63    CB                        RETF        
 
-Routine Size: 49 bytes,    Routine Base: Node_TEXT + 0A24
+Routine Size: 49 bytes,    Routine Base: Node_TEXT + 0A33
 
-0A55                          ExplicitDimension far ExplicitDimension::Parse( char const far * ):
-0A55    53                        PUSH        BX 
-0A56    51                        PUSH        CX 
-0A57    56                        PUSH        SI 
-0A58    57                        PUSH        DI 
-0A59    55                        PUSH        BP 
-0A5A    89 E5                     MOV         BP,SP 
-0A5C    50                        PUSH        AX 
-0A5D    50                        PUSH        AX 
-0A5E    89 C7                     MOV         DI,AX 
-0A60    31 F6                     XOR         SI,SI 
-0A62    B8 0A 00                  MOV         AX,0x000a 
-0A65    50                        PUSH        AX 
-0A66    8C D1                     MOV         CX,SS 
-0A68    8D 5E FC                  LEA         BX,-0x4[BP] 
-0A6B    89 F8                     MOV         AX,DI 
-0A6D    9A 00 00 00 00            CALL        strtol_ 
-0A72    89 C3                     MOV         BX,AX 
-0A74    09 C2                     OR          DX,AX 
-0A76    74 1C                     JE          L$132 
-0A78    83 7E FE 00               CMP         word ptr -0x2[BP],0x0000 
-0A7C    75 06                     JNE         L$130 
-0A7E    83 7E FC 00               CMP         word ptr -0x4[BP],0x0000 
-0A82    74 0E                     JE          L$131 
-0A84                          L$130:
-0A84    C5 76 FC                  LDS         SI,dword ptr -0x4[BP] 
-0A87    80 3C 25                  CMP         byte ptr [SI],0x25 
-0A8A    75 06                     JNE         L$131 
-0A8C    89 C6                     MOV         SI,AX 
-0A8E    F7 DE                     NEG         SI 
-0A90    EB 02                     JMP         L$132 
-0A92                          L$131:
-0A92    89 DE                     MOV         SI,BX 
-0A94                          L$132:
-0A94    89 F0                     MOV         AX,SI 
-0A96    E9 F9 FD                  JMP         L$104 
+0A64                          ExplicitDimension far ExplicitDimension::Parse( char const far * ):
+0A64    53                        PUSH        BX 
+0A65    51                        PUSH        CX 
+0A66    56                        PUSH        SI 
+0A67    57                        PUSH        DI 
+0A68    55                        PUSH        BP 
+0A69    89 E5                     MOV         BP,SP 
+0A6B    50                        PUSH        AX 
+0A6C    50                        PUSH        AX 
+0A6D    89 C7                     MOV         DI,AX 
+0A6F    31 F6                     XOR         SI,SI 
+0A71    B8 0A 00                  MOV         AX,0x000a 
+0A74    50                        PUSH        AX 
+0A75    8C D1                     MOV         CX,SS 
+0A77    8D 5E FC                  LEA         BX,-0x4[BP] 
+0A7A    89 F8                     MOV         AX,DI 
+0A7C    9A 00 00 00 00            CALL        strtol_ 
+0A81    89 C3                     MOV         BX,AX 
+0A83    09 C2                     OR          DX,AX 
+0A85    74 1C                     JE          L$132 
+0A87    83 7E FE 00               CMP         word ptr -0x2[BP],0x0000 
+0A8B    75 06                     JNE         L$130 
+0A8D    83 7E FC 00               CMP         word ptr -0x4[BP],0x0000 
+0A91    74 0E                     JE          L$131 
+0A93                          L$130:
+0A93    C5 76 FC                  LDS         SI,dword ptr -0x4[BP] 
+0A96    80 3C 25                  CMP         byte ptr [SI],0x25 
+0A99    75 06                     JNE         L$131 
+0A9B    89 C6                     MOV         SI,AX 
+0A9D    F7 DE                     NEG         SI 
+0A9F    EB 02                     JMP         L$132 
+0AA1                          L$131:
+0AA1    89 DE                     MOV         SI,BX 
+0AA3                          L$132:
+0AA3    89 F0                     MOV         AX,SI 
+0AA5    E9 F9 FD                  JMP         L$104 
 
-Routine Size: 68 bytes,    Routine Base: Node_TEXT + 0A55
+Routine Size: 68 bytes,    Routine Base: Node_TEXT + 0A64
 
-0A99                          ElementStyle const far & far Node::GetStyle():
-0A99    53                        PUSH        BX 
-0A9A    89 C3                     MOV         BX,AX 
-0A9C    8E DA                     MOV         DS,DX 
-0A9E    8B 1F                     MOV         BX,word ptr [BX] 
-0AA0    9A 00 00 00 00            CALL        StylePool far & far StylePool::Get() 
-0AA5    9A 00 00 00 00            CALL        ElementStyle const far & far StylePool::GetStyle( short unsigned ) 
-0AAA    5B                        POP         BX 
-0AAB    CB                        RETF        
+0AA8                          ElementStyle const far & far Node::GetStyle():
+0AA8    53                        PUSH        BX 
+0AA9    89 C3                     MOV         BX,AX 
+0AAB    8E DA                     MOV         DS,DX 
+0AAD    8B 1F                     MOV         BX,word ptr [BX] 
+0AAF    9A 00 00 00 00            CALL        StylePool far & far StylePool::Get() 
+0AB4    9A 00 00 00 00            CALL        ElementStyle const far & far StylePool::GetStyle( short unsigned ) 
+0AB9    5B                        POP         BX 
+0ABA    CB                        RETF        
 
-Routine Size: 19 bytes,    Routine Base: Node_TEXT + 0A99
+Routine Size: 19 bytes,    Routine Base: Node_TEXT + 0AA8
 
-0AAC                          void far Node::SetStyle( ElementStyle const far & ):
-0AAC    56                        PUSH        SI 
-0AAD    57                        PUSH        DI 
-0AAE    89 C6                     MOV         SI,AX 
-0AB0    89 D7                     MOV         DI,DX 
-0AB2    9A 00 00 00 00            CALL        StylePool far & far StylePool::Get() 
-0AB7    9A 00 00 00 00            CALL        short unsigned far StylePool::AddStyle( ElementStyle const far & ) 
-0ABC    8E DF                     MOV         DS,DI 
-0ABE    89 04                     MOV         word ptr [SI],AX 
-0AC0    5F                        POP         DI 
-0AC1    5E                        POP         SI 
-0AC2    CB                        RETF        
+0ABB                          void far Node::SetStyle( ElementStyle const far & ):
+0ABB    56                        PUSH        SI 
+0ABC    57                        PUSH        DI 
+0ABD    89 C6                     MOV         SI,AX 
+0ABF    89 D7                     MOV         DI,DX 
+0AC1    9A 00 00 00 00            CALL        StylePool far & far StylePool::Get() 
+0AC6    9A 00 00 00 00            CALL        short unsigned far StylePool::AddStyle( ElementStyle const far & ) 
+0ACB    8E DF                     MOV         DS,DI 
+0ACD    89 04                     MOV         word ptr [SI],AX 
+0ACF    5F                        POP         DI 
+0AD0    5E                        POP         SI 
+0AD1    CB                        RETF        
 
-Routine Size: 23 bytes,    Routine Base: Node_TEXT + 0AAC
+Routine Size: 23 bytes,    Routine Base: Node_TEXT + 0ABB
 
-0AC3                          Font far * far Node::GetStyleFont():
-0AC3    53                        PUSH        BX 
-0AC4    51                        PUSH        CX 
-0AC5    0E                        PUSH        CS 
-0AC6    E8 00 00                  CALL        ElementStyle const far & far Node::GetStyle() 
-0AC9    89 C3                     MOV         BX,AX 
-0ACB    8E DA                     MOV         DS,DX 
-0ACD    8A 07                     MOV         AL,byte ptr [BX] 
-0ACF    34 80                     XOR         AL,0x80 
-0AD1    04 80                     ADD         AL,0x80 
-0AD3    98                        CBW         
-0AD4    8B 57 01                  MOV         DX,word ptr 0x1[BX] 
-0AD7    30 F6                     XOR         DH,DH 
-0AD9    89 C1                     MOV         CX,AX 
-0ADB    89 D3                     MOV         BX,DX 
-0ADD    B8 00 00                  MOV         AX,offset DataPack far Assets 
-0AE0    8C D2                     MOV         DX,SS 
-0AE2    9A 00 00 00 00            CALL        Font far * far DataPack::GetFont( int, FontStyle::Type ) 
-0AE7    59                        POP         CX 
-0AE8    5B                        POP         BX 
-0AE9    CB                        RETF        
+0AD2                          Font far * far Node::GetStyleFont():
+0AD2    53                        PUSH        BX 
+0AD3    51                        PUSH        CX 
+0AD4    0E                        PUSH        CS 
+0AD5    E8 00 00                  CALL        ElementStyle const far & far Node::GetStyle() 
+0AD8    89 C3                     MOV         BX,AX 
+0ADA    8E DA                     MOV         DS,DX 
+0ADC    8A 07                     MOV         AL,byte ptr [BX] 
+0ADE    34 80                     XOR         AL,0x80 
+0AE0    04 80                     ADD         AL,0x80 
+0AE2    98                        CBW         
+0AE3    8B 57 01                  MOV         DX,word ptr 0x1[BX] 
+0AE6    30 F6                     XOR         DH,DH 
+0AE8    89 C1                     MOV         CX,AX 
+0AEA    89 D3                     MOV         BX,DX 
+0AEC    B8 00 00                  MOV         AX,offset DataPack far Assets 
+0AEF    8C D2                     MOV         DX,SS 
+0AF1    9A 00 00 00 00            CALL        Font far * far DataPack::GetFont( int, FontStyle::Type ) 
+0AF6    59                        POP         CX 
+0AF7    5B                        POP         BX 
+0AF8    CB                        RETF        
 
-Routine Size: 39 bytes,    Routine Base: Node_TEXT + 0AC3
+Routine Size: 39 bytes,    Routine Base: Node_TEXT + 0AD2
 
 No disassembly errors
 
@@ -1335,11 +1340,11 @@ bool far Node::IsPointInsideChildren( int, int )
 			0610 0697 
 bool far Node::IsPointInsideNode( int, int )
 			05B9 05E2 0653 0747 07D1 
-DataPack far Assets	0ADE 
+DataPack far Assets	0AED 
 ElementStyle const far & far Node::GetStyle()
-			0AC7 
+			0AD6 
 ElementStyle const far & far StylePool::GetStyle( short unsigned )
-			0AA6 
+			0AB5 
 far BlockNode::BlockNode()
 			00E5 
 far BreakNode::BreakNode()
@@ -1376,9 +1381,9 @@ far TableRowNode::TableRowNode()
 far TextElement::TextElement()
 			0037 
 Font far * far DataPack::GetFont( int, FontStyle::Type )
-			0AE3 
+			0AF2 
 InputDriver far * far Platform::input
-			082A 0886 
+			082A 0886 0895 
 Node far * far NodeHandler::PickLeafChild( Node far *, int, int )
 			07A3 
 NodeHandler far * far Node::nodeHandlers[]
@@ -1386,10 +1391,10 @@ NodeHandler far * far Node::nodeHandlers[]
 NodePtr far & far NodePtr::operator =( NodePtr const far & )
 			032F 03B0 
 short unsigned far StylePool::AddStyle( ElementStyle const far & )
-			0AB8 
-strtol_			0A6E 
+			0AC7 
+strtol_			0A7D 
 StylePool far & far StylePool::Get()
-			0AA1 0AB3 
+			0AB0 0AC2 
 void (far * const far __vftbl[])()
 			010D 0112 
 void (far * const far __vftbl[])()
@@ -1613,24 +1618,8 @@ SYMBOL
 -------
 
 File contains no line numbers.
-Comdat: bool far ImageNode::CanPick( Node far * ) SEGMENT ANY 'Node_TEXT' 00000003 bytes
-0000                          L$144:
-0000                          bool far ImageNode::CanPick( Node far * ):
-0000    B0 01                     MOV         AL,0x01 
-0002    CB                        RETF        
-
-Routine Size: 3 bytes,    Routine Base: W?CanPick$:ImageNode$f(pf$Node$$)q + 0000
-
-No disassembly errors
-
-List of external references
-
-SYMBOL
--------
-
-File contains no line numbers.
 Comdat: bool far LinkNode::CanPick( Node far * ) SEGMENT ANY 'Node_TEXT' 00000003 bytes
-0000                          L$145:
+0000                          L$144:
 0000                          bool far LinkNode::CanPick( Node far * ):
 0000    B0 01                     MOV         AL,0x01 
 0002    CB                        RETF        
@@ -1646,7 +1635,7 @@ SYMBOL
 
 File contains no line numbers.
 Comdat: bool far TextFieldNode::CanPick( Node far * ) SEGMENT ANY 'Node_TEXT' 00000003 bytes
-0000                          L$146:
+0000                          L$145:
 0000                          bool far TextFieldNode::CanPick( Node far * ):
 0000    B0 01                     MOV         AL,0x01 
 0002    CB                        RETF        
@@ -1662,7 +1651,7 @@ SYMBOL
 
 File contains no line numbers.
 Comdat: bool far SelectNode::CanPick( Node far * ) SEGMENT ANY 'Node_TEXT' 00000003 bytes
-0000                          L$147:
+0000                          L$146:
 0000                          bool far SelectNode::CanPick( Node far * ):
 0000    B0 01                     MOV         AL,0x01 
 0002    CB                        RETF        
@@ -1678,7 +1667,7 @@ SYMBOL
 
 File contains no line numbers.
 Comdat: bool far CheckBoxNode::CanPick( Node far * ) SEGMENT ANY 'Node_TEXT' 00000003 bytes
-0000                          L$148:
+0000                          L$147:
 0000                          bool far CheckBoxNode::CanPick( Node far * ):
 0000    B0 01                     MOV         AL,0x01 
 0002    CB                        RETF        
@@ -1979,28 +1968,6 @@ void (far * const far __vftbl[])()
 			0007 000C 
 
 File contains no line numbers.
-Comdat: far ImageNode::ImageNode() SEGMENT ANY 'Node_TEXT' 00000010 bytes
-0000                          far ImageNode::ImageNode():
-0000    53                        PUSH        BX 
-0001    89 C3                     MOV         BX,AX 
-0003    8E DA                     MOV         DS,DX 
-0005    C7 07 04 00               MOV         word ptr [BX],offset void (far * const far __vftbl[])()+0x4 
-0009    C7 47 02 00 00            MOV         word ptr 0x2[BX],seg void (far * const far __vftbl[])() 
-000E    5B                        POP         BX 
-000F    CB                        RETF        
-
-Routine Size: 16 bytes,    Routine Base: W?$ct:ImageNode$f()_ + 0000
-
-No disassembly errors
-
-List of external references
-
-SYMBOL
--------
-void (far * const far __vftbl[])()
-			0007 000C 
-
-File contains no line numbers.
 Comdat: far SubTextElement::SubTextElement() SEGMENT ANY 'Node_TEXT' 00000010 bytes
 0000                          far SubTextElement::SubTextElement():
 0000    53                        PUSH        BX 
@@ -2210,7 +2177,7 @@ Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Node_DATA1' 00000030 byt
 0010    00 00 00 00                                     DD	void far NodeHandler::EndLayoutContext( Layout far &, Node far * )
 0014    00 00 00 00                                     DD	L$136
 0018    00 00 00 00                                     DD	Node far * far NodeHandler::Pick( Node far *, int, int )
-001C    00 00 00 00                                     DD	L$146
+001C    00 00 00 00                                     DD	L$145
 0020    00 00 00 00                                     DD	bool far TextFieldNode::HandleEvent( Node far *, Event const far & )
 0024    00 00 00 00                                     DD	L$139
 0028    00 00 00 00                                     DD	L$140
@@ -2225,7 +2192,7 @@ Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Node_DATA1' 00000030 byt
 0010    00 00 00 00                                     DD	void far NodeHandler::EndLayoutContext( Layout far &, Node far * )
 0014    00 00 00 00                                     DD	L$136
 0018    00 00 00 00                                     DD	Node far * far NodeHandler::Pick( Node far *, int, int )
-001C    00 00 00 00                                     DD	L$148
+001C    00 00 00 00                                     DD	L$147
 0020    00 00 00 00                                     DD	bool far CheckBoxNode::HandleEvent( Node far *, Event const far & )
 0024    00 00 00 00                                     DD	L$139
 0028    00 00 00 00                                     DD	L$140
@@ -2270,7 +2237,7 @@ Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Node_DATA1' 00000030 byt
 0010    00 00 00 00                                     DD	void far SelectNode::EndLayoutContext( Layout far &, Node far * )
 0014    00 00 00 00                                     DD	void far SelectNode::ApplyStyle( Node far * )
 0018    00 00 00 00                                     DD	Node far * far SelectNode::Pick( Node far *, int, int )
-001C    00 00 00 00                                     DD	L$147
+001C    00 00 00 00                                     DD	L$146
 0020    00 00 00 00                                     DD	bool far SelectNode::HandleEvent( Node far *, Event const far & )
 0024    00 00 00 00                                     DD	L$139
 0028    00 00 00 00                                     DD	L$140
@@ -2375,7 +2342,7 @@ Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Node_DATA1' 00000030 byt
 0010    00 00 00 00                                     DD	void far NodeHandler::EndLayoutContext( Layout far &, Node far * )
 0014    00 00 00 00                                     DD	void far LinkNode::ApplyStyle( Node far * )
 0018    00 00 00 00                                     DD	Node far * far NodeHandler::Pick( Node far *, int, int )
-001C    00 00 00 00                                     DD	L$145
+001C    00 00 00 00                                     DD	L$144
 0020    00 00 00 00                                     DD	bool far LinkNode::HandleEvent( Node far *, Event const far & )
 0024    00 00 00 00                                     DD	L$139
 0028    00 00 00 00                                     DD	L$140
@@ -2410,21 +2377,6 @@ Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Node_DATA1' 00000030 byt
 0024    00 00 00 00                                     DD	L$139
 0028    00 00 00 00                                     DD	L$140
 002C    00 00 00 00                                     DD	L$141
-
-Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Node_DATA1' 00000030 bytes
-0000                          void (far * const far __vftbl[])():
-0000    00 00 00 00                                     ....
-0004    00 00 00 00                                     DD	void far ImageNode::Draw( DrawContext far &, Node far * )
-0008    00 00 00 00                                     DD	void far ImageNode::GenerateLayout( Layout far &, Node far * )
-000C    00 00 00 00                                     DD	void far ImageNode::BeginLayoutContext( Layout far &, Node far * )
-0010    00 00 00 00                                     DD	void far NodeHandler::EndLayoutContext( Layout far &, Node far * )
-0014    00 00 00 00                                     DD	L$136
-0018    00 00 00 00                                     DD	Node far * far NodeHandler::Pick( Node far *, int, int )
-001C    00 00 00 00                                     DD	L$144
-0020    00 00 00 00                                     DD	L$138
-0024    00 00 00 00                                     DD	void far ImageNode::LoadContent( Node far *, LoadTask far & )
-0028    00 00 00 00                                     DD	bool far ImageNode::ParseContent( Node far *, char far *, int unsigned )
-002C    00 00 00 00                                     DD	void far ImageNode::FinishContent( Node far *, LoadTask far & )
 
 Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Node_DATA1' 00000030 bytes
 0000                          void (far * const far __vftbl[])():
@@ -2499,19 +2451,19 @@ Comdat: Stack<Coord far >::Entry far * far Allocator::Alloc<Stack<Coord far >::E
 000A    BB 0C 00                  MOV         BX,0x000c 
 000D    26 FF 1D                  CALL        dword ptr ES:[DI] 
 0010    85 D2                     TEST        DX,DX 
-0012    75 04                     JNE         L$149 
+0012    75 04                     JNE         L$148 
 0014    85 C0                     TEST        AX,AX 
-0016    74 0E                     JE          L$150 
-0018                          L$149:
+0016    74 0E                     JE          L$149 
+0018                          L$148:
 0018    89 C3                     MOV         BX,AX 
 001A    89 D1                     MOV         CX,DX 
 001C    B8 0C 00                  MOV         AX,0x000c 
 001F    9A 00 00 00 00            CALL        void far * far operator new( int unsigned, void far * ) 
-0024    EB 04                     JMP         L$151 
-0026                          L$150:
+0024    EB 04                     JMP         L$150 
+0026                          L$149:
 0026    31 C0                     XOR         AX,AX 
 0028    31 D2                     XOR         DX,DX 
-002A                          L$151:
+002A                          L$150:
 002A    5F                        POP         DI 
 002B    5E                        POP         SI 
 002C    59                        POP         CX 
@@ -2542,19 +2494,19 @@ Comdat: Stack<LayoutParams far >::Entry far * far Allocator::Alloc<Stack<LayoutP
 000A    BB 0C 00                  MOV         BX,0x000c 
 000D    26 FF 1D                  CALL        dword ptr ES:[DI] 
 0010    85 D2                     TEST        DX,DX 
-0012    75 04                     JNE         L$152 
+0012    75 04                     JNE         L$151 
 0014    85 C0                     TEST        AX,AX 
-0016    74 0E                     JE          L$153 
-0018                          L$152:
+0016    74 0E                     JE          L$152 
+0018                          L$151:
 0018    89 C3                     MOV         BX,AX 
 001A    89 D1                     MOV         CX,DX 
 001C    B8 0C 00                  MOV         AX,0x000c 
 001F    9A 00 00 00 00            CALL        void far * far operator new( int unsigned, void far * ) 
-0024    EB 04                     JMP         L$154 
-0026                          L$153:
+0024    EB 04                     JMP         L$153 
+0026                          L$152:
 0026    31 C0                     XOR         AX,AX 
 0028    31 D2                     XOR         DX,DX 
-002A                          L$154:
+002A                          L$153:
 002A    5F                        POP         DI 
 002B    5E                        POP         SI 
 002C    59                        POP         CX 
@@ -2596,25 +2548,25 @@ List of public symbols
 SYMBOL			SECTION			OFFSET
 --------------------------------------------------------
 bool far Node::IsChildOf( Node far * )
-			Node_TEXT		00000A24
+			Node_TEXT		00000A33
 bool far Node::IsPointInsideChildren( int, int )
 			Node_TEXT		0000058C
 bool far Node::IsPointInsideNode( int, int )
 			Node_TEXT		00000561
 ElementStyle const far & far Node::GetStyle()
-			Node_TEXT		00000A99
+			Node_TEXT		00000AA8
 ExplicitDimension far ExplicitDimension::Parse( char const far * )
-			Node_TEXT		00000A55
+			Node_TEXT		00000A64
 far Node::Node( Node::Type )
 			Node_TEXT		000002A7
 Font far * far Node::GetStyleFont()
-			Node_TEXT		00000AC3
+			Node_TEXT		00000AD2
 Node far * far Node::FindParentOfType( Node::Type )
 			Node_TEXT		000007E4
 Node far * far Node::GetNextInTree()
-			Node_TEXT		000009A7
+			Node_TEXT		000009B6
 Node far * far Node::GetPreviousInTree()
-			Node_TEXT		0000089A
+			Node_TEXT		000008A9
 Node far * far NodeHandler::Pick( Node far *, int, int )
 			Node_TEXT		0000061C
 Node far * far NodeHandler::PickLeafChild( Node far *, int, int )
@@ -2629,6 +2581,6 @@ void far Node::InsertSibling( Node far * )
 			Node_TEXT		000003BA
 void far Node::Redraw()	Node_TEXT		00000818
 void far Node::SetStyle( ElementStyle const far & )
-			Node_TEXT		00000AAC
+			Node_TEXT		00000ABB
 void far NodeHandler::EndLayoutContext( Layout far &, Node far * )
 			Node_TEXT		000007DD

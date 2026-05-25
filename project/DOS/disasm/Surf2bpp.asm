@@ -2,7 +2,7 @@ Module: F:\DOS\MICROWEB\dev\src\Draw\Surf2bpp.cpp
 GROUP: 'DGROUP' CONST,CONST2,_DATA,_BSS
 
 File contains no line numbers.
-Segment: Surf2bpp_TEXT BYTE USE16 00000FE0 bytes
+Segment: Surf2bpp_TEXT BYTE USE16 00000FF6 bytes
 0000                          char unsigned far PackCgaColour( char unsigned ):
 0000    51                        PUSH        CX 
 0001    24 0F                     AND         AL,0x0f 
@@ -79,9 +79,9 @@ Routine Size: 131 bytes,    Routine Base: Surf2bpp_TEXT + 0000
 0089    8E DA                     MOV         DS,DX 
 008B    89 5C 04                  MOV         word ptr 0x4[SI],BX 
 008E    89 4C 06                  MOV         word ptr 0x6[SI],CX 
-0091    C7 44 0A 04 00            MOV         word ptr 0xa[SI],offset L$161 
+0091    C7 44 0A 04 00            MOV         word ptr 0xa[SI],offset L$163 
 0096    C7 44 0C 00 00            MOV         word ptr 0xc[SI],void (far * const far __vftbl[])() 
-009B    C7 44 0A 04 00            MOV         word ptr 0xa[SI],offset L$162 
+009B    C7 44 0A 04 00            MOV         word ptr 0xa[SI],offset L$164 
 00A0    C7 44 0C 00 00            MOV         word ptr 0xc[SI],void (far * const far __vftbl[])() 
 00A5    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
 00A8    D1 E0                     SHL         AX,0x01 
@@ -683,7 +683,7 @@ Routine Size: 636 bytes,    Routine Base: Surf2bpp_TEXT + 0341
 05BE    57                        PUSH        DI 
 05BF    55                        PUSH        BP 
 05C0    89 E5                     MOV         BP,SP 
-05C2    83 EC 32                  SUB         SP,0x0032 
+05C2    83 EC 2A                  SUB         SP,0x002a 
 05C5    50                        PUSH        AX 
 05C6    52                        PUSH        DX 
 05C7    8E D9                     MOV         DS,CX 
@@ -704,1155 +704,1170 @@ Routine Size: 636 bytes,    Routine Base: Surf2bpp_TEXT + 0341
 05E9    8B 76 0A                  MOV         SI,word ptr 0xa[BP] 
 05EC    26 8B 04                  MOV         AX,word ptr ES:[SI] 
 05EF    26 8B 54 02               MOV         DX,word ptr ES:0x2[SI] 
-05F3    C7 46 F6 00 00            MOV         word ptr -0xa[BP],0x0000 
-05F8    C7 46 F8 00 00            MOV         word ptr -0x8[BP],0x0000 
-05FD    89 46 EC                  MOV         word ptr -0x14[BP],AX 
-0600    89 56 E0                  MOV         word ptr -0x20[BP],DX 
+05F3    C7 46 F8 00 00            MOV         word ptr -0x8[BP],0x0000 
+05F8    C7 46 FA 00 00            MOV         word ptr -0x6[BP],0x0000 
+05FD    89 46 F0                  MOV         word ptr -0x10[BP],AX 
+0600    89 56 F6                  MOV         word ptr -0xa[BP],DX 
 0603    8B 56 0E                  MOV         DX,word ptr 0xe[BP] 
 0606    3B 57 04                  CMP         DX,word ptr 0x4[BX] 
 0609    7D 14                     JGE         L$54 
 060B    8B 57 04                  MOV         DX,word ptr 0x4[BX] 
 060E    2B 56 0E                  SUB         DX,word ptr 0xe[BP] 
-0611    89 56 F6                  MOV         word ptr -0xa[BP],DX 
+0611    89 56 F8                  MOV         word ptr -0x8[BP],DX 
 0614    29 D0                     SUB         AX,DX 
-0616    89 46 EC                  MOV         word ptr -0x14[BP],AX 
+0616    89 46 F0                  MOV         word ptr -0x10[BP],AX 
 0619    8B 47 04                  MOV         AX,word ptr 0x4[BX] 
 061C    89 46 0E                  MOV         word ptr 0xe[BP],AX 
 061F                          L$54:
 061F    8B 46 0E                  MOV         AX,word ptr 0xe[BP] 
-0622    03 46 EC                  ADD         AX,word ptr -0x14[BP] 
+0622    03 46 F0                  ADD         AX,word ptr -0x10[BP] 
 0625    3B 47 08                  CMP         AX,word ptr 0x8[BX] 
 0628    7E 09                     JLE         L$55 
 062A    8B 47 08                  MOV         AX,word ptr 0x8[BX] 
 062D    2B 46 0E                  SUB         AX,word ptr 0xe[BP] 
-0630    89 46 EC                  MOV         word ptr -0x14[BP],AX 
+0630    89 46 F0                  MOV         word ptr -0x10[BP],AX 
 0633                          L$55:
 0633    8B 46 10                  MOV         AX,word ptr 0x10[BP] 
 0636    3B 47 06                  CMP         AX,word ptr 0x6[BX] 
 0639    7D 12                     JGE         L$56 
 063B    8B 47 06                  MOV         AX,word ptr 0x6[BX] 
 063E    2B 46 10                  SUB         AX,word ptr 0x10[BP] 
-0641    01 46 F8                  ADD         word ptr -0x8[BP],AX 
-0644    29 46 E0                  SUB         word ptr -0x20[BP],AX 
+0641    01 46 FA                  ADD         word ptr -0x6[BP],AX 
+0644    29 46 F6                  SUB         word ptr -0xa[BP],AX 
 0647    8B 47 06                  MOV         AX,word ptr 0x6[BX] 
 064A    89 46 10                  MOV         word ptr 0x10[BP],AX 
 064D                          L$56:
 064D    8B 46 10                  MOV         AX,word ptr 0x10[BP] 
-0650    03 46 E0                  ADD         AX,word ptr -0x20[BP] 
+0650    03 46 F6                  ADD         AX,word ptr -0xa[BP] 
 0653    3B 47 0A                  CMP         AX,word ptr 0xa[BX] 
 0656    7E 09                     JLE         L$57 
 0658    8B 47 0A                  MOV         AX,word ptr 0xa[BX] 
 065B    2B 46 10                  SUB         AX,word ptr 0x10[BP] 
-065E    89 46 E0                  MOV         word ptr -0x20[BP],AX 
+065E    89 46 F6                  MOV         word ptr -0xa[BP],AX 
 0661                          L$57:
-0661    83 7E EC 00               CMP         word ptr -0x14[BP],0x0000 
+0661    83 7E F0 00               CMP         word ptr -0x10[BP],0x0000 
 0665    7F 03                     JG          L$59 
 0667                          L$58:
 0667    E9 18 FB                  JMP         L$13 
 066A                          L$59:
-066A    83 7E E0 00               CMP         word ptr -0x20[BP],0x0000 
+066A    83 7E F6 00               CMP         word ptr -0xa[BP],0x0000 
 066E    7E F7                     JLE         L$58 
-0670    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
-0673    05 08 00                  ADD         AX,0x0008 
-0676    C5 5E 0A                  LDS         BX,dword ptr 0xa[BP] 
-0679    80 7F 06 08               CMP         byte ptr 0x6[BX],0x08 
-067D    75 1E                     JNE         L$60 
-067F    BA 9C 01                  MOV         DX,0x019c 
-0682    52                        PUSH        DX 
-0683    BB 00 00                  MOV         BX,offset L$157 
-0686    B9 00 00                  MOV         CX,Surf2bpp_DATA2 
-0689    8C DA                     MOV         DX,DS 
-068B    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
-0690    89 46 F0                  MOV         word ptr -0x10[BP],AX 
-0693    89 56 F4                  MOV         word ptr -0xc[BP],DX 
-0696    C7 46 EA 00 00            MOV         word ptr -0x16[BP],0x0000 
-069B    EB 06                     JMP         L$62 
-069D                          L$60:
-069D    E9 5E 02                  JMP         L$85 
-06A0                          L$61:
-06A0    FF 46 EA                  INC         word ptr -0x16[BP] 
-06A3                          L$62:
-06A3    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-06A6    3B 46 E0                  CMP         AX,word ptr -0x20[BP] 
-06A9    7D BC                     JGE         L$58 
-06AB    03 46 F8                  ADD         AX,word ptr -0x8[BP] 
-06AE    BA 07 00                  MOV         DX,0x0007 
-06B1    F7 EA                     IMUL        DX 
-06B3    89 C6                     MOV         SI,AX 
-06B5    03 76 F0                  ADD         SI,word ptr -0x10[BP] 
-06B8    16                        PUSH        SS 
-06B9    07                        POP         ES 
-06BA    8D 7E D6                  LEA         DI,-0x2a[BP] 
-06BD    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
+0670    C5 5E 0A                  LDS         BX,dword ptr 0xa[BP] 
+0673    8A 47 06                  MOV         AL,byte ptr 0x6[BX] 
+0676    3C 08                     CMP         AL,0x08 
+0678    75 07                     JNE         L$60 
+067A    C7 46 E6 00 00            MOV         word ptr -0x1a[BP],0x0000 
+067F    EB 06                     JMP         L$62 
+0681                          L$60:
+0681    E9 83 02                  JMP         L$85 
+0684                          L$61:
+0684    FF 46 E6                  INC         word ptr -0x1a[BP] 
+0687                          L$62:
+0687    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
+068A    3B 46 F6                  CMP         AX,word ptr -0xa[BP] 
+068D    7D D8                     JGE         L$58 
+068F    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
+0692    05 08 00                  ADD         AX,0x0008 
+0695    BA 9E 01                  MOV         DX,0x019e 
+0698    52                        PUSH        DX 
+0699    BB 00 00                  MOV         BX,offset L$159 
+069C    B9 00 00                  MOV         CX,Surf2bpp_DATA2 
+069F    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
+06A2    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
+06A7    89 C1                     MOV         CX,AX 
+06A9    8E DA                     MOV         DS,DX 
+06AB    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
+06AE    03 46 FA                  ADD         AX,word ptr -0x6[BP] 
+06B1    BA 07 00                  MOV         DX,0x0007 
+06B4    F7 EA                     IMUL        DX 
+06B6    89 C6                     MOV         SI,AX 
+06B8    01 CE                     ADD         SI,CX 
+06BA    16                        PUSH        SS 
+06BB    07                        POP         ES 
+06BC    8D 7E D6                  LEA         DI,-0x2a[BP] 
+06BF    A5                        MOVSW       
 06C0    A5                        MOVSW       
 06C1    A5                        MOVSW       
-06C2    A5                        MOVSW       
-06C3    A4                        MOVSB       
-06C4    B8 A0 01                  MOV         AX,0x01a0 
-06C7    50                        PUSH        AX 
-06C8    BB 1C 00                  MOV         BX,offset L$158 
-06CB    B9 00 00                  MOV         CX,Surf2bpp_DATA2 
-06CE    8C D2                     MOV         DX,SS 
-06D0    8D 46 D6                  LEA         AX,-0x2a[BP] 
-06D3    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
-06D8    89 56 E2                  MOV         word ptr -0x1e[BP],DX 
-06DB    8B 76 F6                  MOV         SI,word ptr -0xa[BP] 
-06DE    01 C6                     ADD         SI,AX 
-06E0    8B 46 10                  MOV         AX,word ptr 0x10[BP] 
-06E3    03 46 EA                  ADD         AX,word ptr -0x16[BP] 
-06E6    D1 E0                     SHL         AX,0x01 
-06E8    D1 E0                     SHL         AX,0x01 
-06EA    8E 5E CA                  MOV         DS,word ptr -0x36[BP] 
-06ED    8B 5E CC                  MOV         BX,word ptr -0x34[BP] 
-06F0    8B 1F                     MOV         BX,word ptr [BX] 
-06F2    8B 7E CC                  MOV         DI,word ptr -0x34[BP] 
-06F5    8E 5D 02                  MOV         DS,word ptr 0x2[DI] 
-06F8    01 C3                     ADD         BX,AX 
-06FA    8B 56 0E                  MOV         DX,word ptr 0xe[BP] 
-06FD    D1 FA                     SAR         DX,0x01 
-06FF    D1 FA                     SAR         DX,0x01 
-0701    8B 0F                     MOV         CX,word ptr [BX] 
-0703    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
-0706    89 46 E6                  MOV         word ptr -0x1a[BP],AX 
-0709    89 CB                     MOV         BX,CX 
-070B    01 D3                     ADD         BX,DX 
-070D    8B 7E 0E                  MOV         DI,word ptr 0xe[BP] 
-0710    83 E7 03                  AND         DI,0x0003 
-0713    36 8A B5 00 00            MOV         DH,byte ptr SS:char unsigned far bitmaskTable[][DI] 
-0718    8E D8                     MOV         DS,AX 
-071A    8A 17                     MOV         DL,byte ptr [BX] 
-071C    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
-071F    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-0722    F6 46 0E 03               TEST        byte ptr 0xe[BP],0x03 
-0726    75 66                     JNE         L$66 
-0728    C5 7E 0A                  LDS         DI,dword ptr 0xa[BP] 
-072B    80 7D 14 00               CMP         byte ptr 0x14[DI],0x00 
-072F    75 5D                     JNE         L$66 
-0731                          L$63:
-0731    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-0734    3D 04 00                  CMP         AX,0x0004 
-0737    7C 49                     JL          L$64 
-0739    8E 5E E2                  MOV         DS,word ptr -0x1e[BP] 
-073C    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
-073F    24 0F                     AND         AL,0x0f 
-0741    30 E4                     XOR         AH,AH 
-0743    B1 04                     MOV         CL,0x04 
-0745    D3 E0                     SHL         AX,CL 
-0747    89 C1                     MOV         CX,AX 
-0749    8A 44 03                  MOV         AL,byte ptr 0x3[SI] 
-074C    24 0F                     AND         AL,0x0f 
-074E    30 E4                     XOR         AH,AH 
-0750    09 C1                     OR          CX,AX 
-0752    89 4E E4                  MOV         word ptr -0x1c[BP],CX 
-0755    8A 04                     MOV         AL,byte ptr [SI] 
-0757    24 0F                     AND         AL,0x0f 
-0759    B1 04                     MOV         CL,0x04 
-075B    89 C7                     MOV         DI,AX 
-075D    D3 E7                     SHL         DI,CL 
-075F    8A 44 01                  MOV         AL,byte ptr 0x1[SI] 
-0762    24 0F                     AND         AL,0x0f 
-0764    09 C7                     OR          DI,AX 
-0766    36 8A 85 00 00            MOV         AL,byte ptr SS:char unsigned far cgaPackLeft[][DI] 
-076B    8B 7E E4                  MOV         DI,word ptr -0x1c[BP] 
-076E    36 0A 85 00 00            OR          AL,byte ptr SS:char unsigned far cgaPackRight[][DI] 
-0773    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-0776    88 07                     MOV         byte ptr [BX],AL 
-0778    43                        INC         BX 
-0779    83 C6 04                  ADD         SI,0x0004 
-077C    83 6E FA 04               SUB         word ptr -0x6[BP],0x0004 
-0780    EB AF                     JMP         L$63 
-0782                          L$64:
-0782    B6 C0                     MOV         DH,0xc0 
-0784    85 C0                     TEST        AX,AX 
-0786    74 03                     JE          L$65 
-0788    E9 09 01                  JMP         L$76 
-078B                          L$65:
-078B    E9 0B 01                  JMP         L$77 
-078E                          L$66:
-078E    F6 46 0E 03               TEST        byte ptr 0xe[BP],0x03 
-0792    75 F7                     JNE         L$65 
-0794                          L$67:
-0794    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-0797    3D 04 00                  CMP         AX,0x0004 
-079A    7C 6F                     JL          L$68 
-079C    8E 5E E2                  MOV         DS,word ptr -0x1e[BP] 
-079F    8A 24                     MOV         AH,byte ptr [SI] 
-07A1    8A 6C 01                  MOV         CH,byte ptr 0x1[SI] 
-07A4    8A 74 02                  MOV         DH,byte ptr 0x2[SI] 
-07A7    8A 44 03                  MOV         AL,byte ptr 0x3[SI] 
-07AA    80 FC FF                  CMP         AH,0xff 
-07AD    74 5F                     JE          L$69 
-07AF    80 FD FF                  CMP         CH,0xff 
-07B2    74 5A                     JE          L$69 
-07B4    80 FE FF                  CMP         DH,0xff 
-07B7    74 55                     JE          L$69 
-07B9    3C FF                     CMP         AL,0xff 
-07BB    74 51                     JE          L$69 
-07BD    80 E4 0F                  AND         AH,0x0f 
-07C0    88 66 EE                  MOV         byte ptr -0x12[BP],AH 
-07C3    C6 46 EF 00               MOV         byte ptr -0x11[BP],0x00 
-07C7    B1 04                     MOV         CL,0x04 
-07C9    8B 7E EE                  MOV         DI,word ptr -0x12[BP] 
-07CC    D3 E7                     SHL         DI,CL 
-07CE    88 E9                     MOV         CL,CH 
-07D0    80 E1 0F                  AND         CL,0x0f 
-07D3    30 ED                     XOR         CH,CH 
-07D5    09 CF                     OR          DI,CX 
-07D7    89 7E E4                  MOV         word ptr -0x1c[BP],DI 
-07DA    88 F4                     MOV         AH,DH 
-07DC    80 E4 0F                  AND         AH,0x0f 
-07DF    88 66 EE                  MOV         byte ptr -0x12[BP],AH 
-07E2    88 6E EF                  MOV         byte ptr -0x11[BP],CH 
-07E5    B1 04                     MOV         CL,0x04 
-07E7    8B 7E EE                  MOV         DI,word ptr -0x12[BP] 
-07EA    D3 E7                     SHL         DI,CL 
-07EC    89 F9                     MOV         CX,DI 
-07EE    24 0F                     AND         AL,0x0f 
-07F0    30 E4                     XOR         AH,AH 
-07F2    09 C1                     OR          CX,AX 
-07F4    8B 7E E4                  MOV         DI,word ptr -0x1c[BP] 
-07F7    36 8A 85 00 00            MOV         AL,byte ptr SS:char unsigned far cgaPackLeft[][DI] 
-07FC    89 CF                     MOV         DI,CX 
-07FE    36 0A 85 00 00            OR          AL,byte ptr SS:char unsigned far cgaPackRight[][DI] 
-0803    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-0806    88 07                     MOV         byte ptr [BX],AL 
-0808    E9 78 00                  JMP         L$74 
-080B                          L$68:
-080B    E9 80 00                  JMP         L$75 
-080E                          L$69:
-080E    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-0811    8A 17                     MOV         DL,byte ptr [BX] 
-0813    80 FC FF                  CMP         AH,0xff 
-0816    74 1A                     JE          L$70 
-0818    80 E4 0F                  AND         AH,0x0f 
-081B    88 66 EE                  MOV         byte ptr -0x12[BP],AH 
-081E    C6 46 EF 00               MOV         byte ptr -0x11[BP],0x00 
-0822    8B 7E EE                  MOV         DI,word ptr -0x12[BP] 
-0825    36 8A 8D 00 00            MOV         CL,byte ptr SS:char unsigned far cgaExpandedPixel[][DI] 
-082A    80 E1 C0                  AND         CL,0xc0 
-082D    80 E2 3F                  AND         DL,0x3f 
-0830    08 CA                     OR          DL,CL 
-0832                          L$70:
-0832    80 FD FF                  CMP         CH,0xff 
-0835    74 16                     JE          L$71 
-0837    88 E9                     MOV         CL,CH 
-0839    80 E1 0F                  AND         CL,0x0f 
-083C    30 ED                     XOR         CH,CH 
-083E    89 CF                     MOV         DI,CX 
-0840    36 8A 8D 00 00            MOV         CL,byte ptr SS:char unsigned far cgaExpandedPixel[][DI] 
-0845    80 E1 30                  AND         CL,0x30 
-0848    80 E2 CF                  AND         DL,0xcf 
-084B    08 CA                     OR          DL,CL 
-084D                          L$71:
-084D    80 FE FF                  CMP         DH,0xff 
-0850    74 16                     JE          L$72 
-0852    88 F1                     MOV         CL,DH 
-0854    80 E1 0F                  AND         CL,0x0f 
-0857    30 ED                     XOR         CH,CH 
-0859    89 CF                     MOV         DI,CX 
-085B    36 8A A5 00 00            MOV         AH,byte ptr SS:char unsigned far cgaExpandedPixel[][DI] 
-0860    80 E4 0C                  AND         AH,0x0c 
-0863    80 E2 F3                  AND         DL,0xf3 
-0866    08 E2                     OR          DL,AH 
-0868                          L$72:
-0868    3C FF                     CMP         AL,0xff 
-086A    74 12                     JE          L$73 
-086C    24 0F                     AND         AL,0x0f 
-086E    30 E4                     XOR         AH,AH 
-0870    89 C7                     MOV         DI,AX 
-0872    36 8A 85 00 00            MOV         AL,byte ptr SS:char unsigned far cgaExpandedPixel[][DI] 
-0877    24 03                     AND         AL,0x03 
-0879    80 E2 FC                  AND         DL,0xfc 
-087C    08 C2                     OR          DL,AL 
-087E                          L$73:
-087E    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-0881    88 17                     MOV         byte ptr [BX],DL 
-0883                          L$74:
-0883    43                        INC         BX 
-0884    83 C6 04                  ADD         SI,0x0004 
-0887    83 6E FA 04               SUB         word ptr -0x6[BP],0x0004 
-088B    E9 06 FF                  JMP         L$67 
-088E                          L$75:
-088E    B6 C0                     MOV         DH,0xc0 
-0890    85 C0                     TEST        AX,AX 
-0892    74 05                     JE          L$77 
-0894                          L$76:
-0894    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-0897    8A 17                     MOV         DL,byte ptr [BX] 
-0899                          L$77:
-0899    31 C9                     XOR         CX,CX 
-089B    8B 7E 0A                  MOV         DI,word ptr 0xa[BP] 
-089E    EB 01                     JMP         L$79 
-08A0                          L$78:
-08A0    41                        INC         CX 
-08A1                          L$79:
-08A1    3B 4E FA                  CMP         CX,word ptr -0x6[BP] 
-08A4    7D 49                     JGE         L$82 
-08A6    8E 5E E2                  MOV         DS,word ptr -0x1e[BP] 
-08A9    8A 04                     MOV         AL,byte ptr [SI] 
-08AB    8E 5E 0C                  MOV         DS,word ptr 0xc[BP] 
-08AE    80 7D 14 00               CMP         byte ptr 0x14[DI],0x00 
-08B2    74 04                     JE          L$80 
-08B4    3C FF                     CMP         AL,0xff 
-08B6    74 1A                     JE          L$81 
-08B8                          L$80:
-08B8    88 46 EE                  MOV         byte ptr -0x12[BP],AL 
-08BB    C6 46 EF 00               MOV         byte ptr -0x11[BP],0x00 
-08BF    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
-08C2    E8 00 00                  CALL        char unsigned far PackCgaColour( char unsigned ) 
-08C5    88 76 FE                  MOV         byte ptr -0x2[BP],DH 
-08C8    F6 56 FE                  NOT         byte ptr -0x2[BP] 
-08CB    22 56 FE                  AND         DL,byte ptr -0x2[BP] 
-08CE    20 F0                     AND         AL,DH 
-08D0    08 C2                     OR          DL,AL 
-08D2                          L$81:
-08D2    D0 EE                     SHR         DH,0x01 
-08D4    D0 EE                     SHR         DH,0x01 
-08D6    46                        INC         SI 
-08D7    84 F6                     TEST        DH,DH 
-08D9    75 C5                     JNE         L$78 
-08DB    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-08DE    88 17                     MOV         byte ptr [BX],DL 
-08E0    B6 C0                     MOV         DH,0xc0 
-08E2    43                        INC         BX 
-08E3    89 C8                     MOV         AX,CX 
-08E5    40                        INC         AX 
-08E6    3B 46 FA                  CMP         AX,word ptr -0x6[BP] 
-08E9    7D B5                     JGE         L$78 
-08EB    8A 17                     MOV         DL,byte ptr [BX] 
-08ED    EB B1                     JMP         L$78 
-08EF                          L$82:
-08EF    80 FE C0                  CMP         DH,0xc0 
-08F2    75 03                     JNE         L$84 
-08F4                          L$83:
-08F4    E9 A9 FD                  JMP         L$61 
-08F7                          L$84:
-08F7    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-08FA    88 17                     MOV         byte ptr [BX],DL 
-08FC    EB F6                     JMP         L$83 
-08FE                          L$85:
-08FE    80 7F 06 01               CMP         byte ptr 0x6[BX],0x01 
-0902    74 03                     JE          L$86 
-0904    E9 7B F8                  JMP         L$13 
-0907                          L$86:
-0907    BA FC 01                  MOV         DX,0x01fc 
-090A    52                        PUSH        DX 
-090B    BB 38 00                  MOV         BX,offset L$159 
-090E    B9 00 00                  MOV         CX,Surf2bpp_DATA2 
-0911    8C DA                     MOV         DX,DS 
-0913    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
-0918    89 46 F2                  MOV         word ptr -0xe[BP],AX 
-091B    89 56 E8                  MOV         word ptr -0x18[BP],DX 
-091E    C7 46 DE 00 00            MOV         word ptr -0x22[BP],0x0000 
-0923    EB 5C                     JMP         L$94 
-0925                          L$87:
-0925    88 76 FE                  MOV         byte ptr -0x2[BP],DH 
-0928    F6 56 FE                  NOT         byte ptr -0x2[BP] 
-092B    22 56 FE                  AND         DL,byte ptr -0x2[BP] 
-092E                          L$88:
-092E    D0 E8                     SHR         AL,0x01 
-0930    84 C0                     TEST        AL,AL 
-0932    75 09                     JNE         L$89 
-0934    B0 80                     MOV         AL,0x80 
-0936    26 8A 24                  MOV         AH,byte ptr ES:[SI] 
-0939    88 66 FC                  MOV         byte ptr -0x4[BP],AH 
-093C    46                        INC         SI 
-093D                          L$89:
-093D    D0 EE                     SHR         DH,0x01 
-093F    D0 EE                     SHR         DH,0x01 
-0941    84 F6                     TEST        DH,DH 
-0943    75 0F                     JNE         L$90 
-0945    88 17                     MOV         byte ptr [BX],DL 
-0947    B6 C0                     MOV         DH,0xc0 
-0949    43                        INC         BX 
-094A    89 CF                     MOV         DI,CX 
-094C    47                        INC         DI 
-094D    3B 7E EC                  CMP         DI,word ptr -0x14[BP] 
-0950    7D 02                     JGE         L$90 
-0952    8A 17                     MOV         DL,byte ptr [BX] 
-0954                          L$90:
-0954    41                        INC         CX 
-0955                          L$91:
-0955    3B 4E EC                  CMP         CX,word ptr -0x14[BP] 
-0958    7D 1D                     JGE         L$92 
-095A    8A 66 FC                  MOV         AH,byte ptr -0x4[BP] 
-095D    88 66 E4                  MOV         byte ptr -0x1c[BP],AH 
-0960    C6 46 E5 00               MOV         byte ptr -0x1b[BP],0x00 
-0964    88 46 EE                  MOV         byte ptr -0x12[BP],AL 
-0967    C6 46 EF 00               MOV         byte ptr -0x11[BP],0x00 
-096B    8B 7E E4                  MOV         DI,word ptr -0x1c[BP] 
-096E    85 7E EE                  TEST        word ptr -0x12[BP],DI 
-0971    74 B2                     JE          L$87 
-0973    08 F2                     OR          DL,DH 
-0975    EB B7                     JMP         L$88 
-0977                          L$92:
-0977    80 FE C0                  CMP         DH,0xc0 
-097A    74 02                     JE          L$93 
-097C    88 17                     MOV         byte ptr [BX],DL 
-097E                          L$93:
-097E    FF 46 DE                  INC         word ptr -0x22[BP] 
-0981                          L$94:
-0981    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
-0984    3B 46 E0                  CMP         AX,word ptr -0x20[BP] 
-0987    7C 03                     JL          L$95 
-0989    E9 F6 F7                  JMP         L$13 
-098C                          L$95:
-098C    03 46 F8                  ADD         AX,word ptr -0x8[BP] 
-098F    BA 07 00                  MOV         DX,0x0007 
-0992    F7 EA                     IMUL        DX 
-0994    89 C6                     MOV         SI,AX 
-0996    03 76 F2                  ADD         SI,word ptr -0xe[BP] 
-0999    16                        PUSH        SS 
-099A    07                        POP         ES 
-099B    8D 7E CE                  LEA         DI,-0x32[BP] 
-099E    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
-09A1    A5                        MOVSW       
-09A2    A5                        MOVSW       
-09A3    A5                        MOVSW       
-09A4    A4                        MOVSB       
-09A5    B8 00 02                  MOV         AX,0x0200 
-09A8    50                        PUSH        AX 
-09A9    BB 54 00                  MOV         BX,offset L$160 
-09AC    B9 00 00                  MOV         CX,Surf2bpp_DATA2 
-09AF    8C D2                     MOV         DX,SS 
-09B1    8D 46 CE                  LEA         AX,-0x32[BP] 
-09B4    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
-09B9    B1 03                     MOV         CL,0x03 
-09BB    8B 5E F6                  MOV         BX,word ptr -0xa[BP] 
-09BE    D3 FB                     SAR         BX,CL 
-09C0    8E C2                     MOV         ES,DX 
-09C2    89 C6                     MOV         SI,AX 
-09C4    01 DE                     ADD         SI,BX 
-09C6    8B 56 10                  MOV         DX,word ptr 0x10[BP] 
-09C9    03 56 DE                  ADD         DX,word ptr -0x22[BP] 
-09CC    D1 E2                     SHL         DX,0x01 
-09CE    D1 E2                     SHL         DX,0x01 
-09D0    8E 5E CA                  MOV         DS,word ptr -0x36[BP] 
-09D3    8B 5E CC                  MOV         BX,word ptr -0x34[BP] 
-09D6    8B 1F                     MOV         BX,word ptr [BX] 
-09D8    8B 7E CC                  MOV         DI,word ptr -0x34[BP] 
-09DB    8E 5D 02                  MOV         DS,word ptr 0x2[DI] 
-09DE    01 D3                     ADD         BX,DX 
-09E0    8B 46 0E                  MOV         AX,word ptr 0xe[BP] 
-09E3    D1 F8                     SAR         AX,0x01 
-09E5    D1 F8                     SAR         AX,0x01 
-09E7    C5 17                     LDS         DX,dword ptr [BX] 
-09E9    89 D3                     MOV         BX,DX 
-09EB    01 C3                     ADD         BX,AX 
-09ED    8B 4E F6                  MOV         CX,word ptr -0xa[BP] 
-09F0    83 E1 07                  AND         CX,0x0007 
-09F3    B8 80 00                  MOV         AX,0x0080 
-09F6    D3 F8                     SAR         AX,CL 
-09F8    8B 7E 0E                  MOV         DI,word ptr 0xe[BP] 
-09FB    83 E7 03                  AND         DI,0x0003 
-09FE    36 8A B5 00 00            MOV         DH,byte ptr SS:char unsigned far bitmaskTable[][DI] 
-0A03    8A 17                     MOV         DL,byte ptr [BX] 
-0A05    26 8A 24                  MOV         AH,byte ptr ES:[SI] 
-0A08    88 66 FC                  MOV         byte ptr -0x4[BP],AH 
-0A0B    30 C9                     XOR         CL,CL 
-0A0D    46                        INC         SI 
-0A0E    E9 44 FF                  JMP         L$91 
+06C2    A4                        MOVSB       
+06C3    8A 46 D6                  MOV         AL,byte ptr -0x2a[BP] 
+06C6    84 C0                     TEST        AL,AL 
+06C8    76 9D                     JBE         L$58 
+06CA    3C 04                     CMP         AL,0x04 
+06CC    77 99                     JA          L$58 
+06CE    B8 A5 01                  MOV         AX,0x01a5 
+06D1    50                        PUSH        AX 
+06D2    BB 1C 00                  MOV         BX,offset L$160 
+06D5    B9 00 00                  MOV         CX,Surf2bpp_DATA2 
+06D8    8C D2                     MOV         DX,SS 
+06DA    8D 46 D6                  LEA         AX,-0x2a[BP] 
+06DD    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
+06E2    89 56 E8                  MOV         word ptr -0x18[BP],DX 
+06E5    8B 76 F8                  MOV         SI,word ptr -0x8[BP] 
+06E8    01 C6                     ADD         SI,AX 
+06EA    8B 46 10                  MOV         AX,word ptr 0x10[BP] 
+06ED    03 46 E6                  ADD         AX,word ptr -0x1a[BP] 
+06F0    D1 E0                     SHL         AX,0x01 
+06F2    D1 E0                     SHL         AX,0x01 
+06F4    8E 5E D2                  MOV         DS,word ptr -0x2e[BP] 
+06F7    8B 5E D4                  MOV         BX,word ptr -0x2c[BP] 
+06FA    8B 1F                     MOV         BX,word ptr [BX] 
+06FC    8B 7E D4                  MOV         DI,word ptr -0x2c[BP] 
+06FF    8E 5D 02                  MOV         DS,word ptr 0x2[DI] 
+0702    01 C3                     ADD         BX,AX 
+0704    8B 56 0E                  MOV         DX,word ptr 0xe[BP] 
+0707    D1 FA                     SAR         DX,0x01 
+0709    D1 FA                     SAR         DX,0x01 
+070B    8B 0F                     MOV         CX,word ptr [BX] 
+070D    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
+0710    89 46 EA                  MOV         word ptr -0x16[BP],AX 
+0713    89 CB                     MOV         BX,CX 
+0715    01 D3                     ADD         BX,DX 
+0717    8B 7E 0E                  MOV         DI,word ptr 0xe[BP] 
+071A    83 E7 03                  AND         DI,0x0003 
+071D    36 8A B5 00 00            MOV         DH,byte ptr SS:char unsigned far bitmaskTable[][DI] 
+0722    8E D8                     MOV         DS,AX 
+0724    8A 17                     MOV         DL,byte ptr [BX] 
+0726    8B 46 F0                  MOV         AX,word ptr -0x10[BP] 
+0729    89 46 EC                  MOV         word ptr -0x14[BP],AX 
+072C    F6 46 0E 03               TEST        byte ptr 0xe[BP],0x03 
+0730    75 66                     JNE         L$66 
+0732    C5 7E 0A                  LDS         DI,dword ptr 0xa[BP] 
+0735    80 7D 14 00               CMP         byte ptr 0x14[DI],0x00 
+0739    75 5D                     JNE         L$66 
+073B                          L$63:
+073B    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
+073E    3D 04 00                  CMP         AX,0x0004 
+0741    7C 49                     JL          L$64 
+0743    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
+0746    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
+0749    24 0F                     AND         AL,0x0f 
+074B    30 E4                     XOR         AH,AH 
+074D    B1 04                     MOV         CL,0x04 
+074F    D3 E0                     SHL         AX,CL 
+0751    89 C1                     MOV         CX,AX 
+0753    8A 44 03                  MOV         AL,byte ptr 0x3[SI] 
+0756    24 0F                     AND         AL,0x0f 
+0758    30 E4                     XOR         AH,AH 
+075A    09 C1                     OR          CX,AX 
+075C    89 4E F4                  MOV         word ptr -0xc[BP],CX 
+075F    8A 04                     MOV         AL,byte ptr [SI] 
+0761    24 0F                     AND         AL,0x0f 
+0763    B1 04                     MOV         CL,0x04 
+0765    89 C7                     MOV         DI,AX 
+0767    D3 E7                     SHL         DI,CL 
+0769    8A 44 01                  MOV         AL,byte ptr 0x1[SI] 
+076C    24 0F                     AND         AL,0x0f 
+076E    09 C7                     OR          DI,AX 
+0770    36 8A 85 00 00            MOV         AL,byte ptr SS:char unsigned far cgaPackLeft[][DI] 
+0775    8B 7E F4                  MOV         DI,word ptr -0xc[BP] 
+0778    36 0A 85 00 00            OR          AL,byte ptr SS:char unsigned far cgaPackRight[][DI] 
+077D    8E 5E EA                  MOV         DS,word ptr -0x16[BP] 
+0780    88 07                     MOV         byte ptr [BX],AL 
+0782    43                        INC         BX 
+0783    83 C6 04                  ADD         SI,0x0004 
+0786    83 6E EC 04               SUB         word ptr -0x14[BP],0x0004 
+078A    EB AF                     JMP         L$63 
+078C                          L$64:
+078C    B6 C0                     MOV         DH,0xc0 
+078E    85 C0                     TEST        AX,AX 
+0790    74 03                     JE          L$65 
+0792    E9 08 01                  JMP         L$76 
+0795                          L$65:
+0795    E9 0A 01                  JMP         L$77 
+0798                          L$66:
+0798    F6 46 0E 03               TEST        byte ptr 0xe[BP],0x03 
+079C    75 F7                     JNE         L$65 
+079E                          L$67:
+079E    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
+07A1    3D 04 00                  CMP         AX,0x0004 
+07A4    7C 69                     JL          L$68 
+07A6    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
+07A9    8A 04                     MOV         AL,byte ptr [SI] 
+07AB    8A 74 01                  MOV         DH,byte ptr 0x1[SI] 
+07AE    8A 64 02                  MOV         AH,byte ptr 0x2[SI] 
+07B1    8A 6C 03                  MOV         CH,byte ptr 0x3[SI] 
+07B4    3C FF                     CMP         AL,0xff 
+07B6    74 5A                     JE          L$69 
+07B8    80 FE FF                  CMP         DH,0xff 
+07BB    74 55                     JE          L$69 
+07BD    80 FC FF                  CMP         AH,0xff 
+07C0    74 50                     JE          L$69 
+07C2    80 FD FF                  CMP         CH,0xff 
+07C5    74 4B                     JE          L$69 
+07C7    24 0F                     AND         AL,0x0f 
+07C9    88 46 F4                  MOV         byte ptr -0xc[BP],AL 
+07CC    C6 46 F5 00               MOV         byte ptr -0xb[BP],0x00 
+07D0    B1 04                     MOV         CL,0x04 
+07D2    8B 7E F4                  MOV         DI,word ptr -0xc[BP] 
+07D5    D3 E7                     SHL         DI,CL 
+07D7    88 F0                     MOV         AL,DH 
+07D9    24 0F                     AND         AL,0x0f 
+07DB    88 46 F4                  MOV         byte ptr -0xc[BP],AL 
+07DE    C6 46 F5 00               MOV         byte ptr -0xb[BP],0x00 
+07E2    0B 7E F4                  OR          DI,word ptr -0xc[BP] 
+07E5    88 E0                     MOV         AL,AH 
+07E7    24 0F                     AND         AL,0x0f 
+07E9    30 E4                     XOR         AH,AH 
+07EB    D3 E0                     SHL         AX,CL 
+07ED    89 46 F4                  MOV         word ptr -0xc[BP],AX 
+07F0    88 E8                     MOV         AL,CH 
+07F2    24 0F                     AND         AL,0x0f 
+07F4    30 E4                     XOR         AH,AH 
+07F6    8B 4E F4                  MOV         CX,word ptr -0xc[BP] 
+07F9    09 C1                     OR          CX,AX 
+07FB    36 8A 85 00 00            MOV         AL,byte ptr SS:char unsigned far cgaPackLeft[][DI] 
+0800    89 CF                     MOV         DI,CX 
+0802    36 0A 85 00 00            OR          AL,byte ptr SS:char unsigned far cgaPackRight[][DI] 
+0807    8E 5E EA                  MOV         DS,word ptr -0x16[BP] 
+080A    88 07                     MOV         byte ptr [BX],AL 
+080C    E9 7D 00                  JMP         L$74 
+080F                          L$68:
+080F    E9 85 00                  JMP         L$75 
+0812                          L$69:
+0812    8E 5E EA                  MOV         DS,word ptr -0x16[BP] 
+0815    8A 17                     MOV         DL,byte ptr [BX] 
+0817    3C FF                     CMP         AL,0xff 
+0819    74 19                     JE          L$70 
+081B    24 0F                     AND         AL,0x0f 
+081D    88 46 F4                  MOV         byte ptr -0xc[BP],AL 
+0820    C6 46 F5 00               MOV         byte ptr -0xb[BP],0x00 
+0824    8B 7E F4                  MOV         DI,word ptr -0xc[BP] 
+0827    36 8A 8D 00 00            MOV         CL,byte ptr SS:char unsigned far cgaExpandedPixel[][DI] 
+082C    80 E1 C0                  AND         CL,0xc0 
+082F    80 E2 3F                  AND         DL,0x3f 
+0832    08 CA                     OR          DL,CL 
+0834                          L$70:
+0834    80 FE FF                  CMP         DH,0xff 
+0837    74 1B                     JE          L$71 
+0839    88 F0                     MOV         AL,DH 
+083B    24 0F                     AND         AL,0x0f 
+083D    88 46 F4                  MOV         byte ptr -0xc[BP],AL 
+0840    C6 46 F5 00               MOV         byte ptr -0xb[BP],0x00 
+0844    8B 7E F4                  MOV         DI,word ptr -0xc[BP] 
+0847    36 8A B5 00 00            MOV         DH,byte ptr SS:char unsigned far cgaExpandedPixel[][DI] 
+084C    80 E6 30                  AND         DH,0x30 
+084F    80 E2 CF                  AND         DL,0xcf 
+0852    08 F2                     OR          DL,DH 
+0854                          L$71:
+0854    80 FC FF                  CMP         AH,0xff 
+0857    74 14                     JE          L$72 
+0859    88 E0                     MOV         AL,AH 
+085B    24 0F                     AND         AL,0x0f 
+085D    30 E4                     XOR         AH,AH 
+085F    89 C7                     MOV         DI,AX 
+0861    36 8A 85 00 00            MOV         AL,byte ptr SS:char unsigned far cgaExpandedPixel[][DI] 
+0866    24 0C                     AND         AL,0x0c 
+0868    80 E2 F3                  AND         DL,0xf3 
+086B    08 C2                     OR          DL,AL 
+086D                          L$72:
+086D    80 FD FF                  CMP         CH,0xff 
+0870    74 15                     JE          L$73 
+0872    88 E8                     MOV         AL,CH 
+0874    24 0F                     AND         AL,0x0f 
+0876    30 E4                     XOR         AH,AH 
+0878    89 C7                     MOV         DI,AX 
+087A    36 8A A5 00 00            MOV         AH,byte ptr SS:char unsigned far cgaExpandedPixel[][DI] 
+087F    80 E4 03                  AND         AH,0x03 
+0882    80 E2 FC                  AND         DL,0xfc 
+0885    08 E2                     OR          DL,AH 
+0887                          L$73:
+0887    8E 5E EA                  MOV         DS,word ptr -0x16[BP] 
+088A    88 17                     MOV         byte ptr [BX],DL 
+088C                          L$74:
+088C    43                        INC         BX 
+088D    83 C6 04                  ADD         SI,0x0004 
+0890    83 6E EC 04               SUB         word ptr -0x14[BP],0x0004 
+0894    E9 07 FF                  JMP         L$67 
+0897                          L$75:
+0897    B6 C0                     MOV         DH,0xc0 
+0899    85 C0                     TEST        AX,AX 
+089B    74 05                     JE          L$77 
+089D                          L$76:
+089D    8E 5E EA                  MOV         DS,word ptr -0x16[BP] 
+08A0    8A 17                     MOV         DL,byte ptr [BX] 
+08A2                          L$77:
+08A2    31 C9                     XOR         CX,CX 
+08A4    8B 7E 0A                  MOV         DI,word ptr 0xa[BP] 
+08A7    EB 01                     JMP         L$79 
+08A9                          L$78:
+08A9    41                        INC         CX 
+08AA                          L$79:
+08AA    3B 4E EC                  CMP         CX,word ptr -0x14[BP] 
+08AD    7D 49                     JGE         L$82 
+08AF    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
+08B2    8A 04                     MOV         AL,byte ptr [SI] 
+08B4    8E 5E 0C                  MOV         DS,word ptr 0xc[BP] 
+08B7    80 7D 14 00               CMP         byte ptr 0x14[DI],0x00 
+08BB    74 04                     JE          L$80 
+08BD    3C FF                     CMP         AL,0xff 
+08BF    74 1A                     JE          L$81 
+08C1                          L$80:
+08C1    88 46 F4                  MOV         byte ptr -0xc[BP],AL 
+08C4    C6 46 F5 00               MOV         byte ptr -0xb[BP],0x00 
+08C8    8B 46 F4                  MOV         AX,word ptr -0xc[BP] 
+08CB    E8 00 00                  CALL        char unsigned far PackCgaColour( char unsigned ) 
+08CE    88 76 FC                  MOV         byte ptr -0x4[BP],DH 
+08D1    F6 56 FC                  NOT         byte ptr -0x4[BP] 
+08D4    22 56 FC                  AND         DL,byte ptr -0x4[BP] 
+08D7    20 F0                     AND         AL,DH 
+08D9    08 C2                     OR          DL,AL 
+08DB                          L$81:
+08DB    D0 EE                     SHR         DH,0x01 
+08DD    D0 EE                     SHR         DH,0x01 
+08DF    46                        INC         SI 
+08E0    84 F6                     TEST        DH,DH 
+08E2    75 C5                     JNE         L$78 
+08E4    8E 5E EA                  MOV         DS,word ptr -0x16[BP] 
+08E7    88 17                     MOV         byte ptr [BX],DL 
+08E9    B6 C0                     MOV         DH,0xc0 
+08EB    43                        INC         BX 
+08EC    89 C8                     MOV         AX,CX 
+08EE    40                        INC         AX 
+08EF    3B 46 EC                  CMP         AX,word ptr -0x14[BP] 
+08F2    7D B5                     JGE         L$78 
+08F4    8A 17                     MOV         DL,byte ptr [BX] 
+08F6    EB B1                     JMP         L$78 
+08F8                          L$82:
+08F8    80 FE C0                  CMP         DH,0xc0 
+08FB    75 03                     JNE         L$84 
+08FD                          L$83:
+08FD    E9 84 FD                  JMP         L$61 
+0900                          L$84:
+0900    8E 5E EA                  MOV         DS,word ptr -0x16[BP] 
+0903    88 17                     MOV         byte ptr [BX],DL 
+0905    EB F6                     JMP         L$83 
+0907                          L$85:
+0907    3C 01                     CMP         AL,0x01 
+0909    74 03                     JE          L$87 
+090B                          L$86:
+090B    E9 74 F8                  JMP         L$13 
+090E                          L$87:
+090E    C7 46 F2 00 00            MOV         word ptr -0xe[BP],0x0000 
+0913    EB 5C                     JMP         L$95 
+0915                          L$88:
+0915    88 76 FC                  MOV         byte ptr -0x4[BP],DH 
+0918    F6 56 FC                  NOT         byte ptr -0x4[BP] 
+091B    22 56 FC                  AND         DL,byte ptr -0x4[BP] 
+091E                          L$89:
+091E    D0 E8                     SHR         AL,0x01 
+0920    84 C0                     TEST        AL,AL 
+0922    75 09                     JNE         L$90 
+0924    B0 80                     MOV         AL,0x80 
+0926    26 8A 24                  MOV         AH,byte ptr ES:[SI] 
+0929    88 66 FE                  MOV         byte ptr -0x2[BP],AH 
+092C    46                        INC         SI 
+092D                          L$90:
+092D    D0 EE                     SHR         DH,0x01 
+092F    D0 EE                     SHR         DH,0x01 
+0931    84 F6                     TEST        DH,DH 
+0933    75 0F                     JNE         L$91 
+0935    88 17                     MOV         byte ptr [BX],DL 
+0937    B6 C0                     MOV         DH,0xc0 
+0939    43                        INC         BX 
+093A    89 CF                     MOV         DI,CX 
+093C    47                        INC         DI 
+093D    3B 7E F0                  CMP         DI,word ptr -0x10[BP] 
+0940    7D 02                     JGE         L$91 
+0942    8A 17                     MOV         DL,byte ptr [BX] 
+0944                          L$91:
+0944    41                        INC         CX 
+0945                          L$92:
+0945    3B 4E F0                  CMP         CX,word ptr -0x10[BP] 
+0948    7D 1D                     JGE         L$93 
+094A    8A 66 FE                  MOV         AH,byte ptr -0x2[BP] 
+094D    88 66 F4                  MOV         byte ptr -0xc[BP],AH 
+0950    C6 46 F5 00               MOV         byte ptr -0xb[BP],0x00 
+0954    88 46 EE                  MOV         byte ptr -0x12[BP],AL 
+0957    C6 46 EF 00               MOV         byte ptr -0x11[BP],0x00 
+095B    8B 7E F4                  MOV         DI,word ptr -0xc[BP] 
+095E    85 7E EE                  TEST        word ptr -0x12[BP],DI 
+0961    74 B2                     JE          L$88 
+0963    08 F2                     OR          DL,DH 
+0965    EB B7                     JMP         L$89 
+0967                          L$93:
+0967    80 FE C0                  CMP         DH,0xc0 
+096A    74 02                     JE          L$94 
+096C    88 17                     MOV         byte ptr [BX],DL 
+096E                          L$94:
+096E    FF 46 F2                  INC         word ptr -0xe[BP] 
+0971                          L$95:
+0971    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
+0974    3B 46 F6                  CMP         AX,word ptr -0xa[BP] 
+0977    7D 92                     JGE         L$86 
+0979    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
+097C    05 08 00                  ADD         AX,0x0008 
+097F    BA 03 02                  MOV         DX,0x0203 
+0982    52                        PUSH        DX 
+0983    BB 38 00                  MOV         BX,offset L$161 
+0986    B9 00 00                  MOV         CX,Surf2bpp_DATA2 
+0989    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
+098C    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
+0991    89 C1                     MOV         CX,AX 
+0993    8E DA                     MOV         DS,DX 
+0995    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
+0998    03 46 FA                  ADD         AX,word ptr -0x6[BP] 
+099B    BA 07 00                  MOV         DX,0x0007 
+099E    F7 EA                     IMUL        DX 
+09A0    89 C6                     MOV         SI,AX 
+09A2    01 CE                     ADD         SI,CX 
+09A4    16                        PUSH        SS 
+09A5    07                        POP         ES 
+09A6    8D 7E DE                  LEA         DI,-0x22[BP] 
+09A9    A5                        MOVSW       
+09AA    A5                        MOVSW       
+09AB    A5                        MOVSW       
+09AC    A4                        MOVSB       
+09AD    8A 46 DE                  MOV         AL,byte ptr -0x22[BP] 
+09B0    84 C0                     TEST        AL,AL 
+09B2    77 03                     JA          L$97 
+09B4                          L$96:
+09B4    E9 CB F7                  JMP         L$13 
+09B7                          L$97:
+09B7    3C 04                     CMP         AL,0x04 
+09B9    77 F9                     JA          L$96 
+09BB    B8 0A 02                  MOV         AX,0x020a 
+09BE    50                        PUSH        AX 
+09BF    BB 54 00                  MOV         BX,offset L$162 
+09C2    B9 00 00                  MOV         CX,Surf2bpp_DATA2 
+09C5    8C D2                     MOV         DX,SS 
+09C7    8D 46 DE                  LEA         AX,-0x22[BP] 
+09CA    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
+09CF    B1 03                     MOV         CL,0x03 
+09D1    8B 5E F8                  MOV         BX,word ptr -0x8[BP] 
+09D4    D3 FB                     SAR         BX,CL 
+09D6    8E C2                     MOV         ES,DX 
+09D8    89 C6                     MOV         SI,AX 
+09DA    01 DE                     ADD         SI,BX 
+09DC    8B 46 10                  MOV         AX,word ptr 0x10[BP] 
+09DF    03 46 F2                  ADD         AX,word ptr -0xe[BP] 
+09E2    D1 E0                     SHL         AX,0x01 
+09E4    D1 E0                     SHL         AX,0x01 
+09E6    8E 5E D2                  MOV         DS,word ptr -0x2e[BP] 
+09E9    8B 5E D4                  MOV         BX,word ptr -0x2c[BP] 
+09EC    8B 1F                     MOV         BX,word ptr [BX] 
+09EE    8B 7E D4                  MOV         DI,word ptr -0x2c[BP] 
+09F1    8E 5D 02                  MOV         DS,word ptr 0x2[DI] 
+09F4    01 C3                     ADD         BX,AX 
+09F6    8B 46 0E                  MOV         AX,word ptr 0xe[BP] 
+09F9    D1 F8                     SAR         AX,0x01 
+09FB    D1 F8                     SAR         AX,0x01 
+09FD    C5 17                     LDS         DX,dword ptr [BX] 
+09FF    89 D3                     MOV         BX,DX 
+0A01    01 C3                     ADD         BX,AX 
+0A03    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
+0A06    83 E1 07                  AND         CX,0x0007 
+0A09    B8 80 00                  MOV         AX,0x0080 
+0A0C    D3 F8                     SAR         AX,CL 
+0A0E    8B 7E 0E                  MOV         DI,word ptr 0xe[BP] 
+0A11    83 E7 03                  AND         DI,0x0003 
+0A14    36 8A B5 00 00            MOV         DH,byte ptr SS:char unsigned far bitmaskTable[][DI] 
+0A19    8A 17                     MOV         DL,byte ptr [BX] 
+0A1B    26 8A 24                  MOV         AH,byte ptr ES:[SI] 
+0A1E    88 66 FE                  MOV         byte ptr -0x2[BP],AH 
+0A21    30 C9                     XOR         CL,CL 
+0A23    46                        INC         SI 
+0A24    E9 1E FF                  JMP         L$92 
 
-Routine Size: 1108 bytes,    Routine Base: Surf2bpp_TEXT + 05BD
+Routine Size: 1130 bytes,    Routine Base: Surf2bpp_TEXT + 05BD
 
-0A11                          void far DrawSurface_2BPP::InvertRect( DrawContext far &, int, int, int, int ):
-0A11    56                        PUSH        SI 
-0A12    57                        PUSH        DI 
-0A13    55                        PUSH        BP 
-0A14    89 E5                     MOV         BP,SP 
-0A16    50                        PUSH        AX 
-0A17    89 C6                     MOV         SI,AX 
-0A19    8E C2                     MOV         ES,DX 
-0A1B    8E D9                     MOV         DS,CX 
-0A1D    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-0A20    8B 47 0C                  MOV         AX,word ptr 0xc[BX] 
-0A23    01 46 0A                  ADD         word ptr 0xa[BP],AX 
-0A26    03 57 0E                  ADD         DX,word ptr 0xe[BX] 
-0A29    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
-0A2C    3B 47 04                  CMP         AX,word ptr 0x4[BX] 
-0A2F    7D 0F                     JGE         L$96 
-0A31    8B 47 04                  MOV         AX,word ptr 0x4[BX] 
-0A34    2B 46 0A                  SUB         AX,word ptr 0xa[BP] 
-0A37    29 46 0E                  SUB         word ptr 0xe[BP],AX 
-0A3A    8B 47 04                  MOV         AX,word ptr 0x4[BX] 
-0A3D    89 46 0A                  MOV         word ptr 0xa[BP],AX 
-0A40                          L$96:
-0A40    8B 47 06                  MOV         AX,word ptr 0x6[BX] 
-0A43    39 C2                     CMP         DX,AX 
-0A45    7D 08                     JGE         L$97 
-0A47    29 D0                     SUB         AX,DX 
-0A49    29 46 10                  SUB         word ptr 0x10[BP],AX 
-0A4C    8B 57 06                  MOV         DX,word ptr 0x6[BX] 
-0A4F                          L$97:
-0A4F    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
-0A52    03 46 0E                  ADD         AX,word ptr 0xe[BP] 
-0A55    3B 47 08                  CMP         AX,word ptr 0x8[BX] 
-0A58    7E 09                     JLE         L$98 
-0A5A    8B 47 08                  MOV         AX,word ptr 0x8[BX] 
-0A5D    2B 46 0A                  SUB         AX,word ptr 0xa[BP] 
-0A60    89 46 0E                  MOV         word ptr 0xe[BP],AX 
-0A63                          L$98:
-0A63    8B 46 10                  MOV         AX,word ptr 0x10[BP] 
-0A66    01 D0                     ADD         AX,DX 
-0A68    3B 47 0A                  CMP         AX,word ptr 0xa[BX] 
-0A6B    7E 08                     JLE         L$99 
-0A6D    8B 47 0A                  MOV         AX,word ptr 0xa[BX] 
-0A70    29 D0                     SUB         AX,DX 
-0A72    89 46 10                  MOV         word ptr 0x10[BP],AX 
-0A75                          L$99:
-0A75    83 7E 0E 00               CMP         word ptr 0xe[BP],0x0000 
-0A79    7F 03                     JG          L$101 
-0A7B                          L$100:
-0A7B    E9 04 F7                  JMP         L$13 
-0A7E                          L$101:
-0A7E    83 7E 10 00               CMP         word ptr 0x10[BP],0x0000 
-0A82    7E F7                     JLE         L$100 
-0A84                          L$102:
-0A84    83 7E 10 00               CMP         word ptr 0x10[BP],0x0000 
-0A88    74 F1                     JE          L$100 
-0A8A    89 D0                     MOV         AX,DX 
-0A8C    D1 E0                     SHL         AX,0x01 
-0A8E    D1 E0                     SHL         AX,0x01 
-0A90    26 C5 3C                  LDS         DI,dword ptr ES:[SI] 
-0A93    01 C7                     ADD         DI,AX 
-0A95    C5 1D                     LDS         BX,dword ptr [DI] 
-0A97    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
-0A9A    D1 F8                     SAR         AX,0x01 
-0A9C    D1 F8                     SAR         AX,0x01 
-0A9E    01 C3                     ADD         BX,AX 
-0AA0    8B 46 0E                  MOV         AX,word ptr 0xe[BP] 
-0AA3    8A 0F                     MOV         CL,byte ptr [BX] 
-0AA5    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
-0AA8    8B 7E 0A                  MOV         DI,word ptr 0xa[BP] 
-0AAB    83 E7 03                  AND         DI,0x0003 
-0AAE    36 8A 8D 00 00            MOV         CL,byte ptr SS:char unsigned far bitmaskTable[][DI] 
-0AB3                          L$103:
-0AB3    48                        DEC         AX 
-0AB4    3D FF FF                  CMP         AX,0xffff 
-0AB7    74 2C                     JE          L$106 
-0AB9    30 4E FE                  XOR         byte ptr -0x2[BP],CL 
-0ABC    D0 E9                     SHR         CL,0x01 
-0ABE    D0 E9                     SHR         CL,0x01 
-0AC0    84 C9                     TEST        CL,CL 
-0AC2    75 EF                     JNE         L$103 
-0AC4    8A 6E FE                  MOV         CH,byte ptr -0x2[BP] 
-0AC7    88 2F                     MOV         byte ptr [BX],CH 
-0AC9    43                        INC         BX 
-0ACA                          L$104:
-0ACA    3D 04 00                  CMP         AX,0x0004 
-0ACD    7C 09                     JL          L$105 
-0ACF    80 37 FF                  XOR         byte ptr [BX],0xff 
-0AD2    43                        INC         BX 
-0AD3    2D 04 00                  SUB         AX,0x0004 
-0AD6    EB F2                     JMP         L$104 
-0AD8                          L$105:
-0AD8    85 C0                     TEST        AX,AX 
-0ADA    7E D7                     JLE         L$103 
-0ADC    B1 C0                     MOV         CL,0xc0 
-0ADE    8A 2F                     MOV         CH,byte ptr [BX] 
-0AE0    88 6E FE                  MOV         byte ptr -0x2[BP],CH 
-0AE3    EB CE                     JMP         L$103 
-0AE5                          L$106:
-0AE5    84 C9                     TEST        CL,CL 
-0AE7    74 05                     JE          L$107 
-0AE9    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
-0AEC    88 07                     MOV         byte ptr [BX],AL 
+0A27                          void far DrawSurface_2BPP::InvertRect( DrawContext far &, int, int, int, int ):
+0A27    56                        PUSH        SI 
+0A28    57                        PUSH        DI 
+0A29    55                        PUSH        BP 
+0A2A    89 E5                     MOV         BP,SP 
+0A2C    50                        PUSH        AX 
+0A2D    89 C6                     MOV         SI,AX 
+0A2F    8E C2                     MOV         ES,DX 
+0A31    8E D9                     MOV         DS,CX 
+0A33    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
+0A36    8B 47 0C                  MOV         AX,word ptr 0xc[BX] 
+0A39    01 46 0A                  ADD         word ptr 0xa[BP],AX 
+0A3C    03 57 0E                  ADD         DX,word ptr 0xe[BX] 
+0A3F    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
+0A42    3B 47 04                  CMP         AX,word ptr 0x4[BX] 
+0A45    7D 0F                     JGE         L$98 
+0A47    8B 47 04                  MOV         AX,word ptr 0x4[BX] 
+0A4A    2B 46 0A                  SUB         AX,word ptr 0xa[BP] 
+0A4D    29 46 0E                  SUB         word ptr 0xe[BP],AX 
+0A50    8B 47 04                  MOV         AX,word ptr 0x4[BX] 
+0A53    89 46 0A                  MOV         word ptr 0xa[BP],AX 
+0A56                          L$98:
+0A56    8B 47 06                  MOV         AX,word ptr 0x6[BX] 
+0A59    39 C2                     CMP         DX,AX 
+0A5B    7D 08                     JGE         L$99 
+0A5D    29 D0                     SUB         AX,DX 
+0A5F    29 46 10                  SUB         word ptr 0x10[BP],AX 
+0A62    8B 57 06                  MOV         DX,word ptr 0x6[BX] 
+0A65                          L$99:
+0A65    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
+0A68    03 46 0E                  ADD         AX,word ptr 0xe[BP] 
+0A6B    3B 47 08                  CMP         AX,word ptr 0x8[BX] 
+0A6E    7E 09                     JLE         L$100 
+0A70    8B 47 08                  MOV         AX,word ptr 0x8[BX] 
+0A73    2B 46 0A                  SUB         AX,word ptr 0xa[BP] 
+0A76    89 46 0E                  MOV         word ptr 0xe[BP],AX 
+0A79                          L$100:
+0A79    8B 46 10                  MOV         AX,word ptr 0x10[BP] 
+0A7C    01 D0                     ADD         AX,DX 
+0A7E    3B 47 0A                  CMP         AX,word ptr 0xa[BX] 
+0A81    7E 08                     JLE         L$101 
+0A83    8B 47 0A                  MOV         AX,word ptr 0xa[BX] 
+0A86    29 D0                     SUB         AX,DX 
+0A88    89 46 10                  MOV         word ptr 0x10[BP],AX 
+0A8B                          L$101:
+0A8B    83 7E 0E 00               CMP         word ptr 0xe[BP],0x0000 
+0A8F    7F 03                     JG          L$103 
+0A91                          L$102:
+0A91    E9 EE F6                  JMP         L$13 
+0A94                          L$103:
+0A94    83 7E 10 00               CMP         word ptr 0x10[BP],0x0000 
+0A98    7E F7                     JLE         L$102 
+0A9A                          L$104:
+0A9A    83 7E 10 00               CMP         word ptr 0x10[BP],0x0000 
+0A9E    74 F1                     JE          L$102 
+0AA0    89 D0                     MOV         AX,DX 
+0AA2    D1 E0                     SHL         AX,0x01 
+0AA4    D1 E0                     SHL         AX,0x01 
+0AA6    26 C5 3C                  LDS         DI,dword ptr ES:[SI] 
+0AA9    01 C7                     ADD         DI,AX 
+0AAB    C5 1D                     LDS         BX,dword ptr [DI] 
+0AAD    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
+0AB0    D1 F8                     SAR         AX,0x01 
+0AB2    D1 F8                     SAR         AX,0x01 
+0AB4    01 C3                     ADD         BX,AX 
+0AB6    8B 46 0E                  MOV         AX,word ptr 0xe[BP] 
+0AB9    8A 0F                     MOV         CL,byte ptr [BX] 
+0ABB    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
+0ABE    8B 7E 0A                  MOV         DI,word ptr 0xa[BP] 
+0AC1    83 E7 03                  AND         DI,0x0003 
+0AC4    36 8A 8D 00 00            MOV         CL,byte ptr SS:char unsigned far bitmaskTable[][DI] 
+0AC9                          L$105:
+0AC9    48                        DEC         AX 
+0ACA    3D FF FF                  CMP         AX,0xffff 
+0ACD    74 2C                     JE          L$108 
+0ACF    30 4E FE                  XOR         byte ptr -0x2[BP],CL 
+0AD2    D0 E9                     SHR         CL,0x01 
+0AD4    D0 E9                     SHR         CL,0x01 
+0AD6    84 C9                     TEST        CL,CL 
+0AD8    75 EF                     JNE         L$105 
+0ADA    8A 6E FE                  MOV         CH,byte ptr -0x2[BP] 
+0ADD    88 2F                     MOV         byte ptr [BX],CH 
+0ADF    43                        INC         BX 
+0AE0                          L$106:
+0AE0    3D 04 00                  CMP         AX,0x0004 
+0AE3    7C 09                     JL          L$107 
+0AE5    80 37 FF                  XOR         byte ptr [BX],0xff 
+0AE8    43                        INC         BX 
+0AE9    2D 04 00                  SUB         AX,0x0004 
+0AEC    EB F2                     JMP         L$106 
 0AEE                          L$107:
-0AEE    FF 4E 10                  DEC         word ptr 0x10[BP] 
-0AF1    42                        INC         DX 
-0AF2    EB 90                     JMP         L$102 
-0AF4                          void far DrawCgaScrollPattern( DrawSurface_2BPP far *, DrawContext far &, int, int, char unsigned const far * ):
-0AF4    56                        PUSH        SI 
-0AF5    57                        PUSH        DI 
-0AF6    55                        PUSH        BP 
-0AF7    89 E5                     MOV         BP,SP 
-0AF9    50                        PUSH        AX 
-0AFA    50                        PUSH        AX 
-0AFB    50                        PUSH        AX 
-0AFC    52                        PUSH        DX 
-0AFD    89 DE                     MOV         SI,BX 
-0AFF    89 4E FE                  MOV         word ptr -0x2[BP],CX 
-0B02    8B 46 08                  MOV         AX,word ptr 0x8[BP] 
-0B05    8E D9                     MOV         DS,CX 
-0B07    03 44 0C                  ADD         AX,word ptr 0xc[SI] 
-0B0A    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
-0B0D    03 5C 0E                  ADD         BX,word ptr 0xe[SI] 
-0B10    3B 5C 06                  CMP         BX,word ptr 0x6[SI] 
-0B13    7C 4A                     JL          L$108 
-0B15    3B 5C 0A                  CMP         BX,word ptr 0xa[SI] 
-0B18    7D 45                     JGE         L$108 
-0B1A    A8 03                     TEST        AL,0x03 
-0B1C    75 43                     JNE         L$109 
-0B1E    3B 44 04                  CMP         AX,word ptr 0x4[SI] 
-0B21    7C 3E                     JL          L$109 
-0B23    89 C2                     MOV         DX,AX 
-0B25    83 C2 10                  ADD         DX,0x0010 
-0B28    3B 54 08                  CMP         DX,word ptr 0x8[SI] 
-0B2B    7F 34                     JG          L$109 
-0B2D    BA 04 00                  MOV         DX,0x0004 
-0B30    52                        PUSH        DX 
-0B31    89 DA                     MOV         DX,BX 
-0B33    D1 E2                     SHL         DX,0x01 
-0B35    D1 E2                     SHL         DX,0x01 
-0B37    8E 5E F8                  MOV         DS,word ptr -0x8[BP] 
-0B3A    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
-0B3D    8B 1F                     MOV         BX,word ptr [BX] 
-0B3F    8B 76 FA                  MOV         SI,word ptr -0x6[BP] 
-0B42    8E 5C 02                  MOV         DS,word ptr 0x2[SI] 
-0B45    01 D3                     ADD         BX,DX 
-0B47    89 C1                     MOV         CX,AX 
-0B49    D1 F9                     SAR         CX,0x01 
-0B4B    D1 F9                     SAR         CX,0x01 
-0B4D    8B 07                     MOV         AX,word ptr [BX] 
-0B4F    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
-0B52    01 C8                     ADD         AX,CX 
-0B54    8B 5E 0C                  MOV         BX,word ptr 0xc[BP] 
-0B57    8B 4E 0E                  MOV         CX,word ptr 0xe[BP] 
-0B5A    9A 00 00 00 00            CALL        memcpy_ 
-0B5F                          L$108:
-0B5F    EB 5E                     JMP         L$111 
-0B61                          L$109:
-0B61    C7 46 FC 00 00            MOV         word ptr -0x4[BP],0x0000 
-0B66                          L$110:
-0B66    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
-0B69    D1 FB                     SAR         BX,0x01 
-0B6B    D1 FB                     SAR         BX,0x01 
-0B6D    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-0B70    03 5E 0C                  ADD         BX,word ptr 0xc[BP] 
-0B73    8A 07                     MOV         AL,byte ptr [BX] 
-0B75    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
-0B78    83 E2 03                  AND         DX,0x0003 
-0B7B    D1 E2                     SHL         DX,0x01 
-0B7D    B9 06 00                  MOV         CX,0x0006 
-0B80    29 D1                     SUB         CX,DX 
-0B82    30 E4                     XOR         AH,AH 
-0B84    D3 F8                     SAR         AX,CL 
-0B86    25 03 00                  AND         AX,0x0003 
-0B89    BA 05 00                  MOV         DX,0x0005 
-0B8C    F7 EA                     IMUL        DX 
-0B8E    8E 5E F8                  MOV         DS,word ptr -0x8[BP] 
-0B91    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
-0B94    C5 7F 0A                  LDS         DI,dword ptr 0xa[BX] 
-0B97    30 E4                     XOR         AH,AH 
-0B99    50                        PUSH        AX 
-0B9A    B8 01 00                  MOV         AX,0x0001 
-0B9D    50                        PUSH        AX 
-0B9E    FF 76 0A                  PUSH        word ptr 0xa[BP] 
-0BA1    8B 46 08                  MOV         AX,word ptr 0x8[BP] 
-0BA4    03 46 FC                  ADD         AX,word ptr -0x4[BP] 
-0BA7    50                        PUSH        AX 
-0BA8    89 F3                     MOV         BX,SI 
-0BAA    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
-0BAD    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-0BB0    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
-0BB3    FF 5D 04                  CALL        dword ptr 0x4[DI] 
-0BB6    FF 46 FC                  INC         word ptr -0x4[BP] 
-0BB9    83 7E FC 10               CMP         word ptr -0x4[BP],0x0010 
-0BBD    7C A7                     JL          L$110 
-0BBF                          L$111:
-0BBF    89 EC                     MOV         SP,BP 
-0BC1    5D                        POP         BP 
-0BC2    5F                        POP         DI 
-0BC3    5E                        POP         SI 
-0BC4    C2 08 00                  RET         0x0008 
+0AEE    85 C0                     TEST        AX,AX 
+0AF0    7E D7                     JLE         L$105 
+0AF2    B1 C0                     MOV         CL,0xc0 
+0AF4    8A 2F                     MOV         CH,byte ptr [BX] 
+0AF6    88 6E FE                  MOV         byte ptr -0x2[BP],CH 
+0AF9    EB CE                     JMP         L$105 
+0AFB                          L$108:
+0AFB    84 C9                     TEST        CL,CL 
+0AFD    74 05                     JE          L$109 
+0AFF    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
+0B02    88 07                     MOV         byte ptr [BX],AL 
+0B04                          L$109:
+0B04    FF 4E 10                  DEC         word ptr 0x10[BP] 
+0B07    42                        INC         DX 
+0B08    EB 90                     JMP         L$104 
+0B0A                          void far DrawCgaScrollPattern( DrawSurface_2BPP far *, DrawContext far &, int, int, char unsigned const far * ):
+0B0A    56                        PUSH        SI 
+0B0B    57                        PUSH        DI 
+0B0C    55                        PUSH        BP 
+0B0D    89 E5                     MOV         BP,SP 
+0B0F    50                        PUSH        AX 
+0B10    50                        PUSH        AX 
+0B11    50                        PUSH        AX 
+0B12    52                        PUSH        DX 
+0B13    89 DE                     MOV         SI,BX 
+0B15    89 4E FE                  MOV         word ptr -0x2[BP],CX 
+0B18    8B 46 08                  MOV         AX,word ptr 0x8[BP] 
+0B1B    8E D9                     MOV         DS,CX 
+0B1D    03 44 0C                  ADD         AX,word ptr 0xc[SI] 
+0B20    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
+0B23    03 5C 0E                  ADD         BX,word ptr 0xe[SI] 
+0B26    3B 5C 06                  CMP         BX,word ptr 0x6[SI] 
+0B29    7C 4A                     JL          L$110 
+0B2B    3B 5C 0A                  CMP         BX,word ptr 0xa[SI] 
+0B2E    7D 45                     JGE         L$110 
+0B30    A8 03                     TEST        AL,0x03 
+0B32    75 43                     JNE         L$111 
+0B34    3B 44 04                  CMP         AX,word ptr 0x4[SI] 
+0B37    7C 3E                     JL          L$111 
+0B39    89 C2                     MOV         DX,AX 
+0B3B    83 C2 10                  ADD         DX,0x0010 
+0B3E    3B 54 08                  CMP         DX,word ptr 0x8[SI] 
+0B41    7F 34                     JG          L$111 
+0B43    BA 04 00                  MOV         DX,0x0004 
+0B46    52                        PUSH        DX 
+0B47    89 DA                     MOV         DX,BX 
+0B49    D1 E2                     SHL         DX,0x01 
+0B4B    D1 E2                     SHL         DX,0x01 
+0B4D    8E 5E F8                  MOV         DS,word ptr -0x8[BP] 
+0B50    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
+0B53    8B 1F                     MOV         BX,word ptr [BX] 
+0B55    8B 76 FA                  MOV         SI,word ptr -0x6[BP] 
+0B58    8E 5C 02                  MOV         DS,word ptr 0x2[SI] 
+0B5B    01 D3                     ADD         BX,DX 
+0B5D    89 C1                     MOV         CX,AX 
+0B5F    D1 F9                     SAR         CX,0x01 
+0B61    D1 F9                     SAR         CX,0x01 
+0B63    8B 07                     MOV         AX,word ptr [BX] 
+0B65    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
+0B68    01 C8                     ADD         AX,CX 
+0B6A    8B 5E 0C                  MOV         BX,word ptr 0xc[BP] 
+0B6D    8B 4E 0E                  MOV         CX,word ptr 0xe[BP] 
+0B70    9A 00 00 00 00            CALL        memcpy_ 
+0B75                          L$110:
+0B75    EB 5E                     JMP         L$113 
+0B77                          L$111:
+0B77    C7 46 FC 00 00            MOV         word ptr -0x4[BP],0x0000 
+0B7C                          L$112:
+0B7C    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
+0B7F    D1 FB                     SAR         BX,0x01 
+0B81    D1 FB                     SAR         BX,0x01 
+0B83    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+0B86    03 5E 0C                  ADD         BX,word ptr 0xc[BP] 
+0B89    8A 07                     MOV         AL,byte ptr [BX] 
+0B8B    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
+0B8E    83 E2 03                  AND         DX,0x0003 
+0B91    D1 E2                     SHL         DX,0x01 
+0B93    B9 06 00                  MOV         CX,0x0006 
+0B96    29 D1                     SUB         CX,DX 
+0B98    30 E4                     XOR         AH,AH 
+0B9A    D3 F8                     SAR         AX,CL 
+0B9C    25 03 00                  AND         AX,0x0003 
+0B9F    BA 05 00                  MOV         DX,0x0005 
+0BA2    F7 EA                     IMUL        DX 
+0BA4    8E 5E F8                  MOV         DS,word ptr -0x8[BP] 
+0BA7    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
+0BAA    C5 7F 0A                  LDS         DI,dword ptr 0xa[BX] 
+0BAD    30 E4                     XOR         AH,AH 
+0BAF    50                        PUSH        AX 
+0BB0    B8 01 00                  MOV         AX,0x0001 
+0BB3    50                        PUSH        AX 
+0BB4    FF 76 0A                  PUSH        word ptr 0xa[BP] 
+0BB7    8B 46 08                  MOV         AX,word ptr 0x8[BP] 
+0BBA    03 46 FC                  ADD         AX,word ptr -0x4[BP] 
+0BBD    50                        PUSH        AX 
+0BBE    89 F3                     MOV         BX,SI 
+0BC0    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
+0BC3    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+0BC6    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
+0BC9    FF 5D 04                  CALL        dword ptr 0x4[DI] 
+0BCC    FF 46 FC                  INC         word ptr -0x4[BP] 
+0BCF    83 7E FC 10               CMP         word ptr -0x4[BP],0x0010 
+0BD3    7C A7                     JL          L$112 
+0BD5                          L$113:
+0BD5    89 EC                     MOV         SP,BP 
+0BD7    5D                        POP         BP 
+0BD8    5F                        POP         DI 
+0BD9    5E                        POP         SI 
+0BDA    C2 08 00                  RET         0x0008 
 
-Routine Size: 438 bytes,    Routine Base: Surf2bpp_TEXT + 0A11
+Routine Size: 438 bytes,    Routine Base: Surf2bpp_TEXT + 0A27
 
-0BC7                          void far DrawSurface_2BPP::VerticalScrollBar( DrawContext far &, int, int, int, int, int ):
-0BC7    56                        PUSH        SI 
-0BC8    57                        PUSH        DI 
-0BC9    55                        PUSH        BP 
-0BCA    89 E5                     MOV         BP,SP 
-0BCC    83 EC 08                  SUB         SP,0x0008 
-0BCF    50                        PUSH        AX 
-0BD0    52                        PUSH        DX 
-0BD1    53                        PUSH        BX 
-0BD2    89 CF                     MOV         DI,CX 
-0BD4    8B 46 10                  MOV         AX,word ptr 0x10[BP] 
-0BD7    8B 76 12                  MOV         SI,word ptr 0x12[BP] 
-0BDA    83 7E 0E 00               CMP         word ptr 0xe[BP],0x0000 
-0BDE    7F 03                     JG          L$113 
-0BE0                          L$112:
-0BE0    E9 56 F7                  JMP         L$30 
-0BE3                          L$113:
-0BE3    83 FE 01                  CMP         SI,0x0001 
-0BE6    7D 03                     JGE         L$114 
-0BE8    BE 01 00                  MOV         SI,0x0001 
-0BEB                          L$114:
-0BEB    3B 76 0E                  CMP         SI,word ptr 0xe[BP] 
-0BEE    7E 03                     JLE         L$115 
-0BF0    8B 76 0E                  MOV         SI,word ptr 0xe[BP] 
-0BF3                          L$115:
-0BF3    85 C0                     TEST        AX,AX 
-0BF5    7D 02                     JGE         L$116 
-0BF7    31 C0                     XOR         AX,AX 
-0BF9                          L$116:
-0BF9    8B 56 0E                  MOV         DX,word ptr 0xe[BP] 
-0BFC    29 F2                     SUB         DX,SI 
-0BFE    39 D0                     CMP         AX,DX 
-0C00    7E 02                     JLE         L$117 
-0C02    89 D0                     MOV         AX,DX 
-0C04                          L$117:
-0C04    89 46 FC                  MOV         word ptr -0x4[BP],AX 
-0C07    89 C2                     MOV         DX,AX 
-0C09    01 F2                     ADD         DX,SI 
-0C0B    89 56 F8                  MOV         word ptr -0x8[BP],DX 
-0C0E    8D 54 F9                  LEA         DX,-0x7[SI] 
-0C11    D1 FA                     SAR         DX,0x01 
-0C13    01 D0                     ADD         AX,DX 
-0C15    89 46 FE                  MOV         word ptr -0x2[BP],AX 
-0C18    05 07 00                  ADD         AX,0x0007 
-0C1B    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-0C1E    31 F6                     XOR         SI,SI 
-0C20    EB 1A                     JMP         L$119 
-0C22                          L$118:
-0C22    50                        PUSH        AX 
-0C23    52                        PUSH        DX 
-0C24    8B 46 0C                  MOV         AX,word ptr 0xc[BP] 
-0C27    01 F0                     ADD         AX,SI 
-0C29    50                        PUSH        AX 
-0C2A    FF 76 0A                  PUSH        word ptr 0xa[BP] 
-0C2D    8B 5E F2                  MOV         BX,word ptr -0xe[BP] 
-0C30    89 F9                     MOV         CX,DI 
-0C32    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
-0C35    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
-0C38    E8 00 00                  CALL        void far DrawCgaScrollPattern( DrawSurface_2BPP far *, DrawContext far &, int, int, char unsigned const far * ) 
-0C3B    46                        INC         SI 
-0C3C                          L$119:
-0C3C    3B 76 0E                  CMP         SI,word ptr 0xe[BP] 
-0C3F    7D 9F                     JGE         L$112 
-0C41    BA 00 00                  MOV         DX,offset char unsigned const far DrawSurface_2BPP::void far VerticalScrollBar( DrawContext far &, int, int, int, int, int )::.0::inner[] 
-0C44    8C D0                     MOV         AX,SS 
-0C46    3B 76 FC                  CMP         SI,word ptr -0x4[BP] 
-0C49    74 08                     JE          L$120 
-0C4B    8B 5E F8                  MOV         BX,word ptr -0x8[BP] 
-0C4E    4B                        DEC         BX 
-0C4F    39 DE                     CMP         SI,BX 
-0C51    75 07                     JNE         L$122 
-0C53                          L$120:
-0C53    BA 00 00                  MOV         DX,offset char unsigned const far DrawSurface_2BPP::void far VerticalScrollBar( DrawContext far &, int, int, int, int, int )::.0::widgetEdge[] 
-0C56                          L$121:
-0C56    8C D0                     MOV         AX,SS 
-0C58    EB C8                     JMP         L$118 
-0C5A                          L$122:
-0C5A    3B 76 FC                  CMP         SI,word ptr -0x4[BP] 
-0C5D    7E C3                     JLE         L$118 
-0C5F    39 DE                     CMP         SI,BX 
-0C61    7D BF                     JGE         L$118 
-0C63    3B 76 FE                  CMP         SI,word ptr -0x2[BP] 
-0C66    7C 13                     JL          L$123 
-0C68    3B 76 FA                  CMP         SI,word ptr -0x6[BP] 
-0C6B    7D 0E                     JGE         L$123 
-0C6D    89 F0                     MOV         AX,SI 
-0C6F    2B 46 FE                  SUB         AX,word ptr -0x2[BP] 
-0C72    A8 01                     TEST        AL,0x01 
-0C74    74 05                     JE          L$123 
-0C76    BA 00 00                  MOV         DX,offset char unsigned const far DrawSurface_2BPP::void far VerticalScrollBar( DrawContext far &, int, int, int, int, int )::.0::grab[] 
-0C79    EB DB                     JMP         L$121 
-0C7B                          L$123:
-0C7B    BA 00 00                  MOV         DX,offset char unsigned const far DrawSurface_2BPP::void far VerticalScrollBar( DrawContext far &, int, int, int, int, int )::.0::widgetInner[] 
-0C7E    EB D6                     JMP         L$121 
+0BDD                          void far DrawSurface_2BPP::VerticalScrollBar( DrawContext far &, int, int, int, int, int ):
+0BDD    56                        PUSH        SI 
+0BDE    57                        PUSH        DI 
+0BDF    55                        PUSH        BP 
+0BE0    89 E5                     MOV         BP,SP 
+0BE2    83 EC 08                  SUB         SP,0x0008 
+0BE5    50                        PUSH        AX 
+0BE6    52                        PUSH        DX 
+0BE7    53                        PUSH        BX 
+0BE8    89 CF                     MOV         DI,CX 
+0BEA    8B 46 10                  MOV         AX,word ptr 0x10[BP] 
+0BED    8B 76 12                  MOV         SI,word ptr 0x12[BP] 
+0BF0    83 7E 0E 00               CMP         word ptr 0xe[BP],0x0000 
+0BF4    7F 03                     JG          L$115 
+0BF6                          L$114:
+0BF6    E9 40 F7                  JMP         L$30 
+0BF9                          L$115:
+0BF9    83 FE 01                  CMP         SI,0x0001 
+0BFC    7D 03                     JGE         L$116 
+0BFE    BE 01 00                  MOV         SI,0x0001 
+0C01                          L$116:
+0C01    3B 76 0E                  CMP         SI,word ptr 0xe[BP] 
+0C04    7E 03                     JLE         L$117 
+0C06    8B 76 0E                  MOV         SI,word ptr 0xe[BP] 
+0C09                          L$117:
+0C09    85 C0                     TEST        AX,AX 
+0C0B    7D 02                     JGE         L$118 
+0C0D    31 C0                     XOR         AX,AX 
+0C0F                          L$118:
+0C0F    8B 56 0E                  MOV         DX,word ptr 0xe[BP] 
+0C12    29 F2                     SUB         DX,SI 
+0C14    39 D0                     CMP         AX,DX 
+0C16    7E 02                     JLE         L$119 
+0C18    89 D0                     MOV         AX,DX 
+0C1A                          L$119:
+0C1A    89 46 FC                  MOV         word ptr -0x4[BP],AX 
+0C1D    89 C2                     MOV         DX,AX 
+0C1F    01 F2                     ADD         DX,SI 
+0C21    89 56 F8                  MOV         word ptr -0x8[BP],DX 
+0C24    8D 54 F9                  LEA         DX,-0x7[SI] 
+0C27    D1 FA                     SAR         DX,0x01 
+0C29    01 D0                     ADD         AX,DX 
+0C2B    89 46 FE                  MOV         word ptr -0x2[BP],AX 
+0C2E    05 07 00                  ADD         AX,0x0007 
+0C31    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+0C34    31 F6                     XOR         SI,SI 
+0C36    EB 1A                     JMP         L$121 
+0C38                          L$120:
+0C38    50                        PUSH        AX 
+0C39    52                        PUSH        DX 
+0C3A    8B 46 0C                  MOV         AX,word ptr 0xc[BP] 
+0C3D    01 F0                     ADD         AX,SI 
+0C3F    50                        PUSH        AX 
+0C40    FF 76 0A                  PUSH        word ptr 0xa[BP] 
+0C43    8B 5E F2                  MOV         BX,word ptr -0xe[BP] 
+0C46    89 F9                     MOV         CX,DI 
+0C48    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
+0C4B    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
+0C4E    E8 00 00                  CALL        void far DrawCgaScrollPattern( DrawSurface_2BPP far *, DrawContext far &, int, int, char unsigned const far * ) 
+0C51    46                        INC         SI 
+0C52                          L$121:
+0C52    3B 76 0E                  CMP         SI,word ptr 0xe[BP] 
+0C55    7D 9F                     JGE         L$114 
+0C57    BA 00 00                  MOV         DX,offset char unsigned const far DrawSurface_2BPP::void far VerticalScrollBar( DrawContext far &, int, int, int, int, int )::.0::inner[] 
+0C5A    8C D0                     MOV         AX,SS 
+0C5C    3B 76 FC                  CMP         SI,word ptr -0x4[BP] 
+0C5F    74 08                     JE          L$122 
+0C61    8B 5E F8                  MOV         BX,word ptr -0x8[BP] 
+0C64    4B                        DEC         BX 
+0C65    39 DE                     CMP         SI,BX 
+0C67    75 07                     JNE         L$124 
+0C69                          L$122:
+0C69    BA 00 00                  MOV         DX,offset char unsigned const far DrawSurface_2BPP::void far VerticalScrollBar( DrawContext far &, int, int, int, int, int )::.0::widgetEdge[] 
+0C6C                          L$123:
+0C6C    8C D0                     MOV         AX,SS 
+0C6E    EB C8                     JMP         L$120 
+0C70                          L$124:
+0C70    3B 76 FC                  CMP         SI,word ptr -0x4[BP] 
+0C73    7E C3                     JLE         L$120 
+0C75    39 DE                     CMP         SI,BX 
+0C77    7D BF                     JGE         L$120 
+0C79    3B 76 FE                  CMP         SI,word ptr -0x2[BP] 
+0C7C    7C 13                     JL          L$125 
+0C7E    3B 76 FA                  CMP         SI,word ptr -0x6[BP] 
+0C81    7D 0E                     JGE         L$125 
+0C83    89 F0                     MOV         AX,SI 
+0C85    2B 46 FE                  SUB         AX,word ptr -0x2[BP] 
+0C88    A8 01                     TEST        AL,0x01 
+0C8A    74 05                     JE          L$125 
+0C8C    BA 00 00                  MOV         DX,offset char unsigned const far DrawSurface_2BPP::void far VerticalScrollBar( DrawContext far &, int, int, int, int, int )::.0::grab[] 
+0C8F    EB DB                     JMP         L$123 
+0C91                          L$125:
+0C91    BA 00 00                  MOV         DX,offset char unsigned const far DrawSurface_2BPP::void far VerticalScrollBar( DrawContext far &, int, int, int, int, int )::.0::widgetInner[] 
+0C94    EB D6                     JMP         L$123 
 
-Routine Size: 185 bytes,    Routine Base: Surf2bpp_TEXT + 0BC7
+Routine Size: 185 bytes,    Routine Base: Surf2bpp_TEXT + 0BDD
 
-0C80                          void far DrawSurface_2BPP::Clear():
-0C80    53                        PUSH        BX 
-0C81    51                        PUSH        CX 
-0C82    56                        PUSH        SI 
-0C83    57                        PUSH        DI 
-0C84    55                        PUSH        BP 
-0C85    89 E5                     MOV         BP,SP 
-0C87    50                        PUSH        AX 
-0C88    50                        PUSH        AX 
-0C89    89 C6                     MOV         SI,AX 
-0C8B    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-0C8E    8E DA                     MOV         DS,DX 
-0C90    8B 44 04                  MOV         AX,word ptr 0x4[SI] 
-0C93    D1 F8                     SAR         AX,0x01 
-0C95    D1 F8                     SAR         AX,0x01 
-0C97    89 46 FC                  MOV         word ptr -0x4[BP],AX 
-0C9A    31 FF                     XOR         DI,DI 
-0C9C    EB 1B                     JMP         L$125 
-0C9E                          L$124:
-0C9E    89 FA                     MOV         DX,DI 
-0CA0    D1 E2                     SHL         DX,0x01 
-0CA2    D1 E2                     SHL         DX,0x01 
-0CA4    C5 1C                     LDS         BX,dword ptr [SI] 
-0CA6    01 D3                     ADD         BX,DX 
-0CA8    8B 07                     MOV         AX,word ptr [BX] 
-0CAA    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
-0CAD    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-0CB0    BB FF 00                  MOV         BX,0x00ff 
-0CB3    9A 00 00 00 00            CALL        memset_ 
-0CB8    47                        INC         DI 
-0CB9                          L$125:
-0CB9    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0CBC    3B 7C 06                  CMP         DI,word ptr 0x6[SI] 
-0CBF    7C DD                     JL          L$124 
-0CC1                          L$126:
-0CC1    89 EC                     MOV         SP,BP 
-0CC3    5D                        POP         BP 
-0CC4    5F                        POP         DI 
-0CC5    5E                        POP         SI 
-0CC6    59                        POP         CX 
-0CC7    5B                        POP         BX 
-0CC8    CB                        RETF        
+0C96                          void far DrawSurface_2BPP::Clear():
+0C96    53                        PUSH        BX 
+0C97    51                        PUSH        CX 
+0C98    56                        PUSH        SI 
+0C99    57                        PUSH        DI 
+0C9A    55                        PUSH        BP 
+0C9B    89 E5                     MOV         BP,SP 
+0C9D    50                        PUSH        AX 
+0C9E    50                        PUSH        AX 
+0C9F    89 C6                     MOV         SI,AX 
+0CA1    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+0CA4    8E DA                     MOV         DS,DX 
+0CA6    8B 44 04                  MOV         AX,word ptr 0x4[SI] 
+0CA9    D1 F8                     SAR         AX,0x01 
+0CAB    D1 F8                     SAR         AX,0x01 
+0CAD    89 46 FC                  MOV         word ptr -0x4[BP],AX 
+0CB0    31 FF                     XOR         DI,DI 
+0CB2    EB 1B                     JMP         L$127 
+0CB4                          L$126:
+0CB4    89 FA                     MOV         DX,DI 
+0CB6    D1 E2                     SHL         DX,0x01 
+0CB8    D1 E2                     SHL         DX,0x01 
+0CBA    C5 1C                     LDS         BX,dword ptr [SI] 
+0CBC    01 D3                     ADD         BX,DX 
+0CBE    8B 07                     MOV         AX,word ptr [BX] 
+0CC0    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
+0CC3    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+0CC6    BB FF 00                  MOV         BX,0x00ff 
+0CC9    9A 00 00 00 00            CALL        memset_ 
+0CCE    47                        INC         DI 
+0CCF                          L$127:
+0CCF    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0CD2    3B 7C 06                  CMP         DI,word ptr 0x6[SI] 
+0CD5    7C DD                     JL          L$126 
+0CD7                          L$128:
+0CD7    89 EC                     MOV         SP,BP 
+0CD9    5D                        POP         BP 
+0CDA    5F                        POP         DI 
+0CDB    5E                        POP         SI 
+0CDC    59                        POP         CX 
+0CDD    5B                        POP         BX 
+0CDE    CB                        RETF        
 
-Routine Size: 73 bytes,    Routine Base: Surf2bpp_TEXT + 0C80
+Routine Size: 73 bytes,    Routine Base: Surf2bpp_TEXT + 0C96
 
-0CC9                          void far DrawSurface_2BPP::ScrollScreen( int, int, int, int ):
-0CC9    56                        PUSH        SI 
-0CCA    57                        PUSH        DI 
-0CCB    55                        PUSH        BP 
-0CCC    89 E5                     MOV         BP,SP 
-0CCE    83 EC 0A                  SUB         SP,0x000a 
-0CD1    89 C6                     MOV         SI,AX 
-0CD3    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-0CD6    89 5E FC                  MOV         word ptr -0x4[BP],BX 
-0CD9    89 CF                     MOV         DI,CX 
-0CDB    D1 7E 0A                  SAR         word ptr 0xa[BP],0x01 
-0CDE    D1 7E 0A                  SAR         word ptr 0xa[BP],0x01 
-0CE1    83 7E 0A 00               CMP         word ptr 0xa[BP],0x0000 
-0CE5    7E 5F                     JLE         L$131 
-0CE7    83 7E 0C 00               CMP         word ptr 0xc[BP],0x0000 
-0CEB    74 59                     JE          L$131 
-0CED    8E DA                     MOV         DS,DX 
-0CEF    8B 44 04                  MOV         AX,word ptr 0x4[SI] 
-0CF2    D1 F8                     SAR         AX,0x01 
-0CF4    D1 F8                     SAR         AX,0x01 
-0CF6    3B 46 0A                  CMP         AX,word ptr 0xa[BP] 
-0CF9    7D 03                     JGE         L$127 
-0CFB    89 46 0A                  MOV         word ptr 0xa[BP],AX 
-0CFE                          L$127:
-0CFE    83 7E FC 00               CMP         word ptr -0x4[BP],0x0000 
-0D02    7D 05                     JGE         L$128 
-0D04    C7 46 FC 00 00            MOV         word ptr -0x4[BP],0x0000 
-0D09                          L$128:
-0D09    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0D0C    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
-0D0F    39 C7                     CMP         DI,AX 
-0D11    7E 02                     JLE         L$129 
-0D13    89 C7                     MOV         DI,AX 
-0D15                          L$129:
-0D15    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-0D18    39 C7                     CMP         DI,AX 
-0D1A    7E 69                     JLE         L$134 
-0D1C    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-0D1F    01 FA                     ADD         DX,DI 
-0D21    03 46 0C                  ADD         AX,word ptr 0xc[BP] 
-0D24    83 7E 0C 00               CMP         word ptr 0xc[BP],0x0000 
-0D28    7E 5D                     JLE         L$135 
-0D2A    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0D2D    3B 44 06                  CMP         AX,word ptr 0x6[SI] 
-0D30    7D 53                     JGE         L$134 
-0D32    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
-0D35    39 C2                     CMP         DX,AX 
-0D37    7E 05                     JLE         L$130 
-0D39    89 C7                     MOV         DI,AX 
-0D3B    2B 7E 0C                  SUB         DI,word ptr 0xc[BP] 
-0D3E                          L$130:
-0D3E    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-0D41    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-0D44    EB 38                     JMP         L$133 
-0D46                          L$131:
-0D46    EB 3D                     JMP         L$134 
-0D48                          L$132:
-0D48    FF 76 0A                  PUSH        word ptr 0xa[BP] 
-0D4B    03 46 0C                  ADD         AX,word ptr 0xc[BP] 
-0D4E    D1 E0                     SHL         AX,0x01 
-0D50    D1 E0                     SHL         AX,0x01 
-0D52    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0D55    C5 14                     LDS         DX,dword ptr [SI] 
-0D57    89 D3                     MOV         BX,DX 
-0D59    01 C3                     ADD         BX,AX 
-0D5B    8B 07                     MOV         AX,word ptr [BX] 
-0D5D    8B 4F 02                  MOV         CX,word ptr 0x2[BX] 
-0D60    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
-0D63    D1 E3                     SHL         BX,0x01 
-0D65    D1 E3                     SHL         BX,0x01 
-0D67    01 D3                     ADD         BX,DX 
-0D69    8B 17                     MOV         DX,word ptr [BX] 
-0D6B    89 56 F6                  MOV         word ptr -0xa[BP],DX 
-0D6E    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
-0D71    89 C3                     MOV         BX,AX 
-0D73    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
-0D76    9A 00 00 00 00            CALL        memcpy_ 
-0D7B    FF 46 FA                  INC         word ptr -0x6[BP] 
-0D7E                          L$133:
-0D7E    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-0D81    39 C7                     CMP         DI,AX 
-0D83    7F C3                     JG          L$132 
-0D85                          L$134:
-0D85    EB 53                     JMP         L$138 
-0D87                          L$135:
-0D87    7D 51                     JGE         L$138 
-0D89    85 D2                     TEST        DX,DX 
-0D8B    7E 4D                     JLE         L$138 
-0D8D    85 C0                     TEST        AX,AX 
-0D8F    7D 43                     JGE         L$137 
-0D91    8B 46 0C                  MOV         AX,word ptr 0xc[BP] 
-0D94    89 46 FC                  MOV         word ptr -0x4[BP],AX 
-0D97    F7 5E FC                  NEG         word ptr -0x4[BP] 
-0D9A    EB 38                     JMP         L$137 
-0D9C                          L$136:
-0D9C    FF 76 0A                  PUSH        word ptr 0xa[BP] 
-0D9F    8B 5E 0C                  MOV         BX,word ptr 0xc[BP] 
-0DA2    01 FB                     ADD         BX,DI 
-0DA4    D1 E3                     SHL         BX,0x01 
-0DA6    D1 E3                     SHL         BX,0x01 
-0DA8    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0DAB    C5 04                     LDS         AX,dword ptr [SI] 
-0DAD    01 C3                     ADD         BX,AX 
-0DAF    8B 17                     MOV         DX,word ptr [BX] 
-0DB1    8B 4F 02                  MOV         CX,word ptr 0x2[BX] 
-0DB4    89 FB                     MOV         BX,DI 
-0DB6    D1 E3                     SHL         BX,0x01 
-0DB8    D1 E3                     SHL         BX,0x01 
-0DBA    01 C3                     ADD         BX,AX 
-0DBC    8B 07                     MOV         AX,word ptr [BX] 
-0DBE    89 46 F6                  MOV         word ptr -0xa[BP],AX 
-0DC1    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
-0DC4    89 46 F8                  MOV         word ptr -0x8[BP],AX 
-0DC7    89 D3                     MOV         BX,DX 
-0DC9    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
-0DCC    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
-0DCF    9A 00 00 00 00            CALL        memcpy_ 
-0DD4                          L$137:
-0DD4    4F                        DEC         DI 
-0DD5    3B 7E FC                  CMP         DI,word ptr -0x4[BP] 
-0DD8    7D C2                     JGE         L$136 
-0DDA                          L$138:
-0DDA    89 EC                     MOV         SP,BP 
-0DDC    5D                        POP         BP 
-0DDD    5F                        POP         DI 
-0DDE    5E                        POP         SI 
-0DDF    CA 04 00                  RETF        0x0004 
-0DE2                          void far SetCgaPixel( char unsigned far *, int, char unsigned ):
-0DE2    56                        PUSH        SI 
-0DE3    57                        PUSH        DI 
-0DE4    89 C6                     MOV         SI,AX 
-0DE6    89 D7                     MOV         DI,DX 
-0DE8    89 DA                     MOV         DX,BX 
-0DEA    88 C8                     MOV         AL,CL 
-0DEC    83 E3 03                  AND         BX,0x0003 
-0DEF    36 8A 8F 00 00            MOV         CL,byte ptr SS:char unsigned far bitmaskTable[][BX] 
-0DF4    30 E4                     XOR         AH,AH 
-0DF6    E8 00 00                  CALL        char unsigned far ExpandCgaColour( char unsigned ) 
-0DF9    D1 FA                     SAR         DX,0x01 
-0DFB    D1 FA                     SAR         DX,0x01 
-0DFD    8E DF                     MOV         DS,DI 
-0DFF    89 F3                     MOV         BX,SI 
-0E01    01 D3                     ADD         BX,DX 
-0E03    88 CC                     MOV         AH,CL 
-0E05    F6 D4                     NOT         AH 
-0E07    22 27                     AND         AH,byte ptr [BX] 
-0E09    20 C8                     AND         AL,CL 
-0E0B    08 C4                     OR          AH,AL 
-0E0D    88 27                     MOV         byte ptr [BX],AH 
-0E0F    5F                        POP         DI 
-0E10    5E                        POP         SI 
-0E11    C3                        RET         
+0CDF                          void far DrawSurface_2BPP::ScrollScreen( int, int, int, int ):
+0CDF    56                        PUSH        SI 
+0CE0    57                        PUSH        DI 
+0CE1    55                        PUSH        BP 
+0CE2    89 E5                     MOV         BP,SP 
+0CE4    83 EC 0A                  SUB         SP,0x000a 
+0CE7    89 C6                     MOV         SI,AX 
+0CE9    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+0CEC    89 5E FC                  MOV         word ptr -0x4[BP],BX 
+0CEF    89 CF                     MOV         DI,CX 
+0CF1    D1 7E 0A                  SAR         word ptr 0xa[BP],0x01 
+0CF4    D1 7E 0A                  SAR         word ptr 0xa[BP],0x01 
+0CF7    83 7E 0A 00               CMP         word ptr 0xa[BP],0x0000 
+0CFB    7E 5F                     JLE         L$133 
+0CFD    83 7E 0C 00               CMP         word ptr 0xc[BP],0x0000 
+0D01    74 59                     JE          L$133 
+0D03    8E DA                     MOV         DS,DX 
+0D05    8B 44 04                  MOV         AX,word ptr 0x4[SI] 
+0D08    D1 F8                     SAR         AX,0x01 
+0D0A    D1 F8                     SAR         AX,0x01 
+0D0C    3B 46 0A                  CMP         AX,word ptr 0xa[BP] 
+0D0F    7D 03                     JGE         L$129 
+0D11    89 46 0A                  MOV         word ptr 0xa[BP],AX 
+0D14                          L$129:
+0D14    83 7E FC 00               CMP         word ptr -0x4[BP],0x0000 
+0D18    7D 05                     JGE         L$130 
+0D1A    C7 46 FC 00 00            MOV         word ptr -0x4[BP],0x0000 
+0D1F                          L$130:
+0D1F    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0D22    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
+0D25    39 C7                     CMP         DI,AX 
+0D27    7E 02                     JLE         L$131 
+0D29    89 C7                     MOV         DI,AX 
+0D2B                          L$131:
+0D2B    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
+0D2E    39 C7                     CMP         DI,AX 
+0D30    7E 69                     JLE         L$136 
+0D32    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
+0D35    01 FA                     ADD         DX,DI 
+0D37    03 46 0C                  ADD         AX,word ptr 0xc[BP] 
+0D3A    83 7E 0C 00               CMP         word ptr 0xc[BP],0x0000 
+0D3E    7E 5D                     JLE         L$137 
+0D40    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0D43    3B 44 06                  CMP         AX,word ptr 0x6[SI] 
+0D46    7D 53                     JGE         L$136 
+0D48    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
+0D4B    39 C2                     CMP         DX,AX 
+0D4D    7E 05                     JLE         L$132 
+0D4F    89 C7                     MOV         DI,AX 
+0D51    2B 7E 0C                  SUB         DI,word ptr 0xc[BP] 
+0D54                          L$132:
+0D54    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
+0D57    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+0D5A    EB 38                     JMP         L$135 
+0D5C                          L$133:
+0D5C    EB 3D                     JMP         L$136 
+0D5E                          L$134:
+0D5E    FF 76 0A                  PUSH        word ptr 0xa[BP] 
+0D61    03 46 0C                  ADD         AX,word ptr 0xc[BP] 
+0D64    D1 E0                     SHL         AX,0x01 
+0D66    D1 E0                     SHL         AX,0x01 
+0D68    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0D6B    C5 14                     LDS         DX,dword ptr [SI] 
+0D6D    89 D3                     MOV         BX,DX 
+0D6F    01 C3                     ADD         BX,AX 
+0D71    8B 07                     MOV         AX,word ptr [BX] 
+0D73    8B 4F 02                  MOV         CX,word ptr 0x2[BX] 
+0D76    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
+0D79    D1 E3                     SHL         BX,0x01 
+0D7B    D1 E3                     SHL         BX,0x01 
+0D7D    01 D3                     ADD         BX,DX 
+0D7F    8B 17                     MOV         DX,word ptr [BX] 
+0D81    89 56 F6                  MOV         word ptr -0xa[BP],DX 
+0D84    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
+0D87    89 C3                     MOV         BX,AX 
+0D89    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
+0D8C    9A 00 00 00 00            CALL        memcpy_ 
+0D91    FF 46 FA                  INC         word ptr -0x6[BP] 
+0D94                          L$135:
+0D94    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+0D97    39 C7                     CMP         DI,AX 
+0D99    7F C3                     JG          L$134 
+0D9B                          L$136:
+0D9B    EB 53                     JMP         L$140 
+0D9D                          L$137:
+0D9D    7D 51                     JGE         L$140 
+0D9F    85 D2                     TEST        DX,DX 
+0DA1    7E 4D                     JLE         L$140 
+0DA3    85 C0                     TEST        AX,AX 
+0DA5    7D 43                     JGE         L$139 
+0DA7    8B 46 0C                  MOV         AX,word ptr 0xc[BP] 
+0DAA    89 46 FC                  MOV         word ptr -0x4[BP],AX 
+0DAD    F7 5E FC                  NEG         word ptr -0x4[BP] 
+0DB0    EB 38                     JMP         L$139 
+0DB2                          L$138:
+0DB2    FF 76 0A                  PUSH        word ptr 0xa[BP] 
+0DB5    8B 5E 0C                  MOV         BX,word ptr 0xc[BP] 
+0DB8    01 FB                     ADD         BX,DI 
+0DBA    D1 E3                     SHL         BX,0x01 
+0DBC    D1 E3                     SHL         BX,0x01 
+0DBE    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0DC1    C5 04                     LDS         AX,dword ptr [SI] 
+0DC3    01 C3                     ADD         BX,AX 
+0DC5    8B 17                     MOV         DX,word ptr [BX] 
+0DC7    8B 4F 02                  MOV         CX,word ptr 0x2[BX] 
+0DCA    89 FB                     MOV         BX,DI 
+0DCC    D1 E3                     SHL         BX,0x01 
+0DCE    D1 E3                     SHL         BX,0x01 
+0DD0    01 C3                     ADD         BX,AX 
+0DD2    8B 07                     MOV         AX,word ptr [BX] 
+0DD4    89 46 F6                  MOV         word ptr -0xa[BP],AX 
+0DD7    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
+0DDA    89 46 F8                  MOV         word ptr -0x8[BP],AX 
+0DDD    89 D3                     MOV         BX,DX 
+0DDF    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
+0DE2    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
+0DE5    9A 00 00 00 00            CALL        memcpy_ 
+0DEA                          L$139:
+0DEA    4F                        DEC         DI 
+0DEB    3B 7E FC                  CMP         DI,word ptr -0x4[BP] 
+0DEE    7D C2                     JGE         L$138 
+0DF0                          L$140:
+0DF0    89 EC                     MOV         SP,BP 
+0DF2    5D                        POP         BP 
+0DF3    5F                        POP         DI 
+0DF4    5E                        POP         SI 
+0DF5    CA 04 00                  RETF        0x0004 
+0DF8                          void far SetCgaPixel( char unsigned far *, int, char unsigned ):
+0DF8    56                        PUSH        SI 
+0DF9    57                        PUSH        DI 
+0DFA    89 C6                     MOV         SI,AX 
+0DFC    89 D7                     MOV         DI,DX 
+0DFE    89 DA                     MOV         DX,BX 
+0E00    88 C8                     MOV         AL,CL 
+0E02    83 E3 03                  AND         BX,0x0003 
+0E05    36 8A 8F 00 00            MOV         CL,byte ptr SS:char unsigned far bitmaskTable[][BX] 
+0E0A    30 E4                     XOR         AH,AH 
+0E0C    E8 00 00                  CALL        char unsigned far ExpandCgaColour( char unsigned ) 
+0E0F    D1 FA                     SAR         DX,0x01 
+0E11    D1 FA                     SAR         DX,0x01 
+0E13    8E DF                     MOV         DS,DI 
+0E15    89 F3                     MOV         BX,SI 
+0E17    01 D3                     ADD         BX,DX 
+0E19    88 CC                     MOV         AH,CL 
+0E1B    F6 D4                     NOT         AH 
+0E1D    22 27                     AND         AH,byte ptr [BX] 
+0E1F    20 C8                     AND         AL,CL 
+0E21    08 C4                     OR          AH,AL 
+0E23    88 27                     MOV         byte ptr [BX],AH 
+0E25    5F                        POP         DI 
+0E26    5E                        POP         SI 
+0E27    C3                        RET         
 
-Routine Size: 329 bytes,    Routine Base: Surf2bpp_TEXT + 0CC9
+Routine Size: 329 bytes,    Routine Base: Surf2bpp_TEXT + 0CDF
 
-0E12                          void far DrawSurface_2BPP::DrawCursor( MouseCursorData far *, int, int ):
-0E12    56                        PUSH        SI 
-0E13    57                        PUSH        DI 
-0E14    55                        PUSH        BP 
-0E15    89 E5                     MOV         BP,SP 
-0E17    83 EC 18                  SUB         SP,0x0018 
-0E1A    89 C6                     MOV         SI,AX 
-0E1C    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-0E1F    89 DF                     MOV         DI,BX 
-0E21    89 4E FA                  MOV         word ptr -0x6[BP],CX 
-0E24    85 C9                     TEST        CX,CX 
-0E26    75 04                     JNE         L$139 
-0E28    85 DB                     TEST        BX,BX 
-0E2A    74 AE                     JE          L$138 
-0E2C                          L$139:
-0E2C    8E DA                     MOV         DS,DX 
-0E2E    C5 5C 0A                  LDS         BX,dword ptr 0xa[SI] 
-0E31    FF 5F 28                  CALL        dword ptr 0x28[BX] 
-0E34    8E D9                     MOV         DS,CX 
-0E36    8B 45 40                  MOV         AX,word ptr 0x40[DI] 
-0E39    29 46 0A                  SUB         word ptr 0xa[BP],AX 
-0E3C    8B 45 42                  MOV         AX,word ptr 0x42[DI] 
-0E3F    29 46 0C                  SUB         word ptr 0xc[BP],AX 
-0E42    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0E45    8B 44 04                  MOV         AX,word ptr 0x4[SI] 
-0E48    D1 F8                     SAR         AX,0x01 
-0E4A    D1 F8                     SAR         AX,0x01 
-0E4C    8B 56 0A                  MOV         DX,word ptr 0xa[BP] 
-0E4F    D1 FA                     SAR         DX,0x01 
-0E51    D1 FA                     SAR         DX,0x01 
-0E53    89 54 5E                  MOV         word ptr 0x5e[SI],DX 
-0E56    85 D2                     TEST        DX,DX 
-0E58    7D 05                     JGE         L$140 
-0E5A    C7 44 5E 00 00            MOV         word ptr 0x5e[SI],0x0000 
-0E5F                          L$140:
-0E5F    2D 05 00                  SUB         AX,0x0005 
-0E62    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0E65    3B 44 5E                  CMP         AX,word ptr 0x5e[SI] 
-0E68    7D 03                     JGE         L$141 
-0E6A    89 44 5E                  MOV         word ptr 0x5e[SI],AX 
-0E6D                          L$141:
-0E6D    8B 46 0C                  MOV         AX,word ptr 0xc[BP] 
-0E70    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0E73    89 44 60                  MOV         word ptr 0x60[SI],AX 
-0E76    85 C0                     TEST        AX,AX 
-0E78    7D 05                     JGE         L$142 
-0E7A    C7 44 60 00 00            MOV         word ptr 0x60[SI],0x0000 
-0E7F                          L$142:
-0E7F    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0E82    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
-0E85    2D 10 00                  SUB         AX,0x0010 
-0E88    3B 44 60                  CMP         AX,word ptr 0x60[SI] 
-0E8B    7D 03                     JGE         L$143 
-0E8D    89 44 60                  MOV         word ptr 0x60[SI],AX 
-0E90                          L$143:
-0E90    8B 46 FE                  MOV         AX,word ptr -0x2[BP] 
-0E93    89 46 EC                  MOV         word ptr -0x14[BP],AX 
-0E96    8D 44 0E                  LEA         AX,0xe[SI] 
-0E99    89 46 F0                  MOV         word ptr -0x10[BP],AX 
-0E9C    C7 46 F4 00 00            MOV         word ptr -0xc[BP],0x0000 
-0EA1                          L$144:
-0EA1    B8 05 00                  MOV         AX,0x0005 
-0EA4    50                        PUSH        AX 
-0EA5    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0EA8    8B 44 60                  MOV         AX,word ptr 0x60[SI] 
-0EAB    03 46 F4                  ADD         AX,word ptr -0xc[BP] 
-0EAE    D1 E0                     SHL         AX,0x01 
-0EB0    D1 E0                     SHL         AX,0x01 
-0EB2    C5 1C                     LDS         BX,dword ptr [SI] 
-0EB4    01 C3                     ADD         BX,AX 
-0EB6    8B 07                     MOV         AX,word ptr [BX] 
-0EB8    8B 4F 02                  MOV         CX,word ptr 0x2[BX] 
+0E28                          void far DrawSurface_2BPP::DrawCursor( MouseCursorData far *, int, int ):
+0E28    56                        PUSH        SI 
+0E29    57                        PUSH        DI 
+0E2A    55                        PUSH        BP 
+0E2B    89 E5                     MOV         BP,SP 
+0E2D    83 EC 18                  SUB         SP,0x0018 
+0E30    89 C6                     MOV         SI,AX 
+0E32    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+0E35    89 DF                     MOV         DI,BX 
+0E37    89 4E FA                  MOV         word ptr -0x6[BP],CX 
+0E3A    85 C9                     TEST        CX,CX 
+0E3C    75 04                     JNE         L$141 
+0E3E    85 DB                     TEST        BX,BX 
+0E40    74 AE                     JE          L$140 
+0E42                          L$141:
+0E42    8E DA                     MOV         DS,DX 
+0E44    C5 5C 0A                  LDS         BX,dword ptr 0xa[SI] 
+0E47    FF 5F 28                  CALL        dword ptr 0x28[BX] 
+0E4A    8E D9                     MOV         DS,CX 
+0E4C    8B 45 40                  MOV         AX,word ptr 0x40[DI] 
+0E4F    29 46 0A                  SUB         word ptr 0xa[BP],AX 
+0E52    8B 45 42                  MOV         AX,word ptr 0x42[DI] 
+0E55    29 46 0C                  SUB         word ptr 0xc[BP],AX 
+0E58    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0E5B    8B 44 04                  MOV         AX,word ptr 0x4[SI] 
+0E5E    D1 F8                     SAR         AX,0x01 
+0E60    D1 F8                     SAR         AX,0x01 
+0E62    8B 56 0A                  MOV         DX,word ptr 0xa[BP] 
+0E65    D1 FA                     SAR         DX,0x01 
+0E67    D1 FA                     SAR         DX,0x01 
+0E69    89 54 5E                  MOV         word ptr 0x5e[SI],DX 
+0E6C    85 D2                     TEST        DX,DX 
+0E6E    7D 05                     JGE         L$142 
+0E70    C7 44 5E 00 00            MOV         word ptr 0x5e[SI],0x0000 
+0E75                          L$142:
+0E75    2D 05 00                  SUB         AX,0x0005 
+0E78    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0E7B    3B 44 5E                  CMP         AX,word ptr 0x5e[SI] 
+0E7E    7D 03                     JGE         L$143 
+0E80    89 44 5E                  MOV         word ptr 0x5e[SI],AX 
+0E83                          L$143:
+0E83    8B 46 0C                  MOV         AX,word ptr 0xc[BP] 
+0E86    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0E89    89 44 60                  MOV         word ptr 0x60[SI],AX 
+0E8C    85 C0                     TEST        AX,AX 
+0E8E    7D 05                     JGE         L$144 
+0E90    C7 44 60 00 00            MOV         word ptr 0x60[SI],0x0000 
+0E95                          L$144:
+0E95    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0E98    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
+0E9B    2D 10 00                  SUB         AX,0x0010 
+0E9E    3B 44 60                  CMP         AX,word ptr 0x60[SI] 
+0EA1    7D 03                     JGE         L$145 
+0EA3    89 44 60                  MOV         word ptr 0x60[SI],AX 
+0EA6                          L$145:
+0EA6    8B 46 FE                  MOV         AX,word ptr -0x2[BP] 
+0EA9    89 46 EC                  MOV         word ptr -0x14[BP],AX 
+0EAC    8D 44 0E                  LEA         AX,0xe[SI] 
+0EAF    89 46 F0                  MOV         word ptr -0x10[BP],AX 
+0EB2    C7 46 F4 00 00            MOV         word ptr -0xc[BP],0x0000 
+0EB7                          L$146:
+0EB7    B8 05 00                  MOV         AX,0x0005 
+0EBA    50                        PUSH        AX 
 0EBB    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0EBE    8B 5C 5E                  MOV         BX,word ptr 0x5e[SI] 
-0EC1    01 C3                     ADD         BX,AX 
-0EC3    8B 46 F0                  MOV         AX,word ptr -0x10[BP] 
-0EC6    8B 56 EC                  MOV         DX,word ptr -0x14[BP] 
-0EC9    9A 00 00 00 00            CALL        memcpy_ 
-0ECE    83 46 F0 05               ADD         word ptr -0x10[BP],0x0005 
-0ED2    FF 46 F4                  INC         word ptr -0xc[BP] 
-0ED5    83 7E F4 10               CMP         word ptr -0xc[BP],0x0010 
-0ED9    7C C6                     JL          L$144 
-0EDB    C7 46 FC 00 00            MOV         word ptr -0x4[BP],0x0000 
-0EE0    EB 0C                     JMP         L$146 
-0EE2                          L$145:
-0EE2    FF 46 FC                  INC         word ptr -0x4[BP] 
-0EE5    83 7E FC 10               CMP         word ptr -0x4[BP],0x0010 
-0EE9    7C 03                     JL          L$146 
-0EEB    E9 EC FE                  JMP         L$138 
-0EEE                          L$146:
-0EEE    8B 46 0C                  MOV         AX,word ptr 0xc[BP] 
-0EF1    03 46 FC                  ADD         AX,word ptr -0x4[BP] 
-0EF4    89 46 F2                  MOV         word ptr -0xe[BP],AX 
-0EF7    85 C0                     TEST        AX,AX 
-0EF9    7C E7                     JL          L$145 
-0EFB    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0EFE    3B 44 06                  CMP         AX,word ptr 0x6[SI] 
-0F01    7D DF                     JGE         L$145 
-0F03    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
-0F06    D1 E3                     SHL         BX,0x01 
-0F08    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-0F0B    01 FB                     ADD         BX,DI 
-0F0D    8B 07                     MOV         AX,word ptr [BX] 
-0F0F    89 46 EA                  MOV         word ptr -0x16[BP],AX 
-0F12    8B 47 20                  MOV         AX,word ptr 0x20[BX] 
-0F15    89 46 EE                  MOV         word ptr -0x12[BP],AX 
-0F18    B8 00 80                  MOV         AX,0x8000 
-0F1B    89 46 F6                  MOV         word ptr -0xa[BP],AX 
-0F1E    30 E4                     XOR         AH,AH 
-0F20    89 46 F8                  MOV         word ptr -0x8[BP],AX 
-0F23    EB 31                     JMP         L$150 
-0F25                          L$147:
-0F25    31 C9                     XOR         CX,CX 
-0F27                          L$148:
-0F27    30 ED                     XOR         CH,CH 
-0F29    8B 5E F2                  MOV         BX,word ptr -0xe[BP] 
-0F2C    D1 E3                     SHL         BX,0x01 
-0F2E    D1 E3                     SHL         BX,0x01 
-0F30    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0F33    8B 14                     MOV         DX,word ptr [SI] 
-0F35    8E 5C 02                  MOV         DS,word ptr 0x2[SI] 
-0F38    01 D3                     ADD         BX,DX 
-0F3A    8B 17                     MOV         DX,word ptr [BX] 
-0F3C    89 56 E8                  MOV         word ptr -0x18[BP],DX 
-0F3F    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
-0F42    89 C3                     MOV         BX,AX 
-0F44    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
-0F47    E8 00 00                  CALL        void far SetCgaPixel( char unsigned far *, int, char unsigned ) 
-0F4A                          L$149:
-0F4A    D1 6E F6                  SHR         word ptr -0xa[BP],0x01 
-0F4D    FF 46 F8                  INC         word ptr -0x8[BP] 
-0F50    83 7E F8 10               CMP         word ptr -0x8[BP],0x0010 
-0F54    7D 8C                     JGE         L$145 
-0F56                          L$150:
-0F56    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
-0F59    03 46 F8                  ADD         AX,word ptr -0x8[BP] 
-0F5C    85 C0                     TEST        AX,AX 
-0F5E    7C EA                     JL          L$149 
-0F60    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0F63    3B 44 04                  CMP         AX,word ptr 0x4[SI] 
-0F66    7D E2                     JGE         L$149 
-0F68    8B 56 EA                  MOV         DX,word ptr -0x16[BP] 
-0F6B    85 56 F6                  TEST        word ptr -0xa[BP],DX 
-0F6E    75 DA                     JNE         L$149 
-0F70    8B 56 EE                  MOV         DX,word ptr -0x12[BP] 
-0F73    85 56 F6                  TEST        word ptr -0xa[BP],DX 
-0F76    74 AD                     JE          L$147 
-0F78    B9 03 00                  MOV         CX,0x0003 
-0F7B    EB AA                     JMP         L$148 
+0EBE    8B 44 60                  MOV         AX,word ptr 0x60[SI] 
+0EC1    03 46 F4                  ADD         AX,word ptr -0xc[BP] 
+0EC4    D1 E0                     SHL         AX,0x01 
+0EC6    D1 E0                     SHL         AX,0x01 
+0EC8    C5 1C                     LDS         BX,dword ptr [SI] 
+0ECA    01 C3                     ADD         BX,AX 
+0ECC    8B 07                     MOV         AX,word ptr [BX] 
+0ECE    8B 4F 02                  MOV         CX,word ptr 0x2[BX] 
+0ED1    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0ED4    8B 5C 5E                  MOV         BX,word ptr 0x5e[SI] 
+0ED7    01 C3                     ADD         BX,AX 
+0ED9    8B 46 F0                  MOV         AX,word ptr -0x10[BP] 
+0EDC    8B 56 EC                  MOV         DX,word ptr -0x14[BP] 
+0EDF    9A 00 00 00 00            CALL        memcpy_ 
+0EE4    83 46 F0 05               ADD         word ptr -0x10[BP],0x0005 
+0EE8    FF 46 F4                  INC         word ptr -0xc[BP] 
+0EEB    83 7E F4 10               CMP         word ptr -0xc[BP],0x0010 
+0EEF    7C C6                     JL          L$146 
+0EF1    C7 46 FC 00 00            MOV         word ptr -0x4[BP],0x0000 
+0EF6    EB 0C                     JMP         L$148 
+0EF8                          L$147:
+0EF8    FF 46 FC                  INC         word ptr -0x4[BP] 
+0EFB    83 7E FC 10               CMP         word ptr -0x4[BP],0x0010 
+0EFF    7C 03                     JL          L$148 
+0F01    E9 EC FE                  JMP         L$140 
+0F04                          L$148:
+0F04    8B 46 0C                  MOV         AX,word ptr 0xc[BP] 
+0F07    03 46 FC                  ADD         AX,word ptr -0x4[BP] 
+0F0A    89 46 F2                  MOV         word ptr -0xe[BP],AX 
+0F0D    85 C0                     TEST        AX,AX 
+0F0F    7C E7                     JL          L$147 
+0F11    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0F14    3B 44 06                  CMP         AX,word ptr 0x6[SI] 
+0F17    7D DF                     JGE         L$147 
+0F19    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
+0F1C    D1 E3                     SHL         BX,0x01 
+0F1E    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+0F21    01 FB                     ADD         BX,DI 
+0F23    8B 07                     MOV         AX,word ptr [BX] 
+0F25    89 46 EA                  MOV         word ptr -0x16[BP],AX 
+0F28    8B 47 20                  MOV         AX,word ptr 0x20[BX] 
+0F2B    89 46 EE                  MOV         word ptr -0x12[BP],AX 
+0F2E    B8 00 80                  MOV         AX,0x8000 
+0F31    89 46 F6                  MOV         word ptr -0xa[BP],AX 
+0F34    30 E4                     XOR         AH,AH 
+0F36    89 46 F8                  MOV         word ptr -0x8[BP],AX 
+0F39    EB 31                     JMP         L$152 
+0F3B                          L$149:
+0F3B    31 C9                     XOR         CX,CX 
+0F3D                          L$150:
+0F3D    30 ED                     XOR         CH,CH 
+0F3F    8B 5E F2                  MOV         BX,word ptr -0xe[BP] 
+0F42    D1 E3                     SHL         BX,0x01 
+0F44    D1 E3                     SHL         BX,0x01 
+0F46    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0F49    8B 14                     MOV         DX,word ptr [SI] 
+0F4B    8E 5C 02                  MOV         DS,word ptr 0x2[SI] 
+0F4E    01 D3                     ADD         BX,DX 
+0F50    8B 17                     MOV         DX,word ptr [BX] 
+0F52    89 56 E8                  MOV         word ptr -0x18[BP],DX 
+0F55    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
+0F58    89 C3                     MOV         BX,AX 
+0F5A    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
+0F5D    E8 00 00                  CALL        void far SetCgaPixel( char unsigned far *, int, char unsigned ) 
+0F60                          L$151:
+0F60    D1 6E F6                  SHR         word ptr -0xa[BP],0x01 
+0F63    FF 46 F8                  INC         word ptr -0x8[BP] 
+0F66    83 7E F8 10               CMP         word ptr -0x8[BP],0x0010 
+0F6A    7D 8C                     JGE         L$147 
+0F6C                          L$152:
+0F6C    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
+0F6F    03 46 F8                  ADD         AX,word ptr -0x8[BP] 
+0F72    85 C0                     TEST        AX,AX 
+0F74    7C EA                     JL          L$151 
+0F76    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0F79    3B 44 04                  CMP         AX,word ptr 0x4[SI] 
+0F7C    7D E2                     JGE         L$151 
+0F7E    8B 56 EA                  MOV         DX,word ptr -0x16[BP] 
+0F81    85 56 F6                  TEST        word ptr -0xa[BP],DX 
+0F84    75 DA                     JNE         L$151 
+0F86    8B 56 EE                  MOV         DX,word ptr -0x12[BP] 
+0F89    85 56 F6                  TEST        word ptr -0xa[BP],DX 
+0F8C    74 AD                     JE          L$149 
+0F8E    B9 03 00                  MOV         CX,0x0003 
+0F91    EB AA                     JMP         L$150 
 
-Routine Size: 363 bytes,    Routine Base: Surf2bpp_TEXT + 0E12
+Routine Size: 363 bytes,    Routine Base: Surf2bpp_TEXT + 0E28
 
-0F7D                          void far DrawSurface_2BPP::HideCursor():
-0F7D    53                        PUSH        BX 
-0F7E    51                        PUSH        CX 
-0F7F    56                        PUSH        SI 
-0F80    57                        PUSH        DI 
-0F81    55                        PUSH        BP 
-0F82    89 E5                     MOV         BP,SP 
-0F84    83 EC 06                  SUB         SP,0x0006 
-0F87    89 C6                     MOV         SI,AX 
-0F89    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-0F8C    8E DA                     MOV         DS,DX 
-0F8E    83 7C 5E 00               CMP         word ptr 0x5e[SI],0x0000 
-0F92    7D 03                     JGE         L$152 
-0F94                          L$151:
-0F94    E9 2A FD                  JMP         L$126 
-0F97                          L$152:
-0F97    89 56 FC                  MOV         word ptr -0x4[BP],DX 
-0F9A    05 0E 00                  ADD         AX,0x000e 
-0F9D    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-0FA0    31 FF                     XOR         DI,DI 
-0FA2                          L$153:
-0FA2    B8 05 00                  MOV         AX,0x0005 
-0FA5    50                        PUSH        AX 
-0FA6    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0FA9    8B 44 60                  MOV         AX,word ptr 0x60[SI] 
-0FAC    01 F8                     ADD         AX,DI 
-0FAE    D1 E0                     SHL         AX,0x01 
-0FB0    D1 E0                     SHL         AX,0x01 
-0FB2    C5 1C                     LDS         BX,dword ptr [SI] 
-0FB4    01 C3                     ADD         BX,AX 
-0FB6    8B 07                     MOV         AX,word ptr [BX] 
-0FB8    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
-0FBB    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0FBE    03 44 5E                  ADD         AX,word ptr 0x5e[SI] 
-0FC1    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
-0FC4    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-0FC7    9A 00 00 00 00            CALL        memcpy_ 
-0FCC    83 46 FA 05               ADD         word ptr -0x6[BP],0x0005 
-0FD0    47                        INC         DI 
-0FD1    83 FF 10                  CMP         DI,0x0010 
-0FD4    7C CC                     JL          L$153 
-0FD6    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0FD9    C7 44 5E FF FF            MOV         word ptr 0x5e[SI],0xffff 
-0FDE    EB B4                     JMP         L$151 
+0F93                          void far DrawSurface_2BPP::HideCursor():
+0F93    53                        PUSH        BX 
+0F94    51                        PUSH        CX 
+0F95    56                        PUSH        SI 
+0F96    57                        PUSH        DI 
+0F97    55                        PUSH        BP 
+0F98    89 E5                     MOV         BP,SP 
+0F9A    83 EC 06                  SUB         SP,0x0006 
+0F9D    89 C6                     MOV         SI,AX 
+0F9F    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+0FA2    8E DA                     MOV         DS,DX 
+0FA4    83 7C 5E 00               CMP         word ptr 0x5e[SI],0x0000 
+0FA8    7D 03                     JGE         L$154 
+0FAA                          L$153:
+0FAA    E9 2A FD                  JMP         L$128 
+0FAD                          L$154:
+0FAD    89 56 FC                  MOV         word ptr -0x4[BP],DX 
+0FB0    05 0E 00                  ADD         AX,0x000e 
+0FB3    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+0FB6    31 FF                     XOR         DI,DI 
+0FB8                          L$155:
+0FB8    B8 05 00                  MOV         AX,0x0005 
+0FBB    50                        PUSH        AX 
+0FBC    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0FBF    8B 44 60                  MOV         AX,word ptr 0x60[SI] 
+0FC2    01 F8                     ADD         AX,DI 
+0FC4    D1 E0                     SHL         AX,0x01 
+0FC6    D1 E0                     SHL         AX,0x01 
+0FC8    C5 1C                     LDS         BX,dword ptr [SI] 
+0FCA    01 C3                     ADD         BX,AX 
+0FCC    8B 07                     MOV         AX,word ptr [BX] 
+0FCE    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
+0FD1    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0FD4    03 44 5E                  ADD         AX,word ptr 0x5e[SI] 
+0FD7    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
+0FDA    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+0FDD    9A 00 00 00 00            CALL        memcpy_ 
+0FE2    83 46 FA 05               ADD         word ptr -0x6[BP],0x0005 
+0FE6    47                        INC         DI 
+0FE7    83 FF 10                  CMP         DI,0x0010 
+0FEA    7C CC                     JL          L$155 
+0FEC    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0FEF    C7 44 5E FF FF            MOV         word ptr 0x5e[SI],0xffff 
+0FF4    EB B4                     JMP         L$153 
 
-Routine Size: 99 bytes,    Routine Base: Surf2bpp_TEXT + 0F7D
+Routine Size: 99 bytes,    Routine Base: Surf2bpp_TEXT + 0F93
 
 No disassembly errors
 
@@ -1863,37 +1878,37 @@ SYMBOL
 bool far cgaPackTablesBuilt
 			001F 007C 
 char unsigned const far DrawSurface_2BPP::void far VerticalScrollBar( DrawContext far &, int, int, int, int, int )::.0::grab[]
-			0C77 
+			0C8D 
 char unsigned const far DrawSurface_2BPP::void far VerticalScrollBar( DrawContext far &, int, int, int, int, int )::.0::inner[]
-			0C42 
+			0C58 
 char unsigned const far DrawSurface_2BPP::void far VerticalScrollBar( DrawContext far &, int, int, int, int, int )::.0::widgetEdge[]
-			0C54 
+			0C6A 
 char unsigned const far DrawSurface_2BPP::void far VerticalScrollBar( DrawContext far &, int, int, int, int, int )::.0::widgetInner[]
-			0C7C 
+			0C92 
 char unsigned far bitmaskTable[]
-			0142 01E9 02D6 0716 0A01 0AB1 0DF2 
+			0142 01E9 02D6 0720 0A17 0AC7 0E08 
 char unsigned far cgaExpandedPixel[]
-			0071 0828 0843 085E 0875 
+			0071 082A 084A 0864 087D 
 char unsigned far cgaPackLeft[]
-			004E 0769 07FA 
+			004E 0773 07FE 
 char unsigned far cgaPackRight[]
-			005C 0771 0801 
+			005C 077B 0805 
 char unsigned far ExpandCgaColour( char unsigned )
-			011A 01DD 02A5 03B2 0DF7 
+			011A 01DD 02A5 03B2 0E0D 
 char unsigned far PackCgaColour( char unsigned )
-			0034 003D 006C 08C3 
-memcpy_			0B5B 0D77 0DD0 0ECA 0FC8 
-memset_			0CB4 
+			0034 003D 006C 08CC 
+memcpy_			0B71 0D8D 0DE6 0EE0 0FDE 
+memset_			0CCA 
 void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned )
-			068C 06D4 0914 09B5 
+			06A3 06DE 098D 09CB 
 void far * far operator new []( int unsigned )
 			00AD 
 void far BuildCgaPackTables()
 			00C2 
 void far DrawCgaScrollPattern( DrawSurface_2BPP far *, DrawContext far &, int, int, char unsigned const far * )
-			0C39 
+			0C4F 
 void far SetCgaPixel( char unsigned far *, int, char unsigned )
-			054F 0F48 
+			054F 0F5E 
 
 Segment: CONST BYTE USE16 00000000 bytes
 
@@ -1923,7 +1938,7 @@ Segment: Surf2bpp_DATA1 WORD USE16 00000000 bytes
 
 File contains no line numbers.
 Comdat: void far DrawSurface::ScrollScreen( int, int, int, int ) SEGMENT ANY 'Surf2bpp_TEXT' 00000007 bytes
-0000                          L$154:
+0000                          L$156:
 0000                          void far DrawSurface::ScrollScreen( int, int, int, int ):
 0000    55                        PUSH        BP 
 0001    89 E5                     MOV         BP,SP 
@@ -1941,7 +1956,7 @@ SYMBOL
 
 File contains no line numbers.
 Comdat: void far DrawSurface::DrawCursor( MouseCursorData far *, int, int ) SEGMENT ANY 'Surf2bpp_TEXT' 00000007 bytes
-0000                          L$155:
+0000                          L$157:
 0000                          void far DrawSurface::DrawCursor( MouseCursorData far *, int, int ):
 0000    55                        PUSH        BP 
 0001    89 E5                     MOV         BP,SP 
@@ -1959,7 +1974,7 @@ SYMBOL
 
 File contains no line numbers.
 Comdat: void far DrawSurface::HideCursor() SEGMENT ANY 'Surf2bpp_TEXT' 00000001 bytes
-0000                          L$156:
+0000                          L$158:
 0000                          void far DrawSurface::HideCursor():
 0000    CB                        RETF        
 
@@ -1973,23 +1988,23 @@ SYMBOL
 -------
 
 Segment: Surf2bpp_DATA2 BYTE USE16 00000070 bytes
-0000                          L$157:
+0000                          L$159:
 0000    2E 2E 5C 2E 2E 5C 73 72 63 5C 44 72 61 77 5C 53 ..\..\src\Draw\S
 0010    75 72 66 32 62 70 70 2E 63 70 70 00             urf2bpp.cpp.
-001C                          L$158:
+001C                          L$160:
 001C    2E 2E 5C 2E 2E 5C 73 72 63 5C 44 72 61 77 5C 53 ..\..\src\Draw\S
 002C    75 72 66 32 62 70 70 2E 63 70 70 00             urf2bpp.cpp.
-0038                          L$159:
+0038                          L$161:
 0038    2E 2E 5C 2E 2E 5C 73 72 63 5C 44 72 61 77 5C 53 ..\..\src\Draw\S
 0048    75 72 66 32 62 70 70 2E 63 70 70 00             urf2bpp.cpp.
-0054                          L$160:
+0054                          L$162:
 0054    2E 2E 5C 2E 2E 5C 73 72 63 5C 44 72 61 77 5C 53 ..\..\src\Draw\S
 0064    75 72 66 32 62 70 70 2E 63 70 70 00             urf2bpp.cpp.
 
 Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Surf2bpp_DATA1' 00000030 bytes
 0000                          void (far * const far __vftbl[])():
 0000    00 00 00 00                                     ....
-0004                          L$161:
+0004                          L$163:
 0004    00 00 00 00                                     DD	void far DrawSurface::Clear()
 0008    00 00 00 00                                     DD	void far DrawSurface::HLine( DrawContext far &, int, int, int, char unsigned )
 000C    00 00 00 00                                     DD	void far DrawSurface::VLine( DrawContext far &, int, int, int, char unsigned )
@@ -1998,14 +2013,14 @@ Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Surf2bpp_DATA1' 00000030
 0018    00 00 00 00                                     DD	void far DrawSurface::DrawString( DrawContext far &, Font far *, char const far *, int, int, char unsigned, FontStyle::Type )
 001C    00 00 00 00                                     DD	void far DrawSurface::BlitImage( DrawContext far &, Image far *, int, int )
 0020    00 00 00 00                                     DD	void far DrawSurface::VerticalScrollBar( DrawContext far &, int, int, int, int, int )
-0024    00 00 00 00                                     DD	L$154
-0028    00 00 00 00                                     DD	L$155
-002C    00 00 00 00                                     DD	L$156
+0024    00 00 00 00                                     DD	L$156
+0028    00 00 00 00                                     DD	L$157
+002C    00 00 00 00                                     DD	L$158
 
 Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Surf2bpp_DATA1' 00000030 bytes
 0000                          void (far * const far __vftbl[])():
 0000    00 00 00 00                                     ....
-0004                          L$162:
+0004                          L$164:
 0004    00 00 00 00                                     DD	void far DrawSurface_2BPP::Clear()
 0008    00 00 00 00                                     DD	void far DrawSurface_2BPP::HLine( DrawContext far &, int, int, int, char unsigned )
 000C    00 00 00 00                                     DD	void far DrawSurface_2BPP::VLine( DrawContext far &, int, int, int, char unsigned )
@@ -2027,22 +2042,22 @@ far DrawSurface_2BPP::DrawSurface_2BPP( int, int )
 void far DrawSurface_2BPP::BlitImage( DrawContext far &, Image far *, int, int )
 			Surf2bpp_TEXT		000005BD
 void far DrawSurface_2BPP::Clear()
-			Surf2bpp_TEXT		00000C80
+			Surf2bpp_TEXT		00000C96
 void far DrawSurface_2BPP::DrawCursor( MouseCursorData far *, int, int )
-			Surf2bpp_TEXT		00000E12
+			Surf2bpp_TEXT		00000E28
 void far DrawSurface_2BPP::DrawString( DrawContext far &, Font far *, char const far *, int, int, char unsigned, FontStyle::Type )
 			Surf2bpp_TEXT		00000341
 void far DrawSurface_2BPP::FillRect( DrawContext far &, int, int, int, int, char unsigned )
 			Surf2bpp_TEXT		00000229
 void far DrawSurface_2BPP::HideCursor()
-			Surf2bpp_TEXT		00000F7D
+			Surf2bpp_TEXT		00000F93
 void far DrawSurface_2BPP::HLine( DrawContext far &, int, int, int, char unsigned )
 			Surf2bpp_TEXT		000000CB
 void far DrawSurface_2BPP::InvertRect( DrawContext far &, int, int, int, int )
-			Surf2bpp_TEXT		00000A11
+			Surf2bpp_TEXT		00000A27
 void far DrawSurface_2BPP::ScrollScreen( int, int, int, int )
-			Surf2bpp_TEXT		00000CC9
+			Surf2bpp_TEXT		00000CDF
 void far DrawSurface_2BPP::VerticalScrollBar( DrawContext far &, int, int, int, int, int )
-			Surf2bpp_TEXT		00000BC7
+			Surf2bpp_TEXT		00000BDD
 void far DrawSurface_2BPP::VLine( DrawContext far &, int, int, int, char unsigned )
 			Surf2bpp_TEXT		0000018A

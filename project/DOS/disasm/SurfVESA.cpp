@@ -340,11 +340,46 @@ void DrawSurface_8BPP_VESA::BlitImage(DrawContext& context, Image* image, int x,
 
 	if (image->bpp == 8)
 	{
-		// Blit the image data line by line
+		uint16_t boundary = 65536UL - destWidth;
+
+		if (!image->hasTransparency)
+		{
+			for (int j = 0; j < destHeight; j++)
+			{
+				MemBlockHandle* imageLines = image->lines.GetDebug<MemBlockHandle*>(__FILE__, __LINE__);
+				MemBlockHandle imageLine = imageLines[srcY + j];
+				if (!imageLine.IsAllocated())
+				{
+					return;
+				}
+
+				uint8_t* src = imageLine.GetDebug<uint8_t*>(__FILE__, __LINE__) + srcX;
+				VESAPtr destRow = VESAlines[y + j] + x;
+
+				if (destRow.offset > boundary)
+				{
+					uint16_t first = (uint16_t)(65536UL - destRow.offset);
+					memcpy(destRow.Get(), src, first);
+					destRow += first;
+					memcpy(destRow.Get(), src + first, destWidth - first);
+				}
+				else
+				{
+					memcpy(destRow.Get(), src, destWidth);
+				}
+			}
+			return;
+		}
+
 		for (int j = 0; j < destHeight; j++)
 		{
 			MemBlockHandle* imageLines = image->lines.GetDebug<MemBlockHandle*>(__FILE__, __LINE__);
 			MemBlockHandle imageLine = imageLines[srcY + j];
+			if (!imageLine.IsAllocated())
+			{
+				return;
+			}
+
 			uint8_t* src = imageLine.GetDebug<uint8_t*>(__FILE__, __LINE__) + srcX;
 			VESAPtr destRow = VESAlines[y + j] + x;
 
@@ -356,7 +391,7 @@ void DrawSurface_8BPP_VESA::BlitImage(DrawContext& context, Image* image, int x,
 				{
 					destRow.Set(pixel);
 				}
-				++destRow++;
+				++destRow;
 			}
 		}
 	}
