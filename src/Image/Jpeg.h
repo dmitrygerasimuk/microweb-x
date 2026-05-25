@@ -61,6 +61,7 @@ private:
 	uint16_t decompWidth;
 	uint16_t decompHeight;
 	uint8_t activeScale;
+	uint8_t nativeOutputBytes;
 	bool xScaleReady;
 	uint16_t xScaleBuffer[MaxScaleWidth];
 	uint8_t workArea[WorkAreaSize];

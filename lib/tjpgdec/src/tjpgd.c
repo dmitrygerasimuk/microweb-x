@@ -41,6 +41,7 @@
 #define JD_CVG_CR	91
 #define JD_CVB		226
 #define JD_DESCALE8(v)	((v) >> 8)
+#define JD_RGB332(r,g,b)	(((r) & 0xE0) | (((g) & 0xE0) >> 3) | (((b) & 0xC0) >> 6))
 
 
 /*-----------------------------------------------*/
@@ -131,6 +132,34 @@ static uint8_t BYTECLIP (int val)
 }
 
 #endif
+
+
+/*--------------------------------------------------------*/
+/* Runtime tables for YCbCr to RGB conversion             */
+/*--------------------------------------------------------*/
+
+static int16_t CrToR[256];
+static int16_t CbToB[256];
+static int8_t CbToG[256];
+static int8_t CrToG[256];
+static uint8_t YccTablesReady;
+
+static void init_ycc_tables (void)
+{
+	int i, c;
+
+	if (YccTablesReady) return;
+
+	for (i = 0; i < 256; i++) {
+		c = i - 128;
+		CrToR[i] = (int16_t)((JD_CVR * c) >> 7);
+		CbToB[i] = (int16_t)((JD_CVB * c) >> 7);
+		CbToG[i] = (int8_t)((JD_CVG_CB * c) >> 7);
+		CrToG[i] = (int8_t)((JD_CVG_CR * c) >> 7);
+	}
+
+	YccTablesReady = 1;
+}
 
 
 
@@ -767,7 +796,7 @@ static JRESULT mcu_load (
 				}
 			} while (++z < 64);		/* Next AC element */
 
-			if (JD_FORMAT != 2 || !cmp) {	/* C components may not be processed if in grayscale output */
+			if ((JD_FORMAT != 2 && jd->outfmt != JD_OUT_GRAY8) || !cmp) {	/* C components may not be processed if in grayscale output */
 				if (z == 1 || (JD_USE_SCALE && jd->scale == 3)) {	/* If no AC element or scale ratio is 1/8, IDCT can be ommited and the block is filled with DC value */
 					d = (jd_yuv_t)(JD_DESCALE8(*tmp) + 128);
 #if JD_FASTDECODE >= 1
@@ -802,7 +831,9 @@ static JRESULT mcu_output (
 )
 {
 	unsigned int ix, iy, mx, my, rx, ry;
+	unsigned int pixelBytes;
 	int yy, cb, cr;
+	uint8_t r, g, b;
 	jd_yuv_t *py, *pc;
 	uint8_t *pix;
 	JRECT rect;
@@ -818,12 +849,13 @@ static JRESULT mcu_output (
 	}
 	rect.left = x; rect.right = x + rx - 1;				/* Rectangular area in the frame buffer */
 	rect.top = y; rect.bottom = y + ry - 1;
+	pixelBytes = (JD_FORMAT != 2 && jd->outfmt != JD_OUT_GRAY8 && jd->outfmt != JD_OUT_RGB332) ? 3 : 1;
 
 
 	if (!JD_USE_SCALE || jd->scale != 3) {	/* Not for 1/8 scaling */
 		pix = (uint8_t*)jd->workbuf;
 
-		if (JD_FORMAT != 2) {	/* RGB output (build an RGB MCU from Y/C component) */
+		if (JD_FORMAT != 2 && jd->outfmt != JD_OUT_GRAY8) {	/* RGB output (build an RGB MCU from Y/C component) */
 			for (iy = 0; iy < my; iy++) {
 				pc = py = jd->mcubuf;
 				if (my == 16) {		/* Double block height? */
@@ -834,8 +866,8 @@ static JRESULT mcu_output (
 				}
 				py += iy * 8;
 				for (ix = 0; ix < mx; ix++) {
-					cb = pc[0] - 128; 	/* Get Cb/Cr component and remove offset */
-					cr = pc[64] - 128;
+					cb = pc[0]; 	/* Get Cb/Cr component */
+					cr = pc[64];
 					if (mx == 16) {					/* Double block width? */
 						if (ix == 8) py += 64 - 8;	/* Jump to next block if double block heigt */
 						pc += ix & 1;				/* Step forward chroma pointer every two pixels */
@@ -843,9 +875,16 @@ static JRESULT mcu_output (
 						pc++;						/* Step forward chroma pointer every pixel */
 					}
 					yy = *py++;			/* Get Y component */
-					*pix++ = /*R*/ BYTECLIP(yy + ((JD_CVR * cr) >> 7));
-					*pix++ = /*G*/ BYTECLIP(yy - ((JD_CVG_CB * cb + JD_CVG_CR * cr) >> 7));
-					*pix++ = /*B*/ BYTECLIP(yy + ((JD_CVB * cb) >> 7));
+					if (jd->outfmt == JD_OUT_RGB332) {
+						r = BYTECLIP(yy + CrToR[cr]);
+						g = BYTECLIP(yy - CbToG[cb] - CrToG[cr]);
+						b = BYTECLIP(yy + CbToB[cb]);
+						*pix++ = JD_RGB332(r, g, b);
+					} else {
+						*pix++ = /*R*/ BYTECLIP(yy + CrToR[cr]);
+						*pix++ = /*G*/ BYTECLIP(yy - CbToG[cb] - CrToG[cr]);
+						*pix++ = /*B*/ BYTECLIP(yy + CbToB[cb]);
+					}
 				}
 			}
 		} else {	/* Monochrome output (build a grayscale MCU from Y comopnent) */
@@ -875,16 +914,16 @@ static JRESULT mcu_output (
 			/* Get averaged RGB value of each square correcponds to a pixel */
 			s = jd->scale * 2;	/* Number of shifts for averaging */
 			w = 1 << jd->scale;	/* Width of square */
-			a = (mx - w) * (JD_FORMAT != 2 ? 3 : 1);	/* Bytes to skip for next line in the square */
+			a = (mx - w) * pixelBytes;	/* Bytes to skip for next line in the square */
 			op = (uint8_t*)jd->workbuf;
 			for (iy = 0; iy < my; iy += w) {
 				for (ix = 0; ix < mx; ix += w) {
-					pix = (uint8_t*)jd->workbuf + (iy * mx + ix) * (JD_FORMAT != 2 ? 3 : 1);
+					pix = (uint8_t*)jd->workbuf + (iy * mx + ix) * pixelBytes;
 					r = g = b = 0;
 					for (y = 0; y < w; y++) {	/* Accumulate RGB value in the square */
 						for (x = 0; x < w; x++) {
 							r += *pix++;	/* Accumulate R or Y (monochrome output) */
-							if (JD_FORMAT != 2) {	/* RGB output? */
+							if (pixelBytes == 3) {	/* RGB output? */
 								g += *pix++;	/* Accumulate G */
 								b += *pix++;	/* Accumulate B */
 							}
@@ -892,7 +931,7 @@ static JRESULT mcu_output (
 						pix += a;
 					}							/* Put the averaged pixel value */
 					*op++ = (uint8_t)(r >> s);	/* Put R or Y (monochrome output) */
-					if (JD_FORMAT != 2) {	/* RGB output? */
+					if (pixelBytes == 3) {	/* RGB output? */
 						*op++ = (uint8_t)(g >> s);	/* Put G */
 						*op++ = (uint8_t)(b >> s);	/* Put B */
 					}
@@ -905,18 +944,25 @@ static JRESULT mcu_output (
 		/* Build a 1/8 descaled RGB MCU from discrete comopnents */
 		pix = (uint8_t*)jd->workbuf;
 		pc = jd->mcubuf + mx * my;
-		cb = pc[0] - 128;		/* Get Cb/Cr component and restore right level */
-		cr = pc[64] - 128;
+		cb = pc[0];		/* Get Cb/Cr component */
+		cr = pc[64];
 		for (iy = 0; iy < my; iy += 8) {
 			py = jd->mcubuf;
 			if (iy == 8) py += 64 * 2;
 			for (ix = 0; ix < mx; ix += 8) {
 				yy = *py;	/* Get Y component */
 				py += 64;
-				if (JD_FORMAT != 2) {
-					*pix++ = /*R*/ BYTECLIP(yy + ((JD_CVR * cr) >> 7));
-					*pix++ = /*G*/ BYTECLIP(yy - ((JD_CVG_CB * cb + JD_CVG_CR * cr) >> 7));
-					*pix++ = /*B*/ BYTECLIP(yy + ((JD_CVB * cb) >> 7));
+				if (JD_FORMAT != 2 && jd->outfmt != JD_OUT_GRAY8) {
+					if (jd->outfmt == JD_OUT_RGB332) {
+						r = BYTECLIP(yy + CrToR[cr]);
+						g = BYTECLIP(yy - CbToG[cb] - CrToG[cr]);
+						b = BYTECLIP(yy + CbToB[cb]);
+						*pix++ = JD_RGB332(r, g, b);
+					} else {
+						*pix++ = /*R*/ BYTECLIP(yy + CrToR[cr]);
+						*pix++ = /*G*/ BYTECLIP(yy - CbToG[cb] - CrToG[cr]);
+						*pix++ = /*B*/ BYTECLIP(yy + CbToB[cb]);
+					}
 				} else {
 					*pix++ = yy;
 				}
@@ -934,17 +980,17 @@ static JRESULT mcu_output (
 		for (y = 0; y < ry; y++) {
 			for (x = 0; x < rx; x++) {	/* Copy effective pixels */
 				*d++ = *s++;
-				if (JD_FORMAT != 2) {
+				if (pixelBytes == 3) {
 					*d++ = *s++;
 					*d++ = *s++;
 				}
 			}
-			s += (mx - rx) * (JD_FORMAT != 2 ? 3 : 1);	/* Skip truncated pixels */
+			s += (mx - rx) * pixelBytes;	/* Skip truncated pixels */
 		}
 	}
 
 	/* Convert RGB888 to RGB565 if needed */
-	if (JD_FORMAT == 1) {
+	if (JD_FORMAT == 1 && jd->outfmt == JD_OUT_RGB888) {
 		uint8_t *s = (uint8_t*)jd->workbuf;
 		uint16_t w, *d = (uint16_t*)s;
 		unsigned int n = rx * ry;
@@ -987,6 +1033,7 @@ JRESULT jd_prepare (
 
 
 	memset(jd, 0, sizeof (JDEC));	/* Clear decompression object (this might be a problem if machine's null pointer is not all bits zero) */
+	init_ycc_tables();
 	jd->pool = pool;		/* Work memroy */
 	jd->sz_pool = sz_pool;	/* Size of given work memory */
 	jd->infunc = infunc;	/* Stream input function */

@@ -824,3 +824,35 @@ Log comparison from the DOS test runs:
 - copies `lib/tjpgdec/src/tjpgd.c` as `Tjpgd.c`.
 
 The generated `project/DOS/disasm` directory remains ignored by git.
+
+## JPEG YCbCr lookup and native output experiment
+
+Added another JPEG optimization pass for testing:
+- TJpgDec now builds small runtime YCbCr conversion tables:
+  - `CrToR[256]`
+  - `CbToB[256]`
+  - `CbToG[256]`
+  - `CrToG[256]`
+- This removes the per-pixel colour conversion multiplies from `mcu_output`.
+- Table cost is about 1.5 KB of static DOS data.
+
+Added runtime TJpgDec output modes:
+- `JD_OUT_RGB888` keeps the previous RGB888 callback buffer.
+- `JD_OUT_GRAY8` outputs one byte per pixel for monochrome image targets.
+- `JD_OUT_RGB332` outputs one byte per pixel for the fast JPEG palette path.
+
+MicroWeb-X currently uses native output conservatively:
+- 1bpp targets use `JD_OUT_GRAY8`.
+- fast palette JPEGs use `JD_OUT_RGB332` only when TJpgDec scale is `0` or `3`.
+- TJpgDec scale `1` and `2` still use RGB888 so the existing RGB averaging path remains correct.
+
+Build check:
+
+```bat
+cd project\DOS
+build.bat
+```
+
+Result:
+- Open Watcom DOS build completed.
+- Rebuilt `Jpeg.obj`, `Tjpgd.obj`, and linked `MicroWeb.exe`.

@@ -27,6 +27,10 @@ typedef int16_t jd_yuv_t;
 typedef uint8_t jd_yuv_t;
 #endif
 
+#define JD_OUT_RGB888	0
+#define JD_OUT_RGB332	1
+#define JD_OUT_GRAY8	2
+
 
 /* Error code */
 typedef enum {
@@ -61,6 +65,7 @@ struct JDEC {
 	uint8_t* inbuf;				/* Bit stream input buffer */
 	uint8_t dbit;				/* Number of bits availavble in wreg or reading bit mask */
 	uint8_t scale;				/* Output scaling ratio */
+	uint8_t outfmt;				/* Runtime output format, JD_OUT_* */
 	uint8_t msx, msy;			/* MCU size in unit of block (width, height) */
 	uint8_t qtid[3];			/* Quantization table ID of each component, Y, Cb, Cr */
 	uint8_t ncomp;				/* Number of color components 1:grayscale, 3:color */

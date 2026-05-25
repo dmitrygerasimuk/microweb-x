@@ -61,6 +61,7 @@ JpegDecoder::JpegDecoder()
 	, decompWidth(0)
 	, decompHeight(0)
 	, activeScale(0)
+	, nativeOutputBytes(3)
 	, xScaleReady(false)
 {
 	for (int i = 0; i < MaxInputChunks; i++)
@@ -498,12 +499,24 @@ bool JpegDecoder::DecodeImage()
 	}
 	xScaleReady = false;
 	BuildXScaleBuffer();
+	nativeOutputBytes = 3;
+	jd.outfmt = JD_OUT_RGB888;
+	if (outputImage->bpp == 1)
+	{
+		jd.outfmt = JD_OUT_GRAY8;
+		nativeOutputBytes = 1;
+	}
+	else if (App::config.fastJpegPalette && (activeScale == 0 || activeScale == 3))
+	{
+		jd.outfmt = JD_OUT_RGB332;
+		nativeOutputBytes = 1;
+	}
 
-	MemoryDebugLog("JPEG decode begin scale=%u decomp=%ux%u out=%ux%u bytes=%lu fast=%u tblclip=%u palettefast=%d prepMs=%ld",
+	MemoryDebugLog("JPEG decode begin scale=%u decomp=%ux%u out=%ux%u bytes=%lu fast=%u tblclip=%u palettefast=%d outfmt=%u prepMs=%ld",
 		(unsigned)activeScale, (unsigned)decompWidth, (unsigned)decompHeight,
 		(unsigned)outputImage->width, (unsigned)outputImage->height, (unsigned long)inputSize,
 		(unsigned)JD_FASTDECODE, (unsigned)JD_TBLCLIP, (int)App::config.fastJpegPalette,
-		TicksToMs(prepareTime));
+		(unsigned)jd.outfmt, TicksToMs(prepareTime));
 	JPEG_DEBUG("JPEG decode begin scale=%u\n", (unsigned)activeScale);
 
 	result = jd_decomp(&jd, OutputCallback, activeScale);
@@ -519,12 +532,13 @@ bool JpegDecoder::DecodeImage()
 				TicksToMs(decodeTime), TicksToMs(totalTime));
 			if (App::config.networkStats)
 			{
-				App::LogNetworkStats("jpeg-decode result=cancel scale=%u src=%ux%u out=%ux%u bytes=%lu lines=%u decodeMs=%ld totalMs=%ld fast=%u tblclip=%u palettefast=%d",
+				App::LogNetworkStats("jpeg-decode result=cancel scale=%u src=%ux%u out=%ux%u bytes=%lu lines=%u decodeMs=%ld totalMs=%ld fast=%u tblclip=%u palettefast=%d outfmt=%u",
 					(unsigned)activeScale, (unsigned)sourceWidth, (unsigned)sourceHeight,
 					(unsigned)outputImage->width, (unsigned)outputImage->height,
 					(unsigned long)inputSize, (unsigned)linesDecoded,
 					TicksToMs(decodeTime), TicksToMs(totalTime),
-					(unsigned)JD_FASTDECODE, (unsigned)JD_TBLCLIP, (int)App::config.fastJpegPalette);
+					(unsigned)JD_FASTDECODE, (unsigned)JD_TBLCLIP, (int)App::config.fastJpegPalette,
+					(unsigned)jd.outfmt);
 			}
 			return false;
 		}
@@ -539,12 +553,13 @@ bool JpegDecoder::DecodeImage()
 		(unsigned)linesDecoded, TicksToMs(decodeTime), TicksToMs(totalTime));
 	if (App::config.networkStats)
 	{
-		App::LogNetworkStats("jpeg-decode result=ok scale=%u src=%ux%u out=%ux%u bytes=%lu lines=%u decodeMs=%ld totalMs=%ld fast=%u tblclip=%u palettefast=%d",
+		App::LogNetworkStats("jpeg-decode result=ok scale=%u src=%ux%u out=%ux%u bytes=%lu lines=%u decodeMs=%ld totalMs=%ld fast=%u tblclip=%u palettefast=%d outfmt=%u",
 			(unsigned)activeScale, (unsigned)sourceWidth, (unsigned)sourceHeight,
 			(unsigned)outputImage->width, (unsigned)outputImage->height,
 			(unsigned long)inputSize, (unsigned)linesDecoded,
 			TicksToMs(decodeTime), TicksToMs(totalTime),
-			(unsigned)JD_FASTDECODE, (unsigned)JD_TBLCLIP, (int)App::config.fastJpegPalette);
+			(unsigned)JD_FASTDECODE, (unsigned)JD_TBLCLIP, (int)App::config.fastJpegPalette,
+			(unsigned)jd.outfmt);
 	}
 	JPEG_DEBUG("JPEG decode ok\n");
 	return true;
@@ -596,6 +611,7 @@ void JpegDecoder::EmitRect(uint8_t* bitmap, JRECT* rect)
 	uint16_t outX2;
 	uint8_t outputBpp = outputImage->bpp;
 	uint8_t* paletteLUT = Platform::video->paletteLUT;
+	uint8_t bytesPerSourcePixel = nativeOutputBytes;
 	bool fastPalette = App::config.fastJpegPalette;
 
 	if (decompWidth == outputWidth && decompHeight == outputHeight)
@@ -619,7 +635,7 @@ void JpegDecoder::EmitRect(uint8_t* bitmap, JRECT* rect)
 	{
 		uint16_t outY1 = ScaleCeil(srcY, outputHeight, decompHeight);
 		uint16_t outY2 = ScaleCeil((uint32_t)srcY + 1, outputHeight, decompHeight);
-		uint8_t* rowBitmap = bitmap + (uint32_t)(srcY - rect->top) * rectWidth * 3;
+		uint8_t* rowBitmap = bitmap + (uint32_t)(srcY - rect->top) * rectWidth * bytesPerSourcePixel;
 		if (outY2 > outputHeight)
 		{
 			outY2 = outputHeight;
@@ -637,7 +653,41 @@ void JpegDecoder::EmitRect(uint8_t* bitmap, JRECT* rect)
 
 			if (outputBpp == 8)
 			{
-				if (xScaleReady)
+				if (bytesPerSourcePixel == 1)
+				{
+					if (xScaleReady)
+					{
+						for (uint16_t outX = outX1; outX < outX2; outX++)
+						{
+							uint16_t srcX = xScaleBuffer[outX];
+							if (srcX >= rect->left && srcX <= rect->right)
+							{
+								output[outX] = paletteLUT[rowBitmap[srcX - rect->left]];
+							}
+						}
+					}
+					else
+					{
+						uint32_t xAcc = (uint32_t)outX1 * decompWidth;
+						uint16_t srcX = (uint16_t)(xAcc / outputWidth);
+						uint32_t xError = xAcc - (uint32_t)srcX * outputWidth;
+						for (uint16_t outX = outX1; outX < outX2; outX++)
+						{
+							if (srcX >= rect->left && srcX <= rect->right)
+							{
+								output[outX] = paletteLUT[rowBitmap[srcX - rect->left]];
+							}
+
+							xError += decompWidth;
+							while (xError >= outputWidth)
+							{
+								xError -= outputWidth;
+								srcX++;
+							}
+						}
+					}
+				}
+				else if (xScaleReady)
 				{
 					if (fastPalette)
 					{
@@ -726,8 +776,8 @@ void JpegDecoder::EmitRect(uint8_t* bitmap, JRECT* rect)
 							continue;
 						}
 
-						uint8_t* rgb = rowBitmap + (uint16_t)(srcX - rect->left) * 3;
-						uint8_t grey = (uint8_t)RGB_TO_GREY(rgb[0], rgb[1], rgb[2]);
+						uint8_t* src = rowBitmap + (uint16_t)(srcX - rect->left) * bytesPerSourcePixel;
+						uint8_t grey = bytesPerSourcePixel == 1 ? src[0] : (uint8_t)RGB_TO_GREY(src[0], src[1], src[2]);
 						uint8_t mask = (uint8_t)(0x80 >> (outX & 7));
 
 						if (grey >= ditherPattern[outX & 15])
@@ -749,8 +799,8 @@ void JpegDecoder::EmitRect(uint8_t* bitmap, JRECT* rect)
 					{
 						if (srcX >= rect->left && srcX <= rect->right)
 						{
-							uint8_t* rgb = rowBitmap + (uint16_t)(srcX - rect->left) * 3;
-							uint8_t grey = (uint8_t)RGB_TO_GREY(rgb[0], rgb[1], rgb[2]);
+							uint8_t* src = rowBitmap + (uint16_t)(srcX - rect->left) * bytesPerSourcePixel;
+							uint8_t grey = bytesPerSourcePixel == 1 ? src[0] : (uint8_t)RGB_TO_GREY(src[0], src[1], src[2]);
 							uint8_t mask = (uint8_t)(0x80 >> (outX & 7));
 
 							if (grey >= ditherPattern[outX & 15])
@@ -790,6 +840,7 @@ void JpegDecoder::EmitRectDirect(uint8_t* bitmap, JRECT* rect)
 	uint16_t right = rect->right;
 	uint8_t outputBpp = outputImage->bpp;
 	uint8_t* paletteLUT = Platform::video->paletteLUT;
+	uint8_t bytesPerSourcePixel = nativeOutputBytes;
 	bool fastPalette = App::config.fastJpegPalette;
 
 	if (right >= outputWidth)
@@ -806,7 +857,7 @@ void JpegDecoder::EmitRectDirect(uint8_t* bitmap, JRECT* rect)
 		MemBlockHandle* lines = outputImage->lines.GetDebug<MemBlockHandle*>(__FILE__, __LINE__);
 		MemBlockHandle lineOutput = lines[y];
 		uint8_t* output = lineOutput.GetDebug<uint8_t*>(__FILE__, __LINE__);
-		uint8_t* src = bitmap + ((uint32_t)(y - rect->top) * rectWidth * 3);
+		uint8_t* src = bitmap + ((uint32_t)(y - rect->top) * rectWidth * bytesPerSourcePixel);
 
 		if (!output)
 		{
@@ -815,7 +866,14 @@ void JpegDecoder::EmitRectDirect(uint8_t* bitmap, JRECT* rect)
 
 		if (outputBpp == 8)
 		{
-			if (fastPalette)
+			if (bytesPerSourcePixel == 1)
+			{
+				for (uint16_t x = rect->left; x <= right; x++)
+				{
+					output[x] = paletteLUT[*src++];
+				}
+			}
+			else if (fastPalette)
 			{
 				for (uint16_t x = rect->left; x <= right; x++)
 				{
@@ -839,7 +897,7 @@ void JpegDecoder::EmitRectDirect(uint8_t* bitmap, JRECT* rect)
 
 			for (uint16_t x = rect->left; x <= right; x++)
 			{
-				uint8_t grey = (uint8_t)RGB_TO_GREY(src[0], src[1], src[2]);
+				uint8_t grey = bytesPerSourcePixel == 1 ? *src : (uint8_t)RGB_TO_GREY(src[0], src[1], src[2]);
 				uint8_t mask = (uint8_t)(0x80 >> (x & 7));
 
 				if (grey >= ditherPattern[x & 15])
@@ -851,7 +909,7 @@ void JpegDecoder::EmitRectDirect(uint8_t* bitmap, JRECT* rect)
 					output[x >> 3] &= (uint8_t)~mask;
 				}
 
-				src += 3;
+				src += bytesPerSourcePixel;
 			}
 		}
 
