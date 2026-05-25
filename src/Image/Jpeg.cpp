@@ -18,7 +18,11 @@
 
 static long TicksToMs(clock_t ticks)
 {
+#if CLOCKS_PER_SEC == 1000
+	return (long)ticks;
+#else
 	return ((long)ticks * 1000L) / CLOCKS_PER_SEC;
+#endif
 }
 
 static inline uint8_t MapColourWithOffset(uint8_t red, uint8_t green, uint8_t blue, int offset, uint8_t* paletteLUT)
@@ -612,6 +616,8 @@ void JpegDecoder::EmitRect(uint8_t* bitmap, JRECT* rect)
 	uint8_t outputBpp = outputImage->bpp;
 	uint8_t* paletteLUT = Platform::video->paletteLUT;
 	uint8_t bytesPerSourcePixel = nativeOutputBytes;
+	uint16_t sourceRowStride = (uint16_t)(rectWidth * bytesPerSourcePixel);
+	uint8_t* rowBitmap = bitmap;
 	bool fastPalette = App::config.fastJpegPalette;
 
 	if (decompWidth == outputWidth && decompHeight == outputHeight)
@@ -635,7 +641,8 @@ void JpegDecoder::EmitRect(uint8_t* bitmap, JRECT* rect)
 	{
 		uint16_t outY1 = ScaleCeil(srcY, outputHeight, decompHeight);
 		uint16_t outY2 = ScaleCeil((uint32_t)srcY + 1, outputHeight, decompHeight);
-		uint8_t* rowBitmap = bitmap + (uint32_t)(srcY - rect->top) * rectWidth * bytesPerSourcePixel;
+		uint8_t* srcRow = rowBitmap;
+		rowBitmap += sourceRowStride;
 		if (outY2 > outputHeight)
 		{
 			outY2 = outputHeight;
@@ -662,7 +669,7 @@ void JpegDecoder::EmitRect(uint8_t* bitmap, JRECT* rect)
 							uint16_t srcX = xScaleBuffer[outX];
 							if (srcX >= rect->left && srcX <= rect->right)
 							{
-								output[outX] = paletteLUT[rowBitmap[srcX - rect->left]];
+								output[outX] = paletteLUT[srcRow[srcX - rect->left]];
 							}
 						}
 					}
@@ -675,7 +682,7 @@ void JpegDecoder::EmitRect(uint8_t* bitmap, JRECT* rect)
 						{
 							if (srcX >= rect->left && srcX <= rect->right)
 							{
-								output[outX] = paletteLUT[rowBitmap[srcX - rect->left]];
+								output[outX] = paletteLUT[srcRow[srcX - rect->left]];
 							}
 
 							xError += decompWidth;
@@ -699,7 +706,7 @@ void JpegDecoder::EmitRect(uint8_t* bitmap, JRECT* rect)
 								continue;
 							}
 
-							uint8_t* rgb = rowBitmap + (uint16_t)(srcX - rect->left) * 3;
+							uint8_t* rgb = srcRow + (uint16_t)(srcX - rect->left) * 3;
 							output[outX] = MapColourFast(rgb[0], rgb[1], rgb[2], paletteLUT);
 						}
 					}
@@ -714,7 +721,7 @@ void JpegDecoder::EmitRect(uint8_t* bitmap, JRECT* rect)
 								continue;
 							}
 
-							uint8_t* rgb = rowBitmap + (uint16_t)(srcX - rect->left) * 3;
+							uint8_t* rgb = srcRow + (uint16_t)(srcX - rect->left) * 3;
 							output[outX] = MapColourWithOffset(rgb[0], rgb[1], rgb[2], ditherRow[outX & 3], paletteLUT);
 						}
 					}
@@ -730,7 +737,7 @@ void JpegDecoder::EmitRect(uint8_t* bitmap, JRECT* rect)
 						{
 							if (srcX >= rect->left && srcX <= rect->right)
 							{
-								uint8_t* rgb = rowBitmap + (uint16_t)(srcX - rect->left) * 3;
+								uint8_t* rgb = srcRow + (uint16_t)(srcX - rect->left) * 3;
 								output[outX] = MapColourFast(rgb[0], rgb[1], rgb[2], paletteLUT);
 							}
 
@@ -749,7 +756,7 @@ void JpegDecoder::EmitRect(uint8_t* bitmap, JRECT* rect)
 						{
 							if (srcX >= rect->left && srcX <= rect->right)
 							{
-								uint8_t* rgb = rowBitmap + (uint16_t)(srcX - rect->left) * 3;
+								uint8_t* rgb = srcRow + (uint16_t)(srcX - rect->left) * 3;
 								output[outX] = MapColourWithOffset(rgb[0], rgb[1], rgb[2], ditherRow[outX & 3], paletteLUT);
 							}
 
@@ -776,7 +783,7 @@ void JpegDecoder::EmitRect(uint8_t* bitmap, JRECT* rect)
 							continue;
 						}
 
-						uint8_t* src = rowBitmap + (uint16_t)(srcX - rect->left) * bytesPerSourcePixel;
+						uint8_t* src = srcRow + (uint16_t)(srcX - rect->left) * bytesPerSourcePixel;
 						uint8_t grey = bytesPerSourcePixel == 1 ? src[0] : (uint8_t)RGB_TO_GREY(src[0], src[1], src[2]);
 						uint8_t mask = (uint8_t)(0x80 >> (outX & 7));
 
@@ -799,7 +806,7 @@ void JpegDecoder::EmitRect(uint8_t* bitmap, JRECT* rect)
 					{
 						if (srcX >= rect->left && srcX <= rect->right)
 						{
-							uint8_t* src = rowBitmap + (uint16_t)(srcX - rect->left) * bytesPerSourcePixel;
+							uint8_t* src = srcRow + (uint16_t)(srcX - rect->left) * bytesPerSourcePixel;
 							uint8_t grey = bytesPerSourcePixel == 1 ? src[0] : (uint8_t)RGB_TO_GREY(src[0], src[1], src[2]);
 							uint8_t mask = (uint8_t)(0x80 >> (outX & 7));
 
@@ -841,6 +848,8 @@ void JpegDecoder::EmitRectDirect(uint8_t* bitmap, JRECT* rect)
 	uint8_t outputBpp = outputImage->bpp;
 	uint8_t* paletteLUT = Platform::video->paletteLUT;
 	uint8_t bytesPerSourcePixel = nativeOutputBytes;
+	uint16_t sourceRowStride = (uint16_t)(rectWidth * bytesPerSourcePixel);
+	uint8_t* rowBitmap = bitmap;
 	bool fastPalette = App::config.fastJpegPalette;
 
 	if (right >= outputWidth)
@@ -857,7 +866,8 @@ void JpegDecoder::EmitRectDirect(uint8_t* bitmap, JRECT* rect)
 		MemBlockHandle* lines = outputImage->lines.GetDebug<MemBlockHandle*>(__FILE__, __LINE__);
 		MemBlockHandle lineOutput = lines[y];
 		uint8_t* output = lineOutput.GetDebug<uint8_t*>(__FILE__, __LINE__);
-		uint8_t* src = bitmap + ((uint32_t)(y - rect->top) * rectWidth * bytesPerSourcePixel);
+		uint8_t* src = rowBitmap;
+		rowBitmap += sourceRowStride;
 
 		if (!output)
 		{
