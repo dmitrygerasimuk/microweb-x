@@ -93,6 +93,7 @@ struct AppConfig
 	bool legacyNetworkPump : 1;
 	bool pageDrain : 1;
 	bool networkStats : 1;
+	bool fastJpegPalette : 1;
 	unsigned int linearAllocatorChunkSize;
 	unsigned long bulkPumpBytes;
 };

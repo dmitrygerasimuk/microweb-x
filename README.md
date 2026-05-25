@@ -62,6 +62,7 @@ You can use a URL as an argument to load a specific page on startup. This can al
 | -noxms    | Disable XMS memory usage
 | -noimages | Disables image decoders - useful for very low memory setups
 | -useswap  | Experimental disk swapping mode to increase available memory
+| -jpegbest | Use higher quality JPEG colour dithering instead of the faster default palette path
 | -video=#  | Skip the video mode selection menu and choose a mode ahead of time, e.g. -video=a
  
 For example `MICROWEB -noems http://68k.news` will load the 68k.news website on startup but disable the EMS routines

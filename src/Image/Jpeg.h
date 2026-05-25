@@ -17,7 +17,14 @@ private:
 		InputChunkSize = 1024,
 		MaxInputChunks = 512,
 		MaxScaleWidth = 1024,
-		WorkAreaSize = 4096
+#if JD_FASTDECODE == 2
+		WorkAreaExtra = 6144,
+#elif JD_FASTDECODE >= 1
+		WorkAreaExtra = 320,
+#else
+		WorkAreaExtra = 0,
+#endif
+		WorkAreaSize = 4096 + WorkAreaExtra
 	};
 
 	bool AppendInput(uint8_t* data, size_t dataLength);

@@ -33,6 +33,15 @@
 #define HUFF_MASK	(HUFF_LEN - 1)
 #endif
 
+/* MicroWeb-X DOS target uses Open Watcom 16-bit int. Keep the YCbCr
+   conversion constants fixed instead of selecting them inside mcu_output. */
+#define JD_CVACC	128
+#define JD_CVR		179
+#define JD_CVG_CB	44
+#define JD_CVG_CR	91
+#define JD_CVB		226
+#define JD_DESCALE8(v)	((v) >> 8)
+
 
 /*-----------------------------------------------*/
 /* Zigzag-order to raster-order conversion table */
@@ -760,12 +769,12 @@ static JRESULT mcu_load (
 
 			if (JD_FORMAT != 2 || !cmp) {	/* C components may not be processed if in grayscale output */
 				if (z == 1 || (JD_USE_SCALE && jd->scale == 3)) {	/* If no AC element or scale ratio is 1/8, IDCT can be ommited and the block is filled with DC value */
-					d = (jd_yuv_t)((*tmp / 256) + 128);
-					if (JD_FASTDECODE >= 1) {
-						for (i = 0; i < 64; bp[i++] = d) ;
-					} else {
-						memset(bp, d, 64);
-					}
+					d = (jd_yuv_t)(JD_DESCALE8(*tmp) + 128);
+#if JD_FASTDECODE >= 1
+					for (i = 0; i < 64; bp[i++] = d) ;
+#else
+					memset(bp, d, 64);
+#endif
 				} else {
 					block_idct(tmp, bp);	/* Apply IDCT and store the block to the MCU buffer */
 				}
@@ -792,11 +801,6 @@ static JRESULT mcu_output (
 	unsigned int y		/* MCU location in the image */
 )
 {
-	const int CVACC = (sizeof (int) > 2) ? 1024 : 128;	/* Adaptive accuracy for both 16-/32-bit systems */
-	const int CVR = (sizeof (int) > 2) ? 1435 : 179;
-	const int CVG_CB = (sizeof (int) > 2) ? 352 : 44;
-	const int CVG_CR = (sizeof (int) > 2) ? 731 : 91;
-	const int CVB = (sizeof (int) > 2) ? 1814 : 226;
 	unsigned int ix, iy, mx, my, rx, ry;
 	int yy, cb, cr;
 	jd_yuv_t *py, *pc;
@@ -839,9 +843,9 @@ static JRESULT mcu_output (
 						pc++;						/* Step forward chroma pointer every pixel */
 					}
 					yy = *py++;			/* Get Y component */
-					*pix++ = /*R*/ BYTECLIP(yy + (CVR * cr) / CVACC);
-					*pix++ = /*G*/ BYTECLIP(yy - (CVG_CB * cb + CVG_CR * cr) / CVACC);
-					*pix++ = /*B*/ BYTECLIP(yy + (CVB * cb) / CVACC);
+					*pix++ = /*R*/ BYTECLIP(yy + ((JD_CVR * cr) >> 7));
+					*pix++ = /*G*/ BYTECLIP(yy - ((JD_CVG_CB * cb + JD_CVG_CR * cr) >> 7));
+					*pix++ = /*B*/ BYTECLIP(yy + ((JD_CVB * cb) >> 7));
 				}
 			}
 		} else {	/* Monochrome output (build a grayscale MCU from Y comopnent) */
@@ -854,11 +858,11 @@ static JRESULT mcu_output (
 					if (mx == 16) {					/* Double block width? */
 						if (ix == 8) py += 64 - 8;	/* Jump to next block if double block height */
 					}
-					if (JD_FASTDECODE >= 1) {
-						*pix++ = BYTECLIP(*py++);	/* Get and store a Y value as grayscale */
-					} else {
-						*pix++ = *py++;				/* Get and store a Y value as grayscale */
-					}
+#if JD_FASTDECODE >= 1
+					*pix++ = BYTECLIP(*py++);	/* Get and store a Y value as grayscale */
+#else
+					*pix++ = *py++;				/* Get and store a Y value as grayscale */
+#endif
 				}
 			}
 		}
@@ -910,9 +914,9 @@ static JRESULT mcu_output (
 				yy = *py;	/* Get Y component */
 				py += 64;
 				if (JD_FORMAT != 2) {
-					*pix++ = /*R*/ BYTECLIP(yy + (CVR * cr / CVACC));
-					*pix++ = /*G*/ BYTECLIP(yy - (CVG_CB * cb + CVG_CR * cr) / CVACC);
-					*pix++ = /*B*/ BYTECLIP(yy + (CVB * cb / CVACC));
+					*pix++ = /*R*/ BYTECLIP(yy + ((JD_CVR * cr) >> 7));
+					*pix++ = /*G*/ BYTECLIP(yy - ((JD_CVG_CB * cb + JD_CVG_CR * cr) >> 7));
+					*pix++ = /*B*/ BYTECLIP(yy + ((JD_CVB * cb) >> 7));
 				} else {
 					*pix++ = yy;
 				}
@@ -1090,7 +1094,11 @@ JRESULT jd_prepare (
 			if (ofs %= JD_SZBUF) {
 				jd->dctr = jd->infunc(jd, seg + ofs, (size_t)(JD_SZBUF - ofs));
 			}
-			jd->dptr = seg + ofs - (JD_FASTDECODE ? 0 : 1);
+#if JD_FASTDECODE >= 1
+			jd->dptr = seg + ofs;
+#else
+			jd->dptr = seg + ofs - 1;
+#endif
 
 			return JDR_OK;		/* Initialization succeeded. Ready to decompress the JPEG image. */
 

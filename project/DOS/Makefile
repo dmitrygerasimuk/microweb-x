@@ -247,6 +247,7 @@ disasm: $(objects) $(tcpobjs) .symbolic
     $(WDIS) /l=$(DISASM_DIR)\Decoder.asm $(WDISFLAGS) /s=$(SRC_PATH)\Image\Decoder.cpp Decoder.obj
     $(WDIS) /l=$(DISASM_DIR)\Gif.asm $(WDISFLAGS) /s=$(SRC_PATH)\Image\Gif.cpp Gif.obj
     $(WDIS) /l=$(DISASM_DIR)\Jpeg.asm $(WDISFLAGS) /s=$(SRC_PATH)\Image\Jpeg.cpp Jpeg.obj
+    $(WDIS) /l=$(DISASM_DIR)\Tjpgd.asm $(WDISFLAGS) /s=..\..\lib\tjpgdec\src\tjpgd.c Tjpgd.obj
     $(WDIS) /l=$(DISASM_DIR)\Png.asm $(WDISFLAGS) /s=$(SRC_PATH)\Image\Png.cpp Png.obj
     $(WDIS) /l=$(DISASM_DIR)\Inflate.asm $(WDISFLAGS) /s=..\..\lib\inflate\inflate.c Inflate.obj
     $(WDIS) /l=$(DISASM_DIR)\MemBlock.asm $(WDISFLAGS) /s=$(SRC_PATH)\Memory\MemBlock.cpp MemBlock.obj
@@ -310,6 +311,7 @@ disasm: $(objects) $(tcpobjs) .symbolic
     $(COPY) $(SRC_PATH)\Image\Decoder.cpp $(DISASM_DIR)\Decoder.cpp >nul
     $(COPY) $(SRC_PATH)\Image\Gif.cpp $(DISASM_DIR)\Gif.cpp >nul
     $(COPY) $(SRC_PATH)\Image\Jpeg.cpp $(DISASM_DIR)\Jpeg.cpp >nul
+    $(COPY) ..\..\lib\tjpgdec\src\tjpgd.c $(DISASM_DIR)\Tjpgd.c >nul
     $(COPY) $(SRC_PATH)\Image\Png.cpp $(DISASM_DIR)\Png.cpp >nul
     $(COPY) ..\..\lib\inflate\inflate.c $(DISASM_DIR)\Inflate.c >nul
     $(COPY) $(SRC_PATH)\Memory\MemBlock.cpp $(DISASM_DIR)\MemBlock.cpp >nul

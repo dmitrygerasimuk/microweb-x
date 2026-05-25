@@ -2,17 +2,50 @@
 #include "Image.h"
 #include "../Colour.h"
 #include "../Platform.h"
+#include "../App.h"
 #include "../KeyCodes.h"
 #include "../Memory/Memory.h"
 #include "../Memory/MemoryLog.h"
 #include <memory.h>
 #include <stdio.h>
+#include <time.h>
 
 #ifdef _WIN32
 #define JPEG_DEBUG(...) printf(__VA_ARGS__)
 #else
 #define JPEG_DEBUG(...)
 #endif
+
+static long TicksToMs(clock_t ticks)
+{
+	return ((long)ticks * 1000L) / CLOCKS_PER_SEC;
+}
+
+static inline uint8_t MapColourWithOffset(uint8_t red, uint8_t green, uint8_t blue, int offset, uint8_t* paletteLUT)
+{
+	int r = red + offset;
+	int g = green + offset;
+	int b = blue + offset;
+
+	if (r < 0) r = 0;
+	if (g < 0) g = 0;
+	if (b < 0) b = 0;
+	if (r > 255) r = 255;
+	if (g > 255) g = 255;
+	if (b > 255) b = 255;
+
+	return paletteLUT[RGB332((uint8_t)r, (uint8_t)g, (uint8_t)b)];
+}
+
+static inline uint8_t MapColourFast(uint8_t red, uint8_t green, uint8_t blue, uint8_t* paletteLUT)
+{
+	return paletteLUT[RGB332(red, green, blue)];
+}
+
+static inline uint16_t ScaleCeil(uint32_t value, uint16_t numerator, uint16_t denominator)
+{
+	return (uint16_t)(((value * numerator) + denominator - 1) / denominator);
+}
 
 JpegDecoder::JpegDecoder()
 	: inputChunkCount(0)
@@ -358,10 +391,10 @@ bool JpegDecoder::TryPrepare()
 	CalculateImageDimensions(sourceWidth, sourceHeight);
 	prepared = true;
 
-	MemoryDebugLog("JPEG prepare ok src=%ux%u out=%ux%u bytes=%lu pool=%u dimsOnly=%d",
+	MemoryDebugLog("JPEG prepare ok src=%ux%u out=%ux%u bytes=%lu pool=%u work=%u dimsOnly=%d",
 		(unsigned)sourceWidth, (unsigned)sourceHeight,
 		(unsigned)outputImage->width, (unsigned)outputImage->height,
-		(unsigned long)inputSize, (unsigned)jd.sz_pool, (int)onlyDownloadDimensions);
+		(unsigned long)inputSize, (unsigned)jd.sz_pool, (unsigned)WorkAreaSize, (int)onlyDownloadDimensions);
 	JPEG_DEBUG("JPEG prepare ok src=%u x %u out=%u x %u\n",
 		(unsigned)sourceWidth, (unsigned)sourceHeight,
 		(unsigned)outputImage->width, (unsigned)outputImage->height);
@@ -435,10 +468,15 @@ bool JpegDecoder::DecodeImage()
 {
 	JDEC jd;
 	JRESULT result;
+	clock_t startTime = clock();
+	clock_t prepareTime;
+	clock_t decodeTime;
+	clock_t totalTime;
 
 	memset(&jd, 0, sizeof(jd));
 	readOffset = 0;
 	result = jd_prepare(&jd, InputCallback, workArea, WorkAreaSize, this);
+	prepareTime = clock() - startTime;
 	if (result != JDR_OK)
 	{
 		SetError(result);
@@ -461,19 +499,33 @@ bool JpegDecoder::DecodeImage()
 	xScaleReady = false;
 	BuildXScaleBuffer();
 
-	MemoryDebugLog("JPEG decode begin scale=%u decomp=%ux%u out=%ux%u bytes=%lu",
+	MemoryDebugLog("JPEG decode begin scale=%u decomp=%ux%u out=%ux%u bytes=%lu fast=%u tblclip=%u palettefast=%d prepMs=%ld",
 		(unsigned)activeScale, (unsigned)decompWidth, (unsigned)decompHeight,
-		(unsigned)outputImage->width, (unsigned)outputImage->height, (unsigned long)inputSize);
+		(unsigned)outputImage->width, (unsigned)outputImage->height, (unsigned long)inputSize,
+		(unsigned)JD_FASTDECODE, (unsigned)JD_TBLCLIP, (int)App::config.fastJpegPalette,
+		TicksToMs(prepareTime));
 	JPEG_DEBUG("JPEG decode begin scale=%u\n", (unsigned)activeScale);
 
 	result = jd_decomp(&jd, OutputCallback, activeScale);
+	totalTime = clock() - startTime;
+	decodeTime = totalTime - prepareTime;
 	if (result != JDR_OK)
 	{
 		if (result == JDR_INTR && cancelRequested)
 		{
 			state = ImageDecoder::Cancelled;
-			MemoryDebugLog("JPEG decode cancelled lines=%u bytes=%lu",
-				(unsigned)linesDecoded, (unsigned long)inputSize);
+			MemoryDebugLog("JPEG decode cancelled lines=%u bytes=%lu decodeMs=%ld totalMs=%ld",
+				(unsigned)linesDecoded, (unsigned long)inputSize,
+				TicksToMs(decodeTime), TicksToMs(totalTime));
+			if (App::config.networkStats)
+			{
+				App::LogNetworkStats("jpeg-decode result=cancel scale=%u src=%ux%u out=%ux%u bytes=%lu lines=%u decodeMs=%ld totalMs=%ld fast=%u tblclip=%u palettefast=%d",
+					(unsigned)activeScale, (unsigned)sourceWidth, (unsigned)sourceHeight,
+					(unsigned)outputImage->width, (unsigned)outputImage->height,
+					(unsigned long)inputSize, (unsigned)linesDecoded,
+					TicksToMs(decodeTime), TicksToMs(totalTime),
+					(unsigned)JD_FASTDECODE, (unsigned)JD_TBLCLIP, (int)App::config.fastJpegPalette);
+			}
 			return false;
 		}
 		SetError(result);
@@ -483,7 +535,17 @@ bool JpegDecoder::DecodeImage()
 	decoded = true;
 	linesDecoded = outputImage->height;
 	state = ImageDecoder::Success;
-	MemoryDebugLog("JPEG decode ok lines=%u", (unsigned)linesDecoded);
+	MemoryDebugLog("JPEG decode ok lines=%u decodeMs=%ld totalMs=%ld",
+		(unsigned)linesDecoded, TicksToMs(decodeTime), TicksToMs(totalTime));
+	if (App::config.networkStats)
+	{
+		App::LogNetworkStats("jpeg-decode result=ok scale=%u src=%ux%u out=%ux%u bytes=%lu lines=%u decodeMs=%ld totalMs=%ld fast=%u tblclip=%u palettefast=%d",
+			(unsigned)activeScale, (unsigned)sourceWidth, (unsigned)sourceHeight,
+			(unsigned)outputImage->width, (unsigned)outputImage->height,
+			(unsigned long)inputSize, (unsigned)linesDecoded,
+			TicksToMs(decodeTime), TicksToMs(totalTime),
+			(unsigned)JD_FASTDECODE, (unsigned)JD_TBLCLIP, (int)App::config.fastJpegPalette);
+	}
 	JPEG_DEBUG("JPEG decode ok\n");
 	return true;
 }
@@ -520,23 +582,47 @@ void JpegDecoder::BuildXScaleBuffer()
 	xScaleReady = true;
 }
 
+inline uint8_t JpegDecoder::MapColour(uint8_t red, uint8_t green, uint8_t blue, uint8_t ditherIndex)
+{
+	return MapColourWithOffset(red, green, blue, colourDitherMatrix[ditherIndex], Platform::video->paletteLUT);
+}
+
 void JpegDecoder::EmitRect(uint8_t* bitmap, JRECT* rect)
 {
 	uint16_t rectWidth = (uint16_t)(rect->right - rect->left + 1);
+	uint16_t outputWidth = outputImage->width;
+	uint16_t outputHeight = outputImage->height;
+	uint16_t outX1;
+	uint16_t outX2;
+	uint8_t outputBpp = outputImage->bpp;
+	uint8_t* paletteLUT = Platform::video->paletteLUT;
+	bool fastPalette = App::config.fastJpegPalette;
 
-	if (decompWidth == outputImage->width && decompHeight == outputImage->height)
+	if (decompWidth == outputWidth && decompHeight == outputHeight)
 	{
 		EmitRectDirect(bitmap, rect);
 		return;
 	}
 
+	outX1 = ScaleCeil(rect->left, outputWidth, decompWidth);
+	outX2 = ScaleCeil((uint32_t)rect->right + 1, outputWidth, decompWidth);
+	if (outX2 > outputWidth)
+	{
+		outX2 = outputWidth;
+	}
+	if (outX1 >= outX2)
+	{
+		return;
+	}
+
 	for (uint16_t srcY = rect->top; srcY <= rect->bottom; srcY++)
 	{
-		uint16_t outY1 = (uint16_t)(((uint32_t)srcY * outputImage->height) / decompHeight);
-		uint16_t outY2 = (uint16_t)((((uint32_t)srcY + 1) * outputImage->height) / decompHeight);
-		if (outY2 > outputImage->height)
+		uint16_t outY1 = ScaleCeil(srcY, outputHeight, decompHeight);
+		uint16_t outY2 = ScaleCeil((uint32_t)srcY + 1, outputHeight, decompHeight);
+		uint8_t* rowBitmap = bitmap + (uint32_t)(srcY - rect->top) * rectWidth * 3;
+		if (outY2 > outputHeight)
 		{
-			outY2 = outputImage->height;
+			outY2 = outputHeight;
 		}
 
 		for (uint16_t outY = outY1; outY < outY2; outY++)
@@ -549,50 +635,140 @@ void JpegDecoder::EmitRect(uint8_t* bitmap, JRECT* rect)
 				continue;
 			}
 
-			uint16_t outX1 = (uint16_t)(((uint32_t)rect->left * outputImage->width) / decompWidth);
-			uint16_t outX2 = (uint16_t)((((uint32_t)rect->right + 1) * outputImage->width) / decompWidth);
-			if (outX2 > outputImage->width)
+			if (outputBpp == 8)
 			{
-				outX2 = outputImage->width;
-			}
-
-			if (outputImage->bpp == 8)
-			{
-				for (uint16_t outX = outX1; outX < outX2; outX++)
+				if (xScaleReady)
 				{
-					uint16_t srcX = xScaleReady ? xScaleBuffer[outX] : (uint16_t)(((uint32_t)outX * decompWidth) / outputImage->width);
-					if (srcX < rect->left || srcX > rect->right)
+					if (fastPalette)
 					{
-						continue;
-					}
+						for (uint16_t outX = outX1; outX < outX2; outX++)
+						{
+							uint16_t srcX = xScaleBuffer[outX];
+							if (srcX < rect->left || srcX > rect->right)
+							{
+								continue;
+							}
 
-					uint8_t* rgb = bitmap + (((uint32_t)(srcY - rect->top) * rectWidth) + (srcX - rect->left)) * 3;
-					uint8_t ditherIndex = (uint8_t)(((outY & 3) << 2) + (outX & 3));
-					output[outX] = MapColour(rgb[0], rgb[1], rgb[2], ditherIndex);
+							uint8_t* rgb = rowBitmap + (uint16_t)(srcX - rect->left) * 3;
+							output[outX] = MapColourFast(rgb[0], rgb[1], rgb[2], paletteLUT);
+						}
+					}
+					else
+					{
+						const int8_t* ditherRow = colourDitherMatrix + ((outY & 3) << 2);
+						for (uint16_t outX = outX1; outX < outX2; outX++)
+						{
+							uint16_t srcX = xScaleBuffer[outX];
+							if (srcX < rect->left || srcX > rect->right)
+							{
+								continue;
+							}
+
+							uint8_t* rgb = rowBitmap + (uint16_t)(srcX - rect->left) * 3;
+							output[outX] = MapColourWithOffset(rgb[0], rgb[1], rgb[2], ditherRow[outX & 3], paletteLUT);
+						}
+					}
+				}
+				else
+				{
+					uint32_t xAcc = (uint32_t)outX1 * decompWidth;
+					uint16_t srcX = (uint16_t)(xAcc / outputWidth);
+					uint32_t xError = xAcc - (uint32_t)srcX * outputWidth;
+					if (fastPalette)
+					{
+						for (uint16_t outX = outX1; outX < outX2; outX++)
+						{
+							if (srcX >= rect->left && srcX <= rect->right)
+							{
+								uint8_t* rgb = rowBitmap + (uint16_t)(srcX - rect->left) * 3;
+								output[outX] = MapColourFast(rgb[0], rgb[1], rgb[2], paletteLUT);
+							}
+
+							xError += decompWidth;
+							while (xError >= outputWidth)
+							{
+								xError -= outputWidth;
+								srcX++;
+							}
+						}
+					}
+					else
+					{
+						const int8_t* ditherRow = colourDitherMatrix + ((outY & 3) << 2);
+						for (uint16_t outX = outX1; outX < outX2; outX++)
+						{
+							if (srcX >= rect->left && srcX <= rect->right)
+							{
+								uint8_t* rgb = rowBitmap + (uint16_t)(srcX - rect->left) * 3;
+								output[outX] = MapColourWithOffset(rgb[0], rgb[1], rgb[2], ditherRow[outX & 3], paletteLUT);
+							}
+
+							xError += decompWidth;
+							while (xError >= outputWidth)
+							{
+								xError -= outputWidth;
+								srcX++;
+							}
+						}
+					}
 				}
 			}
 			else
 			{
 				const uint8_t* ditherPattern = greyDitherMatrix + 16 * (outY & 15);
-				for (uint16_t outX = outX1; outX < outX2; outX++)
+				if (xScaleReady)
 				{
-					uint16_t srcX = xScaleReady ? xScaleBuffer[outX] : (uint16_t)(((uint32_t)outX * decompWidth) / outputImage->width);
-					if (srcX < rect->left || srcX > rect->right)
+					for (uint16_t outX = outX1; outX < outX2; outX++)
 					{
-						continue;
-					}
+						uint16_t srcX = xScaleBuffer[outX];
+						if (srcX < rect->left || srcX > rect->right)
+						{
+							continue;
+						}
 
-					uint8_t* rgb = bitmap + (((uint32_t)(srcY - rect->top) * rectWidth) + (srcX - rect->left)) * 3;
-					uint8_t grey = (uint8_t)RGB_TO_GREY(rgb[0], rgb[1], rgb[2]);
-					uint8_t mask = (uint8_t)(0x80 >> (outX & 7));
+						uint8_t* rgb = rowBitmap + (uint16_t)(srcX - rect->left) * 3;
+						uint8_t grey = (uint8_t)RGB_TO_GREY(rgb[0], rgb[1], rgb[2]);
+						uint8_t mask = (uint8_t)(0x80 >> (outX & 7));
 
-					if (grey >= ditherPattern[outX & 15])
-					{
-						output[outX >> 3] |= mask;
+						if (grey >= ditherPattern[outX & 15])
+						{
+							output[outX >> 3] |= mask;
+						}
+						else
+						{
+							output[outX >> 3] &= (uint8_t)~mask;
+						}
 					}
-					else
+				}
+				else
+				{
+					uint32_t xAcc = (uint32_t)outX1 * decompWidth;
+					uint16_t srcX = (uint16_t)(xAcc / outputWidth);
+					uint32_t xError = xAcc - (uint32_t)srcX * outputWidth;
+					for (uint16_t outX = outX1; outX < outX2; outX++)
 					{
-						output[outX >> 3] &= (uint8_t)~mask;
+						if (srcX >= rect->left && srcX <= rect->right)
+						{
+							uint8_t* rgb = rowBitmap + (uint16_t)(srcX - rect->left) * 3;
+							uint8_t grey = (uint8_t)RGB_TO_GREY(rgb[0], rgb[1], rgb[2]);
+							uint8_t mask = (uint8_t)(0x80 >> (outX & 7));
+
+							if (grey >= ditherPattern[outX & 15])
+							{
+								output[outX >> 3] |= mask;
+							}
+							else
+							{
+								output[outX >> 3] &= (uint8_t)~mask;
+							}
+						}
+
+						xError += decompWidth;
+						while (xError >= outputWidth)
+						{
+							xError -= outputWidth;
+							srcX++;
+						}
 					}
 				}
 			}
@@ -609,8 +785,23 @@ void JpegDecoder::EmitRect(uint8_t* bitmap, JRECT* rect)
 void JpegDecoder::EmitRectDirect(uint8_t* bitmap, JRECT* rect)
 {
 	uint16_t rectWidth = (uint16_t)(rect->right - rect->left + 1);
+	uint16_t outputWidth = outputImage->width;
+	uint16_t outputHeight = outputImage->height;
+	uint16_t right = rect->right;
+	uint8_t outputBpp = outputImage->bpp;
+	uint8_t* paletteLUT = Platform::video->paletteLUT;
+	bool fastPalette = App::config.fastJpegPalette;
 
-	for (uint16_t y = rect->top; y <= rect->bottom && y < outputImage->height; y++)
+	if (right >= outputWidth)
+	{
+		right = (uint16_t)(outputWidth - 1);
+	}
+	if (rect->left > right)
+	{
+		return;
+	}
+
+	for (uint16_t y = rect->top; y <= rect->bottom && y < outputHeight; y++)
 	{
 		MemBlockHandle* lines = outputImage->lines.GetDebug<MemBlockHandle*>(__FILE__, __LINE__);
 		MemBlockHandle lineOutput = lines[y];
@@ -622,29 +813,29 @@ void JpegDecoder::EmitRectDirect(uint8_t* bitmap, JRECT* rect)
 			continue;
 		}
 
-		if (outputImage->bpp == 8)
+		if (outputBpp == 8)
 		{
-			uint16_t right = rect->right;
-			if (right >= outputImage->width)
+			if (fastPalette)
 			{
-				right = (uint16_t)(outputImage->width - 1);
+				for (uint16_t x = rect->left; x <= right; x++)
+				{
+					output[x] = MapColourFast(src[0], src[1], src[2], paletteLUT);
+					src += 3;
+				}
 			}
-
-			for (uint16_t x = rect->left; x <= right; x++)
+			else
 			{
-				uint8_t ditherIndex = (uint8_t)(((y & 3) << 2) + (x & 3));
-				output[x] = MapColour(src[0], src[1], src[2], ditherIndex);
-				src += 3;
+				const int8_t* ditherRow = colourDitherMatrix + ((y & 3) << 2);
+				for (uint16_t x = rect->left; x <= right; x++)
+				{
+					output[x] = MapColourWithOffset(src[0], src[1], src[2], ditherRow[x & 3], paletteLUT);
+					src += 3;
+				}
 			}
 		}
 		else
 		{
-			uint16_t right = rect->right;
 			const uint8_t* ditherPattern = greyDitherMatrix + 16 * (y & 15);
-			if (right >= outputImage->width)
-			{
-				right = (uint16_t)(outputImage->width - 1);
-			}
 
 			for (uint16_t x = rect->left; x <= right; x++)
 			{
@@ -672,23 +863,6 @@ void JpegDecoder::EmitRectDirect(uint8_t* bitmap, JRECT* rect)
 	}
 }
 
-uint8_t JpegDecoder::MapColour(uint8_t red, uint8_t green, uint8_t blue, uint8_t ditherIndex)
-{
-	int offset = colourDitherMatrix[ditherIndex];
-	int r = red + offset;
-	int g = green + offset;
-	int b = blue + offset;
-
-	if (r < 0) r = 0;
-	if (g < 0) g = 0;
-	if (b < 0) b = 0;
-	if (r > 255) r = 255;
-	if (g > 255) g = 255;
-	if (b > 255) b = 255;
-
-	return Platform::video->paletteLUT[RGB332((uint8_t)r, (uint8_t)g, (uint8_t)b)];
-}
-
 bool JpegDecoder::CheckCancelRequested()
 {
 	if (Platform::input)
@@ -704,8 +878,9 @@ bool JpegDecoder::CheckCancelRequested()
 
 void JpegDecoder::SetError(JRESULT result)
 {
-	MemoryDebugLog("JPEG error result=%d bytes=%lu prepared=%d eoi=%d",
-		(int)result, (unsigned long)inputSize, (int)prepared, (int)sawEOI);
+	MemoryDebugLog("JPEG error result=%d bytes=%lu prepared=%d eoi=%d fast=%u work=%u",
+		(int)result, (unsigned long)inputSize, (int)prepared, (int)sawEOI,
+		(unsigned)JD_FASTDECODE, (unsigned)WorkAreaSize);
 	JPEG_DEBUG("JPEG error %d\n", (int)result);
 	state = ImageDecoder::Error;
 }
