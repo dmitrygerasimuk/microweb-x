@@ -41,6 +41,7 @@ AppInterface::AppInterface(App& inApp) : app(inApp)
 	oldButtons = 0;
 	oldPageHeight = 0;
 	contextMenuActive = false;
+	quitConfirmPending = false;
 	contextMenuRect.Clear();
 	contextMenuSelected = 0;
 	contextMenuNode = nullptr;
@@ -83,6 +84,7 @@ void AppInterface::Init()
 void AppInterface::Reset()
 {
 	CloseContextMenu(false);
+	quitConfirmPending = false;
 	scrollPositionX = 0;
 	scrollPositionY = 0;
 	oldPageHeight = 0;
@@ -237,8 +239,31 @@ void AppInterface::Update()
 	InputButtonCode keyPress;
 	int scrollDelta = 0;
 
+	if (quitConfirmPending)
+	{
+		SetStatusMessage("Really Quit [Y/N?]", StatusBarNode::GeneralStatus);
+	}
+
 	while (keyPress = Platform::input->GetKeyPress())
 	{
+		if (quitConfirmPending)
+		{
+			if (keyPress == 'y' || keyPress == 'Y')
+			{
+				app.Close();
+			}
+			else if (keyPress == 'n' || keyPress == 'N')
+			{
+				quitConfirmPending = false;
+				ClearStatusMessage(StatusBarNode::GeneralStatus);
+			}
+			else
+			{
+				SetStatusMessage("Really Quit [Y/N?]", StatusBarNode::GeneralStatus);
+			}
+			continue;
+		}
+
 		if (keyPress == KEYCODE_CTRL_SPACE)
 		{
 			if (allowContextMenu)
@@ -259,7 +284,8 @@ void AppInterface::Update()
 //			HandleClick();
 //			break;
 		case KEYCODE_ESCAPE:
-			app.Close();
+			quitConfirmPending = true;
+			SetStatusMessage("Really Quit [Y/N?]", StatusBarNode::GeneralStatus);
 			break;
 		case KEYCODE_ARROW_UP:
 			scrollDelta -= 8;

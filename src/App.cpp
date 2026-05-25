@@ -705,7 +705,12 @@ void App::Run(int argc, char* argv[])
 			if (totalBytesRead && pageContentLoadTask.type == LoadTask::RemoteFile)
 			{
 				char statusMessage[64];
-				if (pageContentLoadTask.IsDownloadComplete())
+				ImageDecoder* decoder = ImageDecoder::Get();
+				if (decoder && decoder->GetState() == ImageDecoder::Cancelled)
+				{
+					ui.SetStatusMessage("JPEG decode cancelled", StatusBarNode::GeneralStatus);
+				}
+				else if (pageContentLoadTask.IsDownloadComplete())
 				{
 					ui.SetStatusMessage("Image loaded", StatusBarNode::GeneralStatus);
 					if (config.networkStats)

@@ -110,6 +110,7 @@ private:
 	int oldMouseX, oldMouseY;
 	int oldPageHeight;
 	bool contextMenuActive;
+	bool quitConfirmPending;
 	Rect contextMenuRect;
 	int contextMenuSelected;
 	Node* contextMenuNode;

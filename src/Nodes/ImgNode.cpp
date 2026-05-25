@@ -647,7 +647,7 @@ bool ImageNode::ParseContent(Node* node, char* buffer, size_t count)
 			|| (loadTask.type == LoadTask::LocalFile && !loadTask.HasContent());
 		if (jpegBytesFinished && IsJpegLoad(data, loadTask))
 		{
-			App::Get().ui.SetStatusMessage("Decoding JPEG...", StatusBarNode::GeneralStatus);
+			App::Get().ui.SetStatusMessage("JPEG Decode (Press ESC to cancel)", StatusBarNode::GeneralStatus);
 		}
 	}
 
@@ -655,6 +655,11 @@ bool ImageNode::ParseContent(Node* node, char* buffer, size_t count)
 	if (decoder->GetState() == ImageDecoder::Success)
 	{
 		FinishImageLoadSuccess(node);
+	}
+	else if (decoder->GetState() == ImageDecoder::Cancelled)
+	{
+		App::Get().ui.SetStatusMessage("JPEG decode cancelled", StatusBarNode::GeneralStatus);
+		ImageLoadError(node);
 	}
 	else if (decoder->GetState() == ImageDecoder::Decoding)
 	{

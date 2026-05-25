@@ -53,7 +53,8 @@ public:
 		Stopped,
 		Decoding,
 		Success,
-		Error
+		Error,
+		Cancelled
 	};
 
 	enum DecoderType

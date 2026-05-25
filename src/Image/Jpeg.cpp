@@ -2,6 +2,7 @@
 #include "Image.h"
 #include "../Colour.h"
 #include "../Platform.h"
+#include "../KeyCodes.h"
 #include "../Memory/Memory.h"
 #include "../Memory/MemoryLog.h"
 #include <memory.h>
@@ -21,6 +22,7 @@ JpegDecoder::JpegDecoder()
 	, sawEOI(false)
 	, prepared(false)
 	, decoded(false)
+	, cancelRequested(false)
 	, sourceWidth(0)
 	, sourceHeight(0)
 	, decompWidth(0)
@@ -467,6 +469,13 @@ bool JpegDecoder::DecodeImage()
 	result = jd_decomp(&jd, OutputCallback, activeScale);
 	if (result != JDR_OK)
 	{
+		if (result == JDR_INTR && cancelRequested)
+		{
+			state = ImageDecoder::Cancelled;
+			MemoryDebugLog("JPEG decode cancelled lines=%u bytes=%lu",
+				(unsigned)linesDecoded, (unsigned long)inputSize);
+			return false;
+		}
 		SetError(result);
 		return false;
 	}
@@ -680,6 +689,19 @@ uint8_t JpegDecoder::MapColour(uint8_t red, uint8_t green, uint8_t blue, uint8_t
 	return Platform::video->paletteLUT[RGB332((uint8_t)r, (uint8_t)g, (uint8_t)b)];
 }
 
+bool JpegDecoder::CheckCancelRequested()
+{
+	if (Platform::input)
+	{
+		InputButtonCode keyPress = Platform::input->GetKeyPress();
+		if (keyPress == KEYCODE_ESCAPE)
+		{
+			cancelRequested = true;
+		}
+	}
+	return cancelRequested;
+}
+
 void JpegDecoder::SetError(JRESULT result)
 {
 	MemoryDebugLog("JPEG error result=%d bytes=%lu prepared=%d eoi=%d",
@@ -697,6 +719,10 @@ size_t JpegDecoder::InputCallback(JDEC* jd, uint8_t* buffer, size_t bytes)
 int JpegDecoder::OutputCallback(JDEC* jd, void* bitmap, JRECT* rect)
 {
 	JpegDecoder* decoder = (JpegDecoder*)jd->device;
+	if (decoder->CheckCancelRequested())
+	{
+		return 0;
+	}
 	decoder->EmitRect((uint8_t*)bitmap, rect);
-	return 1;
+	return decoder->CheckCancelRequested() ? 0 : 1;
 }
