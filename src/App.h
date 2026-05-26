@@ -44,7 +44,7 @@ struct LoadTask
 {
 	LoadTask() : type(LocalFile), fs(NULL), debugDumpFile(NULL), downloadFile(NULL), bytesDownloaded(0), contentSize(0), downloadComplete(false) {}
 
-	void Load(HTTPRequest::RequestType requestType, const char* url, HTTPOptions* options = NULL);
+	void Load(HTTPRequest::RequestType requestType, const char* url, HTTPOptions* options = NULL, int responseTimeoutSeconds = 0);
 	void Stop();
 	bool HasContent();
 	bool IsBusy();
@@ -157,6 +157,7 @@ private:
 	bool requestedNewPage;
 	bool requestedDownload;
 	bool bulkTransferActive;
+	bool restartImageLoadFromRoot;
 	Node* loadTaskTargetNode;
 	bool running;
 

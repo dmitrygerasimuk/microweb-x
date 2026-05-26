@@ -194,6 +194,10 @@ int WindowsTCPSocket::Receive(uint8_t* buffer, int length)
 			Close();
 			return -1;
 		}
+		else if (result == 0)
+		{
+			Close();
+		}
 	}
 
 	return result;

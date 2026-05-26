@@ -263,6 +263,7 @@ App::App()
 	requestedNewPage = false;
 	requestedDownload = false;
 	bulkTransferActive = false;
+	restartImageLoadFromRoot = false;
 	loadTaskTargetNode = nullptr;
 	running = false;
 	bulkTransferStartTime = 0;
@@ -293,6 +294,8 @@ App::~App()
 
 void App::ResetPage()
 {
+	loadTaskTargetNode = nullptr;
+	restartImageLoadFromRoot = false;
 	StylePool::Get().Reset();
 	page.Reset();
 	parser.Reset();
@@ -789,12 +792,14 @@ void App::Run(int argc, char* argv[])
 					NetworkStatsLog("content finish begin ticks=%ld target=%p layoutFinished=%d",
 						(long)clock(), loadTaskTargetNode, page.layout.IsFinished());
 				}
+				Node* nextLoadStartNode = restartImageLoadFromRoot ? page.GetRootNode() : loadTaskTargetNode;
+				restartImageLoadFromRoot = false;
 				loadTaskTargetNode->Handler().FinishContent(loadTaskTargetNode, pageContentLoadTask);
 				pageNetworkCompletedBytes += GetNetworkStatusTaskBytes(pageContentLoadTask);
 				pageContentLoadTask.Stop();
 				pageContentLoadTask.bytesDownloaded = 0;
 				pageContentLoadTask.contentSize = 0;
-				loadTaskTargetNode = page.ProcessNextLoadTask(loadTaskTargetNode, pageContentLoadTask);
+				loadTaskTargetNode = page.ProcessNextLoadTask(nextLoadStartNode, pageContentLoadTask);
 				if (config.networkStats)
 				{
 					NetworkStatsLog("content finish done ticks=%ld next=%p layoutFinished=%d pageMemErr=%d",
@@ -855,7 +860,7 @@ void App::Run(int argc, char* argv[])
 	}
 }
 
-void LoadTask::Load(HTTPRequest::RequestType requestType, const char* targetURL, HTTPOptions* options)
+void LoadTask::Load(HTTPRequest::RequestType requestType, const char* targetURL, HTTPOptions* options, int responseTimeoutSeconds)
 {
 	Stop();
 	bytesDownloaded = 0;
@@ -922,6 +927,12 @@ void LoadTask::Load(HTTPRequest::RequestType requestType, const char* targetURL,
 		request = Platform::network->CreateRequest();
 		if (request)
 		{
+			request->SetRejectHTTPSRedirects(this == &App::Get().pageContentLoadTask);
+			if (responseTimeoutSeconds <= 0)
+			{
+				responseTimeoutSeconds = this == &App::Get().pageContentLoadTask ? HTTP_CONTENT_RESPONSE_TIMEOUT_SECONDS : HTTP_RESPONSE_TIMEOUT_SECONDS;
+			}
+			request->SetResponseTimeoutSeconds(responseTimeoutSeconds);
 			request->Open(requestType, url.url, options);
 			if (App::config.dumpPage && this == &App::Get().pageLoadTask)
 			{
@@ -1197,6 +1208,8 @@ void App::StopLoad()
 {
 	SetBulkTransferActive(false);
 	requestedDownload = false;
+	restartImageLoadFromRoot = false;
+	loadTaskTargetNode = nullptr;
 	pageLoadTask.Stop();
 	pageContentLoadTask.Stop();
 }
@@ -1530,6 +1543,14 @@ void App::ReloadPage()
 
 void App::LoadImageNodeContent(Node* node)
 {
+	if (loadTaskTargetNode)
+	{
+		if (node == page.GetRootNode())
+		{
+			restartImageLoadFromRoot = true;
+		}
+		return;
+	}
 	loadTaskTargetNode = node;
 	node->Handler().LoadContent(node, pageContentLoadTask);
 }

@@ -20,6 +20,7 @@
 
 #define HTTP_RESPONSE_TIMEOUT_SECONDS 20
 #define HTTP_RESPONSE_TIMEOUT (HTTP_RESPONSE_TIMEOUT_SECONDS * CLOCKS_PER_SEC)
+#define HTTP_CONTENT_RESPONSE_TIMEOUT_SECONDS 8
 
 struct HTTPOptions
 {
@@ -67,6 +68,8 @@ public:
 	long GetBytesDownloaded() { return bytesDownloaded; }
 	bool IsSending() const;
 	bool IsReceiving() const;
+	void SetResponseTimeoutSeconds(int seconds);
+	void SetRejectHTTPSRedirects(bool reject);
 
 private:
 	enum InternalStatus
@@ -102,6 +105,7 @@ private:
 	};
 
 	void MarkError(InternalStatus statusError);
+	void HandleClosedContentSocket();
 	bool ReadLine();
 	void WriteLine(const char* fmt, ...);
 	bool SendPendingWrites();
@@ -140,6 +144,8 @@ private:
 	long contentRemaining;
 	long contentSize;
 	long bytesDownloaded;
+	clock_t responseTimeoutTicks;
+	bool rejectHTTPSRedirects;
 
 	long chunkSizeRemaining;
 	bool usingChunkedTransfer;

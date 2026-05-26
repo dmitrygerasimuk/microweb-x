@@ -533,7 +533,8 @@ void ImageNode::LoadContent(Node* node, LoadTask& loadTask)
 			if (!loadDimensionsOnly && App::Get().pageLoadTask.HasContent())
 				return;
 
-			loadTask.Load(HTTPRequest::Get, URL::GenerateFromRelative(App::Get().page.pageURL.url, data->source).url);
+			loadTask.Load(HTTPRequest::Get, URL::GenerateFromRelative(App::Get().page.pageURL.url, data->source).url,
+				NULL, loadDimensionsOnly ? HTTP_CONTENT_RESPONSE_TIMEOUT_SECONDS : HTTP_RESPONSE_TIMEOUT_SECONDS);
 			data->state = ImageNode::DeterminingFormat;
 		}
 	}

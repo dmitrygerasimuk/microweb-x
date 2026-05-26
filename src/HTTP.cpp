@@ -98,7 +98,7 @@ static bool IsRecentHTTPActivity(clock_t activityTime)
 	return activityTime && clock() - activityTime <= HTTP_ACTIVITY_DISPLAY_TICKS;
 }
 
-HTTPRequest::HTTPRequest() : status(HTTPRequest::Stopped), internalStatus(HTTPRequest::InvalidState), sock(NULL), requestOptions(NULL), requestType(HTTPRequest::Get)
+HTTPRequest::HTTPRequest() : status(HTTPRequest::Stopped), internalStatus(HTTPRequest::InvalidState), sock(NULL), requestOptions(NULL), requestType(HTTPRequest::Get), responseTimeoutTicks(HTTP_RESPONSE_TIMEOUT), rejectHTTPSRedirects(false)
 {
 	contentType[0] = '\0';
 }
@@ -213,6 +213,23 @@ bool HTTPRequest::IsReceiving() const
 		internalStatus == ReceiveContent ||
 		internalStatus == ParseChunkHeaderLineBreak ||
 		internalStatus == ParseChunkHeader));
+}
+
+void HTTPRequest::SetResponseTimeoutSeconds(int seconds)
+{
+	if (seconds <= 0)
+	{
+		responseTimeoutTicks = HTTP_RESPONSE_TIMEOUT;
+	}
+	else
+	{
+		responseTimeoutTicks = (clock_t)seconds * CLOCKS_PER_SEC;
+	}
+}
+
+void HTTPRequest::SetRejectHTTPSRedirects(bool reject)
+{
+	rejectHTTPSRedirects = reject;
 }
 
 void HTTPRequest::LogCookieRejected(const char* reason, const char* headerValue)
@@ -388,7 +405,7 @@ bool HTTPRequest::IsRedirectResponse() const
 
 void HTTPRequest::ResetTimeOutTimer()
 {
-	timeout = clock() + HTTP_RESPONSE_TIMEOUT;
+	timeout = clock() + responseTimeoutTicks;
 }
 
 void HTTPRequest::Open(RequestType type, char* inURL, HTTPOptions* options)
@@ -527,8 +544,27 @@ size_t HTTPRequest::ReadData(char* buffer, size_t count)
 
 			return bytesRead;
 		}
+		else if (sock->IsClosed())
+		{
+			HandleClosedContentSocket();
+		}
 	}
 	return 0;
+}
+
+void HTTPRequest::HandleClosedContentSocket()
+{
+	if (usingChunkedTransfer || contentRemaining > 0)
+	{
+		MarkError(ContentReceiveError);
+		return;
+	}
+
+	if (sock)
+	{
+		sock->Close();
+	}
+	status = HTTPRequest::Finished;
 }
 
 void HTTPRequest::Stop()
@@ -805,7 +841,7 @@ void HTTPRequest::Update()
 								if (!strnicmp(redirectedAddress, "https://", 8) && !strnicmp(url.url, "http://", 7))
 								{
 									// Check if the redirected address is http -> https
-									if (!strcmp(url.url + 7, redirectedAddress + 8))
+									if (rejectHTTPSRedirects || !strcmp(url.url + 7, redirectedAddress + 8))
 									{
 										url = redirectedAddress;
 										status = HTTPRequest::UnsupportedHTTPS;
@@ -899,6 +935,10 @@ bool HTTPRequest::ReadLine()
 		int rc = sock->Receive((unsigned char*)lineBuffer + lineBufferSize, 1);
 		if (rc == 0)
 		{
+			if (sock->IsClosed())
+			{
+				MarkError(ContentReceiveError);
+			}
 			// Need to wait for new packets to be received, defer
 			return false;
 		}
@@ -909,6 +949,7 @@ bool HTTPRequest::ReadLine()
 			return false;
 		}
 		lastReceiveActivityTime = clock();
+		ResetTimeOutTimer();
 
 		if (lineBufferSize >= LINE_BUFFER_SIZE)
 		{
