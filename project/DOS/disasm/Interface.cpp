@@ -344,6 +344,9 @@ void AppInterface::Update()
 		case KEYCODE_F3:
 			ToggleStatusAndTitleBar();
 			break;
+		case KEYCODE_F7:
+			app.DebugPumpNetwork();
+			break;
 
 		case KEYCODE_TAB:
 			CycleNodes(1);
@@ -1252,6 +1255,11 @@ void AppInterface::SetStatusMessage(const char* message, StatusBarNode::StatusTy
 void AppInterface::ClearStatusMessage(StatusBarNode::StatusType type)
 {
 	StatusBarNode::SetStatus(statusBarNode, "", type);
+}
+
+void AppInterface::UpdateStatusBarNetwork()
+{
+	StatusBarNode::UpdateNetworkStatus(statusBarNode);
 }
 
 void AppInterface::ScrollRelative(int delta)

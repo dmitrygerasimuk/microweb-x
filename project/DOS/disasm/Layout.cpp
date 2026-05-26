@@ -118,6 +118,7 @@ void Layout::Update()
 		if (!isFinished)
 		{
 			page.GetApp().pageRenderer.MarkPageLayoutComplete();
+			App::Get().LoadImageNodeContent(page.GetRootNode());
 			page.GetApp().ui.SetStatusMessage("Out of memory loading page", StatusBarNode::GeneralStatus);
 			isFinished = true;
 		}

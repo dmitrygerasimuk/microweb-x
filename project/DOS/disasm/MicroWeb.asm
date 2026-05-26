@@ -46,7 +46,7 @@ Segment: MicroWeb_TEXT BYTE USE16 000000FD bytes
 005B    50                        PUSH        AX 
 005C    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 0061    83 C4 04                  ADD         SP,0x0004 
-0064    B8 B2 28                  MOV         AX,0x28b2 
+0064    B8 B6 28                  MOV         AX,0x28b6 
 0067    9A 00 00 00 00            CALL        void far * far operator new( int unsigned ) 
 006C    85 D2                     TEST        DX,DX 
 006E    75 04                     JNE         L$2 

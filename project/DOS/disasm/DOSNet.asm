@@ -182,7 +182,7 @@ Routine Size: 70 bytes,    Routine Base: DOSNet_TEXT + 0026
 0168    7C 03                     JL          L$8 
 016A    E9 B6 00                  JMP         L$16 
 016D                          L$8:
-016D    B8 A2 08                  MOV         AX,0x08a2 
+016D    B8 B0 08                  MOV         AX,0x08b0 
 0170    9A 00 00 00 00            CALL        void far * far operator new( int unsigned ) 
 0175    85 D2                     TEST        DX,DX 
 0177    75 04                     JNE         L$9 

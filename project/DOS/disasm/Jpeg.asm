@@ -2,7 +2,7 @@ Module: F:\DOS\MICROWEB\dev\src\Image\Jpeg.cpp
 GROUP: 'DGROUP' CONST,CONST2,_DATA,_BSS
 
 File contains no line numbers.
-Segment: Jpeg_TEXT BYTE USE16 00001AD0 bytes
+Segment: Jpeg_TEXT BYTE USE16 00001B0E bytes
 0000                          long far TicksToMs( long unsigned ):
 0000    C3                        RET         
 
@@ -159,7 +159,7 @@ Routine Size: 119 bytes,    Routine Base: Jpeg_TEXT + 00BB
 0175    FF B7 10 12               PUSH        word ptr 0x1210[BX] 
 0179    B8 00 00                  MOV         AX,Jpeg_DATA2 
 017C    50                        PUSH        AX 
-017D    B8 00 00                  MOV         AX,offset L$259 
+017D    B8 00 00                  MOV         AX,offset L$260 
 0180                          L$9:
 0180    50                        PUSH        AX 
 0181    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
@@ -214,7 +214,7 @@ Routine Size: 119 bytes,    Routine Base: Jpeg_TEXT + 00BB
 01EE    FF B7 0E 12               PUSH        word ptr 0x120e[BX] 
 01F2    B8 00 00                  MOV         AX,Jpeg_DATA2 
 01F5    50                        PUSH        AX 
-01F6    B8 2A 00                  MOV         AX,offset L$260 
+01F6    B8 2A 00                  MOV         AX,offset L$261 
 01F9    EB 85                     JMP         L$9 
 01FB                          L$15:
 01FB    8B 5E F2                  MOV         BX,word ptr -0xe[BP] 
@@ -250,7 +250,7 @@ Routine Size: 119 bytes,    Routine Base: Jpeg_TEXT + 00BB
 024C    01 C7                     ADD         DI,AX 
 024E    B8 90 00                  MOV         AX,0x0090 
 0251    50                        PUSH        AX 
-0252    BB 5C 00                  MOV         BX,offset L$261 
+0252    BB 5C 00                  MOV         BX,offset L$262 
 0255    B9 00 00                  MOV         CX,Jpeg_DATA2 
 0258    89 F8                     MOV         AX,DI 
 025A    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
@@ -364,7 +364,7 @@ Routine Size: 455 bytes,    Routine Base: Jpeg_TEXT + 0132
 0342    01 D0                     ADD         AX,DX 
 0344    BA BD 00                  MOV         DX,0x00bd 
 0347    52                        PUSH        DX 
-0348    BB 75 00                  MOV         BX,offset L$262 
+0348    BB 75 00                  MOV         BX,offset L$263 
 034B    B9 00 00                  MOV         CX,Jpeg_DATA2 
 034E    8C DA                     MOV         DX,DS 
 0350    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
@@ -716,7 +716,7 @@ Routine Size: 159 bytes,    Routine Base: Jpeg_TEXT + 02F9
 0634    FF B4 1E 12               PUSH        word ptr 0x121e[SI] 
 0638    B8 00 00                  MOV         AX,Jpeg_DATA2 
 063B    50                        PUSH        AX 
-063C    B8 8E 00                  MOV         AX,offset L$263 
+063C    B8 8E 00                  MOV         AX,offset L$264 
 063F    50                        PUSH        AX 
 0640    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 0645    83 C4 12                  ADD         SP,0x0012 
@@ -825,7 +825,7 @@ Routine Size: 733 bytes,    Routine Base: Jpeg_TEXT + 0398
 071B    01 D0                     ADD         AX,DX 
 071D    BA 6B 01                  MOV         DX,0x016b 
 0720    52                        PUSH        DX 
-0721    BB CB 00                  MOV         BX,offset L$264 
+0721    BB CB 00                  MOV         BX,offset L$265 
 0724    B9 00 00                  MOV         CX,Jpeg_DATA2 
 0727    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
 072A    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
@@ -938,7 +938,7 @@ Routine Size: 240 bytes,    Routine Base: Jpeg_TEXT + 0675
 0822    FF B4 1E 12               PUSH        word ptr 0x121e[SI] 
 0826    B8 00 00                  MOV         AX,Jpeg_DATA2 
 0829    50                        PUSH        AX 
-082A    B8 E4 00                  MOV         AX,offset L$265 
+082A    B8 E4 00                  MOV         AX,offset L$266 
 082D    50                        PUSH        AX 
 082E    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 0833    83 C4 16                  ADD         SP,0x0016 
@@ -1048,7 +1048,7 @@ Routine Size: 245 bytes,    Routine Base: Jpeg_TEXT + 0765
 0913    05 08 00                  ADD         AX,0x0008 
 0916    BB BD 01                  MOV         BX,0x01bd 
 0919    53                        PUSH        BX 
-091A    BB 2E 01                  MOV         BX,offset L$266 
+091A    BB 2E 01                  MOV         BX,offset L$267 
 091D    B9 00 00                  MOV         CX,Jpeg_DATA2 
 0920    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
 0925    89 46 FA                  MOV         word ptr -0x6[BP],AX 
@@ -1132,7 +1132,7 @@ Routine Size: 245 bytes,    Routine Base: Jpeg_TEXT + 0765
 09DA    8D 47 08                  LEA         AX,0x8[BX] 
 09DD    BA CB 01                  MOV         DX,0x01cb 
 09E0    52                        PUSH        DX 
-09E1    BB 47 01                  MOV         BX,offset L$267 
+09E1    BB 47 01                  MOV         BX,offset L$268 
 09E4    B9 00 00                  MOV         CX,Jpeg_DATA2 
 09E7    8C DA                     MOV         DX,DS 
 09E9    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
@@ -1152,7 +1152,7 @@ Routine Size: 245 bytes,    Routine Base: Jpeg_TEXT + 0765
 0A06    A4                        MOVSB       
 0A07    B8 CD 01                  MOV         AX,0x01cd 
 0A0A    50                        PUSH        AX 
-0A0B    BB 60 01                  MOV         BX,offset L$268 
+0A0B    BB 60 01                  MOV         BX,offset L$269 
 0A0E    B9 00 00                  MOV         CX,Jpeg_DATA2 
 0A11    8C D2                     MOV         DX,SS 
 0A13    8D 46 F0                  LEA         AX,-0x10[BP] 
@@ -1321,7 +1321,7 @@ Routine Size: 495 bytes,    Routine Base: Jpeg_TEXT + 085A
 0BB1    50                        PUSH        AX 
 0BB2    B8 00 00                  MOV         AX,Jpeg_DATA2 
 0BB5    50                        PUSH        AX 
-0BB6    B8 79 01                  MOV         AX,offset L$269 
+0BB6    B8 79 01                  MOV         AX,offset L$270 
 0BB9    50                        PUSH        AX 
 0BBA    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 0BBF    83 C4 1E                  ADD         SP,0x001e 
@@ -1373,7 +1373,7 @@ Routine Size: 495 bytes,    Routine Base: Jpeg_TEXT + 085A
 0C34    FF 74 02                  PUSH        word ptr 0x2[SI] 
 0C37    B8 00 00                  MOV         AX,Jpeg_DATA2 
 0C3A    50                        PUSH        AX 
-0C3B    B8 EC 01                  MOV         AX,offset L$270 
+0C3B    B8 EC 01                  MOV         AX,offset L$271 
 0C3E    50                        PUSH        AX 
 0C3F    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 0C44    83 C4 12                  ADD         SP,0x0012 
@@ -1420,7 +1420,7 @@ Routine Size: 495 bytes,    Routine Base: Jpeg_TEXT + 085A
 0CA4    50                        PUSH        AX 
 0CA5    B8 00 00                  MOV         AX,Jpeg_DATA2 
 0CA8    50                        PUSH        AX 
-0CA9    B8 2E 02                  MOV         AX,offset L$271 
+0CA9    B8 2E 02                  MOV         AX,offset L$272 
 0CAC    50                        PUSH        AX 
 0CAD    9A 00 00 00 00            CALL        void far App::LogNetworkStats( char const far *, ... ) 
 0CB2    83 C4 24                  ADD         SP,0x0024 
@@ -1448,7 +1448,7 @@ Routine Size: 495 bytes,    Routine Base: Jpeg_TEXT + 085A
 0CE6    FF 74 02                  PUSH        word ptr 0x2[SI] 
 0CE9    B8 00 00                  MOV         AX,Jpeg_DATA2 
 0CEC    50                        PUSH        AX 
-0CED    B8 BD 02                  MOV         AX,offset L$272 
+0CED    B8 BD 02                  MOV         AX,offset L$273 
 0CF0    50                        PUSH        AX 
 0CF1    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 0CF6    83 C4 0E                  ADD         SP,0x000e 
@@ -1492,7 +1492,7 @@ Routine Size: 495 bytes,    Routine Base: Jpeg_TEXT + 085A
 0D53    50                        PUSH        AX 
 0D54    B8 00 00                  MOV         AX,Jpeg_DATA2 
 0D57    50                        PUSH        AX 
-0D58    B8 EE 02                  MOV         AX,offset L$273 
+0D58    B8 EE 02                  MOV         AX,offset L$274 
 0D5B    50                        PUSH        AX 
 0D5C    9A 00 00 00 00            CALL        void far App::LogNetworkStats( char const far *, ... ) 
 0D61    83 C4 24                  ADD         SP,0x0024 
@@ -1804,7 +1804,7 @@ Routine Size: 93 bytes,    Routine Base: Jpeg_TEXT + 0DA6
 103D    05 08 00                  ADD         AX,0x0008 
 1040    BB 8D 02                  MOV         BX,0x028d 
 1043    53                        PUSH        BX 
-1044    BB 79 03                  MOV         BX,offset L$274 
+1044    BB 79 03                  MOV         BX,offset L$275 
 1047    B9 00 00                  MOV         CX,Jpeg_DATA2 
 104A    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
 104F    89 C1                     MOV         CX,AX 
@@ -1823,7 +1823,7 @@ Routine Size: 93 bytes,    Routine Base: Jpeg_TEXT + 0DA6
 1067    A4                        MOVSB       
 1068    B8 8F 02                  MOV         AX,0x028f 
 106B    50                        PUSH        AX 
-106C    BB 92 03                  MOV         BX,offset L$275 
+106C    BB 92 03                  MOV         BX,offset L$276 
 106F    B9 00 00                  MOV         CX,Jpeg_DATA2 
 1072    8C D2                     MOV         DX,SS 
 1074    8D 46 A8                  LEA         AX,-0x58[BP] 
@@ -2604,7 +2604,7 @@ Routine Size: 2185 bytes,    Routine Base: Jpeg_TEXT + 0E03
 177F    05 08 00                  ADD         AX,0x0008 
 1782    BB 62 03                  MOV         BX,0x0362 
 1785    53                        PUSH        BX 
-1786    BB AB 03                  MOV         BX,offset L$276 
+1786    BB AB 03                  MOV         BX,offset L$277 
 1789    B9 00 00                  MOV         CX,Jpeg_DATA2 
 178C    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
 1791    89 C6                     MOV         SI,AX 
@@ -2622,7 +2622,7 @@ Routine Size: 2185 bytes,    Routine Base: Jpeg_TEXT + 0E03
 17A7    A4                        MOVSB       
 17A8    B8 64 03                  MOV         AX,0x0364 
 17AB    50                        PUSH        AX 
-17AC    BB C4 03                  MOV         BX,offset L$277 
+17AC    BB C4 03                  MOV         BX,offset L$278 
 17AF    B9 00 00                  MOV         CX,Jpeg_DATA2 
 17B2    8C D2                     MOV         DX,SS 
 17B4    8D 46 C4                  LEA         AX,-0x3c[BP] 
@@ -2924,72 +2924,99 @@ Routine Size: 66 bytes,    Routine Base: Jpeg_TEXT + 19F7
 1A54    FF B4 12 12               PUSH        word ptr 0x1212[SI] 
 1A58    FF B4 10 12               PUSH        word ptr 0x1210[SI] 
 1A5C    98                        CBW         
-1A5D    50                        PUSH        AX 
-1A5E    B8 00 00                  MOV         AX,Jpeg_DATA2 
-1A61    50                        PUSH        AX 
-1A62    B8 DD 03                  MOV         AX,offset L$278 
-1A65    50                        PUSH        AX 
-1A66    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-1A6B    83 C4 12                  ADD         SP,0x0012 
-1A6E    8E D9                     MOV         DS,CX 
-1A70    C6 44 08 03               MOV         byte ptr 0x8[SI],0x03 
-1A74    5E                        POP         SI 
-1A75    59                        POP         CX 
-1A76    CB                        RETF        
+1A5D    89 C2                     MOV         DX,AX 
+1A5F    50                        PUSH        AX 
+1A60    B8 00 00                  MOV         AX,Jpeg_DATA2 
+1A63    50                        PUSH        AX 
+1A64    B8 DD 03                  MOV         AX,offset L$279 
+1A67    50                        PUSH        AX 
+1A68    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
+1A6D    83 C4 12                  ADD         SP,0x0012 
+1A70    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
+1A74    D0 E8                     SHR         AL,0x01 
+1A76    D0 E8                     SHR         AL,0x01 
+1A78    24 01                     AND         AL,0x01 
+1A7A    74 30                     JE          L$256 
+1A7C    B8 00 10                  MOV         AX,0x1000 
+1A7F    50                        PUSH        AX 
+1A80    B8 01 00                  MOV         AX,0x0001 
+1A83    50                        PUSH        AX 
+1A84    30 C0                     XOR         AL,AL 
+1A86    50                        PUSH        AX 
+1A87    8E D9                     MOV         DS,CX 
+1A89    8A 84 19 12               MOV         AL,byte ptr 0x1219[SI] 
+1A8D    50                        PUSH        AX 
+1A8E    8A 84 1A 12               MOV         AL,byte ptr 0x121a[SI] 
+1A92    50                        PUSH        AX 
+1A93    FF B4 12 12               PUSH        word ptr 0x1212[SI] 
+1A97    FF B4 10 12               PUSH        word ptr 0x1210[SI] 
+1A9B    52                        PUSH        DX 
+1A9C    B8 00 00                  MOV         AX,Jpeg_DATA2 
+1A9F    50                        PUSH        AX 
+1AA0    B8 1F 04                  MOV         AX,offset L$280 
+1AA3    50                        PUSH        AX 
+1AA4    9A 00 00 00 00            CALL        void far App::LogNetworkStats( char const far *, ... ) 
+1AA9    83 C4 14                  ADD         SP,0x0014 
+1AAC                          L$256:
+1AAC    8E D9                     MOV         DS,CX 
+1AAE    C6 44 08 03               MOV         byte ptr 0x8[SI],0x03 
+1AB2    5E                        POP         SI 
+1AB3    59                        POP         CX 
+1AB4    CB                        RETF        
 
-Routine Size: 62 bytes,    Routine Base: Jpeg_TEXT + 1A39
+Routine Size: 124 bytes,    Routine Base: Jpeg_TEXT + 1A39
 
-1A77                          int unsigned far JpegDecoder::InputCallback( JDEC far *, char unsigned far *, int unsigned ):
-1A77    56                        PUSH        SI 
-1A78    55                        PUSH        BP 
-1A79    89 E5                     MOV         BP,SP 
-1A7B    89 C6                     MOV         SI,AX 
-1A7D    8E DA                     MOV         DS,DX 
-1A7F    8B 44 72                  MOV         AX,word ptr 0x72[SI] 
-1A82    8B 54 74                  MOV         DX,word ptr 0x74[SI] 
-1A85    FF 76 08                  PUSH        word ptr 0x8[BP] 
-1A88    0E                        PUSH        CS 
-1A89    E8 00 00                  CALL        int unsigned far JpegDecoder::ReadInput( char unsigned far *, int unsigned ) 
-1A8C    5D                        POP         BP 
-1A8D    E9 65 E8                  JMP         L$27 
+1AB5                          int unsigned far JpegDecoder::InputCallback( JDEC far *, char unsigned far *, int unsigned ):
+1AB5    56                        PUSH        SI 
+1AB6    55                        PUSH        BP 
+1AB7    89 E5                     MOV         BP,SP 
+1AB9    89 C6                     MOV         SI,AX 
+1ABB    8E DA                     MOV         DS,DX 
+1ABD    8B 44 72                  MOV         AX,word ptr 0x72[SI] 
+1AC0    8B 54 74                  MOV         DX,word ptr 0x74[SI] 
+1AC3    FF 76 08                  PUSH        word ptr 0x8[BP] 
+1AC6    0E                        PUSH        CS 
+1AC7    E8 00 00                  CALL        int unsigned far JpegDecoder::ReadInput( char unsigned far *, int unsigned ) 
+1ACA    5D                        POP         BP 
+1ACB    E9 27 E8                  JMP         L$27 
 
-Routine Size: 25 bytes,    Routine Base: Jpeg_TEXT + 1A77
+Routine Size: 25 bytes,    Routine Base: Jpeg_TEXT + 1AB5
 
-1A90                          int far JpegDecoder::OutputCallback( JDEC far *, void far *, __2qaekcJRECT far * ):
-1A90    56                        PUSH        SI 
-1A91    57                        PUSH        DI 
-1A92    55                        PUSH        BP 
-1A93    89 E5                     MOV         BP,SP 
-1A95    89 C6                     MOV         SI,AX 
-1A97    8E DA                     MOV         DS,DX 
-1A99    8B 7C 72                  MOV         DI,word ptr 0x72[SI] 
-1A9C    8B 74 74                  MOV         SI,word ptr 0x74[SI] 
-1A9F    89 F8                     MOV         AX,DI 
-1AA1    89 F2                     MOV         DX,SI 
-1AA3    0E                        PUSH        CS 
-1AA4    E8 00 00                  CALL        bool far JpegDecoder::CheckCancelRequested() 
-1AA7    84 C0                     TEST        AL,AL 
-1AA9    74 05                     JE          L$257 
-1AAB                          L$256:
-1AAB    31 C0                     XOR         AX,AX 
-1AAD    E9 BC E8                  JMP         L$32 
-1AB0                          L$257:
-1AB0    FF 76 0C                  PUSH        word ptr 0xc[BP] 
-1AB3    FF 76 0A                  PUSH        word ptr 0xa[BP] 
-1AB6    89 F8                     MOV         AX,DI 
-1AB8    89 F2                     MOV         DX,SI 
-1ABA    0E                        PUSH        CS 
-1ABB    E8 00 00                  CALL        void far JpegDecoder::EmitRect( char unsigned far *, __2qaekcJRECT far * ) 
-1ABE    89 F8                     MOV         AX,DI 
-1AC0    89 F2                     MOV         DX,SI 
-1AC2    0E                        PUSH        CS 
-1AC3    E8 00 00                  CALL        bool far JpegDecoder::CheckCancelRequested() 
-1AC6    84 C0                     TEST        AL,AL 
-1AC8    75 E1                     JNE         L$256 
-1ACA    B8 01 00                  MOV         AX,0x0001 
-1ACD    E9 9C E8                  JMP         L$32 
+1ACE                          int far JpegDecoder::OutputCallback( JDEC far *, void far *, __2qaekcJRECT far * ):
+1ACE    56                        PUSH        SI 
+1ACF    57                        PUSH        DI 
+1AD0    55                        PUSH        BP 
+1AD1    89 E5                     MOV         BP,SP 
+1AD3    89 C6                     MOV         SI,AX 
+1AD5    8E DA                     MOV         DS,DX 
+1AD7    8B 7C 72                  MOV         DI,word ptr 0x72[SI] 
+1ADA    8B 74 74                  MOV         SI,word ptr 0x74[SI] 
+1ADD    89 F8                     MOV         AX,DI 
+1ADF    89 F2                     MOV         DX,SI 
+1AE1    0E                        PUSH        CS 
+1AE2    E8 00 00                  CALL        bool far JpegDecoder::CheckCancelRequested() 
+1AE5    84 C0                     TEST        AL,AL 
+1AE7    74 05                     JE          L$258 
+1AE9                          L$257:
+1AE9    31 C0                     XOR         AX,AX 
+1AEB    E9 7E E8                  JMP         L$32 
+1AEE                          L$258:
+1AEE    FF 76 0C                  PUSH        word ptr 0xc[BP] 
+1AF1    FF 76 0A                  PUSH        word ptr 0xa[BP] 
+1AF4    89 F8                     MOV         AX,DI 
+1AF6    89 F2                     MOV         DX,SI 
+1AF8    0E                        PUSH        CS 
+1AF9    E8 00 00                  CALL        void far JpegDecoder::EmitRect( char unsigned far *, __2qaekcJRECT far * ) 
+1AFC    89 F8                     MOV         AX,DI 
+1AFE    89 F2                     MOV         DX,SI 
+1B00    0E                        PUSH        CS 
+1B01    E8 00 00                  CALL        bool far JpegDecoder::CheckCancelRequested() 
+1B04    84 C0                     TEST        AL,AL 
+1B06    75 E1                     JNE         L$257 
+1B08    B8 01 00                  MOV         AX,0x0001 
+1B0B    E9 5E E8                  JMP         L$32 
 
-Routine Size: 64 bytes,    Routine Base: Jpeg_TEXT + 1A90
+Routine Size: 64 bytes,    Routine Base: Jpeg_TEXT + 1ACE
 
 No disassembly errors
 
@@ -3001,7 +3028,7 @@ __U4D			0DDB 0EDA 0F07 0F69 0F94 10C5 12E8 159C
 __U4M			08BD 0DCE 0EC5 0EF4 0F54 0F81 10B6 10D3 12DA 12F7 158E 15AB 
 __wcpp_4_ctor_array__	0037 
 AppConfig far App::config
-			0B4D 0B81 0C49 0C60 0CFB 0D0F 0E71 16F8 
+			0B4D 0B81 0C49 0C60 0CFB 0D0F 0E71 16F8 1A72 
 bool far IsJpegStartOfFrame( char unsigned )
 			052B 
 bool far JpegDecoder::AllocateOutputImage()
@@ -3009,7 +3036,7 @@ bool far JpegDecoder::AllocateOutputImage()
 bool far JpegDecoder::AppendInput( char unsigned far *, int unsigned )
 			00D8 
 bool far JpegDecoder::CheckCancelRequested()
-			1AA5 1AC4 
+			1AE3 1B02 
 bool far JpegDecoder::DecodeImage()
 			012D 
 bool far JpegDecoder::GetInputByte( long unsigned, char unsigned far & )
@@ -3034,7 +3061,7 @@ int far JpegDecoder::OutputCallback( JDEC far *, void far *, __2qaekcJRECT far *
 int unsigned far JpegDecoder::InputCallback( JDEC far *, char unsigned far *, int unsigned )
 			079D 07A0 0A98 0A9B 
 int unsigned far JpegDecoder::ReadInput( char unsigned far *, int unsigned )
-			1A8A 
+			1AC8 
 jd_decomp_		0BD8 
 jd_prepare_		07A8 0AA3 
 MemBlockAllocator far MemoryManager::pageBlockAllocator
@@ -3052,13 +3079,13 @@ void (far * const far __vftbl[])()
 void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned )
 			025E 0351 072B 0921 09EA 0A17 104B 1078 178D 17B8 
 void far App::LogNetworkStats( char const far *, ... )
-			0CAE 0D5D 
+			0CAE 0D5D 1AA5 
 void far ImageDecoder::CalculateImageDimensions( int, int )
 			0607 07F4 
 void far JpegDecoder::BuildXScaleBuffer()
 			0B24 
 void far JpegDecoder::EmitRect( char unsigned far *, __2qaekcJRECT far * )
-			1ABC 
+			1AFA 
 void far JpegDecoder::EmitRectDirect( char unsigned far *, __2qaekcJRECT far * )
 			0EA9 
 void far JpegDecoder::SetError( __anonymous_enum )
@@ -3066,7 +3093,7 @@ void far JpegDecoder::SetError( __anonymous_enum )
 void far MemBlockHandle::Commit()
 			0282 0998 09B9 100D 174A 
 void far MemoryDebugLog( char const far *, ... )
-			0182 0641 082F 0BBB 0C40 0CF2 1A67 
+			0182 0641 082F 0BBB 0C40 0CF2 1A69 
 
 Segment: CONST BYTE USE16 00000000 bytes
 
@@ -3082,7 +3109,7 @@ Segment: Jpeg_DATA1 PARA USE16 00000000 bytes
 
 File contains no line numbers.
 Comdat: far MemBlockHandle::MemBlockHandle() SEGMENT ANY 'Jpeg_TEXT' 0000000A bytes
-0000                          L$258:
+0000                          L$259:
 0000                          far MemBlockHandle::MemBlockHandle():
 0000    53                        PUSH        BX 
 0001    89 C3                     MOV         BX,AX 
@@ -3100,46 +3127,46 @@ List of external references
 SYMBOL
 -------
 
-Segment: Jpeg_DATA2 BYTE USE16 0000041F bytes
-0000                          L$259:
+Segment: Jpeg_DATA2 BYTE USE16 00000478 bytes
+0000                          L$260:
 0000    4A 50 45 47 20 69 6E 70 75 74 20 74 6F 6F 20 6C JPEG input too l
 0010    61 72 67 65 3A 20 62 79 74 65 73 3D 25 6C 75 20 arge: bytes=%lu 
 0020    63 68 75 6E 6B 73 3D 25 75 00                   chunks=%u.
-002A                          L$260:
+002A                          L$261:
 002A    4A 50 45 47 20 69 6E 70 75 74 20 63 68 75 6E 6B JPEG input chunk
 003A    20 61 6C 6C 6F 63 20 66 61 69 6C 65 64 3A 20 63  alloc failed: c
 004A    68 75 6E 6B 3D 25 75 20 62 79 74 65 73 3D 25 6C hunk=%u bytes=%l
 005A    75 00                                           u.
-005C                          L$261:
+005C                          L$262:
 005C    2E 2E 5C 2E 2E 5C 73 72 63 5C 49 6D 61 67 65 5C ..\..\src\Image\
 006C    4A 70 65 67 2E 63 70 70 00                      Jpeg.cpp.
-0075                          L$262:
+0075                          L$263:
 0075    2E 2E 5C 2E 2E 5C 73 72 63 5C 49 6D 61 67 65 5C ..\..\src\Image\
 0085    4A 70 65 67 2E 63 70 70 00                      Jpeg.cpp.
-008E                          L$263:
+008E                          L$264:
 008E    4A 50 45 47 20 64 69 6D 65 6E 73 69 6F 6E 73 20 JPEG dimensions 
 009E    6F 6B 20 73 72 63 3D 25 75 78 25 75 20 6F 75 74 ok src=%ux%u out
 00AE    3D 25 75 78 25 75 20 62 79 74 65 73 3D 25 6C 75 =%ux%u bytes=%lu
 00BE    20 6D 61 72 6B 65 72 3D 25 30 32 78 00           marker=%02x.
-00CB                          L$264:
+00CB                          L$265:
 00CB    2E 2E 5C 2E 2E 5C 73 72 63 5C 49 6D 61 67 65 5C ..\..\src\Image\
 00DB    4A 70 65 67 2E 63 70 70 00                      Jpeg.cpp.
-00E4                          L$265:
+00E4                          L$266:
 00E4    4A 50 45 47 20 70 72 65 70 61 72 65 20 6F 6B 20 JPEG prepare ok 
 00F4    73 72 63 3D 25 75 78 25 75 20 6F 75 74 3D 25 75 src=%ux%u out=%u
 0104    78 25 75 20 62 79 74 65 73 3D 25 6C 75 20 70 6F x%u bytes=%lu po
 0114    6F 6C 3D 25 75 20 77 6F 72 6B 3D 25 75 20 64 69 ol=%u work=%u di
 0124    6D 73 4F 6E 6C 79 3D 25 64 00                   msOnly=%d.
-012E                          L$266:
+012E                          L$267:
 012E    2E 2E 5C 2E 2E 5C 73 72 63 5C 49 6D 61 67 65 5C ..\..\src\Image\
 013E    4A 70 65 67 2E 63 70 70 00                      Jpeg.cpp.
-0147                          L$267:
+0147                          L$268:
 0147    2E 2E 5C 2E 2E 5C 73 72 63 5C 49 6D 61 67 65 5C ..\..\src\Image\
 0157    4A 70 65 67 2E 63 70 70 00                      Jpeg.cpp.
-0160                          L$268:
+0160                          L$269:
 0160    2E 2E 5C 2E 2E 5C 73 72 63 5C 49 6D 61 67 65 5C ..\..\src\Image\
 0170    4A 70 65 67 2E 63 70 70 00                      Jpeg.cpp.
-0179                          L$269:
+0179                          L$270:
 0179    4A 50 45 47 20 64 65 63 6F 64 65 20 62 65 67 69 JPEG decode begi
 0189    6E 20 73 63 61 6C 65 3D 25 75 20 64 65 63 6F 6D n scale=%u decom
 0199    70 3D 25 75 78 25 75 20 6F 75 74 3D 25 75 78 25 p=%ux%u out=%ux%
@@ -3148,13 +3175,13 @@ Segment: Jpeg_DATA2 BYTE USE16 0000041F bytes
 01C9    61 6C 65 74 74 65 66 61 73 74 3D 25 64 20 6F 75 alettefast=%d ou
 01D9    74 66 6D 74 3D 25 75 20 70 72 65 70 4D 73 3D 25 tfmt=%u prepMs=%
 01E9    6C 64 00                                        ld.
-01EC                          L$270:
+01EC                          L$271:
 01EC    4A 50 45 47 20 64 65 63 6F 64 65 20 63 61 6E 63 JPEG decode canc
 01FC    65 6C 6C 65 64 20 6C 69 6E 65 73 3D 25 75 20 62 elled lines=%u b
 020C    79 74 65 73 3D 25 6C 75 20 64 65 63 6F 64 65 4D ytes=%lu decodeM
 021C    73 3D 25 6C 64 20 74 6F 74 61 6C 4D 73 3D 25 6C s=%ld totalMs=%l
 022C    64 00                                           d.
-022E                          L$271:
+022E                          L$272:
 022E    6A 70 65 67 2D 64 65 63 6F 64 65 20 72 65 73 75 jpeg-decode resu
 023E    6C 74 3D 63 61 6E 63 65 6C 20 73 63 61 6C 65 3D lt=cancel scale=
 024E    25 75 20 73 72 63 3D 25 75 78 25 75 20 6F 75 74 %u src=%ux%u out
@@ -3164,12 +3191,12 @@ Segment: Jpeg_DATA2 BYTE USE16 0000041F bytes
 028E    6C 64 20 66 61 73 74 3D 25 75 20 74 62 6C 63 6C ld fast=%u tblcl
 029E    69 70 3D 25 75 20 70 61 6C 65 74 74 65 66 61 73 ip=%u palettefas
 02AE    74 3D 25 64 20 6F 75 74 66 6D 74 3D 25 75 00    t=%d outfmt=%u.
-02BD                          L$272:
+02BD                          L$273:
 02BD    4A 50 45 47 20 64 65 63 6F 64 65 20 6F 6B 20 6C JPEG decode ok l
 02CD    69 6E 65 73 3D 25 75 20 64 65 63 6F 64 65 4D 73 ines=%u decodeMs
 02DD    3D 25 6C 64 20 74 6F 74 61 6C 4D 73 3D 25 6C 64 =%ld totalMs=%ld
 02ED    00                                              .
-02EE                          L$273:
+02EE                          L$274:
 02EE    6A 70 65 67 2D 64 65 63 6F 64 65 20 72 65 73 75 jpeg-decode resu
 02FE    6C 74 3D 6F 6B 20 73 63 61 6C 65 3D 25 75 20 73 lt=ok scale=%u s
 030E    72 63 3D 25 75 78 25 75 20 6F 75 74 3D 25 75 78 rc=%ux%u out=%ux
@@ -3179,24 +3206,31 @@ Segment: Jpeg_DATA2 BYTE USE16 0000041F bytes
 034E    61 73 74 3D 25 75 20 74 62 6C 63 6C 69 70 3D 25 ast=%u tblclip=%
 035E    75 20 70 61 6C 65 74 74 65 66 61 73 74 3D 25 64 u palettefast=%d
 036E    20 6F 75 74 66 6D 74 3D 25 75 00                 outfmt=%u.
-0379                          L$274:
+0379                          L$275:
 0379    2E 2E 5C 2E 2E 5C 73 72 63 5C 49 6D 61 67 65 5C ..\..\src\Image\
 0389    4A 70 65 67 2E 63 70 70 00                      Jpeg.cpp.
-0392                          L$275:
+0392                          L$276:
 0392    2E 2E 5C 2E 2E 5C 73 72 63 5C 49 6D 61 67 65 5C ..\..\src\Image\
 03A2    4A 70 65 67 2E 63 70 70 00                      Jpeg.cpp.
-03AB                          L$276:
+03AB                          L$277:
 03AB    2E 2E 5C 2E 2E 5C 73 72 63 5C 49 6D 61 67 65 5C ..\..\src\Image\
 03BB    4A 70 65 67 2E 63 70 70 00                      Jpeg.cpp.
-03C4                          L$277:
+03C4                          L$278:
 03C4    2E 2E 5C 2E 2E 5C 73 72 63 5C 49 6D 61 67 65 5C ..\..\src\Image\
 03D4    4A 70 65 67 2E 63 70 70 00                      Jpeg.cpp.
-03DD                          L$278:
+03DD                          L$279:
 03DD    4A 50 45 47 20 65 72 72 6F 72 20 72 65 73 75 6C JPEG error resul
 03ED    74 3D 25 64 20 62 79 74 65 73 3D 25 6C 75 20 70 t=%d bytes=%lu p
 03FD    72 65 70 61 72 65 64 3D 25 64 20 65 6F 69 3D 25 repared=%d eoi=%
 040D    64 20 66 61 73 74 3D 25 75 20 77 6F 72 6B 3D 25 d fast=%u work=%
 041D    75 00                                           u.
+041F                          L$280:
+041F    6A 70 65 67 2D 64 65 63 6F 64 65 20 72 65 73 75 jpeg-decode resu
+042F    6C 74 3D 65 72 72 6F 72 20 63 6F 64 65 3D 25 64 lt=error code=%d
+043F    20 62 79 74 65 73 3D 25 6C 75 20 70 72 65 70 61  bytes=%lu prepa
+044F    72 65 64 3D 25 64 20 65 6F 69 3D 25 64 20 66 61 red=%d eoi=%d fa
+045F    73 74 3D 25 75 20 74 62 6C 63 6C 69 70 3D 25 75 st=%u tblclip=%u
+046F    20 77 6F 72 6B 3D 25 75 00                       work=%u.
 
 Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Jpeg_DATA1' 00000008 bytes
 0000                          void (far * const far __vftbl[])():
@@ -3223,19 +3257,19 @@ Comdat: Stack<Coord far >::Entry far * far Allocator::Alloc<Stack<Coord far >::E
 000A    BB 0C 00                  MOV         BX,0x000c 
 000D    26 FF 1D                  CALL        dword ptr ES:[DI] 
 0010    85 D2                     TEST        DX,DX 
-0012    75 04                     JNE         L$279 
+0012    75 04                     JNE         L$281 
 0014    85 C0                     TEST        AX,AX 
-0016    74 0E                     JE          L$280 
-0018                          L$279:
+0016    74 0E                     JE          L$282 
+0018                          L$281:
 0018    89 C3                     MOV         BX,AX 
 001A    89 D1                     MOV         CX,DX 
 001C    B8 0C 00                  MOV         AX,0x000c 
 001F    9A 00 00 00 00            CALL        void far * far operator new( int unsigned, void far * ) 
-0024    EB 04                     JMP         L$281 
-0026                          L$280:
+0024    EB 04                     JMP         L$283 
+0026                          L$282:
 0026    31 C0                     XOR         AX,AX 
 0028    31 D2                     XOR         DX,DX 
-002A                          L$281:
+002A                          L$283:
 002A    5F                        POP         DI 
 002B    5E                        POP         SI 
 002C    59                        POP         CX 
@@ -3266,19 +3300,19 @@ Comdat: Stack<LayoutParams far >::Entry far * far Allocator::Alloc<Stack<LayoutP
 000A    BB 0C 00                  MOV         BX,0x000c 
 000D    26 FF 1D                  CALL        dword ptr ES:[DI] 
 0010    85 D2                     TEST        DX,DX 
-0012    75 04                     JNE         L$282 
+0012    75 04                     JNE         L$284 
 0014    85 C0                     TEST        AX,AX 
-0016    74 0E                     JE          L$283 
-0018                          L$282:
+0016    74 0E                     JE          L$285 
+0018                          L$284:
 0018    89 C3                     MOV         BX,AX 
 001A    89 D1                     MOV         CX,DX 
 001C    B8 0C 00                  MOV         AX,0x000c 
 001F    9A 00 00 00 00            CALL        void far * far operator new( int unsigned, void far * ) 
-0024    EB 04                     JMP         L$284 
-0026                          L$283:
+0024    EB 04                     JMP         L$286 
+0026                          L$285:
 0026    31 C0                     XOR         AX,AX 
 0028    31 D2                     XOR         DX,DX 
-002A                          L$284:
+002A                          L$286:
 002A    5F                        POP         DI 
 002B    5E                        POP         SI 
 002C    59                        POP         CX 
@@ -3303,7 +3337,7 @@ Comdat: char const const far URL::bool far IsAmpEscape( char const far * )::.0::
 Comdat: char unsigned const far __typesig[] SEGMENT ANY 'Jpeg_DATA1' 00000016 bytes
 0000                          char unsigned const far __typesig[]:
 0000    00 01 02 00                                     ....
-0004    00 00 00 00                                     DD	L$258
+0004    00 00 00 00                                     DD	L$259
 0008    00 00 00 00                                     DD	far MemBlockHandle::MemBlockHandle( MemBlockHandle const far & )
 000C    00 00 00 00                                     DD	far MemBlockHandle::~MemBlockHandle()
 0010    07 00                                           ..
@@ -3337,9 +3371,9 @@ char unsigned far JpegDecoder::ChooseScale()
 far JpegDecoder::JpegDecoder()
 			Jpeg_TEXT		00000001
 int far JpegDecoder::OutputCallback( JDEC far *, void far *, __2qaekcJRECT far * )
-			Jpeg_TEXT		00001A90
+			Jpeg_TEXT		00001ACE
 int unsigned far JpegDecoder::InputCallback( JDEC far *, char unsigned far *, int unsigned )
-			Jpeg_TEXT		00001A77
+			Jpeg_TEXT		00001AB5
 int unsigned far JpegDecoder::ReadInput( char unsigned far *, int unsigned )
 			Jpeg_TEXT		00000675
 void far JpegDecoder::BuildXScaleBuffer()

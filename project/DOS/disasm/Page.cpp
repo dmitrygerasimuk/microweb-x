@@ -22,6 +22,7 @@
 #include "Nodes/Section.h"
 #include "Nodes/Text.h"
 #include "Nodes/Form.h"
+#include "Nodes/ImgNode.h"
 #include "Nodes/StyNode.h"
 #include "Nodes/Select.h"
 #include "Nodes/LinkNode.h"
@@ -30,6 +31,57 @@
 #include "Memory/MemoryLog.h"
 
 #define TOP_MARGIN_PADDING 1
+
+static const char* GetURLHostStart(const char* url)
+{
+	const char* host = strstr(url, "://");
+	return host ? host + 3 : url;
+}
+
+static const char* GetURLHostEnd(const char* host)
+{
+	const char* end = host;
+	while (*end && *end != '/' && *end != '?' && *end != '#')
+	{
+		end++;
+	}
+	return end;
+}
+
+static bool HostsMatch(const char* a, const char* b)
+{
+	const char* hostA = GetURLHostStart(a);
+	const char* hostB = GetURLHostStart(b);
+	const char* endA = GetURLHostEnd(hostA);
+	const char* endB = GetURLHostEnd(hostB);
+	if (endA - hostA != endB - hostB)
+	{
+		return false;
+	}
+	while (hostA < endA)
+	{
+		if (URL::LowerURLChar(*hostA++) != URL::LowerURLChar(*hostB++))
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+static bool IsSameHostImage(Node* node, const char* pageURL)
+{
+	if (!node || node->type != Node::Image)
+	{
+		return false;
+	}
+	ImageNode::Data* imageData = static_cast<ImageNode::Data*>(node);
+	if (!imageData->source)
+	{
+		return false;
+	}
+	const URL& imageURL = URL::GenerateFromRelative(pageURL, imageData->source);
+	return HostsMatch(pageURL, imageURL.url);
+}
 
 Page::Page(App& inApp) : app(inApp), layout(*this)
 {
@@ -239,6 +291,19 @@ Node* Page::ProcessNextLoadTask(Node* lastNode, LoadTask& loadTask)
 {
 	Node* node;
 	for (node = lastNode->GetNextInTree(); node; node = node->GetNextInTree())
+	{
+		if (IsSameHostImage(node, pageURL.url))
+		{
+			node->Handler().LoadContent(node, loadTask);
+			if (loadTask.IsBusy())
+			{
+				return node;
+			}
+		}
+	}
+
+	Node* scanStartNode = layout.IsFinished() ? GetRootNode() : lastNode;
+	for (node = scanStartNode->GetNextInTree(); node; node = node->GetNextInTree())
 	{
 		if (node && node->type == Node::Image)
 		{

@@ -9,6 +9,7 @@
 #define MAX_COOKIE_NAME_LENGTH 32
 #define MAX_COOKIE_VALUE_LENGTH 96
 #define MAX_COOKIE_PATH_LENGTH 64
+#define HTTP_ACTIVITY_DISPLAY_TICKS (CLOCKS_PER_SEC / 2)
 
 struct StoredCookie
 {
@@ -92,7 +93,12 @@ static bool ParseHTTPStatusCode(const char* text, int& code)
 	return true;
 }
 
-HTTPRequest::HTTPRequest() : status(HTTPRequest::Stopped), internalStatus(HTTPRequest::InvalidState), sock(NULL), requestOptions(NULL), requestType(HTTPRequest::Get)
+static bool IsRecentHTTPActivity(clock_t activityTime)
+{
+	return activityTime && clock() - activityTime <= HTTP_ACTIVITY_DISPLAY_TICKS;
+}
+
+HTTPRequest::HTTPRequest() : status(HTTPRequest::Stopped), internalStatus(HTTPRequest::InvalidState), sock(NULL), requestOptions(NULL), requestType(HTTPRequest::Get), responseTimeoutTicks(HTTP_RESPONSE_TIMEOUT), rejectHTTPSRedirects(false)
 {
 	contentType[0] = '\0';
 }
@@ -102,6 +108,8 @@ void HTTPRequest::Reset()
 	lineBufferSize = 0;
 	lineBufferSendPos = -1;
 	contentSendPos = 0;
+	lastSendActivityTime = 0;
+	lastReceiveActivityTime = 0;
 	redirectLocation[0] = '\0';
 	redirectRequestType = requestType;
 	contentType[0] = '\0';
@@ -146,6 +154,7 @@ bool HTTPRequest::SendPendingWrites()
 		int rc = sock->Send((uint8_t*)(lineBuffer + lineBufferSendPos), lineBufferSize - lineBufferSendPos);
 		if (rc > 0)
 		{
+			lastSendActivityTime = clock();
 			lineBufferSendPos += rc;
 			if (lineBufferSendPos >= lineBufferSize)
 			{
@@ -179,6 +188,7 @@ bool HTTPRequest::SendRequestContent()
 	int rc = sock->Send((uint8_t*)(requestOptions->contentData + contentSendPos), contentLength - contentSendPos);
 	if (rc > 0)
 	{
+		lastSendActivityTime = clock();
 		contentSendPos += rc;
 	}
 	else if (rc < 0)
@@ -186,6 +196,40 @@ bool HTTPRequest::SendRequestContent()
 		MarkError(WriteLineError);
 	}
 	return status != HTTPRequest::Error && contentSendPos < contentLength;
+}
+
+bool HTTPRequest::IsSending() const
+{
+	return IsRecentHTTPActivity(lastSendActivityTime) ||
+		(sock && (lineBufferSendPos >= 0 || internalStatus == SendHeaders || internalStatus == SendContent));
+}
+
+bool HTTPRequest::IsReceiving() const
+{
+	return IsRecentHTTPActivity(lastReceiveActivityTime) ||
+		(sock && (status == HTTPRequest::Downloading ||
+		internalStatus == ReceiveHeaderResponse ||
+		internalStatus == ReceiveHeaderContent ||
+		internalStatus == ReceiveContent ||
+		internalStatus == ParseChunkHeaderLineBreak ||
+		internalStatus == ParseChunkHeader));
+}
+
+void HTTPRequest::SetResponseTimeoutSeconds(int seconds)
+{
+	if (seconds <= 0)
+	{
+		responseTimeoutTicks = HTTP_RESPONSE_TIMEOUT;
+	}
+	else
+	{
+		responseTimeoutTicks = (clock_t)seconds * CLOCKS_PER_SEC;
+	}
+}
+
+void HTTPRequest::SetRejectHTTPSRedirects(bool reject)
+{
+	rejectHTTPSRedirects = reject;
 }
 
 void HTTPRequest::LogCookieRejected(const char* reason, const char* headerValue)
@@ -361,7 +405,7 @@ bool HTTPRequest::IsRedirectResponse() const
 
 void HTTPRequest::ResetTimeOutTimer()
 {
-	timeout = clock() + HTTP_RESPONSE_TIMEOUT;
+	timeout = clock() + responseTimeoutTicks;
 }
 
 void HTTPRequest::Open(RequestType type, char* inURL, HTTPOptions* options)
@@ -466,6 +510,7 @@ size_t HTTPRequest::ReadData(char* buffer, size_t count)
 		}
 		else if(rc > 0)
 		{
+			lastReceiveActivityTime = clock();
 			ResetTimeOutTimer();
 
 			int bytesRead = rc;
@@ -499,8 +544,27 @@ size_t HTTPRequest::ReadData(char* buffer, size_t count)
 
 			return bytesRead;
 		}
+		else if (sock->IsClosed())
+		{
+			HandleClosedContentSocket();
+		}
 	}
 	return 0;
+}
+
+void HTTPRequest::HandleClosedContentSocket()
+{
+	if (usingChunkedTransfer || contentRemaining > 0)
+	{
+		MarkError(ContentReceiveError);
+		return;
+	}
+
+	if (sock)
+	{
+		sock->Close();
+	}
+	status = HTTPRequest::Finished;
 }
 
 void HTTPRequest::Stop()
@@ -777,7 +841,7 @@ void HTTPRequest::Update()
 								if (!strnicmp(redirectedAddress, "https://", 8) && !strnicmp(url.url, "http://", 7))
 								{
 									// Check if the redirected address is http -> https
-									if (!strcmp(url.url + 7, redirectedAddress + 8))
+									if (rejectHTTPSRedirects || !strcmp(url.url + 7, redirectedAddress + 8))
 									{
 										url = redirectedAddress;
 										status = HTTPRequest::UnsupportedHTTPS;
@@ -871,6 +935,10 @@ bool HTTPRequest::ReadLine()
 		int rc = sock->Receive((unsigned char*)lineBuffer + lineBufferSize, 1);
 		if (rc == 0)
 		{
+			if (sock->IsClosed())
+			{
+				MarkError(ContentReceiveError);
+			}
 			// Need to wait for new packets to be received, defer
 			return false;
 		}
@@ -880,6 +948,8 @@ bool HTTPRequest::ReadLine()
 			MarkError(ContentReceiveError);
 			return false;
 		}
+		lastReceiveActivityTime = clock();
+		ResetTimeOutTimer();
 
 		if (lineBufferSize >= LINE_BUFFER_SIZE)
 		{
