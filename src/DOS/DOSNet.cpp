@@ -13,6 +13,7 @@
 //
 
 #include "DOSNet.h"
+#include "../App.h"
 #include "../HTTP.h"
 #include "../Memory/MemoryLog.h"
 
@@ -274,6 +275,20 @@ void DOSNetworkDriver::DestroySocket(NetworkTCPSocket* socket)
 	socket->Close();
 }
 
+void DOSNetworkDriver::LogDriverStats(const char* context)
+{
+	App::LogNetworkStats(
+		"mtcp context=%s ticks=%ld pktRx=%lu pktDrop=%lu pktTx=%lu pktErr=%lu pktRetry=%lu lowFree=%u tcpRx=%lu tcpTx=%lu retrans=%lu seqErr=%lu noSpace=%lu csum=%lu winAck=%lu probe=%lu pending=%u/%u xmitFree=%u/%u",
+		context, (long)clock(),
+		Packets_received, Packets_dropped, Packets_sent, Packets_send_errs, Packets_send_retries,
+		(unsigned int)Buffer_lowFreeCount,
+		Tcp::Packets_Received, Tcp::Packets_Sent, Tcp::Packets_Retransmitted,
+		Tcp::Packets_SeqOrAckError, Tcp::Packets_DroppedNoSpace, Tcp::ChecksumErrors,
+		Tcp::OurWindowReopened, Tcp::SentZeroWindowProbe,
+		(unsigned int)Tcp::Pending_Sent, (unsigned int)Tcp::Pending_Outgoing,
+		(unsigned int)TcpBuffer::freeXmitBuffers, (unsigned int)TcpBuffer::allocatedXmitBuffers);
+}
+
 DOSTCPSocket::DOSTCPSocket()
 {
 	sock = NULL;
@@ -321,6 +336,14 @@ bool DOSTCPSocket::IsConnectComplete()
 bool DOSTCPSocket::IsClosed() 
 {
 	return !sock || sock->isClosed();
+}
+
+void DOSTCPSocket::RefreshReceiveWindow()
+{
+	if (sock && sock->isEstablished() && sock->rcvBufEntries < sock->rcvBufSize)
+	{
+		sock->sendWindowUpdateAck();
+	}
 }
 
 void DOSTCPSocket::Close()

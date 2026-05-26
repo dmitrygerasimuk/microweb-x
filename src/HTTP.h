@@ -66,6 +66,7 @@ public:
 	const char* GetContentType() { return contentType; }
 	long GetContentSize() { return contentSize;  }
 	long GetBytesDownloaded() { return bytesDownloaded; }
+	void RefreshReceiveWindow();
 	bool IsSending() const;
 	bool IsReceiving() const;
 	void SetResponseTimeoutSeconds(int seconds);

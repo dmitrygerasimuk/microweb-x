@@ -438,6 +438,7 @@ class TcpSocket {
     // Negative return codes are bad.
     int16_t recv( uint8_t *userBuf, uint16_t userBufLen );
     int16_t send( uint8_t *userBuf, uint16_t userBufLen );
+    void sendWindowUpdateAck( void );
 
     inline void flushRecv( void ) { rcvBufFirst = rcvBufLast = rcvBufEntries = 0; }
 

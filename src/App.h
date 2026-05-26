@@ -50,6 +50,7 @@ struct LoadTask
 	bool IsBusy();
 	bool NeedsNetworkIdle();
 	size_t GetContent(char* buffer, size_t count);
+	void RefreshReceiveWindow();
 	const char* GetURL();
 	const char* GetContentType();
 	long GetContentSize();
@@ -93,6 +94,7 @@ struct AppConfig
 	bool legacyNetworkPump : 1;
 	bool pageDrain : 1;
 	bool networkStats : 1;
+	bool loadJpeg : 1;
 	bool fastJpegPalette : 1;
 	unsigned int linearAllocatorChunkSize;
 	unsigned long bulkPumpBytes;
@@ -151,7 +153,7 @@ private:
 	void MaybeLogBulkTransferStats(bool force = false);
 	void LogLoadTaskNetStats(const char* name, LoadTask& task, bool force = false);
 	void MaybeLogLoopNetStats(bool force = false);
-	void LogZeroReadNetStats(const char* name, LoadTask& task, clock_t& lastLogTime, bool includeTarget = false);
+	bool LogZeroReadNetStats(const char* name, LoadTask& task, clock_t& lastLogTime, bool includeTarget = false);
 	void HandleEmptyRead(const char* name, LoadTask& task, clock_t& lastLogTime, bool includeTarget = false);
 	void UpdateIdleNetwork();
 

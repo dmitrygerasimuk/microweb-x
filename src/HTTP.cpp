@@ -552,6 +552,14 @@ size_t HTTPRequest::ReadData(char* buffer, size_t count)
 	return 0;
 }
 
+void HTTPRequest::RefreshReceiveWindow()
+{
+	if (status == HTTPRequest::Downloading && sock && internalStatus == ReceiveContent)
+	{
+		sock->RefreshReceiveWindow();
+	}
+}
+
 void HTTPRequest::HandleClosedContentSocket()
 {
 	if (usingChunkedTransfer || contentRemaining > 0)

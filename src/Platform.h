@@ -56,6 +56,7 @@ public:
 	virtual bool IsConnectComplete() = 0;
 	virtual bool IsClosed() = 0;
 	virtual void Close() = 0;
+	virtual void RefreshReceiveWindow() {}
 };
 
 class NetworkDriver
@@ -77,6 +78,7 @@ public:
 
 	virtual HTTPRequest* CreateRequest() { return NULL; }
 	virtual void DestroyRequest(HTTPRequest* request) {}
+	virtual void LogDriverStats(const char*) {}
 };
 
 typedef uint16_t InputButtonCode;
