@@ -13,7 +13,7 @@ project/DOS/disasm/
 project/DOS/capture/
 project/Windows/Debug/
 project/Windows/Release/
-
+diff/
 project/Debug
 project/AssetGen/Debug
 .vscode
