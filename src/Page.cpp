@@ -301,7 +301,9 @@ Node* Page::ProcessNextLoadTask(Node* lastNode, LoadTask& loadTask)
 			}
 		}
 	}
-	for (node = lastNode->GetNextInTree(); node; node = node->GetNextInTree())
+
+	Node* scanStartNode = layout.IsFinished() ? GetRootNode() : lastNode;
+	for (node = scanStartNode->GetNextInTree(); node; node = node->GetNextInTree())
 	{
 		if (node && node->type == Node::Image)
 		{
