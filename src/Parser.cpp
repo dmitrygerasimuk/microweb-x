@@ -72,6 +72,152 @@ HTMLParseContext* HTMLParser::FindContextInStack(Node::Type nodeType)
 	return nullptr;
 }
 
+static bool IsTagName(const HTMLTagHandler* tag, const char* name)
+{
+	return tag && tag->name && !stricmp(tag->name, name);
+}
+
+void HTMLParser::AutoCloseDefinitionItemBeforeOpen(const char* tagName)
+{
+	if (stricmp(tagName, "dt") && stricmp(tagName, "dd"))
+	{
+		return;
+	}
+
+	for (Stack<HTMLParseContext>::Entry* entry = contextStack.top; entry; entry = entry->prev)
+	{
+		const HTMLTagHandler* tag = entry->obj.tag;
+
+		if (!tag)
+		{
+			continue;
+		}
+
+		// Do not cross the parent definition list.
+		if (IsTagName(tag, "dl"))
+		{
+			return;
+		}
+
+		// In old HTML, opening DT or DD implicitly closes the previous DT/DD.
+		// This prevents trees like:
+		// DL -> DT -> DD -> DT -> DD
+		if (IsTagName(tag, "dt") || IsTagName(tag, "dd"))
+		{
+			PopContext(tag);
+			return;
+		}
+	}
+}
+
+void HTMLParser::AutoCloseListItemBeforeOpen(const char* tagName)
+{
+	if (stricmp(tagName, "li"))
+	{
+		return;
+	}
+
+	for (Stack<HTMLParseContext>::Entry* entry = contextStack.top; entry; entry = entry->prev)
+	{
+		const HTMLTagHandler* tag = entry->obj.tag;
+
+		if (!tag)
+		{
+			continue;
+		}
+
+		// Do not cross the parent list.
+		if (IsTagName(tag, "ul") || IsTagName(tag, "ol"))
+		{
+			return;
+		}
+
+		// Opening a new LI implicitly closes the previous LI.
+		if (IsTagName(tag, "li"))
+		{
+			PopContext(tag);
+			return;
+		}
+	}
+}
+
+void HTMLParser::AutoCloseParagraphBeforeOpen(const char* tagName)
+{
+	static const char* blockTags[] =
+	{
+		"p",
+		"div",
+		"center",
+		"blockquote",
+		"pre",
+		"table",
+		"ul",
+		"ol",
+		"dl",
+		"h1",
+		"h2",
+		"h3",
+		"h4",
+		"h5",
+		"h6",
+		"hr",
+		"form"
+	};
+
+	bool closesParagraph = false;
+
+	for (int i = 0; i < (int)(sizeof(blockTags) / sizeof(blockTags[0])); i++)
+	{
+		if (!stricmp(tagName, blockTags[i]))
+		{
+			closesParagraph = true;
+			break;
+		}
+	}
+
+	if (!closesParagraph)
+	{
+		return;
+	}
+
+	for (Stack<HTMLParseContext>::Entry* entry = contextStack.top; entry; entry = entry->prev)
+	{
+		const HTMLTagHandler* tag = entry->obj.tag;
+
+		if (!tag)
+		{
+			continue;
+		}
+
+		if (IsTagName(tag, "p"))
+		{
+			PopContext(tag);
+			return;
+		}
+
+		// Do not search too far through major structural containers.
+		if (IsTagName(tag, "body") ||
+			IsTagName(tag, "html") ||
+			IsTagName(tag, "td") ||
+			IsTagName(tag, "th"))
+		{
+			return;
+		}
+	}
+}
+
+void HTMLParser::AutoCloseOptionalTagsBeforeOpen(const char* tagName)
+{
+	if (!tagName || !*tagName || contextStackSize < 0)
+	{
+		return;
+	}
+
+	AutoCloseDefinitionItemBeforeOpen(tagName);
+	AutoCloseListItemBeforeOpen(tagName);
+	AutoCloseParagraphBeforeOpen(tagName);
+}
+
 void HTMLParser::PushContext(Node* node, const HTMLTagHandler* tag)
 {
 	if (!node)
@@ -446,18 +592,20 @@ void HTMLParser::FlushTextBuffer()
 				}
 
 				if (isCloseTag)
-				{
-					tagHandler->Close(*this);
-				}
-				else
-				{
-					HTMLParseContext& oldContext = CurrentContext();
-					tagHandler->Open(*this, attributeStr);
+{
+	tagHandler->Close(*this);
+}
+else
+{
+	AutoCloseOptionalTagsBeforeOpen(tagStr);
 
-					if (&oldContext != &CurrentContext())
-					{
-						AttributeParser attributes(attributeStr);
-						while (attributes.Parse())
+	HTMLParseContext& oldContext = CurrentContext();
+	tagHandler->Open(*this, attributeStr);
+
+	if (&oldContext != &CurrentContext())
+	{
+		AttributeParser attributes(attributeStr);
+		while (attributes.Parse())
 						{
 							if (!stricmp(attributes.Key(), "align"))
 							{

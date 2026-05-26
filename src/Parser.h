@@ -104,6 +104,13 @@ private:
 	void ParseChar(char c);
 	void UnwindContextStack();
 
+	// Optional end tag handling for old HTML pages:
+	// <dt>, <dd>, <li>, <p> are often not explicitly closed.
+	void AutoCloseOptionalTagsBeforeOpen(const char* tagName);
+	void AutoCloseDefinitionItemBeforeOpen(const char* tagName);
+	void AutoCloseListItemBeforeOpen(const char* tagName);
+	void AutoCloseParagraphBeforeOpen(const char* tagName);
+
 	//HTMLNode* CreateNode(HTMLNode::NodeType nodeType, HTMLNode* parentNode);
 	void AppendTextBuffer(char c);
 	void FlushTextBuffer();
