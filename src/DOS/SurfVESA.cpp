@@ -9,6 +9,136 @@
 
 uint16_t CurrentVESABank = 0xffff;
 
+static inline uint16_t VESAContiguousBytes(VESAPtr p, uint16_t count)
+{
+	uint32_t left = 65536UL - p.offset;
+
+	if (left >= count)
+	{
+		return count;
+	}
+
+	return (uint16_t)left;
+}
+
+static void VESAMemsetFast(VESAPtr p, uint8_t value, uint16_t count)
+{
+	while (count)
+	{
+		uint16_t n = VESAContiguousBytes(p, count);
+
+		if (n == 0)
+		{
+			p.Set(value);
+			++p;
+			count--;
+			continue;
+		}
+
+		memset(p.Get(), value, n);
+		p += n;
+		count -= n;
+	}
+}
+
+static void VESAMemcpyToFast(VESAPtr dest, const uint8_t* src, uint16_t count)
+{
+	while (count)
+	{
+		uint16_t n = VESAContiguousBytes(dest, count);
+
+		if (n == 0)
+		{
+			dest.Set(*src);
+			++dest;
+			++src;
+			count--;
+			continue;
+		}
+
+		memcpy(dest.Get(), src, n);
+
+		dest += n;
+		src += n;
+		count -= n;
+	}
+}
+
+static void VESAMemcpyFromFast(uint8_t* dest, VESAPtr src, uint16_t count)
+{
+	while (count)
+	{
+		uint16_t n = VESAContiguousBytes(src, count);
+
+		if (n == 0)
+		{
+			*dest = *src.Get();
+			++src;
+			++dest;
+			count--;
+			continue;
+		}
+
+		memcpy(dest, src.Get(), n);
+
+		src += n;
+		dest += n;
+		count -= n;
+	}
+}
+
+static void VESAInvertFast(VESAPtr p, uint16_t count)
+{
+	while (count)
+	{
+		uint16_t n = VESAContiguousBytes(p, count);
+
+		if (n == 0)
+		{
+			uint8_t* out = p.Get();
+			*out ^= 0xff;
+			++p;
+			count--;
+			continue;
+		}
+
+		uint8_t* out = p.Get();
+
+		for (uint16_t i = 0; i < n; i++)
+		{
+			out[i] ^= 0xff;
+		}
+
+		p += n;
+		count -= n;
+	}
+}
+
+static void VESAMemcpyTransparent8Fast(VESAPtr dest, const uint8_t* src, uint16_t count)
+{
+	uint16_t i = 0;
+
+	while (i < count)
+	{
+		while (i < count && src[i] == TRANSPARENT_COLOUR_VALUE)
+		{
+			i++;
+		}
+
+		uint16_t start = i;
+
+		while (i < count && src[i] != TRANSPARENT_COLOUR_VALUE)
+		{
+			i++;
+		}
+
+		if (i > start)
+		{
+			VESAMemcpyToFast(dest + start, src + start, (uint16_t)(i - start));
+		}
+	}
+}
+
 DrawSurface_8BPP_VESA::DrawSurface_8BPP_VESA(int inWidth, int inHeight)
 	: DrawSurface(inWidth, inHeight)
 {
@@ -41,7 +171,7 @@ void DrawSurface_8BPP_VESA::HLine(DrawContext& context, int x, int y, int count,
 		count -= (context.clipLeft - x);
 		x = context.clipLeft;
 	}
-	if (x + count >= context.clipRight)
+	if (x + count > context.clipRight)
 	{
 		count = context.clipRight - x;
 	}
@@ -49,22 +179,8 @@ void DrawSurface_8BPP_VESA::HLine(DrawContext& context, int x, int y, int count,
 	{
 		return;
 	}
-	
-	VESAPtr VRAMptr = VESAlines[y] + x;
-	uint16_t boundary = 65536UL - count;
 
-	if (VRAMptr.offset > boundary)
-	{
-		int16_t first = 65536UL - VRAMptr.offset;
-		int16_t second = count - first;
-		memset(VRAMptr.Get(), colour, first);
-		VRAMptr += first;
-		memset(VRAMptr.Get(), colour, second);
-	}
-	else
-	{
-		memset(VRAMptr.Get(), colour, count);
-	}
+	VESAMemsetFast(VESAlines[y] + x, colour, (uint16_t)count);
 }
 
 void DrawSurface_8BPP_VESA::VLine(DrawContext& context, int x, int y, int count, uint8_t colour)
@@ -94,11 +210,12 @@ void DrawSurface_8BPP_VESA::VLine(DrawContext& context, int x, int y, int count,
 		return;
 	}
 
+	VESAPtr ptr = VESAlines[y] + x;
+
 	while (count--)
 	{
-		VESAPtr ptr = VESAlines[y] + x;
 		ptr.Set(colour);
-		y++;
+		ptr += width;
 	}
 }
 
@@ -130,24 +247,9 @@ void DrawSurface_8BPP_VESA::FillRect(DrawContext& context, int x, int y, int wid
 		return;
 	}
 
-	uint16_t boundary = 65536UL - width;
-
 	while (height)
 	{
-		VESAPtr VRAMptr = VESAlines[y] + x;
-
-		if (VRAMptr.offset > boundary)
-		{
-			int16_t first = 65536UL - VRAMptr.offset;
-			int16_t second = width - first;
-			memset(VRAMptr.Get(), colour, first);
-			VRAMptr += first;
-			memset(VRAMptr.Get(), colour, second);
-		}
-		else
-		{
-			memset(VRAMptr.Get(), colour, width);
-		}
+		VESAMemsetFast(VESAlines[y] + x, colour, (uint16_t)width);
 
 		height--;
 		y++;
@@ -187,10 +289,11 @@ void DrawSurface_8BPP_VESA::DrawString(DrawContext& context, Font* font, const c
 	}
 
 	uint8_t bold = (style & FontStyle::Bold) ? 1 : 0;
+	uint8_t italic = (style & FontStyle::Italic) ? 1 : 0;
 
 	while (*text)
 	{
-		unsigned char c = (unsigned char) *text++;
+		unsigned char c = (unsigned char)*text++;
 
 		if (c < 32)
 		{
@@ -231,58 +334,95 @@ void DrawSurface_8BPP_VESA::DrawString(DrawContext& context, Font* font, const c
 			break;
 		}
 
-		VESAPtr VRAMptr = VESAlines[outY] + x;
-
 		if (x >= 0)
 		{
 			for (uint8_t j = glyphTop; j <= glyphBottom; j++)
 			{
-				if ((style & FontStyle::Italic) && j < (font->glyphHeight >> 1))
+				VESAPtr rowPtr = VESAlines[outY] + x;
+
+				if (italic && j < (font->glyphHeight >> 1))
 				{
-					++VRAMptr;
+					++rowPtr;
 				}
 
-				uint8_t boldCarry = 0;
+				uint8_t* rowGlyphData = glyphData;
+				uint16_t drawSpan = (uint16_t)(glyphWidthBytes << 3);
 
-				for (uint8_t i = 0; i < glyphWidthBytes; i++)
+				if (rowPtr.offset <= 65536UL - drawSpan)
 				{
-					uint8_t glyphPixels = *glyphData++;
+					uint8_t* out = rowPtr.Get();
+					uint8_t boldCarry = 0;
 
-					if (bold)
+					for (uint8_t i = 0; i < glyphWidthBytes; i++)
 					{
-						if (boldCarry)
+						uint8_t glyphPixels = *rowGlyphData++;
+
+						if (bold)
 						{
-							boldCarry = glyphPixels & 1;
-							glyphPixels |= (glyphPixels >> 1) | 0x80;
+							if (boldCarry)
+							{
+								boldCarry = glyphPixels & 1;
+								glyphPixels |= (glyphPixels >> 1) | 0x80;
+							}
+							else
+							{
+								boldCarry = glyphPixels & 1;
+								glyphPixels |= (glyphPixels >> 1);
+							}
 						}
-						else
-						{
-							boldCarry = glyphPixels & 1;
-							glyphPixels |= (glyphPixels >> 1);
-						}
+
+						if (glyphPixels & 0x80) out[0] = colour;
+						if (glyphPixels & 0x40) out[1] = colour;
+						if (glyphPixels & 0x20) out[2] = colour;
+						if (glyphPixels & 0x10) out[3] = colour;
+						if (glyphPixels & 0x08) out[4] = colour;
+						if (glyphPixels & 0x04) out[5] = colour;
+						if (glyphPixels & 0x02) out[6] = colour;
+						if (glyphPixels & 0x01) out[7] = colour;
+
+						out += 8;
 					}
+				}
+				else
+				{
+					VESAPtr VRAMptr = rowPtr;
+					uint8_t boldCarry = 0;
 
-					for (uint8_t k = 0; k < 8; k++)
+					for (uint8_t i = 0; i < glyphWidthBytes; i++)
 					{
-						if (glyphPixels & (0x80 >> k))
+						uint8_t glyphPixels = *rowGlyphData++;
+
+						if (bold)
 						{
-							VRAMptr.Set(colour);
+							if (boldCarry)
+							{
+								boldCarry = glyphPixels & 1;
+								glyphPixels |= (glyphPixels >> 1) | 0x80;
+							}
+							else
+							{
+								boldCarry = glyphPixels & 1;
+								glyphPixels |= (glyphPixels >> 1);
+							}
 						}
-						++VRAMptr;
+
+						for (uint8_t k = 0; k < 8; k++)
+						{
+							if (glyphPixels & (0x80 >> k))
+							{
+								VRAMptr.Set(colour);
+							}
+							++VRAMptr;
+						}
 					}
 				}
 
+				glyphData += glyphWidthBytes;
 				outY++;
-				VRAMptr = VESAlines[outY] + x;
 			}
 		}
 
 		x += glyphWidth;
-
-		//if (x >= context.clipRight)
-		//{
-		//	break;
-		//}
 	}
 
 	if ((style & FontStyle::Underline) && y - firstLine + font->glyphHeight - 1 < context.clipBottom)
@@ -305,7 +445,6 @@ void DrawSurface_8BPP_VESA::BlitImage(DrawContext& context, Image* image, int x,
 	int srcX = 0;
 	int srcY = 0;
 
-	// Calculate the destination width and height to copy, considering clipping region
 	int destWidth = srcWidth;
 	int destHeight = srcHeight;
 
@@ -335,19 +474,18 @@ void DrawSurface_8BPP_VESA::BlitImage(DrawContext& context, Image* image, int x,
 
 	if (destWidth <= 0 || destHeight <= 0)
 	{
-		return; // Nothing to draw if fully outside the clipping region.
+		return;
 	}
 
 	if (image->bpp == 8)
 	{
-		uint16_t boundary = 65536UL - destWidth;
-
 		if (!image->hasTransparency)
 		{
 			for (int j = 0; j < destHeight; j++)
 			{
 				MemBlockHandle* imageLines = image->lines.GetDebug<MemBlockHandle*>(__FILE__, __LINE__);
 				MemBlockHandle imageLine = imageLines[srcY + j];
+
 				if (!imageLine.IsAllocated())
 				{
 					return;
@@ -356,18 +494,9 @@ void DrawSurface_8BPP_VESA::BlitImage(DrawContext& context, Image* image, int x,
 				uint8_t* src = imageLine.GetDebug<uint8_t*>(__FILE__, __LINE__) + srcX;
 				VESAPtr destRow = VESAlines[y + j] + x;
 
-				if (destRow.offset > boundary)
-				{
-					uint16_t first = (uint16_t)(65536UL - destRow.offset);
-					memcpy(destRow.Get(), src, first);
-					destRow += first;
-					memcpy(destRow.Get(), src + first, destWidth - first);
-				}
-				else
-				{
-					memcpy(destRow.Get(), src, destWidth);
-				}
+				VESAMemcpyToFast(destRow, src, (uint16_t)destWidth);
 			}
+
 			return;
 		}
 
@@ -375,6 +504,7 @@ void DrawSurface_8BPP_VESA::BlitImage(DrawContext& context, Image* image, int x,
 		{
 			MemBlockHandle* imageLines = image->lines.GetDebug<MemBlockHandle*>(__FILE__, __LINE__);
 			MemBlockHandle imageLine = imageLines[srcY + j];
+
 			if (!imageLine.IsAllocated())
 			{
 				return;
@@ -383,25 +513,23 @@ void DrawSurface_8BPP_VESA::BlitImage(DrawContext& context, Image* image, int x,
 			uint8_t* src = imageLine.GetDebug<uint8_t*>(__FILE__, __LINE__) + srcX;
 			VESAPtr destRow = VESAlines[y + j] + x;
 
-			for (int i = 0; i < destWidth; i++)
-			{
-				uint8_t pixel = *src++;
-
-				if (pixel != TRANSPARENT_COLOUR_VALUE)
-				{
-					destRow.Set(pixel);
-				}
-				++destRow;
-			}
+			VESAMemcpyTransparent8Fast(destRow, src, (uint16_t)destWidth);
 		}
+
+		return;
 	}
 	else if (image->bpp == 1)
 	{
-		// Blit the image data line by line
 		for (int j = 0; j < destHeight; j++)
 		{
 			MemBlockHandle* imageLines = image->lines.GetDebug<MemBlockHandle*>(__FILE__, __LINE__);
 			MemBlockHandle imageLine = imageLines[srcY + j];
+
+			if (!imageLine.IsAllocated())
+			{
+				return;
+			}
+
 			uint8_t* src = imageLine.GetDebug<uint8_t*>(__FILE__, __LINE__) + (srcX >> 3);
 			uint8_t srcMask = 0x80 >> (srcX & 7);
 			VESAPtr destRow = VESAlines[y + j] + x;
@@ -409,29 +537,48 @@ void DrawSurface_8BPP_VESA::BlitImage(DrawContext& context, Image* image, int x,
 			uint8_t white = 0xf;
 			uint8_t buffer = *src++;
 
-			for (int i = 0; i < destWidth; i++)
+			if (destRow.offset <= 65536UL - destWidth)
 			{
-				if (buffer & srcMask)
+				uint8_t* dest = destRow.Get();
+
+				for (int i = 0; i < destWidth; i++)
 				{
-					destRow.Set(white);
-					++destRow;
+					*dest++ = (buffer & srcMask) ? white : black;
+
+					srcMask >>= 1;
+					if (!srcMask)
+					{
+						srcMask = 0x80;
+						buffer = *src++;
+					}
 				}
-				else
+			}
+			else
+			{
+				for (int i = 0; i < destWidth; i++)
 				{
-					destRow.Set(black);
+					if (buffer & srcMask)
+					{
+						destRow.Set(white);
+					}
+					else
+					{
+						destRow.Set(black);
+					}
+
 					++destRow;
-				}
-				srcMask >>= 1;
-				if (!srcMask)
-				{
-					srcMask = 0x80;
-					buffer = *src++;
+
+					srcMask >>= 1;
+					if (!srcMask)
+					{
+						srcMask = 0x80;
+						buffer = *src++;
+					}
 				}
 			}
 		}
 	}
 }
-
 
 void DrawSurface_8BPP_VESA::InvertRect(DrawContext& context, int x, int y, int width, int height)
 {
@@ -463,15 +610,7 @@ void DrawSurface_8BPP_VESA::InvertRect(DrawContext& context, int x, int y, int w
 
 	while (height)
 	{
-		VESAPtr VRAMptr = VESAlines[y] + x;
-		int count = width;
-
-		while (count--)
-		{	
-			uint8_t* ptr = VRAMptr.Get();
-			*ptr ^= 0xff;
-			++VRAMptr;
-		}
+		VESAInvertFast(VESAlines[y] + x, (uint16_t)width);
 
 		height--;
 		y++;
@@ -510,20 +649,7 @@ void DrawSurface_8BPP_VESA::DrawScrollWidgetPart(uint8_t* pixels, int x, int y)
 		return;
 	}
 
-	VESAPtr ptr = VESAlines[y] + x;
-
-	if (ptr.offset <= (65536L - 16))
-	{
-		memcpy(ptr.Get(), pixels, 16);
-	}
-	else
-	{
-		for (int n = 0; n < 16; n++)
-		{
-			ptr.Set(*pixels++);
-			++ptr;
-		}
-	}
+	VESAMemcpyToFast(VESAlines[y] + x, pixels, 16);
 }
 
 void DrawSurface_8BPP_VESA::VerticalScrollBar(DrawContext& context, int x, int y, int height, int position, int size)
@@ -600,30 +726,12 @@ void DrawSurface_8BPP_VESA::Clear()
 
 	for (int y = 0; y < height; y++)
 	{
-		VESAPtr VRAMptr = VESAlines[y];
-		uint16_t boundary = 65536UL - width;
-
-		if (VRAMptr.offset > boundary)
-		{
-			int16_t first = 65536UL - VRAMptr.offset;
-			int16_t second = width - first;
-			memset(VRAMptr.Get(), colour, first);
-			VRAMptr += first;
-			memset(VRAMptr.Get(), colour, second);
-		}
-		else
-		{
-			memset(VRAMptr.Get(), colour, width);
-		}
-
-		VRAMptr += width;
+		VESAMemsetFast(VESAlines[y], colour, (uint16_t)width);
 	}
 }
 
 void DrawSurface_8BPP_VESA::ScrollScreen(int top, int bottom, int width, int amount)
 {
-	uint16_t boundary = 65536UL - width;
-
 	if (amount > 0)
 	{
 		for (int y = top; y < bottom; y++)
@@ -631,31 +739,8 @@ void DrawSurface_8BPP_VESA::ScrollScreen(int top, int bottom, int width, int amo
 			VESAPtr src = VESAlines[y + amount];
 			VESAPtr dest = VESAlines[y];
 
-			if (src.offset > boundary)
-			{
-				// Crosses a bank
-				uint16_t diff = 65536UL - src.offset;
-				memcpy(copyBuffer, src.Get(), diff);
-				src += diff;
-				memcpy(copyBuffer + diff, src.Get(), width - diff);
-			}
-			else
-			{
-				memcpy(copyBuffer, src.Get(), width);
-			}
-
-			if (dest.offset > boundary)
-			{
-				// Crosses a bank
-				uint16_t diff = 65536UL - dest.offset;
-				memcpy(dest.Get(), copyBuffer, diff);
-				dest += diff;
-				memcpy(dest.Get(), copyBuffer + diff, width - diff);
-			}
-			else
-			{
-				memcpy(dest.Get(), copyBuffer, width);
-			}
+			VESAMemcpyFromFast(copyBuffer, src, (uint16_t)width);
+			VESAMemcpyToFast(dest, copyBuffer, (uint16_t)width);
 		}
 	}
 	else if (amount < 0)
@@ -665,31 +750,8 @@ void DrawSurface_8BPP_VESA::ScrollScreen(int top, int bottom, int width, int amo
 			VESAPtr src = VESAlines[y + amount];
 			VESAPtr dest = VESAlines[y];
 
-			if (src.offset > boundary)
-			{
-				// Crosses a bank
-				uint16_t diff = 65536UL - src.offset;
-				memcpy(copyBuffer, src.Get(), diff);
-				src += diff;
-				memcpy(copyBuffer + diff, src.Get(), width - diff);
-			}
-			else
-			{
-				memcpy(copyBuffer, src.Get(), width);
-			}
-
-			if (dest.offset > boundary)
-			{
-				// Crosses a bank
-				uint16_t diff = 65536UL - dest.offset;
-				memcpy(dest.Get(), copyBuffer, diff);
-				dest += diff;
-				memcpy(dest.Get(), copyBuffer + diff, width - diff);
-			}
-			else
-			{
-				memcpy(dest.Get(), copyBuffer, width);
-			}
+			VESAMemcpyFromFast(copyBuffer, src, (uint16_t)width);
+			VESAMemcpyToFast(dest, copyBuffer, (uint16_t)width);
 		}
 	}
 }
@@ -701,7 +763,6 @@ void DrawSurface_8BPP_VESA::DrawCursor(struct MouseCursorData* cursor, int x, in
 	x -= cursor->hotSpotX;
 	y -= cursor->hotSpotY;
 
-	// First save screen state to the cursor buffer
 	{
 		cursorBufferX = x;
 		if (cursorBufferX < 0)
@@ -722,26 +783,11 @@ void DrawSurface_8BPP_VESA::DrawCursor(struct MouseCursorData* cursor, int x, in
 			cursorBufferY = height - 16;
 		}
 
-		uint16_t boundary = 65536UL - 16;
 		uint8_t* bufferPtr = cursorBuffer;
 		for (int j = 0; j < 16; j++)
 		{
-			VESAPtr ptr = VESAlines[cursorBufferY + j] + cursorBufferX;
-
-			if (ptr.offset > boundary)
-			{
-				size_t diff = 65536UL - ptr.offset;
-				memcpy(bufferPtr, ptr.Get(), diff);
-				bufferPtr += diff;
-				ptr += diff;
-				memcpy(bufferPtr, ptr.Get(), 16 - diff);
-				bufferPtr += 16 - diff;
-			}
-			else
-			{
-				memcpy(bufferPtr, ptr.Get(), 16);
-				bufferPtr += 16;
-			}
+			VESAMemcpyFromFast(bufferPtr, VESAlines[cursorBufferY + j] + cursorBufferX, 16);
+			bufferPtr += 16;
 		}
 	}
 
@@ -759,6 +805,7 @@ void DrawSurface_8BPP_VESA::DrawCursor(struct MouseCursorData* cursor, int x, in
 	{
 		if (y >= height)
 			break;
+
 		if (y >= 0)
 		{
 			VESAPtr ptr = VESAlines[y] + x;
@@ -769,37 +816,60 @@ void DrawSurface_8BPP_VESA::DrawCursor(struct MouseCursorData* cursor, int x, in
 			int outX = x;
 			int skipX = shiftX;
 
-			for (int i = 0; i < 16; i++)
+			if (ptr.offset <= 65536UL - 16)
 			{
-				if (outX >= width)
-					break;
+				uint8_t* out = ptr.Get();
 
-				if (skipX)
+				for (int i = 0; i < 16; i++)
 				{
-					skipX--;
-				}
-				else
-				{
-					if (outX >= 0)
+					if (outX >= width)
+						break;
+
+					if (skipX)
+					{
+						skipX--;
+					}
+					else
 					{
 						if (!(cursorMask & mask))
 						{
-							if ((cursorColour & mask))
-							{
-								ptr.Set(0xf);
-							}
-							else
-							{
-								ptr.Set(0x0);
-							}
+							*out = (cursorColour & mask) ? 0xf : 0x0;
 						}
+
+						outX++;
+						out++;
 					}
 
-					outX++;
-					ptr++;
+					mask >>= 1;
 				}
+			}
+			else
+			{
+				for (int i = 0; i < 16; i++)
+				{
+					if (outX >= width)
+						break;
 
-				mask >>= 1;
+					if (skipX)
+					{
+						skipX--;
+					}
+					else
+					{
+						if (outX >= 0)
+						{
+							if (!(cursorMask & mask))
+							{
+								ptr.Set((cursorColour & mask) ? 0xf : 0x0);
+							}
+						}
+
+						outX++;
+						ptr++;
+					}
+
+					mask >>= 1;
+				}
 			}
 		}
 
@@ -812,30 +882,14 @@ void DrawSurface_8BPP_VESA::HideCursor()
 {
 	if (cursorBufferX < 0)
 	{
-		// Already hidden
 		return;
 	}
 
-	uint16_t boundary = 65536UL - 16;
 	uint8_t* bufferPtr = cursorBuffer;
 	for (int j = 0; j < 16; j++)
 	{
-		VESAPtr ptr = VESAlines[cursorBufferY + j] + cursorBufferX;
-
-		if (ptr.offset > boundary)
-		{
-			size_t diff = 65536UL - ptr.offset;
-			memcpy(ptr.Get(), bufferPtr, diff);
-			bufferPtr += diff;
-			ptr += diff;
-			memcpy(ptr.Get(), bufferPtr, 16 - diff);
-			bufferPtr += 16 - diff;
-		}
-		else
-		{
-			memcpy(ptr.Get(), bufferPtr, 16);
-			bufferPtr += 16;
-		}
+		VESAMemcpyToFast(VESAlines[cursorBufferY + j] + cursorBufferX, bufferPtr, 16);
+		bufferPtr += 16;
 	}
 
 	cursorBufferX = -1;
