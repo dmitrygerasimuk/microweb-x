@@ -120,6 +120,7 @@ public:
 	void ShowErrorPage(const char* message);
 	bool IsBulkTransferActive() const { return bulkTransferActive; }
 	void GetNetworkStatusBarInfo(long& bytesReceived, bool& sending, bool& receiving);
+	void DebugPumpNetwork();
 
 	static App& Get() { return *app; }
 	static void LogNetworkStats(const char* fmt, ...);

@@ -256,6 +256,16 @@ static void PumpNetwork()
 	}
 }
 
+void App::DebugPumpNetwork()
+{
+	PumpNetwork();
+	if (config.networkStats)
+	{
+		NetworkStatsLog("manual-pump ticks=%ld pageBusy=%d contentBusy=%d",
+			(long)clock(), pageLoadTask.IsBusy(), pageContentLoadTask.IsBusy());
+	}
+}
+
 App::App() 
 	: page(*this), pageRenderer(*this), parser(page), ui(*this)
 {
