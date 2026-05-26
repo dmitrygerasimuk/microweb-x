@@ -856,3 +856,64 @@ build.bat
 Result:
 - Open Watcom DOS build completed.
 - Rebuilt `Jpeg.obj`, `Tjpgd.obj`, and linked `MicroWeb.exe`.
+
+## Image loading follow-up: same-host priority, JPEG edge cases, manual pump
+
+Follow-up testing in DOSBox and on real hardware found two separate classes of missing images:
+- some off-host images could be skipped after same-host image priority once page layout had already finished;
+- some downloaded JPEG files were complete on the wire but failed in the decoder.
+
+### Image scan after same-host priority
+
+When layout is finished, the fallback image scan now restarts from the document root instead of continuing only after the last loaded node.
+This keeps the same-host priority behavior but prevents earlier off-host images from starving permanently.
+
+This fixed the oldavista case where external badge images were skipped after same-host images had already been loaded.
+
+### JPEG parser compatibility
+
+`tjpgd` now accepts valid zero-payload JPEG segments such as an empty `COM` marker with length `2`.
+The parser still keeps explicit minimum-length checks for segments that need payload:
+- `SOF0`
+- `DRI`
+- `SOS`
+
+This fixed baseline `SOF0` JPEGs seen in the `computercloset.org` logs, including:
+- `TI_99-4A.jpg`
+- `Apple_II.jpg`
+
+Progressive JPEGs (`SOF2`) are still unsupported by the current tiny JPEG decoder and continue to fail as unsupported format. The logs identify these separately from network failures.
+
+### JPEG/netstats diagnostics
+
+JPEG decode failures now emit a `-netstats` line:
+
+```text
+jpeg-decode result=error code=... bytes=... prepared=... eoi=...
+```
+
+This avoids confusing fully downloaded but undecodable images with transport problems.
+
+### Manual network pump debug key
+
+Added a temporary debug hook on `F7`.
+Pressing `F7` calls the normal `PumpNetwork()` helper once.
+
+When `-netstats` is enabled it also logs:
+
+```text
+manual-pump ticks=... pageBusy=... contentBusy=...
+```
+
+This is intended for checking whether manual network updates affect stalls or delayed progress on real hardware.
+
+Build check:
+
+```bat
+cd project\DOS
+rebuild.bat
+```
+
+Result:
+- Open Watcom DOS build completed.
+- Rebuilt and linked `MicroWeb.exe`.
