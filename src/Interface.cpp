@@ -28,11 +28,11 @@
 #include "Draw/Surface.h"
 #include "DataPack.h"
 #include "Event.h"
+#include "Image/Decoder.h"
 #include "Memory/Memory.h"
 #include "Memory/MemoryLog.h"
 
-#define CONTEXT_MENU_ACTION_COUNT 4
-#define CONTEXT_MENU_ROW_COUNT 7
+#define CONTEXT_MENU_MAX_ROW_COUNT 6
 
 AppInterface::AppInterface(App& inApp) : app(inApp)
 {
@@ -478,6 +478,26 @@ const char* AppInterface::GetContextName(Node* node, bool pageArea)
 	return "page";
 }
 
+static int BuildContextMenuRows(const char* rows[CONTEXT_MENU_MAX_ROW_COUNT])
+{
+	int count = 0;
+	rows[count++] = "Go Back";
+	rows[count++] = "Go Forward";
+	rows[count++] = "Download";
+	rows[count++] = App::config.loadImages ? "Images: ON" : "Images: OFF";
+	if (App::config.loadImages)
+	{
+		rows[count++] = App::config.loadJpeg ? "JPEG: ON" : "JPEG: OFF";
+		rows[count++] = App::config.fastJpegPalette ? "JPEG best: OFF" : "JPEG best: ON";
+	}
+	return count;
+}
+
+static int GetContextMenuActionCount()
+{
+	return App::config.loadImages ? CONTEXT_MENU_MAX_ROW_COUNT : 4;
+}
+
 void AppInterface::OpenContextMenu(int mouseX, int mouseY, Node* node, bool pageArea)
 {
 	if (contextMenuActive)
@@ -496,19 +516,11 @@ void AppInterface::OpenContextMenu(int mouseX, int mouseY, Node* node, bool page
 	contextMenuText[CONTEXT_MENU_TEXT_LENGTH - 1] = '\0';
 
 	Font* font = Assets.GetFont(1, FontStyle::Regular);
-	const char* rows[CONTEXT_MENU_ROW_COUNT] =
-	{
-		"Go Back",
-		"Go Forward",
-		"Download",
-		"Show HTML",
-		"***",
-		"Context:",
-		contextMenuText
-	};
+	const char* rows[CONTEXT_MENU_MAX_ROW_COUNT];
+	int rowCount = BuildContextMenuRows(rows);
 
 	int menuWidth = 0;
-	for (int n = 0; n < CONTEXT_MENU_ROW_COUNT; n++)
+	for (int n = 0; n < rowCount; n++)
 	{
 		int rowWidth = font->CalculateWidth(rows[n], FontStyle::Regular);
 		if (rowWidth > menuWidth)
@@ -523,7 +535,7 @@ void AppInterface::OpenContextMenu(int mouseX, int mouseY, Node* node, bool page
 	}
 
 	contextMenuRect.width = menuWidth;
-	contextMenuRect.height = font->glyphHeight * CONTEXT_MENU_ROW_COUNT + 2;
+	contextMenuRect.height = font->glyphHeight * rowCount + 2;
 	contextMenuRect.x = mouseX;
 	contextMenuRect.y = mouseY;
 	if (contextMenuRect.x + contextMenuRect.width > Platform::video->screenWidth)
@@ -702,16 +714,8 @@ void AppInterface::DrawContextMenu()
 	}
 
 	Font* font = Assets.GetFont(1, FontStyle::Regular);
-	const char* rows[CONTEXT_MENU_ROW_COUNT] =
-	{
-		"Go Back",
-		"Go Forward",
-		"Download",
-		"Show HTML",
-		"***",
-		"Context:",
-		contextMenuText
-	};
+	const char* rows[CONTEXT_MENU_MAX_ROW_COUNT];
+	int rowCount = BuildContextMenuRows(rows);
 
 	DrawContext context(Platform::video->drawSurface, 0, 0, Platform::video->screenWidth, Platform::video->screenHeight);
 	uint8_t clearColour = Platform::video->colourScheme.pageColour;
@@ -725,9 +729,9 @@ void AppInterface::DrawContextMenu()
 	context.surface->VLine(context, contextMenuRect.x + contextMenuRect.width - 1, contextMenuRect.y + 1, contextMenuRect.height - 2, textColour);
 
 	int rowY = contextMenuRect.y + 1;
-	for (int n = 0; n < CONTEXT_MENU_ROW_COUNT; n++)
+	for (int n = 0; n < rowCount; n++)
 	{
-		if (n < CONTEXT_MENU_ACTION_COUNT && n == contextMenuSelected)
+		if (n == contextMenuSelected)
 		{
 			context.surface->FillRect(context, contextMenuRect.x + 1, rowY, contextMenuRect.width - 2, font->glyphHeight, textColour);
 			context.surface->DrawString(context, font, rows[n], contextMenuRect.x + 3, rowY, clearColour);
@@ -743,22 +747,14 @@ void AppInterface::DrawContextMenu()
 
 void AppInterface::DrawContextMenuRow(int row)
 {
-	if (!contextMenuActive || row < 0 || row >= CONTEXT_MENU_ROW_COUNT)
+	const char* rows[CONTEXT_MENU_MAX_ROW_COUNT];
+	int rowCount = BuildContextMenuRows(rows);
+	if (!contextMenuActive || row < 0 || row >= rowCount)
 	{
 		return;
 	}
 
 	Font* font = Assets.GetFont(1, FontStyle::Regular);
-	const char* rows[CONTEXT_MENU_ROW_COUNT] =
-	{
-		"Go Back",
-		"Go Forward",
-		"Download",
-		"Show HTML",
-		"***",
-		"Context:",
-		contextMenuText
-	};
 
 	DrawContext context(Platform::video->drawSurface,
 		contextMenuRect.x + 1,
@@ -770,7 +766,7 @@ void AppInterface::DrawContextMenuRow(int row)
 	int rowY = contextMenuRect.y + 1 + row * font->glyphHeight;
 
 	Platform::input->HideMouse();
-	if (row < CONTEXT_MENU_ACTION_COUNT && row == contextMenuSelected)
+	if (row == contextMenuSelected)
 	{
 		context.surface->FillRect(context, contextMenuRect.x + 1, rowY, contextMenuRect.width - 2, font->glyphHeight, textColour);
 		context.surface->DrawString(context, font, rows[row], contextMenuRect.x + 3, rowY, clearColour);
@@ -798,7 +794,7 @@ int AppInterface::PickContextMenuAction(int mouseX, int mouseY)
 
 	Font* font = Assets.GetFont(1, FontStyle::Regular);
 	int row = (mouseY - contextMenuRect.y - 1) / font->glyphHeight;
-	if (row >= 0 && row < CONTEXT_MENU_ACTION_COUNT)
+	if (row >= 0 && row < GetContextMenuActionCount())
 	{
 		return row;
 	}
@@ -819,7 +815,7 @@ bool AppInterface::HandleContextMenuKey(InputButtonCode keyPress)
 			contextMenuSelected--;
 			if (contextMenuSelected < 0)
 			{
-				contextMenuSelected = CONTEXT_MENU_ACTION_COUNT - 1;
+				contextMenuSelected = GetContextMenuActionCount() - 1;
 			}
 			DrawContextMenuRow(oldSelected);
 			DrawContextMenuRow(contextMenuSelected);
@@ -831,7 +827,7 @@ bool AppInterface::HandleContextMenuKey(InputButtonCode keyPress)
 		{
 			int oldSelected = contextMenuSelected;
 			contextMenuSelected++;
-			if (contextMenuSelected >= CONTEXT_MENU_ACTION_COUNT)
+			if (contextMenuSelected >= GetContextMenuActionCount())
 			{
 				contextMenuSelected = 0;
 			}
@@ -935,7 +931,35 @@ void AppInterface::ExecuteContextMenuAction(int action)
 		}
 		break;
 	case 3:
-		SetStatusMessage("Show HTML selected", StatusBarNode::GeneralStatus);
+		App::config.loadImages = !App::config.loadImages;
+		if (App::config.loadImages)
+		{
+			ImageDecoder::Allocate();
+			SetStatusMessage("Images: ON", StatusBarNode::GeneralStatus);
+			app.LoadImageNodeContent(app.page.GetRootNode());
+		}
+		else
+		{
+			SetStatusMessage("Images: OFF", StatusBarNode::GeneralStatus);
+		}
+		break;
+	case 4:
+		if (App::config.loadImages)
+		{
+			App::config.loadJpeg = !App::config.loadJpeg;
+			SetStatusMessage(App::config.loadJpeg ? "JPEG: ON" : "JPEG: OFF", StatusBarNode::GeneralStatus);
+			if (App::config.loadJpeg)
+			{
+				app.LoadImageNodeContent(app.page.GetRootNode());
+			}
+		}
+		break;
+	case 5:
+		if (App::config.loadImages)
+		{
+			App::config.fastJpegPalette = !App::config.fastJpegPalette;
+			SetStatusMessage(App::config.fastJpegPalette ? "JPEG best: OFF" : "JPEG best: ON", StatusBarNode::GeneralStatus);
+		}
 		break;
 	default:
 		break;
