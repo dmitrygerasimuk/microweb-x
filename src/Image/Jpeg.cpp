@@ -949,6 +949,12 @@ void JpegDecoder::SetError(JRESULT result)
 	MemoryDebugLog("JPEG error result=%d bytes=%lu prepared=%d eoi=%d fast=%u work=%u",
 		(int)result, (unsigned long)inputSize, (int)prepared, (int)sawEOI,
 		(unsigned)JD_FASTDECODE, (unsigned)WorkAreaSize);
+	if (App::config.networkStats)
+	{
+		App::LogNetworkStats("jpeg-decode result=error code=%d bytes=%lu prepared=%d eoi=%d fast=%u tblclip=%u work=%u",
+			(int)result, (unsigned long)inputSize, (int)prepared, (int)sawEOI,
+			(unsigned)JD_FASTDECODE, (unsigned)JD_TBLCLIP, (unsigned)WorkAreaSize);
+	}
 	JPEG_DEBUG("JPEG error %d\n", (int)result);
 	state = ImageDecoder::Error;
 }

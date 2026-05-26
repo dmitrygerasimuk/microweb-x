@@ -1054,7 +1054,7 @@ JRESULT jd_prepare (
 		if (jd->infunc(jd, seg, 4) != 4) return JDR_INP;
 		marker = LDB_WORD(seg);		/* Marker */
 		len = LDB_WORD(seg + 2);	/* Length field */
-		if (len <= 2 || (marker >> 8) != 0xFF) return JDR_FMT1;
+		if (len < 2 || (marker >> 8) != 0xFF) return JDR_FMT1;
 		len -= 2;			/* Segent content size */
 		ofs += 4 + len;		/* Number of bytes loaded */
 
@@ -1062,11 +1062,13 @@ JRESULT jd_prepare (
 		case 0xC0:	/* SOF0 (baseline JPEG) */
 			if (len > JD_SZBUF) return JDR_MEM2;
 			if (jd->infunc(jd, seg, len) != len) return JDR_INP;	/* Load segment data */
+			if (len < 6) return JDR_FMT1;
 
 			jd->width = LDB_WORD(&seg[3]);		/* Image width in unit of pixel */
 			jd->height = LDB_WORD(&seg[1]);		/* Image height in unit of pixel */
 			jd->ncomp = seg[5];					/* Number of color components */
 			if (jd->ncomp != 3 && jd->ncomp != 1) return JDR_FMT3;	/* Err: Supports only Grayscale and Y/Cb/Cr */
+			if (len < 6 + 3 * jd->ncomp) return JDR_FMT1;
 
 			/* Check each image component */
 			for (i = 0; i < jd->ncomp; i++) {
@@ -1087,6 +1089,7 @@ JRESULT jd_prepare (
 		case 0xDD:	/* DRI - Define Restart Interval */
 			if (len > JD_SZBUF) return JDR_MEM2;
 			if (jd->infunc(jd, seg, len) != len) return JDR_INP;	/* Load segment data */
+			if (len < 2) return JDR_FMT1;
 
 			jd->nrst = LDB_WORD(seg);	/* Get restart interval (MCUs) */
 			break;
@@ -1112,6 +1115,7 @@ JRESULT jd_prepare (
 			if (jd->infunc(jd, seg, len) != len) return JDR_INP;	/* Load segment data */
 
 			if (!jd->width || !jd->height) return JDR_FMT1;	/* Err: Invalid image size */
+			if (len < 1 + 2 * jd->ncomp + 3) return JDR_FMT1;
 			if (seg[0] != jd->ncomp) return JDR_FMT3;		/* Err: Wrong color components */
 
 			/* Check if all tables corresponding to each components have been loaded */
