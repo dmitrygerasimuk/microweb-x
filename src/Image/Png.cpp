@@ -1661,12 +1661,28 @@ uint8_t PngDecoder::GetPackedSample(uint8_t* sourceRow, uint16_t x, uint8_t dept
 
 uint8_t PngDecoder::ScaleSample(uint8_t sample, uint8_t depth)
 {
-	if (depth == 8)
+	static const uint8_t scale2[4] = { 0, 85, 170, 255 };
+
+	switch (depth)
 	{
+	case 8:
 		return sample;
+
+	case 4:
+		return (uint8_t)((sample << 4) | sample);
+
+	case 2:
+		return scale2[sample & 3];
+
+	case 1:
+		return sample ? 255 : 0;
+
+	default:
+		return 0;
 	}
-	return (uint8_t)(((uint16_t)sample * 255) / ((1 << depth) - 1));
 }
+
+
 
 uint8_t PngDecoder::MapColour(uint8_t red, uint8_t green, uint8_t blue, int dither)
 {
