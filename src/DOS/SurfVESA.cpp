@@ -21,7 +21,59 @@ static inline uint16_t VESAContiguousBytes(VESAPtr p, uint16_t count)
 	return (uint16_t)left;
 }
 
-static void VESAMemsetFast(VESAPtr p, uint8_t value, uint16_t count)
+ 
+
+static void VESACopyToWindowWords(void* dest, const void* src, uint16_t count);
+
+#pragma aux VESACopyToWindowWords = \
+	 "push ds"           \
+	"mov ds, dx"        \
+	"test di, 1"        \
+	"jz short copy_words" \
+	"test cx, cx"       \
+	"jz short copy_done" \
+	"movsb"             \
+	"dec cx"            \
+	"jz short copy_done" \
+ "copy_words:"           \
+    "mov bx, cx"        \
+	"shr cx, 1"         \
+	"rep movsw"         \
+	"test bl, 1"        \
+	"jz short copy_done" \
+	"movsb"             \
+"copy_done:"            \
+"pop ds"            \
+	parm [es di] [dx si] [cx] \
+	modify [ax bx cx si di];
+
+
+
+static void VESASetWindowWords(void* dest, uint8_t value, uint16_t count);
+
+#pragma aux VESASetWindowWords = \
+	"mov ah, al"        \
+	"test di, 1"        \
+	"jz short set_words" \
+	"test cx, cx"       \
+	"jz short set_done" \
+	"stosb"             \
+	"dec cx"            \
+	"jz short set_done" \
+"set_words:"            \
+	"mov bx, cx"        \
+	"shr cx, 1"         \
+	"rep stosw"         \
+	"test bl, 1"        \
+	"jz short set_done" \
+	"stosb"             \
+"set_done:"             \
+	parm [es di] [al] [cx] \
+	modify [ax bx cx di];
+
+
+
+	static void VESAMemsetFast(VESAPtr p, uint8_t value, uint16_t count)
 {
 	while (count)
 	{
@@ -35,11 +87,13 @@ static void VESAMemsetFast(VESAPtr p, uint8_t value, uint16_t count)
 			continue;
 		}
 
-		memset(p.Get(), value, n);
+		VESASetWindowWords(p.Get(), value, n);
+
 		p += n;
 		count -= n;
 	}
 }
+
 
 static void VESAMemcpyToFast(VESAPtr dest, const uint8_t* src, uint16_t count)
 {
@@ -56,7 +110,7 @@ static void VESAMemcpyToFast(VESAPtr dest, const uint8_t* src, uint16_t count)
 			continue;
 		}
 
-		memcpy(dest.Get(), src, n);
+		VESACopyToWindowWords(dest.Get(), src, n);
 
 		dest += n;
 		src += n;
@@ -732,6 +786,7 @@ void DrawSurface_8BPP_VESA::Clear()
 
 void DrawSurface_8BPP_VESA::ScrollScreen(int top, int bottom, int width, int amount)
 {
+		
 	if (amount > 0)
 	{
 		for (int y = top; y < bottom; y++)
