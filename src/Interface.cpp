@@ -34,6 +34,12 @@
 
 #define CONTEXT_MENU_MAX_ROW_COUNT 6
 
+#define MOUSE_BUTTON_LEFT   1
+#define MOUSE_BUTTON_RIGHT  2
+#define MOUSE_BUTTON_MIDDLE 4
+#define MOUSE_BUTTON_CHORD  (MOUSE_BUTTON_LEFT | MOUSE_BUTTON_RIGHT)
+
+
 AppInterface::AppInterface(App& inApp) : app(inApp)
 {
 	oldMouseX = -1;
@@ -118,6 +124,15 @@ void AppInterface::Update()
 	Platform::input->GetMouseStatus(buttons, mouseX, mouseY);
 	bool allowContextMenu = !app.IsBulkTransferActive();
 
+	if (HandleMiddleScroll(mouseX, mouseY, buttons))
+
+	{
+		oldMouseX = mouseX;
+		oldMouseY = mouseY;
+		oldButtons = buttons;
+		return;
+	}
+	
 	if (contextMenuActive)
 	{
 		UpdateContextMenu(mouseX, mouseY, buttons);
@@ -127,14 +142,7 @@ void AppInterface::Update()
 		return;
 	}
 	
-	if (HandleMiddleScroll(mouseX, mouseY, buttons))
-
-	{
-		oldMouseX = mouseX;
-		oldMouseY = mouseY;
-		oldButtons = buttons;
-		return;
-	}
+	
 
 	Node* oldHoverNode = hoverNode;
 
@@ -1035,17 +1043,16 @@ void AppInterface::TransformScreenToPage(int& x, int& y)
 
 bool AppInterface::HandleMiddleScroll(int mouseX, int mouseY, int buttons)
 {
-	if (!(buttons & 4))
+	bool middleLikePressed =
+		(buttons & MOUSE_BUTTON_MIDDLE)
+		|| ((buttons & MOUSE_BUTTON_CHORD) == MOUSE_BUTTON_CHORD);
+
+	if (!middleLikePressed)
 	{
 		middleScrollActive = false;
 		return false;
 	}
 
-	/*
-		Do not start page middle-scroll from interface controls.
-		This avoids weird behavior when pressing the middle button
-		over address bar, buttons, scrollbar, etc.
-	*/
 	if (!middleScrollActive)
 	{
 		if (mouseX < windowRect.x || mouseY < windowRect.y
@@ -1063,14 +1070,7 @@ bool AppInterface::HandleMiddleScroll(int mouseX, int mouseY, int buttons)
 	if (mouseY != middleScrollLastY)
 	{
 		int dy = mouseY - middleScrollLastY;
-
-		/*
-			Drag-scroll direction:
-			mouse down -> page scrolls down.
-			If it feels inverted on real hardware, change to ScrollRelative(-dy).
-		*/
 		ScrollRelative(dy);
-
 		middleScrollLastY = mouseY;
 	}
 
