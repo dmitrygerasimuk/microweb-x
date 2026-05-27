@@ -4,17 +4,31 @@
 #include "Image.h"
 #include "../Colour.h"
 #include "../Memory/Memory.h"
+#include "../Memory/MemoryLog.h"
 #include "../Platform.h"
+#include "../App.h"
+#include <time.h>
 
 extern "C"
 {
+	
 #include "../../lib/inflate/inflate.h"
+
 }
 
 static uint8_t pngSignature[PNG_SIGNATURE_LENGTH] =
 {
 	137, 80, 78, 71, 13, 10, 26, 10
 };
+
+static long PngTicksToMs(clock_t ticks)
+{
+#if CLOCKS_PER_SEC == 1000
+	return (long)ticks;
+#else
+	return ((long)ticks * 1000L) / CLOCKS_PER_SEC;
+#endif
+}
 
 static uint8_t PngPaethPredictor(uint8_t a, uint8_t b, uint8_t c)
 {
@@ -97,6 +111,51 @@ PngDecoder::PngDecoder()
 
 void PngDecoder::SetError()
 {
+	MemoryDebugLog("PNG error state=%u chunk=%u chunkRemaining=%lu chunkPosition=%lu crcRemaining=%u header=%d seenIDAT=%d decoded=%d src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u colour=%u depth=%u interlace=%u palette=%u alpha=%u trns=%d",
+		(unsigned)internalState,
+		(unsigned)chunkKind,
+		(unsigned long)chunkRemaining,
+		(unsigned long)chunkPosition,
+		(unsigned)crcRemaining,
+		(int)headerParsed,
+		(int)seenIDAT,
+		(int)decoded,
+		(unsigned)sourceWidth,
+		(unsigned)sourceHeight,
+		(unsigned)outputImage->width,
+		(unsigned)outputImage->height,
+		(unsigned long)compressedSize,
+		(unsigned long)inflatedSize,
+		(unsigned)linesDecoded,
+		(unsigned)colourType,
+		(unsigned)bitDepth,
+		(unsigned)imageHeader.interlaceMode,
+		(unsigned)paletteEntries,
+		(unsigned)alphaEntries,
+		(int)hasTransparentColour);
+
+	if (App::config.networkStats)
+	{
+		App::LogNetworkStats("png-decode result=error reason=parse state=%u chunk=%u src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u colour=%u depth=%u interlace=%u header=%d seenIDAT=%d palette=%u alpha=%u trns=%d",
+			(unsigned)internalState,
+			(unsigned)chunkKind,
+			(unsigned)sourceWidth,
+			(unsigned)sourceHeight,
+			(unsigned)outputImage->width,
+			(unsigned)outputImage->height,
+			(unsigned long)compressedSize,
+			(unsigned long)inflatedSize,
+			(unsigned)linesDecoded,
+			(unsigned)colourType,
+			(unsigned)bitDepth,
+			(unsigned)imageHeader.interlaceMode,
+			(int)headerParsed,
+			(int)seenIDAT,
+			(unsigned)paletteEntries,
+			(unsigned)alphaEntries,
+			(int)hasTransparentColour);
+	}
+
 	Cleanup();
 	state = ImageDecoder::Error;
 }
@@ -179,6 +238,12 @@ void PngDecoder::Process(uint8_t* data, size_t dataLength)
 				}
 
 				if (!headerParsed && chunkKind != ChunkIHDR)
+				{
+					SetError();
+					return;
+				}
+
+				if ((chunkKind == ChunkPLTE || chunkKind == ChunkTRNS) && seenIDAT)
 				{
 					SetError();
 					return;
@@ -307,7 +372,13 @@ bool PngDecoder::BeginImage()
 	{
 		return false;
 	}
-	if (imageHeader.compressionMethod != 0 || imageHeader.filterMethod != 0 || imageHeader.interlaceMode != 0)
+
+	if (imageHeader.compressionMethod != 0 || imageHeader.filterMethod != 0)
+	{
+		return false;
+	}
+
+	if (imageHeader.interlaceMode != 0)
 	{
 		return false;
 	}
@@ -318,21 +389,23 @@ bool PngDecoder::BeginImage()
 	switch (colourType)
 	{
 	case 0:
-		if (bitDepth != 1 && bitDepth != 2 && bitDepth != 4 && bitDepth != 8)
+		if (bitDepth != 1 && bitDepth != 2 && bitDepth != 4 && bitDepth != 8 && bitDepth != 16)
 		{
 			return false;
 		}
 		channels = 1;
 		bitsPerPixel = bitDepth;
 		break;
+
 	case 2:
-		if (bitDepth != 8)
+		if (bitDepth != 8 && bitDepth != 16)
 		{
 			return false;
 		}
 		channels = 3;
-		bitsPerPixel = 24;
+		bitsPerPixel = (uint32_t)channels * (uint32_t)bitDepth;
 		break;
+
 	case 3:
 		if (bitDepth != 1 && bitDepth != 2 && bitDepth != 4 && bitDepth != 8)
 		{
@@ -341,22 +414,25 @@ bool PngDecoder::BeginImage()
 		channels = 1;
 		bitsPerPixel = bitDepth;
 		break;
+
 	case 4:
-		if (bitDepth != 8)
+		if (bitDepth != 8 && bitDepth != 16)
 		{
 			return false;
 		}
 		channels = 2;
-		bitsPerPixel = 16;
+		bitsPerPixel = (uint32_t)channels * (uint32_t)bitDepth;
 		break;
+
 	case 6:
-		if (bitDepth != 8)
+		if (bitDepth != 8 && bitDepth != 16)
 		{
 			return false;
 		}
 		channels = 4;
-		bitsPerPixel = 32;
+		bitsPerPixel = (uint32_t)channels * (uint32_t)bitDepth;
 		break;
+
 	default:
 		return false;
 	}
@@ -366,8 +442,10 @@ bool PngDecoder::BeginImage()
 	{
 		return false;
 	}
+
 	rawSize = (rawRowBytes + 1) * height;
-	if (rawRowBytes == 0 || rawRowBytes > 65534UL || rawSize == 0 || rawSize > PNG_MAX_INFLATED_SIZE)
+
+	if (rawRowBytes == 0 || rawRowBytes > 65534UL || rawSize == 0 || rawSize > PNG_MAX_INFLATED_SIZE || rawSize > 65535UL)
 	{
 		return false;
 	}
@@ -376,6 +454,7 @@ bool PngDecoder::BeginImage()
 	sourceHeight = (uint16_t)height;
 	rowBytes = (uint16_t)rawRowBytes;
 	inflatedSize = rawSize;
+
 	filterBytesPerPixel = (uint8_t)((bitsPerPixel + 7) >> 3);
 	if (filterBytesPerPixel == 0)
 	{
@@ -429,6 +508,7 @@ bool PngDecoder::AllocateOutputImage()
 	}
 
 	outputImage->lines.Commit();
+
 	for (int y = 0; y < outputImage->height; y++)
 	{
 		lines = outputImage->lines.GetDebug<MemBlockHandle*>(__FILE__, __LINE__);
@@ -450,8 +530,10 @@ bool PngDecoder::ProcessChunkData(uint8_t** data, size_t& dataLength)
 	{
 	case ChunkPLTE:
 		return ProcessPalette(data, dataLength);
+
 	case ChunkTRNS:
 		return ProcessTransparency(data, dataLength);
+
 	case ChunkIDAT:
 		{
 			size_t bytes = PngChunkTakeSize(dataLength, chunkRemaining);
@@ -465,6 +547,7 @@ bool PngDecoder::ProcessChunkData(uint8_t** data, size_t& dataLength)
 			chunkPosition += bytes;
 		}
 		return true;
+
 	default:
 		return false;
 	}
@@ -536,6 +619,7 @@ bool PngDecoder::ProcessTransparency(uint8_t** data, size_t& dataLength)
 			{
 				transparentBlue = (uint16_t)((transparentBlue << 8) | value);
 			}
+
 			if (chunkPosition == 5)
 			{
 				hasTransparentColour = true;
@@ -559,7 +643,8 @@ bool PngDecoder::AppendIDAT(uint8_t* data, size_t length)
 	}
 
 	desiredSize = (uint32_t)compressedSize + (uint32_t)length;
-	if (desiredSize > PNG_MAX_COMPRESSED_SIZE || !EnsureCompressedCapacity(desiredSize))
+
+	if (desiredSize > 65535UL || desiredSize > PNG_MAX_COMPRESSED_SIZE || !EnsureCompressedCapacity(desiredSize))
 	{
 		return false;
 	}
@@ -573,6 +658,11 @@ bool PngDecoder::EnsureCompressedCapacity(uint32_t desiredSize)
 {
 	uint32_t newCapacity;
 	uint8_t* newData;
+
+	if (desiredSize > 65535UL)
+	{
+		return false;
+	}
 
 	if (desiredSize <= compressedCapacity)
 	{
@@ -588,6 +678,16 @@ bool PngDecoder::EnsureCompressedCapacity(uint32_t desiredSize)
 			newCapacity = PNG_MAX_COMPRESSED_SIZE;
 			break;
 		}
+	}
+
+	if (newCapacity > 65535UL)
+	{
+		newCapacity = 65535UL;
+	}
+
+	if (newCapacity < desiredSize)
+	{
+		return false;
 	}
 
 	newData = (uint8_t*)realloc(compressedData, (size_t)newCapacity + PNG_COMPRESSED_PADDING);
@@ -606,19 +706,124 @@ bool PngDecoder::DecodeImage()
 	uint8_t* inflatedData;
 	int32_t inflateResult;
 	bool result;
+	clock_t startTime;
+	clock_t totalTime;
 
 	if (decoded)
 	{
 		return true;
 	}
+
+	startTime = clock();
+
 	if (!seenIDAT || compressedSize < 4 || (colourType == 3 && paletteEntries == 0))
 	{
+		totalTime = clock() - startTime;
+
+		MemoryDebugLog("PNG decode error reason=bad-data src=%ux%u out=%ux%u bytes=%lu lines=%u totalMs=%ld seenIDAT=%d colour=%u depth=%u interlace=%u palette=%u",
+			(unsigned)sourceWidth,
+			(unsigned)sourceHeight,
+			(unsigned)outputImage->width,
+			(unsigned)outputImage->height,
+			(unsigned long)compressedSize,
+			(unsigned)linesDecoded,
+			PngTicksToMs(totalTime),
+			(int)seenIDAT,
+			(unsigned)colourType,
+			(unsigned)bitDepth,
+			(unsigned)imageHeader.interlaceMode,
+			(unsigned)paletteEntries);
+
+		if (App::config.networkStats)
+		{
+			App::LogNetworkStats("png-decode result=error reason=bad-data src=%ux%u out=%ux%u bytes=%lu lines=%u totalMs=%ld seenIDAT=%d colour=%u depth=%u interlace=%u palette=%u",
+				(unsigned)sourceWidth,
+				(unsigned)sourceHeight,
+				(unsigned)outputImage->width,
+				(unsigned)outputImage->height,
+				(unsigned long)compressedSize,
+				(unsigned)linesDecoded,
+				PngTicksToMs(totalTime),
+				(int)seenIDAT,
+				(unsigned)colourType,
+				(unsigned)bitDepth,
+				(unsigned)imageHeader.interlaceMode,
+				(unsigned)paletteEntries);
+		}
+
+		return false;
+	}
+
+	if (inflatedSize == 0 || inflatedSize > 65535UL)
+	{
+		totalTime = clock() - startTime;
+
+		MemoryDebugLog("PNG decode error reason=inflated-size src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
+			(unsigned)sourceWidth,
+			(unsigned)sourceHeight,
+			(unsigned)outputImage->width,
+			(unsigned)outputImage->height,
+			(unsigned long)compressedSize,
+			(unsigned long)inflatedSize,
+			(unsigned)linesDecoded,
+			PngTicksToMs(totalTime),
+			(unsigned)colourType,
+			(unsigned)bitDepth,
+			(unsigned)imageHeader.interlaceMode);
+
+		if (App::config.networkStats)
+		{
+			App::LogNetworkStats("png-decode result=error reason=inflated-size src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
+				(unsigned)sourceWidth,
+				(unsigned)sourceHeight,
+				(unsigned)outputImage->width,
+				(unsigned)outputImage->height,
+				(unsigned long)compressedSize,
+				(unsigned long)inflatedSize,
+				(unsigned)linesDecoded,
+				PngTicksToMs(totalTime),
+				(unsigned)colourType,
+				(unsigned)bitDepth,
+				(unsigned)imageHeader.interlaceMode);
+		}
+
 		return false;
 	}
 
 	inflatedData = (uint8_t*)malloc((size_t)inflatedSize);
 	if (!inflatedData)
 	{
+		totalTime = clock() - startTime;
+
+		MemoryDebugLog("PNG decode error reason=malloc src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
+			(unsigned)sourceWidth,
+			(unsigned)sourceHeight,
+			(unsigned)outputImage->width,
+			(unsigned)outputImage->height,
+			(unsigned long)compressedSize,
+			(unsigned long)inflatedSize,
+			(unsigned)linesDecoded,
+			PngTicksToMs(totalTime),
+			(unsigned)colourType,
+			(unsigned)bitDepth,
+			(unsigned)imageHeader.interlaceMode);
+
+		if (App::config.networkStats)
+		{
+			App::LogNetworkStats("png-decode result=error reason=malloc src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
+				(unsigned)sourceWidth,
+				(unsigned)sourceHeight,
+				(unsigned)outputImage->width,
+				(unsigned)outputImage->height,
+				(unsigned long)compressedSize,
+				(unsigned long)inflatedSize,
+				(unsigned)linesDecoded,
+				PngTicksToMs(totalTime),
+				(unsigned)colourType,
+				(unsigned)bitDepth,
+				(unsigned)imageHeader.interlaceMode);
+		}
+
 		return false;
 	}
 
@@ -626,13 +831,118 @@ bool PngDecoder::DecodeImage()
 	inflateResult = inflate_zlib(compressedData, compressedSize, inflatedData, (uint16_t)inflatedSize);
 	if (inflateResult < 0 || (uint32_t)inflateResult != inflatedSize)
 	{
+		totalTime = clock() - startTime;
+
+		MemoryDebugLog("PNG decode error reason=inflate code=%ld src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
+			(long)inflateResult,
+			(unsigned)sourceWidth,
+			(unsigned)sourceHeight,
+			(unsigned)outputImage->width,
+			(unsigned)outputImage->height,
+			(unsigned long)compressedSize,
+			(unsigned long)inflatedSize,
+			(unsigned)linesDecoded,
+			PngTicksToMs(totalTime),
+			(unsigned)colourType,
+			(unsigned)bitDepth,
+			(unsigned)imageHeader.interlaceMode);
+
+		if (App::config.networkStats)
+		{
+			App::LogNetworkStats("png-decode result=error reason=inflate code=%ld src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
+				(long)inflateResult,
+				(unsigned)sourceWidth,
+				(unsigned)sourceHeight,
+				(unsigned)outputImage->width,
+				(unsigned)outputImage->height,
+				(unsigned long)compressedSize,
+				(unsigned long)inflatedSize,
+				(unsigned)linesDecoded,
+				PngTicksToMs(totalTime),
+				(unsigned)colourType,
+				(unsigned)bitDepth,
+				(unsigned)imageHeader.interlaceMode);
+		}
+
 		free(inflatedData);
 		return false;
 	}
 
 	result = UnfilterScanlines(inflatedData);
 	free(inflatedData);
+
+	totalTime = clock() - startTime;
 	decoded = result;
+
+	if (result)
+	{
+		MemoryDebugLog("PNG decode ok src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld bpp=%u colour=%u depth=%u interlace=%u alpha=%d trns=%d",
+			(unsigned)sourceWidth,
+			(unsigned)sourceHeight,
+			(unsigned)outputImage->width,
+			(unsigned)outputImage->height,
+			(unsigned long)compressedSize,
+			(unsigned long)inflatedSize,
+			(unsigned)linesDecoded,
+			PngTicksToMs(totalTime),
+			(unsigned)outputImage->bpp,
+			(unsigned)colourType,
+			(unsigned)bitDepth,
+			(unsigned)imageHeader.interlaceMode,
+			(int)outputImage->hasTransparency,
+			(int)hasTransparentColour);
+
+		if (App::config.networkStats)
+		{
+			App::LogNetworkStats("png-decode result=ok src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld bpp=%u colour=%u depth=%u interlace=%u alpha=%d trns=%d",
+				(unsigned)sourceWidth,
+				(unsigned)sourceHeight,
+				(unsigned)outputImage->width,
+				(unsigned)outputImage->height,
+				(unsigned long)compressedSize,
+				(unsigned long)inflatedSize,
+				(unsigned)linesDecoded,
+				PngTicksToMs(totalTime),
+				(unsigned)outputImage->bpp,
+				(unsigned)colourType,
+				(unsigned)bitDepth,
+				(unsigned)imageHeader.interlaceMode,
+				(int)outputImage->hasTransparency,
+				(int)hasTransparentColour);
+		}
+	}
+	else
+	{
+		MemoryDebugLog("PNG decode error reason=render src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
+			(unsigned)sourceWidth,
+			(unsigned)sourceHeight,
+			(unsigned)outputImage->width,
+			(unsigned)outputImage->height,
+			(unsigned long)compressedSize,
+			(unsigned long)inflatedSize,
+			(unsigned)linesDecoded,
+			PngTicksToMs(totalTime),
+			(unsigned)colourType,
+			(unsigned)bitDepth,
+			(unsigned)imageHeader.interlaceMode);
+
+		if (App::config.networkStats)
+		{
+			App::LogNetworkStats("png-decode result=error reason=render src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
+				(unsigned)sourceWidth,
+				(unsigned)sourceHeight,
+				(unsigned)outputImage->width,
+				(unsigned)outputImage->height,
+				(unsigned long)compressedSize,
+				(unsigned long)inflatedSize,
+				(unsigned)linesDecoded,
+				PngTicksToMs(totalTime),
+				(unsigned)colourType,
+				(unsigned)bitDepth,
+				(unsigned)imageHeader.interlaceMode);
+		}
+	}
+
 	return result;
 }
 
@@ -646,6 +956,7 @@ bool PngDecoder::UnfilterScanlines(uint8_t* inflatedData)
 	{
 		return false;
 	}
+
 	memset(prevRowBuffer, 0, rowBytes);
 
 	for (uint16_t y = 0; y < sourceHeight; y++)
@@ -658,36 +969,80 @@ bool PngDecoder::UnfilterScanlines(uint8_t* inflatedData)
 		{
 		case 0:
 			break;
+
 		case 1:
-			for (uint16_t i = 0; i < rowBytes; i++)
 			{
-				uint8_t left = i >= filterBytesPerPixel ? rowBuffer[i - filterBytesPerPixel] : 0;
-				rowBuffer[i] = (uint8_t)(rowBuffer[i] + left);
+				uint16_t bpp = filterBytesPerPixel;
+				uint16_t i;
+
+				if (bpp > rowBytes)
+				{
+					bpp = rowBytes;
+				}
+
+				for (i = bpp; i < rowBytes; i++)
+				{
+					rowBuffer[i] = (uint8_t)(rowBuffer[i] + rowBuffer[i - bpp]);
+				}
 			}
 			break;
+
 		case 2:
 			for (uint16_t i = 0; i < rowBytes; i++)
 			{
 				rowBuffer[i] = (uint8_t)(rowBuffer[i] + prevRowBuffer[i]);
 			}
 			break;
+
 		case 3:
-			for (uint16_t i = 0; i < rowBytes; i++)
 			{
-				uint8_t left = i >= filterBytesPerPixel ? rowBuffer[i - filterBytesPerPixel] : 0;
-				uint8_t up = prevRowBuffer[i];
-				rowBuffer[i] = (uint8_t)(rowBuffer[i] + ((left + up) >> 1));
+				uint16_t bpp = filterBytesPerPixel;
+				uint16_t i;
+
+				if (bpp > rowBytes)
+				{
+					bpp = rowBytes;
+				}
+
+				for (i = 0; i < bpp; i++)
+				{
+					rowBuffer[i] = (uint8_t)(rowBuffer[i] + (prevRowBuffer[i] >> 1));
+				}
+
+				for (i = bpp; i < rowBytes; i++)
+				{
+					uint8_t left = rowBuffer[i - bpp];
+					uint8_t up = prevRowBuffer[i];
+					rowBuffer[i] = (uint8_t)(rowBuffer[i] + ((left + up) >> 1));
+				}
 			}
 			break;
+
 		case 4:
-			for (uint16_t i = 0; i < rowBytes; i++)
 			{
-				uint8_t left = i >= filterBytesPerPixel ? rowBuffer[i - filterBytesPerPixel] : 0;
-				uint8_t up = prevRowBuffer[i];
-				uint8_t upLeft = i >= filterBytesPerPixel ? prevRowBuffer[i - filterBytesPerPixel] : 0;
-				rowBuffer[i] = (uint8_t)(rowBuffer[i] + PngPaethPredictor(left, up, upLeft));
+				uint16_t bpp = filterBytesPerPixel;
+				uint16_t i;
+
+				if (bpp > rowBytes)
+				{
+					bpp = rowBytes;
+				}
+
+				for (i = 0; i < bpp; i++)
+				{
+					rowBuffer[i] = (uint8_t)(rowBuffer[i] + prevRowBuffer[i]);
+				}
+
+				for (i = bpp; i < rowBytes; i++)
+				{
+					uint8_t left = rowBuffer[i - bpp];
+					uint8_t up = prevRowBuffer[i];
+					uint8_t upLeft = prevRowBuffer[i - bpp];
+					rowBuffer[i] = (uint8_t)(rowBuffer[i] + PngPaethPredictor(left, up, upLeft));
+				}
 			}
 			break;
+
 		default:
 			return false;
 		}
@@ -704,6 +1059,16 @@ bool PngDecoder::UnfilterScanlines(uint8_t* inflatedData)
 
 void PngDecoder::EmitSourceRow(uint8_t* sourceRow, uint16_t sourceY)
 {
+	if (outputImage->height == sourceHeight)
+	{
+		if (sourceY < (uint16_t)outputImage->height)
+		{
+			EmitRow(sourceRow, sourceY);
+			linesDecoded = sourceY + 1;
+		}
+		return;
+	}
+
 	int firstOutputY = (int)(((uint32_t)sourceY * (uint32_t)outputImage->height) / sourceHeight);
 	int lastOutputY = (int)((((uint32_t)sourceY + 1) * (uint32_t)outputImage->height) / sourceHeight);
 
@@ -719,24 +1084,176 @@ void PngDecoder::EmitRow(uint8_t* sourceRow, int outputY)
 	MemBlockHandle* lines = outputImage->lines.GetDebug<MemBlockHandle*>(__FILE__, __LINE__);
 	MemBlockHandle lineOutput = lines[outputY];
 	uint8_t* output = lineOutput.GetDebug<uint8_t*>(__FILE__, __LINE__);
+	bool noScaleX = outputImage->width == sourceWidth;
 
 	if (outputImage->bpp == 8)
 	{
-		for (int x = 0; x < outputImage->width; x++)
+		if (noScaleX && colourType == 0 && bitDepth == 8 && !hasTransparentColour)
 		{
-			uint16_t sourceX = (uint16_t)(((uint32_t)x * sourceWidth) / outputImage->width);
-			uint8_t red, green, blue, alpha;
-			GetSourcePixel(sourceRow, sourceX, red, green, blue, alpha);
-
-			if (alpha < 128)
+			for (int x = 0; x < outputImage->width; x++)
 			{
-				output[x] = TRANSPARENT_COLOUR_VALUE;
-				outputImage->hasTransparency = true;
+				uint8_t grey = sourceRow[x];
+				int dither = colourDitherMatrix[((outputY & 3) << 2) + (x & 3)];
+				output[x] = MapColour(grey, grey, grey, dither);
+			}
+
+			lineOutput.Commit();
+			return;
+		}
+
+		if (noScaleX && colourType == 2 && bitDepth == 8 && !hasTransparentColour)
+		{
+			uint8_t* src = sourceRow;
+
+			for (int x = 0; x < outputImage->width; x++)
+			{
+				uint8_t red = *src++;
+				uint8_t green = *src++;
+				uint8_t blue = *src++;
+				int dither = colourDitherMatrix[((outputY & 3) << 2) + (x & 3)];
+				output[x] = MapColour(red, green, blue, dither);
+			}
+
+			lineOutput.Commit();
+			return;
+		}
+
+		if (noScaleX && colourType == 6 && bitDepth == 8)
+		{
+			uint8_t* src = sourceRow;
+
+			for (int x = 0; x < outputImage->width; x++)
+			{
+				uint8_t red = *src++;
+				uint8_t green = *src++;
+				uint8_t blue = *src++;
+				uint8_t alpha = *src++;
+
+				if (alpha < 128)
+				{
+					output[x] = TRANSPARENT_COLOUR_VALUE;
+					outputImage->hasTransparency = true;
+				}
+				else
+				{
+					int dither = colourDitherMatrix[((outputY & 3) << 2) + (x & 3)];
+					output[x] = MapColour(red, green, blue, dither);
+				}
+			}
+
+			lineOutput.Commit();
+			return;
+		}
+
+		if (noScaleX && colourType == 4 && bitDepth == 8)
+		{
+			uint8_t* src = sourceRow;
+
+			for (int x = 0; x < outputImage->width; x++)
+			{
+				uint8_t grey = *src++;
+				uint8_t alpha = *src++;
+
+				if (alpha < 128)
+				{
+					output[x] = TRANSPARENT_COLOUR_VALUE;
+					outputImage->hasTransparency = true;
+				}
+				else
+				{
+					int dither = colourDitherMatrix[((outputY & 3) << 2) + (x & 3)];
+					output[x] = MapColour(grey, grey, grey, dither);
+				}
+			}
+
+			lineOutput.Commit();
+			return;
+		}
+
+		if (noScaleX && colourType == 3 && bitDepth == 8)
+		{
+			if (!outputImage->hasTransparency)
+			{
+				for (int x = 0; x < outputImage->width; x++)
+				{
+					uint8_t index = sourceRow[x];
+
+					if (index < paletteEntries)
+					{
+						uint8_t red = palette[index * 3];
+						uint8_t green = palette[index * 3 + 1];
+						uint8_t blue = palette[index * 3 + 2];
+						int dither = colourDitherMatrix[((outputY & 3) << 2) + (x & 3)];
+						output[x] = MapColour(red, green, blue, dither);
+					}
+					else
+					{
+						output[x] = Platform::video->paletteLUT[RGB332(0, 0, 0)];
+					}
+				}
 			}
 			else
 			{
-				int dither = colourDitherMatrix[((outputY & 3) << 2) + (x & 3)];
-				output[x] = MapColour(red, green, blue, dither);
+				for (int x = 0; x < outputImage->width; x++)
+				{
+					uint8_t index = sourceRow[x];
+
+					if (index < paletteEntries)
+					{
+						uint8_t alpha = paletteAlpha[index];
+
+						if (alpha < 128)
+						{
+							output[x] = TRANSPARENT_COLOUR_VALUE;
+						}
+						else
+						{
+							uint8_t red = palette[index * 3];
+							uint8_t green = palette[index * 3 + 1];
+							uint8_t blue = palette[index * 3 + 2];
+							int dither = colourDitherMatrix[((outputY & 3) << 2) + (x & 3)];
+							output[x] = MapColour(red, green, blue, dither);
+						}
+					}
+					else
+					{
+						output[x] = Platform::video->paletteLUT[RGB332(0, 0, 0)];
+					}
+				}
+			}
+
+			lineOutput.Commit();
+			return;
+		}
+
+		{
+			uint32_t sourceXfp = 0;
+			uint32_t sourceXstep = ((uint32_t)sourceWidth << 16) / (uint32_t)outputImage->width;
+
+			for (int x = 0; x < outputImage->width; x++)
+			{
+				uint16_t sourceX = (uint16_t)(sourceXfp >> 16);
+				uint8_t red, green, blue, alpha;
+
+				if (sourceX >= sourceWidth)
+				{
+					sourceX = sourceWidth - 1;
+				}
+
+				GetSourcePixel(sourceRow, sourceX, red, green, blue, alpha);
+
+				if (alpha < 128)
+				{
+					output[x] = TRANSPARENT_COLOUR_VALUE;
+					outputImage->hasTransparency = true;
+				}
+				else
+				{
+					int dither = colourDitherMatrix[((outputY & 3) << 2) + (x & 3)];
+					output[x] = MapColour(red, green, blue, dither);
+				}
+
+				sourceXfp += sourceXstep;
 			}
 		}
 	}
@@ -747,31 +1264,247 @@ void PngDecoder::EmitRow(uint8_t* sourceRow, int outputY)
 		uint8_t mask = 0x80;
 		const uint8_t* ditherPattern = greyDitherMatrix + 16 * (outputY & 15);
 
-		for (int x = 0; x < outputImage->width; x++)
+		if (noScaleX && colourType == 0 && bitDepth == 8 && !hasTransparentColour)
 		{
-			uint16_t sourceX = (uint16_t)(((uint32_t)x * sourceWidth) / outputImage->width);
-			uint8_t red, green, blue, alpha;
-			uint8_t grey;
-			GetSourcePixel(sourceRow, sourceX, red, green, blue, alpha);
-			grey = RGB_TO_GREY(red, green, blue);
-
-			if (alpha < 128 || grey > ditherPattern[x & 15])
+			for (int x = 0; x < outputImage->width; x++)
 			{
-				buffer |= mask;
+				uint8_t grey = sourceRow[x];
+
+				if (grey > ditherPattern[x & 15])
+				{
+					buffer |= mask;
+				}
+
+				mask >>= 1;
+				if (!mask)
+				{
+					*out++ = buffer;
+					buffer = 0;
+					mask = 0x80;
+				}
 			}
 
-			mask >>= 1;
-			if (!mask)
+			if (mask != 0x80)
 			{
-				*out++ = buffer;
-				buffer = 0;
-				mask = 0x80;
+				*out = buffer;
 			}
+
+			lineOutput.Commit();
+			return;
 		}
 
-		if (mask != 0x80)
+		if (noScaleX && colourType == 2 && bitDepth == 8 && !hasTransparentColour)
 		{
-			*out = buffer;
+			uint8_t* src = sourceRow;
+
+			for (int x = 0; x < outputImage->width; x++)
+			{
+				uint8_t red = *src++;
+				uint8_t green = *src++;
+				uint8_t blue = *src++;
+				uint8_t grey = RGB_TO_GREY(red, green, blue);
+
+				if (grey > ditherPattern[x & 15])
+				{
+					buffer |= mask;
+				}
+
+				mask >>= 1;
+				if (!mask)
+				{
+					*out++ = buffer;
+					buffer = 0;
+					mask = 0x80;
+				}
+			}
+
+			if (mask != 0x80)
+			{
+				*out = buffer;
+			}
+
+			lineOutput.Commit();
+			return;
+		}
+
+		if (noScaleX && colourType == 6 && bitDepth == 8)
+		{
+			uint8_t* src = sourceRow;
+
+			for (int x = 0; x < outputImage->width; x++)
+			{
+				uint8_t red = *src++;
+				uint8_t green = *src++;
+				uint8_t blue = *src++;
+				uint8_t alpha = *src++;
+				uint8_t grey = RGB_TO_GREY(red, green, blue);
+
+				if (alpha < 128 || grey > ditherPattern[x & 15])
+				{
+					buffer |= mask;
+				}
+
+				mask >>= 1;
+				if (!mask)
+				{
+					*out++ = buffer;
+					buffer = 0;
+					mask = 0x80;
+				}
+			}
+
+			if (mask != 0x80)
+			{
+				*out = buffer;
+			}
+
+			lineOutput.Commit();
+			return;
+		}
+
+		if (noScaleX && colourType == 4 && bitDepth == 8)
+		{
+			uint8_t* src = sourceRow;
+
+			for (int x = 0; x < outputImage->width; x++)
+			{
+				uint8_t grey = *src++;
+				uint8_t alpha = *src++;
+
+				if (alpha < 128 || grey > ditherPattern[x & 15])
+				{
+					buffer |= mask;
+				}
+
+				mask >>= 1;
+				if (!mask)
+				{
+					*out++ = buffer;
+					buffer = 0;
+					mask = 0x80;
+				}
+			}
+
+			if (mask != 0x80)
+			{
+				*out = buffer;
+			}
+
+			lineOutput.Commit();
+			return;
+		}
+
+		if (noScaleX && colourType == 3 && bitDepth == 8)
+		{
+			if (!outputImage->hasTransparency)
+			{
+				for (int x = 0; x < outputImage->width; x++)
+				{
+					uint8_t index = sourceRow[x];
+					uint8_t grey = 0;
+
+					if (index < paletteEntries)
+					{
+						uint8_t red = palette[index * 3];
+						uint8_t green = palette[index * 3 + 1];
+						uint8_t blue = palette[index * 3 + 2];
+						grey = RGB_TO_GREY(red, green, blue);
+					}
+
+					if (grey > ditherPattern[x & 15])
+					{
+						buffer |= mask;
+					}
+
+					mask >>= 1;
+					if (!mask)
+					{
+						*out++ = buffer;
+						buffer = 0;
+						mask = 0x80;
+					}
+				}
+			}
+			else
+			{
+				for (int x = 0; x < outputImage->width; x++)
+				{
+					uint8_t index = sourceRow[x];
+					uint8_t grey = 0;
+					uint8_t alpha = 255;
+
+					if (index < paletteEntries)
+					{
+						uint8_t red = palette[index * 3];
+						uint8_t green = palette[index * 3 + 1];
+						uint8_t blue = palette[index * 3 + 2];
+
+						grey = RGB_TO_GREY(red, green, blue);
+						alpha = paletteAlpha[index];
+					}
+
+					if (alpha < 128 || grey > ditherPattern[x & 15])
+					{
+						buffer |= mask;
+					}
+
+					mask >>= 1;
+					if (!mask)
+					{
+						*out++ = buffer;
+						buffer = 0;
+						mask = 0x80;
+					}
+				}
+			}
+
+			if (mask != 0x80)
+			{
+				*out = buffer;
+			}
+
+			lineOutput.Commit();
+			return;
+		}
+
+		{
+			uint32_t sourceXfp = 0;
+			uint32_t sourceXstep = ((uint32_t)sourceWidth << 16) / (uint32_t)outputImage->width;
+
+			for (int x = 0; x < outputImage->width; x++)
+			{
+				uint16_t sourceX = (uint16_t)(sourceXfp >> 16);
+				uint8_t red, green, blue, alpha;
+				uint8_t grey;
+
+				if (sourceX >= sourceWidth)
+				{
+					sourceX = sourceWidth - 1;
+				}
+
+				GetSourcePixel(sourceRow, sourceX, red, green, blue, alpha);
+				grey = RGB_TO_GREY(red, green, blue);
+
+				if (alpha < 128 || grey > ditherPattern[x & 15])
+				{
+					buffer |= mask;
+				}
+
+				mask >>= 1;
+				if (!mask)
+				{
+					*out++ = buffer;
+					buffer = 0;
+					mask = 0x80;
+				}
+
+				sourceXfp += sourceXstep;
+			}
+
+			if (mask != 0x80)
+			{
+				*out = buffer;
+			}
 		}
 	}
 
@@ -786,33 +1519,73 @@ void PngDecoder::GetSourcePixel(uint8_t* sourceRow, uint16_t x, uint8_t& red, ui
 	{
 	case 0:
 		{
-			uint16_t sample = bitDepth == 8 ? sourceRow[x] : GetPackedSample(sourceRow, x, bitDepth);
-			uint8_t value = ScaleSample((uint8_t)sample, bitDepth);
-			red = green = blue = value;
+			uint16_t sample;
+
+			if (bitDepth == 16)
+			{
+				uint16_t offset = (uint16_t)((uint32_t)x * 2);
+				sample = (uint16_t)(((uint16_t)sourceRow[offset] << 8) | sourceRow[offset + 1]);
+				red = green = blue = sourceRow[offset];
+			}
+			else
+			{
+				sample = bitDepth == 8 ? sourceRow[x] : GetPackedSample(sourceRow, x, bitDepth);
+				red = green = blue = ScaleSample((uint8_t)sample, bitDepth);
+			}
+
 			if (hasTransparentColour && sample == transparentGrey)
 			{
 				alpha = 0;
 			}
 		}
 		break;
+
 	case 2:
 		{
-			uint16_t offset = (uint16_t)((uint32_t)x * 3);
-			uint8_t* pixel = sourceRow + offset;
-			red = pixel[0];
-			green = pixel[1];
-			blue = pixel[2];
-			if (hasTransparentColour &&
-				transparentRed <= 255 && transparentGreen <= 255 && transparentBlue <= 255 &&
-				red == transparentRed && green == transparentGreen && blue == transparentBlue)
+			if (bitDepth == 16)
 			{
-				alpha = 0;
+				uint16_t offset = (uint16_t)((uint32_t)x * 6);
+				uint8_t* pixel = sourceRow + offset;
+
+				uint16_t r16 = (uint16_t)(((uint16_t)pixel[0] << 8) | pixel[1]);
+				uint16_t g16 = (uint16_t)(((uint16_t)pixel[2] << 8) | pixel[3]);
+				uint16_t b16 = (uint16_t)(((uint16_t)pixel[4] << 8) | pixel[5]);
+
+				red = pixel[0];
+				green = pixel[2];
+				blue = pixel[4];
+
+				if (hasTransparentColour &&
+					r16 == transparentRed &&
+					g16 == transparentGreen &&
+					b16 == transparentBlue)
+				{
+					alpha = 0;
+				}
+			}
+			else
+			{
+				uint16_t offset = (uint16_t)((uint32_t)x * 3);
+				uint8_t* pixel = sourceRow + offset;
+
+				red = pixel[0];
+				green = pixel[1];
+				blue = pixel[2];
+
+				if (hasTransparentColour &&
+					transparentRed <= 255 && transparentGreen <= 255 && transparentBlue <= 255 &&
+					red == transparentRed && green == transparentGreen && blue == transparentBlue)
+				{
+					alpha = 0;
+				}
 			}
 		}
 		break;
+
 	case 3:
 		{
 			uint8_t index = bitDepth == 8 ? sourceRow[x] : GetPackedSample(sourceRow, x, bitDepth);
+
 			if (index < paletteEntries)
 			{
 				red = palette[index * 3];
@@ -827,22 +1600,51 @@ void PngDecoder::GetSourcePixel(uint8_t* sourceRow, uint16_t x, uint8_t& red, ui
 			}
 		}
 		break;
+
 	case 4:
 		{
-			uint16_t offset = (uint16_t)((uint32_t)x * 2);
-			uint8_t* pixel = sourceRow + offset;
-			red = green = blue = pixel[0];
-			alpha = pixel[1];
+			if (bitDepth == 16)
+			{
+				uint16_t offset = (uint16_t)((uint32_t)x * 4);
+				uint8_t* pixel = sourceRow + offset;
+
+				red = green = blue = pixel[0];
+				alpha = pixel[2];
+			}
+			else
+			{
+				uint16_t offset = (uint16_t)((uint32_t)x * 2);
+				uint8_t* pixel = sourceRow + offset;
+
+				red = green = blue = pixel[0];
+				alpha = pixel[1];
+			}
 		}
 		break;
+
+	case 6:
 	default:
 		{
-			uint16_t offset = (uint16_t)((uint32_t)x * 4);
-			uint8_t* pixel = sourceRow + offset;
-			red = pixel[0];
-			green = pixel[1];
-			blue = pixel[2];
-			alpha = pixel[3];
+			if (bitDepth == 16)
+			{
+				uint16_t offset = (uint16_t)((uint32_t)x * 8);
+				uint8_t* pixel = sourceRow + offset;
+
+				red = pixel[0];
+				green = pixel[2];
+				blue = pixel[4];
+				alpha = pixel[6];
+			}
+			else
+			{
+				uint16_t offset = (uint16_t)((uint32_t)x * 4);
+				uint8_t* pixel = sourceRow + offset;
+
+				red = pixel[0];
+				green = pixel[1];
+				blue = pixel[2];
+				alpha = pixel[3];
+			}
 		}
 		break;
 	}
@@ -880,6 +1682,7 @@ uint8_t PngDecoder::MapColour(uint8_t red, uint8_t green, uint8_t blue, int dith
 	{
 		r = 255;
 	}
+
 	if (g < 0)
 	{
 		g = 0;
@@ -888,6 +1691,7 @@ uint8_t PngDecoder::MapColour(uint8_t red, uint8_t green, uint8_t blue, int dith
 	{
 		g = 255;
 	}
+
 	if (b < 0)
 	{
 		b = 0;

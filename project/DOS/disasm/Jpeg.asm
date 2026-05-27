@@ -1275,7 +1275,7 @@ Routine Size: 495 bytes,    Routine Base: Jpeg_TEXT + 085A
 0B42    C6 84 27 12 01            MOV         byte ptr 0x1227[SI],0x01 
 0B47    EB 27                     JMP         L$113 
 0B49                          L$111:
-0B49    B1 03                     MOV         CL,0x03 
+0B49    B1 04                     MOV         CL,0x04 
 0B4B    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
 0B4F    D2 E8                     SHR         AL,CL 
 0B51    24 01                     AND         AL,0x01 
@@ -1284,7 +1284,7 @@ Routine Size: 495 bytes,    Routine Base: Jpeg_TEXT + 085A
 0B58    8A 84 26 12               MOV         AL,byte ptr 0x1226[SI] 
 0B5C    84 C0                     TEST        AL,AL 
 0B5E    74 04                     JE          L$112 
-0B60    38 C8                     CMP         AL,CL 
+0B60    3C 03                     CMP         AL,0x03 
 0B62    75 0C                     JNE         L$113 
 0B64                          L$112:
 0B64    B0 01                     MOV         AL,0x01 
@@ -1299,7 +1299,7 @@ Routine Size: 495 bytes,    Routine Base: Jpeg_TEXT + 085A
 0B77    8A 46 06                  MOV         AL,byte ptr 0x6[BP] 
 0B7A    30 E4                     XOR         AH,AH 
 0B7C    50                        PUSH        AX 
-0B7D    B1 03                     MOV         CL,0x03 
+0B7D    B1 04                     MOV         CL,0x04 
 0B7F    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
 0B83    D2 E8                     SHR         AL,CL 
 0B85    24 01                     AND         AL,0x01 
@@ -1388,7 +1388,7 @@ Routine Size: 495 bytes,    Routine Base: Jpeg_TEXT + 085A
 0C56    8A 46 06                  MOV         AL,byte ptr 0x6[BP] 
 0C59    30 E4                     XOR         AH,AH 
 0C5B    50                        PUSH        AX 
-0C5C    B1 03                     MOV         CL,0x03 
+0C5C    B1 04                     MOV         CL,0x04 
 0C5E    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
 0C62    D2 E8                     SHR         AL,CL 
 0C64    20 E8                     AND         AL,CH 
@@ -1460,7 +1460,7 @@ Routine Size: 495 bytes,    Routine Base: Jpeg_TEXT + 085A
 0D05    8A 46 06                  MOV         AL,byte ptr 0x6[BP] 
 0D08    30 E4                     XOR         AH,AH 
 0D0A    50                        PUSH        AX 
-0D0B    B1 03                     MOV         CL,0x03 
+0D0B    B1 04                     MOV         CL,0x04 
 0D0D    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
 0D11    D2 E8                     SHR         AL,CL 
 0D13    24 01                     AND         AL,0x01 
@@ -1622,7 +1622,7 @@ Routine Size: 93 bytes,    Routine Base: Jpeg_TEXT + 0DA6
 0E64    89 46 BA                  MOV         word ptr -0x46[BP],AX 
 0E67    89 76 B2                  MOV         word ptr -0x4e[BP],SI 
 0E6A    89 4E CA                  MOV         word ptr -0x36[BP],CX 
-0E6D    B1 03                     MOV         CL,0x03 
+0E6D    B1 04                     MOV         CL,0x04 
 0E6F    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
 0E73    D2 E8                     SHR         AL,CL 
 0E75    24 01                     AND         AL,0x01 
@@ -2538,7 +2538,7 @@ Routine Size: 2185 bytes,    Routine Base: Jpeg_TEXT + 0E03
 16EB    8B 46 BE                  MOV         AX,word ptr -0x42[BP] 
 16EE    89 46 CC                  MOV         word ptr -0x34[BP],AX 
 16F1    89 4E E2                  MOV         word ptr -0x1e[BP],CX 
-16F4    B1 03                     MOV         CL,0x03 
+16F4    B1 04                     MOV         CL,0x04 
 16F6    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
 16FA    D2 E8                     SHR         AL,CL 
 16FC    24 01                     AND         AL,0x01 

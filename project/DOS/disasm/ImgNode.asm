@@ -2,7 +2,7 @@ Module: F:\DOS\MICROWEB\dev\src\Nodes\ImgNode.cpp
 GROUP: 'DGROUP' CONST,CONST2,_DATA,_BSS
 
 File contains no line numbers.
-Segment: ImgNode_TEXT BYTE USE16 00001AC3 bytes
+Segment: ImgNode_TEXT BYTE USE16 00001ABA bytes
 0000                          bool far CanReuseImageState( ImageNode::Data far * ):
 0000    53                        PUSH        BX 
 0001    89 C3                     MOV         BX,AX 
@@ -442,2599 +442,2590 @@ Routine Size: 55 bytes,    Routine Base: ImgNode_TEXT + 0162
 034F    89 E5                     MOV         BP,SP 
 0351    83 EC 0A                  SUB         SP,0x000a 
 0354    89 C7                     MOV         DI,AX 
-0356    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+0356    89 56 F6                  MOV         word ptr -0xa[BP],DX 
 0359    89 DE                     MOV         SI,BX 
-035B    89 4E FC                  MOV         word ptr -0x4[BP],CX 
+035B    89 4E FE                  MOV         word ptr -0x2[BP],CX 
 035E    31 C0                     XOR         AX,AX 
-0360    89 46 F6                  MOV         word ptr -0xa[BP],AX 
-0363    89 46 F8                  MOV         word ptr -0x8[BP],AX 
+0360    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+0363    89 46 FC                  MOV         word ptr -0x4[BP],AX 
 0366    89 F8                     MOV         AX,DI 
 0368    E8 00 00                  CALL        bool far IsJpegLoad( ImageNode::Data far *, LoadTask far & ) 
 036B    84 C0                     TEST        AL,AL 
-036D    74 0B                     JE          L$66 
-036F    B8 02 00                  MOV         AX,0x0002 
-0372                          L$65:
-0372    9A 00 00 00 00            CALL        ImageDecoder far * far ImageDecoder::Create( ImageDecoder::DecoderType ) 
-0377    E9 8E 00                  JMP         L$73 
-037A                          L$66:
-037A    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
-037D    80 BC 00 02 01            CMP         byte ptr 0x200[SI],0x01 
-0382    75 53                     JNE         L$69 
-0384    8B 84 02 02               MOV         AX,word ptr 0x202[SI] 
-0388    8B 94 04 02               MOV         DX,word ptr 0x204[SI] 
-038C    85 D2                     TEST        DX,DX 
-038E    75 04                     JNE         L$67 
-0390    85 C0                     TEST        AX,AX 
-0392    74 43                     JE          L$69 
-0394                          L$67:
-0394    89 56 FA                  MOV         word ptr -0x6[BP],DX 
-0397    89 C6                     MOV         SI,AX 
-0399    81 C6 5F 06               ADD         SI,0x065f 
-039D    85 D2                     TEST        DX,DX 
-039F    75 04                     JNE         L$68 
-03A1    85 F6                     TEST        SI,SI 
-03A3    74 32                     JE          L$69 
-03A5                          L$68:
-03A5    B8 09 00                  MOV         AX,0x0009 
-03A8    50                        PUSH        AX 
-03A9    BB 43 00                  MOV         BX,offset L$308 
-03AC    B9 00 00                  MOV         CX,ImgNode_DATA2 
-03AF    89 F0                     MOV         AX,SI 
-03B1    9A 00 00 00 00            CALL        strnicmp_ 
-03B6    85 C0                     TEST        AX,AX 
-03B8    74 B8                     JE          L$65 
-03BA    B8 09 00                  MOV         AX,0x0009 
-03BD    50                        PUSH        AX 
-03BE    BB 4D 00                  MOV         BX,offset L$309 
-03C1    B9 00 00                  MOV         CX,ImgNode_DATA2 
-03C4    89 F0                     MOV         AX,SI 
-03C6    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
-03C9    9A 00 00 00 00            CALL        strnicmp_ 
-03CE    85 C0                     TEST        AX,AX 
-03D0    75 05                     JNE         L$69 
-03D2    B8 01 00                  MOV         AX,0x0001 
-03D5    EB 9B                     JMP         L$65 
-03D7                          L$69:
-03D7    8B 46 FE                  MOV         AX,word ptr -0x2[BP] 
-03DA    85 C0                     TEST        AX,AX 
-03DC    75 04                     JNE         L$70 
-03DE    85 FF                     TEST        DI,DI 
-03E0    74 20                     JE          L$72 
-03E2                          L$70:
-03E2    8E D8                     MOV         DS,AX 
-03E4    8B 55 2A                  MOV         DX,word ptr 0x2a[DI] 
-03E7    8B 45 2C                  MOV         AX,word ptr 0x2c[DI] 
-03EA    85 C0                     TEST        AX,AX 
-03EC    75 04                     JNE         L$71 
-03EE    85 D2                     TEST        DX,DX 
-03F0    74 10                     JE          L$72 
-03F2                          L$71:
-03F2    89 D0                     MOV         AX,DX 
-03F4    8B 55 2C                  MOV         DX,word ptr 0x2c[DI] 
-03F7    9A 00 00 00 00            CALL        ImageDecoder far * far ImageDecoder::CreateFromExtension( char const far * ) 
-03FC    89 46 F6                  MOV         word ptr -0xa[BP],AX 
-03FF    89 56 F8                  MOV         word ptr -0x8[BP],DX 
-0402                          L$72:
-0402    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
-0405    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
-0408                          L$73:
-0408    89 EC                     MOV         SP,BP 
-040A    5D                        POP         BP 
-040B    5F                        POP         DI 
-040C    5E                        POP         SI 
-040D    C3                        RET         
-040E                          bool far TryReuseImageContent( Node far * ):
-040E    53                        PUSH        BX 
-040F    51                        PUSH        CX 
-0410    56                        PUSH        SI 
-0411    57                        PUSH        DI 
-0412    55                        PUSH        BP 
-0413    89 E5                     MOV         BP,SP 
-0415    83 EC 0A                  SUB         SP,0x000a 
-0418    50                        PUSH        AX 
-0419    52                        PUSH        DX 
-041A    89 46 FC                  MOV         word ptr -0x4[BP],AX 
-041D    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-0420    85 D2                     TEST        DX,DX 
-0422    75 07                     JNE         L$75 
-0424    85 C0                     TEST        AX,AX 
-0426    75 03                     JNE         L$75 
-0428                          L$74:
-0428    E9 8D FC                  JMP         L$15 
-042B                          L$75:
-042B    8E DA                     MOV         DS,DX 
-042D    89 C6                     MOV         SI,AX 
-042F    8B 54 2A                  MOV         DX,word ptr 0x2a[SI] 
-0432    8B 44 2C                  MOV         AX,word ptr 0x2c[SI] 
-0435    85 C0                     TEST        AX,AX 
-0437    75 04                     JNE         L$76 
+036D    74 1E                     JE          L$67 
+036F    B1 03                     MOV         CL,0x03 
+0371    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
+0375    D2 E8                     SHR         AL,CL 
+0377    24 01                     AND         AL,0x01 
+0379    75 07                     JNE         L$65 
+037B    30 E4                     XOR         AH,AH 
+037D    31 D2                     XOR         DX,DX 
+037F    E9 9F 00                  JMP         L$74 
+0382                          L$65:
+0382    B8 02 00                  MOV         AX,0x0002 
+0385                          L$66:
+0385    9A 00 00 00 00            CALL        ImageDecoder far * far ImageDecoder::Create( ImageDecoder::DecoderType ) 
+038A    E9 94 00                  JMP         L$74 
+038D                          L$67:
+038D    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0390    80 BC 00 02 01            CMP         byte ptr 0x200[SI],0x01 
+0395    75 59                     JNE         L$70 
+0397    8B 94 02 02               MOV         DX,word ptr 0x202[SI] 
+039B    8B 84 04 02               MOV         AX,word ptr 0x204[SI] 
+039F    85 C0                     TEST        AX,AX 
+03A1    75 04                     JNE         L$68 
+03A3    85 D2                     TEST        DX,DX 
+03A5    74 49                     JE          L$70 
+03A7                          L$68:
+03A7    89 D0                     MOV         AX,DX 
+03A9    8B B4 04 02               MOV         SI,word ptr 0x204[SI] 
+03AD    05 5F 06                  ADD         AX,0x065f 
+03B0    89 46 F8                  MOV         word ptr -0x8[BP],AX 
+03B3    85 F6                     TEST        SI,SI 
+03B5    75 04                     JNE         L$69 
+03B7    85 C0                     TEST        AX,AX 
+03B9    74 35                     JE          L$70 
+03BB                          L$69:
+03BB    B8 09 00                  MOV         AX,0x0009 
+03BE    50                        PUSH        AX 
+03BF    BB 43 00                  MOV         BX,offset L$308 
+03C2    B9 00 00                  MOV         CX,ImgNode_DATA2 
+03C5    8B 46 F8                  MOV         AX,word ptr -0x8[BP] 
+03C8    89 F2                     MOV         DX,SI 
+03CA    9A 00 00 00 00            CALL        strnicmp_ 
+03CF    85 C0                     TEST        AX,AX 
+03D1    74 B2                     JE          L$66 
+03D3    B8 09 00                  MOV         AX,0x0009 
+03D6    50                        PUSH        AX 
+03D7    BB 4D 00                  MOV         BX,offset L$309 
+03DA    B9 00 00                  MOV         CX,ImgNode_DATA2 
+03DD    8B 46 F8                  MOV         AX,word ptr -0x8[BP] 
+03E0    89 F2                     MOV         DX,SI 
+03E2    9A 00 00 00 00            CALL        strnicmp_ 
+03E7    85 C0                     TEST        AX,AX 
+03E9    75 05                     JNE         L$70 
+03EB    B8 01 00                  MOV         AX,0x0001 
+03EE    EB 95                     JMP         L$66 
+03F0                          L$70:
+03F0    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
+03F3    85 C0                     TEST        AX,AX 
+03F5    75 04                     JNE         L$71 
+03F7    85 FF                     TEST        DI,DI 
+03F9    74 20                     JE          L$73 
+03FB                          L$71:
+03FB    8E D8                     MOV         DS,AX 
+03FD    8B 55 2A                  MOV         DX,word ptr 0x2a[DI] 
+0400    8B 45 2C                  MOV         AX,word ptr 0x2c[DI] 
+0403    85 C0                     TEST        AX,AX 
+0405    75 04                     JNE         L$72 
+0407    85 D2                     TEST        DX,DX 
+0409    74 10                     JE          L$73 
+040B                          L$72:
+040B    89 D0                     MOV         AX,DX 
+040D    8B 55 2C                  MOV         DX,word ptr 0x2c[DI] 
+0410    9A 00 00 00 00            CALL        ImageDecoder far * far ImageDecoder::CreateFromExtension( char const far * ) 
+0415    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+0418    89 56 FC                  MOV         word ptr -0x4[BP],DX 
+041B                          L$73:
+041B    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+041E    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
+0421                          L$74:
+0421    89 EC                     MOV         SP,BP 
+0423    5D                        POP         BP 
+0424    5F                        POP         DI 
+0425    5E                        POP         SI 
+0426    C3                        RET         
+0427                          bool far TryReuseImageContent( Node far * ):
+0427    53                        PUSH        BX 
+0428    51                        PUSH        CX 
+0429    56                        PUSH        SI 
+042A    57                        PUSH        DI 
+042B    55                        PUSH        BP 
+042C    89 E5                     MOV         BP,SP 
+042E    83 EC 0A                  SUB         SP,0x000a 
+0431    50                        PUSH        AX 
+0432    52                        PUSH        DX 
+0433    89 46 FC                  MOV         word ptr -0x4[BP],AX 
+0436    89 56 FE                  MOV         word ptr -0x2[BP],DX 
 0439    85 D2                     TEST        DX,DX 
-043B    74 EB                     JE          L$74 
-043D                          L$76:
-043D    36 C5 36 00 00            LDS         SI,dword ptr SS:App far * far App::app 
-0442    8B 84 5A 02               MOV         AX,word ptr 0x25a[SI] 
-0446    8B 94 5C 02               MOV         DX,word ptr 0x25c[SI] 
-044A    EB 0A                     JMP         L$78 
-044C                          L$77:
-044C    89 F0                     MOV         AX,SI 
-044E    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
-0451    9A 00 00 00 00            CALL        Node far * far Node::GetNextInTree() 
-0456                          L$78:
-0456    89 C6                     MOV         SI,AX 
-0458    89 56 F6                  MOV         word ptr -0xa[BP],DX 
-045B    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
-045E    85 C0                     TEST        AX,AX 
-0460    75 04                     JNE         L$79 
-0462    85 F6                     TEST        SI,SI 
-0464    74 C2                     JE          L$74 
-0466                          L$79:
-0466    3B 46 F2                  CMP         AX,word ptr -0xe[BP] 
-0469    75 05                     JNE         L$80 
-046B    3B 76 F4                  CMP         SI,word ptr -0xc[BP] 
-046E    74 DC                     JE          L$77 
-0470                          L$80:
-0470    8E D8                     MOV         DS,AX 
-0472    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
-0475    24 7F                     AND         AL,0x7f 
-0477    34 C0                     XOR         AL,0xc0 
-0479    04 40                     ADD         AL,0x40 
-047B    3C 03                     CMP         AL,0x03 
-047D    75 CD                     JNE         L$77 
-047F    89 76 F8                  MOV         word ptr -0x8[BP],SI 
-0482    8C 5E FA                  MOV         word ptr -0x6[BP],DS 
-0485    8B 54 2A                  MOV         DX,word ptr 0x2a[SI] 
-0488    8B 44 2C                  MOV         AX,word ptr 0x2c[SI] 
-048B    85 C0                     TEST        AX,AX 
-048D    75 04                     JNE         L$81 
-048F    85 D2                     TEST        DX,DX 
-0491    74 B9                     JE          L$77 
-0493                          L$81:
-0493    89 D3                     MOV         BX,DX 
-0495    89 C1                     MOV         CX,AX 
-0497    C5 7E FC                  LDS         DI,dword ptr -0x4[BP] 
-049A    8B 45 2A                  MOV         AX,word ptr 0x2a[DI] 
-049D    8B 7D 2C                  MOV         DI,word ptr 0x2c[DI] 
-04A0    89 FA                     MOV         DX,DI 
-04A2    9A 00 00 00 00            CALL        strcmp_ 
-04A7    85 C0                     TEST        AX,AX 
-04A9    75 A1                     JNE         L$77 
-04AB    89 F0                     MOV         AX,SI 
-04AD    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
-04B0    E8 00 00                  CALL        bool far CanReuseImageState( ImageNode::Data far * ) 
-04B3    84 C0                     TEST        AL,AL 
-04B5    74 95                     JE          L$77 
-04B7    C5 7E FC                  LDS         DI,dword ptr -0x4[BP] 
-04BA    83 7D 14 00               CMP         word ptr 0x14[DI],0x0000 
-04BE    76 12                     JBE         L$83 
-04C0    83 7D 16 00               CMP         word ptr 0x16[DI],0x0000 
-04C4    76 0C                     JBE         L$83 
-04C6    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-04C9    80 7C 32 05               CMP         byte ptr 0x32[SI],0x05 
-04CD    74 03                     JE          L$83 
-04CF                          L$82:
-04CF    E9 7A FF                  JMP         L$77 
-04D2                          L$83:
-04D2    C5 7E FC                  LDS         DI,dword ptr -0x4[BP] 
-04D5    83 7D 14 00               CMP         word ptr 0x14[DI],0x0000 
-04D9    76 31                     JBE         L$84 
-04DB    83 7D 16 00               CMP         word ptr 0x16[DI],0x0000 
-04DF    76 2B                     JBE         L$84 
-04E1    C5 7E F8                  LDS         DI,dword ptr -0x8[BP] 
-04E4    83 7D 14 00               CMP         word ptr 0x14[DI],0x0000 
-04E8    76 22                     JBE         L$84 
-04EA    83 7D 16 00               CMP         word ptr 0x16[DI],0x0000 
-04EE    76 1C                     JBE         L$84 
-04F0    C5 7E FC                  LDS         DI,dword ptr -0x4[BP] 
-04F3    8B 45 14                  MOV         AX,word ptr 0x14[DI] 
-04F6    C5 7E F8                  LDS         DI,dword ptr -0x8[BP] 
-04F9    3B 45 14                  CMP         AX,word ptr 0x14[DI] 
-04FC    75 D1                     JNE         L$82 
-04FE    C5 7E FC                  LDS         DI,dword ptr -0x4[BP] 
-0501    8B 45 16                  MOV         AX,word ptr 0x16[DI] 
-0504    C5 7E F8                  LDS         DI,dword ptr -0x8[BP] 
-0507    3B 45 16                  CMP         AX,word ptr 0x16[DI] 
-050A    75 C3                     JNE         L$82 
-050C                          L$84:
-050C    B9 0B 00                  MOV         CX,0x000b 
-050F    C4 7E FC                  LES         DI,dword ptr -0x4[BP] 
-0512    8D 7D 14                  LEA         DI,0x14[DI] 
-0515    C5 76 F8                  LDS         SI,dword ptr -0x8[BP] 
-0518    8D 74 14                  LEA         SI,0x14[SI] 
-051B    F3 A5                     REP MOVSW   
-051D    8B 76 F8                  MOV         SI,word ptr -0x8[BP] 
-0520    8A 44 32                  MOV         AL,byte ptr 0x32[SI] 
-0523    06                        PUSH        ES 
-0524    1F                        POP         DS 
-0525    8B 76 FC                  MOV         SI,word ptr -0x4[BP] 
-0528    88 44 32                  MOV         byte ptr 0x32[SI],AL 
-052B    3C 05                     CMP         AL,0x05 
-052D    74 03                     JE          L$86 
-052F                          L$85:
-052F    E9 70 FB                  JMP         L$11 
-0532                          L$86:
-0532    B8 FF FF                  MOV         AX,0xffff 
-0535    50                        PUSH        AX 
-0536    50                        PUSH        AX 
-0537    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
-053B    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
-0540    05 E0 02                  ADD         AX,0x02e0 
-0543    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
-0546    8B 4E F2                  MOV         CX,word ptr -0xe[BP] 
-0549    9A 00 00 00 00            CALL        void far PageRenderer::MarkNodeDirty( Node far *, int, int ) 
-054E    EB DF                     JMP         L$85 
+043B    75 07                     JNE         L$76 
+043D    85 C0                     TEST        AX,AX 
+043F    75 03                     JNE         L$76 
+0441                          L$75:
+0441    E9 74 FC                  JMP         L$15 
+0444                          L$76:
+0444    8E DA                     MOV         DS,DX 
+0446    89 C6                     MOV         SI,AX 
+0448    8B 54 2A                  MOV         DX,word ptr 0x2a[SI] 
+044B    8B 44 2C                  MOV         AX,word ptr 0x2c[SI] 
+044E    85 C0                     TEST        AX,AX 
+0450    75 04                     JNE         L$77 
+0452    85 D2                     TEST        DX,DX 
+0454    74 EB                     JE          L$75 
+0456                          L$77:
+0456    36 C5 36 00 00            LDS         SI,dword ptr SS:App far * far App::app 
+045B    8B 84 5A 02               MOV         AX,word ptr 0x25a[SI] 
+045F    8B 94 5C 02               MOV         DX,word ptr 0x25c[SI] 
+0463    EB 0A                     JMP         L$79 
+0465                          L$78:
+0465    89 F0                     MOV         AX,SI 
+0467    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
+046A    9A 00 00 00 00            CALL        Node far * far Node::GetNextInTree() 
+046F                          L$79:
+046F    89 C6                     MOV         SI,AX 
+0471    89 56 F6                  MOV         word ptr -0xa[BP],DX 
+0474    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
+0477    85 C0                     TEST        AX,AX 
+0479    75 04                     JNE         L$80 
+047B    85 F6                     TEST        SI,SI 
+047D    74 C2                     JE          L$75 
+047F                          L$80:
+047F    3B 46 F2                  CMP         AX,word ptr -0xe[BP] 
+0482    75 05                     JNE         L$81 
+0484    3B 76 F4                  CMP         SI,word ptr -0xc[BP] 
+0487    74 DC                     JE          L$78 
+0489                          L$81:
+0489    8E D8                     MOV         DS,AX 
+048B    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
+048E    24 7F                     AND         AL,0x7f 
+0490    34 C0                     XOR         AL,0xc0 
+0492    04 40                     ADD         AL,0x40 
+0494    3C 03                     CMP         AL,0x03 
+0496    75 CD                     JNE         L$78 
+0498    89 76 F8                  MOV         word ptr -0x8[BP],SI 
+049B    8C 5E FA                  MOV         word ptr -0x6[BP],DS 
+049E    8B 54 2A                  MOV         DX,word ptr 0x2a[SI] 
+04A1    8B 44 2C                  MOV         AX,word ptr 0x2c[SI] 
+04A4    85 C0                     TEST        AX,AX 
+04A6    75 04                     JNE         L$82 
+04A8    85 D2                     TEST        DX,DX 
+04AA    74 B9                     JE          L$78 
+04AC                          L$82:
+04AC    89 D3                     MOV         BX,DX 
+04AE    89 C1                     MOV         CX,AX 
+04B0    C5 7E FC                  LDS         DI,dword ptr -0x4[BP] 
+04B3    8B 45 2A                  MOV         AX,word ptr 0x2a[DI] 
+04B6    8B 7D 2C                  MOV         DI,word ptr 0x2c[DI] 
+04B9    89 FA                     MOV         DX,DI 
+04BB    9A 00 00 00 00            CALL        strcmp_ 
+04C0    85 C0                     TEST        AX,AX 
+04C2    75 A1                     JNE         L$78 
+04C4    89 F0                     MOV         AX,SI 
+04C6    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
+04C9    E8 00 00                  CALL        bool far CanReuseImageState( ImageNode::Data far * ) 
+04CC    84 C0                     TEST        AL,AL 
+04CE    74 95                     JE          L$78 
+04D0    C5 7E FC                  LDS         DI,dword ptr -0x4[BP] 
+04D3    83 7D 14 00               CMP         word ptr 0x14[DI],0x0000 
+04D7    76 12                     JBE         L$84 
+04D9    83 7D 16 00               CMP         word ptr 0x16[DI],0x0000 
+04DD    76 0C                     JBE         L$84 
+04DF    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+04E2    80 7C 32 05               CMP         byte ptr 0x32[SI],0x05 
+04E6    74 03                     JE          L$84 
+04E8                          L$83:
+04E8    E9 7A FF                  JMP         L$78 
+04EB                          L$84:
+04EB    C5 7E FC                  LDS         DI,dword ptr -0x4[BP] 
+04EE    83 7D 14 00               CMP         word ptr 0x14[DI],0x0000 
+04F2    76 31                     JBE         L$85 
+04F4    83 7D 16 00               CMP         word ptr 0x16[DI],0x0000 
+04F8    76 2B                     JBE         L$85 
+04FA    C5 7E F8                  LDS         DI,dword ptr -0x8[BP] 
+04FD    83 7D 14 00               CMP         word ptr 0x14[DI],0x0000 
+0501    76 22                     JBE         L$85 
+0503    83 7D 16 00               CMP         word ptr 0x16[DI],0x0000 
+0507    76 1C                     JBE         L$85 
+0509    C5 7E FC                  LDS         DI,dword ptr -0x4[BP] 
+050C    8B 45 14                  MOV         AX,word ptr 0x14[DI] 
+050F    C5 7E F8                  LDS         DI,dword ptr -0x8[BP] 
+0512    3B 45 14                  CMP         AX,word ptr 0x14[DI] 
+0515    75 D1                     JNE         L$83 
+0517    C5 7E FC                  LDS         DI,dword ptr -0x4[BP] 
+051A    8B 45 16                  MOV         AX,word ptr 0x16[DI] 
+051D    C5 7E F8                  LDS         DI,dword ptr -0x8[BP] 
+0520    3B 45 16                  CMP         AX,word ptr 0x16[DI] 
+0523    75 C3                     JNE         L$83 
+0525                          L$85:
+0525    B9 0B 00                  MOV         CX,0x000b 
+0528    C4 7E FC                  LES         DI,dword ptr -0x4[BP] 
+052B    8D 7D 14                  LEA         DI,0x14[DI] 
+052E    C5 76 F8                  LDS         SI,dword ptr -0x8[BP] 
+0531    8D 74 14                  LEA         SI,0x14[SI] 
+0534    F3 A5                     REP MOVSW   
+0536    8B 76 F8                  MOV         SI,word ptr -0x8[BP] 
+0539    8A 44 32                  MOV         AL,byte ptr 0x32[SI] 
+053C    06                        PUSH        ES 
+053D    1F                        POP         DS 
+053E    8B 76 FC                  MOV         SI,word ptr -0x4[BP] 
+0541    88 44 32                  MOV         byte ptr 0x32[SI],AL 
+0544    3C 05                     CMP         AL,0x05 
+0546    74 03                     JE          L$87 
+0548                          L$86:
+0548    E9 57 FB                  JMP         L$11 
+054B                          L$87:
+054B    B8 FF FF                  MOV         AX,0xffff 
+054E    50                        PUSH        AX 
+054F    50                        PUSH        AX 
+0550    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
+0554    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
+0559    05 E0 02                  ADD         AX,0x02e0 
+055C    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
+055F    8B 4E F2                  MOV         CX,word ptr -0xe[BP] 
+0562    9A 00 00 00 00            CALL        void far PageRenderer::MarkNodeDirty( Node far *, int, int ) 
+0567    EB DF                     JMP         L$86 
 
-Routine Size: 951 bytes,    Routine Base: ImgNode_TEXT + 0199
+Routine Size: 976 bytes,    Routine Base: ImgNode_TEXT + 0199
 
-0550                          void far ImageNode::FinishImageLoadSuccess( Node far * ):
-0550    56                        PUSH        SI 
-0551    57                        PUSH        DI 
-0552    55                        PUSH        BP 
-0553    89 E5                     MOV         BP,SP 
-0555    83 EC 10                  SUB         SP,0x0010 
-0558    89 C6                     MOV         SI,AX 
-055A    8E DA                     MOV         DS,DX 
-055C    89 5E F8                  MOV         word ptr -0x8[BP],BX 
-055F    89 4E FA                  MOV         word ptr -0x6[BP],CX 
-0562    89 5E F4                  MOV         word ptr -0xc[BP],BX 
-0565    8E C1                     MOV         ES,CX 
-0567    89 4E F6                  MOV         word ptr -0xa[BP],CX 
-056A    26 80 7F 32 02            CMP         byte ptr ES:0x32[BX],0x02 
-056F    75 24                     JNE         L$87 
-0571    8E D9                     MOV         DS,CX 
-0573    C6 47 32 03               MOV         byte ptr 0x32[BX],0x03 
-0577    36 A0 00 00               MOV         AL,byte ptr SS:AppConfig far App::config 
-057B    24 01                     AND         AL,0x01 
-057D    75 33                     JNE         L$88 
-057F    36 C5 1E 00 00            LDS         BX,dword ptr SS:App far * far App::app 
-0584    80 7F 40 00               CMP         byte ptr 0x40[BX],0x00 
-0588    74 28                     JE          L$88 
-058A    89 D8                     MOV         AX,BX 
-058C    8C DA                     MOV         DX,DS 
-058E    9A 00 00 00 00            CALL        void far Layout::RecalculateLayout() 
-0593    EB 1D                     JMP         L$88 
-0595                          L$87:
-0595    26 C6 47 32 05            MOV         byte ptr ES:0x32[BX],0x05 
-059A    26 FF 77 09               PUSH        word ptr ES:0x9[BX] 
-059E    FF 74 04                  PUSH        word ptr 0x4[SI] 
-05A1    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
-05A5    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
-05AA    05 E0 02                  ADD         AX,0x02e0 
-05AD    9A 00 00 00 00            CALL        void far PageRenderer::MarkNodeDirty( Node far *, int, int ) 
-05B2                          L$88:
-05B2    8B 5E F8                  MOV         BX,word ptr -0x8[BP] 
-05B5    89 5E FC                  MOV         word ptr -0x4[BP],BX 
-05B8    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-05BB    89 46 FE                  MOV         word ptr -0x2[BP],AX 
-05BE    EB 11                     JMP         L$90 
-05C0                          L$89:
-05C0    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-05C3    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-05C6    9A 00 00 00 00            CALL        Node far * far Node::GetNextInTree() 
-05CB    89 46 FC                  MOV         word ptr -0x4[BP],AX 
-05CE    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-05D1                          L$90:
-05D1    83 7E FE 00               CMP         word ptr -0x2[BP],0x0000 
-05D5    75 09                     JNE         L$91 
-05D7    83 7E FC 00               CMP         word ptr -0x4[BP],0x0000 
-05DB    75 03                     JNE         L$91 
-05DD    E9 1D 12                  JMP         L$276 
-05E0                          L$91:
-05E0    C5 5E FC                  LDS         BX,dword ptr -0x4[BP] 
-05E3    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
-05E6    24 7F                     AND         AL,0x7f 
-05E8    34 C0                     XOR         AL,0xc0 
-05EA    04 40                     ADD         AL,0x40 
-05EC    3C 03                     CMP         AL,0x03 
-05EE    75 D0                     JNE         L$89 
-05F0    89 5E F2                  MOV         word ptr -0xe[BP],BX 
-05F3    8C 5E F0                  MOV         word ptr -0x10[BP],DS 
-05F6    8B 57 2A                  MOV         DX,word ptr 0x2a[BX] 
-05F9    8B 47 2C                  MOV         AX,word ptr 0x2c[BX] 
-05FC    85 C0                     TEST        AX,AX 
-05FE    75 04                     JNE         L$92 
-0600    85 D2                     TEST        DX,DX 
-0602    74 BC                     JE          L$89 
-0604                          L$92:
-0604    89 D3                     MOV         BX,DX 
-0606    8B 76 FC                  MOV         SI,word ptr -0x4[BP] 
-0609    8B 4C 2C                  MOV         CX,word ptr 0x2c[SI] 
-060C    C5 76 F4                  LDS         SI,dword ptr -0xc[BP] 
-060F    8B 44 2A                  MOV         AX,word ptr 0x2a[SI] 
-0612    8B 54 2C                  MOV         DX,word ptr 0x2c[SI] 
-0615    9A 00 00 00 00            CALL        strcmp_ 
-061A    85 C0                     TEST        AX,AX 
-061C    75 A2                     JNE         L$89 
-061E    8B 46 FE                  MOV         AX,word ptr -0x2[BP] 
-0621    3B 46 FA                  CMP         AX,word ptr -0x6[BP] 
-0624    75 08                     JNE         L$93 
-0626    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
-0629    3B 5E F8                  CMP         BX,word ptr -0x8[BP] 
-062C    74 92                     JE          L$89 
-062E                          L$93:
-062E    8E D8                     MOV         DS,AX 
-0630    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
-0633    83 7F 14 00               CMP         word ptr 0x14[BX],0x0000 
-0637    76 2C                     JBE         L$96 
-0639    83 7F 16 00               CMP         word ptr 0x16[BX],0x0000 
-063D    76 26                     JBE         L$96 
-063F    8E 5E F0                  MOV         DS,word ptr -0x10[BP] 
-0642    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
-0645    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
-0648    89 F3                     MOV         BX,SI 
-064A    3B 47 14                  CMP         AX,word ptr 0x14[BX] 
-064D    74 03                     JE          L$95 
-064F                          L$94:
-064F    E9 6E FF                  JMP         L$89 
-0652                          L$95:
-0652    8E 5E F0                  MOV         DS,word ptr -0x10[BP] 
-0655    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
-0658    8B 47 16                  MOV         AX,word ptr 0x16[BX] 
-065B    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
-065E    89 F3                     MOV         BX,SI 
-0660    3B 47 16                  CMP         AX,word ptr 0x16[BX] 
-0663    75 EA                     JNE         L$94 
-0665                          L$96:
-0665    B9 0B 00                  MOV         CX,0x000b 
-0668    8E 46 F0                  MOV         ES,word ptr -0x10[BP] 
-066B    8B 5E F2                  MOV         BX,word ptr -0xe[BP] 
-066E    8D 7F 14                  LEA         DI,0x14[BX] 
-0671    C5 5E F4                  LDS         BX,dword ptr -0xc[BP] 
-0674    8D 77 14                  LEA         SI,0x14[BX] 
-0677    F3 A5                     REP MOVSW   
-0679    8A 47 32                  MOV         AL,byte ptr 0x32[BX] 
-067C    06                        PUSH        ES 
-067D    1F                        POP         DS 
-067E    8B 5E F2                  MOV         BX,word ptr -0xe[BP] 
-0681    88 47 32                  MOV         byte ptr 0x32[BX],AL 
-0684    C5 5E F4                  LDS         BX,dword ptr -0xc[BP] 
-0687    80 7F 32 05               CMP         byte ptr 0x32[BX],0x05 
-068B    75 C2                     JNE         L$94 
-068D    B8 FF FF                  MOV         AX,0xffff 
-0690    50                        PUSH        AX 
-0691    50                        PUSH        AX 
-0692    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
-0696    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
-069B    05 E0 02                  ADD         AX,0x02e0 
-069E    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
-06A1    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
-06A4    9A 00 00 00 00            CALL        void far PageRenderer::MarkNodeDirty( Node far *, int, int ) 
-06A9    EB A4                     JMP         L$94 
+0569                          void far ImageNode::FinishImageLoadSuccess( Node far * ):
+0569    56                        PUSH        SI 
+056A    57                        PUSH        DI 
+056B    55                        PUSH        BP 
+056C    89 E5                     MOV         BP,SP 
+056E    83 EC 10                  SUB         SP,0x0010 
+0571    89 C6                     MOV         SI,AX 
+0573    8E DA                     MOV         DS,DX 
+0575    89 5E F8                  MOV         word ptr -0x8[BP],BX 
+0578    89 4E FA                  MOV         word ptr -0x6[BP],CX 
+057B    89 5E F4                  MOV         word ptr -0xc[BP],BX 
+057E    8E C1                     MOV         ES,CX 
+0580    89 4E F6                  MOV         word ptr -0xa[BP],CX 
+0583    26 80 7F 32 02            CMP         byte ptr ES:0x32[BX],0x02 
+0588    75 24                     JNE         L$88 
+058A    8E D9                     MOV         DS,CX 
+058C    C6 47 32 03               MOV         byte ptr 0x32[BX],0x03 
+0590    36 A0 00 00               MOV         AL,byte ptr SS:AppConfig far App::config 
+0594    24 01                     AND         AL,0x01 
+0596    75 33                     JNE         L$89 
+0598    36 C5 1E 00 00            LDS         BX,dword ptr SS:App far * far App::app 
+059D    80 7F 40 00               CMP         byte ptr 0x40[BX],0x00 
+05A1    74 28                     JE          L$89 
+05A3    89 D8                     MOV         AX,BX 
+05A5    8C DA                     MOV         DX,DS 
+05A7    9A 00 00 00 00            CALL        void far Layout::RecalculateLayout() 
+05AC    EB 1D                     JMP         L$89 
+05AE                          L$88:
+05AE    26 C6 47 32 05            MOV         byte ptr ES:0x32[BX],0x05 
+05B3    26 FF 77 09               PUSH        word ptr ES:0x9[BX] 
+05B7    FF 74 04                  PUSH        word ptr 0x4[SI] 
+05BA    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
+05BE    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
+05C3    05 E0 02                  ADD         AX,0x02e0 
+05C6    9A 00 00 00 00            CALL        void far PageRenderer::MarkNodeDirty( Node far *, int, int ) 
+05CB                          L$89:
+05CB    8B 5E F8                  MOV         BX,word ptr -0x8[BP] 
+05CE    89 5E FC                  MOV         word ptr -0x4[BP],BX 
+05D1    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+05D4    89 46 FE                  MOV         word ptr -0x2[BP],AX 
+05D7    EB 11                     JMP         L$91 
+05D9                          L$90:
+05D9    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
+05DC    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+05DF    9A 00 00 00 00            CALL        Node far * far Node::GetNextInTree() 
+05E4    89 46 FC                  MOV         word ptr -0x4[BP],AX 
+05E7    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+05EA                          L$91:
+05EA    83 7E FE 00               CMP         word ptr -0x2[BP],0x0000 
+05EE    75 09                     JNE         L$92 
+05F0    83 7E FC 00               CMP         word ptr -0x4[BP],0x0000 
+05F4    75 03                     JNE         L$92 
+05F6    E9 FB 11                  JMP         L$276 
+05F9                          L$92:
+05F9    C5 5E FC                  LDS         BX,dword ptr -0x4[BP] 
+05FC    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
+05FF    24 7F                     AND         AL,0x7f 
+0601    34 C0                     XOR         AL,0xc0 
+0603    04 40                     ADD         AL,0x40 
+0605    3C 03                     CMP         AL,0x03 
+0607    75 D0                     JNE         L$90 
+0609    89 5E F2                  MOV         word ptr -0xe[BP],BX 
+060C    8C 5E F0                  MOV         word ptr -0x10[BP],DS 
+060F    8B 57 2A                  MOV         DX,word ptr 0x2a[BX] 
+0612    8B 47 2C                  MOV         AX,word ptr 0x2c[BX] 
+0615    85 C0                     TEST        AX,AX 
+0617    75 04                     JNE         L$93 
+0619    85 D2                     TEST        DX,DX 
+061B    74 BC                     JE          L$90 
+061D                          L$93:
+061D    89 D3                     MOV         BX,DX 
+061F    8B 76 FC                  MOV         SI,word ptr -0x4[BP] 
+0622    8B 4C 2C                  MOV         CX,word ptr 0x2c[SI] 
+0625    C5 76 F4                  LDS         SI,dword ptr -0xc[BP] 
+0628    8B 44 2A                  MOV         AX,word ptr 0x2a[SI] 
+062B    8B 54 2C                  MOV         DX,word ptr 0x2c[SI] 
+062E    9A 00 00 00 00            CALL        strcmp_ 
+0633    85 C0                     TEST        AX,AX 
+0635    75 A2                     JNE         L$90 
+0637    8B 46 FE                  MOV         AX,word ptr -0x2[BP] 
+063A    3B 46 FA                  CMP         AX,word ptr -0x6[BP] 
+063D    75 08                     JNE         L$94 
+063F    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
+0642    3B 5E F8                  CMP         BX,word ptr -0x8[BP] 
+0645    74 92                     JE          L$90 
+0647                          L$94:
+0647    8E D8                     MOV         DS,AX 
+0649    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
+064C    83 7F 14 00               CMP         word ptr 0x14[BX],0x0000 
+0650    76 2C                     JBE         L$97 
+0652    83 7F 16 00               CMP         word ptr 0x16[BX],0x0000 
+0656    76 26                     JBE         L$97 
+0658    8E 5E F0                  MOV         DS,word ptr -0x10[BP] 
+065B    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
+065E    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
+0661    89 F3                     MOV         BX,SI 
+0663    3B 47 14                  CMP         AX,word ptr 0x14[BX] 
+0666    74 03                     JE          L$96 
+0668                          L$95:
+0668    E9 6E FF                  JMP         L$90 
+066B                          L$96:
+066B    8E 5E F0                  MOV         DS,word ptr -0x10[BP] 
+066E    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
+0671    8B 47 16                  MOV         AX,word ptr 0x16[BX] 
+0674    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
+0677    89 F3                     MOV         BX,SI 
+0679    3B 47 16                  CMP         AX,word ptr 0x16[BX] 
+067C    75 EA                     JNE         L$95 
+067E                          L$97:
+067E    B9 0B 00                  MOV         CX,0x000b 
+0681    8E 46 F0                  MOV         ES,word ptr -0x10[BP] 
+0684    8B 5E F2                  MOV         BX,word ptr -0xe[BP] 
+0687    8D 7F 14                  LEA         DI,0x14[BX] 
+068A    C5 5E F4                  LDS         BX,dword ptr -0xc[BP] 
+068D    8D 77 14                  LEA         SI,0x14[BX] 
+0690    F3 A5                     REP MOVSW   
+0692    8A 47 32                  MOV         AL,byte ptr 0x32[BX] 
+0695    06                        PUSH        ES 
+0696    1F                        POP         DS 
+0697    8B 5E F2                  MOV         BX,word ptr -0xe[BP] 
+069A    88 47 32                  MOV         byte ptr 0x32[BX],AL 
+069D    C5 5E F4                  LDS         BX,dword ptr -0xc[BP] 
+06A0    80 7F 32 05               CMP         byte ptr 0x32[BX],0x05 
+06A4    75 C2                     JNE         L$95 
+06A6    B8 FF FF                  MOV         AX,0xffff 
+06A9    50                        PUSH        AX 
+06AA    50                        PUSH        AX 
+06AB    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
+06AF    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
+06B4    05 E0 02                  ADD         AX,0x02e0 
+06B7    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
+06BA    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
+06BD    9A 00 00 00 00            CALL        void far PageRenderer::MarkNodeDirty( Node far *, int, int ) 
+06C2    EB A4                     JMP         L$95 
 
-Routine Size: 347 bytes,    Routine Base: ImgNode_TEXT + 0550
+Routine Size: 347 bytes,    Routine Base: ImgNode_TEXT + 0569
 
-06AB                          void far ImageNode::Draw( DrawContext far &, Node far * ):
-06AB    56                        PUSH        SI 
-06AC    57                        PUSH        DI 
-06AD    55                        PUSH        BP 
-06AE    89 E5                     MOV         BP,SP 
-06B0    83 EC 3C                  SUB         SP,0x003c 
-06B3    53                        PUSH        BX 
-06B4    51                        PUSH        CX 
-06B5    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
-06B8    89 5E F6                  MOV         word ptr -0xa[BP],BX 
-06BB    8B 46 0C                  MOV         AX,word ptr 0xc[BP] 
-06BE    89 46 F8                  MOV         word ptr -0x8[BP],AX 
-06C1    36 C5 1E 00 00            LDS         BX,dword ptr SS:App far * far App::app 
-06C6    8A 87 43 02               MOV         AL,byte ptr 0x243[BX] 
-06CA    88 46 FE                  MOV         byte ptr -0x2[BP],AL 
-06CD    C6 46 FC 00               MOV         byte ptr -0x4[BP],0x00 
-06D1    C5 5E 0A                  LDS         BX,dword ptr 0xa[BP] 
-06D4    80 7F 32 05               CMP         byte ptr 0x32[BX],0x05 
-06D8    75 3D                     JNE         L$97 
-06DA    83 C3 1C                  ADD         BX,0x001c 
-06DD    8A 07                     MOV         AL,byte ptr [BX] 
-06DF    84 C0                     TEST        AL,AL 
-06E1    76 34                     JBE         L$97 
-06E3    3C 04                     CMP         AL,0x04 
-06E5    77 30                     JA          L$97 
-06E7    8E D9                     MOV         DS,CX 
-06E9    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-06EC    C5 37                     LDS         SI,dword ptr [BX] 
-06EE    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
-06F1    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
-06F4    89 46 E8                  MOV         word ptr -0x18[BP],AX 
-06F7    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
-06FA    26 FF 77 05               PUSH        word ptr ES:0x5[BX] 
-06FE    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
-0702    8D 47 14                  LEA         AX,0x14[BX] 
-0705    06                        PUSH        ES 
-0706    50                        PUSH        AX 
-0707    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-070A    89 F0                     MOV         AX,SI 
-070C    8C DA                     MOV         DX,DS 
-070E    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
-0711    FF 5D 18                  CALL        dword ptr 0x18[DI] 
-0714    E9 9D 01                  JMP         L$105 
-0717                          L$97:
-0717    C5 5E F6                  LDS         BX,dword ptr -0xa[BP] 
-071A    80 7F 32 04               CMP         byte ptr 0x32[BX],0x04 
-071E    74 03                     JE          L$99 
-0720                          L$98:
-0720    E9 91 01                  JMP         L$105 
-0723                          L$99:
-0723    9A 00 00 00 00            CALL        ImageDecoder far * far ImageDecoder::Get() 
-0728    89 46 F2                  MOV         word ptr -0xe[BP],AX 
-072B    89 56 F4                  MOV         word ptr -0xc[BP],DX 
-072E    85 D2                     TEST        DX,DX 
-0730    75 04                     JNE         L$100 
-0732    85 C0                     TEST        AX,AX 
-0734    74 EA                     JE          L$98 
-0736                          L$100:
-0736    8E DA                     MOV         DS,DX 
-0738    89 C3                     MOV         BX,AX 
-073A    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
-073D    85 C0                     TEST        AX,AX 
-073F    7E DF                     JLE         L$98 
-0741    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
-0744    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-0747    C5 37                     LDS         SI,dword ptr [BX] 
-0749    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
-074C    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
-074F    89 46 E8                  MOV         word ptr -0x18[BP],AX 
-0752    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
-0755    88 46 EA                  MOV         byte ptr -0x16[BP],AL 
-0758    C6 46 EB 00               MOV         byte ptr -0x15[BP],0x00 
-075C    FF 76 EA                  PUSH        word ptr -0x16[BP] 
-075F    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
-0762    26 FF 77 07               PUSH        word ptr ES:0x7[BX] 
-0766    26 FF 77 05               PUSH        word ptr ES:0x5[BX] 
-076A    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
-076E    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-0771    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
-0774    89 F0                     MOV         AX,SI 
-0776    8C DA                     MOV         DX,DS 
-0778    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
-077B    FF 5D 04                  CALL        dword ptr 0x4[DI] 
-077E    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
-0781    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-0784    C5 37                     LDS         SI,dword ptr [BX] 
-0786    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
-0789    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
-078C    89 46 E8                  MOV         word ptr -0x18[BP],AX 
-078F    FF 76 EA                  PUSH        word ptr -0x16[BP] 
-0792    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
-0795    26 FF 77 07               PUSH        word ptr ES:0x7[BX] 
-0799    26 8B 47 05               MOV         AX,word ptr ES:0x5[BX] 
-079D    26 03 47 09               ADD         AX,word ptr ES:0x9[BX] 
-07A1    48                        DEC         AX 
-07A2    50                        PUSH        AX 
-07A3    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
-07A7    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-07AA    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
-07AD    89 F0                     MOV         AX,SI 
-07AF    8C DA                     MOV         DX,DS 
-07B1    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
-07B4    FF 5D 04                  CALL        dword ptr 0x4[DI] 
-07B7    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
-07BA    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-07BD    C5 37                     LDS         SI,dword ptr [BX] 
-07BF    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
-07C2    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
-07C5    89 46 E8                  MOV         word ptr -0x18[BP],AX 
-07C8    FF 76 EA                  PUSH        word ptr -0x16[BP] 
-07CB    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
-07CE    26 8B 47 09               MOV         AX,word ptr ES:0x9[BX] 
-07D2    48                        DEC         AX 
-07D3    48                        DEC         AX 
-07D4    50                        PUSH        AX 
-07D5    26 8B 47 05               MOV         AX,word ptr ES:0x5[BX] 
-07D9    40                        INC         AX 
-07DA    50                        PUSH        AX 
-07DB    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
-07DF    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-07E2    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
-07E5    89 F0                     MOV         AX,SI 
-07E7    8C DA                     MOV         DX,DS 
-07E9    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
-07EC    FF 5D 08                  CALL        dword ptr 0x8[DI] 
-07EF    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
-07F2    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-07F5    C5 37                     LDS         SI,dword ptr [BX] 
-07F7    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
-07FA    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
-07FD    89 46 E8                  MOV         word ptr -0x18[BP],AX 
-0800    FF 76 EA                  PUSH        word ptr -0x16[BP] 
-0803    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
-0806    26 8B 47 09               MOV         AX,word ptr ES:0x9[BX] 
-080A    48                        DEC         AX 
-080B    48                        DEC         AX 
-080C    50                        PUSH        AX 
-080D    26 8B 47 05               MOV         AX,word ptr ES:0x5[BX] 
-0811    40                        INC         AX 
-0812    50                        PUSH        AX 
-0813    26 8B 47 03               MOV         AX,word ptr ES:0x3[BX] 
-0817    26 03 47 07               ADD         AX,word ptr ES:0x7[BX] 
-081B    48                        DEC         AX 
-081C    50                        PUSH        AX 
-081D    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-0820    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
-0823    89 F0                     MOV         AX,SI 
-0825    8C DA                     MOV         DX,DS 
-0827    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
-082A    FF 5D 08                  CALL        dword ptr 0x8[DI] 
-082D    B9 08 00                  MOV         CX,0x0008 
-0830    16                        PUSH        SS 
-0831    07                        POP         ES 
-0832    8D 7E D4                  LEA         DI,-0x2c[BP] 
-0835    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
-0838    8B 76 C2                  MOV         SI,word ptr -0x3e[BP] 
-083B    F3 A5                     REP MOVSW   
-083D    C5 5E F2                  LDS         BX,dword ptr -0xe[BP] 
-0840    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
-0843    C5 5E 0A                  LDS         BX,dword ptr 0xa[BP] 
-0846    8B 77 05                  MOV         SI,word ptr 0x5[BX] 
-0849    01 C6                     ADD         SI,AX 
-084B    8B 57 03                  MOV         DX,word ptr 0x3[BX] 
-084E    03 57 07                  ADD         DX,word ptr 0x7[BX] 
-0851    8B 47 03                  MOV         AX,word ptr 0x3[BX] 
-0854    8B 5F 05                  MOV         BX,word ptr 0x5[BX] 
-0857    03 46 E0                  ADD         AX,word ptr -0x20[BP] 
-085A    8B 4E E0                  MOV         CX,word ptr -0x20[BP] 
-085D    01 D1                     ADD         CX,DX 
-085F    03 5E E2                  ADD         BX,word ptr -0x1e[BP] 
-0862    8B 56 E2                  MOV         DX,word ptr -0x1e[BP] 
-0865    01 F2                     ADD         DX,SI 
-0867    3B 46 D8                  CMP         AX,word ptr -0x28[BP] 
-086A    7E 03                     JLE         L$101 
-086C    89 46 D8                  MOV         word ptr -0x28[BP],AX 
-086F                          L$101:
-086F    3B 4E DC                  CMP         CX,word ptr -0x24[BP] 
-0872    7D 03                     JGE         L$102 
-0874    89 4E DC                  MOV         word ptr -0x24[BP],CX 
-0877                          L$102:
-0877    3B 5E DA                  CMP         BX,word ptr -0x26[BP] 
-087A    7E 03                     JLE         L$103 
-087C    89 5E DA                  MOV         word ptr -0x26[BP],BX 
-087F                          L$103:
-087F    3B 56 DE                  CMP         DX,word ptr -0x22[BP] 
-0882    7D 03                     JGE         L$104 
-0884    89 56 DE                  MOV         word ptr -0x22[BP],DX 
-0887                          L$104:
-0887    C5 5E D4                  LDS         BX,dword ptr -0x2c[BP] 
-088A    C5 77 0A                  LDS         SI,dword ptr 0xa[BX] 
-088D    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
-0890    26 FF 77 05               PUSH        word ptr ES:0x5[BX] 
-0894    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
-0898    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
-089B    05 14 00                  ADD         AX,0x0014 
-089E    FF 76 F8                  PUSH        word ptr -0x8[BP] 
-08A1    50                        PUSH        AX 
-08A2    8C D1                     MOV         CX,SS 
-08A4    8D 5E D4                  LEA         BX,-0x2c[BP] 
-08A7    8B 46 D4                  MOV         AX,word ptr -0x2c[BP] 
-08AA    8B 56 D6                  MOV         DX,word ptr -0x2a[BP] 
-08AD    FF 5C 18                  CALL        dword ptr 0x18[SI] 
-08B0    C6 46 FC 01               MOV         byte ptr -0x4[BP],0x01 
-08B4                          L$105:
-08B4    C5 5E F6                  LDS         BX,dword ptr -0xa[BP] 
-08B7    80 7F 32 05               CMP         byte ptr 0x32[BX],0x05 
-08BB    75 0D                     JNE         L$106 
-08BD    83 C3 1C                  ADD         BX,0x001c 
-08C0    8A 07                     MOV         AL,byte ptr [BX] 
-08C2    84 C0                     TEST        AL,AL 
-08C4    76 04                     JBE         L$106 
-08C6    3C 04                     CMP         AL,0x04 
-08C8    76 6D                     JBE         L$109 
-08CA                          L$106:
-08CA    80 7E FC 00               CMP         byte ptr -0x4[BP],0x00 
-08CE    75 67                     JNE         L$109 
-08D0    C5 5E F6                  LDS         BX,dword ptr -0xa[BP] 
-08D3    80 7F 32 06               CMP         byte ptr 0x32[BX],0x06 
-08D7    75 0B                     JNE         L$107 
-08D9    36 8B 0E 10 00            MOV         CX,word ptr SS:DataPack far Assets+0x10 
-08DE    36 A1 12 00               MOV         AX,word ptr SS:DataPack far Assets+0x12 
-08E2    EB 09                     JMP         L$108 
-08E4                          L$107:
-08E4    36 8B 0E 0C 00            MOV         CX,word ptr SS:DataPack far Assets+0xc 
-08E9    36 A1 0E 00               MOV         AX,word ptr SS:DataPack far Assets+0xe 
-08ED                          L$108:
-08ED    89 46 F0                  MOV         word ptr -0x10[BP],AX 
-08F0    89 4E EE                  MOV         word ptr -0x12[BP],CX 
-08F3    8B 46 F0                  MOV         AX,word ptr -0x10[BP] 
-08F6    89 46 EC                  MOV         word ptr -0x14[BP],AX 
-08F9    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
-08FC    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
-08FF    0E                        PUSH        CS 
-0900    E8 00 00                  CALL        bool far ImageNode::Data::IsBrokenImageWithoutDimensions() 
-0903    84 C0                     TEST        AL,AL 
-0905    74 33                     JE          L$110 
-0907    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
-090A    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-090D    C5 37                     LDS         SI,dword ptr [BX] 
-090F    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
-0912    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
-0915    89 46 E8                  MOV         word ptr -0x18[BP],AX 
-0918    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
-091B    26 FF 77 05               PUSH        word ptr ES:0x5[BX] 
-091F    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
-0923    FF 76 F0                  PUSH        word ptr -0x10[BP] 
-0926    51                        PUSH        CX 
-0927    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-092A    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
-092D    89 F0                     MOV         AX,SI 
-092F    8C DA                     MOV         DX,DS 
-0931    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
-0934    FF 5D 18                  CALL        dword ptr 0x18[DI] 
-0937                          L$109:
-0937    E9 0C 02                  JMP         L$116 
-093A                          L$110:
-093A    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
-093D    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-0940    C5 37                     LDS         SI,dword ptr [BX] 
-0942    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
-0945    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
-0948    89 46 E8                  MOV         word ptr -0x18[BP],AX 
-094B    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
-094E    88 46 EA                  MOV         byte ptr -0x16[BP],AL 
-0951    C6 46 EB 00               MOV         byte ptr -0x15[BP],0x00 
-0955    FF 76 EA                  PUSH        word ptr -0x16[BP] 
-0958    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
-095B    26 FF 77 07               PUSH        word ptr ES:0x7[BX] 
-095F    26 FF 77 05               PUSH        word ptr ES:0x5[BX] 
-0963    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
-0967    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-096A    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
-096D    89 F0                     MOV         AX,SI 
-096F    8C DA                     MOV         DX,DS 
-0971    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
-0974    FF 5D 04                  CALL        dword ptr 0x4[DI] 
-0977    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
-097A    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-097D    C5 37                     LDS         SI,dword ptr [BX] 
-097F    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
-0982    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
-0985    89 46 E8                  MOV         word ptr -0x18[BP],AX 
-0988    FF 76 EA                  PUSH        word ptr -0x16[BP] 
-098B    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
-098E    26 FF 77 07               PUSH        word ptr ES:0x7[BX] 
-0992    26 8B 47 05               MOV         AX,word ptr ES:0x5[BX] 
-0996    26 03 47 09               ADD         AX,word ptr ES:0x9[BX] 
-099A    48                        DEC         AX 
-099B    50                        PUSH        AX 
-099C    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
-09A0    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-09A3    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
-09A6    89 F0                     MOV         AX,SI 
-09A8    8C DA                     MOV         DX,DS 
-09AA    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
-09AD    FF 5D 04                  CALL        dword ptr 0x4[DI] 
-09B0    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
-09B3    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-09B6    C5 37                     LDS         SI,dword ptr [BX] 
-09B8    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
-09BB    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
-09BE    89 46 E8                  MOV         word ptr -0x18[BP],AX 
-09C1    FF 76 EA                  PUSH        word ptr -0x16[BP] 
-09C4    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
-09C7    26 8B 47 09               MOV         AX,word ptr ES:0x9[BX] 
-09CB    48                        DEC         AX 
-09CC    48                        DEC         AX 
-09CD    50                        PUSH        AX 
-09CE    26 8B 47 05               MOV         AX,word ptr ES:0x5[BX] 
-09D2    40                        INC         AX 
-09D3    50                        PUSH        AX 
-09D4    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
-09D8    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-09DB    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
-09DE    89 F0                     MOV         AX,SI 
-09E0    8C DA                     MOV         DX,DS 
-09E2    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
-09E5    FF 5D 08                  CALL        dword ptr 0x8[DI] 
-09E8    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
-09EB    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-09EE    C5 37                     LDS         SI,dword ptr [BX] 
-09F0    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
-09F3    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
-09F6    89 46 E8                  MOV         word ptr -0x18[BP],AX 
-09F9    FF 76 EA                  PUSH        word ptr -0x16[BP] 
-09FC    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
-09FF    26 8B 47 09               MOV         AX,word ptr ES:0x9[BX] 
-0A03    48                        DEC         AX 
-0A04    48                        DEC         AX 
-0A05    50                        PUSH        AX 
-0A06    26 8B 47 05               MOV         AX,word ptr ES:0x5[BX] 
-0A0A    40                        INC         AX 
-0A0B    50                        PUSH        AX 
-0A0C    26 8B 47 03               MOV         AX,word ptr ES:0x3[BX] 
-0A10    26 03 47 07               ADD         AX,word ptr ES:0x7[BX] 
-0A14    48                        DEC         AX 
-0A15    50                        PUSH        AX 
-0A16    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-0A19    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
-0A1C    89 F0                     MOV         AX,SI 
-0A1E    8C DA                     MOV         DX,DS 
-0A20    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
-0A23    FF 5D 08                  CALL        dword ptr 0x8[DI] 
-0A26    B9 08 00                  MOV         CX,0x0008 
-0A29    16                        PUSH        SS 
-0A2A    07                        POP         ES 
-0A2B    8D 7E C4                  LEA         DI,-0x3c[BP] 
-0A2E    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
-0A31    8B 76 C2                  MOV         SI,word ptr -0x3e[BP] 
-0A34    F3 A5                     REP MOVSW   
-0A36    C5 5E 0A                  LDS         BX,dword ptr 0xa[BP] 
-0A39    8B 47 05                  MOV         AX,word ptr 0x5[BX] 
-0A3C    03 47 09                  ADD         AX,word ptr 0x9[BX] 
-0A3F    8B 57 03                  MOV         DX,word ptr 0x3[BX] 
-0A42    03 57 07                  ADD         DX,word ptr 0x7[BX] 
-0A45    8B 5F 05                  MOV         BX,word ptr 0x5[BX] 
-0A48    8D 77 01                  LEA         SI,0x1[BX] 
-0A4B    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
-0A4E    8B 4F 03                  MOV         CX,word ptr 0x3[BX] 
-0A51    41                        INC         CX 
-0A52    4A                        DEC         DX 
-0A53    89 C3                     MOV         BX,AX 
-0A55    4B                        DEC         BX 
-0A56    03 4E D0                  ADD         CX,word ptr -0x30[BP] 
-0A59    03 56 D0                  ADD         DX,word ptr -0x30[BP] 
-0A5C    8B 46 D2                  MOV         AX,word ptr -0x2e[BP] 
-0A5F    01 F0                     ADD         AX,SI 
-0A61    03 5E D2                  ADD         BX,word ptr -0x2e[BP] 
-0A64    3B 4E C8                  CMP         CX,word ptr -0x38[BP] 
-0A67    7E 03                     JLE         L$111 
-0A69    89 4E C8                  MOV         word ptr -0x38[BP],CX 
-0A6C                          L$111:
-0A6C    3B 56 CC                  CMP         DX,word ptr -0x34[BP] 
-0A6F    7D 03                     JGE         L$112 
-0A71    89 56 CC                  MOV         word ptr -0x34[BP],DX 
-0A74                          L$112:
-0A74    3B 46 CA                  CMP         AX,word ptr -0x36[BP] 
-0A77    7E 03                     JLE         L$113 
-0A79    89 46 CA                  MOV         word ptr -0x36[BP],AX 
-0A7C                          L$113:
-0A7C    3B 5E CE                  CMP         BX,word ptr -0x32[BP] 
-0A7F    7D 03                     JGE         L$114 
-0A81    89 5E CE                  MOV         word ptr -0x32[BP],BX 
-0A84                          L$114:
-0A84    C5 5E C4                  LDS         BX,dword ptr -0x3c[BP] 
-0A87    C5 77 0A                  LDS         SI,dword ptr 0xa[BX] 
-0A8A    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
-0A8D    26 8B 47 05               MOV         AX,word ptr ES:0x5[BX] 
-0A91    40                        INC         AX 
-0A92    40                        INC         AX 
-0A93    50                        PUSH        AX 
-0A94    26 8B 47 03               MOV         AX,word ptr ES:0x3[BX] 
-0A98    40                        INC         AX 
-0A99    40                        INC         AX 
-0A9A    50                        PUSH        AX 
-0A9B    FF 76 EC                  PUSH        word ptr -0x14[BP] 
-0A9E    FF 76 EE                  PUSH        word ptr -0x12[BP] 
-0AA1    8C D1                     MOV         CX,SS 
-0AA3    8D 5E C4                  LEA         BX,-0x3c[BP] 
-0AA6    8B 46 C4                  MOV         AX,word ptr -0x3c[BP] 
-0AA9    8B 56 C6                  MOV         DX,word ptr -0x3a[BP] 
-0AAC    FF 5C 18                  CALL        dword ptr 0x18[SI] 
-0AAF    C5 5E F6                  LDS         BX,dword ptr -0xa[BP] 
-0AB2    8B 57 2E                  MOV         DX,word ptr 0x2e[BX] 
-0AB5    8B 47 30                  MOV         AX,word ptr 0x30[BX] 
-0AB8    85 C0                     TEST        AX,AX 
-0ABA    75 07                     JNE         L$115 
-0ABC    85 D2                     TEST        DX,DX 
-0ABE    75 03                     JNE         L$115 
-0AC0    E9 83 00                  JMP         L$116 
-0AC3                          L$115:
-0AC3    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
-0AC6    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-0AC9    9A 00 00 00 00            CALL        Font far * far Node::GetStyleFont() 
-0ACE    89 C1                     MOV         CX,AX 
-0AD0    89 D7                     MOV         DI,DX 
-0AD2    36 C5 1E 00 00            LDS         BX,dword ptr SS:App far * far App::app 
-0AD7    8A 87 43 02               MOV         AL,byte ptr 0x243[BX] 
-0ADB    88 46 FA                  MOV         byte ptr -0x6[BP],AL 
-0ADE    8B 5E C4                  MOV         BX,word ptr -0x3c[BP] 
-0AE1    89 5E E6                  MOV         word ptr -0x1a[BP],BX 
-0AE4    8B 46 C6                  MOV         AX,word ptr -0x3a[BP] 
-0AE7    89 46 E4                  MOV         word ptr -0x1c[BP],AX 
-0AEA    8E D8                     MOV         DS,AX 
-0AEC    8B 77 0A                  MOV         SI,word ptr 0xa[BX] 
-0AEF    8B 47 0C                  MOV         AX,word ptr 0xc[BX] 
-0AF2    89 46 E8                  MOV         word ptr -0x18[BP],AX 
-0AF5    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
-0AF8    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-0AFB    9A 00 00 00 00            CALL        ElementStyle const far & far Node::GetStyle() 
-0B00    89 C3                     MOV         BX,AX 
-0B02    8E DA                     MOV         DS,DX 
-0B04    8A 07                     MOV         AL,byte ptr [BX] 
-0B06    34 80                     XOR         AL,0x80 
-0B08    04 80                     ADD         AL,0x80 
-0B0A    98                        CBW         
-0B0B    50                        PUSH        AX 
-0B0C    8A 46 FA                  MOV         AL,byte ptr -0x6[BP] 
-0B0F    30 E4                     XOR         AH,AH 
-0B11    50                        PUSH        AX 
-0B12    C5 5E 0A                  LDS         BX,dword ptr 0xa[BP] 
-0B15    8B 47 05                  MOV         AX,word ptr 0x5[BX] 
-0B18    40                        INC         AX 
-0B19    40                        INC         AX 
-0B1A    50                        PUSH        AX 
-0B1B    8B 47 03                  MOV         AX,word ptr 0x3[BX] 
-0B1E    8E 5E EC                  MOV         DS,word ptr -0x14[BP] 
-0B21    8B 5E EE                  MOV         BX,word ptr -0x12[BP] 
-0B24    03 07                     ADD         AX,word ptr [BX] 
-0B26    05 04 00                  ADD         AX,0x0004 
-0B29    50                        PUSH        AX 
-0B2A    C5 5E F6                  LDS         BX,dword ptr -0xa[BP] 
-0B2D    FF 77 30                  PUSH        word ptr 0x30[BX] 
-0B30    FF 77 2E                  PUSH        word ptr 0x2e[BX] 
-0B33    57                        PUSH        DI 
-0B34    51                        PUSH        CX 
-0B35    8C D1                     MOV         CX,SS 
-0B37    8D 5E C4                  LEA         BX,-0x3c[BP] 
-0B3A    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
-0B3D    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
-0B40    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
-0B43    FF 5C 14                  CALL        dword ptr 0x14[SI] 
-0B46                          L$116:
-0B46    36 C5 1E 00 00            LDS         BX,dword ptr SS:App far * far App::app 
-0B4B    81 C3 22 1D               ADD         BX,0x1d22 
-0B4F    8B 87 18 02               MOV         AX,word ptr 0x218[BX] 
-0B53    8B 8F 1A 02               MOV         CX,word ptr 0x21a[BX] 
-0B57    85 C9                     TEST        CX,CX 
-0B59    75 04                     JNE         L$117 
-0B5B    85 C0                     TEST        AX,AX 
-0B5D    74 45                     JE          L$118 
+06C4                          void far ImageNode::Draw( DrawContext far &, Node far * ):
+06C4    56                        PUSH        SI 
+06C5    57                        PUSH        DI 
+06C6    55                        PUSH        BP 
+06C7    89 E5                     MOV         BP,SP 
+06C9    83 EC 3C                  SUB         SP,0x003c 
+06CC    53                        PUSH        BX 
+06CD    51                        PUSH        CX 
+06CE    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
+06D1    89 5E F6                  MOV         word ptr -0xa[BP],BX 
+06D4    8B 46 0C                  MOV         AX,word ptr 0xc[BP] 
+06D7    89 46 F8                  MOV         word ptr -0x8[BP],AX 
+06DA    36 C5 1E 00 00            LDS         BX,dword ptr SS:App far * far App::app 
+06DF    8A 87 43 02               MOV         AL,byte ptr 0x243[BX] 
+06E3    88 46 FE                  MOV         byte ptr -0x2[BP],AL 
+06E6    C6 46 FC 00               MOV         byte ptr -0x4[BP],0x00 
+06EA    C5 5E 0A                  LDS         BX,dword ptr 0xa[BP] 
+06ED    80 7F 32 05               CMP         byte ptr 0x32[BX],0x05 
+06F1    75 3D                     JNE         L$98 
+06F3    83 C3 1C                  ADD         BX,0x001c 
+06F6    8A 07                     MOV         AL,byte ptr [BX] 
+06F8    84 C0                     TEST        AL,AL 
+06FA    76 34                     JBE         L$98 
+06FC    3C 04                     CMP         AL,0x04 
+06FE    77 30                     JA          L$98 
+0700    8E D9                     MOV         DS,CX 
+0702    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+0705    C5 37                     LDS         SI,dword ptr [BX] 
+0707    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
+070A    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
+070D    89 46 E8                  MOV         word ptr -0x18[BP],AX 
+0710    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
+0713    26 FF 77 05               PUSH        word ptr ES:0x5[BX] 
+0717    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
+071B    8D 47 14                  LEA         AX,0x14[BX] 
+071E    06                        PUSH        ES 
+071F    50                        PUSH        AX 
+0720    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+0723    89 F0                     MOV         AX,SI 
+0725    8C DA                     MOV         DX,DS 
+0727    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
+072A    FF 5D 18                  CALL        dword ptr 0x18[DI] 
+072D    E9 9D 01                  JMP         L$106 
+0730                          L$98:
+0730    C5 5E F6                  LDS         BX,dword ptr -0xa[BP] 
+0733    80 7F 32 04               CMP         byte ptr 0x32[BX],0x04 
+0737    74 03                     JE          L$100 
+0739                          L$99:
+0739    E9 91 01                  JMP         L$106 
+073C                          L$100:
+073C    9A 00 00 00 00            CALL        ImageDecoder far * far ImageDecoder::Get() 
+0741    89 46 F2                  MOV         word ptr -0xe[BP],AX 
+0744    89 56 F4                  MOV         word ptr -0xc[BP],DX 
+0747    85 D2                     TEST        DX,DX 
+0749    75 04                     JNE         L$101 
+074B    85 C0                     TEST        AX,AX 
+074D    74 EA                     JE          L$99 
+074F                          L$101:
+074F    8E DA                     MOV         DS,DX 
+0751    89 C3                     MOV         BX,AX 
+0753    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
+0756    85 C0                     TEST        AX,AX 
+0758    7E DF                     JLE         L$99 
+075A    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
+075D    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+0760    C5 37                     LDS         SI,dword ptr [BX] 
+0762    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
+0765    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
+0768    89 46 E8                  MOV         word ptr -0x18[BP],AX 
+076B    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
+076E    88 46 EA                  MOV         byte ptr -0x16[BP],AL 
+0771    C6 46 EB 00               MOV         byte ptr -0x15[BP],0x00 
+0775    FF 76 EA                  PUSH        word ptr -0x16[BP] 
+0778    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
+077B    26 FF 77 07               PUSH        word ptr ES:0x7[BX] 
+077F    26 FF 77 05               PUSH        word ptr ES:0x5[BX] 
+0783    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
+0787    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+078A    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
+078D    89 F0                     MOV         AX,SI 
+078F    8C DA                     MOV         DX,DS 
+0791    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
+0794    FF 5D 04                  CALL        dword ptr 0x4[DI] 
+0797    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
+079A    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+079D    C5 37                     LDS         SI,dword ptr [BX] 
+079F    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
+07A2    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
+07A5    89 46 E8                  MOV         word ptr -0x18[BP],AX 
+07A8    FF 76 EA                  PUSH        word ptr -0x16[BP] 
+07AB    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
+07AE    26 FF 77 07               PUSH        word ptr ES:0x7[BX] 
+07B2    26 8B 47 05               MOV         AX,word ptr ES:0x5[BX] 
+07B6    26 03 47 09               ADD         AX,word ptr ES:0x9[BX] 
+07BA    48                        DEC         AX 
+07BB    50                        PUSH        AX 
+07BC    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
+07C0    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+07C3    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
+07C6    89 F0                     MOV         AX,SI 
+07C8    8C DA                     MOV         DX,DS 
+07CA    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
+07CD    FF 5D 04                  CALL        dword ptr 0x4[DI] 
+07D0    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
+07D3    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+07D6    C5 37                     LDS         SI,dword ptr [BX] 
+07D8    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
+07DB    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
+07DE    89 46 E8                  MOV         word ptr -0x18[BP],AX 
+07E1    FF 76 EA                  PUSH        word ptr -0x16[BP] 
+07E4    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
+07E7    26 8B 47 09               MOV         AX,word ptr ES:0x9[BX] 
+07EB    48                        DEC         AX 
+07EC    48                        DEC         AX 
+07ED    50                        PUSH        AX 
+07EE    26 8B 47 05               MOV         AX,word ptr ES:0x5[BX] 
+07F2    40                        INC         AX 
+07F3    50                        PUSH        AX 
+07F4    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
+07F8    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+07FB    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
+07FE    89 F0                     MOV         AX,SI 
+0800    8C DA                     MOV         DX,DS 
+0802    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
+0805    FF 5D 08                  CALL        dword ptr 0x8[DI] 
+0808    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
+080B    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+080E    C5 37                     LDS         SI,dword ptr [BX] 
+0810    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
+0813    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
+0816    89 46 E8                  MOV         word ptr -0x18[BP],AX 
+0819    FF 76 EA                  PUSH        word ptr -0x16[BP] 
+081C    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
+081F    26 8B 47 09               MOV         AX,word ptr ES:0x9[BX] 
+0823    48                        DEC         AX 
+0824    48                        DEC         AX 
+0825    50                        PUSH        AX 
+0826    26 8B 47 05               MOV         AX,word ptr ES:0x5[BX] 
+082A    40                        INC         AX 
+082B    50                        PUSH        AX 
+082C    26 8B 47 03               MOV         AX,word ptr ES:0x3[BX] 
+0830    26 03 47 07               ADD         AX,word ptr ES:0x7[BX] 
+0834    48                        DEC         AX 
+0835    50                        PUSH        AX 
+0836    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+0839    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
+083C    89 F0                     MOV         AX,SI 
+083E    8C DA                     MOV         DX,DS 
+0840    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
+0843    FF 5D 08                  CALL        dword ptr 0x8[DI] 
+0846    B9 08 00                  MOV         CX,0x0008 
+0849    16                        PUSH        SS 
+084A    07                        POP         ES 
+084B    8D 7E D4                  LEA         DI,-0x2c[BP] 
+084E    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
+0851    8B 76 C2                  MOV         SI,word ptr -0x3e[BP] 
+0854    F3 A5                     REP MOVSW   
+0856    C5 5E F2                  LDS         BX,dword ptr -0xe[BP] 
+0859    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
+085C    C5 5E 0A                  LDS         BX,dword ptr 0xa[BP] 
+085F    8B 77 05                  MOV         SI,word ptr 0x5[BX] 
+0862    01 C6                     ADD         SI,AX 
+0864    8B 57 03                  MOV         DX,word ptr 0x3[BX] 
+0867    03 57 07                  ADD         DX,word ptr 0x7[BX] 
+086A    8B 47 03                  MOV         AX,word ptr 0x3[BX] 
+086D    8B 5F 05                  MOV         BX,word ptr 0x5[BX] 
+0870    03 46 E0                  ADD         AX,word ptr -0x20[BP] 
+0873    8B 4E E0                  MOV         CX,word ptr -0x20[BP] 
+0876    01 D1                     ADD         CX,DX 
+0878    03 5E E2                  ADD         BX,word ptr -0x1e[BP] 
+087B    8B 56 E2                  MOV         DX,word ptr -0x1e[BP] 
+087E    01 F2                     ADD         DX,SI 
+0880    3B 46 D8                  CMP         AX,word ptr -0x28[BP] 
+0883    7E 03                     JLE         L$102 
+0885    89 46 D8                  MOV         word ptr -0x28[BP],AX 
+0888                          L$102:
+0888    3B 4E DC                  CMP         CX,word ptr -0x24[BP] 
+088B    7D 03                     JGE         L$103 
+088D    89 4E DC                  MOV         word ptr -0x24[BP],CX 
+0890                          L$103:
+0890    3B 5E DA                  CMP         BX,word ptr -0x26[BP] 
+0893    7E 03                     JLE         L$104 
+0895    89 5E DA                  MOV         word ptr -0x26[BP],BX 
+0898                          L$104:
+0898    3B 56 DE                  CMP         DX,word ptr -0x22[BP] 
+089B    7D 03                     JGE         L$105 
+089D    89 56 DE                  MOV         word ptr -0x22[BP],DX 
+08A0                          L$105:
+08A0    C5 5E D4                  LDS         BX,dword ptr -0x2c[BP] 
+08A3    C5 77 0A                  LDS         SI,dword ptr 0xa[BX] 
+08A6    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
+08A9    26 FF 77 05               PUSH        word ptr ES:0x5[BX] 
+08AD    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
+08B1    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
+08B4    05 14 00                  ADD         AX,0x0014 
+08B7    FF 76 F8                  PUSH        word ptr -0x8[BP] 
+08BA    50                        PUSH        AX 
+08BB    8C D1                     MOV         CX,SS 
+08BD    8D 5E D4                  LEA         BX,-0x2c[BP] 
+08C0    8B 46 D4                  MOV         AX,word ptr -0x2c[BP] 
+08C3    8B 56 D6                  MOV         DX,word ptr -0x2a[BP] 
+08C6    FF 5C 18                  CALL        dword ptr 0x18[SI] 
+08C9    C6 46 FC 01               MOV         byte ptr -0x4[BP],0x01 
+08CD                          L$106:
+08CD    C5 5E F6                  LDS         BX,dword ptr -0xa[BP] 
+08D0    80 7F 32 05               CMP         byte ptr 0x32[BX],0x05 
+08D4    75 0D                     JNE         L$107 
+08D6    83 C3 1C                  ADD         BX,0x001c 
+08D9    8A 07                     MOV         AL,byte ptr [BX] 
+08DB    84 C0                     TEST        AL,AL 
+08DD    76 04                     JBE         L$107 
+08DF    3C 04                     CMP         AL,0x04 
+08E1    76 6D                     JBE         L$110 
+08E3                          L$107:
+08E3    80 7E FC 00               CMP         byte ptr -0x4[BP],0x00 
+08E7    75 67                     JNE         L$110 
+08E9    C5 5E F6                  LDS         BX,dword ptr -0xa[BP] 
+08EC    80 7F 32 06               CMP         byte ptr 0x32[BX],0x06 
+08F0    75 0B                     JNE         L$108 
+08F2    36 8B 0E 10 00            MOV         CX,word ptr SS:DataPack far Assets+0x10 
+08F7    36 A1 12 00               MOV         AX,word ptr SS:DataPack far Assets+0x12 
+08FB    EB 09                     JMP         L$109 
+08FD                          L$108:
+08FD    36 8B 0E 0C 00            MOV         CX,word ptr SS:DataPack far Assets+0xc 
+0902    36 A1 0E 00               MOV         AX,word ptr SS:DataPack far Assets+0xe 
+0906                          L$109:
+0906    89 46 F0                  MOV         word ptr -0x10[BP],AX 
+0909    89 4E EE                  MOV         word ptr -0x12[BP],CX 
+090C    8B 46 F0                  MOV         AX,word ptr -0x10[BP] 
+090F    89 46 EC                  MOV         word ptr -0x14[BP],AX 
+0912    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
+0915    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
+0918    0E                        PUSH        CS 
+0919    E8 00 00                  CALL        bool far ImageNode::Data::IsBrokenImageWithoutDimensions() 
+091C    84 C0                     TEST        AL,AL 
+091E    74 33                     JE          L$111 
+0920    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
+0923    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+0926    C5 37                     LDS         SI,dword ptr [BX] 
+0928    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
+092B    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
+092E    89 46 E8                  MOV         word ptr -0x18[BP],AX 
+0931    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
+0934    26 FF 77 05               PUSH        word ptr ES:0x5[BX] 
+0938    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
+093C    FF 76 F0                  PUSH        word ptr -0x10[BP] 
+093F    51                        PUSH        CX 
+0940    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+0943    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
+0946    89 F0                     MOV         AX,SI 
+0948    8C DA                     MOV         DX,DS 
+094A    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
+094D    FF 5D 18                  CALL        dword ptr 0x18[DI] 
+0950                          L$110:
+0950    E9 0C 02                  JMP         L$117 
+0953                          L$111:
+0953    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
+0956    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+0959    C5 37                     LDS         SI,dword ptr [BX] 
+095B    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
+095E    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
+0961    89 46 E8                  MOV         word ptr -0x18[BP],AX 
+0964    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
+0967    88 46 EA                  MOV         byte ptr -0x16[BP],AL 
+096A    C6 46 EB 00               MOV         byte ptr -0x15[BP],0x00 
+096E    FF 76 EA                  PUSH        word ptr -0x16[BP] 
+0971    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
+0974    26 FF 77 07               PUSH        word ptr ES:0x7[BX] 
+0978    26 FF 77 05               PUSH        word ptr ES:0x5[BX] 
+097C    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
+0980    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+0983    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
+0986    89 F0                     MOV         AX,SI 
+0988    8C DA                     MOV         DX,DS 
+098A    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
+098D    FF 5D 04                  CALL        dword ptr 0x4[DI] 
+0990    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
+0993    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+0996    C5 37                     LDS         SI,dword ptr [BX] 
+0998    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
+099B    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
+099E    89 46 E8                  MOV         word ptr -0x18[BP],AX 
+09A1    FF 76 EA                  PUSH        word ptr -0x16[BP] 
+09A4    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
+09A7    26 FF 77 07               PUSH        word ptr ES:0x7[BX] 
+09AB    26 8B 47 05               MOV         AX,word ptr ES:0x5[BX] 
+09AF    26 03 47 09               ADD         AX,word ptr ES:0x9[BX] 
+09B3    48                        DEC         AX 
+09B4    50                        PUSH        AX 
+09B5    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
+09B9    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+09BC    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
+09BF    89 F0                     MOV         AX,SI 
+09C1    8C DA                     MOV         DX,DS 
+09C3    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
+09C6    FF 5D 04                  CALL        dword ptr 0x4[DI] 
+09C9    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
+09CC    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+09CF    C5 37                     LDS         SI,dword ptr [BX] 
+09D1    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
+09D4    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
+09D7    89 46 E8                  MOV         word ptr -0x18[BP],AX 
+09DA    FF 76 EA                  PUSH        word ptr -0x16[BP] 
+09DD    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
+09E0    26 8B 47 09               MOV         AX,word ptr ES:0x9[BX] 
+09E4    48                        DEC         AX 
+09E5    48                        DEC         AX 
+09E6    50                        PUSH        AX 
+09E7    26 8B 47 05               MOV         AX,word ptr ES:0x5[BX] 
+09EB    40                        INC         AX 
+09EC    50                        PUSH        AX 
+09ED    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
+09F1    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+09F4    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
+09F7    89 F0                     MOV         AX,SI 
+09F9    8C DA                     MOV         DX,DS 
+09FB    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
+09FE    FF 5D 08                  CALL        dword ptr 0x8[DI] 
+0A01    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
+0A04    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+0A07    C5 37                     LDS         SI,dword ptr [BX] 
+0A09    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
+0A0C    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
+0A0F    89 46 E8                  MOV         word ptr -0x18[BP],AX 
+0A12    FF 76 EA                  PUSH        word ptr -0x16[BP] 
+0A15    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
+0A18    26 8B 47 09               MOV         AX,word ptr ES:0x9[BX] 
+0A1C    48                        DEC         AX 
+0A1D    48                        DEC         AX 
+0A1E    50                        PUSH        AX 
+0A1F    26 8B 47 05               MOV         AX,word ptr ES:0x5[BX] 
+0A23    40                        INC         AX 
+0A24    50                        PUSH        AX 
+0A25    26 8B 47 03               MOV         AX,word ptr ES:0x3[BX] 
+0A29    26 03 47 07               ADD         AX,word ptr ES:0x7[BX] 
+0A2D    48                        DEC         AX 
+0A2E    50                        PUSH        AX 
+0A2F    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+0A32    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
+0A35    89 F0                     MOV         AX,SI 
+0A37    8C DA                     MOV         DX,DS 
+0A39    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
+0A3C    FF 5D 08                  CALL        dword ptr 0x8[DI] 
+0A3F    B9 08 00                  MOV         CX,0x0008 
+0A42    16                        PUSH        SS 
+0A43    07                        POP         ES 
+0A44    8D 7E C4                  LEA         DI,-0x3c[BP] 
+0A47    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
+0A4A    8B 76 C2                  MOV         SI,word ptr -0x3e[BP] 
+0A4D    F3 A5                     REP MOVSW   
+0A4F    C5 5E 0A                  LDS         BX,dword ptr 0xa[BP] 
+0A52    8B 47 05                  MOV         AX,word ptr 0x5[BX] 
+0A55    03 47 09                  ADD         AX,word ptr 0x9[BX] 
+0A58    8B 57 03                  MOV         DX,word ptr 0x3[BX] 
+0A5B    03 57 07                  ADD         DX,word ptr 0x7[BX] 
+0A5E    8B 5F 05                  MOV         BX,word ptr 0x5[BX] 
+0A61    8D 77 01                  LEA         SI,0x1[BX] 
+0A64    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
+0A67    8B 4F 03                  MOV         CX,word ptr 0x3[BX] 
+0A6A    41                        INC         CX 
+0A6B    4A                        DEC         DX 
+0A6C    89 C3                     MOV         BX,AX 
+0A6E    4B                        DEC         BX 
+0A6F    03 4E D0                  ADD         CX,word ptr -0x30[BP] 
+0A72    03 56 D0                  ADD         DX,word ptr -0x30[BP] 
+0A75    8B 46 D2                  MOV         AX,word ptr -0x2e[BP] 
+0A78    01 F0                     ADD         AX,SI 
+0A7A    03 5E D2                  ADD         BX,word ptr -0x2e[BP] 
+0A7D    3B 4E C8                  CMP         CX,word ptr -0x38[BP] 
+0A80    7E 03                     JLE         L$112 
+0A82    89 4E C8                  MOV         word ptr -0x38[BP],CX 
+0A85                          L$112:
+0A85    3B 56 CC                  CMP         DX,word ptr -0x34[BP] 
+0A88    7D 03                     JGE         L$113 
+0A8A    89 56 CC                  MOV         word ptr -0x34[BP],DX 
+0A8D                          L$113:
+0A8D    3B 46 CA                  CMP         AX,word ptr -0x36[BP] 
+0A90    7E 03                     JLE         L$114 
+0A92    89 46 CA                  MOV         word ptr -0x36[BP],AX 
+0A95                          L$114:
+0A95    3B 5E CE                  CMP         BX,word ptr -0x32[BP] 
+0A98    7D 03                     JGE         L$115 
+0A9A    89 5E CE                  MOV         word ptr -0x32[BP],BX 
+0A9D                          L$115:
+0A9D    C5 5E C4                  LDS         BX,dword ptr -0x3c[BP] 
+0AA0    C5 77 0A                  LDS         SI,dword ptr 0xa[BX] 
+0AA3    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
+0AA6    26 8B 47 05               MOV         AX,word ptr ES:0x5[BX] 
+0AAA    40                        INC         AX 
+0AAB    40                        INC         AX 
+0AAC    50                        PUSH        AX 
+0AAD    26 8B 47 03               MOV         AX,word ptr ES:0x3[BX] 
+0AB1    40                        INC         AX 
+0AB2    40                        INC         AX 
+0AB3    50                        PUSH        AX 
+0AB4    FF 76 EC                  PUSH        word ptr -0x14[BP] 
+0AB7    FF 76 EE                  PUSH        word ptr -0x12[BP] 
+0ABA    8C D1                     MOV         CX,SS 
+0ABC    8D 5E C4                  LEA         BX,-0x3c[BP] 
+0ABF    8B 46 C4                  MOV         AX,word ptr -0x3c[BP] 
+0AC2    8B 56 C6                  MOV         DX,word ptr -0x3a[BP] 
+0AC5    FF 5C 18                  CALL        dword ptr 0x18[SI] 
+0AC8    C5 5E F6                  LDS         BX,dword ptr -0xa[BP] 
+0ACB    8B 57 2E                  MOV         DX,word ptr 0x2e[BX] 
+0ACE    8B 47 30                  MOV         AX,word ptr 0x30[BX] 
+0AD1    85 C0                     TEST        AX,AX 
+0AD3    75 07                     JNE         L$116 
+0AD5    85 D2                     TEST        DX,DX 
+0AD7    75 03                     JNE         L$116 
+0AD9    E9 83 00                  JMP         L$117 
+0ADC                          L$116:
+0ADC    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
+0ADF    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
+0AE2    9A 00 00 00 00            CALL        Font far * far Node::GetStyleFont() 
+0AE7    89 C1                     MOV         CX,AX 
+0AE9    89 D7                     MOV         DI,DX 
+0AEB    36 C5 1E 00 00            LDS         BX,dword ptr SS:App far * far App::app 
+0AF0    8A 87 43 02               MOV         AL,byte ptr 0x243[BX] 
+0AF4    88 46 FA                  MOV         byte ptr -0x6[BP],AL 
+0AF7    8B 5E C4                  MOV         BX,word ptr -0x3c[BP] 
+0AFA    89 5E E6                  MOV         word ptr -0x1a[BP],BX 
+0AFD    8B 46 C6                  MOV         AX,word ptr -0x3a[BP] 
+0B00    89 46 E4                  MOV         word ptr -0x1c[BP],AX 
+0B03    8E D8                     MOV         DS,AX 
+0B05    8B 77 0A                  MOV         SI,word ptr 0xa[BX] 
+0B08    8B 47 0C                  MOV         AX,word ptr 0xc[BX] 
+0B0B    89 46 E8                  MOV         word ptr -0x18[BP],AX 
+0B0E    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
+0B11    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
+0B14    9A 00 00 00 00            CALL        ElementStyle const far & far Node::GetStyle() 
+0B19    89 C3                     MOV         BX,AX 
+0B1B    8E DA                     MOV         DS,DX 
+0B1D    8A 07                     MOV         AL,byte ptr [BX] 
+0B1F    34 80                     XOR         AL,0x80 
+0B21    04 80                     ADD         AL,0x80 
+0B23    98                        CBW         
+0B24    50                        PUSH        AX 
+0B25    8A 46 FA                  MOV         AL,byte ptr -0x6[BP] 
+0B28    30 E4                     XOR         AH,AH 
+0B2A    50                        PUSH        AX 
+0B2B    C5 5E 0A                  LDS         BX,dword ptr 0xa[BP] 
+0B2E    8B 47 05                  MOV         AX,word ptr 0x5[BX] 
+0B31    40                        INC         AX 
+0B32    40                        INC         AX 
+0B33    50                        PUSH        AX 
+0B34    8B 47 03                  MOV         AX,word ptr 0x3[BX] 
+0B37    8E 5E EC                  MOV         DS,word ptr -0x14[BP] 
+0B3A    8B 5E EE                  MOV         BX,word ptr -0x12[BP] 
+0B3D    03 07                     ADD         AX,word ptr [BX] 
+0B3F    05 04 00                  ADD         AX,0x0004 
+0B42    50                        PUSH        AX 
+0B43    C5 5E F6                  LDS         BX,dword ptr -0xa[BP] 
+0B46    FF 77 30                  PUSH        word ptr 0x30[BX] 
+0B49    FF 77 2E                  PUSH        word ptr 0x2e[BX] 
+0B4C    57                        PUSH        DI 
+0B4D    51                        PUSH        CX 
+0B4E    8C D1                     MOV         CX,SS 
+0B50    8D 5E C4                  LEA         BX,-0x3c[BP] 
+0B53    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
+0B56    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
+0B59    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
+0B5C    FF 5C 14                  CALL        dword ptr 0x14[SI] 
 0B5F                          L$117:
-0B5F    89 C3                     MOV         BX,AX 
-0B61    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
-0B64    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-0B67    9A 00 00 00 00            CALL        bool far Node::IsChildOf( Node far * ) 
-0B6C    84 C0                     TEST        AL,AL 
-0B6E    74 34                     JE          L$118 
-0B70    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
-0B73    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-0B76    C5 37                     LDS         SI,dword ptr [BX] 
-0B78    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
-0B7B    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
-0B7E    89 46 E8                  MOV         word ptr -0x18[BP],AX 
-0B81    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
-0B84    26 FF 77 09               PUSH        word ptr ES:0x9[BX] 
-0B88    26 FF 77 07               PUSH        word ptr ES:0x7[BX] 
-0B8C    26 FF 77 05               PUSH        word ptr ES:0x5[BX] 
-0B90    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
-0B94    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
-0B97    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
-0B9A    89 F0                     MOV         AX,SI 
-0B9C    8C DA                     MOV         DX,DS 
-0B9E    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
-0BA1    FF 5D 10                  CALL        dword ptr 0x10[DI] 
-0BA4                          L$118:
-0BA4    89 EC                     MOV         SP,BP 
-0BA6    5D                        POP         BP 
-0BA7    5F                        POP         DI 
-0BA8                          L$119:
-0BA8    5E                        POP         SI 
-0BA9    CA 04 00                  RETF        0x0004 
+0B5F    36 C5 1E 00 00            LDS         BX,dword ptr SS:App far * far App::app 
+0B64    81 C3 22 1D               ADD         BX,0x1d22 
+0B68    8B 87 18 02               MOV         AX,word ptr 0x218[BX] 
+0B6C    8B 8F 1A 02               MOV         CX,word ptr 0x21a[BX] 
+0B70    85 C9                     TEST        CX,CX 
+0B72    75 04                     JNE         L$118 
+0B74    85 C0                     TEST        AX,AX 
+0B76    74 45                     JE          L$119 
+0B78                          L$118:
+0B78    89 C3                     MOV         BX,AX 
+0B7A    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
+0B7D    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
+0B80    9A 00 00 00 00            CALL        bool far Node::IsChildOf( Node far * ) 
+0B85    84 C0                     TEST        AL,AL 
+0B87    74 34                     JE          L$119 
+0B89    8E 5E C0                  MOV         DS,word ptr -0x40[BP] 
+0B8C    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+0B8F    C5 37                     LDS         SI,dword ptr [BX] 
+0B91    8B 7C 0A                  MOV         DI,word ptr 0xa[SI] 
+0B94    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
+0B97    89 46 E8                  MOV         word ptr -0x18[BP],AX 
+0B9A    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
+0B9D    26 FF 77 09               PUSH        word ptr ES:0x9[BX] 
+0BA1    26 FF 77 07               PUSH        word ptr ES:0x7[BX] 
+0BA5    26 FF 77 05               PUSH        word ptr ES:0x5[BX] 
+0BA9    26 FF 77 03               PUSH        word ptr ES:0x3[BX] 
+0BAD    8B 5E C2                  MOV         BX,word ptr -0x3e[BP] 
+0BB0    8B 4E C0                  MOV         CX,word ptr -0x40[BP] 
+0BB3    89 F0                     MOV         AX,SI 
+0BB5    8C DA                     MOV         DX,DS 
+0BB7    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
+0BBA    FF 5D 10                  CALL        dword ptr 0x10[DI] 
+0BBD                          L$119:
+0BBD    89 EC                     MOV         SP,BP 
+0BBF    5D                        POP         BP 
+0BC0    5F                        POP         DI 
+0BC1                          L$120:
+0BC1    5E                        POP         SI 
+0BC2    CA 04 00                  RETF        0x0004 
 
-Routine Size: 1281 bytes,    Routine Base: ImgNode_TEXT + 06AB
+Routine Size: 1281 bytes,    Routine Base: ImgNode_TEXT + 06C4
 
-0BAC                          bool far ImageNode::Data::IsBrokenImageWithoutDimensions():
-0BAC    53                        PUSH        BX 
-0BAD    56                        PUSH        SI 
-0BAE    89 C3                     MOV         BX,AX 
-0BB0    8E DA                     MOV         DS,DX 
-0BB2    80 7F 32 06               CMP         byte ptr 0x32[BX],0x06 
-0BB6    75 1B                     JNE         L$120 
-0BB8    36 C4 36 10 00            LES         SI,dword ptr SS:DataPack far Assets+0x10 
-0BBD    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
-0BC0    26 3B 04                  CMP         AX,word ptr ES:[SI] 
-0BC3    75 0E                     JNE         L$120 
-0BC5    8B 47 16                  MOV         AX,word ptr 0x16[BX] 
-0BC8    26 3B 44 02               CMP         AX,word ptr ES:0x2[SI] 
-0BCC    75 05                     JNE         L$120 
-0BCE    B0 01                     MOV         AL,0x01 
-0BD0    5E                        POP         SI 
-0BD1    5B                        POP         BX 
-0BD2    CB                        RETF        
-0BD3                          L$120:
-0BD3    30 C0                     XOR         AL,AL 
-0BD5    5E                        POP         SI 
-0BD6    5B                        POP         BX 
-0BD7    CB                        RETF        
+0BC5                          bool far ImageNode::Data::IsBrokenImageWithoutDimensions():
+0BC5    53                        PUSH        BX 
+0BC6    56                        PUSH        SI 
+0BC7    89 C3                     MOV         BX,AX 
+0BC9    8E DA                     MOV         DS,DX 
+0BCB    80 7F 32 06               CMP         byte ptr 0x32[BX],0x06 
+0BCF    75 1B                     JNE         L$121 
+0BD1    36 C4 36 10 00            LES         SI,dword ptr SS:DataPack far Assets+0x10 
+0BD6    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
+0BD9    26 3B 04                  CMP         AX,word ptr ES:[SI] 
+0BDC    75 0E                     JNE         L$121 
+0BDE    8B 47 16                  MOV         AX,word ptr 0x16[BX] 
+0BE1    26 3B 44 02               CMP         AX,word ptr ES:0x2[SI] 
+0BE5    75 05                     JNE         L$121 
+0BE7    B0 01                     MOV         AL,0x01 
+0BE9    5E                        POP         SI 
+0BEA    5B                        POP         BX 
+0BEB    CB                        RETF        
+0BEC                          L$121:
+0BEC    30 C0                     XOR         AL,AL 
+0BEE    5E                        POP         SI 
+0BEF    5B                        POP         BX 
+0BF0    CB                        RETF        
 
-Routine Size: 44 bytes,    Routine Base: ImgNode_TEXT + 0BAC
+Routine Size: 44 bytes,    Routine Base: ImgNode_TEXT + 0BC5
 
-0BD8                          ImageNode::Data far * far ImageNode::Construct( Allocator far & ):
-0BD8    EA 00 00 00 00            JMP         ImageNode::Data far * far Allocator::Alloc<ImageNode::Data far >() 
+0BF1                          ImageNode::Data far * far ImageNode::Construct( Allocator far & ):
+0BF1    EA 00 00 00 00            JMP         ImageNode::Data far * far Allocator::Alloc<ImageNode::Data far >() 
 
-Routine Size: 5 bytes,    Routine Base: ImgNode_TEXT + 0BD8
+Routine Size: 5 bytes,    Routine Base: ImgNode_TEXT + 0BF1
 
-0BDD                          bool far ImageNode::ShouldLoadDimensionsWhenImagesDisabled( Node far * ):
-0BDD    53                        PUSH        BX 
-0BDE    56                        PUSH        SI 
-0BDF    89 C3                     MOV         BX,AX 
-0BE1    85 D2                     TEST        DX,DX 
-0BE3    75 04                     JNE         L$121 
-0BE5    85 C0                     TEST        AX,AX 
-0BE7    74 2F                     JE          L$123 
-0BE9                          L$121:
-0BE9    8E DA                     MOV         DS,DX 
-0BEB    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
-0BEE    24 7F                     AND         AL,0x7f 
-0BF0    34 C0                     XOR         AL,0xc0 
-0BF2    04 40                     ADD         AL,0x40 
-0BF4    3C 03                     CMP         AL,0x03 
-0BF6    75 20                     JNE         L$123 
-0BF8    89 DE                     MOV         SI,BX 
-0BFA    83 7F 14 00               CMP         word ptr 0x14[BX],0x0000 
-0BFE    76 06                     JBE         L$122 
-0C00    83 7F 16 00               CMP         word ptr 0x16[BX],0x0000 
-0C04    77 12                     JA          L$123 
-0C06                          L$122:
-0C06    8B 44 2A                  MOV         AX,word ptr 0x2a[SI] 
-0C09    8B 54 2C                  MOV         DX,word ptr 0x2c[SI] 
-0C0C    E8 00 00                  CALL        bool far IsJpegSource( char const far * ) 
-0C0F    84 C0                     TEST        AL,AL 
-0C11    74 05                     JE          L$123 
-0C13    B0 01                     MOV         AL,0x01 
-0C15    5E                        POP         SI 
-0C16    5B                        POP         BX 
-0C17    CB                        RETF        
-0C18                          L$123:
-0C18    30 C0                     XOR         AL,AL 
-0C1A    5E                        POP         SI 
-0C1B    5B                        POP         BX 
-0C1C    CB                        RETF        
+0BF6                          bool far ImageNode::ShouldLoadDimensionsWhenImagesDisabled( Node far * ):
+0BF6    30 C0                     XOR         AL,AL 
+0BF8    CB                        RETF        
 
-Routine Size: 64 bytes,    Routine Base: ImgNode_TEXT + 0BDD
+Routine Size: 3 bytes,    Routine Base: ImgNode_TEXT + 0BF6
 
-0C1D                          void far ImageNode::BeginLayoutContext( Layout far &, Node far * ):
-0C1D    56                        PUSH        SI 
-0C1E    57                        PUSH        DI 
-0C1F    55                        PUSH        BP 
-0C20    89 E5                     MOV         BP,SP 
-0C22    50                        PUSH        AX 
-0C23    53                        PUSH        BX 
-0C24    C5 76 0A                  LDS         SI,dword ptr 0xa[BP] 
-0C27    89 F7                     MOV         DI,SI 
-0C29    8C 5E FE                  MOV         word ptr -0x2[BP],DS 
-0C2C    8A 44 32                  MOV         AL,byte ptr 0x32[SI] 
-0C2F    3C 04                     CMP         AL,0x04 
-0C31    75 03                     JNE         L$125 
-0C33                          L$124:
-0C33    E9 6E FF                  JMP         L$118 
-0C36                          L$125:
-0C36    3C 05                     CMP         AL,0x05 
-0C38    74 F9                     JE          L$124 
-0C3A    3C 06                     CMP         AL,0x06 
-0C3C    74 F5                     JE          L$124 
-0C3E    8D 5C 34                  LEA         BX,0x34[SI] 
+0BF9                          void far ImageNode::BeginLayoutContext( Layout far &, Node far * ):
+0BF9    56                        PUSH        SI 
+0BFA    57                        PUSH        DI 
+0BFB    55                        PUSH        BP 
+0BFC    89 E5                     MOV         BP,SP 
+0BFE    50                        PUSH        AX 
+0BFF    53                        PUSH        BX 
+0C00    C5 76 0A                  LDS         SI,dword ptr 0xa[BP] 
+0C03    89 F7                     MOV         DI,SI 
+0C05    8C 5E FE                  MOV         word ptr -0x2[BP],DS 
+0C08    8A 44 32                  MOV         AL,byte ptr 0x32[SI] 
+0C0B    3C 04                     CMP         AL,0x04 
+0C0D    74 AE                     JE          L$119 
+0C0F    3C 05                     CMP         AL,0x05 
+0C11    74 AA                     JE          L$119 
+0C13    3C 06                     CMP         AL,0x06 
+0C15    74 A6                     JE          L$119 
+0C17    8D 5C 34                  LEA         BX,0x34[SI] 
+0C1A    83 3F 00                  CMP         word ptr [BX],0x0000 
+0C1D    74 1C                     JE          L$122 
+0C1F    8B 5C 34                  MOV         BX,word ptr 0x34[SI] 
+0C22    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
+0C25    89 CA                     MOV         DX,CX 
+0C27    9A 00 00 00 00            CALL        int far Layout::CalculateWidth( ExplicitDimension ) 
+0C2C    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0C2F    89 44 14                  MOV         word ptr 0x14[SI],AX 
+0C32    85 C0                     TEST        AX,AX 
+0C34    77 05                     JA          L$122 
+0C36    C7 44 14 01 00            MOV         word ptr 0x14[SI],0x0001 
+0C3B                          L$122:
+0C3B    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0C3E    8D 5D 36                  LEA         BX,0x36[DI] 
 0C41    83 3F 00                  CMP         word ptr [BX],0x0000 
-0C44    74 1C                     JE          L$126 
-0C46    8B 5C 34                  MOV         BX,word ptr 0x34[SI] 
-0C49    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-0C4C    89 CA                     MOV         DX,CX 
-0C4E    9A 00 00 00 00            CALL        int far Layout::CalculateWidth( ExplicitDimension ) 
-0C53    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0C56    89 44 14                  MOV         word ptr 0x14[SI],AX 
-0C59    85 C0                     TEST        AX,AX 
-0C5B    77 05                     JA          L$126 
-0C5D    C7 44 14 01 00            MOV         word ptr 0x14[SI],0x0001 
-0C62                          L$126:
-0C62    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0C65    8D 5D 36                  LEA         BX,0x36[DI] 
-0C68    83 3F 00                  CMP         word ptr [BX],0x0000 
-0C6B    74 C6                     JE          L$124 
-0C6D    8B 5D 36                  MOV         BX,word ptr 0x36[DI] 
-0C70    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-0C73    89 CA                     MOV         DX,CX 
-0C75    9A 00 00 00 00            CALL        int far Layout::CalculateHeight( ExplicitDimension ) 
-0C7A    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0C7D    89 45 16                  MOV         word ptr 0x16[DI],AX 
-0C80    85 C0                     TEST        AX,AX 
-0C82    77 AF                     JA          L$124 
-0C84    C7 45 16 01 00            MOV         word ptr 0x16[DI],0x0001 
-0C89    EB A8                     JMP         L$124 
+0C44    75 03                     JNE         L$124 
+0C46                          L$123:
+0C46    E9 74 FF                  JMP         L$119 
+0C49                          L$124:
+0C49    8B 5D 36                  MOV         BX,word ptr 0x36[DI] 
+0C4C    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
+0C4F    89 CA                     MOV         DX,CX 
+0C51    9A 00 00 00 00            CALL        int far Layout::CalculateHeight( ExplicitDimension ) 
+0C56    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0C59    89 45 16                  MOV         word ptr 0x16[DI],AX 
+0C5C    85 C0                     TEST        AX,AX 
+0C5E    77 E6                     JA          L$123 
+0C60    C7 45 16 01 00            MOV         word ptr 0x16[DI],0x0001 
+0C65    EB DF                     JMP         L$123 
 
-Routine Size: 110 bytes,    Routine Base: ImgNode_TEXT + 0C1D
+Routine Size: 110 bytes,    Routine Base: ImgNode_TEXT + 0BF9
 
-0C8B                          void far ImageNode::GenerateLayout( Layout far &, Node far * ):
-0C8B    56                        PUSH        SI 
-0C8C    57                        PUSH        DI 
-0C8D    55                        PUSH        BP 
-0C8E    89 E5                     MOV         BP,SP 
-0C90    83 EC 0A                  SUB         SP,0x000a 
-0C93    89 DF                     MOV         DI,BX 
-0C95    89 4E FE                  MOV         word ptr -0x2[BP],CX 
-0C98    8B 76 0A                  MOV         SI,word ptr 0xa[BP] 
-0C9B    89 76 FC                  MOV         word ptr -0x4[BP],SI 
-0C9E    8E 5E 0C                  MOV         DS,word ptr 0xc[BP] 
-0CA1    8A 44 32                  MOV         AL,byte ptr 0x32[SI] 
-0CA4    3C 04                     CMP         AL,0x04 
-0CA6    74 54                     JE          L$127 
-0CA8    3C 05                     CMP         AL,0x05 
-0CAA    74 50                     JE          L$127 
-0CAC    3C 06                     CMP         AL,0x06 
-0CAE    74 4C                     JE          L$127 
-0CB0    8E C1                     MOV         ES,CX 
-0CB2    83 C3 2C                  ADD         BX,0x002c 
-0CB5    26 C4 17                  LES         DX,dword ptr ES:[BX] 
-0CB8    89 D3                     MOV         BX,DX 
-0CBA    26 8B 47 02               MOV         AX,word ptr ES:0x2[BX] 
-0CBE    26 2B 07                  SUB         AX,word ptr ES:[BX] 
-0CC1    3B 44 14                  CMP         AX,word ptr 0x14[SI] 
-0CC4    73 36                     JAE         L$127 
-0CC6    8B 54 14                  MOV         DX,word ptr 0x14[SI] 
-0CC9    89 56 FA                  MOV         word ptr -0x6[BP],DX 
-0CCC    89 44 14                  MOV         word ptr 0x14[SI],AX 
-0CCF    8B 44 16                  MOV         AX,word ptr 0x16[SI] 
-0CD2    8B 5C 14                  MOV         BX,word ptr 0x14[SI] 
-0CD5    31 D2                     XOR         DX,DX 
-0CD7    31 C9                     XOR         CX,CX 
-0CD9    9A 00 00 00 00            CALL        __I4M 
-0CDE    89 46 F6                  MOV         word ptr -0xa[BP],AX 
-0CE1    89 D1                     MOV         CX,DX 
-0CE3    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-0CE6    99                        CWD         
-0CE7    89 C3                     MOV         BX,AX 
-0CE9    89 56 F8                  MOV         word ptr -0x8[BP],DX 
-0CEC    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
-0CEF    89 CA                     MOV         DX,CX 
-0CF1    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
-0CF4    9A 00 00 00 00            CALL        __I4D 
-0CF9    89 44 16                  MOV         word ptr 0x16[SI],AX 
-0CFC                          L$127:
-0CFC    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
-0CFF    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
-0D02    8E 46 0C                  MOV         ES,word ptr 0xc[BP] 
-0D05    26 89 44 07               MOV         word ptr ES:0x7[SI],AX 
-0D09    8B 47 16                  MOV         AX,word ptr 0x16[BX] 
-0D0C    06                        PUSH        ES 
-0D0D    1F                        POP         DS 
-0D0E    89 44 09                  MOV         word ptr 0x9[SI],AX 
-0D11    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0D14    8D 5D 2C                  LEA         BX,0x2c[DI] 
-0D17    C4 07                     LES         AX,dword ptr [BX] 
-0D19    8D 5D 14                  LEA         BX,0x14[DI] 
-0D1C    C5 17                     LDS         DX,dword ptr [BX] 
-0D1E    89 C3                     MOV         BX,AX 
-0D20    26 8B 47 02               MOV         AX,word ptr ES:0x2[BX] 
-0D24    89 D3                     MOV         BX,DX 
-0D26    2B 07                     SUB         AX,word ptr [BX] 
-0D28    8E 5E 0C                  MOV         DS,word ptr 0xc[BP] 
-0D2B    3B 44 07                  CMP         AX,word ptr 0x7[SI] 
-0D2E    7D 0A                     JGE         L$128 
-0D30    89 F8                     MOV         AX,DI 
-0D32    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-0D35    9A 00 00 00 00            CALL        void far Layout::BreakNewLine() 
-0D3A                          L$128:
-0D3A    8E 5E 0C                  MOV         DS,word ptr 0xc[BP] 
-0D3D    8B 4C 09                  MOV         CX,word ptr 0x9[SI] 
-0D40    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0D43    8D 5D 14                  LEA         BX,0x14[DI] 
-0D46    C5 07                     LDS         AX,dword ptr [BX] 
-0D48    89 C3                     MOV         BX,AX 
-0D4A    8B 17                     MOV         DX,word ptr [BX] 
-0D4C    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
-0D4F    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0D52    8B 5D 28                  MOV         BX,word ptr 0x28[DI] 
-0D55    29 CB                     SUB         BX,CX 
-0D57    01 D8                     ADD         AX,BX 
-0D59    8E 5E 0C                  MOV         DS,word ptr 0xc[BP] 
-0D5C    89 54 03                  MOV         word ptr 0x3[SI],DX 
-0D5F    89 44 05                  MOV         word ptr 0x5[SI],AX 
-0D62    FF 74 09                  PUSH        word ptr 0x9[SI] 
-0D65    FF 74 07                  PUSH        word ptr 0x7[SI] 
-0D68    89 F3                     MOV         BX,SI 
-0D6A    8C D9                     MOV         CX,DS 
-0D6C    89 F8                     MOV         AX,DI 
-0D6E    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-0D71    9A 00 00 00 00            CALL        void far Layout::ProgressCursor( Node far *, int, int ) 
-0D76    E9 2B FE                  JMP         L$118 
+0C67                          void far ImageNode::GenerateLayout( Layout far &, Node far * ):
+0C67    56                        PUSH        SI 
+0C68    57                        PUSH        DI 
+0C69    55                        PUSH        BP 
+0C6A    89 E5                     MOV         BP,SP 
+0C6C    83 EC 0A                  SUB         SP,0x000a 
+0C6F    89 DF                     MOV         DI,BX 
+0C71    89 4E FE                  MOV         word ptr -0x2[BP],CX 
+0C74    8B 76 0A                  MOV         SI,word ptr 0xa[BP] 
+0C77    89 76 FC                  MOV         word ptr -0x4[BP],SI 
+0C7A    8E 5E 0C                  MOV         DS,word ptr 0xc[BP] 
+0C7D    8A 44 32                  MOV         AL,byte ptr 0x32[SI] 
+0C80    3C 04                     CMP         AL,0x04 
+0C82    74 54                     JE          L$125 
+0C84    3C 05                     CMP         AL,0x05 
+0C86    74 50                     JE          L$125 
+0C88    3C 06                     CMP         AL,0x06 
+0C8A    74 4C                     JE          L$125 
+0C8C    8E C1                     MOV         ES,CX 
+0C8E    83 C3 2C                  ADD         BX,0x002c 
+0C91    26 C4 17                  LES         DX,dword ptr ES:[BX] 
+0C94    89 D3                     MOV         BX,DX 
+0C96    26 8B 47 02               MOV         AX,word ptr ES:0x2[BX] 
+0C9A    26 2B 07                  SUB         AX,word ptr ES:[BX] 
+0C9D    3B 44 14                  CMP         AX,word ptr 0x14[SI] 
+0CA0    73 36                     JAE         L$125 
+0CA2    8B 54 14                  MOV         DX,word ptr 0x14[SI] 
+0CA5    89 56 FA                  MOV         word ptr -0x6[BP],DX 
+0CA8    89 44 14                  MOV         word ptr 0x14[SI],AX 
+0CAB    8B 44 16                  MOV         AX,word ptr 0x16[SI] 
+0CAE    8B 5C 14                  MOV         BX,word ptr 0x14[SI] 
+0CB1    31 D2                     XOR         DX,DX 
+0CB3    31 C9                     XOR         CX,CX 
+0CB5    9A 00 00 00 00            CALL        __I4M 
+0CBA    89 46 F6                  MOV         word ptr -0xa[BP],AX 
+0CBD    89 D1                     MOV         CX,DX 
+0CBF    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+0CC2    99                        CWD         
+0CC3    89 C3                     MOV         BX,AX 
+0CC5    89 56 F8                  MOV         word ptr -0x8[BP],DX 
+0CC8    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
+0CCB    89 CA                     MOV         DX,CX 
+0CCD    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
+0CD0    9A 00 00 00 00            CALL        __I4D 
+0CD5    89 44 16                  MOV         word ptr 0x16[SI],AX 
+0CD8                          L$125:
+0CD8    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
+0CDB    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
+0CDE    8E 46 0C                  MOV         ES,word ptr 0xc[BP] 
+0CE1    26 89 44 07               MOV         word ptr ES:0x7[SI],AX 
+0CE5    8B 47 16                  MOV         AX,word ptr 0x16[BX] 
+0CE8    06                        PUSH        ES 
+0CE9    1F                        POP         DS 
+0CEA    89 44 09                  MOV         word ptr 0x9[SI],AX 
+0CED    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0CF0    8D 5D 2C                  LEA         BX,0x2c[DI] 
+0CF3    C4 07                     LES         AX,dword ptr [BX] 
+0CF5    8D 5D 14                  LEA         BX,0x14[DI] 
+0CF8    C5 17                     LDS         DX,dword ptr [BX] 
+0CFA    89 C3                     MOV         BX,AX 
+0CFC    26 8B 47 02               MOV         AX,word ptr ES:0x2[BX] 
+0D00    89 D3                     MOV         BX,DX 
+0D02    2B 07                     SUB         AX,word ptr [BX] 
+0D04    8E 5E 0C                  MOV         DS,word ptr 0xc[BP] 
+0D07    3B 44 07                  CMP         AX,word ptr 0x7[SI] 
+0D0A    7D 0A                     JGE         L$126 
+0D0C    89 F8                     MOV         AX,DI 
+0D0E    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+0D11    9A 00 00 00 00            CALL        void far Layout::BreakNewLine() 
+0D16                          L$126:
+0D16    8E 5E 0C                  MOV         DS,word ptr 0xc[BP] 
+0D19    8B 4C 09                  MOV         CX,word ptr 0x9[SI] 
+0D1C    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0D1F    8D 5D 14                  LEA         BX,0x14[DI] 
+0D22    C5 07                     LDS         AX,dword ptr [BX] 
+0D24    89 C3                     MOV         BX,AX 
+0D26    8B 17                     MOV         DX,word ptr [BX] 
+0D28    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
+0D2B    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0D2E    8B 5D 28                  MOV         BX,word ptr 0x28[DI] 
+0D31    29 CB                     SUB         BX,CX 
+0D33    01 D8                     ADD         AX,BX 
+0D35    8E 5E 0C                  MOV         DS,word ptr 0xc[BP] 
+0D38    89 54 03                  MOV         word ptr 0x3[SI],DX 
+0D3B    89 44 05                  MOV         word ptr 0x5[SI],AX 
+0D3E    FF 74 09                  PUSH        word ptr 0x9[SI] 
+0D41    FF 74 07                  PUSH        word ptr 0x7[SI] 
+0D44    89 F3                     MOV         BX,SI 
+0D46    8C D9                     MOV         CX,DS 
+0D48    89 F8                     MOV         AX,DI 
+0D4A    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+0D4D    9A 00 00 00 00            CALL        void far Layout::ProgressCursor( Node far *, int, int ) 
+0D52    E9 68 FE                  JMP         L$119 
 
-Routine Size: 238 bytes,    Routine Base: ImgNode_TEXT + 0C8B
+Routine Size: 238 bytes,    Routine Base: ImgNode_TEXT + 0C67
 
-0D79                          void far ImageNode::LoadContent( Node far *, LoadTask far & ):
-0D79    56                        PUSH        SI 
-0D7A    57                        PUSH        DI 
-0D7B    55                        PUSH        BP 
-0D7C    89 E5                     MOV         BP,SP 
-0D7E    83 EC 52                  SUB         SP,0x0052 
-0D81    89 C7                     MOV         DI,AX 
-0D83    89 56 D0                  MOV         word ptr -0x30[BP],DX 
-0D86    89 4E E2                  MOV         word ptr -0x1e[BP],CX 
-0D89    89 5E FC                  MOV         word ptr -0x4[BP],BX 
-0D8C    89 4E FE                  MOV         word ptr -0x2[BP],CX 
-0D8F    85 C9                     TEST        CX,CX 
-0D91    75 07                     JNE         L$130 
-0D93    85 DB                     TEST        BX,BX 
-0D95    75 03                     JNE         L$130 
-0D97                          L$129:
-0D97    E9 0A FE                  JMP         L$118 
-0D9A                          L$130:
-0D9A    8E D9                     MOV         DS,CX 
-0D9C    8A 47 32                  MOV         AL,byte ptr 0x32[BX] 
-0D9F    3C 06                     CMP         AL,0x06 
-0DA1    74 F4                     JE          L$129 
-0DA3    3C 05                     CMP         AL,0x05 
-0DA5    74 F0                     JE          L$129 
-0DA7    36 A0 00 00               MOV         AL,byte ptr SS:AppConfig far App::config 
-0DAB    24 01                     AND         AL,0x01 
-0DAD    75 04                     JNE         L$131 
-0DAF    B0 01                     MOV         AL,0x01 
-0DB1    EB 02                     JMP         L$132 
-0DB3                          L$131:
-0DB3    30 C0                     XOR         AL,AL 
-0DB5                          L$132:
-0DB5    88 C1                     MOV         CL,AL 
-0DB7    84 C0                     TEST        AL,AL 
-0DB9    74 1F                     JE          L$134 
-0DBB    C5 76 FC                  LDS         SI,dword ptr -0x4[BP] 
-0DBE    83 7C 14 00               CMP         word ptr 0x14[SI],0x0000 
-0DC2    76 06                     JBE         L$133 
-0DC4    83 7C 16 00               CMP         word ptr 0x16[SI],0x0000 
-0DC8    77 CD                     JA          L$129 
-0DCA                          L$133:
-0DCA    C5 76 FC                  LDS         SI,dword ptr -0x4[BP] 
-0DCD    8B 44 2A                  MOV         AX,word ptr 0x2a[SI] 
-0DD0    8B 54 2C                  MOV         DX,word ptr 0x2c[SI] 
-0DD3    E8 00 00                  CALL        bool far IsJpegSource( char const far * ) 
-0DD6    84 C0                     TEST        AL,AL 
-0DD8    74 BD                     JE          L$129 
-0DDA                          L$134:
-0DDA    89 D8                     MOV         AX,BX 
-0DDC    8B 56 E2                  MOV         DX,word ptr -0x1e[BP] 
-0DDF    E8 00 00                  CALL        bool far TryReuseImageContent( Node far * ) 
-0DE2    84 C0                     TEST        AL,AL 
-0DE4    75 B1                     JNE         L$129 
-0DE6    C5 76 FC                  LDS         SI,dword ptr -0x4[BP] 
-0DE9    83 7C 14 00               CMP         word ptr 0x14[SI],0x0000 
-0DED    76 11                     JBE         L$135 
-0DEF    83 7C 16 00               CMP         word ptr 0x16[SI],0x0000 
-0DF3    76 0B                     JBE         L$135 
-0DF5    36 C5 36 00 00            LDS         SI,dword ptr SS:App far * far App::app 
-0DFA    80 7C 40 00               CMP         byte ptr 0x40[SI],0x00 
-0DFE    74 97                     JE          L$129 
-0E00                          L$135:
-0E00    C5 76 FC                  LDS         SI,dword ptr -0x4[BP] 
-0E03    8B 44 2A                  MOV         AX,word ptr 0x2a[SI] 
-0E06    8B 54 2C                  MOV         DX,word ptr 0x2c[SI] 
-0E09    85 D2                     TEST        DX,DX 
-0E0B    75 13                     JNE         L$136 
-0E0D    85 C0                     TEST        AX,AX 
-0E0F    75 0F                     JNE         L$136 
-0E11    8B 4E E2                  MOV         CX,word ptr -0x1e[BP] 
-0E14    89 F8                     MOV         AX,DI 
-0E16    8B 56 D0                  MOV         DX,word ptr -0x30[BP] 
-0E19    0E                        PUSH        CS 
-0E1A    E8 00 00                  CALL        void far ImageNode::ImageLoadError( Node far * ) 
-0E1D    E9 84 FD                  JMP         L$118 
-0E20                          L$136:
-0E20    89 F3                     MOV         BX,SI 
-0E22    83 7F 14 00               CMP         word ptr 0x14[BX],0x0000 
-0E26    76 06                     JBE         L$137 
-0E28    83 7F 16 00               CMP         word ptr 0x16[BX],0x0000 
-0E2C    77 04                     JA          L$138 
-0E2E                          L$137:
-0E2E    B0 01                     MOV         AL,0x01 
-0E30    EB 02                     JMP         L$139 
-0E32                          L$138:
-0E32    30 C0                     XOR         AL,AL 
-0E34                          L$139:
-0E34    88 C3                     MOV         BL,AL 
-0E36    84 C9                     TEST        CL,CL 
-0E38    74 07                     JE          L$141 
-0E3A    84 C0                     TEST        AL,AL 
-0E3C    75 03                     JNE         L$141 
-0E3E                          L$140:
-0E3E    E9 63 FD                  JMP         L$118 
-0E41                          L$141:
-0E41    84 DB                     TEST        BL,BL 
-0E43    75 15                     JNE         L$142 
-0E45    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
-0E49    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
-0E4E    05 E0 1F                  ADD         AX,0x1fe0 
-0E51    9A 00 00 00 00            CALL        bool far LoadTask::HasContent() 
-0E56    84 C0                     TEST        AL,AL 
-0E58    75 E4                     JNE         L$140 
-0E5A                          L$142:
-0E5A    84 DB                     TEST        BL,BL 
-0E5C    74 05                     JE          L$143 
-0E5E    B8 08 00                  MOV         AX,0x0008 
-0E61    EB 03                     JMP         L$144 
-0E63                          L$143:
-0E63    B8 14 00                  MOV         AX,0x0014 
-0E66                          L$144:
-0E66    50                        PUSH        AX 
-0E67    31 C0                     XOR         AX,AX 
-0E69    50                        PUSH        AX 
-0E6A    50                        PUSH        AX 
-0E6B    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
-0E6F    36 8B 3E 02 00            MOV         DI,word ptr SS:App far * far App::app+0x2 
-0E74    05 42 00                  ADD         AX,0x0042 
-0E77    89 46 EA                  MOV         word ptr -0x16[BP],AX 
-0E7A    C5 5E FC                  LDS         BX,dword ptr -0x4[BP] 
-0E7D    8B 77 2A                  MOV         SI,word ptr 0x2a[BX] 
-0E80    8B 47 2C                  MOV         AX,word ptr 0x2c[BX] 
-0E83    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-0E86    36 F6 06 00 00 01         TEST        byte ptr SS:char unsigned far URL::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::__onceonly[],0x01 
-0E8C    75 0C                     JNE         L$145 
-0E8E    36 80 0E 00 00 01         OR          byte ptr SS:char unsigned far URL::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::__onceonly[],0x01 
-0E94    36 C6 06 00 00 00         MOV         byte ptr SS:GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result,0x00 
-0E9A                          L$145:
-0E9A    BB 57 00                  MOV         BX,offset L$310 
-0E9D    B9 00 00                  MOV         CX,ImgNode_DATA2 
-0EA0    89 F0                     MOV         AX,SI 
-0EA2    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
-0EA5    9A 00 00 00 00            CALL        strstr_ 
-0EAA    89 C1                     MOV         CX,AX 
-0EAC    85 D2                     TEST        DX,DX 
-0EAE    75 04                     JNE         L$146 
-0EB0    85 C0                     TEST        AX,AX 
-0EB2    74 64                     JE          L$153 
-0EB4                          L$146:
-0EB4    BB 3F 00                  MOV         BX,0x003f 
-0EB7    89 F0                     MOV         AX,SI 
-0EB9    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
-0EBC    9A 00 00 00 00            CALL        strchr_ 
-0EC1    85 D2                     TEST        DX,DX 
-0EC3    75 04                     JNE         L$147 
-0EC5    85 C0                     TEST        AX,AX 
-0EC7    74 04                     JE          L$148 
-0EC9                          L$147:
-0EC9    39 C1                     CMP         CX,AX 
-0ECB    73 4B                     JAE         L$153 
-0ECD                          L$148:
-0ECD    89 F3                     MOV         BX,SI 
-0ECF    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-0ED2    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-0ED5    8C D2                     MOV         DX,SS 
-0ED7    9A 00 00 00 00            CALL        strcpy_ 
-0EDC    BB 00 00                  MOV         BX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-0EDF    16                        PUSH        SS 
-0EE0    1F                        POP         DS 
-0EE1    EB 01                     JMP         L$150 
-0EE3                          L$149:
-0EE3    43                        INC         BX 
-0EE4                          L$150:
-0EE4    8A 07                     MOV         AL,byte ptr [BX] 
-0EE6    84 C0                     TEST        AL,AL 
-0EE8    74 09                     JE          L$151 
-0EEA    3C 5C                     CMP         AL,0x5c 
-0EEC    75 F5                     JNE         L$149 
-0EEE    C6 07 2F                  MOV         byte ptr [BX],0x2f 
-0EF1    EB F0                     JMP         L$149 
-0EF3                          L$151:
-0EF3    BB 5B 00                  MOV         BX,offset L$311 
-0EF6    B9 00 00                  MOV         CX,ImgNode_DATA2 
-0EF9    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-0EFC    8C D2                     MOV         DX,SS 
-0EFE    9A 00 00 00 00            CALL        strstr_ 
-0F03    85 D2                     TEST        DX,DX 
-0F05    75 04                     JNE         L$152 
-0F07    85 C0                     TEST        AX,AX 
-0F09    74 10                     JE          L$154 
-0F0B                          L$152:
-0F0B    89 C3                     MOV         BX,AX 
-0F0D    43                        INC         BX 
-0F0E    43                        INC         BX 
-0F0F    89 D1                     MOV         CX,DX 
-0F11    9A 00 00 00 00            CALL        strcpy_ 
-0F16    EB DB                     JMP         L$151 
-0F18                          L$153:
-0F18    E9 51 01                  JMP         L$172 
-0F1B                          L$154:
-0F1B    BB 5F 00                  MOV         BX,offset L$312 
-0F1E    B9 00 00                  MOV         CX,ImgNode_DATA2 
-0F21    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-0F24    8C D2                     MOV         DX,SS 
-0F26    9A 00 00 00 00            CALL        strstr_ 
-0F2B    89 46 F2                  MOV         word ptr -0xe[BP],AX 
-0F2E    89 D7                     MOV         DI,DX 
-0F30    BB 64 00                  MOV         BX,offset L$313 
-0F33    B9 00 00                  MOV         CX,ImgNode_DATA2 
-0F36    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-0F39    8C D2                     MOV         DX,SS 
-0F3B    9A 00 00 00 00            CALL        strstr_ 
-0F40    89 C6                     MOV         SI,AX 
-0F42    89 46 C6                  MOV         word ptr -0x3a[BP],AX 
-0F45    85 D2                     TEST        DX,DX 
-0F47    75 04                     JNE         L$155 
-0F49    85 C0                     TEST        AX,AX 
-0F4B    74 06                     JE          L$156 
-0F4D                          L$155:
-0F4D    83 C6 03                  ADD         SI,0x0003 
-0F50    89 76 C6                  MOV         word ptr -0x3a[BP],SI 
-0F53                          L$156:
-0F53    85 FF                     TEST        DI,DI 
-0F55    75 06                     JNE         L$157 
-0F57    83 7E F2 00               CMP         word ptr -0xe[BP],0x0000 
-0F5B    74 24                     JE          L$159 
-0F5D                          L$157:
-0F5D    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
-0F60    3D 00 00                  CMP         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-0F63    76 1C                     JBE         L$159 
-0F65    89 7E E0                  MOV         word ptr -0x20[BP],DI 
-0F68    89 C6                     MOV         SI,AX 
-0F6A    4E                        DEC         SI 
-0F6B    8E 5E E0                  MOV         DS,word ptr -0x20[BP] 
-0F6E                          L$158:
-0F6E    81 FE 00 00               CMP         SI,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-0F72    76 0F                     JBE         L$160 
-0F74    80 3C 2F                  CMP         byte ptr [SI],0x2f 
-0F77    74 0A                     JE          L$160 
-0F79    3B 76 C6                  CMP         SI,word ptr -0x3a[BP] 
-0F7C    76 05                     JBE         L$160 
-0F7E    4E                        DEC         SI 
-0F7F    EB ED                     JMP         L$158 
-0F81                          L$159:
-0F81    EB 6A                     JMP         L$164 
-0F83                          L$160:
-0F83    8E 5E E0                  MOV         DS,word ptr -0x20[BP] 
-0F86    80 3C 2F                  CMP         byte ptr [SI],0x2f 
-0F89    75 06                     JNE         L$161 
-0F8B    81 FE 00 00               CMP         SI,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-0F8F    77 33                     JA          L$163 
-0F91                          L$161:
-0F91    85 FF                     TEST        DI,DI 
-0F93    75 06                     JNE         L$162 
-0F95    83 7E F2 00               CMP         word ptr -0xe[BP],0x0000 
-0F99    74 52                     JE          L$164 
-0F9B                          L$162:
-0F9B    8B 5E F2                  MOV         BX,word ptr -0xe[BP] 
-0F9E    83 C3 03                  ADD         BX,0x0003 
-0FA1    89 F9                     MOV         CX,DI 
-0FA3    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
-0FA6    89 FA                     MOV         DX,DI 
-0FA8    9A 00 00 00 00            CALL        strcpy_ 
-0FAD    BB 6D 00                  MOV         BX,offset L$315 
-0FB0    B9 00 00                  MOV         CX,ImgNode_DATA2 
-0FB3    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-0FB6    8C D2                     MOV         DX,SS 
-0FB8    9A 00 00 00 00            CALL        strstr_ 
-0FBD    89 46 F2                  MOV         word ptr -0xe[BP],AX 
-0FC0    89 D7                     MOV         DI,DX 
-0FC2    EB CD                     JMP         L$161 
-0FC4                          L$163:
-0FC4    8B 5E F2                  MOV         BX,word ptr -0xe[BP] 
-0FC7    83 C3 03                  ADD         BX,0x0003 
-0FCA    89 F9                     MOV         CX,DI 
-0FCC    89 F0                     MOV         AX,SI 
-0FCE    8C DA                     MOV         DX,DS 
-0FD0    9A 00 00 00 00            CALL        strcpy_ 
-0FD5    BB 68 00                  MOV         BX,offset L$314 
-0FD8    B9 00 00                  MOV         CX,ImgNode_DATA2 
-0FDB    89 F0                     MOV         AX,SI 
-0FDD    8B 56 E0                  MOV         DX,word ptr -0x20[BP] 
-0FE0    9A 00 00 00 00            CALL        strstr_ 
-0FE5    89 46 F2                  MOV         word ptr -0xe[BP],AX 
-0FE8    89 D7                     MOV         DI,DX 
-0FEA    E9 66 FF                  JMP         L$156 
-0FED                          L$164:
-0FED    BB 00 00                  MOV         BX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-0FF0    8C 56 E6                  MOV         word ptr -0x1a[BP],SS 
-0FF3    16                        PUSH        SS 
-0FF4    07                        POP         ES 
-0FF5    EB 01                     JMP         L$166 
-0FF7                          L$165:
-0FF7    43                        INC         BX 
-0FF8                          L$166:
-0FF8    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-0FFB    80 3F 00                  CMP         byte ptr [BX],0x00 
-0FFE    74 49                     JE          L$170 
-1000    89 5E CC                  MOV         word ptr -0x34[BP],BX 
-1003    8C D9                     MOV         CX,DS 
-1005    8D 7E BA                  LEA         DI,-0x46[BP] 
-1008    16                        PUSH        SS 
-1009    1F                        POP         DS 
-100A    BE 00 00                  MOV         SI,offset char const const far URL::bool far IsAmpEscape( char const far * )::.0::__staticinit[] 
-100D    A5                        MOVSW       
-100E    A5                        MOVSW       
-100F    A4                        MOVSB       
-1010    8E D9                     MOV         DS,CX 
-1012    80 3F 26                  CMP         byte ptr [BX],0x26 
-1015    75 E0                     JNE         L$165 
-1017    31 F6                     XOR         SI,SI 
-1019    8E D9                     MOV         DS,CX 
-101B    EB 0F                     JMP         L$169 
-101D                          L$167:
-101D    30 E4                     XOR         AH,AH 
-101F    89 C2                     MOV         DX,AX 
-1021                          L$168:
-1021    3A 52 BA                  CMP         DL,byte ptr -0x46[BP+SI] 
-1024    75 D1                     JNE         L$165 
-1026    46                        INC         SI 
-1027    83 FE 04                  CMP         SI,0x0004 
-102A    7D 20                     JGE         L$171 
-102C                          L$169:
-102C    8B 7E CC                  MOV         DI,word ptr -0x34[BP] 
-102F    01 F7                     ADD         DI,SI 
-1031    8A 45 01                  MOV         AL,byte ptr 0x1[DI] 
-1034    84 C0                     TEST        AL,AL 
-1036    74 BF                     JE          L$165 
-1038    3C 41                     CMP         AL,0x41 
-103A    72 E1                     JB          L$167 
-103C    3C 5A                     CMP         AL,0x5a 
-103E    77 DD                     JA          L$167 
-1040    30 E4                     XOR         AH,AH 
-1042    89 C2                     MOV         DX,AX 
-1044    83 C2 20                  ADD         DX,0x0020 
-1047    EB D8                     JMP         L$168 
-1049                          L$170:
-1049    E9 AE 06                  JMP         L$267 
-104C                          L$171:
-104C    8D 4F 05                  LEA         CX,0x5[BX] 
-104F    89 C8                     MOV         AX,CX 
-1051    8B 56 E6                  MOV         DX,word ptr -0x1a[BP] 
-1054    9A 00 00 00 00            CALL        strlen_ 
-1059    40                        INC         AX 
-105A    50                        PUSH        AX 
-105B    8D 47 01                  LEA         AX,0x1[BX] 
-105E    89 CB                     MOV         BX,CX 
-1060    8B 4E E6                  MOV         CX,word ptr -0x1a[BP] 
-1063    89 CA                     MOV         DX,CX 
-1065    9A 00 00 00 00            CALL        memmove_ 
-106A    EB 81                     JMP         L$164 
-106C                          L$172:
-106C    BB 72 00                  MOV         BX,offset L$316 
-106F    B9 00 00                  MOV         CX,ImgNode_DATA2 
-1072    89 F0                     MOV         AX,SI 
-1074    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
-1077    9A 00 00 00 00            CALL        strstr_ 
-107C    3B 56 FA                  CMP         DX,word ptr -0x6[BP] 
-107F    75 5F                     JNE         L$177 
-1081    39 F0                     CMP         AX,SI 
-1083    75 5B                     JNE         L$177 
-1085    BB 75 00                  MOV         BX,offset L$317 
-1088    B9 00 00                  MOV         CX,ImgNode_DATA2 
-108B    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-108E    8C D2                     MOV         DX,SS 
-1090    9A 00 00 00 00            CALL        strcpy_ 
-1095    89 F3                     MOV         BX,SI 
-1097    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-109A    B8 05 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result+0x5 
-109D    8C D2                     MOV         DX,SS 
-109F    9A 00 00 00 00            CALL        strcpy_ 
-10A4    BB 00 00                  MOV         BX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-10A7    16                        PUSH        SS 
-10A8    1F                        POP         DS 
-10A9    EB 01                     JMP         L$174 
-10AB                          L$173:
-10AB    43                        INC         BX 
-10AC                          L$174:
-10AC    8A 07                     MOV         AL,byte ptr [BX] 
-10AE    84 C0                     TEST        AL,AL 
-10B0    74 09                     JE          L$175 
-10B2    3C 5C                     CMP         AL,0x5c 
-10B4    75 F5                     JNE         L$173 
-10B6    C6 07 2F                  MOV         byte ptr [BX],0x2f 
-10B9    EB F0                     JMP         L$173 
-10BB                          L$175:
-10BB    BB 5B 00                  MOV         BX,offset L$311 
-10BE    B9 00 00                  MOV         CX,ImgNode_DATA2 
-10C1    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-10C4    8C D2                     MOV         DX,SS 
-10C6    9A 00 00 00 00            CALL        strstr_ 
-10CB    85 D2                     TEST        DX,DX 
-10CD    75 04                     JNE         L$176 
-10CF    85 C0                     TEST        AX,AX 
-10D1    74 10                     JE          L$178 
-10D3                          L$176:
-10D3    89 C3                     MOV         BX,AX 
-10D5    43                        INC         BX 
-10D6    43                        INC         BX 
-10D7    89 D1                     MOV         CX,DX 
-10D9    9A 00 00 00 00            CALL        strcpy_ 
-10DE    EB DB                     JMP         L$175 
-10E0                          L$177:
-10E0    E9 51 01                  JMP         L$196 
-10E3                          L$178:
-10E3    BB 5F 00                  MOV         BX,offset L$312 
-10E6    B9 00 00                  MOV         CX,ImgNode_DATA2 
-10E9    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-10EC    8C D2                     MOV         DX,SS 
-10EE    9A 00 00 00 00            CALL        strstr_ 
-10F3    89 46 EE                  MOV         word ptr -0x12[BP],AX 
-10F6    89 D7                     MOV         DI,DX 
-10F8    BB 64 00                  MOV         BX,offset L$313 
-10FB    B9 00 00                  MOV         CX,ImgNode_DATA2 
-10FE    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-1101    8C D2                     MOV         DX,SS 
-1103    9A 00 00 00 00            CALL        strstr_ 
-1108    89 C6                     MOV         SI,AX 
-110A    89 46 D6                  MOV         word ptr -0x2a[BP],AX 
-110D    85 D2                     TEST        DX,DX 
-110F    75 04                     JNE         L$179 
-1111    85 C0                     TEST        AX,AX 
-1113    74 06                     JE          L$180 
-1115                          L$179:
-1115    83 C6 03                  ADD         SI,0x0003 
-1118    89 76 D6                  MOV         word ptr -0x2a[BP],SI 
-111B                          L$180:
-111B    85 FF                     TEST        DI,DI 
-111D    75 06                     JNE         L$181 
-111F    83 7E EE 00               CMP         word ptr -0x12[BP],0x0000 
-1123    74 24                     JE          L$183 
-1125                          L$181:
-1125    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
-1128    3D 00 00                  CMP         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-112B    76 1C                     JBE         L$183 
-112D    89 7E F4                  MOV         word ptr -0xc[BP],DI 
-1130    89 C6                     MOV         SI,AX 
-1132    4E                        DEC         SI 
-1133    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
-1136                          L$182:
-1136    81 FE 00 00               CMP         SI,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-113A    76 0F                     JBE         L$184 
-113C    80 3C 2F                  CMP         byte ptr [SI],0x2f 
-113F    74 0A                     JE          L$184 
-1141    3B 76 D6                  CMP         SI,word ptr -0x2a[BP] 
-1144    76 05                     JBE         L$184 
-1146    4E                        DEC         SI 
-1147    EB ED                     JMP         L$182 
-1149                          L$183:
-1149    EB 6A                     JMP         L$188 
-114B                          L$184:
-114B    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
-114E    80 3C 2F                  CMP         byte ptr [SI],0x2f 
-1151    75 06                     JNE         L$185 
-1153    81 FE 00 00               CMP         SI,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-1157    77 33                     JA          L$187 
-1159                          L$185:
-1159    85 FF                     TEST        DI,DI 
-115B    75 06                     JNE         L$186 
-115D    83 7E EE 00               CMP         word ptr -0x12[BP],0x0000 
-1161    74 52                     JE          L$188 
-1163                          L$186:
-1163    8B 5E EE                  MOV         BX,word ptr -0x12[BP] 
-1166    83 C3 03                  ADD         BX,0x0003 
-1169    89 F9                     MOV         CX,DI 
-116B    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
-116E    89 FA                     MOV         DX,DI 
-1170    9A 00 00 00 00            CALL        strcpy_ 
-1175    BB 6D 00                  MOV         BX,offset L$315 
-1178    B9 00 00                  MOV         CX,ImgNode_DATA2 
-117B    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-117E    8C D2                     MOV         DX,SS 
-1180    9A 00 00 00 00            CALL        strstr_ 
-1185    89 46 EE                  MOV         word ptr -0x12[BP],AX 
-1188    89 D7                     MOV         DI,DX 
-118A    EB CD                     JMP         L$185 
-118C                          L$187:
-118C    8B 5E EE                  MOV         BX,word ptr -0x12[BP] 
-118F    83 C3 03                  ADD         BX,0x0003 
-1192    89 F9                     MOV         CX,DI 
-1194    89 F0                     MOV         AX,SI 
-1196    8C DA                     MOV         DX,DS 
-1198    9A 00 00 00 00            CALL        strcpy_ 
-119D    BB 68 00                  MOV         BX,offset L$314 
-11A0    B9 00 00                  MOV         CX,ImgNode_DATA2 
-11A3    89 F0                     MOV         AX,SI 
-11A5    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
-11A8    9A 00 00 00 00            CALL        strstr_ 
-11AD    89 46 EE                  MOV         word ptr -0x12[BP],AX 
-11B0    89 D7                     MOV         DI,DX 
-11B2    E9 66 FF                  JMP         L$180 
-11B5                          L$188:
-11B5    BB 00 00                  MOV         BX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-11B8    8C 56 DA                  MOV         word ptr -0x26[BP],SS 
-11BB    16                        PUSH        SS 
-11BC    07                        POP         ES 
-11BD    EB 01                     JMP         L$190 
-11BF                          L$189:
-11BF    43                        INC         BX 
-11C0                          L$190:
-11C0    8E 5E DA                  MOV         DS,word ptr -0x26[BP] 
-11C3    80 3F 00                  CMP         byte ptr [BX],0x00 
-11C6    74 49                     JE          L$194 
-11C8    89 5E CE                  MOV         word ptr -0x32[BP],BX 
-11CB    8C D9                     MOV         CX,DS 
-11CD    8D 7E AE                  LEA         DI,-0x52[BP] 
-11D0    16                        PUSH        SS 
-11D1    1F                        POP         DS 
-11D2    BE 00 00                  MOV         SI,offset char const const far URL::bool far IsAmpEscape( char const far * )::.0::__staticinit[] 
-11D5    A5                        MOVSW       
-11D6    A5                        MOVSW       
-11D7    A4                        MOVSB       
-11D8    8E D9                     MOV         DS,CX 
-11DA    80 3F 26                  CMP         byte ptr [BX],0x26 
-11DD    75 E0                     JNE         L$189 
-11DF    31 F6                     XOR         SI,SI 
-11E1    8E D9                     MOV         DS,CX 
-11E3    EB 0F                     JMP         L$193 
-11E5                          L$191:
-11E5    30 E4                     XOR         AH,AH 
-11E7    89 C2                     MOV         DX,AX 
-11E9                          L$192:
-11E9    3A 52 AE                  CMP         DL,byte ptr -0x52[BP+SI] 
-11EC    75 D1                     JNE         L$189 
-11EE    46                        INC         SI 
-11EF    83 FE 04                  CMP         SI,0x0004 
-11F2    7D 20                     JGE         L$195 
-11F4                          L$193:
-11F4    8B 7E CE                  MOV         DI,word ptr -0x32[BP] 
-11F7    01 F7                     ADD         DI,SI 
-11F9    8A 45 01                  MOV         AL,byte ptr 0x1[DI] 
-11FC    84 C0                     TEST        AL,AL 
-11FE    74 BF                     JE          L$189 
-1200    3C 41                     CMP         AL,0x41 
-1202    72 E1                     JB          L$191 
-1204    3C 5A                     CMP         AL,0x5a 
-1206    77 DD                     JA          L$191 
-1208    30 E4                     XOR         AH,AH 
-120A    89 C2                     MOV         DX,AX 
-120C    83 C2 20                  ADD         DX,0x0020 
-120F    EB D8                     JMP         L$192 
-1211                          L$194:
-1211    E9 E6 04                  JMP         L$267 
-1214                          L$195:
-1214    8D 4F 05                  LEA         CX,0x5[BX] 
-1217    89 C8                     MOV         AX,CX 
-1219    8B 56 DA                  MOV         DX,word ptr -0x26[BP] 
-121C    9A 00 00 00 00            CALL        strlen_ 
-1221    40                        INC         AX 
-1222    50                        PUSH        AX 
-1223    8D 47 01                  LEA         AX,0x1[BX] 
-1226    89 CB                     MOV         BX,CX 
-1228    8B 4E DA                  MOV         CX,word ptr -0x26[BP] 
-122B    89 CA                     MOV         DX,CX 
-122D    9A 00 00 00 00            CALL        memmove_ 
-1232    EB 81                     JMP         L$188 
-1234                          L$196:
-1234    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-1237    80 3C 23                  CMP         byte ptr [SI],0x23 
-123A    75 5B                     JNE         L$201 
-123C    8B 5E EA                  MOV         BX,word ptr -0x16[BP] 
-123F    89 F9                     MOV         CX,DI 
-1241    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-1244    8C D2                     MOV         DX,SS 
-1246    9A 00 00 00 00            CALL        strcpy_ 
-124B    BB 23 00                  MOV         BX,0x0023 
-124E    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-1251    8C D2                     MOV         DX,SS 
-1253    9A 00 00 00 00            CALL        strchr_ 
-1258    89 C3                     MOV         BX,AX 
-125A    85 D2                     TEST        DX,DX 
-125C    75 04                     JNE         L$197 
-125E    85 C0                     TEST        AX,AX 
-1260    74 05                     JE          L$198 
-1262                          L$197:
-1262    8E DA                     MOV         DS,DX 
-1264    C6 07 00                  MOV         byte ptr [BX],0x00 
-1267                          L$198:
-1267    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-126A    8C D2                     MOV         DX,SS 
-126C    9A 00 00 00 00            CALL        strlen_ 
-1271    8C D2                     MOV         DX,SS 
-1273    05 00 00                  ADD         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-1276    89 F3                     MOV         BX,SI 
-1278    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-127B    9A 00 00 00 00            CALL        strcpy_ 
-1280    BB 00 00                  MOV         BX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-1283    16                        PUSH        SS 
-1284    1F                        POP         DS 
-1285    EB 01                     JMP         L$200 
-1287                          L$199:
-1287    43                        INC         BX 
-1288                          L$200:
-1288    8A 07                     MOV         AL,byte ptr [BX] 
-128A    84 C0                     TEST        AL,AL 
-128C    74 0C                     JE          L$202 
-128E    3C 5C                     CMP         AL,0x5c 
-1290    75 F5                     JNE         L$199 
-1292    C6 07 2F                  MOV         byte ptr [BX],0x2f 
-1295    EB F0                     JMP         L$199 
-1297                          L$201:
-1297    E9 76 01                  JMP         L$222 
-129A                          L$202:
-129A    BB 5B 00                  MOV         BX,offset L$311 
-129D    B9 00 00                  MOV         CX,ImgNode_DATA2 
-12A0    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-12A3    8C D2                     MOV         DX,SS 
-12A5    9A 00 00 00 00            CALL        strstr_ 
-12AA    85 D2                     TEST        DX,DX 
-12AC    75 04                     JNE         L$203 
-12AE    85 C0                     TEST        AX,AX 
-12B0    74 0D                     JE          L$204 
-12B2                          L$203:
-12B2    89 C3                     MOV         BX,AX 
-12B4    43                        INC         BX 
-12B5    43                        INC         BX 
-12B6    89 D1                     MOV         CX,DX 
-12B8    9A 00 00 00 00            CALL        strcpy_ 
-12BD    EB DB                     JMP         L$202 
-12BF                          L$204:
-12BF    BB 5F 00                  MOV         BX,offset L$312 
-12C2    B9 00 00                  MOV         CX,ImgNode_DATA2 
-12C5    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-12C8    8C D2                     MOV         DX,SS 
-12CA    9A 00 00 00 00            CALL        strstr_ 
-12CF    89 46 EC                  MOV         word ptr -0x14[BP],AX 
-12D2    89 D7                     MOV         DI,DX 
-12D4    BB 64 00                  MOV         BX,offset L$313 
-12D7    B9 00 00                  MOV         CX,ImgNode_DATA2 
-12DA    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-12DD    8C D2                     MOV         DX,SS 
-12DF    9A 00 00 00 00            CALL        strstr_ 
-12E4    89 C6                     MOV         SI,AX 
-12E6    89 46 D2                  MOV         word ptr -0x2e[BP],AX 
-12E9    85 D2                     TEST        DX,DX 
-12EB    75 04                     JNE         L$205 
-12ED    85 C0                     TEST        AX,AX 
-12EF    74 06                     JE          L$206 
-12F1                          L$205:
-12F1    83 C6 03                  ADD         SI,0x0003 
-12F4    89 76 D2                  MOV         word ptr -0x2e[BP],SI 
-12F7                          L$206:
-12F7    85 FF                     TEST        DI,DI 
-12F9    75 06                     JNE         L$207 
-12FB    83 7E EC 00               CMP         word ptr -0x14[BP],0x0000 
-12FF    74 24                     JE          L$209 
-1301                          L$207:
-1301    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
-1304    3D 00 00                  CMP         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-1307    76 1C                     JBE         L$209 
-1309    89 7E DE                  MOV         word ptr -0x22[BP],DI 
-130C    89 C6                     MOV         SI,AX 
-130E    4E                        DEC         SI 
-130F    8E 5E DE                  MOV         DS,word ptr -0x22[BP] 
-1312                          L$208:
-1312    81 FE 00 00               CMP         SI,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-1316    76 0F                     JBE         L$210 
-1318    80 3C 2F                  CMP         byte ptr [SI],0x2f 
-131B    74 0A                     JE          L$210 
-131D    3B 76 D2                  CMP         SI,word ptr -0x2e[BP] 
-1320    76 05                     JBE         L$210 
-1322    4E                        DEC         SI 
-1323    EB ED                     JMP         L$208 
-1325                          L$209:
-1325    EB 6A                     JMP         L$214 
-1327                          L$210:
-1327    8E 5E DE                  MOV         DS,word ptr -0x22[BP] 
-132A    80 3C 2F                  CMP         byte ptr [SI],0x2f 
-132D    75 06                     JNE         L$211 
-132F    81 FE 00 00               CMP         SI,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-1333    77 33                     JA          L$213 
-1335                          L$211:
-1335    85 FF                     TEST        DI,DI 
-1337    75 06                     JNE         L$212 
-1339    83 7E EC 00               CMP         word ptr -0x14[BP],0x0000 
-133D    74 52                     JE          L$214 
-133F                          L$212:
-133F    8B 5E EC                  MOV         BX,word ptr -0x14[BP] 
-1342    83 C3 03                  ADD         BX,0x0003 
-1345    89 F9                     MOV         CX,DI 
-1347    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
-134A    89 FA                     MOV         DX,DI 
-134C    9A 00 00 00 00            CALL        strcpy_ 
-1351    BB 6D 00                  MOV         BX,offset L$315 
-1354    B9 00 00                  MOV         CX,ImgNode_DATA2 
-1357    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-135A    8C D2                     MOV         DX,SS 
-135C    9A 00 00 00 00            CALL        strstr_ 
-1361    89 46 EC                  MOV         word ptr -0x14[BP],AX 
-1364    89 D7                     MOV         DI,DX 
-1366    EB CD                     JMP         L$211 
-1368                          L$213:
-1368    8B 5E EC                  MOV         BX,word ptr -0x14[BP] 
-136B    83 C3 03                  ADD         BX,0x0003 
-136E    89 F9                     MOV         CX,DI 
-1370    89 F0                     MOV         AX,SI 
-1372    8C DA                     MOV         DX,DS 
-1374    9A 00 00 00 00            CALL        strcpy_ 
-1379    BB 68 00                  MOV         BX,offset L$314 
-137C    B9 00 00                  MOV         CX,ImgNode_DATA2 
-137F    89 F0                     MOV         AX,SI 
-1381    8B 56 DE                  MOV         DX,word ptr -0x22[BP] 
-1384    9A 00 00 00 00            CALL        strstr_ 
-1389    89 46 EC                  MOV         word ptr -0x14[BP],AX 
-138C    89 D7                     MOV         DI,DX 
-138E    E9 66 FF                  JMP         L$206 
-1391                          L$214:
-1391    BB 00 00                  MOV         BX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-1394    8C 56 E4                  MOV         word ptr -0x1c[BP],SS 
-1397    16                        PUSH        SS 
-1398    07                        POP         ES 
-1399    EB 01                     JMP         L$216 
-139B                          L$215:
-139B    43                        INC         BX 
-139C                          L$216:
-139C    8E 5E E4                  MOV         DS,word ptr -0x1c[BP] 
-139F    80 3F 00                  CMP         byte ptr [BX],0x00 
-13A2    74 49                     JE          L$220 
-13A4    89 5E C8                  MOV         word ptr -0x38[BP],BX 
-13A7    8C D9                     MOV         CX,DS 
-13A9    8D 7E B4                  LEA         DI,-0x4c[BP] 
-13AC    16                        PUSH        SS 
-13AD    1F                        POP         DS 
-13AE    BE 00 00                  MOV         SI,offset char const const far URL::bool far IsAmpEscape( char const far * )::.0::__staticinit[] 
-13B1    A5                        MOVSW       
-13B2    A5                        MOVSW       
-13B3    A4                        MOVSB       
-13B4    8E D9                     MOV         DS,CX 
-13B6    80 3F 26                  CMP         byte ptr [BX],0x26 
-13B9    75 E0                     JNE         L$215 
-13BB    31 F6                     XOR         SI,SI 
-13BD    8E D9                     MOV         DS,CX 
-13BF    EB 0F                     JMP         L$219 
-13C1                          L$217:
-13C1    30 E4                     XOR         AH,AH 
-13C3    89 C2                     MOV         DX,AX 
-13C5                          L$218:
-13C5    3A 52 B4                  CMP         DL,byte ptr -0x4c[BP+SI] 
-13C8    75 D1                     JNE         L$215 
-13CA    46                        INC         SI 
-13CB    83 FE 04                  CMP         SI,0x0004 
-13CE    7D 20                     JGE         L$221 
-13D0                          L$219:
-13D0    8B 7E C8                  MOV         DI,word ptr -0x38[BP] 
-13D3    01 F7                     ADD         DI,SI 
-13D5    8A 45 01                  MOV         AL,byte ptr 0x1[DI] 
-13D8    84 C0                     TEST        AL,AL 
-13DA    74 BF                     JE          L$215 
-13DC    3C 41                     CMP         AL,0x41 
-13DE    72 E1                     JB          L$217 
-13E0    3C 5A                     CMP         AL,0x5a 
-13E2    77 DD                     JA          L$217 
-13E4    30 E4                     XOR         AH,AH 
-13E6    89 C2                     MOV         DX,AX 
-13E8    83 C2 20                  ADD         DX,0x0020 
-13EB    EB D8                     JMP         L$218 
-13ED                          L$220:
-13ED    E9 0A 03                  JMP         L$267 
-13F0                          L$221:
-13F0    8D 4F 05                  LEA         CX,0x5[BX] 
-13F3    89 C8                     MOV         AX,CX 
-13F5    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
-13F8    9A 00 00 00 00            CALL        strlen_ 
-13FD    40                        INC         AX 
-13FE    50                        PUSH        AX 
-13FF    8D 47 01                  LEA         AX,0x1[BX] 
-1402    89 CB                     MOV         BX,CX 
-1404    8B 4E E4                  MOV         CX,word ptr -0x1c[BP] 
-1407    89 CA                     MOV         DX,CX 
-1409    9A 00 00 00 00            CALL        memmove_ 
-140E    EB 81                     JMP         L$214 
-1410                          L$222:
-1410    BB 3F 00                  MOV         BX,0x003f 
-1413    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-1416    89 FA                     MOV         DX,DI 
-1418    9A 00 00 00 00            CALL        strchr_ 
-141D    89 C1                     MOV         CX,AX 
-141F    85 D2                     TEST        DX,DX 
-1421    75 04                     JNE         L$223 
-1423    85 C0                     TEST        AX,AX 
-1425    74 3C                     JE          L$227 
-1427                          L$223:
-1427    BB 2F 00                  MOV         BX,0x002f 
-142A    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-142D    89 FA                     MOV         DX,DI 
-142F    9A 00 00 00 00            CALL        strchr_ 
-1434                          L$224:
-1434    89 46 F6                  MOV         word ptr -0xa[BP],AX 
-1437    89 56 F8                  MOV         word ptr -0x8[BP],DX 
-143A    83 7E F8 00               CMP         word ptr -0x8[BP],0x0000 
-143E    75 06                     JNE         L$225 
-1440    83 7E F6 00               CMP         word ptr -0xa[BP],0x0000 
-1444    74 3D                     JE          L$229 
-1446                          L$225:
-1446    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
-1449    40                        INC         AX 
-144A    BB 2F 00                  MOV         BX,0x002f 
-144D    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
-1450    9A 00 00 00 00            CALL        strchr_ 
-1455    85 D2                     TEST        DX,DX 
-1457    75 04                     JNE         L$226 
-1459    85 C0                     TEST        AX,AX 
-145B    74 5C                     JE          L$232 
-145D                          L$226:
-145D    39 C8                     CMP         AX,CX 
-145F    73 58                     JAE         L$232 
-1461    EB D1                     JMP         L$224 
-1463                          L$227:
-1463    BB 7B 00                  MOV         BX,offset L$318 
-1466    B9 00 00                  MOV         CX,ImgNode_DATA2 
-1469    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-146C    89 FA                     MOV         DX,DI 
-146E    9A 00 00 00 00            CALL        strstr_ 
-1473    85 D2                     TEST        DX,DX 
-1475    75 04                     JNE         L$228 
-1477    85 C0                     TEST        AX,AX 
-1479    74 0A                     JE          L$230 
-147B                          L$228:
-147B    05 03 00                  ADD         AX,0x0003 
-147E    BB 2F 00                  MOV         BX,0x002f 
-1481    EB 0A                     JMP         L$231 
-1483                          L$229:
-1483    EB 34                     JMP         L$232 
-1485                          L$230:
-1485    BB 2F 00                  MOV         BX,0x002f 
-1488    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-148B    89 FA                     MOV         DX,DI 
-148D                          L$231:
-148D    9A 00 00 00 00            CALL        strrchr_ 
-1492    89 46 F6                  MOV         word ptr -0xa[BP],AX 
-1495    89 56 F8                  MOV         word ptr -0x8[BP],DX 
-1498    83 7E F8 00               CMP         word ptr -0x8[BP],0x0000 
-149C    75 1B                     JNE         L$232 
-149E    83 7E F6 00               CMP         word ptr -0xa[BP],0x0000 
-14A2    75 15                     JNE         L$232 
-14A4    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-14A7    89 FA                     MOV         DX,DI 
-14A9    9A 00 00 00 00            CALL        strlen_ 
-14AE    89 7E F8                  MOV         word ptr -0x8[BP],DI 
-14B1    8B 56 EA                  MOV         DX,word ptr -0x16[BP] 
-14B4    01 C2                     ADD         DX,AX 
-14B6    89 56 F6                  MOV         word ptr -0xa[BP],DX 
-14B9                          L$232:
-14B9    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-14BC    80 3C 2F                  CMP         byte ptr [SI],0x2f 
-14BF    75 3C                     JNE         L$237 
-14C1    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-14C4                          L$233:
-14C4    80 3C 2F                  CMP         byte ptr [SI],0x2f 
-14C7    75 03                     JNE         L$234 
-14C9    46                        INC         SI 
-14CA    EB F8                     JMP         L$233 
-14CC                          L$234:
-14CC    BB 7F 00                  MOV         BX,offset L$319 
-14CF    B9 00 00                  MOV         CX,ImgNode_DATA2 
-14D2    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-14D5    89 FA                     MOV         DX,DI 
-14D7    9A 00 00 00 00            CALL        strstr_ 
-14DC    85 D2                     TEST        DX,DX 
-14DE    75 04                     JNE         L$235 
-14E0    85 C0                     TEST        AX,AX 
-14E2    74 19                     JE          L$237 
-14E4                          L$235:
-14E4    05 03 00                  ADD         AX,0x0003 
-14E7    BB 2F 00                  MOV         BX,0x002f 
-14EA    9A 00 00 00 00            CALL        strchr_ 
-14EF    85 D2                     TEST        DX,DX 
-14F1    75 04                     JNE         L$236 
-14F3    85 C0                     TEST        AX,AX 
-14F5    74 06                     JE          L$237 
-14F7                          L$236:
-14F7    89 46 F6                  MOV         word ptr -0xa[BP],AX 
-14FA    89 56 F8                  MOV         word ptr -0x8[BP],DX 
-14FD                          L$237:
-14FD    83 7E F8 00               CMP         word ptr -0x8[BP],0x0000 
-1501    75 06                     JNE         L$238 
-1503    83 7E F6 00               CMP         word ptr -0xa[BP],0x0000 
-1507    74 44                     JE          L$243 
-1509                          L$238:
-1509    BB 00 00                  MOV         BX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-150C    16                        PUSH        SS 
-150D    1F                        POP         DS 
-150E    8B 4E EA                  MOV         CX,word ptr -0x16[BP] 
-1511    89 7E D8                  MOV         word ptr -0x28[BP],DI 
-1514    EB 0C                     JMP         L$240 
-1516                          L$239:
-1516    8E C2                     MOV         ES,DX 
-1518    89 CF                     MOV         DI,CX 
-151A    26 8A 15                  MOV         DL,byte ptr ES:[DI] 
-151D    88 17                     MOV         byte ptr [BX],DL 
-151F    89 C3                     MOV         BX,AX 
-1521    41                        INC         CX 
-1522                          L$240:
-1522    8D 47 01                  LEA         AX,0x1[BX] 
-1525    8B 56 D8                  MOV         DX,word ptr -0x28[BP] 
-1528    3B 56 F8                  CMP         DX,word ptr -0x8[BP] 
-152B    75 E9                     JNE         L$239 
-152D    3B 4E F6                  CMP         CX,word ptr -0xa[BP] 
-1530    75 E4                     JNE         L$239 
-1532    C6 07 2F                  MOV         byte ptr [BX],0x2f 
-1535    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
-1538    89 C3                     MOV         BX,AX 
-153A    8E C2                     MOV         ES,DX 
-153C    EB 04                     JMP         L$242 
-153E                          L$241:
-153E    88 07                     MOV         byte ptr [BX],AL 
-1540    43                        INC         BX 
-1541    46                        INC         SI 
-1542                          L$242:
-1542    26 8A 04                  MOV         AL,byte ptr ES:[SI] 
-1545    84 C0                     TEST        AL,AL 
-1547    75 F5                     JNE         L$241 
-1549    88 07                     MOV         byte ptr [BX],AL 
-154B    EB 1F                     JMP         L$244 
-154D                          L$243:
-154D    BB 83 00                  MOV         BX,offset L$320 
-1550    B9 00 00                  MOV         CX,ImgNode_DATA2 
-1553    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-1556    8C D2                     MOV         DX,SS 
-1558    9A 00 00 00 00            CALL        strcpy_ 
-155D    89 F3                     MOV         BX,SI 
-155F    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-1562    B8 07 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result+0x7 
-1565    8C D2                     MOV         DX,SS 
-1567    9A 00 00 00 00            CALL        strcpy_ 
-156C                          L$244:
-156C    BB 00 00                  MOV         BX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-156F    16                        PUSH        SS 
-1570    1F                        POP         DS 
-1571    EB 01                     JMP         L$246 
-1573                          L$245:
-1573    43                        INC         BX 
-1574                          L$246:
-1574    8A 07                     MOV         AL,byte ptr [BX] 
-1576    84 C0                     TEST        AL,AL 
-1578    74 09                     JE          L$247 
-157A    3C 5C                     CMP         AL,0x5c 
-157C    75 F5                     JNE         L$245 
-157E    C6 07 2F                  MOV         byte ptr [BX],0x2f 
-1581    EB F0                     JMP         L$245 
-1583                          L$247:
-1583    BB 5B 00                  MOV         BX,offset L$311 
-1586    B9 00 00                  MOV         CX,ImgNode_DATA2 
-1589    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-158C    8C D2                     MOV         DX,SS 
-158E    9A 00 00 00 00            CALL        strstr_ 
-1593    85 D2                     TEST        DX,DX 
-1595    75 04                     JNE         L$248 
-1597    85 C0                     TEST        AX,AX 
-1599    74 0D                     JE          L$249 
-159B                          L$248:
-159B    89 C3                     MOV         BX,AX 
-159D    43                        INC         BX 
-159E    43                        INC         BX 
-159F    89 D1                     MOV         CX,DX 
-15A1    9A 00 00 00 00            CALL        strcpy_ 
-15A6    EB DB                     JMP         L$247 
-15A8                          L$249:
-15A8    BB 5F 00                  MOV         BX,offset L$312 
-15AB    B9 00 00                  MOV         CX,ImgNode_DATA2 
-15AE    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-15B1    8C D2                     MOV         DX,SS 
-15B3    9A 00 00 00 00            CALL        strstr_ 
-15B8    89 46 F0                  MOV         word ptr -0x10[BP],AX 
-15BB    89 D7                     MOV         DI,DX 
-15BD    BB 64 00                  MOV         BX,offset L$313 
-15C0    B9 00 00                  MOV         CX,ImgNode_DATA2 
-15C3    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-15C6    8C D2                     MOV         DX,SS 
-15C8    9A 00 00 00 00            CALL        strstr_ 
-15CD    89 C6                     MOV         SI,AX 
-15CF    89 46 D4                  MOV         word ptr -0x2c[BP],AX 
-15D2    85 D2                     TEST        DX,DX 
-15D4    75 04                     JNE         L$250 
-15D6    85 C0                     TEST        AX,AX 
-15D8    74 06                     JE          L$251 
-15DA                          L$250:
-15DA    83 C6 03                  ADD         SI,0x0003 
-15DD    89 76 D4                  MOV         word ptr -0x2c[BP],SI 
-15E0                          L$251:
-15E0    85 FF                     TEST        DI,DI 
-15E2    75 06                     JNE         L$252 
-15E4    83 7E F0 00               CMP         word ptr -0x10[BP],0x0000 
-15E8    74 24                     JE          L$254 
-15EA                          L$252:
-15EA    8B 46 F0                  MOV         AX,word ptr -0x10[BP] 
-15ED    3D 00 00                  CMP         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-15F0    76 1C                     JBE         L$254 
-15F2    89 7E DC                  MOV         word ptr -0x24[BP],DI 
-15F5    89 C6                     MOV         SI,AX 
-15F7    4E                        DEC         SI 
-15F8    8E 5E DC                  MOV         DS,word ptr -0x24[BP] 
-15FB                          L$253:
-15FB    81 FE 00 00               CMP         SI,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-15FF    76 0F                     JBE         L$255 
-1601    80 3C 2F                  CMP         byte ptr [SI],0x2f 
-1604    74 0A                     JE          L$255 
-1606    3B 76 D4                  CMP         SI,word ptr -0x2c[BP] 
-1609    76 05                     JBE         L$255 
-160B    4E                        DEC         SI 
-160C    EB ED                     JMP         L$253 
-160E                          L$254:
-160E    EB 6A                     JMP         L$259 
-1610                          L$255:
-1610    8E 5E DC                  MOV         DS,word ptr -0x24[BP] 
-1613    80 3C 2F                  CMP         byte ptr [SI],0x2f 
-1616    75 06                     JNE         L$256 
-1618    81 FE 00 00               CMP         SI,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-161C    77 33                     JA          L$258 
-161E                          L$256:
-161E    85 FF                     TEST        DI,DI 
-1620    75 06                     JNE         L$257 
-1622    83 7E F0 00               CMP         word ptr -0x10[BP],0x0000 
-1626    74 52                     JE          L$259 
-1628                          L$257:
-1628    8B 5E F0                  MOV         BX,word ptr -0x10[BP] 
-162B    83 C3 03                  ADD         BX,0x0003 
-162E    89 F9                     MOV         CX,DI 
-1630    8B 46 F0                  MOV         AX,word ptr -0x10[BP] 
-1633    89 FA                     MOV         DX,DI 
-1635    9A 00 00 00 00            CALL        strcpy_ 
-163A    BB 6D 00                  MOV         BX,offset L$315 
-163D    B9 00 00                  MOV         CX,ImgNode_DATA2 
-1640    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-1643    8C D2                     MOV         DX,SS 
-1645    9A 00 00 00 00            CALL        strstr_ 
-164A    89 46 F0                  MOV         word ptr -0x10[BP],AX 
-164D    89 D7                     MOV         DI,DX 
-164F    EB CD                     JMP         L$256 
-1651                          L$258:
-1651    8B 5E F0                  MOV         BX,word ptr -0x10[BP] 
-1654    83 C3 03                  ADD         BX,0x0003 
-1657    89 F9                     MOV         CX,DI 
-1659    89 F0                     MOV         AX,SI 
-165B    8C DA                     MOV         DX,DS 
-165D    9A 00 00 00 00            CALL        strcpy_ 
-1662    BB 68 00                  MOV         BX,offset L$314 
-1665    B9 00 00                  MOV         CX,ImgNode_DATA2 
-1668    89 F0                     MOV         AX,SI 
-166A    8B 56 DC                  MOV         DX,word ptr -0x24[BP] 
-166D    9A 00 00 00 00            CALL        strstr_ 
-1672    89 46 F0                  MOV         word ptr -0x10[BP],AX 
-1675    89 D7                     MOV         DI,DX 
-1677    E9 66 FF                  JMP         L$251 
-167A                          L$259:
-167A    BB 00 00                  MOV         BX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-167D    8C 56 E8                  MOV         word ptr -0x18[BP],SS 
-1680    16                        PUSH        SS 
-1681    07                        POP         ES 
-1682    EB 01                     JMP         L$261 
-1684                          L$260:
-1684    43                        INC         BX 
-1685                          L$261:
-1685    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
-1688    80 3F 00                  CMP         byte ptr [BX],0x00 
-168B    74 4B                     JE          L$265 
-168D    89 D9                     MOV         CX,BX 
-168F    8C D8                     MOV         AX,DS 
-1691    8C 5E CA                  MOV         word ptr -0x36[BP],DS 
-1694    8D 7E C0                  LEA         DI,-0x40[BP] 
-1697    16                        PUSH        SS 
-1698    1F                        POP         DS 
-1699    BE 00 00                  MOV         SI,offset char const const far URL::bool far IsAmpEscape( char const far * )::.0::__staticinit[] 
-169C    A5                        MOVSW       
-169D    A5                        MOVSW       
-169E    A4                        MOVSB       
-169F    8E D8                     MOV         DS,AX 
-16A1    80 3F 26                  CMP         byte ptr [BX],0x26 
-16A4    75 DE                     JNE         L$260 
-16A6    31 F6                     XOR         SI,SI 
-16A8    8E 5E CA                  MOV         DS,word ptr -0x36[BP] 
-16AB    EB 0F                     JMP         L$264 
-16AD                          L$262:
-16AD    30 E4                     XOR         AH,AH 
-16AF    89 C2                     MOV         DX,AX 
-16B1                          L$263:
-16B1    3A 52 C0                  CMP         DL,byte ptr -0x40[BP+SI] 
-16B4    75 CE                     JNE         L$260 
-16B6    46                        INC         SI 
-16B7    83 FE 04                  CMP         SI,0x0004 
-16BA    7D 1E                     JGE         L$266 
-16BC                          L$264:
-16BC    89 CF                     MOV         DI,CX 
-16BE    01 F7                     ADD         DI,SI 
-16C0    8A 45 01                  MOV         AL,byte ptr 0x1[DI] 
-16C3    84 C0                     TEST        AL,AL 
-16C5    74 BD                     JE          L$260 
-16C7    3C 41                     CMP         AL,0x41 
-16C9    72 E2                     JB          L$262 
-16CB    3C 5A                     CMP         AL,0x5a 
-16CD    77 DE                     JA          L$262 
-16CF    30 E4                     XOR         AH,AH 
-16D1    89 C2                     MOV         DX,AX 
-16D3    83 C2 20                  ADD         DX,0x0020 
-16D6    EB D9                     JMP         L$263 
-16D8                          L$265:
-16D8    EB 20                     JMP         L$267 
-16DA                          L$266:
-16DA    8D 4F 05                  LEA         CX,0x5[BX] 
-16DD    89 C8                     MOV         AX,CX 
-16DF    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
-16E2    9A 00 00 00 00            CALL        strlen_ 
-16E7    40                        INC         AX 
-16E8    50                        PUSH        AX 
-16E9    8D 47 01                  LEA         AX,0x1[BX] 
-16EC    89 CB                     MOV         BX,CX 
-16EE    8B 4E E8                  MOV         CX,word ptr -0x18[BP] 
-16F1    89 CA                     MOV         DX,CX 
-16F3    9A 00 00 00 00            CALL        memmove_ 
-16F8    EB 80                     JMP         L$259 
-16FA                          L$267:
-16FA    BE 00 00                  MOV         SI,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
-16FD    8C D0                     MOV         AX,SS 
-16FF    50                        PUSH        AX 
-1700    56                        PUSH        SI 
-1701    31 DB                     XOR         BX,BX 
-1703    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
-1706    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-1709    9A 00 00 00 00            CALL        void far LoadTask::Load( HTTPRequest::RequestType, char const far *, HTTPOptions far *, int ) 
-170E    C5 5E FC                  LDS         BX,dword ptr -0x4[BP] 
-1711    C6 47 32 01               MOV         byte ptr 0x32[BX],0x01 
-1715    E9 8C F4                  JMP         L$118 
+0D55                          void far ImageNode::LoadContent( Node far *, LoadTask far & ):
+0D55    56                        PUSH        SI 
+0D56    57                        PUSH        DI 
+0D57    55                        PUSH        BP 
+0D58    89 E5                     MOV         BP,SP 
+0D5A    83 EC 50                  SUB         SP,0x0050 
+0D5D    89 C6                     MOV         SI,AX 
+0D5F    89 56 DC                  MOV         word ptr -0x24[BP],DX 
+0D62    89 4E C8                  MOV         word ptr -0x38[BP],CX 
+0D65    89 5E FC                  MOV         word ptr -0x4[BP],BX 
+0D68    89 4E FE                  MOV         word ptr -0x2[BP],CX 
+0D6B    85 C9                     TEST        CX,CX 
+0D6D    75 07                     JNE         L$128 
+0D6F    85 DB                     TEST        BX,BX 
+0D71    75 03                     JNE         L$128 
+0D73                          L$127:
+0D73    E9 47 FE                  JMP         L$119 
+0D76                          L$128:
+0D76    8E D9                     MOV         DS,CX 
+0D78    8A 47 32                  MOV         AL,byte ptr 0x32[BX] 
+0D7B    3C 06                     CMP         AL,0x06 
+0D7D    74 F4                     JE          L$127 
+0D7F    3C 05                     CMP         AL,0x05 
+0D81    74 F0                     JE          L$127 
+0D83    36 A0 00 00               MOV         AL,byte ptr SS:AppConfig far App::config 
+0D87    24 01                     AND         AL,0x01 
+0D89    74 E8                     JE          L$127 
+0D8B    75 04                     JNE         L$129 
+0D8D    B0 01                     MOV         AL,0x01 
+0D8F    EB 02                     JMP         L$130 
+0D91                          L$129:
+0D91    30 C0                     XOR         AL,AL 
+0D93                          L$130:
+0D93    88 C5                     MOV         CH,AL 
+0D95    84 C0                     TEST        AL,AL 
+0D97    74 1F                     JE          L$132 
+0D99    C5 7E FC                  LDS         DI,dword ptr -0x4[BP] 
+0D9C    83 7D 14 00               CMP         word ptr 0x14[DI],0x0000 
+0DA0    76 06                     JBE         L$131 
+0DA2    83 7D 16 00               CMP         word ptr 0x16[DI],0x0000 
+0DA6    77 CB                     JA          L$127 
+0DA8                          L$131:
+0DA8    C5 7E FC                  LDS         DI,dword ptr -0x4[BP] 
+0DAB    8B 45 2A                  MOV         AX,word ptr 0x2a[DI] 
+0DAE    8B 55 2C                  MOV         DX,word ptr 0x2c[DI] 
+0DB1    E8 00 00                  CALL        bool far IsJpegSource( char const far * ) 
+0DB4    84 C0                     TEST        AL,AL 
+0DB6    74 BB                     JE          L$127 
+0DB8                          L$132:
+0DB8    B1 03                     MOV         CL,0x03 
+0DBA    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
+0DBE    D2 E8                     SHR         AL,CL 
+0DC0    24 01                     AND         AL,0x01 
+0DC2    75 1E                     JNE         L$134 
+0DC4    C5 7E FC                  LDS         DI,dword ptr -0x4[BP] 
+0DC7    8B 45 2A                  MOV         AX,word ptr 0x2a[DI] 
+0DCA    8B 55 2C                  MOV         DX,word ptr 0x2c[DI] 
+0DCD    E8 00 00                  CALL        bool far IsJpegSource( char const far * ) 
+0DD0    84 C0                     TEST        AL,AL 
+0DD2    74 0E                     JE          L$134 
+0DD4                          L$133:
+0DD4    8B 4E C8                  MOV         CX,word ptr -0x38[BP] 
+0DD7    89 F0                     MOV         AX,SI 
+0DD9    8B 56 DC                  MOV         DX,word ptr -0x24[BP] 
+0DDC    0E                        PUSH        CS 
+0DDD    E8 00 00                  CALL        void far ImageNode::ImageLoadError( Node far * ) 
+0DE0    EB 91                     JMP         L$127 
+0DE2                          L$134:
+0DE2    89 D8                     MOV         AX,BX 
+0DE4    8B 56 C8                  MOV         DX,word ptr -0x38[BP] 
+0DE7    E8 00 00                  CALL        bool far TryReuseImageContent( Node far * ) 
+0DEA    84 C0                     TEST        AL,AL 
+0DEC    75 85                     JNE         L$127 
+0DEE    C5 7E FC                  LDS         DI,dword ptr -0x4[BP] 
+0DF1    83 7D 14 00               CMP         word ptr 0x14[DI],0x0000 
+0DF5    76 14                     JBE         L$136 
+0DF7    83 7D 16 00               CMP         word ptr 0x16[DI],0x0000 
+0DFB    76 0E                     JBE         L$136 
+0DFD    36 C5 3E 00 00            LDS         DI,dword ptr SS:App far * far App::app 
+0E02    80 7D 40 00               CMP         byte ptr 0x40[DI],0x00 
+0E06    75 03                     JNE         L$136 
+0E08                          L$135:
+0E08    E9 B2 FD                  JMP         L$119 
+0E0B                          L$136:
+0E0B    C5 7E FC                  LDS         DI,dword ptr -0x4[BP] 
+0E0E    8B 55 2A                  MOV         DX,word ptr 0x2a[DI] 
+0E11    8B 45 2C                  MOV         AX,word ptr 0x2c[DI] 
+0E14    85 C0                     TEST        AX,AX 
+0E16    75 04                     JNE         L$137 
+0E18    85 D2                     TEST        DX,DX 
+0E1A    74 B8                     JE          L$133 
+0E1C                          L$137:
+0E1C    89 FB                     MOV         BX,DI 
+0E1E    83 7F 14 00               CMP         word ptr 0x14[BX],0x0000 
+0E22    76 06                     JBE         L$138 
+0E24    83 7F 16 00               CMP         word ptr 0x16[BX],0x0000 
+0E28    77 04                     JA          L$139 
+0E2A                          L$138:
+0E2A    B0 01                     MOV         AL,0x01 
+0E2C    EB 02                     JMP         L$140 
+0E2E                          L$139:
+0E2E    30 C0                     XOR         AL,AL 
+0E30                          L$140:
+0E30    88 C3                     MOV         BL,AL 
+0E32    84 ED                     TEST        CH,CH 
+0E34    74 04                     JE          L$141 
+0E36    84 C0                     TEST        AL,AL 
+0E38    74 CE                     JE          L$135 
+0E3A                          L$141:
+0E3A    84 DB                     TEST        BL,BL 
+0E3C    75 15                     JNE         L$142 
+0E3E    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
+0E42    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
+0E47    05 E0 1F                  ADD         AX,0x1fe0 
+0E4A    9A 00 00 00 00            CALL        bool far LoadTask::HasContent() 
+0E4F    84 C0                     TEST        AL,AL 
+0E51    75 B5                     JNE         L$135 
+0E53                          L$142:
+0E53    84 DB                     TEST        BL,BL 
+0E55    74 05                     JE          L$143 
+0E57    B8 08 00                  MOV         AX,0x0008 
+0E5A    EB 03                     JMP         L$144 
+0E5C                          L$143:
+0E5C    B8 14 00                  MOV         AX,0x0014 
+0E5F                          L$144:
+0E5F    50                        PUSH        AX 
+0E60    31 C0                     XOR         AX,AX 
+0E62    50                        PUSH        AX 
+0E63    50                        PUSH        AX 
+0E64    36 8B 3E 00 00            MOV         DI,word ptr SS:App far * far App::app 
+0E69    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
+0E6E    83 C7 42                  ADD         DI,0x0042 
+0E71    89 56 F6                  MOV         word ptr -0xa[BP],DX 
+0E74    C5 5E FC                  LDS         BX,dword ptr -0x4[BP] 
+0E77    8B 77 2A                  MOV         SI,word ptr 0x2a[BX] 
+0E7A    8B 47 2C                  MOV         AX,word ptr 0x2c[BX] 
+0E7D    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+0E80    36 F6 06 00 00 01         TEST        byte ptr SS:char unsigned far URL::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::__onceonly[],0x01 
+0E86    75 0C                     JNE         L$145 
+0E88    36 80 0E 00 00 01         OR          byte ptr SS:char unsigned far URL::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::__onceonly[],0x01 
+0E8E    36 C6 06 00 00 00         MOV         byte ptr SS:GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result,0x00 
+0E94                          L$145:
+0E94    BB 57 00                  MOV         BX,offset L$310 
+0E97    B9 00 00                  MOV         CX,ImgNode_DATA2 
+0E9A    89 F0                     MOV         AX,SI 
+0E9C    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
+0E9F    9A 00 00 00 00            CALL        strstr_ 
+0EA4    89 C1                     MOV         CX,AX 
+0EA6    85 D2                     TEST        DX,DX 
+0EA8    75 04                     JNE         L$146 
+0EAA    85 C0                     TEST        AX,AX 
+0EAC    74 64                     JE          L$153 
+0EAE                          L$146:
+0EAE    BB 3F 00                  MOV         BX,0x003f 
+0EB1    89 F0                     MOV         AX,SI 
+0EB3    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
+0EB6    9A 00 00 00 00            CALL        strchr_ 
+0EBB    85 D2                     TEST        DX,DX 
+0EBD    75 04                     JNE         L$147 
+0EBF    85 C0                     TEST        AX,AX 
+0EC1    74 04                     JE          L$148 
+0EC3                          L$147:
+0EC3    39 C1                     CMP         CX,AX 
+0EC5    73 4B                     JAE         L$153 
+0EC7                          L$148:
+0EC7    89 F3                     MOV         BX,SI 
+0EC9    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+0ECC    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+0ECF    8C D2                     MOV         DX,SS 
+0ED1    9A 00 00 00 00            CALL        strcpy_ 
+0ED6    BB 00 00                  MOV         BX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+0ED9    16                        PUSH        SS 
+0EDA    1F                        POP         DS 
+0EDB    EB 01                     JMP         L$150 
+0EDD                          L$149:
+0EDD    43                        INC         BX 
+0EDE                          L$150:
+0EDE    8A 07                     MOV         AL,byte ptr [BX] 
+0EE0    84 C0                     TEST        AL,AL 
+0EE2    74 09                     JE          L$151 
+0EE4    3C 5C                     CMP         AL,0x5c 
+0EE6    75 F5                     JNE         L$149 
+0EE8    C6 07 2F                  MOV         byte ptr [BX],0x2f 
+0EEB    EB F0                     JMP         L$149 
+0EED                          L$151:
+0EED    BB 5B 00                  MOV         BX,offset L$311 
+0EF0    B9 00 00                  MOV         CX,ImgNode_DATA2 
+0EF3    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+0EF6    8C D2                     MOV         DX,SS 
+0EF8    9A 00 00 00 00            CALL        strstr_ 
+0EFD    85 D2                     TEST        DX,DX 
+0EFF    75 04                     JNE         L$152 
+0F01    85 C0                     TEST        AX,AX 
+0F03    74 10                     JE          L$154 
+0F05                          L$152:
+0F05    89 C3                     MOV         BX,AX 
+0F07    43                        INC         BX 
+0F08    43                        INC         BX 
+0F09    89 D1                     MOV         CX,DX 
+0F0B    9A 00 00 00 00            CALL        strcpy_ 
+0F10    EB DB                     JMP         L$151 
+0F12                          L$153:
+0F12    E9 51 01                  JMP         L$172 
+0F15                          L$154:
+0F15    BB 5F 00                  MOV         BX,offset L$312 
+0F18    B9 00 00                  MOV         CX,ImgNode_DATA2 
+0F1B    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+0F1E    8C D2                     MOV         DX,SS 
+0F20    9A 00 00 00 00            CALL        strstr_ 
+0F25    89 46 CA                  MOV         word ptr -0x36[BP],AX 
+0F28    89 D7                     MOV         DI,DX 
+0F2A    BB 64 00                  MOV         BX,offset L$313 
+0F2D    B9 00 00                  MOV         CX,ImgNode_DATA2 
+0F30    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+0F33    8C D2                     MOV         DX,SS 
+0F35    9A 00 00 00 00            CALL        strstr_ 
+0F3A    89 C6                     MOV         SI,AX 
+0F3C    89 46 D8                  MOV         word ptr -0x28[BP],AX 
+0F3F    85 D2                     TEST        DX,DX 
+0F41    75 04                     JNE         L$155 
+0F43    85 C0                     TEST        AX,AX 
+0F45    74 06                     JE          L$156 
+0F47                          L$155:
+0F47    83 C6 03                  ADD         SI,0x0003 
+0F4A    89 76 D8                  MOV         word ptr -0x28[BP],SI 
+0F4D                          L$156:
+0F4D    85 FF                     TEST        DI,DI 
+0F4F    75 06                     JNE         L$157 
+0F51    83 7E CA 00               CMP         word ptr -0x36[BP],0x0000 
+0F55    74 24                     JE          L$159 
+0F57                          L$157:
+0F57    8B 46 CA                  MOV         AX,word ptr -0x36[BP] 
+0F5A    3D 00 00                  CMP         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+0F5D    76 1C                     JBE         L$159 
+0F5F    89 7E EA                  MOV         word ptr -0x16[BP],DI 
+0F62    89 C6                     MOV         SI,AX 
+0F64    4E                        DEC         SI 
+0F65    8E 5E EA                  MOV         DS,word ptr -0x16[BP] 
+0F68                          L$158:
+0F68    81 FE 00 00               CMP         SI,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+0F6C    76 0F                     JBE         L$160 
+0F6E    80 3C 2F                  CMP         byte ptr [SI],0x2f 
+0F71    74 0A                     JE          L$160 
+0F73    3B 76 D8                  CMP         SI,word ptr -0x28[BP] 
+0F76    76 05                     JBE         L$160 
+0F78    4E                        DEC         SI 
+0F79    EB ED                     JMP         L$158 
+0F7B                          L$159:
+0F7B    EB 6A                     JMP         L$164 
+0F7D                          L$160:
+0F7D    8E 5E EA                  MOV         DS,word ptr -0x16[BP] 
+0F80    80 3C 2F                  CMP         byte ptr [SI],0x2f 
+0F83    75 06                     JNE         L$161 
+0F85    81 FE 00 00               CMP         SI,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+0F89    77 33                     JA          L$163 
+0F8B                          L$161:
+0F8B    85 FF                     TEST        DI,DI 
+0F8D    75 06                     JNE         L$162 
+0F8F    83 7E CA 00               CMP         word ptr -0x36[BP],0x0000 
+0F93    74 52                     JE          L$164 
+0F95                          L$162:
+0F95    8B 5E CA                  MOV         BX,word ptr -0x36[BP] 
+0F98    83 C3 03                  ADD         BX,0x0003 
+0F9B    89 F9                     MOV         CX,DI 
+0F9D    8B 46 CA                  MOV         AX,word ptr -0x36[BP] 
+0FA0    89 FA                     MOV         DX,DI 
+0FA2    9A 00 00 00 00            CALL        strcpy_ 
+0FA7    BB 6D 00                  MOV         BX,offset L$315 
+0FAA    B9 00 00                  MOV         CX,ImgNode_DATA2 
+0FAD    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+0FB0    8C D2                     MOV         DX,SS 
+0FB2    9A 00 00 00 00            CALL        strstr_ 
+0FB7    89 46 CA                  MOV         word ptr -0x36[BP],AX 
+0FBA    89 D7                     MOV         DI,DX 
+0FBC    EB CD                     JMP         L$161 
+0FBE                          L$163:
+0FBE    8B 5E CA                  MOV         BX,word ptr -0x36[BP] 
+0FC1    83 C3 03                  ADD         BX,0x0003 
+0FC4    89 F9                     MOV         CX,DI 
+0FC6    89 F0                     MOV         AX,SI 
+0FC8    8C DA                     MOV         DX,DS 
+0FCA    9A 00 00 00 00            CALL        strcpy_ 
+0FCF    BB 68 00                  MOV         BX,offset L$314 
+0FD2    B9 00 00                  MOV         CX,ImgNode_DATA2 
+0FD5    89 F0                     MOV         AX,SI 
+0FD7    8B 56 EA                  MOV         DX,word ptr -0x16[BP] 
+0FDA    9A 00 00 00 00            CALL        strstr_ 
+0FDF    89 46 CA                  MOV         word ptr -0x36[BP],AX 
+0FE2    89 D7                     MOV         DI,DX 
+0FE4    E9 66 FF                  JMP         L$156 
+0FE7                          L$164:
+0FE7    BB 00 00                  MOV         BX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+0FEA    8C 56 EE                  MOV         word ptr -0x12[BP],SS 
+0FED    16                        PUSH        SS 
+0FEE    07                        POP         ES 
+0FEF    EB 01                     JMP         L$166 
+0FF1                          L$165:
+0FF1    43                        INC         BX 
+0FF2                          L$166:
+0FF2    8E 5E EE                  MOV         DS,word ptr -0x12[BP] 
+0FF5    80 3F 00                  CMP         byte ptr [BX],0x00 
+0FF8    74 49                     JE          L$170 
+0FFA    89 5E CE                  MOV         word ptr -0x32[BP],BX 
+0FFD    8C D9                     MOV         CX,DS 
+0FFF    8D 7E BC                  LEA         DI,-0x44[BP] 
+1002    16                        PUSH        SS 
+1003    1F                        POP         DS 
+1004    BE 00 00                  MOV         SI,offset char const const far URL::bool far IsAmpEscape( char const far * )::.0::__staticinit[] 
+1007    A5                        MOVSW       
+1008    A5                        MOVSW       
+1009    A4                        MOVSB       
+100A    8E D9                     MOV         DS,CX 
+100C    80 3F 26                  CMP         byte ptr [BX],0x26 
+100F    75 E0                     JNE         L$165 
+1011    31 F6                     XOR         SI,SI 
+1013    8E D9                     MOV         DS,CX 
+1015    EB 0F                     JMP         L$169 
+1017                          L$167:
+1017    30 E4                     XOR         AH,AH 
+1019    89 C2                     MOV         DX,AX 
+101B                          L$168:
+101B    3A 52 BC                  CMP         DL,byte ptr -0x44[BP+SI] 
+101E    75 D1                     JNE         L$165 
+1020    46                        INC         SI 
+1021    83 FE 04                  CMP         SI,0x0004 
+1024    7D 20                     JGE         L$171 
+1026                          L$169:
+1026    8B 7E CE                  MOV         DI,word ptr -0x32[BP] 
+1029    01 F7                     ADD         DI,SI 
+102B    8A 45 01                  MOV         AL,byte ptr 0x1[DI] 
+102E    84 C0                     TEST        AL,AL 
+1030    74 BF                     JE          L$165 
+1032    3C 41                     CMP         AL,0x41 
+1034    72 E1                     JB          L$167 
+1036    3C 5A                     CMP         AL,0x5a 
+1038    77 DD                     JA          L$167 
+103A    30 E4                     XOR         AH,AH 
+103C    89 C2                     MOV         DX,AX 
+103E    83 C2 20                  ADD         DX,0x0020 
+1041    EB D8                     JMP         L$168 
+1043                          L$170:
+1043    E9 AB 06                  JMP         L$267 
+1046                          L$171:
+1046    8D 4F 05                  LEA         CX,0x5[BX] 
+1049    89 C8                     MOV         AX,CX 
+104B    8B 56 EE                  MOV         DX,word ptr -0x12[BP] 
+104E    9A 00 00 00 00            CALL        strlen_ 
+1053    40                        INC         AX 
+1054    50                        PUSH        AX 
+1055    8D 47 01                  LEA         AX,0x1[BX] 
+1058    89 CB                     MOV         BX,CX 
+105A    8B 4E EE                  MOV         CX,word ptr -0x12[BP] 
+105D    89 CA                     MOV         DX,CX 
+105F    9A 00 00 00 00            CALL        memmove_ 
+1064    EB 81                     JMP         L$164 
+1066                          L$172:
+1066    BB 72 00                  MOV         BX,offset L$316 
+1069    B9 00 00                  MOV         CX,ImgNode_DATA2 
+106C    89 F0                     MOV         AX,SI 
+106E    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
+1071    9A 00 00 00 00            CALL        strstr_ 
+1076    3B 56 FA                  CMP         DX,word ptr -0x6[BP] 
+1079    75 5F                     JNE         L$177 
+107B    39 F0                     CMP         AX,SI 
+107D    75 5B                     JNE         L$177 
+107F    BB 75 00                  MOV         BX,offset L$317 
+1082    B9 00 00                  MOV         CX,ImgNode_DATA2 
+1085    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+1088    8C D2                     MOV         DX,SS 
+108A    9A 00 00 00 00            CALL        strcpy_ 
+108F    89 F3                     MOV         BX,SI 
+1091    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+1094    B8 05 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result+0x5 
+1097    8C D2                     MOV         DX,SS 
+1099    9A 00 00 00 00            CALL        strcpy_ 
+109E    BB 00 00                  MOV         BX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+10A1    16                        PUSH        SS 
+10A2    1F                        POP         DS 
+10A3    EB 01                     JMP         L$174 
+10A5                          L$173:
+10A5    43                        INC         BX 
+10A6                          L$174:
+10A6    8A 07                     MOV         AL,byte ptr [BX] 
+10A8    84 C0                     TEST        AL,AL 
+10AA    74 09                     JE          L$175 
+10AC    3C 5C                     CMP         AL,0x5c 
+10AE    75 F5                     JNE         L$173 
+10B0    C6 07 2F                  MOV         byte ptr [BX],0x2f 
+10B3    EB F0                     JMP         L$173 
+10B5                          L$175:
+10B5    BB 5B 00                  MOV         BX,offset L$311 
+10B8    B9 00 00                  MOV         CX,ImgNode_DATA2 
+10BB    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+10BE    8C D2                     MOV         DX,SS 
+10C0    9A 00 00 00 00            CALL        strstr_ 
+10C5    85 D2                     TEST        DX,DX 
+10C7    75 04                     JNE         L$176 
+10C9    85 C0                     TEST        AX,AX 
+10CB    74 10                     JE          L$178 
+10CD                          L$176:
+10CD    89 C3                     MOV         BX,AX 
+10CF    43                        INC         BX 
+10D0    43                        INC         BX 
+10D1    89 D1                     MOV         CX,DX 
+10D3    9A 00 00 00 00            CALL        strcpy_ 
+10D8    EB DB                     JMP         L$175 
+10DA                          L$177:
+10DA    E9 51 01                  JMP         L$196 
+10DD                          L$178:
+10DD    BB 5F 00                  MOV         BX,offset L$312 
+10E0    B9 00 00                  MOV         CX,ImgNode_DATA2 
+10E3    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+10E6    8C D2                     MOV         DX,SS 
+10E8    9A 00 00 00 00            CALL        strstr_ 
+10ED    89 46 E2                  MOV         word ptr -0x1e[BP],AX 
+10F0    89 D7                     MOV         DI,DX 
+10F2    BB 64 00                  MOV         BX,offset L$313 
+10F5    B9 00 00                  MOV         CX,ImgNode_DATA2 
+10F8    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+10FB    8C D2                     MOV         DX,SS 
+10FD    9A 00 00 00 00            CALL        strstr_ 
+1102    89 C6                     MOV         SI,AX 
+1104    89 46 CC                  MOV         word ptr -0x34[BP],AX 
+1107    85 D2                     TEST        DX,DX 
+1109    75 04                     JNE         L$179 
+110B    85 C0                     TEST        AX,AX 
+110D    74 06                     JE          L$180 
+110F                          L$179:
+110F    83 C6 03                  ADD         SI,0x0003 
+1112    89 76 CC                  MOV         word ptr -0x34[BP],SI 
+1115                          L$180:
+1115    85 FF                     TEST        DI,DI 
+1117    75 06                     JNE         L$181 
+1119    83 7E E2 00               CMP         word ptr -0x1e[BP],0x0000 
+111D    74 24                     JE          L$183 
+111F                          L$181:
+111F    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
+1122    3D 00 00                  CMP         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+1125    76 1C                     JBE         L$183 
+1127    89 7E E8                  MOV         word ptr -0x18[BP],DI 
+112A    89 C6                     MOV         SI,AX 
+112C    4E                        DEC         SI 
+112D    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
+1130                          L$182:
+1130    81 FE 00 00               CMP         SI,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+1134    76 0F                     JBE         L$184 
+1136    80 3C 2F                  CMP         byte ptr [SI],0x2f 
+1139    74 0A                     JE          L$184 
+113B    3B 76 CC                  CMP         SI,word ptr -0x34[BP] 
+113E    76 05                     JBE         L$184 
+1140    4E                        DEC         SI 
+1141    EB ED                     JMP         L$182 
+1143                          L$183:
+1143    EB 6A                     JMP         L$188 
+1145                          L$184:
+1145    8E 5E E8                  MOV         DS,word ptr -0x18[BP] 
+1148    80 3C 2F                  CMP         byte ptr [SI],0x2f 
+114B    75 06                     JNE         L$185 
+114D    81 FE 00 00               CMP         SI,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+1151    77 33                     JA          L$187 
+1153                          L$185:
+1153    85 FF                     TEST        DI,DI 
+1155    75 06                     JNE         L$186 
+1157    83 7E E2 00               CMP         word ptr -0x1e[BP],0x0000 
+115B    74 52                     JE          L$188 
+115D                          L$186:
+115D    8B 5E E2                  MOV         BX,word ptr -0x1e[BP] 
+1160    83 C3 03                  ADD         BX,0x0003 
+1163    89 F9                     MOV         CX,DI 
+1165    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
+1168    89 FA                     MOV         DX,DI 
+116A    9A 00 00 00 00            CALL        strcpy_ 
+116F    BB 6D 00                  MOV         BX,offset L$315 
+1172    B9 00 00                  MOV         CX,ImgNode_DATA2 
+1175    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+1178    8C D2                     MOV         DX,SS 
+117A    9A 00 00 00 00            CALL        strstr_ 
+117F    89 46 E2                  MOV         word ptr -0x1e[BP],AX 
+1182    89 D7                     MOV         DI,DX 
+1184    EB CD                     JMP         L$185 
+1186                          L$187:
+1186    8B 5E E2                  MOV         BX,word ptr -0x1e[BP] 
+1189    83 C3 03                  ADD         BX,0x0003 
+118C    89 F9                     MOV         CX,DI 
+118E    89 F0                     MOV         AX,SI 
+1190    8C DA                     MOV         DX,DS 
+1192    9A 00 00 00 00            CALL        strcpy_ 
+1197    BB 68 00                  MOV         BX,offset L$314 
+119A    B9 00 00                  MOV         CX,ImgNode_DATA2 
+119D    89 F0                     MOV         AX,SI 
+119F    8B 56 E8                  MOV         DX,word ptr -0x18[BP] 
+11A2    9A 00 00 00 00            CALL        strstr_ 
+11A7    89 46 E2                  MOV         word ptr -0x1e[BP],AX 
+11AA    89 D7                     MOV         DI,DX 
+11AC    E9 66 FF                  JMP         L$180 
+11AF                          L$188:
+11AF    BB 00 00                  MOV         BX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+11B2    8C 56 DE                  MOV         word ptr -0x22[BP],SS 
+11B5    16                        PUSH        SS 
+11B6    07                        POP         ES 
+11B7    EB 01                     JMP         L$190 
+11B9                          L$189:
+11B9    43                        INC         BX 
+11BA                          L$190:
+11BA    8E 5E DE                  MOV         DS,word ptr -0x22[BP] 
+11BD    80 3F 00                  CMP         byte ptr [BX],0x00 
+11C0    74 49                     JE          L$194 
+11C2    89 5E D0                  MOV         word ptr -0x30[BP],BX 
+11C5    8C D9                     MOV         CX,DS 
+11C7    8D 7E B0                  LEA         DI,-0x50[BP] 
+11CA    16                        PUSH        SS 
+11CB    1F                        POP         DS 
+11CC    BE 00 00                  MOV         SI,offset char const const far URL::bool far IsAmpEscape( char const far * )::.0::__staticinit[] 
+11CF    A5                        MOVSW       
+11D0    A5                        MOVSW       
+11D1    A4                        MOVSB       
+11D2    8E D9                     MOV         DS,CX 
+11D4    80 3F 26                  CMP         byte ptr [BX],0x26 
+11D7    75 E0                     JNE         L$189 
+11D9    31 F6                     XOR         SI,SI 
+11DB    8E D9                     MOV         DS,CX 
+11DD    EB 0F                     JMP         L$193 
+11DF                          L$191:
+11DF    30 E4                     XOR         AH,AH 
+11E1    89 C2                     MOV         DX,AX 
+11E3                          L$192:
+11E3    3A 52 B0                  CMP         DL,byte ptr -0x50[BP+SI] 
+11E6    75 D1                     JNE         L$189 
+11E8    46                        INC         SI 
+11E9    83 FE 04                  CMP         SI,0x0004 
+11EC    7D 20                     JGE         L$195 
+11EE                          L$193:
+11EE    8B 7E D0                  MOV         DI,word ptr -0x30[BP] 
+11F1    01 F7                     ADD         DI,SI 
+11F3    8A 45 01                  MOV         AL,byte ptr 0x1[DI] 
+11F6    84 C0                     TEST        AL,AL 
+11F8    74 BF                     JE          L$189 
+11FA    3C 41                     CMP         AL,0x41 
+11FC    72 E1                     JB          L$191 
+11FE    3C 5A                     CMP         AL,0x5a 
+1200    77 DD                     JA          L$191 
+1202    30 E4                     XOR         AH,AH 
+1204    89 C2                     MOV         DX,AX 
+1206    83 C2 20                  ADD         DX,0x0020 
+1209    EB D8                     JMP         L$192 
+120B                          L$194:
+120B    E9 E3 04                  JMP         L$267 
+120E                          L$195:
+120E    8D 4F 05                  LEA         CX,0x5[BX] 
+1211    89 C8                     MOV         AX,CX 
+1213    8B 56 DE                  MOV         DX,word ptr -0x22[BP] 
+1216    9A 00 00 00 00            CALL        strlen_ 
+121B    40                        INC         AX 
+121C    50                        PUSH        AX 
+121D    8D 47 01                  LEA         AX,0x1[BX] 
+1220    89 CB                     MOV         BX,CX 
+1222    8B 4E DE                  MOV         CX,word ptr -0x22[BP] 
+1225    89 CA                     MOV         DX,CX 
+1227    9A 00 00 00 00            CALL        memmove_ 
+122C    EB 81                     JMP         L$188 
+122E                          L$196:
+122E    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+1231    80 3C 23                  CMP         byte ptr [SI],0x23 
+1234    75 5B                     JNE         L$201 
+1236    89 FB                     MOV         BX,DI 
+1238    8B 4E F6                  MOV         CX,word ptr -0xa[BP] 
+123B    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+123E    8C D2                     MOV         DX,SS 
+1240    9A 00 00 00 00            CALL        strcpy_ 
+1245    BB 23 00                  MOV         BX,0x0023 
+1248    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+124B    8C D2                     MOV         DX,SS 
+124D    9A 00 00 00 00            CALL        strchr_ 
+1252    89 C3                     MOV         BX,AX 
+1254    85 D2                     TEST        DX,DX 
+1256    75 04                     JNE         L$197 
+1258    85 C0                     TEST        AX,AX 
+125A    74 05                     JE          L$198 
+125C                          L$197:
+125C    8E DA                     MOV         DS,DX 
+125E    C6 07 00                  MOV         byte ptr [BX],0x00 
+1261                          L$198:
+1261    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+1264    8C D2                     MOV         DX,SS 
+1266    9A 00 00 00 00            CALL        strlen_ 
+126B    8C D2                     MOV         DX,SS 
+126D    05 00 00                  ADD         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+1270    89 F3                     MOV         BX,SI 
+1272    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+1275    9A 00 00 00 00            CALL        strcpy_ 
+127A    BB 00 00                  MOV         BX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+127D    16                        PUSH        SS 
+127E    1F                        POP         DS 
+127F    EB 01                     JMP         L$200 
+1281                          L$199:
+1281    43                        INC         BX 
+1282                          L$200:
+1282    8A 07                     MOV         AL,byte ptr [BX] 
+1284    84 C0                     TEST        AL,AL 
+1286    74 0C                     JE          L$202 
+1288    3C 5C                     CMP         AL,0x5c 
+128A    75 F5                     JNE         L$199 
+128C    C6 07 2F                  MOV         byte ptr [BX],0x2f 
+128F    EB F0                     JMP         L$199 
+1291                          L$201:
+1291    E9 79 01                  JMP         L$222 
+1294                          L$202:
+1294    BB 5B 00                  MOV         BX,offset L$311 
+1297    B9 00 00                  MOV         CX,ImgNode_DATA2 
+129A    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+129D    8C D2                     MOV         DX,SS 
+129F    9A 00 00 00 00            CALL        strstr_ 
+12A4    85 D2                     TEST        DX,DX 
+12A6    75 04                     JNE         L$203 
+12A8    85 C0                     TEST        AX,AX 
+12AA    74 0D                     JE          L$204 
+12AC                          L$203:
+12AC    89 C3                     MOV         BX,AX 
+12AE    43                        INC         BX 
+12AF    43                        INC         BX 
+12B0    89 D1                     MOV         CX,DX 
+12B2    9A 00 00 00 00            CALL        strcpy_ 
+12B7    EB DB                     JMP         L$202 
+12B9                          L$204:
+12B9    BB 5F 00                  MOV         BX,offset L$312 
+12BC    B9 00 00                  MOV         CX,ImgNode_DATA2 
+12BF    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+12C2    8C D2                     MOV         DX,SS 
+12C4    9A 00 00 00 00            CALL        strstr_ 
+12C9    89 46 E4                  MOV         word ptr -0x1c[BP],AX 
+12CC    89 D7                     MOV         DI,DX 
+12CE    BB 64 00                  MOV         BX,offset L$313 
+12D1    B9 00 00                  MOV         CX,ImgNode_DATA2 
+12D4    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+12D7    8C D2                     MOV         DX,SS 
+12D9    9A 00 00 00 00            CALL        strstr_ 
+12DE    89 C6                     MOV         SI,AX 
+12E0    89 46 D6                  MOV         word ptr -0x2a[BP],AX 
+12E3    85 D2                     TEST        DX,DX 
+12E5    75 04                     JNE         L$205 
+12E7    85 C0                     TEST        AX,AX 
+12E9    74 06                     JE          L$206 
+12EB                          L$205:
+12EB    83 C6 03                  ADD         SI,0x0003 
+12EE    89 76 D6                  MOV         word ptr -0x2a[BP],SI 
+12F1                          L$206:
+12F1    85 FF                     TEST        DI,DI 
+12F3    75 06                     JNE         L$207 
+12F5    83 7E E4 00               CMP         word ptr -0x1c[BP],0x0000 
+12F9    74 24                     JE          L$209 
+12FB                          L$207:
+12FB    8B 46 E4                  MOV         AX,word ptr -0x1c[BP] 
+12FE    3D 00 00                  CMP         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+1301    76 1C                     JBE         L$209 
+1303    89 7E E6                  MOV         word ptr -0x1a[BP],DI 
+1306    89 C6                     MOV         SI,AX 
+1308    4E                        DEC         SI 
+1309    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
+130C                          L$208:
+130C    81 FE 00 00               CMP         SI,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+1310    76 0F                     JBE         L$210 
+1312    80 3C 2F                  CMP         byte ptr [SI],0x2f 
+1315    74 0A                     JE          L$210 
+1317    3B 76 D6                  CMP         SI,word ptr -0x2a[BP] 
+131A    76 05                     JBE         L$210 
+131C    4E                        DEC         SI 
+131D    EB ED                     JMP         L$208 
+131F                          L$209:
+131F    EB 6A                     JMP         L$214 
+1321                          L$210:
+1321    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
+1324    80 3C 2F                  CMP         byte ptr [SI],0x2f 
+1327    75 06                     JNE         L$211 
+1329    81 FE 00 00               CMP         SI,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+132D    77 33                     JA          L$213 
+132F                          L$211:
+132F    85 FF                     TEST        DI,DI 
+1331    75 06                     JNE         L$212 
+1333    83 7E E4 00               CMP         word ptr -0x1c[BP],0x0000 
+1337    74 52                     JE          L$214 
+1339                          L$212:
+1339    8B 5E E4                  MOV         BX,word ptr -0x1c[BP] 
+133C    83 C3 03                  ADD         BX,0x0003 
+133F    89 F9                     MOV         CX,DI 
+1341    8B 46 E4                  MOV         AX,word ptr -0x1c[BP] 
+1344    89 FA                     MOV         DX,DI 
+1346    9A 00 00 00 00            CALL        strcpy_ 
+134B    BB 6D 00                  MOV         BX,offset L$315 
+134E    B9 00 00                  MOV         CX,ImgNode_DATA2 
+1351    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+1354    8C D2                     MOV         DX,SS 
+1356    9A 00 00 00 00            CALL        strstr_ 
+135B    89 46 E4                  MOV         word ptr -0x1c[BP],AX 
+135E    89 D7                     MOV         DI,DX 
+1360    EB CD                     JMP         L$211 
+1362                          L$213:
+1362    8B 5E E4                  MOV         BX,word ptr -0x1c[BP] 
+1365    83 C3 03                  ADD         BX,0x0003 
+1368    89 F9                     MOV         CX,DI 
+136A    89 F0                     MOV         AX,SI 
+136C    8C DA                     MOV         DX,DS 
+136E    9A 00 00 00 00            CALL        strcpy_ 
+1373    BB 68 00                  MOV         BX,offset L$314 
+1376    B9 00 00                  MOV         CX,ImgNode_DATA2 
+1379    89 F0                     MOV         AX,SI 
+137B    8B 56 E6                  MOV         DX,word ptr -0x1a[BP] 
+137E    9A 00 00 00 00            CALL        strstr_ 
+1383    89 46 E4                  MOV         word ptr -0x1c[BP],AX 
+1386    89 D7                     MOV         DI,DX 
+1388    E9 66 FF                  JMP         L$206 
+138B                          L$214:
+138B    BB 00 00                  MOV         BX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+138E    8C 56 E0                  MOV         word ptr -0x20[BP],SS 
+1391    16                        PUSH        SS 
+1392    07                        POP         ES 
+1393    EB 01                     JMP         L$216 
+1395                          L$215:
+1395    43                        INC         BX 
+1396                          L$216:
+1396    8E 5E E0                  MOV         DS,word ptr -0x20[BP] 
+1399    80 3F 00                  CMP         byte ptr [BX],0x00 
+139C    74 4B                     JE          L$220 
+139E    89 D9                     MOV         CX,BX 
+13A0    8C D8                     MOV         AX,DS 
+13A2    8C 5E D2                  MOV         word ptr -0x2e[BP],DS 
+13A5    8D 7E B6                  LEA         DI,-0x4a[BP] 
+13A8    16                        PUSH        SS 
+13A9    1F                        POP         DS 
+13AA    BE 00 00                  MOV         SI,offset char const const far URL::bool far IsAmpEscape( char const far * )::.0::__staticinit[] 
+13AD    A5                        MOVSW       
+13AE    A5                        MOVSW       
+13AF    A4                        MOVSB       
+13B0    8E D8                     MOV         DS,AX 
+13B2    80 3F 26                  CMP         byte ptr [BX],0x26 
+13B5    75 DE                     JNE         L$215 
+13B7    31 F6                     XOR         SI,SI 
+13B9    8E 5E D2                  MOV         DS,word ptr -0x2e[BP] 
+13BC    EB 0F                     JMP         L$219 
+13BE                          L$217:
+13BE    30 E4                     XOR         AH,AH 
+13C0    89 C2                     MOV         DX,AX 
+13C2                          L$218:
+13C2    3A 52 B6                  CMP         DL,byte ptr -0x4a[BP+SI] 
+13C5    75 CE                     JNE         L$215 
+13C7    46                        INC         SI 
+13C8    83 FE 04                  CMP         SI,0x0004 
+13CB    7D 1F                     JGE         L$221 
+13CD                          L$219:
+13CD    89 CF                     MOV         DI,CX 
+13CF    01 F7                     ADD         DI,SI 
+13D1    8A 45 01                  MOV         AL,byte ptr 0x1[DI] 
+13D4    84 C0                     TEST        AL,AL 
+13D6    74 BD                     JE          L$215 
+13D8    3C 41                     CMP         AL,0x41 
+13DA    72 E2                     JB          L$217 
+13DC    3C 5A                     CMP         AL,0x5a 
+13DE    77 DE                     JA          L$217 
+13E0    30 E4                     XOR         AH,AH 
+13E2    89 C2                     MOV         DX,AX 
+13E4    83 C2 20                  ADD         DX,0x0020 
+13E7    EB D9                     JMP         L$218 
+13E9                          L$220:
+13E9    E9 05 03                  JMP         L$267 
+13EC                          L$221:
+13EC    8D 4F 05                  LEA         CX,0x5[BX] 
+13EF    89 C8                     MOV         AX,CX 
+13F1    8B 56 E0                  MOV         DX,word ptr -0x20[BP] 
+13F4    9A 00 00 00 00            CALL        strlen_ 
+13F9    40                        INC         AX 
+13FA    50                        PUSH        AX 
+13FB    8D 47 01                  LEA         AX,0x1[BX] 
+13FE    89 CB                     MOV         BX,CX 
+1400    8B 4E E0                  MOV         CX,word ptr -0x20[BP] 
+1403    89 CA                     MOV         DX,CX 
+1405    9A 00 00 00 00            CALL        memmove_ 
+140A    E9 7E FF                  JMP         L$214 
+140D                          L$222:
+140D    BB 3F 00                  MOV         BX,0x003f 
+1410    89 F8                     MOV         AX,DI 
+1412    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
+1415    9A 00 00 00 00            CALL        strchr_ 
+141A    89 C1                     MOV         CX,AX 
+141C    85 D2                     TEST        DX,DX 
+141E    75 04                     JNE         L$223 
+1420    85 C0                     TEST        AX,AX 
+1422    74 3C                     JE          L$227 
+1424                          L$223:
+1424    BB 2F 00                  MOV         BX,0x002f 
+1427    89 F8                     MOV         AX,DI 
+1429    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
+142C    9A 00 00 00 00            CALL        strchr_ 
+1431                          L$224:
+1431    89 46 F2                  MOV         word ptr -0xe[BP],AX 
+1434    89 56 F8                  MOV         word ptr -0x8[BP],DX 
+1437    83 7E F8 00               CMP         word ptr -0x8[BP],0x0000 
+143B    75 06                     JNE         L$225 
+143D    83 7E F2 00               CMP         word ptr -0xe[BP],0x0000 
+1441    74 3D                     JE          L$229 
+1443                          L$225:
+1443    8B 46 F2                  MOV         AX,word ptr -0xe[BP] 
+1446    40                        INC         AX 
+1447    BB 2F 00                  MOV         BX,0x002f 
+144A    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
+144D    9A 00 00 00 00            CALL        strchr_ 
+1452    85 D2                     TEST        DX,DX 
+1454    75 04                     JNE         L$226 
+1456    85 C0                     TEST        AX,AX 
+1458    74 5E                     JE          L$232 
+145A                          L$226:
+145A    39 C8                     CMP         AX,CX 
+145C    73 5A                     JAE         L$232 
+145E    EB D1                     JMP         L$224 
+1460                          L$227:
+1460    BB 7B 00                  MOV         BX,offset L$318 
+1463    B9 00 00                  MOV         CX,ImgNode_DATA2 
+1466    89 F8                     MOV         AX,DI 
+1468    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
+146B    9A 00 00 00 00            CALL        strstr_ 
+1470    85 D2                     TEST        DX,DX 
+1472    75 04                     JNE         L$228 
+1474    85 C0                     TEST        AX,AX 
+1476    74 0A                     JE          L$230 
+1478                          L$228:
+1478    05 03 00                  ADD         AX,0x0003 
+147B    BB 2F 00                  MOV         BX,0x002f 
+147E    EB 0A                     JMP         L$231 
+1480                          L$229:
+1480    EB 36                     JMP         L$232 
+1482                          L$230:
+1482    BB 2F 00                  MOV         BX,0x002f 
+1485    89 F8                     MOV         AX,DI 
+1487    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
+148A                          L$231:
+148A    9A 00 00 00 00            CALL        strrchr_ 
+148F    89 46 F2                  MOV         word ptr -0xe[BP],AX 
+1492    89 56 F8                  MOV         word ptr -0x8[BP],DX 
+1495    83 7E F8 00               CMP         word ptr -0x8[BP],0x0000 
+1499    75 1D                     JNE         L$232 
+149B    83 7E F2 00               CMP         word ptr -0xe[BP],0x0000 
+149F    75 17                     JNE         L$232 
+14A1    89 F8                     MOV         AX,DI 
+14A3    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
+14A6    9A 00 00 00 00            CALL        strlen_ 
+14AB    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
+14AE    89 56 F8                  MOV         word ptr -0x8[BP],DX 
+14B1    89 FA                     MOV         DX,DI 
+14B3    01 C2                     ADD         DX,AX 
+14B5    89 56 F2                  MOV         word ptr -0xe[BP],DX 
+14B8                          L$232:
+14B8    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+14BB    80 3C 2F                  CMP         byte ptr [SI],0x2f 
+14BE    75 3C                     JNE         L$237 
+14C0    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+14C3                          L$233:
+14C3    80 3C 2F                  CMP         byte ptr [SI],0x2f 
+14C6    75 03                     JNE         L$234 
+14C8    46                        INC         SI 
+14C9    EB F8                     JMP         L$233 
+14CB                          L$234:
+14CB    BB 7F 00                  MOV         BX,offset L$319 
+14CE    B9 00 00                  MOV         CX,ImgNode_DATA2 
+14D1    89 F8                     MOV         AX,DI 
+14D3    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
+14D6    9A 00 00 00 00            CALL        strstr_ 
+14DB    85 D2                     TEST        DX,DX 
+14DD    75 04                     JNE         L$235 
+14DF    85 C0                     TEST        AX,AX 
+14E1    74 19                     JE          L$237 
+14E3                          L$235:
+14E3    05 03 00                  ADD         AX,0x0003 
+14E6    BB 2F 00                  MOV         BX,0x002f 
+14E9    9A 00 00 00 00            CALL        strchr_ 
+14EE    85 D2                     TEST        DX,DX 
+14F0    75 04                     JNE         L$236 
+14F2    85 C0                     TEST        AX,AX 
+14F4    74 06                     JE          L$237 
+14F6                          L$236:
+14F6    89 46 F2                  MOV         word ptr -0xe[BP],AX 
+14F9    89 56 F8                  MOV         word ptr -0x8[BP],DX 
+14FC                          L$237:
+14FC    83 7E F8 00               CMP         word ptr -0x8[BP],0x0000 
+1500    75 06                     JNE         L$238 
+1502    83 7E F2 00               CMP         word ptr -0xe[BP],0x0000 
+1506    74 3C                     JE          L$243 
+1508                          L$238:
+1508    BB 00 00                  MOV         BX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+150B    16                        PUSH        SS 
+150C    1F                        POP         DS 
+150D    8B 4E F6                  MOV         CX,word ptr -0xa[BP] 
+1510    8E C1                     MOV         ES,CX 
+1512    EB 08                     JMP         L$240 
+1514                          L$239:
+1514    26 8A 15                  MOV         DL,byte ptr ES:[DI] 
+1517    88 17                     MOV         byte ptr [BX],DL 
+1519    89 C3                     MOV         BX,AX 
+151B    47                        INC         DI 
+151C                          L$240:
+151C    8D 47 01                  LEA         AX,0x1[BX] 
+151F    3B 4E F8                  CMP         CX,word ptr -0x8[BP] 
+1522    75 F0                     JNE         L$239 
+1524    3B 7E F2                  CMP         DI,word ptr -0xe[BP] 
+1527    75 EB                     JNE         L$239 
+1529    C6 07 2F                  MOV         byte ptr [BX],0x2f 
+152C    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
+152F    89 C3                     MOV         BX,AX 
+1531    8E C2                     MOV         ES,DX 
+1533    EB 04                     JMP         L$242 
+1535                          L$241:
+1535    88 07                     MOV         byte ptr [BX],AL 
+1537    43                        INC         BX 
+1538    46                        INC         SI 
+1539                          L$242:
+1539    26 8A 04                  MOV         AL,byte ptr ES:[SI] 
+153C    84 C0                     TEST        AL,AL 
+153E    75 F5                     JNE         L$241 
+1540    88 07                     MOV         byte ptr [BX],AL 
+1542    EB 1F                     JMP         L$244 
+1544                          L$243:
+1544    BB 83 00                  MOV         BX,offset L$320 
+1547    B9 00 00                  MOV         CX,ImgNode_DATA2 
+154A    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+154D    8C D2                     MOV         DX,SS 
+154F    9A 00 00 00 00            CALL        strcpy_ 
+1554    89 F3                     MOV         BX,SI 
+1556    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+1559    B8 07 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result+0x7 
+155C    8C D2                     MOV         DX,SS 
+155E    9A 00 00 00 00            CALL        strcpy_ 
+1563                          L$244:
+1563    BB 00 00                  MOV         BX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+1566    16                        PUSH        SS 
+1567    1F                        POP         DS 
+1568    EB 01                     JMP         L$246 
+156A                          L$245:
+156A    43                        INC         BX 
+156B                          L$246:
+156B    8A 07                     MOV         AL,byte ptr [BX] 
+156D    84 C0                     TEST        AL,AL 
+156F    74 09                     JE          L$247 
+1571    3C 5C                     CMP         AL,0x5c 
+1573    75 F5                     JNE         L$245 
+1575    C6 07 2F                  MOV         byte ptr [BX],0x2f 
+1578    EB F0                     JMP         L$245 
+157A                          L$247:
+157A    BB 5B 00                  MOV         BX,offset L$311 
+157D    B9 00 00                  MOV         CX,ImgNode_DATA2 
+1580    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+1583    8C D2                     MOV         DX,SS 
+1585    9A 00 00 00 00            CALL        strstr_ 
+158A    85 D2                     TEST        DX,DX 
+158C    75 04                     JNE         L$248 
+158E    85 C0                     TEST        AX,AX 
+1590    74 0D                     JE          L$249 
+1592                          L$248:
+1592    89 C3                     MOV         BX,AX 
+1594    43                        INC         BX 
+1595    43                        INC         BX 
+1596    89 D1                     MOV         CX,DX 
+1598    9A 00 00 00 00            CALL        strcpy_ 
+159D    EB DB                     JMP         L$247 
+159F                          L$249:
+159F    BB 5F 00                  MOV         BX,offset L$312 
+15A2    B9 00 00                  MOV         CX,ImgNode_DATA2 
+15A5    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+15A8    8C D2                     MOV         DX,SS 
+15AA    9A 00 00 00 00            CALL        strstr_ 
+15AF    89 46 F4                  MOV         word ptr -0xc[BP],AX 
+15B2    89 D7                     MOV         DI,DX 
+15B4    BB 64 00                  MOV         BX,offset L$313 
+15B7    B9 00 00                  MOV         CX,ImgNode_DATA2 
+15BA    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+15BD    8C D2                     MOV         DX,SS 
+15BF    9A 00 00 00 00            CALL        strstr_ 
+15C4    89 C6                     MOV         SI,AX 
+15C6    89 46 DA                  MOV         word ptr -0x26[BP],AX 
+15C9    85 D2                     TEST        DX,DX 
+15CB    75 04                     JNE         L$250 
+15CD    85 C0                     TEST        AX,AX 
+15CF    74 06                     JE          L$251 
+15D1                          L$250:
+15D1    83 C6 03                  ADD         SI,0x0003 
+15D4    89 76 DA                  MOV         word ptr -0x26[BP],SI 
+15D7                          L$251:
+15D7    85 FF                     TEST        DI,DI 
+15D9    75 06                     JNE         L$252 
+15DB    83 7E F4 00               CMP         word ptr -0xc[BP],0x0000 
+15DF    74 24                     JE          L$254 
+15E1                          L$252:
+15E1    8B 46 F4                  MOV         AX,word ptr -0xc[BP] 
+15E4    3D 00 00                  CMP         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+15E7    76 1C                     JBE         L$254 
+15E9    89 7E EC                  MOV         word ptr -0x14[BP],DI 
+15EC    89 C6                     MOV         SI,AX 
+15EE    4E                        DEC         SI 
+15EF    8E 5E EC                  MOV         DS,word ptr -0x14[BP] 
+15F2                          L$253:
+15F2    81 FE 00 00               CMP         SI,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+15F6    76 0F                     JBE         L$255 
+15F8    80 3C 2F                  CMP         byte ptr [SI],0x2f 
+15FB    74 0A                     JE          L$255 
+15FD    3B 76 DA                  CMP         SI,word ptr -0x26[BP] 
+1600    76 05                     JBE         L$255 
+1602    4E                        DEC         SI 
+1603    EB ED                     JMP         L$253 
+1605                          L$254:
+1605    EB 6A                     JMP         L$259 
+1607                          L$255:
+1607    8E 5E EC                  MOV         DS,word ptr -0x14[BP] 
+160A    80 3C 2F                  CMP         byte ptr [SI],0x2f 
+160D    75 06                     JNE         L$256 
+160F    81 FE 00 00               CMP         SI,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+1613    77 33                     JA          L$258 
+1615                          L$256:
+1615    85 FF                     TEST        DI,DI 
+1617    75 06                     JNE         L$257 
+1619    83 7E F4 00               CMP         word ptr -0xc[BP],0x0000 
+161D    74 52                     JE          L$259 
+161F                          L$257:
+161F    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
+1622    83 C3 03                  ADD         BX,0x0003 
+1625    89 F9                     MOV         CX,DI 
+1627    8B 46 F4                  MOV         AX,word ptr -0xc[BP] 
+162A    89 FA                     MOV         DX,DI 
+162C    9A 00 00 00 00            CALL        strcpy_ 
+1631    BB 6D 00                  MOV         BX,offset L$315 
+1634    B9 00 00                  MOV         CX,ImgNode_DATA2 
+1637    B8 00 00                  MOV         AX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+163A    8C D2                     MOV         DX,SS 
+163C    9A 00 00 00 00            CALL        strstr_ 
+1641    89 46 F4                  MOV         word ptr -0xc[BP],AX 
+1644    89 D7                     MOV         DI,DX 
+1646    EB CD                     JMP         L$256 
+1648                          L$258:
+1648    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
+164B    83 C3 03                  ADD         BX,0x0003 
+164E    89 F9                     MOV         CX,DI 
+1650    89 F0                     MOV         AX,SI 
+1652    8C DA                     MOV         DX,DS 
+1654    9A 00 00 00 00            CALL        strcpy_ 
+1659    BB 68 00                  MOV         BX,offset L$314 
+165C    B9 00 00                  MOV         CX,ImgNode_DATA2 
+165F    89 F0                     MOV         AX,SI 
+1661    8B 56 EC                  MOV         DX,word ptr -0x14[BP] 
+1664    9A 00 00 00 00            CALL        strstr_ 
+1669    89 46 F4                  MOV         word ptr -0xc[BP],AX 
+166C    89 D7                     MOV         DI,DX 
+166E    E9 66 FF                  JMP         L$251 
+1671                          L$259:
+1671    BB 00 00                  MOV         BX,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+1674    8C 56 F0                  MOV         word ptr -0x10[BP],SS 
+1677    16                        PUSH        SS 
+1678    07                        POP         ES 
+1679    EB 01                     JMP         L$261 
+167B                          L$260:
+167B    43                        INC         BX 
+167C                          L$261:
+167C    8E 5E F0                  MOV         DS,word ptr -0x10[BP] 
+167F    80 3F 00                  CMP         byte ptr [BX],0x00 
+1682    74 4B                     JE          L$265 
+1684    89 D9                     MOV         CX,BX 
+1686    8C D8                     MOV         AX,DS 
+1688    8C 5E D4                  MOV         word ptr -0x2c[BP],DS 
+168B    8D 7E C2                  LEA         DI,-0x3e[BP] 
+168E    16                        PUSH        SS 
+168F    1F                        POP         DS 
+1690    BE 00 00                  MOV         SI,offset char const const far URL::bool far IsAmpEscape( char const far * )::.0::__staticinit[] 
+1693    A5                        MOVSW       
+1694    A5                        MOVSW       
+1695    A4                        MOVSB       
+1696    8E D8                     MOV         DS,AX 
+1698    80 3F 26                  CMP         byte ptr [BX],0x26 
+169B    75 DE                     JNE         L$260 
+169D    31 F6                     XOR         SI,SI 
+169F    8E 5E D4                  MOV         DS,word ptr -0x2c[BP] 
+16A2    EB 0F                     JMP         L$264 
+16A4                          L$262:
+16A4    30 E4                     XOR         AH,AH 
+16A6    89 C2                     MOV         DX,AX 
+16A8                          L$263:
+16A8    3A 52 C2                  CMP         DL,byte ptr -0x3e[BP+SI] 
+16AB    75 CE                     JNE         L$260 
+16AD    46                        INC         SI 
+16AE    83 FE 04                  CMP         SI,0x0004 
+16B1    7D 1E                     JGE         L$266 
+16B3                          L$264:
+16B3    89 CF                     MOV         DI,CX 
+16B5    01 F7                     ADD         DI,SI 
+16B7    8A 45 01                  MOV         AL,byte ptr 0x1[DI] 
+16BA    84 C0                     TEST        AL,AL 
+16BC    74 BD                     JE          L$260 
+16BE    3C 41                     CMP         AL,0x41 
+16C0    72 E2                     JB          L$262 
+16C2    3C 5A                     CMP         AL,0x5a 
+16C4    77 DE                     JA          L$262 
+16C6    30 E4                     XOR         AH,AH 
+16C8    89 C2                     MOV         DX,AX 
+16CA    83 C2 20                  ADD         DX,0x0020 
+16CD    EB D9                     JMP         L$263 
+16CF                          L$265:
+16CF    EB 20                     JMP         L$267 
+16D1                          L$266:
+16D1    8D 4F 05                  LEA         CX,0x5[BX] 
+16D4    89 C8                     MOV         AX,CX 
+16D6    8B 56 F0                  MOV         DX,word ptr -0x10[BP] 
+16D9    9A 00 00 00 00            CALL        strlen_ 
+16DE    40                        INC         AX 
+16DF    50                        PUSH        AX 
+16E0    8D 47 01                  LEA         AX,0x1[BX] 
+16E3    89 CB                     MOV         BX,CX 
+16E5    8B 4E F0                  MOV         CX,word ptr -0x10[BP] 
+16E8    89 CA                     MOV         DX,CX 
+16EA    9A 00 00 00 00            CALL        memmove_ 
+16EF    EB 80                     JMP         L$259 
+16F1                          L$267:
+16F1    BE 00 00                  MOV         SI,offset GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result 
+16F4    8C D0                     MOV         AX,SS 
+16F6    50                        PUSH        AX 
+16F7    56                        PUSH        SI 
+16F8    31 DB                     XOR         BX,BX 
+16FA    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
+16FD    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
+1700    9A 00 00 00 00            CALL        void far LoadTask::Load( HTTPRequest::RequestType, char const far *, HTTPOptions far *, int ) 
+1705    C5 5E FC                  LDS         BX,dword ptr -0x4[BP] 
+1708    C6 47 32 01               MOV         byte ptr 0x32[BX],0x01 
+170C    E9 AE F4                  JMP         L$119 
 
-Routine Size: 2463 bytes,    Routine Base: ImgNode_TEXT + 0D79
+Routine Size: 2490 bytes,    Routine Base: ImgNode_TEXT + 0D55
 
-1718                          void far ImageNode::FinishContent( Node far *, LoadTask far & ):
-1718    56                        PUSH        SI 
-1719    55                        PUSH        BP 
-171A    89 E5                     MOV         BP,SP 
-171C    89 CE                     MOV         SI,CX 
-171E    85 C9                     TEST        CX,CX 
-1720    75 0E                     JNE         L$269 
-1722    85 DB                     TEST        BX,BX 
-1724    75 0A                     JNE         L$269 
-1726    EB 1C                     JMP         L$270 
-1728                          L$268:
-1728    89 F1                     MOV         CX,SI 
-172A    0E                        PUSH        CS 
-172B    E8 00 00                  CALL        void far ImageNode::ImageLoadError( Node far * ) 
-172E    EB 14                     JMP         L$270 
-1730                          L$269:
-1730    8E D9                     MOV         DS,CX 
-1732    8A 4F 32                  MOV         CL,byte ptr 0x32[BX] 
-1735    80 F9 04                  CMP         CL,0x04 
-1738    74 EE                     JE          L$268 
-173A    80 F9 02                  CMP         CL,0x02 
-173D    74 E9                     JE          L$268 
-173F    80 F9 01                  CMP         CL,0x01 
-1742    74 E4                     JE          L$268 
-1744                          L$270:
-1744    5D                        POP         BP 
-1745    E9 60 F4                  JMP         L$119 
+170F                          void far ImageNode::FinishContent( Node far *, LoadTask far & ):
+170F    56                        PUSH        SI 
+1710    55                        PUSH        BP 
+1711    89 E5                     MOV         BP,SP 
+1713    89 CE                     MOV         SI,CX 
+1715    85 C9                     TEST        CX,CX 
+1717    75 0E                     JNE         L$269 
+1719    85 DB                     TEST        BX,BX 
+171B    75 0A                     JNE         L$269 
+171D    EB 1C                     JMP         L$270 
+171F                          L$268:
+171F    89 F1                     MOV         CX,SI 
+1721    0E                        PUSH        CS 
+1722    E8 00 00                  CALL        void far ImageNode::ImageLoadError( Node far * ) 
+1725    EB 14                     JMP         L$270 
+1727                          L$269:
+1727    8E D9                     MOV         DS,CX 
+1729    8A 4F 32                  MOV         CL,byte ptr 0x32[BX] 
+172C    80 F9 04                  CMP         CL,0x04 
+172F    74 EE                     JE          L$268 
+1731    80 F9 02                  CMP         CL,0x02 
+1734    74 E9                     JE          L$268 
+1736    80 F9 01                  CMP         CL,0x01 
+1739    74 E4                     JE          L$268 
+173B                          L$270:
+173B    5D                        POP         BP 
+173C    E9 82 F4                  JMP         L$120 
 
-Routine Size: 48 bytes,    Routine Base: ImgNode_TEXT + 1718
+Routine Size: 48 bytes,    Routine Base: ImgNode_TEXT + 170F
 
-1748                          void far ImageNode::ImageLoadError( Node far * ):
-1748    56                        PUSH        SI 
-1749    57                        PUSH        DI 
-174A    55                        PUSH        BP 
-174B    89 E5                     MOV         BP,SP 
-174D    83 EC 0A                  SUB         SP,0x000a 
-1750    89 DF                     MOV         DI,BX 
-1752    89 4E FC                  MOV         word ptr -0x4[BP],CX 
-1755    89 DE                     MOV         SI,BX 
-1757    8E D9                     MOV         DS,CX 
-1759    89 4E FE                  MOV         word ptr -0x2[BP],CX 
-175C    80 7D 32 06               CMP         byte ptr 0x32[DI],0x06 
-1760    75 03                     JNE         L$271 
-1762    E9 98 00                  JMP         L$276 
-1765                          L$271:
-1765    83 7D 14 00               CMP         word ptr 0x14[DI],0x0000 
-1769    76 09                     JBE         L$272 
-176B    83 7D 16 00               CMP         word ptr 0x16[DI],0x0000 
-176F    76 03                     JBE         L$272 
-1771    E9 82 00                  JMP         L$275 
-1774                          L$272:
-1774    36 C5 1E 10 00            LDS         BX,dword ptr SS:DataPack far Assets+0x10 
-1779    8B 07                     MOV         AX,word ptr [BX] 
-177B    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-177E    89 44 14                  MOV         word ptr 0x14[SI],AX 
-1781    36 C5 1E 10 00            LDS         BX,dword ptr SS:DataPack far Assets+0x10 
-1786    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
-1789    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-178C    89 44 16                  MOV         word ptr 0x16[SI],AX 
-178F    8B 5C 2E                  MOV         BX,word ptr 0x2e[SI] 
-1792    8B 44 30                  MOV         AX,word ptr 0x30[SI] 
-1795    85 C0                     TEST        AX,AX 
-1797    75 04                     JNE         L$273 
-1799    85 DB                     TEST        BX,BX 
-179B    74 59                     JE          L$275 
-179D                          L$273:
-179D    89 C1                     MOV         CX,AX 
-179F    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-17A2    8C D2                     MOV         DX,SS 
-17A4    9A 00 00 00 00            CALL        TextElement::Data far * far TextElement::Construct( Allocator far &, char const far * ) 
-17A9    89 46 F8                  MOV         word ptr -0x8[BP],AX 
-17AC    89 56 FA                  MOV         word ptr -0x6[BP],DX 
-17AF    85 D2                     TEST        DX,DX 
-17B1    75 04                     JNE         L$274 
-17B3    85 C0                     TEST        AX,AX 
-17B5    74 3F                     JE          L$275 
-17B7                          L$274:
-17B7    89 C3                     MOV         BX,AX 
-17B9    89 D1                     MOV         CX,DX 
-17BB    89 F8                     MOV         AX,DI 
-17BD    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
-17C0    9A 00 00 00 00            CALL        void far Node::InsertSibling( Node far * ) 
-17C5    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
-17C8    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
-17CB    24 7F                     AND         AL,0x7f 
-17CD    34 C0                     XOR         AL,0xc0 
-17CF    04 40                     ADD         AL,0x40 
-17D1    98                        CBW         
-17D2    89 C3                     MOV         BX,AX 
-17D4    D1 E3                     SHL         BX,0x01 
-17D6    D1 E3                     SHL         BX,0x01 
-17D8    36 C5 BF 00 00            LDS         DI,dword ptr SS:NodeHandler far * far Node::nodeHandlers[][BX] 
-17DD    8B 1D                     MOV         BX,word ptr [DI] 
-17DF    89 5E F6                  MOV         word ptr -0xa[BP],BX 
-17E2    8E 45 02                  MOV         ES,word ptr 0x2[DI] 
-17E5    8B 5E F8                  MOV         BX,word ptr -0x8[BP] 
-17E8    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-17EB    89 F8                     MOV         AX,DI 
-17ED    8C DA                     MOV         DX,DS 
-17EF    8B 7E F6                  MOV         DI,word ptr -0xa[BP] 
-17F2    26 FF 5D 10               CALL        dword ptr ES:0x10[DI] 
-17F6                          L$275:
-17F6    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-17F9    C6 44 32 06               MOV         byte ptr 0x32[SI],0x06 
-17FD                          L$276:
-17FD    89 EC                     MOV         SP,BP 
-17FF    5D                        POP         BP 
-1800    5F                        POP         DI 
-1801    5E                        POP         SI 
-1802    CB                        RETF        
+173F                          void far ImageNode::ImageLoadError( Node far * ):
+173F    56                        PUSH        SI 
+1740    57                        PUSH        DI 
+1741    55                        PUSH        BP 
+1742    89 E5                     MOV         BP,SP 
+1744    83 EC 0A                  SUB         SP,0x000a 
+1747    89 DF                     MOV         DI,BX 
+1749    89 4E FC                  MOV         word ptr -0x4[BP],CX 
+174C    89 DE                     MOV         SI,BX 
+174E    8E D9                     MOV         DS,CX 
+1750    89 4E FE                  MOV         word ptr -0x2[BP],CX 
+1753    80 7D 32 06               CMP         byte ptr 0x32[DI],0x06 
+1757    75 03                     JNE         L$271 
+1759    E9 98 00                  JMP         L$276 
+175C                          L$271:
+175C    83 7D 14 00               CMP         word ptr 0x14[DI],0x0000 
+1760    76 09                     JBE         L$272 
+1762    83 7D 16 00               CMP         word ptr 0x16[DI],0x0000 
+1766    76 03                     JBE         L$272 
+1768    E9 82 00                  JMP         L$275 
+176B                          L$272:
+176B    36 C5 1E 10 00            LDS         BX,dword ptr SS:DataPack far Assets+0x10 
+1770    8B 07                     MOV         AX,word ptr [BX] 
+1772    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1775    89 44 14                  MOV         word ptr 0x14[SI],AX 
+1778    36 C5 1E 10 00            LDS         BX,dword ptr SS:DataPack far Assets+0x10 
+177D    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
+1780    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1783    89 44 16                  MOV         word ptr 0x16[SI],AX 
+1786    8B 5C 2E                  MOV         BX,word ptr 0x2e[SI] 
+1789    8B 44 30                  MOV         AX,word ptr 0x30[SI] 
+178C    85 C0                     TEST        AX,AX 
+178E    75 04                     JNE         L$273 
+1790    85 DB                     TEST        BX,BX 
+1792    74 59                     JE          L$275 
+1794                          L$273:
+1794    89 C1                     MOV         CX,AX 
+1796    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+1799    8C D2                     MOV         DX,SS 
+179B    9A 00 00 00 00            CALL        TextElement::Data far * far TextElement::Construct( Allocator far &, char const far * ) 
+17A0    89 46 F8                  MOV         word ptr -0x8[BP],AX 
+17A3    89 56 FA                  MOV         word ptr -0x6[BP],DX 
+17A6    85 D2                     TEST        DX,DX 
+17A8    75 04                     JNE         L$274 
+17AA    85 C0                     TEST        AX,AX 
+17AC    74 3F                     JE          L$275 
+17AE                          L$274:
+17AE    89 C3                     MOV         BX,AX 
+17B0    89 D1                     MOV         CX,DX 
+17B2    89 F8                     MOV         AX,DI 
+17B4    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
+17B7    9A 00 00 00 00            CALL        void far Node::InsertSibling( Node far * ) 
+17BC    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
+17BF    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
+17C2    24 7F                     AND         AL,0x7f 
+17C4    34 C0                     XOR         AL,0xc0 
+17C6    04 40                     ADD         AL,0x40 
+17C8    98                        CBW         
+17C9    89 C3                     MOV         BX,AX 
+17CB    D1 E3                     SHL         BX,0x01 
+17CD    D1 E3                     SHL         BX,0x01 
+17CF    36 C5 BF 00 00            LDS         DI,dword ptr SS:NodeHandler far * far Node::nodeHandlers[][BX] 
+17D4    8B 1D                     MOV         BX,word ptr [DI] 
+17D6    89 5E F6                  MOV         word ptr -0xa[BP],BX 
+17D9    8E 45 02                  MOV         ES,word ptr 0x2[DI] 
+17DC    8B 5E F8                  MOV         BX,word ptr -0x8[BP] 
+17DF    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+17E2    89 F8                     MOV         AX,DI 
+17E4    8C DA                     MOV         DX,DS 
+17E6    8B 7E F6                  MOV         DI,word ptr -0xa[BP] 
+17E9    26 FF 5D 10               CALL        dword ptr ES:0x10[DI] 
+17ED                          L$275:
+17ED    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+17F0    C6 44 32 06               MOV         byte ptr 0x32[SI],0x06 
+17F4                          L$276:
+17F4    89 EC                     MOV         SP,BP 
+17F6    5D                        POP         BP 
+17F7    5F                        POP         DI 
+17F8    5E                        POP         SI 
+17F9    CB                        RETF        
 
-Routine Size: 187 bytes,    Routine Base: ImgNode_TEXT + 1748
+Routine Size: 187 bytes,    Routine Base: ImgNode_TEXT + 173F
 
-1803                          bool far ImageNode::ParseContent( Node far *, char far *, int unsigned ):
-1803    56                        PUSH        SI 
-1804    57                        PUSH        DI 
-1805    55                        PUSH        BP 
-1806    89 E5                     MOV         BP,SP 
-1808    83 EC 16                  SUB         SP,0x0016 
-180B    89 C6                     MOV         SI,AX 
-180D    89 56 F6                  MOV         word ptr -0xa[BP],DX 
-1810    89 5E F4                  MOV         word ptr -0xc[BP],BX 
-1813    89 4E FA                  MOV         word ptr -0x6[BP],CX 
-1816    89 DF                     MOV         DI,BX 
-1818    8E D9                     MOV         DS,CX 
-181A    89 4E F8                  MOV         word ptr -0x8[BP],CX 
-181D    80 7F 32 01               CMP         byte ptr 0x32[BX],0x01 
-1821    75 50                     JNE         L$280 
-1823    83 7F 14 00               CMP         word ptr 0x14[BX],0x0000 
-1827    76 06                     JBE         L$277 
-1829    83 7F 16 00               CMP         word ptr 0x16[BX],0x0000 
-182D    77 04                     JA          L$278 
-182F                          L$277:
-182F    B0 01                     MOV         AL,0x01 
-1831    EB 02                     JMP         L$279 
-1833                          L$278:
-1833    30 C0                     XOR         AL,AL 
-1835                          L$279:
-1835    88 46 FE                  MOV         byte ptr -0x2[BP],AL 
-1838    36 8B 16 00 00            MOV         DX,word ptr SS:App far * far App::app 
-183D    36 8B 1E 02 00            MOV         BX,word ptr SS:App far * far App::app+0x2 
-1842    89 5E F0                  MOV         word ptr -0x10[BP],BX 
-1845    81 C2 F8 21               ADD         DX,0x21f8 
-1849    89 56 EC                  MOV         word ptr -0x14[BP],DX 
-184C    36 8A 26 00 00            MOV         AH,byte ptr SS:AppConfig far App::config 
-1851    80 E4 01                  AND         AH,0x01 
-1854    75 20                     JNE         L$281 
-1856    84 C0                     TEST        AL,AL 
-1858    75 1C                     JNE         L$281 
-185A    8E 5E F8                  MOV         DS,word ptr -0x8[BP] 
-185D    C6 45 32 02               MOV         byte ptr 0x32[DI],0x02 
-1861    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
-1864    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-1867    89 F0                     MOV         AX,SI 
-1869    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
-186C    0E                        PUSH        CS 
-186D    E8 00 00                  CALL        void far ImageNode::FinishImageLoadSuccess( Node far * ) 
-1870    E9 CF EA                  JMP         L$63 
-1873                          L$280:
-1873    E9 B4 00                  JMP         L$288 
-1876                          L$281:
-1876    36 A0 00 00               MOV         AL,byte ptr SS:AppConfig far App::config 
-187A    24 01                     AND         AL,0x01 
-187C    75 4C                     JNE         L$282 
-187E    80 7E FE 00               CMP         byte ptr -0x2[BP],0x00 
-1882    74 46                     JE          L$282 
-1884    8B 5E EC                  MOV         BX,word ptr -0x14[BP] 
-1887    8B 4E F0                  MOV         CX,word ptr -0x10[BP] 
-188A    89 F8                     MOV         AX,DI 
-188C    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
-188F    E8 00 00                  CALL        bool far IsJpegLoad( ImageNode::Data far *, LoadTask far & ) 
-1892    84 C0                     TEST        AL,AL 
-1894    74 34                     JE          L$282 
-1896    89 F0                     MOV         AX,SI 
-1898    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
-189B    0E                        PUSH        CS 
-189C    E8 00 00                  CALL        void far ImageNode::ResetJpegDimensionScanner() 
-189F    8E 5E F8                  MOV         DS,word ptr -0x8[BP] 
-18A2    C6 45 32 02               MOV         byte ptr 0x32[DI],0x02 
-18A6    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
-18A9    C7 44 04 00 00            MOV         word ptr 0x4[SI],0x0000 
-18AE    31 C0                     XOR         AX,AX 
-18B0    50                        PUSH        AX 
-18B1    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
-18B5    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
-18BA    05 22 1D                  ADD         AX,0x1d22 
-18BD    BB 8B 00                  MOV         BX,offset L$321 
-18C0    B9 00 00                  MOV         CX,ImgNode_DATA2 
-18C3    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
-18C8    EB 60                     JMP         L$288 
-18CA                          L$282:
-18CA    8B 5E EC                  MOV         BX,word ptr -0x14[BP] 
-18CD    8B 4E F0                  MOV         CX,word ptr -0x10[BP] 
-18D0    89 F8                     MOV         AX,DI 
-18D2    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
-18D5    E8 00 00                  CALL        ImageDecoder far * far CreateDecoderForImageLoad( ImageNode::Data far *, LoadTask far & ) 
-18D8    85 D2                     TEST        DX,DX 
-18DA    75 04                     JNE         L$283 
-18DC    85 C0                     TEST        AX,AX 
-18DE    74 2A                     JE          L$286 
-18E0                          L$283:
-18E0    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
-18E3    84 C0                     TEST        AL,AL 
-18E5    74 02                     JE          L$284 
-18E7    B0 01                     MOV         AL,0x01 
-18E9                          L$284:
-18E9    30 E4                     XOR         AH,AH 
-18EB    50                        PUSH        AX 
-18EC    8D 5D 14                  LEA         BX,0x14[DI] 
-18EF    9A 00 00 00 00            CALL        ImageDecoder far * far ImageDecoder::Get() 
-18F4    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
-18F7    9A 00 00 00 00            CALL        void far ImageDecoder::Begin( Image far *, bool ) 
-18FC    80 7E FE 00               CMP         byte ptr -0x2[BP],0x00 
-1900    74 04                     JE          L$285 
-1902    B0 02                     MOV         AL,0x02 
-1904    EB 16                     JMP         L$287 
-1906                          L$285:
-1906    B0 04                     MOV         AL,0x04 
-1908    EB 12                     JMP         L$287 
-190A                          L$286:
-190A    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
-190D    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-1910    89 F0                     MOV         AX,SI 
-1912    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
-1915    0E                        PUSH        CS 
-1916    E8 00 00                  CALL        void far ImageNode::ImageLoadError( Node far * ) 
-1919    E9 26 EA                  JMP         L$63 
-191C                          L$287:
-191C    8E 5E F8                  MOV         DS,word ptr -0x8[BP] 
-191F    88 45 32                  MOV         byte ptr 0x32[DI],AL 
-1922    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
-1925    C7 44 04 00 00            MOV         word ptr 0x4[SI],0x0000 
-192A                          L$288:
-192A    36 A0 00 00               MOV         AL,byte ptr SS:AppConfig far App::config 
-192E    24 01                     AND         AL,0x01 
-1930    75 5B                     JNE         L$292 
-1932    8E 5E F8                  MOV         DS,word ptr -0x8[BP] 
-1935    80 7D 32 02               CMP         byte ptr 0x32[DI],0x02 
-1939    75 52                     JNE         L$292 
-193B    FF 76 0E                  PUSH        word ptr 0xe[BP] 
-193E    FF 76 0C                  PUSH        word ptr 0xc[BP] 
-1941    FF 76 0A                  PUSH        word ptr 0xa[BP] 
-1944    8D 5D 14                  LEA         BX,0x14[DI] 
-1947    8C D9                     MOV         CX,DS 
-1949    89 F0                     MOV         AX,SI 
-194B    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
-194E    0E                        PUSH        CS 
-194F    E8 00 00                  CALL        char unsigned far ImageNode::ScanJpegDimensions( Image far *, char unsigned far *, int unsigned ) 
-1952    88 46 FC                  MOV         byte ptr -0x4[BP],AL 
-1955    3C 01                     CMP         AL,0x01 
-1957    75 11                     JNE         L$289 
-1959    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
-195C    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-195F    89 F0                     MOV         AX,SI 
-1961    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
-1964    0E                        PUSH        CS 
-1965    E8 00 00                  CALL        void far ImageNode::FinishImageLoadSuccess( Node far * ) 
-1968    EB 13                     JMP         L$290 
-196A                          L$289:
-196A    3C 02                     CMP         AL,0x02 
-196C    75 0F                     JNE         L$290 
-196E    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
-1971    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-1974    89 F0                     MOV         AX,SI 
-1976    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
-1979    0E                        PUSH        CS 
-197A    E8 00 00                  CALL        void far ImageNode::ImageLoadError( Node far * ) 
-197D                          L$290:
-197D    80 7E FC 00               CMP         byte ptr -0x4[BP],0x00 
-1981    75 05                     JNE         L$291 
-1983    B0 01                     MOV         AL,0x01 
-1985    E9 BC E9                  JMP         L$64 
-1988                          L$291:
-1988    30 C0                     XOR         AL,AL 
-198A    E9 B7 E9                  JMP         L$64 
-198D                          L$292:
-198D    9A 00 00 00 00            CALL        ImageDecoder far * far ImageDecoder::Get() 
-1992    89 46 EA                  MOV         word ptr -0x16[BP],AX 
-1995    89 56 EE                  MOV         word ptr -0x12[BP],DX 
-1998    85 D2                     TEST        DX,DX 
-199A    75 15                     JNE         L$293 
-199C    85 C0                     TEST        AX,AX 
-199E    75 11                     JNE         L$293 
-19A0    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
-19A3    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-19A6    89 F0                     MOV         AX,SI 
-19A8    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
-19AB    0E                        PUSH        CS 
-19AC    E8 00 00                  CALL        void far ImageNode::ImageLoadError( Node far * ) 
-19AF    EB D7                     JMP         L$291 
-19B1                          L$293:
-19B1    8E 5E F8                  MOV         DS,word ptr -0x8[BP] 
-19B4    80 7D 32 04               CMP         byte ptr 0x32[DI],0x04 
-19B8    75 5D                     JNE         L$295 
-19BA    36 8B 1E 00 00            MOV         BX,word ptr SS:App far * far App::app 
-19BF    36 8B 0E 02 00            MOV         CX,word ptr SS:App far * far App::app+0x2 
-19C4    89 4E F2                  MOV         word ptr -0xe[BP],CX 
-19C7    81 C3 F8 21               ADD         BX,0x21f8 
-19CB    89 D8                     MOV         AX,BX 
-19CD    89 CA                     MOV         DX,CX 
-19CF    9A 00 00 00 00            CALL        bool far LoadTask::IsDownloadComplete() 
-19D4    84 C0                     TEST        AL,AL 
-19D6    75 16                     JNE         L$294 
-19D8    8E D9                     MOV         DS,CX 
-19DA    80 BF 00 02 00            CMP         byte ptr 0x200[BX],0x00 
-19DF    75 36                     JNE         L$295 
-19E1    89 D8                     MOV         AX,BX 
-19E3    89 CA                     MOV         DX,CX 
-19E5    9A 00 00 00 00            CALL        bool far LoadTask::HasContent() 
-19EA    84 C0                     TEST        AL,AL 
-19EC    75 29                     JNE         L$295 
-19EE                          L$294:
-19EE    8B 4E F2                  MOV         CX,word ptr -0xe[BP] 
-19F1    89 F8                     MOV         AX,DI 
-19F3    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
-19F6    E8 00 00                  CALL        bool far IsJpegLoad( ImageNode::Data far *, LoadTask far & ) 
-19F9    84 C0                     TEST        AL,AL 
-19FB    74 1A                     JE          L$295 
-19FD    31 C0                     XOR         AX,AX 
-19FF    50                        PUSH        AX 
-1A00    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
-1A04    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
-1A09    05 22 1D                  ADD         AX,0x1d22 
-1A0C    BB A0 00                  MOV         BX,offset L$322 
-1A0F    B9 00 00                  MOV         CX,ImgNode_DATA2 
-1A12    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
-1A17                          L$295:
-1A17    8E 5E EE                  MOV         DS,word ptr -0x12[BP] 
-1A1A    8B 5E EA                  MOV         BX,word ptr -0x16[BP] 
-1A1D    C5 7F 0A                  LDS         DI,dword ptr 0xa[BX] 
-1A20    FF 76 0E                  PUSH        word ptr 0xe[BP] 
-1A23    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
-1A26    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
-1A29    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-1A2C    8B 56 EE                  MOV         DX,word ptr -0x12[BP] 
-1A2F    FF 1D                     CALL        dword ptr [DI] 
-1A31    8E 5E EE                  MOV         DS,word ptr -0x12[BP] 
-1A34    8B 5E EA                  MOV         BX,word ptr -0x16[BP] 
-1A37    8A 47 08                  MOV         AL,byte ptr 0x8[BX] 
-1A3A    3C 02                     CMP         AL,0x02 
-1A3C    75 11                     JNE         L$296 
-1A3E    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
-1A41    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-1A44    89 F0                     MOV         AX,SI 
-1A46    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
-1A49    0E                        PUSH        CS 
-1A4A    E8 00 00                  CALL        void far ImageNode::FinishImageLoadSuccess( Node far * ) 
-1A4D    EB 61                     JMP         L$299 
-1A4F                          L$296:
-1A4F    3C 04                     CMP         AL,0x04 
-1A51    75 1C                     JNE         L$297 
-1A53    31 C0                     XOR         AX,AX 
-1A55    50                        PUSH        AX 
-1A56    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
-1A5A    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
-1A5F    05 22 1D                  ADD         AX,0x1d22 
-1A62    BB C2 00                  MOV         BX,offset L$323 
-1A65    B9 00 00                  MOV         CX,ImgNode_DATA2 
-1A68    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
-1A6D    EB 32                     JMP         L$298 
-1A6F                          L$297:
-1A6F    3C 01                     CMP         AL,0x01 
-1A71    75 2E                     JNE         L$298 
-1A73    8B 7F 02                  MOV         DI,word ptr 0x2[BX] 
-1A76    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
-1A79    8B 44 04                  MOV         AX,word ptr 0x4[SI] 
-1A7C    39 C7                     CMP         DI,AX 
-1A7E    7E 30                     JLE         L$299 
-1A80    57                        PUSH        DI 
-1A81    50                        PUSH        AX 
-1A82    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
-1A86    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
-1A8B    05 E0 02                  ADD         AX,0x02e0 
-1A8E    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
-1A91    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-1A94    9A 00 00 00 00            CALL        void far PageRenderer::MarkNodeDirty( Node far *, int, int ) 
-1A99    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
-1A9C    89 7C 04                  MOV         word ptr 0x4[SI],DI 
-1A9F    EB 0F                     JMP         L$299 
-1AA1                          L$298:
-1AA1    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
-1AA4    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-1AA7    89 F0                     MOV         AX,SI 
-1AA9    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
-1AAC    0E                        PUSH        CS 
-1AAD    E8 00 00                  CALL        void far ImageNode::ImageLoadError( Node far * ) 
-1AB0                          L$299:
-1AB0    8E 5E EE                  MOV         DS,word ptr -0x12[BP] 
-1AB3    8B 5E EA                  MOV         BX,word ptr -0x16[BP] 
-1AB6    8A 47 08                  MOV         AL,byte ptr 0x8[BX] 
-1AB9    3C 01                     CMP         AL,0x01 
-1ABB    74 03                     JE          L$300 
-1ABD    E9 82 E8                  JMP         L$63 
-1AC0                          L$300:
-1AC0    E9 81 E8                  JMP         L$64 
+17FA                          bool far ImageNode::ParseContent( Node far *, char far *, int unsigned ):
+17FA    56                        PUSH        SI 
+17FB    57                        PUSH        DI 
+17FC    55                        PUSH        BP 
+17FD    89 E5                     MOV         BP,SP 
+17FF    83 EC 16                  SUB         SP,0x0016 
+1802    89 C6                     MOV         SI,AX 
+1804    89 56 F6                  MOV         word ptr -0xa[BP],DX 
+1807    89 5E F4                  MOV         word ptr -0xc[BP],BX 
+180A    89 4E FA                  MOV         word ptr -0x6[BP],CX 
+180D    89 DF                     MOV         DI,BX 
+180F    8E D9                     MOV         DS,CX 
+1811    89 4E F8                  MOV         word ptr -0x8[BP],CX 
+1814    80 7F 32 01               CMP         byte ptr 0x32[BX],0x01 
+1818    75 50                     JNE         L$280 
+181A    83 7F 14 00               CMP         word ptr 0x14[BX],0x0000 
+181E    76 06                     JBE         L$277 
+1820    83 7F 16 00               CMP         word ptr 0x16[BX],0x0000 
+1824    77 04                     JA          L$278 
+1826                          L$277:
+1826    B0 01                     MOV         AL,0x01 
+1828    EB 02                     JMP         L$279 
+182A                          L$278:
+182A    30 C0                     XOR         AL,AL 
+182C                          L$279:
+182C    88 46 FE                  MOV         byte ptr -0x2[BP],AL 
+182F    36 8B 16 00 00            MOV         DX,word ptr SS:App far * far App::app 
+1834    36 8B 1E 02 00            MOV         BX,word ptr SS:App far * far App::app+0x2 
+1839    89 5E F0                  MOV         word ptr -0x10[BP],BX 
+183C    81 C2 F8 21               ADD         DX,0x21f8 
+1840    89 56 EC                  MOV         word ptr -0x14[BP],DX 
+1843    36 8A 26 00 00            MOV         AH,byte ptr SS:AppConfig far App::config 
+1848    80 E4 01                  AND         AH,0x01 
+184B    75 20                     JNE         L$281 
+184D    84 C0                     TEST        AL,AL 
+184F    75 1C                     JNE         L$281 
+1851    8E 5E F8                  MOV         DS,word ptr -0x8[BP] 
+1854    C6 45 32 02               MOV         byte ptr 0x32[DI],0x02 
+1858    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
+185B    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+185E    89 F0                     MOV         AX,SI 
+1860    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
+1863    0E                        PUSH        CS 
+1864    E8 00 00                  CALL        void far ImageNode::FinishImageLoadSuccess( Node far * ) 
+1867    E9 D8 EA                  JMP         L$63 
+186A                          L$280:
+186A    E9 B4 00                  JMP         L$288 
+186D                          L$281:
+186D    36 A0 00 00               MOV         AL,byte ptr SS:AppConfig far App::config 
+1871    24 01                     AND         AL,0x01 
+1873    75 4C                     JNE         L$282 
+1875    80 7E FE 00               CMP         byte ptr -0x2[BP],0x00 
+1879    74 46                     JE          L$282 
+187B    8B 5E EC                  MOV         BX,word ptr -0x14[BP] 
+187E    8B 4E F0                  MOV         CX,word ptr -0x10[BP] 
+1881    89 F8                     MOV         AX,DI 
+1883    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
+1886    E8 00 00                  CALL        bool far IsJpegLoad( ImageNode::Data far *, LoadTask far & ) 
+1889    84 C0                     TEST        AL,AL 
+188B    74 34                     JE          L$282 
+188D    89 F0                     MOV         AX,SI 
+188F    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
+1892    0E                        PUSH        CS 
+1893    E8 00 00                  CALL        void far ImageNode::ResetJpegDimensionScanner() 
+1896    8E 5E F8                  MOV         DS,word ptr -0x8[BP] 
+1899    C6 45 32 02               MOV         byte ptr 0x32[DI],0x02 
+189D    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
+18A0    C7 44 04 00 00            MOV         word ptr 0x4[SI],0x0000 
+18A5    31 C0                     XOR         AX,AX 
+18A7    50                        PUSH        AX 
+18A8    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
+18AC    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
+18B1    05 22 1D                  ADD         AX,0x1d22 
+18B4    BB 8B 00                  MOV         BX,offset L$321 
+18B7    B9 00 00                  MOV         CX,ImgNode_DATA2 
+18BA    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
+18BF    EB 60                     JMP         L$288 
+18C1                          L$282:
+18C1    8B 5E EC                  MOV         BX,word ptr -0x14[BP] 
+18C4    8B 4E F0                  MOV         CX,word ptr -0x10[BP] 
+18C7    89 F8                     MOV         AX,DI 
+18C9    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
+18CC    E8 00 00                  CALL        ImageDecoder far * far CreateDecoderForImageLoad( ImageNode::Data far *, LoadTask far & ) 
+18CF    85 D2                     TEST        DX,DX 
+18D1    75 04                     JNE         L$283 
+18D3    85 C0                     TEST        AX,AX 
+18D5    74 2A                     JE          L$286 
+18D7                          L$283:
+18D7    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
+18DA    84 C0                     TEST        AL,AL 
+18DC    74 02                     JE          L$284 
+18DE    B0 01                     MOV         AL,0x01 
+18E0                          L$284:
+18E0    30 E4                     XOR         AH,AH 
+18E2    50                        PUSH        AX 
+18E3    8D 5D 14                  LEA         BX,0x14[DI] 
+18E6    9A 00 00 00 00            CALL        ImageDecoder far * far ImageDecoder::Get() 
+18EB    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
+18EE    9A 00 00 00 00            CALL        void far ImageDecoder::Begin( Image far *, bool ) 
+18F3    80 7E FE 00               CMP         byte ptr -0x2[BP],0x00 
+18F7    74 04                     JE          L$285 
+18F9    B0 02                     MOV         AL,0x02 
+18FB    EB 16                     JMP         L$287 
+18FD                          L$285:
+18FD    B0 04                     MOV         AL,0x04 
+18FF    EB 12                     JMP         L$287 
+1901                          L$286:
+1901    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
+1904    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+1907    89 F0                     MOV         AX,SI 
+1909    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
+190C    0E                        PUSH        CS 
+190D    E8 00 00                  CALL        void far ImageNode::ImageLoadError( Node far * ) 
+1910    E9 2F EA                  JMP         L$63 
+1913                          L$287:
+1913    8E 5E F8                  MOV         DS,word ptr -0x8[BP] 
+1916    88 45 32                  MOV         byte ptr 0x32[DI],AL 
+1919    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
+191C    C7 44 04 00 00            MOV         word ptr 0x4[SI],0x0000 
+1921                          L$288:
+1921    36 A0 00 00               MOV         AL,byte ptr SS:AppConfig far App::config 
+1925    24 01                     AND         AL,0x01 
+1927    75 5B                     JNE         L$292 
+1929    8E 5E F8                  MOV         DS,word ptr -0x8[BP] 
+192C    80 7D 32 02               CMP         byte ptr 0x32[DI],0x02 
+1930    75 52                     JNE         L$292 
+1932    FF 76 0E                  PUSH        word ptr 0xe[BP] 
+1935    FF 76 0C                  PUSH        word ptr 0xc[BP] 
+1938    FF 76 0A                  PUSH        word ptr 0xa[BP] 
+193B    8D 5D 14                  LEA         BX,0x14[DI] 
+193E    8C D9                     MOV         CX,DS 
+1940    89 F0                     MOV         AX,SI 
+1942    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
+1945    0E                        PUSH        CS 
+1946    E8 00 00                  CALL        char unsigned far ImageNode::ScanJpegDimensions( Image far *, char unsigned far *, int unsigned ) 
+1949    88 46 FC                  MOV         byte ptr -0x4[BP],AL 
+194C    3C 01                     CMP         AL,0x01 
+194E    75 11                     JNE         L$289 
+1950    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
+1953    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+1956    89 F0                     MOV         AX,SI 
+1958    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
+195B    0E                        PUSH        CS 
+195C    E8 00 00                  CALL        void far ImageNode::FinishImageLoadSuccess( Node far * ) 
+195F    EB 13                     JMP         L$290 
+1961                          L$289:
+1961    3C 02                     CMP         AL,0x02 
+1963    75 0F                     JNE         L$290 
+1965    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
+1968    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+196B    89 F0                     MOV         AX,SI 
+196D    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
+1970    0E                        PUSH        CS 
+1971    E8 00 00                  CALL        void far ImageNode::ImageLoadError( Node far * ) 
+1974                          L$290:
+1974    80 7E FC 00               CMP         byte ptr -0x4[BP],0x00 
+1978    75 05                     JNE         L$291 
+197A    B0 01                     MOV         AL,0x01 
+197C    E9 C5 E9                  JMP         L$64 
+197F                          L$291:
+197F    30 C0                     XOR         AL,AL 
+1981    E9 C0 E9                  JMP         L$64 
+1984                          L$292:
+1984    9A 00 00 00 00            CALL        ImageDecoder far * far ImageDecoder::Get() 
+1989    89 46 EA                  MOV         word ptr -0x16[BP],AX 
+198C    89 56 EE                  MOV         word ptr -0x12[BP],DX 
+198F    85 D2                     TEST        DX,DX 
+1991    75 15                     JNE         L$293 
+1993    85 C0                     TEST        AX,AX 
+1995    75 11                     JNE         L$293 
+1997    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
+199A    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+199D    89 F0                     MOV         AX,SI 
+199F    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
+19A2    0E                        PUSH        CS 
+19A3    E8 00 00                  CALL        void far ImageNode::ImageLoadError( Node far * ) 
+19A6    EB D7                     JMP         L$291 
+19A8                          L$293:
+19A8    8E 5E F8                  MOV         DS,word ptr -0x8[BP] 
+19AB    80 7D 32 04               CMP         byte ptr 0x32[DI],0x04 
+19AF    75 5D                     JNE         L$295 
+19B1    36 8B 1E 00 00            MOV         BX,word ptr SS:App far * far App::app 
+19B6    36 8B 0E 02 00            MOV         CX,word ptr SS:App far * far App::app+0x2 
+19BB    89 4E F2                  MOV         word ptr -0xe[BP],CX 
+19BE    81 C3 F8 21               ADD         BX,0x21f8 
+19C2    89 D8                     MOV         AX,BX 
+19C4    89 CA                     MOV         DX,CX 
+19C6    9A 00 00 00 00            CALL        bool far LoadTask::IsDownloadComplete() 
+19CB    84 C0                     TEST        AL,AL 
+19CD    75 16                     JNE         L$294 
+19CF    8E D9                     MOV         DS,CX 
+19D1    80 BF 00 02 00            CMP         byte ptr 0x200[BX],0x00 
+19D6    75 36                     JNE         L$295 
+19D8    89 D8                     MOV         AX,BX 
+19DA    89 CA                     MOV         DX,CX 
+19DC    9A 00 00 00 00            CALL        bool far LoadTask::HasContent() 
+19E1    84 C0                     TEST        AL,AL 
+19E3    75 29                     JNE         L$295 
+19E5                          L$294:
+19E5    8B 4E F2                  MOV         CX,word ptr -0xe[BP] 
+19E8    89 F8                     MOV         AX,DI 
+19EA    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
+19ED    E8 00 00                  CALL        bool far IsJpegLoad( ImageNode::Data far *, LoadTask far & ) 
+19F0    84 C0                     TEST        AL,AL 
+19F2    74 1A                     JE          L$295 
+19F4    31 C0                     XOR         AX,AX 
+19F6    50                        PUSH        AX 
+19F7    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
+19FB    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
+1A00    05 22 1D                  ADD         AX,0x1d22 
+1A03    BB A0 00                  MOV         BX,offset L$322 
+1A06    B9 00 00                  MOV         CX,ImgNode_DATA2 
+1A09    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
+1A0E                          L$295:
+1A0E    8E 5E EE                  MOV         DS,word ptr -0x12[BP] 
+1A11    8B 5E EA                  MOV         BX,word ptr -0x16[BP] 
+1A14    C5 7F 0A                  LDS         DI,dword ptr 0xa[BX] 
+1A17    FF 76 0E                  PUSH        word ptr 0xe[BP] 
+1A1A    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
+1A1D    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
+1A20    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
+1A23    8B 56 EE                  MOV         DX,word ptr -0x12[BP] 
+1A26    FF 1D                     CALL        dword ptr [DI] 
+1A28    8E 5E EE                  MOV         DS,word ptr -0x12[BP] 
+1A2B    8B 5E EA                  MOV         BX,word ptr -0x16[BP] 
+1A2E    8A 47 08                  MOV         AL,byte ptr 0x8[BX] 
+1A31    3C 02                     CMP         AL,0x02 
+1A33    75 11                     JNE         L$296 
+1A35    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
+1A38    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+1A3B    89 F0                     MOV         AX,SI 
+1A3D    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
+1A40    0E                        PUSH        CS 
+1A41    E8 00 00                  CALL        void far ImageNode::FinishImageLoadSuccess( Node far * ) 
+1A44    EB 61                     JMP         L$299 
+1A46                          L$296:
+1A46    3C 04                     CMP         AL,0x04 
+1A48    75 1C                     JNE         L$297 
+1A4A    31 C0                     XOR         AX,AX 
+1A4C    50                        PUSH        AX 
+1A4D    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
+1A51    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
+1A56    05 22 1D                  ADD         AX,0x1d22 
+1A59    BB C2 00                  MOV         BX,offset L$323 
+1A5C    B9 00 00                  MOV         CX,ImgNode_DATA2 
+1A5F    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
+1A64    EB 32                     JMP         L$298 
+1A66                          L$297:
+1A66    3C 01                     CMP         AL,0x01 
+1A68    75 2E                     JNE         L$298 
+1A6A    8B 7F 02                  MOV         DI,word ptr 0x2[BX] 
+1A6D    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
+1A70    8B 44 04                  MOV         AX,word ptr 0x4[SI] 
+1A73    39 C7                     CMP         DI,AX 
+1A75    7E 30                     JLE         L$299 
+1A77    57                        PUSH        DI 
+1A78    50                        PUSH        AX 
+1A79    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
+1A7D    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
+1A82    05 E0 02                  ADD         AX,0x02e0 
+1A85    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
+1A88    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+1A8B    9A 00 00 00 00            CALL        void far PageRenderer::MarkNodeDirty( Node far *, int, int ) 
+1A90    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
+1A93    89 7C 04                  MOV         word ptr 0x4[SI],DI 
+1A96    EB 0F                     JMP         L$299 
+1A98                          L$298:
+1A98    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
+1A9B    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+1A9E    89 F0                     MOV         AX,SI 
+1AA0    8B 56 F6                  MOV         DX,word ptr -0xa[BP] 
+1AA3    0E                        PUSH        CS 
+1AA4    E8 00 00                  CALL        void far ImageNode::ImageLoadError( Node far * ) 
+1AA7                          L$299:
+1AA7    8E 5E EE                  MOV         DS,word ptr -0x12[BP] 
+1AAA    8B 5E EA                  MOV         BX,word ptr -0x16[BP] 
+1AAD    8A 47 08                  MOV         AL,byte ptr 0x8[BX] 
+1AB0    3C 01                     CMP         AL,0x01 
+1AB2    74 03                     JE          L$300 
+1AB4    E9 8B E8                  JMP         L$63 
+1AB7                          L$300:
+1AB7    E9 8A E8                  JMP         L$64 
 
-Routine Size: 704 bytes,    Routine Base: ImgNode_TEXT + 1803
+Routine Size: 704 bytes,    Routine Base: ImgNode_TEXT + 17FA
 
 No disassembly errors
 
@@ -3042,100 +3033,100 @@ List of external references
 
 SYMBOL
 -------
-__I4D			0CF5 
-__I4M			0CDA 
-App far * far App::app	0440 0539 053E 0582 05A3 05A8 0694 0699 06C4 0AD5 0B49 0DF8 0E47 0E4C 0E6D 0E72 183B 1840 18B3 18B8 19BD 19C2 1A02 1A07 1A58 1A5D 1A84 1A89 
+__I4D			0CD1 
+__I4M			0CB6 
+App far * far App::app	0459 0552 0557 059B 05BC 05C1 06AD 06B2 06DD 0AEE 0B62 0E00 0E40 0E45 0E67 0E6C 1832 1837 18AA 18AF 19B4 19B9 19F9 19FE 1A4F 1A54 1A7B 1A80 
 AppConfig far App::config
-			0579 0DA9 184F 1878 192C 
+			0373 0592 0D85 0DBC 1846 186F 1923 
 bool far CanReuseImageState( ImageNode::Data far * )
-			04B1 
+			04CA 
 bool far ImageNode::Data::IsBrokenImageWithoutDimensions()
-			0901 
+			091A 
 bool far IsJpegLoad( ImageNode::Data far *, LoadTask far & )
-			0369 1890 19F7 
+			0369 1887 19EE 
 bool far IsJpegSource( char const far * )
-			012E 0C0D 0DD4 
+			012E 0DB2 0DCE 
 bool far IsJpegStartOfFrameMarker( char unsigned )
 			025B 
 bool far LoadTask::HasContent()
-			0E52 19E6 
+			0E4B 19DD 
 bool far LoadTask::IsDownloadComplete()
-			19D0 
+			19C7 
 bool far Node::IsChildOf( Node far * )
-			0B68 
+			0B81 
 bool far TryReuseImageContent( Node far * )
-			0DE0 
+			0DE8 
 char const const far URL::bool far IsAmpEscape( char const far * )::.0::__staticinit[]
-			100B 11D3 13AF 169A 
+			1005 11CD 13AB 1691 
 char unsigned far ImageNode::ScanJpegDimensions( Image far *, char unsigned far *, int unsigned )
-			1950 
+			1947 
 char unsigned far URL::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::__onceonly[]
-			0E89 0E91 
-DataPack far Assets	08DC 08E0 08E7 08EB 0BBB 1777 1784 
+			0E83 0E8B 
+DataPack far Assets	08F5 08F9 0900 0904 0BD4 176E 177B 
 ElementStyle const far & far Node::GetStyle()
-			0AFC 
+			0B15 
 Font far * far Node::GetStyleFont()
-			0ACA 
+			0AE3 
 GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result
-			0E97 0ED3 0EDD 0EFA 0F22 0F37 0F61 0F70 0F8D 0FB4 0FEE 108C 109B 10A5 10C2 10EA 10FF 1129 1138 1155 117C 11B6 1242 124F 1268 1274 1281 12A1 12C6 12DB 1305 1314 1331 1358 1392 150A 1554 1563 156D 158A 15AF 15C4 15EE 15FD 161A 1641 167B 16FB 
+			0E91 0ECD 0ED7 0EF4 0F1C 0F31 0F5B 0F6A 0F87 0FAE 0FE8 1086 1095 109F 10BC 10E4 10F9 1123 1132 114F 1176 11B0 123C 1249 1262 126E 127B 129B 12C0 12D5 12FF 130E 132B 1352 138C 1509 154B 155A 1564 1581 15A6 15BB 15E5 15F4 1611 1638 1672 16F2 
 ImageDecoder far * far CreateDecoderForImageLoad( ImageNode::Data far *, LoadTask far & )
-			18D6 
+			18CD 
 ImageDecoder far * far ImageDecoder::Create( ImageDecoder::DecoderType )
-			0373 
+			0386 
 ImageDecoder far * far ImageDecoder::CreateFromExtension( char const far * )
-			03F8 
+			0411 
 ImageDecoder far * far ImageDecoder::Get()
-			0724 18F0 198E 
+			073D 18E7 1985 
 ImageNode::Data far * far Allocator::Alloc<ImageNode::Data far >()
-			0BD9 
+			0BF2 
 int far Layout::CalculateHeight( ExplicitDimension )
-			0C76 
+			0C52 
 int far Layout::CalculateWidth( ExplicitDimension )
-			0C4F 
+			0C28 
 LinearAllocator far MemoryManager::pageAllocator
-			17A0 
-memmove_		1066 122E 140A 16F4 
+			1797 
+memmove_		1060 1228 1406 16EB 
 Node far * far Node::GetNextInTree()
-			0452 05C7 
+			046B 05E0 
 NodeHandler far * far Node::nodeHandlers[]
-			17DB 
-strchr_			0EBD 1254 1419 1430 1451 14EB 
-strcmp_			04A3 0616 
-strcpy_			0ED8 0F12 0FA9 0FD1 1091 10A0 10DA 1171 1199 1247 127C 12B9 134D 1375 1559 1568 15A2 1636 165E 
-strlen_			002D 1055 121D 126D 13F9 14AA 16E3 
-strnicmp_		007C 009A 011D 03B2 03CA 
-strrchr_		148E 
-strstr_			0EA6 0EFF 0F27 0F3C 0FB9 0FE1 1078 10C7 10EF 1104 1181 11A9 12A6 12CB 12E0 135D 1385 146F 14D8 158F 15B4 15C9 1646 166E 
+			17D2 
+strchr_			0EB7 124E 1416 142D 144E 14EA 
+strcmp_			04BC 062F 
+strcpy_			0ED2 0F0C 0FA3 0FCB 108B 109A 10D4 116B 1193 1241 1276 12B3 1347 136F 1550 155F 1599 162D 1655 
+strlen_			002D 104F 1217 1267 13F5 14A7 16DA 
+strnicmp_		007C 009A 011D 03CB 03E3 
+strrchr_		148B 
+strstr_			0EA0 0EF9 0F21 0F36 0FB3 0FDB 1072 10C1 10E9 10FE 117B 11A3 12A0 12C5 12DA 1357 137F 146C 14D7 1586 15AB 15C0 163D 1665 
 TextElement::Data far * far TextElement::Construct( Allocator far &, char const far * )
-			17A5 
+			179C 
 void (far * const far __vftbl[])()
 			0159 015E 
 void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType )
-			18C4 1A13 1A69 
+			18BB 1A0A 1A60 
 void far ImageDecoder::Begin( Image far *, bool )
-			18F8 
+			18EF 
 void far ImageDecoder::CalculateImageDimensions( Image far *, int, int )
 			02F9 
 void far ImageNode::FinishImageLoadSuccess( Node far * )
-			186E 1966 1A4B 
+			1865 195D 1A42 
 void far ImageNode::ImageLoadError( Node far * )
-			0E1B 172C 1917 197B 19AD 1AAE 
+			0DDE 1723 190E 1972 19A4 1AA5 
 void far ImageNode::ResetJpegDimensionScanner()
-			189D 
+			1894 
 void far Layout::BreakNewLine()
-			0D36 
+			0D12 
 void far Layout::ProgressCursor( Node far *, int, int )
-			0D72 
+			0D4E 
 void far Layout::RecalculateLayout()
-			058F 
+			05A8 
 void far LoadTask::Load( HTTPRequest::RequestType, char const far *, HTTPOptions far *, int )
-			170A 
+			1701 
 void far MemoryDebugLog( char const far *, ... )
 			031E 
 void far Node::InsertSibling( Node far * )
-			17C1 
+			17B8 
 void far PageRenderer::MarkNodeDirty( Node far *, int, int )
-			054A 05AE 06A5 1A95 
+			0563 05C7 06BE 1A8C 
 
 Segment: CONST BYTE USE16 00000000 bytes
 
@@ -3488,30 +3479,30 @@ List of public symbols
 SYMBOL			SECTION			OFFSET
 --------------------------------------------------------
 bool far ImageNode::Data::IsBrokenImageWithoutDimensions()
-			ImgNode_TEXT		00000BAC
+			ImgNode_TEXT		00000BC5
 bool far ImageNode::ParseContent( Node far *, char far *, int unsigned )
-			ImgNode_TEXT		00001803
+			ImgNode_TEXT		000017FA
 bool far ImageNode::ShouldLoadDimensionsWhenImagesDisabled( Node far * )
-			ImgNode_TEXT		00000BDD
+			ImgNode_TEXT		00000BF6
 char unsigned far ImageNode::ScanJpegDimensions( Image far *, char unsigned far *, int unsigned )
 			ImgNode_TEXT		00000199
 far ImageNode::ImageNode()
 			ImgNode_TEXT		00000139
 ImageNode::Data far * far ImageNode::Construct( Allocator far & )
-			ImgNode_TEXT		00000BD8
+			ImgNode_TEXT		00000BF1
 void far ImageNode::BeginLayoutContext( Layout far &, Node far * )
-			ImgNode_TEXT		00000C1D
+			ImgNode_TEXT		00000BF9
 void far ImageNode::Draw( DrawContext far &, Node far * )
-			ImgNode_TEXT		000006AB
+			ImgNode_TEXT		000006C4
 void far ImageNode::FinishContent( Node far *, LoadTask far & )
-			ImgNode_TEXT		00001718
+			ImgNode_TEXT		0000170F
 void far ImageNode::FinishImageLoadSuccess( Node far * )
-			ImgNode_TEXT		00000550
+			ImgNode_TEXT		00000569
 void far ImageNode::GenerateLayout( Layout far &, Node far * )
-			ImgNode_TEXT		00000C8B
+			ImgNode_TEXT		00000C67
 void far ImageNode::ImageLoadError( Node far * )
-			ImgNode_TEXT		00001748
+			ImgNode_TEXT		0000173F
 void far ImageNode::LoadContent( Node far *, LoadTask far & )
-			ImgNode_TEXT		00000D79
+			ImgNode_TEXT		00000D55
 void far ImageNode::ResetJpegDimensionScanner()
 			ImgNode_TEXT		00000162

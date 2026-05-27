@@ -2,7 +2,7 @@ Module: F:\DOS\MICROWEB\dev\lib\mTCP\TCPLIB\tcp.cpp
 GROUP: 'DGROUP' CONST,CONST2,_DATA,_BSS
 
 File contains no line numbers.
-Segment: tcp_TEXT PARA USE16 000027A9 bytes
+Segment: tcp_TEXT PARA USE16 000027CD bytes
 0000                          void far Tcp::dumpStats( __iobuf far * ):
 0000    53                        PUSH        BX 
 0001    36 FF 36 02 00            PUSH        word ptr SS:long unsigned far Tcp::ChecksumErrors+0x2 
@@ -19,7 +19,7 @@ Segment: tcp_TEXT PARA USE16 000027A9 bytes
 0038    36 FF 36 00 00            PUSH        word ptr SS:long unsigned far Tcp::Packets_Sent 
 003D    BB 00 00                  MOV         BX,tcp_DATA1 
 0040    53                        PUSH        BX 
-0041    BB 00 00                  MOV         BX,offset L$398 
+0041    BB 00 00                  MOV         BX,offset L$399 
 0044    53                        PUSH        BX 
 0045    52                        PUSH        DX 
 0046    50                        PUSH        AX 
@@ -59,7 +59,7 @@ Routine Size: 82 bytes,    Routine Base: tcp_TEXT + 0000
 0086    50                        PUSH        AX 
 0087    B8 00 00                  MOV         AX,tcp_DATA1 
 008A    50                        PUSH        AX 
-008B    B8 58 00                  MOV         AX,offset L$399 
+008B    B8 58 00                  MOV         AX,offset L$400 
 008E    50                        PUSH        AX 
 008F    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 0094    83 C4 08                  ADD         SP,0x0008 
@@ -95,7 +95,7 @@ Routine Size: 82 bytes,    Routine Base: tcp_TEXT + 0000
 00CF    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
 00D5    B8 00 00                  MOV         AX,tcp_DATA1 
 00D8    50                        PUSH        AX 
-00D9    B8 86 00                  MOV         AX,offset L$400 
+00D9    B8 86 00                  MOV         AX,offset L$401 
 00DC    50                        PUSH        AX 
 00DD    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 00E2    83 C4 04                  ADD         SP,0x0004 
@@ -287,7 +287,7 @@ Routine Size: 18 bytes,    Routine Base: tcp_TEXT + 0180
 0298    50                        PUSH        AX 
 0299    B8 00 00                  MOV         AX,tcp_DATA1 
 029C    50                        PUSH        AX 
-029D    B8 A8 00                  MOV         AX,offset L$401 
+029D    B8 A8 00                  MOV         AX,offset L$402 
 02A0    50                        PUSH        AX 
 02A1    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 02A6    83 C4 08                  ADD         SP,0x0008 
@@ -327,7 +327,7 @@ Routine Size: 282 bytes,    Routine Base: tcp_TEXT + 0192
 02E7    56                        PUSH        SI 
 02E8    B8 00 00                  MOV         AX,tcp_DATA1 
 02EB    50                        PUSH        AX 
-02EC    B8 BE 00                  MOV         AX,offset L$402 
+02EC    B8 BE 00                  MOV         AX,offset L$403 
 02EF    50                        PUSH        AX 
 02F0    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 02F5    83 C4 16                  ADD         SP,0x0016 
@@ -375,7 +375,7 @@ Routine Size: 282 bytes,    Routine Base: tcp_TEXT + 0192
 0354    56                        PUSH        SI 
 0355    B8 00 00                  MOV         AX,tcp_DATA1 
 0358    50                        PUSH        AX 
-0359    B8 01 01                  MOV         AX,offset L$403 
+0359    B8 01 01                  MOV         AX,offset L$404 
 035C    50                        PUSH        AX 
 035D    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 0362    83 C4 14                  ADD         SP,0x0014 
@@ -407,7 +407,7 @@ Routine Size: 282 bytes,    Routine Base: tcp_TEXT + 0192
 0395    56                        PUSH        SI 
 0396    B8 00 00                  MOV         AX,tcp_DATA1 
 0399    50                        PUSH        AX 
-039A    B8 3D 01                  MOV         AX,offset L$404 
+039A    B8 3D 01                  MOV         AX,offset L$405 
 039D    50                        PUSH        AX 
 039E    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 03A3    83 C4 0A                  ADD         SP,0x000a 
@@ -462,7 +462,7 @@ Routine Size: 256 bytes,    Routine Base: tcp_TEXT + 02AC
 0405    56                        PUSH        SI 
 0406    B8 00 00                  MOV         AX,tcp_DATA1 
 0409    50                        PUSH        AX 
-040A    B8 61 01                  MOV         AX,offset L$405 
+040A    B8 61 01                  MOV         AX,offset L$406 
 040D    50                        PUSH        AX 
 040E    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 0413    83 C4 18                  ADD         SP,0x0018 
@@ -506,7 +506,7 @@ Routine Size: 256 bytes,    Routine Base: tcp_TEXT + 02AC
 0468    56                        PUSH        SI 
 0469    B8 00 00                  MOV         AX,tcp_DATA1 
 046C    50                        PUSH        AX 
-046D    B8 B2 01                  MOV         AX,offset L$406 
+046D    B8 B2 01                  MOV         AX,offset L$407 
 0470    50                        PUSH        AX 
 0471    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 0476    83 C4 14                  ADD         SP,0x0014 
@@ -594,7 +594,7 @@ Routine Size: 244 bytes,    Routine Base: tcp_TEXT + 03AC
 0532    FF 76 F6                  PUSH        word ptr -0xa[BP] 
 0535    B8 00 00                  MOV         AX,tcp_DATA1 
 0538    50                        PUSH        AX 
-0539    B8 EA 01                  MOV         AX,offset L$407 
+0539    B8 EA 01                  MOV         AX,offset L$408 
 053C    50                        PUSH        AX 
 053D    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 0542    83 C4 08                  ADD         SP,0x0008 
@@ -649,7 +649,7 @@ Routine Size: 244 bytes,    Routine Base: tcp_TEXT + 03AC
 05B9    FF 76 F6                  PUSH        word ptr -0xa[BP] 
 05BC    B8 00 00                  MOV         AX,tcp_DATA1 
 05BF    50                        PUSH        AX 
-05C0    B8 02 02                  MOV         AX,offset L$408 
+05C0    B8 02 02                  MOV         AX,offset L$409 
 05C3    50                        PUSH        AX 
 05C4    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 05C9    83 C4 08                  ADD         SP,0x0008 
@@ -702,7 +702,7 @@ Routine Size: 20 bytes,    Routine Base: tcp_TEXT + 05D8
 060F    56                        PUSH        SI 
 0610    B8 00 00                  MOV         AX,tcp_DATA1 
 0613    50                        PUSH        AX 
-0614    B8 18 02                  MOV         AX,offset L$409 
+0614    B8 18 02                  MOV         AX,offset L$410 
 0617    50                        PUSH        AX 
 0618    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 061D    83 C4 0A                  ADD         SP,0x000a 
@@ -790,7 +790,7 @@ Routine Size: 106 bytes,    Routine Base: tcp_TEXT + 05EC
 06C0    56                        PUSH        SI 
 06C1    B8 00 00                  MOV         AX,tcp_DATA1 
 06C4    50                        PUSH        AX 
-06C5    B8 59 02                  MOV         AX,offset L$411 
+06C5    B8 59 02                  MOV         AX,offset L$412 
 06C8    50                        PUSH        AX 
 06C9    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 06CE    83 C4 18                  ADD         SP,0x0018 
@@ -811,7 +811,7 @@ Routine Size: 106 bytes,    Routine Base: tcp_TEXT + 05EC
 06F3    36 FF B7 00 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[][BX] 
 06F8    B8 00 00                  MOV         AX,tcp_DATA1 
 06FB    50                        PUSH        AX 
-06FC    B8 A1 02                  MOV         AX,offset L$412 
+06FC    B8 A1 02                  MOV         AX,offset L$413 
 06FF    50                        PUSH        AX 
 0700    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 0705    83 C4 08                  ADD         SP,0x0008 
@@ -825,7 +825,7 @@ Routine Size: 106 bytes,    Routine Base: tcp_TEXT + 05EC
 071A    74 10                     JE          L$61 
 071C    B8 00 00                  MOV         AX,tcp_DATA1 
 071F    50                        PUSH        AX 
-0720    B8 C3 02                  MOV         AX,offset L$413 
+0720    B8 C3 02                  MOV         AX,offset L$414 
 0723    50                        PUSH        AX 
 0724    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 0729    83 C4 04                  ADD         SP,0x0004 
@@ -859,7 +859,7 @@ Routine Size: 106 bytes,    Routine Base: tcp_TEXT + 05EC
 0761    56                        PUSH        SI 
 0762    B8 00 00                  MOV         AX,tcp_DATA1 
 0765    50                        PUSH        AX 
-0766    B8 32 02                  MOV         AX,offset L$410 
+0766    B8 32 02                  MOV         AX,offset L$411 
 0769    50                        PUSH        AX 
 076A    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 076F    83 C4 0C                  ADD         SP,0x000c 
@@ -878,7 +878,7 @@ Routine Size: 106 bytes,    Routine Base: tcp_TEXT + 05EC
 078F    FF 74 2E                  PUSH        word ptr 0x2e[SI] 
 0792    B8 00 00                  MOV         AX,tcp_DATA1 
 0795    50                        PUSH        AX 
-0796    B8 E6 02                  MOV         AX,offset L$414 
+0796    B8 E6 02                  MOV         AX,offset L$415 
 0799    50                        PUSH        AX 
 079A    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 079F    83 C4 06                  ADD         SP,0x0006 
@@ -952,7 +952,7 @@ Routine Size: 348 bytes,    Routine Base: tcp_TEXT + 0656
 0832    53                        PUSH        BX 
 0833    B8 00 00                  MOV         AX,tcp_DATA1 
 0836    50                        PUSH        AX 
-0837    B8 10 03                  MOV         AX,offset L$415 
+0837    B8 10 03                  MOV         AX,offset L$416 
 083A    50                        PUSH        AX 
 083B    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 0840    83 C4 08                  ADD         SP,0x0008 
@@ -998,7 +998,7 @@ Routine Size: 172 bytes,    Routine Base: tcp_TEXT + 07B2
 0892    53                        PUSH        BX 
 0893    B8 00 00                  MOV         AX,tcp_DATA1 
 0896    50                        PUSH        AX 
-0897    B8 2F 03                  MOV         AX,offset L$416 
+0897    B8 2F 03                  MOV         AX,offset L$417 
 089A    50                        PUSH        AX 
 089B    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 08A0    83 C4 08                  ADD         SP,0x0008 
@@ -1064,7 +1064,7 @@ Routine Size: 80 bytes,    Routine Base: tcp_TEXT + 085E
 091B    53                        PUSH        BX 
 091C    B8 00 00                  MOV         AX,tcp_DATA1 
 091F    50                        PUSH        AX 
-0920    B8 51 03                  MOV         AX,offset L$417 
+0920    B8 51 03                  MOV         AX,offset L$418 
 0923    50                        PUSH        AX 
 0924    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 0929    83 C4 18                  ADD         SP,0x0018 
@@ -1283,7 +1283,7 @@ Routine Size: 304 bytes,    Routine Base: tcp_TEXT + 0956
 0AE5    50                        PUSH        AX 
 0AE6    B8 00 00                  MOV         AX,tcp_DATA1 
 0AE9    50                        PUSH        AX 
-0AEA    B8 99 03                  MOV         AX,offset L$418 
+0AEA    B8 99 03                  MOV         AX,offset L$419 
 0AED    50                        PUSH        AX 
 0AEE    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 0AF3    83 C4 0C                  ADD         SP,0x000c 
@@ -1330,7 +1330,7 @@ Routine Size: 132 bytes,    Routine Base: tcp_TEXT + 0A86
 0B3E    56                        PUSH        SI 
 0B3F    B8 00 00                  MOV         AX,tcp_DATA1 
 0B42    50                        PUSH        AX 
-0B43    B8 C6 03                  MOV         AX,offset L$419 
+0B43    B8 C6 03                  MOV         AX,offset L$420 
 0B46    50                        PUSH        AX 
 0B47    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 0B4C    83 C4 0A                  ADD         SP,0x000a 
@@ -1369,7 +1369,7 @@ Routine Size: 72 bytes,    Routine Base: tcp_TEXT + 0B0A
 0B8D    56                        PUSH        SI 
 0B8E    B8 00 00                  MOV         AX,tcp_DATA1 
 0B91    50                        PUSH        AX 
-0B92    B8 E2 03                  MOV         AX,offset L$420 
+0B92    B8 E2 03                  MOV         AX,offset L$421 
 0B95    50                        PUSH        AX 
 0B96    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 0B9B    83 C4 0C                  ADD         SP,0x000c 
@@ -1411,7 +1411,7 @@ Routine Size: 72 bytes,    Routine Base: tcp_TEXT + 0B0A
 0BE5    56                        PUSH        SI 
 0BE6    B8 00 00                  MOV         AX,tcp_DATA1 
 0BE9    50                        PUSH        AX 
-0BEA    B8 1C 04                  MOV         AX,offset L$421 
+0BEA    B8 1C 04                  MOV         AX,offset L$422 
 0BED    50                        PUSH        AX 
 0BEE    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 0BF3    83 C4 0A                  ADD         SP,0x000a 
@@ -1463,7 +1463,7 @@ Routine Size: 72 bytes,    Routine Base: tcp_TEXT + 0B0A
 0C4B    74 10                     JE          L$128 
 0C4D    B8 00 00                  MOV         AX,tcp_DATA1 
 0C50    50                        PUSH        AX 
-0C51    B8 55 04                  MOV         AX,offset L$422 
+0C51    B8 55 04                  MOV         AX,offset L$423 
 0C54    50                        PUSH        AX 
 0C55    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 0C5A    83 C4 04                  ADD         SP,0x0004 
@@ -1615,7 +1615,7 @@ Routine Size: 466 bytes,    Routine Base: tcp_TEXT + 0B52
 0DA7    FF 76 FC                  PUSH        word ptr -0x4[BP] 
 0DAA    B8 00 00                  MOV         AX,tcp_DATA1 
 0DAD    50                        PUSH        AX 
-0DAE    B8 81 04                  MOV         AX,offset L$423 
+0DAE    B8 81 04                  MOV         AX,offset L$424 
 0DB1    50                        PUSH        AX 
 0DB2    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 0DB7    83 C4 12                  ADD         SP,0x0012 
@@ -1853,7 +1853,7 @@ Routine Size: 176 bytes,    Routine Base: tcp_TEXT + 0D24
 1004    50                        PUSH        AX 
 1005    B8 00 00                  MOV         AX,tcp_DATA1 
 1008    50                        PUSH        AX 
-1009    B8 6A 05                  MOV         AX,offset L$428 
+1009    B8 6A 05                  MOV         AX,offset L$429 
 100C    50                        PUSH        AX 
 100D    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 1012    83 C4 0E                  ADD         SP,0x000e 
@@ -1980,7 +1980,7 @@ Routine Size: 176 bytes,    Routine Base: tcp_TEXT + 0D24
 1146    50                        PUSH        AX 
 1147    B8 00 00                  MOV         AX,tcp_DATA1 
 114A    50                        PUSH        AX 
-114B    B8 B4 04                  MOV         AX,offset L$424 
+114B    B8 B4 04                  MOV         AX,offset L$425 
 114E    50                        PUSH        AX 
 114F    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 1154    83 C4 14                  ADD         SP,0x0014 
@@ -2000,7 +2000,7 @@ Routine Size: 176 bytes,    Routine Base: tcp_TEXT + 0D24
 117A    74 10                     JE          L$162 
 117C    B8 00 00                  MOV         AX,tcp_DATA1 
 117F    50                        PUSH        AX 
-1180    B8 F2 04                  MOV         AX,offset L$425 
+1180    B8 F2 04                  MOV         AX,offset L$426 
 1183    50                        PUSH        AX 
 1184    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 1189    83 C4 04                  ADD         SP,0x0004 
@@ -2037,7 +2037,7 @@ Routine Size: 176 bytes,    Routine Base: tcp_TEXT + 0D24
 11DA    74 10                     JE          L$167 
 11DC    B8 00 00                  MOV         AX,tcp_DATA1 
 11DF    50                        PUSH        AX 
-11E0    B8 06 05                  MOV         AX,offset L$426 
+11E0    B8 06 05                  MOV         AX,offset L$427 
 11E3    50                        PUSH        AX 
 11E4    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 11E9    83 C4 04                  ADD         SP,0x0004 
@@ -2092,7 +2092,7 @@ Routine Size: 176 bytes,    Routine Base: tcp_TEXT + 0D24
 1267    56                        PUSH        SI 
 1268    B8 00 00                  MOV         AX,tcp_DATA1 
 126B    50                        PUSH        AX 
-126C    B8 27 05                  MOV         AX,offset L$427 
+126C    B8 27 05                  MOV         AX,offset L$428 
 126F    50                        PUSH        AX 
 1270    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 1275    83 C4 18                  ADD         SP,0x0018 
@@ -2269,7 +2269,7 @@ Routine Size: 320 bytes,    Routine Base: tcp_TEXT + 1292
 13EB    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
 13F1    84 DB                     TEST        BL,BL 
 13F3    74 4E                     JE          L$185 
-13F5    BA 8F 05                  MOV         DX,offset L$429 
+13F5    BA 8F 05                  MOV         DX,offset L$430 
 13F8                          L$182:
 13F8    B8 00 00                  MOV         AX,tcp_DATA1 
 13FB    50                        PUSH        AX 
@@ -2290,7 +2290,7 @@ Routine Size: 320 bytes,    Routine Base: tcp_TEXT + 1292
 1417    56                        PUSH        SI 
 1418    B8 00 00                  MOV         AX,tcp_DATA1 
 141B    50                        PUSH        AX 
-141C    B8 9F 05                  MOV         AX,offset L$431 
+141C    B8 9F 05                  MOV         AX,offset L$432 
 141F    50                        PUSH        AX 
 1420    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 1425    83 C4 18                  ADD         SP,0x0018 
@@ -2311,7 +2311,7 @@ Routine Size: 320 bytes,    Routine Base: tcp_TEXT + 1292
 1441    59                        POP         CX 
 1442    C3                        RET         
 1443                          L$185:
-1443    BA 95 05                  MOV         DX,offset L$430 
+1443    BA 95 05                  MOV         DX,offset L$431 
 1446    EB B0                     JMP         L$182 
 1448                          L$186:
 1448    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
@@ -2319,7 +2319,7 @@ Routine Size: 320 bytes,    Routine Base: tcp_TEXT + 1292
 144F    56                        PUSH        SI 
 1450    B8 00 00                  MOV         AX,tcp_DATA1 
 1453    50                        PUSH        AX 
-1454    B8 CC 05                  MOV         AX,offset L$432 
+1454    B8 CC 05                  MOV         AX,offset L$433 
 1457    50                        PUSH        AX 
 1458    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
 145D    83 C4 08                  ADD         SP,0x0008 
@@ -2353,2097 +2353,2119 @@ Routine Size: 320 bytes,    Routine Base: tcp_TEXT + 1292
 
 Routine Size: 210 bytes,    Routine Base: tcp_TEXT + 13D2
 
-14A4                          void far Tcp::process( char unsigned far *, IpHeader far * ):
-14A4    56                        PUSH        SI 
-14A5    57                        PUSH        DI 
-14A6    55                        PUSH        BP 
-14A7    89 E5                     MOV         BP,SP 
-14A9    83 EC 0E                  SUB         SP,0x000e 
-14AC    50                        PUSH        AX 
-14AD    52                        PUSH        DX 
-14AE    53                        PUSH        BX 
-14AF    51                        PUSH        CX 
-14B0    8E D9                     MOV         DS,CX 
-14B2    8A 07                     MOV         AL,byte ptr [BX] 
-14B4    24 0F                     AND         AL,0x0f 
-14B6    30 E4                     XOR         AH,AH 
-14B8    D1 E0                     SHL         AX,0x01 
-14BA    D1 E0                     SHL         AX,0x01 
-14BC    01 C3                     ADD         BX,AX 
-14BE    89 5E F4                  MOV         word ptr -0xc[BP],BX 
-14C1    89 4E F6                  MOV         word ptr -0xa[BP],CX 
-14C4    8B 07                     MOV         AX,word ptr [BX] 
-14C6    86 E0                     XCHG        AL,AH 
-14C8    89 46 FE                  MOV         word ptr -0x2[BP],AX 
-14CB    8E D9                     MOV         DS,CX 
-14CD    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
-14D0    86 E0                     XCHG        AL,AH 
-14D2    89 46 F2                  MOV         word ptr -0xe[BP],AX 
-14D5    8E D9                     MOV         DS,CX 
-14D7    8A 47 0C                  MOV         AL,byte ptr 0xc[BX] 
+14A4                          void far TcpSocket::sendWindowUpdateAck():
+14A4    53                        PUSH        BX 
+14A5    56                        PUSH        SI 
+14A6    89 C6                     MOV         SI,AX 
+14A8    8E DA                     MOV         DS,DX 
+14AA    80 7C 20 05               CMP         byte ptr 0x20[SI],0x05 
+14AE    74 03                     JE          L$189 
+14B0    5E                        POP         SI 
+14B1    5B                        POP         BX 
+14B2    CB                        RETF        
+14B3                          L$189:
+14B3    31 DB                     XOR         BX,BX 
+14B5    E8 00 00                  CALL        void near TcpSocket::sendPureAck( bool ) 
+14B8    36 83 06 00 00 01         ADD         word ptr SS:long unsigned far Tcp::OurWindowReopened,0x0001 
+14BE    36 83 16 02 00 00         ADC         word ptr SS:long unsigned far Tcp::OurWindowReopened+0x2,0x0000 
+14C4    5E                        POP         SI 
+14C5    5B                        POP         BX 
+14C6    CB                        RETF        
+14C7    FC                        CLD         
+
+Routine Size: 36 bytes,    Routine Base: tcp_TEXT + 14A4
+
+14C8                          void far Tcp::process( char unsigned far *, IpHeader far * ):
+14C8    56                        PUSH        SI 
+14C9    57                        PUSH        DI 
+14CA    55                        PUSH        BP 
+14CB    89 E5                     MOV         BP,SP 
+14CD    83 EC 0E                  SUB         SP,0x000e 
+14D0    50                        PUSH        AX 
+14D1    52                        PUSH        DX 
+14D2    53                        PUSH        BX 
+14D3    51                        PUSH        CX 
+14D4    8E D9                     MOV         DS,CX 
+14D6    8A 07                     MOV         AL,byte ptr [BX] 
+14D8    24 0F                     AND         AL,0x0f 
 14DA    30 E4                     XOR         AH,AH 
-14DC    89 C2                     MOV         DX,AX 
-14DE    D1 FA                     SAR         DX,0x01 
-14E0    D1 FA                     SAR         DX,0x01 
-14E2    30 F6                     XOR         DH,DH 
-14E4    8B 76 EC                  MOV         SI,word ptr -0x14[BP] 
-14E7    8B 44 02                  MOV         AX,word ptr 0x2[SI] 
+14DC    D1 E0                     SHL         AX,0x01 
+14DE    D1 E0                     SHL         AX,0x01 
+14E0    01 C3                     ADD         BX,AX 
+14E2    89 5E F4                  MOV         word ptr -0xc[BP],BX 
+14E5    89 4E F6                  MOV         word ptr -0xa[BP],CX 
+14E8    8B 07                     MOV         AX,word ptr [BX] 
 14EA    86 E0                     XCHG        AL,AH 
-14EC    89 C1                     MOV         CX,AX 
-14EE    8E 5E EA                  MOV         DS,word ptr -0x16[BP] 
-14F1    8A 04                     MOV         AL,byte ptr [SI] 
-14F3    24 0F                     AND         AL,0x0f 
-14F5    30 E4                     XOR         AH,AH 
-14F7    D1 E0                     SHL         AX,0x01 
-14F9    D1 E0                     SHL         AX,0x01 
-14FB    29 C1                     SUB         CX,AX 
-14FD    29 D1                     SUB         CX,DX 
-14FF    89 4E F8                  MOV         word ptr -0x8[BP],CX 
-1502    01 CA                     ADD         DX,CX 
-1504    52                        PUSH        DX 
-1505    B8 06 00                  MOV         AX,0x0006 
-1508    50                        PUSH        AX 
-1509    1E                        PUSH        DS 
-150A    53                        PUSH        BX 
-150B    16                        PUSH        SS 
-150C    B8 00 00                  MOV         AX,offset char unsigned far MyIpAddr[] 
-150F    50                        PUSH        AX 
-1510    89 F0                     MOV         AX,SI 
-1512    05 0C 00                  ADD         AX,0x000c 
-1515    1E                        PUSH        DS 
-1516    50                        PUSH        AX 
-1517    8C D0                     MOV         AX,SS 
-1519    8E D8                     MOV         DS,AX 
-151B    9A 00 00 00 00            CALL        _ip_p_chksum 
-1520    83 C4 10                  ADD         SP,0x0010 
-1523    85 C0                     TEST        AX,AX 
-1525    74 62                     JE          L$193 
-1527    36 A0 00 00               MOV         AL,byte ptr SS:short unsigned far Trace_Debugging 
-152B    A8 20                     TEST        AL,0x20 
-152D    74 54                     JE          L$192 
-152F                          L$189:
-152F    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
-1535    FF 76 F8                  PUSH        word ptr -0x8[BP] 
-1538    FF 76 F2                  PUSH        word ptr -0xe[BP] 
-153B    FF 76 FE                  PUSH        word ptr -0x2[BP] 
-153E    8E 5E EA                  MOV         DS,word ptr -0x16[BP] 
-1541    8B 5E EC                  MOV         BX,word ptr -0x14[BP] 
-1544    8A 47 0F                  MOV         AL,byte ptr 0xf[BX] 
-1547    30 E4                     XOR         AH,AH 
-1549    50                        PUSH        AX 
-154A    8A 47 0E                  MOV         AL,byte ptr 0xe[BX] 
-154D    50                        PUSH        AX 
-154E    8A 47 0D                  MOV         AL,byte ptr 0xd[BX] 
-1551    50                        PUSH        AX 
-1552    8A 47 0C                  MOV         AL,byte ptr 0xc[BX] 
-1555    50                        PUSH        AX 
-1556    B8 00 00                  MOV         AX,tcp_DATA1 
-1559    50                        PUSH        AX 
-155A    B8 09 06                  MOV         AX,offset L$433 
-155D    50                        PUSH        AX 
-155E    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-1563    83 C4 12                  ADD         SP,0x0012 
-1566                          L$190:
-1566    36 83 06 00 00 01         ADD         word ptr SS:long unsigned far Tcp::ChecksumErrors,0x0001 
-156C    36 83 16 02 00 00         ADC         word ptr SS:long unsigned far Tcp::ChecksumErrors+0x2,0x0000 
-1572                          L$191:
-1572    8B 46 F0                  MOV         AX,word ptr -0x10[BP] 
-1575    8B 56 EE                  MOV         DX,word ptr -0x12[BP] 
-1578    9A 00 00 00 00            CALL        void far Buffer_free( char unsigned const far * ) 
-157D    89 EC                     MOV         SP,BP 
-157F    5D                        POP         BP 
-1580    5F                        POP         DI 
-1581    5E                        POP         SI 
-1582    CB                        RETF        
-1583                          L$192:
-1583    A8 01                     TEST        AL,0x01 
-1585    75 A8                     JNE         L$189 
-1587    EB DD                     JMP         L$190 
-1589                          L$193:
-1589    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-158C    89 46 FC                  MOV         word ptr -0x4[BP],AX 
-158F    36 83 06 00 00 01         ADD         word ptr SS:long unsigned far Tcp::Packets_Received,0x0001 
-1595    36 11 06 02 00            ADC         word ptr SS:long unsigned far Tcp::Packets_Received+0x2,AX 
-159A    8E 46 EA                  MOV         ES,word ptr -0x16[BP] 
-159D    36 8A 26 00 00            MOV         AH,byte ptr SS:char unsigned far TcpSocketMgr::activeSockets 
-15A2                          L$194:
-15A2    38 E0                     CMP         AL,AH 
-15A4    73 4F                     JAE         L$197 
-15A6    88 C3                     MOV         BL,AL 
-15A8    30 FF                     XOR         BH,BH 
-15AA    89 DE                     MOV         SI,BX 
-15AC    D1 E6                     SHL         SI,0x01 
-15AE    D1 E6                     SHL         SI,0x01 
-15B0    36 C5 9C 00 00            LDS         BX,dword ptr SS:TcpSocket far * far TcpSocketMgr::socketTable[][SI] 
-15B5    80 7F 20 01               CMP         byte ptr 0x20[BX],0x01 
-15B9    75 04                     JNE         L$196 
-15BB                          L$195:
-15BB    FE C0                     INC         AL 
-15BD    EB E3                     JMP         L$194 
-15BF                          L$196:
-15BF    80 7F 20 0B               CMP         byte ptr 0x20[BX],0x0b 
-15C3    74 F6                     JE          L$195 
-15C5    8B 76 EC                  MOV         SI,word ptr -0x14[BP] 
-15C8    83 C6 0C                  ADD         SI,0x000c 
-15CB    89 DF                     MOV         DI,BX 
-15CD    83 C7 02                  ADD         DI,0x0002 
-15D0    26 8B 0C                  MOV         CX,word ptr ES:[SI] 
-15D3    26 8B 54 02               MOV         DX,word ptr ES:0x2[SI] 
-15D7    3B 55 02                  CMP         DX,word ptr 0x2[DI] 
-15DA    75 DF                     JNE         L$195 
-15DC    3B 0D                     CMP         CX,word ptr [DI] 
-15DE    75 DB                     JNE         L$195 
-15E0    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-15E3    3B 57 06                  CMP         DX,word ptr 0x6[BX] 
-15E6    75 D3                     JNE         L$195 
-15E8    8B 56 F2                  MOV         DX,word ptr -0xe[BP] 
-15EB    3B 17                     CMP         DX,word ptr [BX] 
-15ED    75 CC                     JNE         L$195 
-15EF    89 5E FA                  MOV         word ptr -0x6[BP],BX 
-15F2    8C 5E FC                  MOV         word ptr -0x4[BP],DS 
-15F5                          L$197:
-15F5    83 7E FC 00               CMP         word ptr -0x4[BP],0x0000 
-15F9    75 36                     JNE         L$199 
-15FB    83 7E FA 00               CMP         word ptr -0x6[BP],0x0000 
-15FF    75 30                     JNE         L$199 
-1601    FF 76 F8                  PUSH        word ptr -0x8[BP] 
-1604    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
-1607    8B 4E F6                  MOV         CX,word ptr -0xa[BP] 
-160A    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
-160D    8B 56 EA                  MOV         DX,word ptr -0x16[BP] 
-1610    E8 00 00                  CALL        void near TcpSocket::sendResetPacket( IpHeader far *, TcpHeader far *, short unsigned ) 
-1613    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
-1619    75 03                     JNE         L$198 
-161B    E9 54 FF                  JMP         L$191 
-161E                          L$198:
-161E    B8 00 00                  MOV         AX,tcp_DATA1 
-1621    50                        PUSH        AX 
-1622    B8 41 06                  MOV         AX,offset L$434 
-1625    50                        PUSH        AX 
-1626    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-162B    83 C4 04                  ADD         SP,0x0004 
-162E    E9 41 FF                  JMP         L$191 
-1631                          L$199:
-1631    FF 76 FC                  PUSH        word ptr -0x4[BP] 
-1634    FF 76 FA                  PUSH        word ptr -0x6[BP] 
-1637    FF 76 F6                  PUSH        word ptr -0xa[BP] 
-163A    FF 76 F4                  PUSH        word ptr -0xc[BP] 
-163D    8B 5E EC                  MOV         BX,word ptr -0x14[BP] 
-1640    8B 4E EA                  MOV         CX,word ptr -0x16[BP] 
-1643    8B 46 F0                  MOV         AX,word ptr -0x10[BP] 
-1646    8B 56 EE                  MOV         DX,word ptr -0x12[BP] 
-1649    E8 00 00                  CALL        void near Tcp::process2( char unsigned far *, IpHeader far *, TcpHeader far *, TcpSocket far * ) 
-164C    89 EC                     MOV         SP,BP 
-164E    5D                        POP         BP 
-164F    5F                        POP         DI 
-1650    5E                        POP         SI 
-1651    CB                        RETF        
-1652                          L$200:
-1652    63 1A                                           DW	offset L$254
-1654    EA 1A                                           DW	offset L$260
-1656    71 17                                           DW	offset L$207
-1658    32 1B                                           DW	offset L$265
-165A    39 1B                                           DW	offset L$266
-165C    6C 1B                                           DW	offset L$269
-165E    84 1B                                           DW	offset L$272
-1660    71 17                                           DW	offset L$207
-1662    02 1B                                           DW	offset L$263
-1664    71 17                                           DW	offset L$207
-1666    71 17                                           DW	offset L$207
+14EC    89 46 FE                  MOV         word ptr -0x2[BP],AX 
+14EF    8E D9                     MOV         DS,CX 
+14F1    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
+14F4    86 E0                     XCHG        AL,AH 
+14F6    89 46 F2                  MOV         word ptr -0xe[BP],AX 
+14F9    8E D9                     MOV         DS,CX 
+14FB    8A 47 0C                  MOV         AL,byte ptr 0xc[BX] 
+14FE    30 E4                     XOR         AH,AH 
+1500    89 C2                     MOV         DX,AX 
+1502    D1 FA                     SAR         DX,0x01 
+1504    D1 FA                     SAR         DX,0x01 
+1506    30 F6                     XOR         DH,DH 
+1508    8B 76 EC                  MOV         SI,word ptr -0x14[BP] 
+150B    8B 44 02                  MOV         AX,word ptr 0x2[SI] 
+150E    86 E0                     XCHG        AL,AH 
+1510    89 C1                     MOV         CX,AX 
+1512    8E 5E EA                  MOV         DS,word ptr -0x16[BP] 
+1515    8A 04                     MOV         AL,byte ptr [SI] 
+1517    24 0F                     AND         AL,0x0f 
+1519    30 E4                     XOR         AH,AH 
+151B    D1 E0                     SHL         AX,0x01 
+151D    D1 E0                     SHL         AX,0x01 
+151F    29 C1                     SUB         CX,AX 
+1521    29 D1                     SUB         CX,DX 
+1523    89 4E F8                  MOV         word ptr -0x8[BP],CX 
+1526    01 CA                     ADD         DX,CX 
+1528    52                        PUSH        DX 
+1529    B8 06 00                  MOV         AX,0x0006 
+152C    50                        PUSH        AX 
+152D    1E                        PUSH        DS 
+152E    53                        PUSH        BX 
+152F    16                        PUSH        SS 
+1530    B8 00 00                  MOV         AX,offset char unsigned far MyIpAddr[] 
+1533    50                        PUSH        AX 
+1534    89 F0                     MOV         AX,SI 
+1536    05 0C 00                  ADD         AX,0x000c 
+1539    1E                        PUSH        DS 
+153A    50                        PUSH        AX 
+153B    8C D0                     MOV         AX,SS 
+153D    8E D8                     MOV         DS,AX 
+153F    9A 00 00 00 00            CALL        _ip_p_chksum 
+1544    83 C4 10                  ADD         SP,0x0010 
+1547    85 C0                     TEST        AX,AX 
+1549    74 62                     JE          L$194 
+154B    36 A0 00 00               MOV         AL,byte ptr SS:short unsigned far Trace_Debugging 
+154F    A8 20                     TEST        AL,0x20 
+1551    74 54                     JE          L$193 
+1553                          L$190:
+1553    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
+1559    FF 76 F8                  PUSH        word ptr -0x8[BP] 
+155C    FF 76 F2                  PUSH        word ptr -0xe[BP] 
+155F    FF 76 FE                  PUSH        word ptr -0x2[BP] 
+1562    8E 5E EA                  MOV         DS,word ptr -0x16[BP] 
+1565    8B 5E EC                  MOV         BX,word ptr -0x14[BP] 
+1568    8A 47 0F                  MOV         AL,byte ptr 0xf[BX] 
+156B    30 E4                     XOR         AH,AH 
+156D    50                        PUSH        AX 
+156E    8A 47 0E                  MOV         AL,byte ptr 0xe[BX] 
+1571    50                        PUSH        AX 
+1572    8A 47 0D                  MOV         AL,byte ptr 0xd[BX] 
+1575    50                        PUSH        AX 
+1576    8A 47 0C                  MOV         AL,byte ptr 0xc[BX] 
+1579    50                        PUSH        AX 
+157A    B8 00 00                  MOV         AX,tcp_DATA1 
+157D    50                        PUSH        AX 
+157E    B8 09 06                  MOV         AX,offset L$434 
+1581    50                        PUSH        AX 
+1582    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+1587    83 C4 12                  ADD         SP,0x0012 
+158A                          L$191:
+158A    36 83 06 00 00 01         ADD         word ptr SS:long unsigned far Tcp::ChecksumErrors,0x0001 
+1590    36 83 16 02 00 00         ADC         word ptr SS:long unsigned far Tcp::ChecksumErrors+0x2,0x0000 
+1596                          L$192:
+1596    8B 46 F0                  MOV         AX,word ptr -0x10[BP] 
+1599    8B 56 EE                  MOV         DX,word ptr -0x12[BP] 
+159C    9A 00 00 00 00            CALL        void far Buffer_free( char unsigned const far * ) 
+15A1    89 EC                     MOV         SP,BP 
+15A3    5D                        POP         BP 
+15A4    5F                        POP         DI 
+15A5    5E                        POP         SI 
+15A6    CB                        RETF        
+15A7                          L$193:
+15A7    A8 01                     TEST        AL,0x01 
+15A9    75 A8                     JNE         L$190 
+15AB    EB DD                     JMP         L$191 
+15AD                          L$194:
+15AD    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+15B0    89 46 FC                  MOV         word ptr -0x4[BP],AX 
+15B3    36 83 06 00 00 01         ADD         word ptr SS:long unsigned far Tcp::Packets_Received,0x0001 
+15B9    36 11 06 02 00            ADC         word ptr SS:long unsigned far Tcp::Packets_Received+0x2,AX 
+15BE    8E 46 EA                  MOV         ES,word ptr -0x16[BP] 
+15C1    36 8A 26 00 00            MOV         AH,byte ptr SS:char unsigned far TcpSocketMgr::activeSockets 
+15C6                          L$195:
+15C6    38 E0                     CMP         AL,AH 
+15C8    73 4F                     JAE         L$198 
+15CA    88 C3                     MOV         BL,AL 
+15CC    30 FF                     XOR         BH,BH 
+15CE    89 DE                     MOV         SI,BX 
+15D0    D1 E6                     SHL         SI,0x01 
+15D2    D1 E6                     SHL         SI,0x01 
+15D4    36 C5 9C 00 00            LDS         BX,dword ptr SS:TcpSocket far * far TcpSocketMgr::socketTable[][SI] 
+15D9    80 7F 20 01               CMP         byte ptr 0x20[BX],0x01 
+15DD    75 04                     JNE         L$197 
+15DF                          L$196:
+15DF    FE C0                     INC         AL 
+15E1    EB E3                     JMP         L$195 
+15E3                          L$197:
+15E3    80 7F 20 0B               CMP         byte ptr 0x20[BX],0x0b 
+15E7    74 F6                     JE          L$196 
+15E9    8B 76 EC                  MOV         SI,word ptr -0x14[BP] 
+15EC    83 C6 0C                  ADD         SI,0x000c 
+15EF    89 DF                     MOV         DI,BX 
+15F1    83 C7 02                  ADD         DI,0x0002 
+15F4    26 8B 0C                  MOV         CX,word ptr ES:[SI] 
+15F7    26 8B 54 02               MOV         DX,word ptr ES:0x2[SI] 
+15FB    3B 55 02                  CMP         DX,word ptr 0x2[DI] 
+15FE    75 DF                     JNE         L$196 
+1600    3B 0D                     CMP         CX,word ptr [DI] 
+1602    75 DB                     JNE         L$196 
+1604    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+1607    3B 57 06                  CMP         DX,word ptr 0x6[BX] 
+160A    75 D3                     JNE         L$196 
+160C    8B 56 F2                  MOV         DX,word ptr -0xe[BP] 
+160F    3B 17                     CMP         DX,word ptr [BX] 
+1611    75 CC                     JNE         L$196 
+1613    89 5E FA                  MOV         word ptr -0x6[BP],BX 
+1616    8C 5E FC                  MOV         word ptr -0x4[BP],DS 
+1619                          L$198:
+1619    83 7E FC 00               CMP         word ptr -0x4[BP],0x0000 
+161D    75 36                     JNE         L$200 
+161F    83 7E FA 00               CMP         word ptr -0x6[BP],0x0000 
+1623    75 30                     JNE         L$200 
+1625    FF 76 F8                  PUSH        word ptr -0x8[BP] 
+1628    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
+162B    8B 4E F6                  MOV         CX,word ptr -0xa[BP] 
+162E    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
+1631    8B 56 EA                  MOV         DX,word ptr -0x16[BP] 
+1634    E8 00 00                  CALL        void near TcpSocket::sendResetPacket( IpHeader far *, TcpHeader far *, short unsigned ) 
+1637    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
+163D    75 03                     JNE         L$199 
+163F    E9 54 FF                  JMP         L$192 
+1642                          L$199:
+1642    B8 00 00                  MOV         AX,tcp_DATA1 
+1645    50                        PUSH        AX 
+1646    B8 41 06                  MOV         AX,offset L$435 
+1649    50                        PUSH        AX 
+164A    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+164F    83 C4 04                  ADD         SP,0x0004 
+1652    E9 41 FF                  JMP         L$192 
+1655                          L$200:
+1655    FF 76 FC                  PUSH        word ptr -0x4[BP] 
+1658    FF 76 FA                  PUSH        word ptr -0x6[BP] 
+165B    FF 76 F6                  PUSH        word ptr -0xa[BP] 
+165E    FF 76 F4                  PUSH        word ptr -0xc[BP] 
+1661    8B 5E EC                  MOV         BX,word ptr -0x14[BP] 
+1664    8B 4E EA                  MOV         CX,word ptr -0x16[BP] 
+1667    8B 46 F0                  MOV         AX,word ptr -0x10[BP] 
+166A    8B 56 EE                  MOV         DX,word ptr -0x12[BP] 
+166D    E8 00 00                  CALL        void near Tcp::process2( char unsigned far *, IpHeader far *, TcpHeader far *, TcpSocket far * ) 
+1670    89 EC                     MOV         SP,BP 
+1672    5D                        POP         BP 
+1673    5F                        POP         DI 
+1674    5E                        POP         SI 
+1675    CB                        RETF        
+1676                          L$201:
+1676    87 1A                                           DW	offset L$255
+1678    0E 1B                                           DW	offset L$261
+167A    95 17                                           DW	offset L$208
+167C    56 1B                                           DW	offset L$266
+167E    5D 1B                                           DW	offset L$267
+1680    90 1B                                           DW	offset L$270
+1682    A8 1B                                           DW	offset L$273
+1684    95 17                                           DW	offset L$208
+1686    26 1B                                           DW	offset L$264
+1688    95 17                                           DW	offset L$208
+168A    95 17                                           DW	offset L$208
 
-Routine Size: 452 bytes,    Routine Base: tcp_TEXT + 14A4
+Routine Size: 452 bytes,    Routine Base: tcp_TEXT + 14C8
 
-1668                          void near Tcp::process2( char unsigned far *, IpHeader far *, TcpHeader far *, TcpSocket far * ):
-1668    56                        PUSH        SI 
-1669    57                        PUSH        DI 
-166A    55                        PUSH        BP 
-166B    89 E5                     MOV         BP,SP 
-166D    83 EC 1E                  SUB         SP,0x001e 
-1670    50                        PUSH        AX 
-1671    52                        PUSH        DX 
-1672    53                        PUSH        BX 
-1673    51                        PUSH        CX 
-1674    8B 7E 08                  MOV         DI,word ptr 0x8[BP] 
-1677    8B 76 0C                  MOV         SI,word ptr 0xc[BP] 
-167A    36 A1 00 00               MOV         AX,word ptr SS:long unsigned volatile far Timer_CurrentTicks 
-167E    36 8B 16 02 00            MOV         DX,word ptr SS:long unsigned volatile far Timer_CurrentTicks+0x2 
-1683    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-1686    89 44 14                  MOV         word ptr 0x14[SI],AX 
-1689    89 54 16                  MOV         word ptr 0x16[SI],DX 
-168C    C6 46 F2 01               MOV         byte ptr -0xe[BP],0x01 
-1690    C6 46 F6 00               MOV         byte ptr -0xa[BP],0x00 
-1694    8E 5E 0A                  MOV         DS,word ptr 0xa[BP] 
-1697    8A 45 0C                  MOV         AL,byte ptr 0xc[DI] 
-169A    30 E4                     XOR         AH,AH 
-169C    89 C2                     MOV         DX,AX 
-169E    D1 FA                     SAR         DX,0x01 
-16A0    D1 FA                     SAR         DX,0x01 
-16A2    30 F6                     XOR         DH,DH 
-16A4    8E D9                     MOV         DS,CX 
-16A6    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
-16A9    86 E0                     XCHG        AL,AH 
-16AB    89 C1                     MOV         CX,AX 
-16AD    8E 5E DA                  MOV         DS,word ptr -0x26[BP] 
-16B0    8A 07                     MOV         AL,byte ptr [BX] 
-16B2    24 0F                     AND         AL,0x0f 
-16B4    30 E4                     XOR         AH,AH 
-16B6    D1 E0                     SHL         AX,0x01 
-16B8    D1 E0                     SHL         AX,0x01 
-16BA    29 C1                     SUB         CX,AX 
-16BC    29 D1                     SUB         CX,DX 
-16BE    89 4E EE                  MOV         word ptr -0x12[BP],CX 
-16C1    8E 5E 0A                  MOV         DS,word ptr 0xa[BP] 
-16C4    8A 45 0D                  MOV         AL,byte ptr 0xd[DI] 
-16C7    24 10                     AND         AL,0x10 
-16C9    88 46 F8                  MOV         byte ptr -0x8[BP],AL 
-16CC    8A 45 0D                  MOV         AL,byte ptr 0xd[DI] 
-16CF    24 04                     AND         AL,0x04 
-16D1    88 46 FC                  MOV         byte ptr -0x4[BP],AL 
-16D4    8A 45 0D                  MOV         AL,byte ptr 0xd[DI] 
-16D7    24 02                     AND         AL,0x02 
-16D9    88 46 F0                  MOV         byte ptr -0x10[BP],AL 
-16DC    8A 45 0D                  MOV         AL,byte ptr 0xd[DI] 
-16DF    24 01                     AND         AL,0x01 
-16E1    88 46 FA                  MOV         byte ptr -0x6[BP],AL 
-16E4    8B 45 04                  MOV         AX,word ptr 0x4[DI] 
-16E7    8B 5D 06                  MOV         BX,word ptr 0x6[DI] 
-16EA    86 E0                     XCHG        AL,AH 
-16EC    86 FB                     XCHG        BL,BH 
-16EE    93                        XCHG        AX,BX 
-16EF    89 46 EA                  MOV         word ptr -0x16[BP],AX 
-16F2    89 5E EC                  MOV         word ptr -0x14[BP],BX 
-16F5    8E 5E 0A                  MOV         DS,word ptr 0xa[BP] 
-16F8    8B 45 08                  MOV         AX,word ptr 0x8[DI] 
-16FB    8B 5D 0A                  MOV         BX,word ptr 0xa[DI] 
-16FE    86 E0                     XCHG        AL,AH 
-1700    86 FB                     XCHG        BL,BH 
-1702    93                        XCHG        AX,BX 
-1703    89 C1                     MOV         CX,AX 
-1705    89 DA                     MOV         DX,BX 
-1707    C6 46 FE 00               MOV         byte ptr -0x2[BP],0x00 
-170B    80 7E F8 00               CMP         byte ptr -0x8[BP],0x00 
-170F    74 15                     JE          L$204 
-1711    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-1714    3B 5C 0A                  CMP         BX,word ptr 0xa[SI] 
-1717    74 03                     JE          L$202 
-1719                          L$201:
-1719    E9 80 00                  JMP         L$210 
-171C                          L$202:
-171C    3B 44 08                  CMP         AX,word ptr 0x8[SI] 
-171F    75 F8                     JNE         L$201 
-1721    B0 01                     MOV         AL,0x01 
-1723                          L$203:
-1723    88 46 FE                  MOV         byte ptr -0x2[BP],AL 
-1726                          L$204:
-1726    8E 5E 0A                  MOV         DS,word ptr 0xa[BP] 
-1729    8B 45 0E                  MOV         AX,word ptr 0xe[DI] 
-172C    86 E0                     XCHG        AL,AH 
-172E    89 46 E8                  MOV         word ptr -0x18[BP],AX 
-1731    89 46 E6                  MOV         word ptr -0x1a[BP],AX 
-1734    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-1737    80 7C 20 03               CMP         byte ptr 0x20[SI],0x03 
-173B    75 63                     JNE         L$211 
-173D    80 7E FC 00               CMP         byte ptr -0x4[BP],0x00 
-1741    74 60                     JE          L$212 
-1743    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
-1749    74 10                     JE          L$205 
-174B    B8 00 00                  MOV         AX,tcp_DATA1 
-174E    50                        PUSH        AX 
-174F    B8 68 06                  MOV         AX,offset L$435 
-1752    50                        PUSH        AX 
-1753    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-1758    83 C4 04                  ADD         SP,0x0004 
-175B                          L$205:
-175B    80 7E FE 00               CMP         byte ptr -0x2[BP],0x00 
-175F    74 10                     JE          L$207 
-1761                          L$206:
-1761    89 F0                     MOV         AX,SI 
-1763    8B 56 0E                  MOV         DX,word ptr 0xe[BP] 
-1766    0E                        PUSH        CS 
-1767    E8 00 00                  CALL        void far TcpSocket::destroy() 
-176A    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-176D    C6 44 23 01               MOV         byte ptr 0x23[SI],0x01 
-1771                          L$207:
-1771    80 7E F6 00               CMP         byte ptr -0xa[BP],0x00 
-1775    74 17                     JE          L$209 
-1777                          L$208:
-1777    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-177A    C7 44 70 00 00            MOV         word ptr 0x70[SI],0x0000 
-177F    89 F3                     MOV         BX,SI 
-1781    83 C3 6C                  ADD         BX,0x006c 
-1784    8C D9                     MOV         CX,DS 
-1786    89 F0                     MOV         AX,SI 
-1788    8C DA                     MOV         DX,DS 
+168C                          void near Tcp::process2( char unsigned far *, IpHeader far *, TcpHeader far *, TcpSocket far * ):
+168C    56                        PUSH        SI 
+168D    57                        PUSH        DI 
+168E    55                        PUSH        BP 
+168F    89 E5                     MOV         BP,SP 
+1691    83 EC 1E                  SUB         SP,0x001e 
+1694    50                        PUSH        AX 
+1695    52                        PUSH        DX 
+1696    53                        PUSH        BX 
+1697    51                        PUSH        CX 
+1698    8B 7E 08                  MOV         DI,word ptr 0x8[BP] 
+169B    8B 76 0C                  MOV         SI,word ptr 0xc[BP] 
+169E    36 A1 00 00               MOV         AX,word ptr SS:long unsigned volatile far Timer_CurrentTicks 
+16A2    36 8B 16 02 00            MOV         DX,word ptr SS:long unsigned volatile far Timer_CurrentTicks+0x2 
+16A7    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+16AA    89 44 14                  MOV         word ptr 0x14[SI],AX 
+16AD    89 54 16                  MOV         word ptr 0x16[SI],DX 
+16B0    C6 46 F2 01               MOV         byte ptr -0xe[BP],0x01 
+16B4    C6 46 F6 00               MOV         byte ptr -0xa[BP],0x00 
+16B8    8E 5E 0A                  MOV         DS,word ptr 0xa[BP] 
+16BB    8A 45 0C                  MOV         AL,byte ptr 0xc[DI] 
+16BE    30 E4                     XOR         AH,AH 
+16C0    89 C2                     MOV         DX,AX 
+16C2    D1 FA                     SAR         DX,0x01 
+16C4    D1 FA                     SAR         DX,0x01 
+16C6    30 F6                     XOR         DH,DH 
+16C8    8E D9                     MOV         DS,CX 
+16CA    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
+16CD    86 E0                     XCHG        AL,AH 
+16CF    89 C1                     MOV         CX,AX 
+16D1    8E 5E DA                  MOV         DS,word ptr -0x26[BP] 
+16D4    8A 07                     MOV         AL,byte ptr [BX] 
+16D6    24 0F                     AND         AL,0x0f 
+16D8    30 E4                     XOR         AH,AH 
+16DA    D1 E0                     SHL         AX,0x01 
+16DC    D1 E0                     SHL         AX,0x01 
+16DE    29 C1                     SUB         CX,AX 
+16E0    29 D1                     SUB         CX,DX 
+16E2    89 4E EE                  MOV         word ptr -0x12[BP],CX 
+16E5    8E 5E 0A                  MOV         DS,word ptr 0xa[BP] 
+16E8    8A 45 0D                  MOV         AL,byte ptr 0xd[DI] 
+16EB    24 10                     AND         AL,0x10 
+16ED    88 46 F8                  MOV         byte ptr -0x8[BP],AL 
+16F0    8A 45 0D                  MOV         AL,byte ptr 0xd[DI] 
+16F3    24 04                     AND         AL,0x04 
+16F5    88 46 FC                  MOV         byte ptr -0x4[BP],AL 
+16F8    8A 45 0D                  MOV         AL,byte ptr 0xd[DI] 
+16FB    24 02                     AND         AL,0x02 
+16FD    88 46 F0                  MOV         byte ptr -0x10[BP],AL 
+1700    8A 45 0D                  MOV         AL,byte ptr 0xd[DI] 
+1703    24 01                     AND         AL,0x01 
+1705    88 46 FA                  MOV         byte ptr -0x6[BP],AL 
+1708    8B 45 04                  MOV         AX,word ptr 0x4[DI] 
+170B    8B 5D 06                  MOV         BX,word ptr 0x6[DI] 
+170E    86 E0                     XCHG        AL,AH 
+1710    86 FB                     XCHG        BL,BH 
+1712    93                        XCHG        AX,BX 
+1713    89 46 EA                  MOV         word ptr -0x16[BP],AX 
+1716    89 5E EC                  MOV         word ptr -0x14[BP],BX 
+1719    8E 5E 0A                  MOV         DS,word ptr 0xa[BP] 
+171C    8B 45 08                  MOV         AX,word ptr 0x8[DI] 
+171F    8B 5D 0A                  MOV         BX,word ptr 0xa[DI] 
+1722    86 E0                     XCHG        AL,AH 
+1724    86 FB                     XCHG        BL,BH 
+1726    93                        XCHG        AX,BX 
+1727    89 C1                     MOV         CX,AX 
+1729    89 DA                     MOV         DX,BX 
+172B    C6 46 FE 00               MOV         byte ptr -0x2[BP],0x00 
+172F    80 7E F8 00               CMP         byte ptr -0x8[BP],0x00 
+1733    74 15                     JE          L$205 
+1735    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+1738    3B 5C 0A                  CMP         BX,word ptr 0xa[SI] 
+173B    74 03                     JE          L$203 
+173D                          L$202:
+173D    E9 80 00                  JMP         L$211 
+1740                          L$203:
+1740    3B 44 08                  CMP         AX,word ptr 0x8[SI] 
+1743    75 F8                     JNE         L$202 
+1745    B0 01                     MOV         AL,0x01 
+1747                          L$204:
+1747    88 46 FE                  MOV         byte ptr -0x2[BP],AL 
+174A                          L$205:
+174A    8E 5E 0A                  MOV         DS,word ptr 0xa[BP] 
+174D    8B 45 0E                  MOV         AX,word ptr 0xe[DI] 
+1750    86 E0                     XCHG        AL,AH 
+1752    89 46 E8                  MOV         word ptr -0x18[BP],AX 
+1755    89 46 E6                  MOV         word ptr -0x1a[BP],AX 
+1758    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+175B    80 7C 20 03               CMP         byte ptr 0x20[SI],0x03 
+175F    75 63                     JNE         L$212 
+1761    80 7E FC 00               CMP         byte ptr -0x4[BP],0x00 
+1765    74 60                     JE          L$213 
+1767    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
+176D    74 10                     JE          L$206 
+176F    B8 00 00                  MOV         AX,tcp_DATA1 
+1772    50                        PUSH        AX 
+1773    B8 68 06                  MOV         AX,offset L$436 
+1776    50                        PUSH        AX 
+1777    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+177C    83 C4 04                  ADD         SP,0x0004 
+177F                          L$206:
+177F    80 7E FE 00               CMP         byte ptr -0x2[BP],0x00 
+1783    74 10                     JE          L$208 
+1785                          L$207:
+1785    89 F0                     MOV         AX,SI 
+1787    8B 56 0E                  MOV         DX,word ptr 0xe[BP] 
 178A    0E                        PUSH        CS 
-178B    E8 00 00                  CALL        short far TcpSocket::enqueue( TcpBuffer far * ) 
-178E                          L$209:
-178E    80 7E F2 00               CMP         byte ptr -0xe[BP],0x00 
-1792    75 4C                     JNE         L$214 
-1794    89 EC                     MOV         SP,BP 
-1796    5D                        POP         BP 
-1797    5F                        POP         DI 
-1798    5E                        POP         SI 
-1799    C2 08 00                  RET         0x0008 
-179C                          L$210:
-179C    30 C0                     XOR         AL,AL 
-179E    EB 83                     JMP         L$203 
-17A0                          L$211:
-17A0    E9 E5 00                  JMP         L$218 
-17A3                          L$212:
-17A3    80 7E F0 00               CMP         byte ptr -0x10[BP],0x00 
-17A7    74 24                     JE          L$213 
-17A9    80 7E F8 00               CMP         byte ptr -0x8[BP],0x00 
-17AD    74 70                     JE          L$216 
-17AF    80 7E FE 00               CMP         byte ptr -0x2[BP],0x00 
-17B3    75 2E                     JNE         L$215 
-17B5    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
-17BB    74 10                     JE          L$213 
-17BD    B8 00 00                  MOV         AX,tcp_DATA1 
-17C0    50                        PUSH        AX 
-17C1    B8 8C 06                  MOV         AX,offset L$436 
-17C4    50                        PUSH        AX 
-17C5    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-17CA    83 C4 04                  ADD         SP,0x0004 
-17CD                          L$213:
-17CD    FF 76 EE                  PUSH        word ptr -0x12[BP] 
-17D0    89 FB                     MOV         BX,DI 
-17D2    8B 4E 0A                  MOV         CX,word ptr 0xa[BP] 
-17D5    8B 46 DC                  MOV         AX,word ptr -0x24[BP] 
-17D8    8B 56 DA                  MOV         DX,word ptr -0x26[BP] 
-17DB    E8 00 00                  CALL        void near TcpSocket::sendResetPacket( IpHeader far *, TcpHeader far *, short unsigned ) 
-17DE    EB 91                     JMP         L$207 
-17E0                          L$214:
-17E0    E9 ED 02                  JMP         L$258 
-17E3                          L$215:
-17E3    89 CB                     MOV         BX,CX 
-17E5    89 D1                     MOV         CX,DX 
-17E7    89 F0                     MOV         AX,SI 
-17E9    8C DA                     MOV         DX,DS 
-17EB    E8 00 00                  CALL        void near TcpSocket::removeSentPackets( long unsigned ) 
-17EE    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-17F1    C6 44 20 05               MOV         byte ptr 0x20[SI],0x05 
-17F5    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-17F8    05 01 00                  ADD         AX,0x0001 
-17FB    89 44 0C                  MOV         word ptr 0xc[SI],AX 
-17FE    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
-1801    15 00 00                  ADC         AX,0x0000 
-1804    89 44 0E                  MOV         word ptr 0xe[SI],AX 
-1807    89 FB                     MOV         BX,DI 
-1809    8B 4E 0A                  MOV         CX,word ptr 0xa[BP] 
-180C    89 F0                     MOV         AX,SI 
-180E    8C DA                     MOV         DX,DS 
-1810    E8 00 00                  CALL        void near TcpSocket::setMaxEnqueueSize( TcpHeader far * ) 
-1813    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
-1816    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-1819    89 44 28                  MOV         word ptr 0x28[SI],AX 
-181C    E9 58 FF                  JMP         L$208 
-181F                          L$216:
-181F    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
-1825    74 10                     JE          L$217 
-1827    B8 00 00                  MOV         AX,tcp_DATA1 
-182A    50                        PUSH        AX 
-182B    B8 BD 06                  MOV         AX,offset L$437 
-182E    50                        PUSH        AX 
-182F    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-1834    83 C4 04                  ADD         SP,0x0004 
-1837                          L$217:
-1837    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-183A    C6 44 20 04               MOV         byte ptr 0x20[SI],0x04 
-183E    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-1841    05 01 00                  ADD         AX,0x0001 
-1844    89 44 0C                  MOV         word ptr 0xc[SI],AX 
-1847    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
-184A    15 00 00                  ADC         AX,0x0000 
-184D    89 44 0E                  MOV         word ptr 0xe[SI],AX 
-1850    89 FB                     MOV         BX,DI 
-1852    8B 4E 0A                  MOV         CX,word ptr 0xa[BP] 
-1855    89 F0                     MOV         AX,SI 
-1857    8C DA                     MOV         DX,DS 
-1859    E8 00 00                  CALL        void near TcpSocket::setMaxEnqueueSize( TcpHeader far * ) 
-185C    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-185F    83 44 08 FF               ADD         word ptr 0x8[SI],0xffff 
-1863    83 54 0A FF               ADC         word ptr 0xa[SI],0xffff 
-1867    89 F0                     MOV         AX,SI 
-1869    8C DA                     MOV         DX,DS 
-186B    E8 00 00                  CALL        void near TcpSocket::clearQueues() 
-186E    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-1871    C7 44 70 00 00            MOV         word ptr 0x70[SI],0x0000 
-1876    89 F3                     MOV         BX,SI 
-1878    83 C3 6C                  ADD         BX,0x006c 
-187B    8C D9                     MOV         CX,DS 
-187D    89 F0                     MOV         AX,SI 
-187F    8C DA                     MOV         DX,DS 
-1881    0E                        PUSH        CS 
-1882    E8 00 00                  CALL        short far TcpSocket::enqueue( TcpBuffer far * ) 
-1885    E9 E9 FE                  JMP         L$207 
-1888                          L$218:
-1888    30 DB                     XOR         BL,BL 
-188A    80 7E F8 00               CMP         byte ptr -0x8[BP],0x00 
-188E    74 5A                     JE          L$225 
-1890    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
-1896    74 16                     JE          L$219 
-1898    FF 74 12                  PUSH        word ptr 0x12[SI] 
-189B    FF 74 10                  PUSH        word ptr 0x10[SI] 
-189E    B8 00 00                  MOV         AX,tcp_DATA1 
-18A1    50                        PUSH        AX 
-18A2    B8 F2 06                  MOV         AX,offset L$438 
-18A5    50                        PUSH        AX 
-18A6    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-18AB    83 C4 08                  ADD         SP,0x0008 
-18AE                          L$219:
-18AE    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-18B1    8B 44 10                  MOV         AX,word ptr 0x10[SI] 
-18B4    89 46 E4                  MOV         word ptr -0x1c[BP],AX 
-18B7    8B 44 12                  MOV         AX,word ptr 0x12[SI] 
-18BA    3B 44 0A                  CMP         AX,word ptr 0xa[SI] 
-18BD    72 0D                     JB          L$222 
-18BF    74 03                     JE          L$221 
-18C1                          L$220:
-18C1    E9 C8 00                  JMP         L$235 
-18C4                          L$221:
-18C4    8B 46 E4                  MOV         AX,word ptr -0x1c[BP] 
-18C7    3B 44 08                  CMP         AX,word ptr 0x8[SI] 
-18CA    73 F5                     JAE         L$220 
-18CC                          L$222:
-18CC    8B 44 12                  MOV         AX,word ptr 0x12[SI] 
-18CF    39 C2                     CMP         DX,AX 
-18D1    77 07                     JA          L$223 
-18D3    75 15                     JNE         L$225 
-18D5    3B 4C 10                  CMP         CX,word ptr 0x10[SI] 
-18D8    72 10                     JB          L$225 
-18DA                          L$223:
-18DA    8B 44 0A                  MOV         AX,word ptr 0xa[SI] 
-18DD    39 C2                     CMP         DX,AX 
-18DF    72 07                     JB          L$224 
-18E1    75 07                     JNE         L$225 
-18E3    3B 4C 08                  CMP         CX,word ptr 0x8[SI] 
-18E6    77 02                     JA          L$225 
-18E8                          L$224:
-18E8    B3 01                     MOV         BL,0x01 
-18EA                          L$225:
-18EA    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
-18ED    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-18F0    3B 44 0E                  CMP         AX,word ptr 0xe[SI] 
-18F3    74 03                     JE          L$227 
-18F5                          L$226:
-18F5    E9 B9 00                  JMP         L$240 
-18F8                          L$227:
-18F8    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-18FB    3B 44 0C                  CMP         AX,word ptr 0xc[SI] 
-18FE    75 F5                     JNE         L$226 
-1900    B0 01                     MOV         AL,0x01 
-1902                          L$228:
-1902    88 46 F4                  MOV         byte ptr -0xc[BP],AL 
-1905    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-1908    80 7C 20 04               CMP         byte ptr 0x20[SI],0x04 
-190C    75 14                     JNE         L$230 
+178B    E8 00 00                  CALL        void far TcpSocket::destroy() 
+178E    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+1791    C6 44 23 01               MOV         byte ptr 0x23[SI],0x01 
+1795                          L$208:
+1795    80 7E F6 00               CMP         byte ptr -0xa[BP],0x00 
+1799    74 17                     JE          L$210 
+179B                          L$209:
+179B    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+179E    C7 44 70 00 00            MOV         word ptr 0x70[SI],0x0000 
+17A3    89 F3                     MOV         BX,SI 
+17A5    83 C3 6C                  ADD         BX,0x006c 
+17A8    8C D9                     MOV         CX,DS 
+17AA    89 F0                     MOV         AX,SI 
+17AC    8C DA                     MOV         DX,DS 
+17AE    0E                        PUSH        CS 
+17AF    E8 00 00                  CALL        short far TcpSocket::enqueue( TcpBuffer far * ) 
+17B2                          L$210:
+17B2    80 7E F2 00               CMP         byte ptr -0xe[BP],0x00 
+17B6    75 4C                     JNE         L$215 
+17B8    89 EC                     MOV         SP,BP 
+17BA    5D                        POP         BP 
+17BB    5F                        POP         DI 
+17BC    5E                        POP         SI 
+17BD    C2 08 00                  RET         0x0008 
+17C0                          L$211:
+17C0    30 C0                     XOR         AL,AL 
+17C2    EB 83                     JMP         L$204 
+17C4                          L$212:
+17C4    E9 E5 00                  JMP         L$219 
+17C7                          L$213:
+17C7    80 7E F0 00               CMP         byte ptr -0x10[BP],0x00 
+17CB    74 24                     JE          L$214 
+17CD    80 7E F8 00               CMP         byte ptr -0x8[BP],0x00 
+17D1    74 70                     JE          L$217 
+17D3    80 7E FE 00               CMP         byte ptr -0x2[BP],0x00 
+17D7    75 2E                     JNE         L$216 
+17D9    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
+17DF    74 10                     JE          L$214 
+17E1    B8 00 00                  MOV         AX,tcp_DATA1 
+17E4    50                        PUSH        AX 
+17E5    B8 8C 06                  MOV         AX,offset L$437 
+17E8    50                        PUSH        AX 
+17E9    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+17EE    83 C4 04                  ADD         SP,0x0004 
+17F1                          L$214:
+17F1    FF 76 EE                  PUSH        word ptr -0x12[BP] 
+17F4    89 FB                     MOV         BX,DI 
+17F6    8B 4E 0A                  MOV         CX,word ptr 0xa[BP] 
+17F9    8B 46 DC                  MOV         AX,word ptr -0x24[BP] 
+17FC    8B 56 DA                  MOV         DX,word ptr -0x26[BP] 
+17FF    E8 00 00                  CALL        void near TcpSocket::sendResetPacket( IpHeader far *, TcpHeader far *, short unsigned ) 
+1802    EB 91                     JMP         L$208 
+1804                          L$215:
+1804    E9 ED 02                  JMP         L$259 
+1807                          L$216:
+1807    89 CB                     MOV         BX,CX 
+1809    89 D1                     MOV         CX,DX 
+180B    89 F0                     MOV         AX,SI 
+180D    8C DA                     MOV         DX,DS 
+180F    E8 00 00                  CALL        void near TcpSocket::removeSentPackets( long unsigned ) 
+1812    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+1815    C6 44 20 05               MOV         byte ptr 0x20[SI],0x05 
+1819    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
+181C    05 01 00                  ADD         AX,0x0001 
+181F    89 44 0C                  MOV         word ptr 0xc[SI],AX 
+1822    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
+1825    15 00 00                  ADC         AX,0x0000 
+1828    89 44 0E                  MOV         word ptr 0xe[SI],AX 
+182B    89 FB                     MOV         BX,DI 
+182D    8B 4E 0A                  MOV         CX,word ptr 0xa[BP] 
+1830    89 F0                     MOV         AX,SI 
+1832    8C DA                     MOV         DX,DS 
+1834    E8 00 00                  CALL        void near TcpSocket::setMaxEnqueueSize( TcpHeader far * ) 
+1837    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
+183A    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+183D    89 44 28                  MOV         word ptr 0x28[SI],AX 
+1840    E9 58 FF                  JMP         L$209 
+1843                          L$217:
+1843    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
+1849    74 10                     JE          L$218 
+184B    B8 00 00                  MOV         AX,tcp_DATA1 
+184E    50                        PUSH        AX 
+184F    B8 BD 06                  MOV         AX,offset L$438 
+1852    50                        PUSH        AX 
+1853    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+1858    83 C4 04                  ADD         SP,0x0004 
+185B                          L$218:
+185B    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+185E    C6 44 20 04               MOV         byte ptr 0x20[SI],0x04 
+1862    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
+1865    05 01 00                  ADD         AX,0x0001 
+1868    89 44 0C                  MOV         word ptr 0xc[SI],AX 
+186B    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
+186E    15 00 00                  ADC         AX,0x0000 
+1871    89 44 0E                  MOV         word ptr 0xe[SI],AX 
+1874    89 FB                     MOV         BX,DI 
+1876    8B 4E 0A                  MOV         CX,word ptr 0xa[BP] 
+1879    89 F0                     MOV         AX,SI 
+187B    8C DA                     MOV         DX,DS 
+187D    E8 00 00                  CALL        void near TcpSocket::setMaxEnqueueSize( TcpHeader far * ) 
+1880    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+1883    83 44 08 FF               ADD         word ptr 0x8[SI],0xffff 
+1887    83 54 0A FF               ADC         word ptr 0xa[SI],0xffff 
+188B    89 F0                     MOV         AX,SI 
+188D    8C DA                     MOV         DX,DS 
+188F    E8 00 00                  CALL        void near TcpSocket::clearQueues() 
+1892    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+1895    C7 44 70 00 00            MOV         word ptr 0x70[SI],0x0000 
+189A    89 F3                     MOV         BX,SI 
+189C    83 C3 6C                  ADD         BX,0x006c 
+189F    8C D9                     MOV         CX,DS 
+18A1    89 F0                     MOV         AX,SI 
+18A3    8C DA                     MOV         DX,DS 
+18A5    0E                        PUSH        CS 
+18A6    E8 00 00                  CALL        short far TcpSocket::enqueue( TcpBuffer far * ) 
+18A9    E9 E9 FE                  JMP         L$208 
+18AC                          L$219:
+18AC    30 DB                     XOR         BL,BL 
+18AE    80 7E F8 00               CMP         byte ptr -0x8[BP],0x00 
+18B2    74 5A                     JE          L$226 
+18B4    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
+18BA    74 16                     JE          L$220 
+18BC    FF 74 12                  PUSH        word ptr 0x12[SI] 
+18BF    FF 74 10                  PUSH        word ptr 0x10[SI] 
+18C2    B8 00 00                  MOV         AX,tcp_DATA1 
+18C5    50                        PUSH        AX 
+18C6    B8 F2 06                  MOV         AX,offset L$439 
+18C9    50                        PUSH        AX 
+18CA    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+18CF    83 C4 08                  ADD         SP,0x0008 
+18D2                          L$220:
+18D2    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+18D5    8B 44 10                  MOV         AX,word ptr 0x10[SI] 
+18D8    89 46 E4                  MOV         word ptr -0x1c[BP],AX 
+18DB    8B 44 12                  MOV         AX,word ptr 0x12[SI] 
+18DE    3B 44 0A                  CMP         AX,word ptr 0xa[SI] 
+18E1    72 0D                     JB          L$223 
+18E3    74 03                     JE          L$222 
+18E5                          L$221:
+18E5    E9 C8 00                  JMP         L$236 
+18E8                          L$222:
+18E8    8B 46 E4                  MOV         AX,word ptr -0x1c[BP] 
+18EB    3B 44 08                  CMP         AX,word ptr 0x8[SI] 
+18EE    73 F5                     JAE         L$221 
+18F0                          L$223:
+18F0    8B 44 12                  MOV         AX,word ptr 0x12[SI] 
+18F3    39 C2                     CMP         DX,AX 
+18F5    77 07                     JA          L$224 
+18F7    75 15                     JNE         L$226 
+18F9    3B 4C 10                  CMP         CX,word ptr 0x10[SI] 
+18FC    72 10                     JB          L$226 
+18FE                          L$224:
+18FE    8B 44 0A                  MOV         AX,word ptr 0xa[SI] 
+1901    39 C2                     CMP         DX,AX 
+1903    72 07                     JB          L$225 
+1905    75 07                     JNE         L$226 
+1907    3B 4C 08                  CMP         CX,word ptr 0x8[SI] 
+190A    77 02                     JA          L$226 
+190C                          L$225:
+190C    B3 01                     MOV         BL,0x01 
+190E                          L$226:
 190E    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
-1911    3B 44 0E                  CMP         AX,word ptr 0xe[SI] 
-1914    75 72                     JNE         L$233 
-1916    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-1919    3B 44 0C                  CMP         AX,word ptr 0xc[SI] 
-191C    75 6A                     JNE         L$233 
-191E                          L$229:
-191E    C6 46 F4 01               MOV         byte ptr -0xc[BP],0x01 
-1922                          L$230:
-1922    80 7E FC 00               CMP         byte ptr -0x4[BP],0x00 
-1926    74 62                     JE          L$234 
-1928    80 7E F4 00               CMP         byte ptr -0xc[BP],0x00 
-192C    75 03                     JNE         L$231 
-192E    E9 40 FE                  JMP         L$207 
-1931                          L$231:
-1931    36 A0 00 00               MOV         AL,byte ptr SS:short unsigned far Trace_Debugging 
-1935    A8 20                     TEST        AL,0x20 
-1937    75 07                     JNE         L$232 
-1939    A8 01                     TEST        AL,0x01 
-193B    75 03                     JNE         L$232 
-193D    E9 21 FE                  JMP         L$206 
-1940                          L$232:
-1940    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
-1946    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-1949    8A 5C 20                  MOV         BL,byte ptr 0x20[SI] 
-194C    30 FF                     XOR         BH,BH 
-194E    D1 E3                     SHL         BX,0x01 
-1950    D1 E3                     SHL         BX,0x01 
-1952    36 FF B7 02 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[]+0x2[BX] 
-1957    36 FF B7 00 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[][BX] 
-195C    FF 34                     PUSH        word ptr [SI] 
-195E    FF 74 06                  PUSH        word ptr 0x6[SI] 
-1961    8A 44 05                  MOV         AL,byte ptr 0x5[SI] 
-1964    30 E4                     XOR         AH,AH 
-1966    50                        PUSH        AX 
-1967    8A 44 04                  MOV         AL,byte ptr 0x4[SI] 
-196A    50                        PUSH        AX 
-196B    8A 44 03                  MOV         AL,byte ptr 0x3[SI] 
-196E    50                        PUSH        AX 
-196F    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
-1972    50                        PUSH        AX 
-1973    1E                        PUSH        DS 
-1974    56                        PUSH        SI 
-1975    B8 00 00                  MOV         AX,tcp_DATA1 
-1978    50                        PUSH        AX 
-1979    B8 11 07                  MOV         AX,offset L$439 
-197C    50                        PUSH        AX 
-197D    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-1982    83 C4 18                  ADD         SP,0x0018 
-1985    E9 D9 FD                  JMP         L$206 
-1988                          L$233:
-1988    EB 2C                     JMP         L$241 
-198A                          L$234:
-198A    EB 55                     JMP         L$244 
-198C                          L$235:
-198C    8B 44 12                  MOV         AX,word ptr 0x12[SI] 
-198F    39 C2                     CMP         DX,AX 
-1991    76 03                     JBE         L$237 
-1993                          L$236:
-1993    E9 52 FF                  JMP         L$224 
-1996                          L$237:
-1996    75 05                     JNE         L$238 
-1998    3B 4C 10                  CMP         CX,word ptr 0x10[SI] 
-199B    73 F6                     JAE         L$236 
-199D                          L$238:
-199D    8B 44 0A                  MOV         AX,word ptr 0xa[SI] 
-19A0    39 C2                     CMP         DX,AX 
-19A2    72 EF                     JB          L$236 
-19A4    74 03                     JE          L$239 
-19A6    E9 41 FF                  JMP         L$225 
-19A9                          L$239:
-19A9    3B 4C 08                  CMP         CX,word ptr 0x8[SI] 
-19AC    76 E5                     JBE         L$236 
-19AE    E9 39 FF                  JMP         L$225 
-19B1                          L$240:
-19B1    30 C0                     XOR         AL,AL 
-19B3    E9 4C FF                  JMP         L$228 
-19B6                          L$241:
-19B6    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
-19B9    05 FF FF                  ADD         AX,0xffff 
-19BC    89 46 E2                  MOV         word ptr -0x1e[BP],AX 
-19BF    8B 44 0E                  MOV         AX,word ptr 0xe[SI] 
-19C2    15 FF FF                  ADC         AX,0xffff 
-19C5    89 46 E4                  MOV         word ptr -0x1c[BP],AX 
-19C8    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
-19CB    3B 46 E4                  CMP         AX,word ptr -0x1c[BP] 
-19CE    74 03                     JE          L$242 
-19D0    E9 4F FF                  JMP         L$230 
-19D3                          L$242:
-19D3    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-19D6    3B 46 E2                  CMP         AX,word ptr -0x1e[BP] 
-19D9    75 03                     JNE         L$243 
-19DB    E9 40 FF                  JMP         L$229 
-19DE                          L$243:
-19DE    E9 41 FF                  JMP         L$230 
-19E1                          L$244:
-19E1    84 DB                     TEST        BL,BL 
-19E3    75 03                     JNE         L$246 
-19E5                          L$245:
-19E5    E9 A9 01                  JMP         L$273 
-19E8                          L$246:
-19E8    80 7E F4 00               CMP         byte ptr -0xc[BP],0x00 
-19EC    74 F7                     JE          L$245 
-19EE    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-19F1    80 BC D2 00 FF            CMP         byte ptr 0xd2[SI],0xff 
-19F6    73 04                     JAE         L$247 
-19F8    FE 84 D2 00               INC         byte ptr 0xd2[SI] 
-19FC                          L$247:
-19FC    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-19FF    C6 84 D3 00 00            MOV         byte ptr 0xd3[SI],0x00 
-1A04    80 BC D2 00 32            CMP         byte ptr 0xd2[SI],0x32 
-1A09    76 05                     JBE         L$248 
-1A0B    C6 84 D4 00 00            MOV         byte ptr 0xd4[SI],0x00 
-1A10                          L$248:
-1A10    36 A1 00 00               MOV         AX,word ptr SS:long unsigned volatile far Timer_CurrentTicks 
-1A14    36 8B 1E 02 00            MOV         BX,word ptr SS:long unsigned volatile far Timer_CurrentTicks+0x2 
-1A19    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-1A1C    89 44 18                  MOV         word ptr 0x18[SI],AX 
-1A1F    89 5C 1A                  MOV         word ptr 0x1a[SI],BX 
-1A22    83 7C 44 00               CMP         word ptr 0x44[SI],0x0000 
-1A26    74 0B                     JE          L$249 
-1A28    89 CB                     MOV         BX,CX 
-1A2A    89 D1                     MOV         CX,DX 
-1A2C    89 F0                     MOV         AX,SI 
-1A2E    8C DA                     MOV         DX,DS 
-1A30    E8 00 00                  CALL        void near TcpSocket::removeSentPackets( long unsigned ) 
-1A33                          L$249:
-1A33    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-1A36    83 7C 44 00               CMP         word ptr 0x44[SI],0x0000 
-1A3A    75 06                     JNE         L$250 
-1A3C    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
-1A3F    89 44 28                  MOV         word ptr 0x28[SI],AX 
-1A42                          L$250:
-1A42    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
-1A45    85 C0                     TEST        AX,AX 
-1A47    75 4E                     JNE         L$256 
-1A49                          L$251:
-1A49    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-1A4C    8A 44 20                  MOV         AL,byte ptr 0x20[SI] 
-1A4F    2C 04                     SUB         AL,0x04 
-1A51    3C 0A                     CMP         AL,0x0a 
-1A53    76 03                     JBE         L$253 
-1A55                          L$252:
-1A55    E9 19 FD                  JMP         L$207 
-1A58                          L$253:
-1A58    30 E4                     XOR         AH,AH 
-1A5A    89 C3                     MOV         BX,AX 
-1A5C    D1 E3                     SHL         BX,0x01 
-1A5E    2E FF A7 52 16            JMP         word ptr CS:L$200[BX] 
-1A63                          L$254:
-1A63    80 7E FE 00               CMP         byte ptr -0x2[BP],0x00 
-1A67    74 65                     JE          L$257 
-1A69    C6 44 20 05               MOV         byte ptr 0x20[SI],0x05 
-1A6D    80 7C 22 00               CMP         byte ptr 0x22[SI],0x00 
-1A71    75 70                     JNE         L$259 
-1A73                          L$255:
-1A73    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
-1A76    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-1A79    89 44 28                  MOV         word ptr 0x28[SI],AX 
-1A7C    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
-1A82    74 D1                     JE          L$252 
-1A84    B8 00 00                  MOV         AX,tcp_DATA1 
-1A87    50                        PUSH        AX 
-1A88    B8 56 07                  MOV         AX,offset L$440 
-1A8B    50                        PUSH        AX 
-1A8C    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-1A91    83 C4 04                  ADD         SP,0x0004 
-1A94    E9 DA FC                  JMP         L$207 
+1911    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+1914    3B 44 0E                  CMP         AX,word ptr 0xe[SI] 
+1917    74 03                     JE          L$228 
+1919                          L$227:
+1919    E9 B9 00                  JMP         L$241 
+191C                          L$228:
+191C    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
+191F    3B 44 0C                  CMP         AX,word ptr 0xc[SI] 
+1922    75 F5                     JNE         L$227 
+1924    B0 01                     MOV         AL,0x01 
+1926                          L$229:
+1926    88 46 F4                  MOV         byte ptr -0xc[BP],AL 
+1929    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+192C    80 7C 20 04               CMP         byte ptr 0x20[SI],0x04 
+1930    75 14                     JNE         L$231 
+1932    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
+1935    3B 44 0E                  CMP         AX,word ptr 0xe[SI] 
+1938    75 72                     JNE         L$234 
+193A    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
+193D    3B 44 0C                  CMP         AX,word ptr 0xc[SI] 
+1940    75 6A                     JNE         L$234 
+1942                          L$230:
+1942    C6 46 F4 01               MOV         byte ptr -0xc[BP],0x01 
+1946                          L$231:
+1946    80 7E FC 00               CMP         byte ptr -0x4[BP],0x00 
+194A    74 62                     JE          L$235 
+194C    80 7E F4 00               CMP         byte ptr -0xc[BP],0x00 
+1950    75 03                     JNE         L$232 
+1952    E9 40 FE                  JMP         L$208 
+1955                          L$232:
+1955    36 A0 00 00               MOV         AL,byte ptr SS:short unsigned far Trace_Debugging 
+1959    A8 20                     TEST        AL,0x20 
+195B    75 07                     JNE         L$233 
+195D    A8 01                     TEST        AL,0x01 
+195F    75 03                     JNE         L$233 
+1961    E9 21 FE                  JMP         L$207 
+1964                          L$233:
+1964    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
+196A    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+196D    8A 5C 20                  MOV         BL,byte ptr 0x20[SI] 
+1970    30 FF                     XOR         BH,BH 
+1972    D1 E3                     SHL         BX,0x01 
+1974    D1 E3                     SHL         BX,0x01 
+1976    36 FF B7 02 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[]+0x2[BX] 
+197B    36 FF B7 00 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[][BX] 
+1980    FF 34                     PUSH        word ptr [SI] 
+1982    FF 74 06                  PUSH        word ptr 0x6[SI] 
+1985    8A 44 05                  MOV         AL,byte ptr 0x5[SI] 
+1988    30 E4                     XOR         AH,AH 
+198A    50                        PUSH        AX 
+198B    8A 44 04                  MOV         AL,byte ptr 0x4[SI] 
+198E    50                        PUSH        AX 
+198F    8A 44 03                  MOV         AL,byte ptr 0x3[SI] 
+1992    50                        PUSH        AX 
+1993    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
+1996    50                        PUSH        AX 
+1997    1E                        PUSH        DS 
+1998    56                        PUSH        SI 
+1999    B8 00 00                  MOV         AX,tcp_DATA1 
+199C    50                        PUSH        AX 
+199D    B8 11 07                  MOV         AX,offset L$440 
+19A0    50                        PUSH        AX 
+19A1    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+19A6    83 C4 18                  ADD         SP,0x0018 
+19A9    E9 D9 FD                  JMP         L$207 
+19AC                          L$234:
+19AC    EB 2C                     JMP         L$242 
+19AE                          L$235:
+19AE    EB 55                     JMP         L$245 
+19B0                          L$236:
+19B0    8B 44 12                  MOV         AX,word ptr 0x12[SI] 
+19B3    39 C2                     CMP         DX,AX 
+19B5    76 03                     JBE         L$238 
+19B7                          L$237:
+19B7    E9 52 FF                  JMP         L$225 
+19BA                          L$238:
+19BA    75 05                     JNE         L$239 
+19BC    3B 4C 10                  CMP         CX,word ptr 0x10[SI] 
+19BF    73 F6                     JAE         L$237 
+19C1                          L$239:
+19C1    8B 44 0A                  MOV         AX,word ptr 0xa[SI] 
+19C4    39 C2                     CMP         DX,AX 
+19C6    72 EF                     JB          L$237 
+19C8    74 03                     JE          L$240 
+19CA    E9 41 FF                  JMP         L$226 
+19CD                          L$240:
+19CD    3B 4C 08                  CMP         CX,word ptr 0x8[SI] 
+19D0    76 E5                     JBE         L$237 
+19D2    E9 39 FF                  JMP         L$226 
+19D5                          L$241:
+19D5    30 C0                     XOR         AL,AL 
+19D7    E9 4C FF                  JMP         L$229 
+19DA                          L$242:
+19DA    8B 44 0C                  MOV         AX,word ptr 0xc[SI] 
+19DD    05 FF FF                  ADD         AX,0xffff 
+19E0    89 46 E2                  MOV         word ptr -0x1e[BP],AX 
+19E3    8B 44 0E                  MOV         AX,word ptr 0xe[SI] 
+19E6    15 FF FF                  ADC         AX,0xffff 
+19E9    89 46 E4                  MOV         word ptr -0x1c[BP],AX 
+19EC    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
+19EF    3B 46 E4                  CMP         AX,word ptr -0x1c[BP] 
+19F2    74 03                     JE          L$243 
+19F4    E9 4F FF                  JMP         L$231 
+19F7                          L$243:
+19F7    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
+19FA    3B 46 E2                  CMP         AX,word ptr -0x1e[BP] 
+19FD    75 03                     JNE         L$244 
+19FF    E9 40 FF                  JMP         L$230 
+1A02                          L$244:
+1A02    E9 41 FF                  JMP         L$231 
+1A05                          L$245:
+1A05    84 DB                     TEST        BL,BL 
+1A07    75 03                     JNE         L$247 
+1A09                          L$246:
+1A09    E9 A9 01                  JMP         L$274 
+1A0C                          L$247:
+1A0C    80 7E F4 00               CMP         byte ptr -0xc[BP],0x00 
+1A10    74 F7                     JE          L$246 
+1A12    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+1A15    80 BC D2 00 FF            CMP         byte ptr 0xd2[SI],0xff 
+1A1A    73 04                     JAE         L$248 
+1A1C    FE 84 D2 00               INC         byte ptr 0xd2[SI] 
+1A20                          L$248:
+1A20    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+1A23    C6 84 D3 00 00            MOV         byte ptr 0xd3[SI],0x00 
+1A28    80 BC D2 00 32            CMP         byte ptr 0xd2[SI],0x32 
+1A2D    76 05                     JBE         L$249 
+1A2F    C6 84 D4 00 00            MOV         byte ptr 0xd4[SI],0x00 
+1A34                          L$249:
+1A34    36 A1 00 00               MOV         AX,word ptr SS:long unsigned volatile far Timer_CurrentTicks 
+1A38    36 8B 1E 02 00            MOV         BX,word ptr SS:long unsigned volatile far Timer_CurrentTicks+0x2 
+1A3D    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+1A40    89 44 18                  MOV         word ptr 0x18[SI],AX 
+1A43    89 5C 1A                  MOV         word ptr 0x1a[SI],BX 
+1A46    83 7C 44 00               CMP         word ptr 0x44[SI],0x0000 
+1A4A    74 0B                     JE          L$250 
+1A4C    89 CB                     MOV         BX,CX 
+1A4E    89 D1                     MOV         CX,DX 
+1A50    89 F0                     MOV         AX,SI 
+1A52    8C DA                     MOV         DX,DS 
+1A54    E8 00 00                  CALL        void near TcpSocket::removeSentPackets( long unsigned ) 
+1A57                          L$250:
+1A57    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+1A5A    83 7C 44 00               CMP         word ptr 0x44[SI],0x0000 
+1A5E    75 06                     JNE         L$251 
+1A60    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
+1A63    89 44 28                  MOV         word ptr 0x28[SI],AX 
+1A66                          L$251:
+1A66    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
+1A69    85 C0                     TEST        AX,AX 
+1A6B    75 4E                     JNE         L$257 
+1A6D                          L$252:
+1A6D    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+1A70    8A 44 20                  MOV         AL,byte ptr 0x20[SI] 
+1A73    2C 04                     SUB         AL,0x04 
+1A75    3C 0A                     CMP         AL,0x0a 
+1A77    76 03                     JBE         L$254 
+1A79                          L$253:
+1A79    E9 19 FD                  JMP         L$208 
+1A7C                          L$254:
+1A7C    30 E4                     XOR         AH,AH 
+1A7E    89 C3                     MOV         BX,AX 
+1A80    D1 E3                     SHL         BX,0x01 
+1A82    2E FF A7 76 16            JMP         word ptr CS:L$201[BX] 
+1A87                          L$255:
+1A87    80 7E FE 00               CMP         byte ptr -0x2[BP],0x00 
+1A8B    74 65                     JE          L$258 
+1A8D    C6 44 20 05               MOV         byte ptr 0x20[SI],0x05 
+1A91    80 7C 22 00               CMP         byte ptr 0x22[SI],0x00 
+1A95    75 70                     JNE         L$260 
 1A97                          L$256:
-1A97    FF 76 0A                  PUSH        word ptr 0xa[BP] 
-1A9A    57                        PUSH        DI 
-1A9B    FF 76 DA                  PUSH        word ptr -0x26[BP] 
-1A9E    FF 76 DC                  PUSH        word ptr -0x24[BP] 
-1AA1    FF 76 DE                  PUSH        word ptr -0x22[BP] 
-1AA4    FF 76 E0                  PUSH        word ptr -0x20[BP] 
-1AA7    89 C3                     MOV         BX,AX 
-1AA9    89 F0                     MOV         AX,SI 
-1AAB    8B 56 0E                  MOV         DX,word ptr 0xe[BP] 
-1AAE    0E                        PUSH        CS 
-1AAF    E8 00 00                  CALL        int far Tcp::processPacketData( TcpSocket far *, short unsigned, char unsigned far *, IpHeader far *, TcpHeader far * ) 
-1AB2    89 C2                     MOV         DX,AX 
-1AB4    80 E2 01                  AND         DL,0x01 
-1AB7    88 56 F2                  MOV         byte ptr -0xe[BP],DL 
-1ABA    A8 02                     TEST        AL,0x02 
-1ABC    75 12                     JNE         L$258 
-1ABE    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-1AC1    83 7C 2E 00               CMP         word ptr 0x2e[SI],0x0000 
-1AC5    75 82                     JNE         L$251 
-1AC7    C6 46 F6 01               MOV         byte ptr -0xa[BP],0x01 
-1ACB    E9 7B FF                  JMP         L$251 
-1ACE                          L$257:
-1ACE    EB 47                     JMP         L$264 
-1AD0                          L$258:
-1AD0    8B 46 E0                  MOV         AX,word ptr -0x20[BP] 
-1AD3    8B 56 DE                  MOV         DX,word ptr -0x22[BP] 
-1AD6    9A 00 00 00 00            CALL        void far Buffer_free( char unsigned const far * ) 
-1ADB    89 EC                     MOV         SP,BP 
-1ADD    5D                        POP         BP 
-1ADE    5F                        POP         DI 
-1ADF    5E                        POP         SI 
-1AE0    C2 08 00                  RET         0x0008 
-1AE3                          L$259:
-1AE3    36 FE 06 00 00            INC         byte ptr SS:char unsigned far TcpSocketMgr::pendingAccepts 
-1AE8    EB 89                     JMP         L$255 
-1AEA                          L$260:
-1AEA    80 7E FA 00               CMP         byte ptr -0x6[BP],0x00 
-1AEE    75 03                     JNE         L$262 
-1AF0                          L$261:
-1AF0    E9 7E FC                  JMP         L$207 
-1AF3                          L$262:
-1AF3    C6 44 20 06               MOV         byte ptr 0x20[SI],0x06 
-1AF7    83 44 0C 01               ADD         word ptr 0xc[SI],0x0001 
-1AFB    83 54 0E 00               ADC         word ptr 0xe[SI],0x0000 
-1AFF    E9 75 FC                  JMP         L$208 
-1B02                          L$263:
-1B02    80 7E FA 00               CMP         byte ptr -0x6[BP],0x00 
-1B06    74 E8                     JE          L$261 
-1B08    C6 44 20 0D               MOV         byte ptr 0x20[SI],0x0d 
-1B0C    83 44 0C 01               ADD         word ptr 0xc[SI],0x0001 
-1B10    83 54 0E 00               ADC         word ptr 0xe[SI],0x0000 
-1B14    E9 5A FC                  JMP         L$207 
-1B17                          L$264:
-1B17    89 F0                     MOV         AX,SI 
-1B19    8C DA                     MOV         DX,DS 
-1B1B    E8 00 00                  CALL        void near TcpSocket::clearQueues() 
-1B1E    FF 76 EE                  PUSH        word ptr -0x12[BP] 
-1B21    89 FB                     MOV         BX,DI 
-1B23    8B 4E 0A                  MOV         CX,word ptr 0xa[BP] 
-1B26    8B 46 DC                  MOV         AX,word ptr -0x24[BP] 
-1B29    8B 56 DA                  MOV         DX,word ptr -0x26[BP] 
-1B2C    E8 00 00                  CALL        void near TcpSocket::sendResetPacket( IpHeader far *, TcpHeader far *, short unsigned ) 
-1B2F    E9 3F FC                  JMP         L$207 
-1B32                          L$265:
-1B32    C6 44 20 01               MOV         byte ptr 0x20[SI],0x01 
-1B36    E9 38 FC                  JMP         L$207 
-1B39                          L$266:
-1B39    80 7E FA 00               CMP         byte ptr -0x6[BP],0x00 
-1B3D    75 0D                     JNE         L$267 
-1B3F    80 7E FE 00               CMP         byte ptr -0x2[BP],0x00 
-1B43    74 AB                     JE          L$261 
-1B45    C6 44 20 09               MOV         byte ptr 0x20[SI],0x09 
-1B49    E9 25 FC                  JMP         L$207 
-1B4C                          L$267:
-1B4C    C6 46 F6 01               MOV         byte ptr -0xa[BP],0x01 
-1B50    83 44 0C 01               ADD         word ptr 0xc[SI],0x0001 
-1B54    83 54 0E 00               ADC         word ptr 0xe[SI],0x0000 
-1B58    80 7E FE 00               CMP         byte ptr -0x2[BP],0x00 
-1B5C    74 07                     JE          L$268 
-1B5E    C6 44 20 0B               MOV         byte ptr 0x20[SI],0x0b 
-1B62    E9 0C FC                  JMP         L$207 
-1B65                          L$268:
-1B65    C6 44 20 0A               MOV         byte ptr 0x20[SI],0x0a 
-1B69    E9 05 FC                  JMP         L$207 
-1B6C                          L$269:
-1B6C    80 7E FA 00               CMP         byte ptr -0x6[BP],0x00 
-1B70    75 03                     JNE         L$271 
-1B72                          L$270:
-1B72    E9 FC FB                  JMP         L$207 
-1B75                          L$271:
-1B75    C6 44 20 0B               MOV         byte ptr 0x20[SI],0x0b 
-1B79    83 44 0C 01               ADD         word ptr 0xc[SI],0x0001 
-1B7D    83 54 0E 00               ADC         word ptr 0xe[SI],0x0000 
-1B81    E9 F3 FB                  JMP         L$208 
-1B84                          L$272:
-1B84    80 7E FE 00               CMP         byte ptr -0x2[BP],0x00 
-1B88    74 E8                     JE          L$270 
-1B8A    C6 44 20 0B               MOV         byte ptr 0x20[SI],0x0b 
-1B8E    E9 E0 FB                  JMP         L$207 
-1B91                          L$273:
-1B91    31 DB                     XOR         BX,BX 
-1B93    89 F0                     MOV         AX,SI 
-1B95    8B 56 0E                  MOV         DX,word ptr 0xe[BP] 
-1B98    E8 00 00                  CALL        void near TcpSocket::sendPureAck( bool ) 
-1B9B    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-1B9E    C6 84 D2 00 00            MOV         byte ptr 0xd2[SI],0x00 
-1BA3    36 83 06 00 00 01         ADD         word ptr SS:long unsigned far Tcp::Packets_SeqOrAckError,0x0001 
-1BA9    36 83 16 02 00 00         ADC         word ptr SS:long unsigned far Tcp::Packets_SeqOrAckError+0x2,0x0000 
-1BAF    80 BC D3 00 FF            CMP         byte ptr 0xd3[SI],0xff 
-1BB4    73 04                     JAE         L$274 
-1BB6    FE 84 D3 00               INC         byte ptr 0xd3[SI] 
-1BBA                          L$274:
-1BBA    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-1BBD    80 BC D3 00 04            CMP         byte ptr 0xd3[SI],0x04 
-1BC2    76 AE                     JBE         L$270 
-1BC4    C6 84 D4 00 01            MOV         byte ptr 0xd4[SI],0x01 
-1BC9    36 A0 00 00               MOV         AL,byte ptr SS:short unsigned far Trace_Debugging 
-1BCD    A8 20                     TEST        AL,0x20 
-1BCF    75 04                     JNE         L$275 
-1BD1    A8 01                     TEST        AL,0x01 
-1BD3    74 9D                     JE          L$270 
-1BD5                          L$275:
-1BD5    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
-1BDB    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-1BDE    FF 34                     PUSH        word ptr [SI] 
-1BE0    FF 74 06                  PUSH        word ptr 0x6[SI] 
-1BE3    8A 44 05                  MOV         AL,byte ptr 0x5[SI] 
-1BE6    30 E4                     XOR         AH,AH 
-1BE8    50                        PUSH        AX 
-1BE9    8A 44 04                  MOV         AL,byte ptr 0x4[SI] 
-1BEC    50                        PUSH        AX 
-1BED    8A 44 03                  MOV         AL,byte ptr 0x3[SI] 
-1BF0    50                        PUSH        AX 
-1BF1    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
-1BF4    50                        PUSH        AX 
-1BF5    1E                        PUSH        DS 
-1BF6    56                        PUSH        SI 
-1BF7    B8 00 00                  MOV         AX,tcp_DATA1 
-1BFA    50                        PUSH        AX 
-1BFB    B8 82 07                  MOV         AX,offset L$441 
-1BFE    50                        PUSH        AX 
-1BFF    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-1C04    83 C4 14                  ADD         SP,0x0014 
-1C07    E9 67 FB                  JMP         L$207 
+1A97    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
+1A9A    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+1A9D    89 44 28                  MOV         word ptr 0x28[SI],AX 
+1AA0    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
+1AA6    74 D1                     JE          L$253 
+1AA8    B8 00 00                  MOV         AX,tcp_DATA1 
+1AAB    50                        PUSH        AX 
+1AAC    B8 56 07                  MOV         AX,offset L$441 
+1AAF    50                        PUSH        AX 
+1AB0    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+1AB5    83 C4 04                  ADD         SP,0x0004 
+1AB8    E9 DA FC                  JMP         L$208 
+1ABB                          L$257:
+1ABB    FF 76 0A                  PUSH        word ptr 0xa[BP] 
+1ABE    57                        PUSH        DI 
+1ABF    FF 76 DA                  PUSH        word ptr -0x26[BP] 
+1AC2    FF 76 DC                  PUSH        word ptr -0x24[BP] 
+1AC5    FF 76 DE                  PUSH        word ptr -0x22[BP] 
+1AC8    FF 76 E0                  PUSH        word ptr -0x20[BP] 
+1ACB    89 C3                     MOV         BX,AX 
+1ACD    89 F0                     MOV         AX,SI 
+1ACF    8B 56 0E                  MOV         DX,word ptr 0xe[BP] 
+1AD2    0E                        PUSH        CS 
+1AD3    E8 00 00                  CALL        int far Tcp::processPacketData( TcpSocket far *, short unsigned, char unsigned far *, IpHeader far *, TcpHeader far * ) 
+1AD6    89 C2                     MOV         DX,AX 
+1AD8    80 E2 01                  AND         DL,0x01 
+1ADB    88 56 F2                  MOV         byte ptr -0xe[BP],DL 
+1ADE    A8 02                     TEST        AL,0x02 
+1AE0    75 12                     JNE         L$259 
+1AE2    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+1AE5    83 7C 2E 00               CMP         word ptr 0x2e[SI],0x0000 
+1AE9    75 82                     JNE         L$252 
+1AEB    C6 46 F6 01               MOV         byte ptr -0xa[BP],0x01 
+1AEF    E9 7B FF                  JMP         L$252 
+1AF2                          L$258:
+1AF2    EB 47                     JMP         L$265 
+1AF4                          L$259:
+1AF4    8B 46 E0                  MOV         AX,word ptr -0x20[BP] 
+1AF7    8B 56 DE                  MOV         DX,word ptr -0x22[BP] 
+1AFA    9A 00 00 00 00            CALL        void far Buffer_free( char unsigned const far * ) 
+1AFF    89 EC                     MOV         SP,BP 
+1B01    5D                        POP         BP 
+1B02    5F                        POP         DI 
+1B03    5E                        POP         SI 
+1B04    C2 08 00                  RET         0x0008 
+1B07                          L$260:
+1B07    36 FE 06 00 00            INC         byte ptr SS:char unsigned far TcpSocketMgr::pendingAccepts 
+1B0C    EB 89                     JMP         L$256 
+1B0E                          L$261:
+1B0E    80 7E FA 00               CMP         byte ptr -0x6[BP],0x00 
+1B12    75 03                     JNE         L$263 
+1B14                          L$262:
+1B14    E9 7E FC                  JMP         L$208 
+1B17                          L$263:
+1B17    C6 44 20 06               MOV         byte ptr 0x20[SI],0x06 
+1B1B    83 44 0C 01               ADD         word ptr 0xc[SI],0x0001 
+1B1F    83 54 0E 00               ADC         word ptr 0xe[SI],0x0000 
+1B23    E9 75 FC                  JMP         L$209 
+1B26                          L$264:
+1B26    80 7E FA 00               CMP         byte ptr -0x6[BP],0x00 
+1B2A    74 E8                     JE          L$262 
+1B2C    C6 44 20 0D               MOV         byte ptr 0x20[SI],0x0d 
+1B30    83 44 0C 01               ADD         word ptr 0xc[SI],0x0001 
+1B34    83 54 0E 00               ADC         word ptr 0xe[SI],0x0000 
+1B38    E9 5A FC                  JMP         L$208 
+1B3B                          L$265:
+1B3B    89 F0                     MOV         AX,SI 
+1B3D    8C DA                     MOV         DX,DS 
+1B3F    E8 00 00                  CALL        void near TcpSocket::clearQueues() 
+1B42    FF 76 EE                  PUSH        word ptr -0x12[BP] 
+1B45    89 FB                     MOV         BX,DI 
+1B47    8B 4E 0A                  MOV         CX,word ptr 0xa[BP] 
+1B4A    8B 46 DC                  MOV         AX,word ptr -0x24[BP] 
+1B4D    8B 56 DA                  MOV         DX,word ptr -0x26[BP] 
+1B50    E8 00 00                  CALL        void near TcpSocket::sendResetPacket( IpHeader far *, TcpHeader far *, short unsigned ) 
+1B53    E9 3F FC                  JMP         L$208 
+1B56                          L$266:
+1B56    C6 44 20 01               MOV         byte ptr 0x20[SI],0x01 
+1B5A    E9 38 FC                  JMP         L$208 
+1B5D                          L$267:
+1B5D    80 7E FA 00               CMP         byte ptr -0x6[BP],0x00 
+1B61    75 0D                     JNE         L$268 
+1B63    80 7E FE 00               CMP         byte ptr -0x2[BP],0x00 
+1B67    74 AB                     JE          L$262 
+1B69    C6 44 20 09               MOV         byte ptr 0x20[SI],0x09 
+1B6D    E9 25 FC                  JMP         L$208 
+1B70                          L$268:
+1B70    C6 46 F6 01               MOV         byte ptr -0xa[BP],0x01 
+1B74    83 44 0C 01               ADD         word ptr 0xc[SI],0x0001 
+1B78    83 54 0E 00               ADC         word ptr 0xe[SI],0x0000 
+1B7C    80 7E FE 00               CMP         byte ptr -0x2[BP],0x00 
+1B80    74 07                     JE          L$269 
+1B82    C6 44 20 0B               MOV         byte ptr 0x20[SI],0x0b 
+1B86    E9 0C FC                  JMP         L$208 
+1B89                          L$269:
+1B89    C6 44 20 0A               MOV         byte ptr 0x20[SI],0x0a 
+1B8D    E9 05 FC                  JMP         L$208 
+1B90                          L$270:
+1B90    80 7E FA 00               CMP         byte ptr -0x6[BP],0x00 
+1B94    75 03                     JNE         L$272 
+1B96                          L$271:
+1B96    E9 FC FB                  JMP         L$208 
+1B99                          L$272:
+1B99    C6 44 20 0B               MOV         byte ptr 0x20[SI],0x0b 
+1B9D    83 44 0C 01               ADD         word ptr 0xc[SI],0x0001 
+1BA1    83 54 0E 00               ADC         word ptr 0xe[SI],0x0000 
+1BA5    E9 F3 FB                  JMP         L$209 
+1BA8                          L$273:
+1BA8    80 7E FE 00               CMP         byte ptr -0x2[BP],0x00 
+1BAC    74 E8                     JE          L$271 
+1BAE    C6 44 20 0B               MOV         byte ptr 0x20[SI],0x0b 
+1BB2    E9 E0 FB                  JMP         L$208 
+1BB5                          L$274:
+1BB5    31 DB                     XOR         BX,BX 
+1BB7    89 F0                     MOV         AX,SI 
+1BB9    8B 56 0E                  MOV         DX,word ptr 0xe[BP] 
+1BBC    E8 00 00                  CALL        void near TcpSocket::sendPureAck( bool ) 
+1BBF    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+1BC2    C6 84 D2 00 00            MOV         byte ptr 0xd2[SI],0x00 
+1BC7    36 83 06 00 00 01         ADD         word ptr SS:long unsigned far Tcp::Packets_SeqOrAckError,0x0001 
+1BCD    36 83 16 02 00 00         ADC         word ptr SS:long unsigned far Tcp::Packets_SeqOrAckError+0x2,0x0000 
+1BD3    80 BC D3 00 FF            CMP         byte ptr 0xd3[SI],0xff 
+1BD8    73 04                     JAE         L$275 
+1BDA    FE 84 D3 00               INC         byte ptr 0xd3[SI] 
+1BDE                          L$275:
+1BDE    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+1BE1    80 BC D3 00 04            CMP         byte ptr 0xd3[SI],0x04 
+1BE6    76 AE                     JBE         L$271 
+1BE8    C6 84 D4 00 01            MOV         byte ptr 0xd4[SI],0x01 
+1BED    36 A0 00 00               MOV         AL,byte ptr SS:short unsigned far Trace_Debugging 
+1BF1    A8 20                     TEST        AL,0x20 
+1BF3    75 04                     JNE         L$276 
+1BF5    A8 01                     TEST        AL,0x01 
+1BF7    74 9D                     JE          L$271 
+1BF9                          L$276:
+1BF9    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
+1BFF    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+1C02    FF 34                     PUSH        word ptr [SI] 
+1C04    FF 74 06                  PUSH        word ptr 0x6[SI] 
+1C07    8A 44 05                  MOV         AL,byte ptr 0x5[SI] 
+1C0A    30 E4                     XOR         AH,AH 
+1C0C    50                        PUSH        AX 
+1C0D    8A 44 04                  MOV         AL,byte ptr 0x4[SI] 
+1C10    50                        PUSH        AX 
+1C11    8A 44 03                  MOV         AL,byte ptr 0x3[SI] 
+1C14    50                        PUSH        AX 
+1C15    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
+1C18    50                        PUSH        AX 
+1C19    1E                        PUSH        DS 
+1C1A    56                        PUSH        SI 
+1C1B    B8 00 00                  MOV         AX,tcp_DATA1 
+1C1E    50                        PUSH        AX 
+1C1F    B8 82 07                  MOV         AX,offset L$442 
+1C22    50                        PUSH        AX 
+1C23    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+1C28    83 C4 14                  ADD         SP,0x0014 
+1C2B    E9 67 FB                  JMP         L$208 
 
-Routine Size: 1442 bytes,    Routine Base: tcp_TEXT + 1668
+Routine Size: 1442 bytes,    Routine Base: tcp_TEXT + 168C
 
-1C0A                          int far Tcp::processPacketData( TcpSocket far *, short unsigned, char unsigned far *, IpHeader far *, TcpHeader far * ):
-1C0A    51                        PUSH        CX 
-1C0B    56                        PUSH        SI 
-1C0C    57                        PUSH        DI 
-1C0D    55                        PUSH        BP 
-1C0E    89 E5                     MOV         BP,SP 
-1C10    83 EC 08                  SUB         SP,0x0008 
-1C13    89 C6                     MOV         SI,AX 
-1C15    89 56 FA                  MOV         word ptr -0x6[BP],DX 
-1C18    89 DF                     MOV         DI,BX 
-1C1A    8B 4E 10                  MOV         CX,word ptr 0x10[BP] 
-1C1D    8B 5E 14                  MOV         BX,word ptr 0x14[BP] 
-1C20    C6 46 FE 01               MOV         byte ptr -0x2[BP],0x01 
-1C24    C6 46 FC 00               MOV         byte ptr -0x4[BP],0x00 
-1C28    8E DA                     MOV         DS,DX 
-1C2A    80 7C 21 00               CMP         byte ptr 0x21[SI],0x00 
-1C2E    74 03                     JE          L$276 
-1C30    E9 99 00                  JMP         L$285 
-1C33                          L$276:
-1C33    8B 94 BC 00               MOV         DX,word ptr 0xbc[SI] 
-1C37    8B 84 BE 00               MOV         AX,word ptr 0xbe[SI] 
-1C3B    85 C0                     TEST        AX,AX 
-1C3D    74 03                     JE          L$278 
-1C3F                          L$277:
-1C3F    E9 22 01                  JMP         L$290 
-1C42                          L$278:
-1C42    85 D2                     TEST        DX,DX 
-1C44    75 F9                     JNE         L$277 
-1C46    89 F3                     MOV         BX,SI 
-1C48    83 C3 56                  ADD         BX,0x0056 
-1C4B    83 7F 04 04               CMP         word ptr 0x4[BX],0x0004 
-1C4F    72 76                     JB          L$283 
-1C51    36 A0 00 00               MOV         AL,byte ptr SS:short unsigned far Trace_Debugging 
-1C55    A8 20                     TEST        AL,0x20 
-1C57    74 70                     JE          L$284 
-1C59                          L$279:
-1C59    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
-1C5F    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-1C62    8A 5C 20                  MOV         BL,byte ptr 0x20[SI] 
-1C65    30 FF                     XOR         BH,BH 
-1C67    D1 E3                     SHL         BX,0x01 
-1C69    D1 E3                     SHL         BX,0x01 
-1C6B    36 FF B7 02 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[]+0x2[BX] 
-1C70    36 FF B7 00 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[][BX] 
-1C75    FF 34                     PUSH        word ptr [SI] 
-1C77    FF 74 06                  PUSH        word ptr 0x6[SI] 
-1C7A    8A 44 05                  MOV         AL,byte ptr 0x5[SI] 
-1C7D    30 E4                     XOR         AH,AH 
-1C7F    50                        PUSH        AX 
-1C80    8A 5C 04                  MOV         BL,byte ptr 0x4[SI] 
-1C83    30 FF                     XOR         BH,BH 
-1C85    53                        PUSH        BX 
-1C86    8A 5C 03                  MOV         BL,byte ptr 0x3[SI] 
-1C89    53                        PUSH        BX 
-1C8A    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
-1C8D    50                        PUSH        AX 
-1C8E    1E                        PUSH        DS 
-1C8F    56                        PUSH        SI 
-1C90    B8 00 00                  MOV         AX,tcp_DATA1 
-1C93    50                        PUSH        AX 
-1C94    B8 12 08                  MOV         AX,offset L$443 
-1C97                          L$280:
-1C97    50                        PUSH        AX 
-1C98    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-1C9D    83 C4 18                  ADD         SP,0x0018 
-1CA0                          L$281:
-1CA0    C6 46 FC 01               MOV         byte ptr -0x4[BP],0x01 
-1CA4    36 83 06 00 00 01         ADD         word ptr SS:long unsigned far Tcp::Packets_DroppedNoSpace,0x0001 
-1CAA    36 83 16 02 00 00         ADC         word ptr SS:long unsigned far Tcp::Packets_DroppedNoSpace+0x2,0x0000 
-1CB0                          L$282:
-1CB0    8A 5E FC                  MOV         BL,byte ptr -0x4[BP] 
-1CB3    30 FF                     XOR         BH,BH 
-1CB5    89 D8                     MOV         AX,BX 
-1CB7    D1 E0                     SHL         AX,0x01 
-1CB9    8A 5E FE                  MOV         BL,byte ptr -0x2[BP] 
-1CBC    09 D8                     OR          AX,BX 
-1CBE    89 EC                     MOV         SP,BP 
-1CC0    5D                        POP         BP 
-1CC1    5F                        POP         DI 
-1CC2    5E                        POP         SI 
-1CC3    59                        POP         CX 
-1CC4    CA 0C 00                  RETF        0x000c 
-1CC7                          L$283:
-1CC7    EB 52                     JMP         L$286 
-1CC9                          L$284:
-1CC9    E9 8E 00                  JMP         L$288 
-1CCC                          L$285:
-1CCC    31 C0                     XOR         AX,AX 
-1CCE    01 7C 0C                  ADD         word ptr 0xc[SI],DI 
-1CD1    11 44 0E                  ADC         word ptr 0xe[SI],AX 
-1CD4    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
-1CDA    74 D4                     JE          L$282 
-1CDC    57                        PUSH        DI 
-1CDD    8A 5C 20                  MOV         BL,byte ptr 0x20[SI] 
-1CE0    30 FF                     XOR         BH,BH 
-1CE2    D1 E3                     SHL         BX,0x01 
-1CE4    D1 E3                     SHL         BX,0x01 
-1CE6    36 FF B7 02 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[]+0x2[BX] 
-1CEB    36 FF B7 00 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[][BX] 
-1CF0    FF 34                     PUSH        word ptr [SI] 
-1CF2    FF 74 06                  PUSH        word ptr 0x6[SI] 
-1CF5    8A 44 05                  MOV         AL,byte ptr 0x5[SI] 
-1CF8    50                        PUSH        AX 
-1CF9    8A 44 04                  MOV         AL,byte ptr 0x4[SI] 
-1CFC    50                        PUSH        AX 
-1CFD    8A 44 03                  MOV         AL,byte ptr 0x3[SI] 
-1D00    50                        PUSH        AX 
-1D01    8A 5C 02                  MOV         BL,byte ptr 0x2[SI] 
+1C2E                          int far Tcp::processPacketData( TcpSocket far *, short unsigned, char unsigned far *, IpHeader far *, TcpHeader far * ):
+1C2E    51                        PUSH        CX 
+1C2F    56                        PUSH        SI 
+1C30    57                        PUSH        DI 
+1C31    55                        PUSH        BP 
+1C32    89 E5                     MOV         BP,SP 
+1C34    83 EC 08                  SUB         SP,0x0008 
+1C37    89 C6                     MOV         SI,AX 
+1C39    89 56 FA                  MOV         word ptr -0x6[BP],DX 
+1C3C    89 DF                     MOV         DI,BX 
+1C3E    8B 4E 10                  MOV         CX,word ptr 0x10[BP] 
+1C41    8B 5E 14                  MOV         BX,word ptr 0x14[BP] 
+1C44    C6 46 FE 01               MOV         byte ptr -0x2[BP],0x01 
+1C48    C6 46 FC 00               MOV         byte ptr -0x4[BP],0x00 
+1C4C    8E DA                     MOV         DS,DX 
+1C4E    80 7C 21 00               CMP         byte ptr 0x21[SI],0x00 
+1C52    74 03                     JE          L$277 
+1C54    E9 99 00                  JMP         L$286 
+1C57                          L$277:
+1C57    8B 94 BC 00               MOV         DX,word ptr 0xbc[SI] 
+1C5B    8B 84 BE 00               MOV         AX,word ptr 0xbe[SI] 
+1C5F    85 C0                     TEST        AX,AX 
+1C61    74 03                     JE          L$279 
+1C63                          L$278:
+1C63    E9 22 01                  JMP         L$291 
+1C66                          L$279:
+1C66    85 D2                     TEST        DX,DX 
+1C68    75 F9                     JNE         L$278 
+1C6A    89 F3                     MOV         BX,SI 
+1C6C    83 C3 56                  ADD         BX,0x0056 
+1C6F    83 7F 04 04               CMP         word ptr 0x4[BX],0x0004 
+1C73    72 76                     JB          L$284 
+1C75    36 A0 00 00               MOV         AL,byte ptr SS:short unsigned far Trace_Debugging 
+1C79    A8 20                     TEST        AL,0x20 
+1C7B    74 70                     JE          L$285 
+1C7D                          L$280:
+1C7D    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
+1C83    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+1C86    8A 5C 20                  MOV         BL,byte ptr 0x20[SI] 
+1C89    30 FF                     XOR         BH,BH 
+1C8B    D1 E3                     SHL         BX,0x01 
+1C8D    D1 E3                     SHL         BX,0x01 
+1C8F    36 FF B7 02 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[]+0x2[BX] 
+1C94    36 FF B7 00 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[][BX] 
+1C99    FF 34                     PUSH        word ptr [SI] 
+1C9B    FF 74 06                  PUSH        word ptr 0x6[SI] 
+1C9E    8A 44 05                  MOV         AL,byte ptr 0x5[SI] 
+1CA1    30 E4                     XOR         AH,AH 
+1CA3    50                        PUSH        AX 
+1CA4    8A 5C 04                  MOV         BL,byte ptr 0x4[SI] 
+1CA7    30 FF                     XOR         BH,BH 
+1CA9    53                        PUSH        BX 
+1CAA    8A 5C 03                  MOV         BL,byte ptr 0x3[SI] 
+1CAD    53                        PUSH        BX 
+1CAE    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
+1CB1    50                        PUSH        AX 
+1CB2    1E                        PUSH        DS 
+1CB3    56                        PUSH        SI 
+1CB4    B8 00 00                  MOV         AX,tcp_DATA1 
+1CB7    50                        PUSH        AX 
+1CB8    B8 12 08                  MOV         AX,offset L$444 
+1CBB                          L$281:
+1CBB    50                        PUSH        AX 
+1CBC    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+1CC1    83 C4 18                  ADD         SP,0x0018 
+1CC4                          L$282:
+1CC4    C6 46 FC 01               MOV         byte ptr -0x4[BP],0x01 
+1CC8    36 83 06 00 00 01         ADD         word ptr SS:long unsigned far Tcp::Packets_DroppedNoSpace,0x0001 
+1CCE    36 83 16 02 00 00         ADC         word ptr SS:long unsigned far Tcp::Packets_DroppedNoSpace+0x2,0x0000 
+1CD4                          L$283:
+1CD4    8A 5E FC                  MOV         BL,byte ptr -0x4[BP] 
+1CD7    30 FF                     XOR         BH,BH 
+1CD9    89 D8                     MOV         AX,BX 
+1CDB    D1 E0                     SHL         AX,0x01 
+1CDD    8A 5E FE                  MOV         BL,byte ptr -0x2[BP] 
+1CE0    09 D8                     OR          AX,BX 
+1CE2    89 EC                     MOV         SP,BP 
+1CE4    5D                        POP         BP 
+1CE5    5F                        POP         DI 
+1CE6    5E                        POP         SI 
+1CE7    59                        POP         CX 
+1CE8    CA 0C 00                  RETF        0x000c 
+1CEB                          L$284:
+1CEB    EB 52                     JMP         L$287 
+1CED                          L$285:
+1CED    E9 8E 00                  JMP         L$289 
+1CF0                          L$286:
+1CF0    31 C0                     XOR         AX,AX 
+1CF2    01 7C 0C                  ADD         word ptr 0xc[SI],DI 
+1CF5    11 44 0E                  ADC         word ptr 0xe[SI],AX 
+1CF8    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
+1CFE    74 D4                     JE          L$283 
+1D00    57                        PUSH        DI 
+1D01    8A 5C 20                  MOV         BL,byte ptr 0x20[SI] 
 1D04    30 FF                     XOR         BH,BH 
-1D06    53                        PUSH        BX 
-1D07    52                        PUSH        DX 
-1D08    56                        PUSH        SI 
-1D09    B8 00 00                  MOV         AX,tcp_DATA1 
-1D0C    50                        PUSH        AX 
-1D0D    B8 BC 07                  MOV         AX,offset L$442 
-1D10    50                        PUSH        AX 
-1D11    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-1D16    83 C4 1A                  ADD         SP,0x001a 
-1D19    EB 95                     JMP         L$282 
-1D1B                          L$286:
-1D1B    31 C0                     XOR         AX,AX 
-1D1D    01 7C 0C                  ADD         word ptr 0xc[SI],DI 
-1D20    11 44 0E                  ADC         word ptr 0xe[SI],AX 
-1D23    89 F3                     MOV         BX,SI 
-1D25    83 C3 56                  ADD         BX,0x0056 
-1D28    83 7F 04 04               CMP         word ptr 0x4[BX],0x0004 
-1D2C    74 25                     JE          L$287 
-1D2E    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
-1D31    D1 E0                     SHL         AX,0x01 
-1D33    D1 E0                     SHL         AX,0x01 
-1D35    89 DE                     MOV         SI,BX 
-1D37    01 C6                     ADD         SI,AX 
-1D39    8B 46 0C                  MOV         AX,word ptr 0xc[BP] 
-1D3C    89 44 06                  MOV         word ptr 0x6[SI],AX 
-1D3F    8B 46 0E                  MOV         AX,word ptr 0xe[BP] 
-1D42    89 44 08                  MOV         word ptr 0x8[SI],AX 
-1D45    FF 47 02                  INC         word ptr 0x2[BX] 
-1D48    C6 47 03 00               MOV         byte ptr 0x3[BX],0x00 
-1D4C    80 67 02 03               AND         byte ptr 0x2[BX],0x03 
-1D50    FF 47 04                  INC         word ptr 0x4[BX] 
-1D53                          L$287:
-1D53    C6 46 FE 00               MOV         byte ptr -0x2[BP],0x00 
-1D57    E9 56 FF                  JMP         L$282 
-1D5A                          L$288:
-1D5A    A8 01                     TEST        AL,0x01 
-1D5C    74 03                     JE          L$289 
-1D5E    E9 F8 FE                  JMP         L$279 
-1D61                          L$289:
-1D61    E9 3C FF                  JMP         L$281 
-1D64                          L$290:
-1D64    8E 5E 16                  MOV         DS,word ptr 0x16[BP] 
-1D67    8A 47 0C                  MOV         AL,byte ptr 0xc[BX] 
-1D6A    30 E4                     XOR         AH,AH 
-1D6C    89 C2                     MOV         DX,AX 
-1D6E    D1 FA                     SAR         DX,0x01 
-1D70    D1 FA                     SAR         DX,0x01 
-1D72    88 D0                     MOV         AL,DL 
-1D74    01 C3                     ADD         BX,AX 
-1D76    89 5E F8                  MOV         word ptr -0x8[BP],BX 
-1D79    30 F6                     XOR         DH,DH 
-1D7B    8E 5E 12                  MOV         DS,word ptr 0x12[BP] 
-1D7E    89 CB                     MOV         BX,CX 
-1D80    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
-1D83    86 E0                     XCHG        AL,AH 
-1D85    8E 5E 12                  MOV         DS,word ptr 0x12[BP] 
-1D88    8A 1F                     MOV         BL,byte ptr [BX] 
-1D8A    80 E3 0F                  AND         BL,0x0f 
-1D8D    30 EF                     XOR         BH,CH 
-1D8F    D1 E3                     SHL         BX,0x01 
-1D91    D1 E3                     SHL         BX,0x01 
-1D93    29 D8                     SUB         AX,BX 
-1D95    29 D0                     SUB         AX,DX 
-1D97    50                        PUSH        AX 
-1D98    8B 5E F8                  MOV         BX,word ptr -0x8[BP] 
-1D9B    8B 4E 16                  MOV         CX,word ptr 0x16[BP] 
-1D9E    89 F0                     MOV         AX,SI 
-1DA0    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
-1DA3    E8 00 00                  CALL        char signed near TcpSocket::addToRcvBuf( char unsigned far *, short unsigned ) 
-1DA6    84 C0                     TEST        AL,AL 
-1DA8    74 49                     JE          L$292 
-1DAA    36 A0 00 00               MOV         AL,byte ptr SS:short unsigned far Trace_Debugging 
-1DAE    A8 20                     TEST        AL,0x20 
-1DB0    74 4F                     JE          L$293 
-1DB2                          L$291:
-1DB2    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
-1DB8    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-1DBB    8A 5C 20                  MOV         BL,byte ptr 0x20[SI] 
-1DBE    30 FF                     XOR         BH,BH 
-1DC0    D1 E3                     SHL         BX,0x01 
-1DC2    D1 E3                     SHL         BX,0x01 
-1DC4    36 FF B7 02 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[]+0x2[BX] 
-1DC9    36 FF B7 00 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[][BX] 
-1DCE    FF 34                     PUSH        word ptr [SI] 
-1DD0    FF 74 06                  PUSH        word ptr 0x6[SI] 
-1DD3    8A 44 05                  MOV         AL,byte ptr 0x5[SI] 
-1DD6    30 E4                     XOR         AH,AH 
-1DD8    50                        PUSH        AX 
-1DD9    8A 5C 04                  MOV         BL,byte ptr 0x4[SI] 
-1DDC    30 FF                     XOR         BH,BH 
-1DDE    53                        PUSH        BX 
-1DDF    8A 5C 03                  MOV         BL,byte ptr 0x3[SI] 
-1DE2    53                        PUSH        BX 
-1DE3    8A 5C 02                  MOV         BL,byte ptr 0x2[SI] 
-1DE6    53                        PUSH        BX 
-1DE7    1E                        PUSH        DS 
-1DE8    56                        PUSH        SI 
-1DE9    B8 00 00                  MOV         AX,tcp_DATA1 
-1DEC    50                        PUSH        AX 
-1DED    B8 60 08                  MOV         AX,offset L$444 
-1DF0    E9 A4 FE                  JMP         L$280 
-1DF3                          L$292:
-1DF3    30 E4                     XOR         AH,AH 
-1DF5    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-1DF8    01 7C 0C                  ADD         word ptr 0xc[SI],DI 
-1DFB    11 44 0E                  ADC         word ptr 0xe[SI],AX 
-1DFE    E9 AF FE                  JMP         L$282 
-1E01                          L$293:
-1E01    A8 01                     TEST        AL,0x01 
-1E03    75 AD                     JNE         L$291 
-1E05    E9 98 FE                  JMP         L$281 
+1D06    D1 E3                     SHL         BX,0x01 
+1D08    D1 E3                     SHL         BX,0x01 
+1D0A    36 FF B7 02 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[]+0x2[BX] 
+1D0F    36 FF B7 00 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[][BX] 
+1D14    FF 34                     PUSH        word ptr [SI] 
+1D16    FF 74 06                  PUSH        word ptr 0x6[SI] 
+1D19    8A 44 05                  MOV         AL,byte ptr 0x5[SI] 
+1D1C    50                        PUSH        AX 
+1D1D    8A 44 04                  MOV         AL,byte ptr 0x4[SI] 
+1D20    50                        PUSH        AX 
+1D21    8A 44 03                  MOV         AL,byte ptr 0x3[SI] 
+1D24    50                        PUSH        AX 
+1D25    8A 5C 02                  MOV         BL,byte ptr 0x2[SI] 
+1D28    30 FF                     XOR         BH,BH 
+1D2A    53                        PUSH        BX 
+1D2B    52                        PUSH        DX 
+1D2C    56                        PUSH        SI 
+1D2D    B8 00 00                  MOV         AX,tcp_DATA1 
+1D30    50                        PUSH        AX 
+1D31    B8 BC 07                  MOV         AX,offset L$443 
+1D34    50                        PUSH        AX 
+1D35    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+1D3A    83 C4 1A                  ADD         SP,0x001a 
+1D3D    EB 95                     JMP         L$283 
+1D3F                          L$287:
+1D3F    31 C0                     XOR         AX,AX 
+1D41    01 7C 0C                  ADD         word ptr 0xc[SI],DI 
+1D44    11 44 0E                  ADC         word ptr 0xe[SI],AX 
+1D47    89 F3                     MOV         BX,SI 
+1D49    83 C3 56                  ADD         BX,0x0056 
+1D4C    83 7F 04 04               CMP         word ptr 0x4[BX],0x0004 
+1D50    74 25                     JE          L$288 
+1D52    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
+1D55    D1 E0                     SHL         AX,0x01 
+1D57    D1 E0                     SHL         AX,0x01 
+1D59    89 DE                     MOV         SI,BX 
+1D5B    01 C6                     ADD         SI,AX 
+1D5D    8B 46 0C                  MOV         AX,word ptr 0xc[BP] 
+1D60    89 44 06                  MOV         word ptr 0x6[SI],AX 
+1D63    8B 46 0E                  MOV         AX,word ptr 0xe[BP] 
+1D66    89 44 08                  MOV         word ptr 0x8[SI],AX 
+1D69    FF 47 02                  INC         word ptr 0x2[BX] 
+1D6C    C6 47 03 00               MOV         byte ptr 0x3[BX],0x00 
+1D70    80 67 02 03               AND         byte ptr 0x2[BX],0x03 
+1D74    FF 47 04                  INC         word ptr 0x4[BX] 
+1D77                          L$288:
+1D77    C6 46 FE 00               MOV         byte ptr -0x2[BP],0x00 
+1D7B    E9 56 FF                  JMP         L$283 
+1D7E                          L$289:
+1D7E    A8 01                     TEST        AL,0x01 
+1D80    74 03                     JE          L$290 
+1D82    E9 F8 FE                  JMP         L$280 
+1D85                          L$290:
+1D85    E9 3C FF                  JMP         L$282 
+1D88                          L$291:
+1D88    8E 5E 16                  MOV         DS,word ptr 0x16[BP] 
+1D8B    8A 47 0C                  MOV         AL,byte ptr 0xc[BX] 
+1D8E    30 E4                     XOR         AH,AH 
+1D90    89 C2                     MOV         DX,AX 
+1D92    D1 FA                     SAR         DX,0x01 
+1D94    D1 FA                     SAR         DX,0x01 
+1D96    88 D0                     MOV         AL,DL 
+1D98    01 C3                     ADD         BX,AX 
+1D9A    89 5E F8                  MOV         word ptr -0x8[BP],BX 
+1D9D    30 F6                     XOR         DH,DH 
+1D9F    8E 5E 12                  MOV         DS,word ptr 0x12[BP] 
+1DA2    89 CB                     MOV         BX,CX 
+1DA4    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
+1DA7    86 E0                     XCHG        AL,AH 
+1DA9    8E 5E 12                  MOV         DS,word ptr 0x12[BP] 
+1DAC    8A 1F                     MOV         BL,byte ptr [BX] 
+1DAE    80 E3 0F                  AND         BL,0x0f 
+1DB1    30 EF                     XOR         BH,CH 
+1DB3    D1 E3                     SHL         BX,0x01 
+1DB5    D1 E3                     SHL         BX,0x01 
+1DB7    29 D8                     SUB         AX,BX 
+1DB9    29 D0                     SUB         AX,DX 
+1DBB    50                        PUSH        AX 
+1DBC    8B 5E F8                  MOV         BX,word ptr -0x8[BP] 
+1DBF    8B 4E 16                  MOV         CX,word ptr 0x16[BP] 
+1DC2    89 F0                     MOV         AX,SI 
+1DC4    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
+1DC7    E8 00 00                  CALL        char signed near TcpSocket::addToRcvBuf( char unsigned far *, short unsigned ) 
+1DCA    84 C0                     TEST        AL,AL 
+1DCC    74 49                     JE          L$293 
+1DCE    36 A0 00 00               MOV         AL,byte ptr SS:short unsigned far Trace_Debugging 
+1DD2    A8 20                     TEST        AL,0x20 
+1DD4    74 4F                     JE          L$294 
+1DD6                          L$292:
+1DD6    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
+1DDC    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+1DDF    8A 5C 20                  MOV         BL,byte ptr 0x20[SI] 
+1DE2    30 FF                     XOR         BH,BH 
+1DE4    D1 E3                     SHL         BX,0x01 
+1DE6    D1 E3                     SHL         BX,0x01 
+1DE8    36 FF B7 02 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[]+0x2[BX] 
+1DED    36 FF B7 00 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[][BX] 
+1DF2    FF 34                     PUSH        word ptr [SI] 
+1DF4    FF 74 06                  PUSH        word ptr 0x6[SI] 
+1DF7    8A 44 05                  MOV         AL,byte ptr 0x5[SI] 
+1DFA    30 E4                     XOR         AH,AH 
+1DFC    50                        PUSH        AX 
+1DFD    8A 5C 04                  MOV         BL,byte ptr 0x4[SI] 
+1E00    30 FF                     XOR         BH,BH 
+1E02    53                        PUSH        BX 
+1E03    8A 5C 03                  MOV         BL,byte ptr 0x3[SI] 
+1E06    53                        PUSH        BX 
+1E07    8A 5C 02                  MOV         BL,byte ptr 0x2[SI] 
+1E0A    53                        PUSH        BX 
+1E0B    1E                        PUSH        DS 
+1E0C    56                        PUSH        SI 
+1E0D    B8 00 00                  MOV         AX,tcp_DATA1 
+1E10    50                        PUSH        AX 
+1E11    B8 60 08                  MOV         AX,offset L$445 
+1E14    E9 A4 FE                  JMP         L$281 
+1E17                          L$293:
+1E17    30 E4                     XOR         AH,AH 
+1E19    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+1E1C    01 7C 0C                  ADD         word ptr 0xc[SI],DI 
+1E1F    11 44 0E                  ADC         word ptr 0xe[SI],AX 
+1E22    E9 AF FE                  JMP         L$283 
+1E25                          L$294:
+1E25    A8 01                     TEST        AL,0x01 
+1E27    75 AD                     JNE         L$292 
+1E29    E9 98 FE                  JMP         L$282 
 
-Routine Size: 510 bytes,    Routine Base: tcp_TEXT + 1C0A
+Routine Size: 510 bytes,    Routine Base: tcp_TEXT + 1C2E
 
-1E08                          void near TcpSocket::removeSentPackets( long unsigned ):
-1E08    56                        PUSH        SI 
-1E09    57                        PUSH        DI 
-1E0A    55                        PUSH        BP 
-1E0B    89 E5                     MOV         BP,SP 
-1E0D    83 EC 0A                  SUB         SP,0x000a 
-1E10    89 C6                     MOV         SI,AX 
-1E12    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-1E15    89 5E F6                  MOV         word ptr -0xa[BP],BX 
-1E18    89 4E F8                  MOV         word ptr -0x8[BP],CX 
-1E1B    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
-1E21    74 03                     JE          L$294 
-1E23    E9 38 01                  JMP         L$310 
-1E26                          L$294:
-1E26    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-1E29    89 F3                     MOV         BX,SI 
-1E2B    83 C3 40                  ADD         BX,0x0040 
-1E2E    8B 47 04                  MOV         AX,word ptr 0x4[BX] 
-1E31    85 C0                     TEST        AX,AX 
-1E33    74 03                     JE          L$295 
-1E35    E9 42 01                  JMP         L$311 
-1E38                          L$295:
-1E38    31 DB                     XOR         BX,BX 
-1E3A                          L$296:
-1E3A    89 46 FC                  MOV         word ptr -0x4[BP],AX 
-1E3D    89 DF                     MOV         DI,BX 
-1E3F    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-1E42    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-1E45    85 C0                     TEST        AX,AX 
-1E47    75 07                     JNE         L$297 
-1E49    85 DB                     TEST        BX,BX 
-1E4B    75 03                     JNE         L$297 
-1E4D    E9 3D 01                  JMP         L$312 
-1E50                          L$297:
-1E50    36 8B 16 00 00            MOV         DX,word ptr SS:long unsigned volatile far Timer_CurrentTicks 
-1E55    36 A1 02 00               MOV         AX,word ptr SS:long unsigned volatile far Timer_CurrentTicks+0x2 
-1E59    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
-1E5C    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
-1E5F    3B 46 F8                  CMP         AX,word ptr -0x8[BP] 
-1E62    72 0C                     JB          L$300 
-1E64    74 03                     JE          L$299 
-1E66                          L$298:
-1E66    E9 48 01                  JMP         L$314 
-1E69                          L$299:
-1E69    8B 07                     MOV         AX,word ptr [BX] 
-1E6B    3B 46 F6                  CMP         AX,word ptr -0xa[BP] 
-1E6E    73 F6                     JAE         L$298 
-1E70                          L$300:
-1E70    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-1E73    80 7D 10 01               CMP         byte ptr 0x10[DI],0x01 
-1E77    74 03                     JE          L$301 
-1E79    E9 81 00                  JMP         L$306 
-1E7C                          L$301:
-1E7C    89 D3                     MOV         BX,DX 
-1E7E    2B 5D 08                  SUB         BX,word ptr 0x8[DI] 
-1E81    B1 03                     MOV         CL,0x03 
-1E83    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-1E86    8B 84 CE 00               MOV         AX,word ptr 0xce[SI] 
-1E8A    D3 E0                     SHL         AX,CL 
-1E8C    89 C1                     MOV         CX,AX 
-1E8E    89 D8                     MOV         AX,BX 
-1E90    D1 E0                     SHL         AX,0x01 
-1E92    D1 E0                     SHL         AX,0x01 
-1E94    01 C8                     ADD         AX,CX 
-1E96    31 D2                     XOR         DX,DX 
-1E98    B9 0A 00                  MOV         CX,0x000a 
-1E9B    F7 F1                     DIV         CX 
-1E9D    89 84 CE 00               MOV         word ptr 0xce[SI],AX 
-1EA1    39 C3                     CMP         BX,AX 
-1EA3    72 03                     JB          L$302 
-1EA5    E9 66 01                  JMP         L$320 
-1EA8                          L$302:
-1EA8    29 D8                     SUB         AX,BX 
-1EAA                          L$303:
-1EAA    B1 03                     MOV         CL,0x03 
-1EAC    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-1EAF    8B 94 D0 00               MOV         DX,word ptr 0xd0[SI] 
-1EB3    D3 E2                     SHL         DX,CL 
-1EB5    D1 E0                     SHL         AX,0x01 
-1EB7    D1 E0                     SHL         AX,0x01 
-1EB9    01 D0                     ADD         AX,DX 
-1EBB    31 D2                     XOR         DX,DX 
-1EBD    B9 0A 00                  MOV         CX,0x000a 
-1EC0    F7 F1                     DIV         CX 
-1EC2    89 84 D0 00               MOV         word ptr 0xd0[SI],AX 
-1EC6    8B 84 CE 00               MOV         AX,word ptr 0xce[SI] 
-1ECA    85 C0                     TEST        AX,AX 
-1ECC    74 03                     JE          L$304 
-1ECE    E9 46 01                  JMP         L$321 
-1ED1                          L$304:
-1ED1    C7 84 CE 00 01 00         MOV         word ptr 0xce[SI],0x0001 
-1ED7                          L$305:
-1ED7    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
-1EDD    74 1E                     JE          L$306 
-1EDF    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-1EE2    FF B4 D0 00               PUSH        word ptr 0xd0[SI] 
-1EE6    FF B4 CE 00               PUSH        word ptr 0xce[SI] 
-1EEA    53                        PUSH        BX 
-1EEB    1E                        PUSH        DS 
-1EEC    56                        PUSH        SI 
-1EED    B8 00 00                  MOV         AX,tcp_DATA1 
-1EF0    50                        PUSH        AX 
-1EF1    B8 EA 08                  MOV         AX,offset L$446 
-1EF4    50                        PUSH        AX 
-1EF5    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-1EFA    83 C4 0E                  ADD         SP,0x000e 
-1EFD                          L$306:
-1EFD    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
-1F03    74 1B                     JE          L$307 
-1F05    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-1F08    FF 75 04                  PUSH        word ptr 0x4[DI] 
-1F0B    FF 75 02                  PUSH        word ptr 0x2[DI] 
-1F0E    FF 35                     PUSH        word ptr [DI] 
-1F10    B8 00 00                  MOV         AX,tcp_DATA1 
-1F13    50                        PUSH        AX 
-1F14    B8 22 09                  MOV         AX,offset L$447 
-1F17    50                        PUSH        AX 
-1F18    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-1F1D    83 C4 0A                  ADD         SP,0x000a 
-1F20                          L$307:
-1F20    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-1F23    89 F3                     MOV         BX,SI 
-1F25    83 C3 40                  ADD         BX,0x0040 
-1F28    83 7F 04 00               CMP         word ptr 0x4[BX],0x0000 
-1F2C    75 74                     JNE         L$313 
-1F2E                          L$308:
-1F2E    36 FF 0E 00 00            DEC         word ptr SS:short unsigned far Tcp::Pending_Sent 
-1F33    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-1F36    80 7D 13 00               CMP         byte ptr 0x13[DI],0x00 
-1F3A    75 03                     JNE         L$309 
-1F3C    E9 E7 FE                  JMP         L$294 
-1F3F                          L$309:
-1F3F    36 A0 00 00               MOV         AL,byte ptr SS:char unsigned far TcpBuffer::freeXmitBuffers 
-1F43    30 E4                     XOR         AH,AH 
-1F45    89 C3                     MOV         BX,AX 
-1F47    D1 E3                     SHL         BX,0x01 
-1F49    D1 E3                     SHL         BX,0x01 
-1F4B    36 89 BF 00 00            MOV         word ptr SS:TcpBuffer far * far TcpBuffer::xmitBuffers[][BX],DI 
-1F50    36 8C 9F 02 00            MOV         word ptr SS:TcpBuffer far * far TcpBuffer::xmitBuffers[]+0x2[BX],DS 
-1F55    FE C0                     INC         AL 
-1F57    36 A2 00 00               MOV         byte ptr SS:char unsigned far TcpBuffer::freeXmitBuffers,AL 
-1F5B    E9 C8 FE                  JMP         L$294 
-1F5E                          L$310:
-1F5E    8E DA                     MOV         DS,DX 
-1F60    FF 74 44                  PUSH        word ptr 0x44[SI] 
-1F63    51                        PUSH        CX 
-1F64    53                        PUSH        BX 
-1F65    52                        PUSH        DX 
-1F66    50                        PUSH        AX 
-1F67    B8 00 00                  MOV         AX,tcp_DATA1 
-1F6A    50                        PUSH        AX 
-1F6B    B8 A9 08                  MOV         AX,offset L$445 
-1F6E    50                        PUSH        AX 
-1F6F    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-1F74    83 C4 0E                  ADD         SP,0x000e 
-1F77    E9 AC FE                  JMP         L$294 
-1F7A                          L$311:
-1F7A    8B 07                     MOV         AX,word ptr [BX] 
-1F7C    D1 E0                     SHL         AX,0x01 
-1F7E    D1 E0                     SHL         AX,0x01 
-1F80    89 DF                     MOV         DI,BX 
-1F82    01 C7                     ADD         DI,AX 
-1F84    8B 5D 06                  MOV         BX,word ptr 0x6[DI] 
-1F87    8B 45 08                  MOV         AX,word ptr 0x8[DI] 
-1F8A    E9 AD FE                  JMP         L$296 
-1F8D                          L$312:
-1F8D    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-1F90    8B 54 08                  MOV         DX,word ptr 0x8[SI] 
-1F93    8B 44 0A                  MOV         AX,word ptr 0xa[SI] 
-1F96    89 54 10                  MOV         word ptr 0x10[SI],DX 
-1F99    89 44 12                  MOV         word ptr 0x12[SI],AX 
-1F9C    89 EC                     MOV         SP,BP 
-1F9E    5D                        POP         BP 
-1F9F    5F                        POP         DI 
-1FA0    5E                        POP         SI 
-1FA1    C3                        RET         
-1FA2                          L$313:
-1FA2    FF 07                     INC         word ptr [BX] 
-1FA4    C6 47 01 00               MOV         byte ptr 0x1[BX],0x00 
-1FA8    80 27 03                  AND         byte ptr [BX],0x03 
-1FAB    FF 4F 04                  DEC         word ptr 0x4[BX] 
-1FAE    E9 7D FF                  JMP         L$308 
-1FB1                          L$314:
-1FB1    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
-1FB4    3B 46 F8                  CMP         AX,word ptr -0x8[BP] 
-1FB7    77 09                     JA          L$315 
-1FB9    75 36                     JNE         L$319 
-1FBB    8B 07                     MOV         AX,word ptr [BX] 
-1FBD    3B 46 F6                  CMP         AX,word ptr -0xa[BP] 
-1FC0    76 2F                     JBE         L$319 
-1FC2                          L$315:
-1FC2    8B 46 F8                  MOV         AX,word ptr -0x8[BP] 
-1FC5    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-1FC8    3B 44 12                  CMP         AX,word ptr 0x12[SI] 
-1FCB    72 0A                     JB          L$316 
-1FCD    75 22                     JNE         L$319 
-1FCF    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
-1FD2    3B 44 10                  CMP         AX,word ptr 0x10[SI] 
-1FD5    73 1A                     JAE         L$319 
-1FD7                          L$316:
-1FD7    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
-1FDA    8B 0F                     MOV         CX,word ptr [BX] 
-1FDC    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
-1FDF    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-1FE2    3B 44 12                  CMP         AX,word ptr 0x12[SI] 
-1FE5    76 03                     JBE         L$318 
-1FE7                          L$317:
-1FE7    E9 86 FE                  JMP         L$300 
-1FEA                          L$318:
-1FEA    75 05                     JNE         L$319 
-1FEC    3B 4C 10                  CMP         CX,word ptr 0x10[SI] 
-1FEF    73 F6                     JAE         L$317 
-1FF1                          L$319:
-1FF1    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-1FF4    8B 45 3C                  MOV         AX,word ptr 0x3c[DI] 
-1FF7    8B 5D 3E                  MOV         BX,word ptr 0x3e[DI] 
-1FFA    86 E0                     XCHG        AL,AH 
-1FFC    86 FB                     XCHG        BL,BH 
-1FFE    93                        XCHG        AX,BX 
-1FFF    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2002    89 44 10                  MOV         word ptr 0x10[SI],AX 
-2005    89 5C 12                  MOV         word ptr 0x12[SI],BX 
-2008    89 EC                     MOV         SP,BP 
-200A    5D                        POP         BP 
-200B    5F                        POP         DI 
-200C    5E                        POP         SI 
-200D    C3                        RET         
-200E                          L$320:
-200E    89 D8                     MOV         AX,BX 
-2010    2B 84 CE 00               SUB         AX,word ptr 0xce[SI] 
-2014    E9 93 FE                  JMP         L$303 
-2017                          L$321:
-2017    3D B5 00                  CMP         AX,0x00b5 
-201A    77 03                     JA          L$322 
-201C    E9 B8 FE                  JMP         L$305 
-201F                          L$322:
-201F    C7 84 CE 00 B5 00         MOV         word ptr 0xce[SI],0x00b5 
-2025    E9 AF FE                  JMP         L$305 
+1E2C                          void near TcpSocket::removeSentPackets( long unsigned ):
+1E2C    56                        PUSH        SI 
+1E2D    57                        PUSH        DI 
+1E2E    55                        PUSH        BP 
+1E2F    89 E5                     MOV         BP,SP 
+1E31    83 EC 0A                  SUB         SP,0x000a 
+1E34    89 C6                     MOV         SI,AX 
+1E36    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+1E39    89 5E F6                  MOV         word ptr -0xa[BP],BX 
+1E3C    89 4E F8                  MOV         word ptr -0x8[BP],CX 
+1E3F    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
+1E45    74 03                     JE          L$295 
+1E47    E9 38 01                  JMP         L$311 
+1E4A                          L$295:
+1E4A    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1E4D    89 F3                     MOV         BX,SI 
+1E4F    83 C3 40                  ADD         BX,0x0040 
+1E52    8B 47 04                  MOV         AX,word ptr 0x4[BX] 
+1E55    85 C0                     TEST        AX,AX 
+1E57    74 03                     JE          L$296 
+1E59    E9 42 01                  JMP         L$312 
+1E5C                          L$296:
+1E5C    31 DB                     XOR         BX,BX 
+1E5E                          L$297:
+1E5E    89 46 FC                  MOV         word ptr -0x4[BP],AX 
+1E61    89 DF                     MOV         DI,BX 
+1E63    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
+1E66    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+1E69    85 C0                     TEST        AX,AX 
+1E6B    75 07                     JNE         L$298 
+1E6D    85 DB                     TEST        BX,BX 
+1E6F    75 03                     JNE         L$298 
+1E71    E9 3D 01                  JMP         L$313 
+1E74                          L$298:
+1E74    36 8B 16 00 00            MOV         DX,word ptr SS:long unsigned volatile far Timer_CurrentTicks 
+1E79    36 A1 02 00               MOV         AX,word ptr SS:long unsigned volatile far Timer_CurrentTicks+0x2 
+1E7D    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
+1E80    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
+1E83    3B 46 F8                  CMP         AX,word ptr -0x8[BP] 
+1E86    72 0C                     JB          L$301 
+1E88    74 03                     JE          L$300 
+1E8A                          L$299:
+1E8A    E9 48 01                  JMP         L$315 
+1E8D                          L$300:
+1E8D    8B 07                     MOV         AX,word ptr [BX] 
+1E8F    3B 46 F6                  CMP         AX,word ptr -0xa[BP] 
+1E92    73 F6                     JAE         L$299 
+1E94                          L$301:
+1E94    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+1E97    80 7D 10 01               CMP         byte ptr 0x10[DI],0x01 
+1E9B    74 03                     JE          L$302 
+1E9D    E9 81 00                  JMP         L$307 
+1EA0                          L$302:
+1EA0    89 D3                     MOV         BX,DX 
+1EA2    2B 5D 08                  SUB         BX,word ptr 0x8[DI] 
+1EA5    B1 03                     MOV         CL,0x03 
+1EA7    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1EAA    8B 84 CE 00               MOV         AX,word ptr 0xce[SI] 
+1EAE    D3 E0                     SHL         AX,CL 
+1EB0    89 C1                     MOV         CX,AX 
+1EB2    89 D8                     MOV         AX,BX 
+1EB4    D1 E0                     SHL         AX,0x01 
+1EB6    D1 E0                     SHL         AX,0x01 
+1EB8    01 C8                     ADD         AX,CX 
+1EBA    31 D2                     XOR         DX,DX 
+1EBC    B9 0A 00                  MOV         CX,0x000a 
+1EBF    F7 F1                     DIV         CX 
+1EC1    89 84 CE 00               MOV         word ptr 0xce[SI],AX 
+1EC5    39 C3                     CMP         BX,AX 
+1EC7    72 03                     JB          L$303 
+1EC9    E9 66 01                  JMP         L$321 
+1ECC                          L$303:
+1ECC    29 D8                     SUB         AX,BX 
+1ECE                          L$304:
+1ECE    B1 03                     MOV         CL,0x03 
+1ED0    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1ED3    8B 94 D0 00               MOV         DX,word ptr 0xd0[SI] 
+1ED7    D3 E2                     SHL         DX,CL 
+1ED9    D1 E0                     SHL         AX,0x01 
+1EDB    D1 E0                     SHL         AX,0x01 
+1EDD    01 D0                     ADD         AX,DX 
+1EDF    31 D2                     XOR         DX,DX 
+1EE1    B9 0A 00                  MOV         CX,0x000a 
+1EE4    F7 F1                     DIV         CX 
+1EE6    89 84 D0 00               MOV         word ptr 0xd0[SI],AX 
+1EEA    8B 84 CE 00               MOV         AX,word ptr 0xce[SI] 
+1EEE    85 C0                     TEST        AX,AX 
+1EF0    74 03                     JE          L$305 
+1EF2    E9 46 01                  JMP         L$322 
+1EF5                          L$305:
+1EF5    C7 84 CE 00 01 00         MOV         word ptr 0xce[SI],0x0001 
+1EFB                          L$306:
+1EFB    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
+1F01    74 1E                     JE          L$307 
+1F03    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1F06    FF B4 D0 00               PUSH        word ptr 0xd0[SI] 
+1F0A    FF B4 CE 00               PUSH        word ptr 0xce[SI] 
+1F0E    53                        PUSH        BX 
+1F0F    1E                        PUSH        DS 
+1F10    56                        PUSH        SI 
+1F11    B8 00 00                  MOV         AX,tcp_DATA1 
+1F14    50                        PUSH        AX 
+1F15    B8 EA 08                  MOV         AX,offset L$447 
+1F18    50                        PUSH        AX 
+1F19    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+1F1E    83 C4 0E                  ADD         SP,0x000e 
+1F21                          L$307:
+1F21    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
+1F27    74 1B                     JE          L$308 
+1F29    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+1F2C    FF 75 04                  PUSH        word ptr 0x4[DI] 
+1F2F    FF 75 02                  PUSH        word ptr 0x2[DI] 
+1F32    FF 35                     PUSH        word ptr [DI] 
+1F34    B8 00 00                  MOV         AX,tcp_DATA1 
+1F37    50                        PUSH        AX 
+1F38    B8 22 09                  MOV         AX,offset L$448 
+1F3B    50                        PUSH        AX 
+1F3C    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+1F41    83 C4 0A                  ADD         SP,0x000a 
+1F44                          L$308:
+1F44    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1F47    89 F3                     MOV         BX,SI 
+1F49    83 C3 40                  ADD         BX,0x0040 
+1F4C    83 7F 04 00               CMP         word ptr 0x4[BX],0x0000 
+1F50    75 74                     JNE         L$314 
+1F52                          L$309:
+1F52    36 FF 0E 00 00            DEC         word ptr SS:short unsigned far Tcp::Pending_Sent 
+1F57    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+1F5A    80 7D 13 00               CMP         byte ptr 0x13[DI],0x00 
+1F5E    75 03                     JNE         L$310 
+1F60    E9 E7 FE                  JMP         L$295 
+1F63                          L$310:
+1F63    36 A0 00 00               MOV         AL,byte ptr SS:char unsigned far TcpBuffer::freeXmitBuffers 
+1F67    30 E4                     XOR         AH,AH 
+1F69    89 C3                     MOV         BX,AX 
+1F6B    D1 E3                     SHL         BX,0x01 
+1F6D    D1 E3                     SHL         BX,0x01 
+1F6F    36 89 BF 00 00            MOV         word ptr SS:TcpBuffer far * far TcpBuffer::xmitBuffers[][BX],DI 
+1F74    36 8C 9F 02 00            MOV         word ptr SS:TcpBuffer far * far TcpBuffer::xmitBuffers[]+0x2[BX],DS 
+1F79    FE C0                     INC         AL 
+1F7B    36 A2 00 00               MOV         byte ptr SS:char unsigned far TcpBuffer::freeXmitBuffers,AL 
+1F7F    E9 C8 FE                  JMP         L$295 
+1F82                          L$311:
+1F82    8E DA                     MOV         DS,DX 
+1F84    FF 74 44                  PUSH        word ptr 0x44[SI] 
+1F87    51                        PUSH        CX 
+1F88    53                        PUSH        BX 
+1F89    52                        PUSH        DX 
+1F8A    50                        PUSH        AX 
+1F8B    B8 00 00                  MOV         AX,tcp_DATA1 
+1F8E    50                        PUSH        AX 
+1F8F    B8 A9 08                  MOV         AX,offset L$446 
+1F92    50                        PUSH        AX 
+1F93    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+1F98    83 C4 0E                  ADD         SP,0x000e 
+1F9B    E9 AC FE                  JMP         L$295 
+1F9E                          L$312:
+1F9E    8B 07                     MOV         AX,word ptr [BX] 
+1FA0    D1 E0                     SHL         AX,0x01 
+1FA2    D1 E0                     SHL         AX,0x01 
+1FA4    89 DF                     MOV         DI,BX 
+1FA6    01 C7                     ADD         DI,AX 
+1FA8    8B 5D 06                  MOV         BX,word ptr 0x6[DI] 
+1FAB    8B 45 08                  MOV         AX,word ptr 0x8[DI] 
+1FAE    E9 AD FE                  JMP         L$297 
+1FB1                          L$313:
+1FB1    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1FB4    8B 54 08                  MOV         DX,word ptr 0x8[SI] 
+1FB7    8B 44 0A                  MOV         AX,word ptr 0xa[SI] 
+1FBA    89 54 10                  MOV         word ptr 0x10[SI],DX 
+1FBD    89 44 12                  MOV         word ptr 0x12[SI],AX 
+1FC0    89 EC                     MOV         SP,BP 
+1FC2    5D                        POP         BP 
+1FC3    5F                        POP         DI 
+1FC4    5E                        POP         SI 
+1FC5    C3                        RET         
+1FC6                          L$314:
+1FC6    FF 07                     INC         word ptr [BX] 
+1FC8    C6 47 01 00               MOV         byte ptr 0x1[BX],0x00 
+1FCC    80 27 03                  AND         byte ptr [BX],0x03 
+1FCF    FF 4F 04                  DEC         word ptr 0x4[BX] 
+1FD2    E9 7D FF                  JMP         L$309 
+1FD5                          L$315:
+1FD5    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
+1FD8    3B 46 F8                  CMP         AX,word ptr -0x8[BP] 
+1FDB    77 09                     JA          L$316 
+1FDD    75 36                     JNE         L$320 
+1FDF    8B 07                     MOV         AX,word ptr [BX] 
+1FE1    3B 46 F6                  CMP         AX,word ptr -0xa[BP] 
+1FE4    76 2F                     JBE         L$320 
+1FE6                          L$316:
+1FE6    8B 46 F8                  MOV         AX,word ptr -0x8[BP] 
+1FE9    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1FEC    3B 44 12                  CMP         AX,word ptr 0x12[SI] 
+1FEF    72 0A                     JB          L$317 
+1FF1    75 22                     JNE         L$320 
+1FF3    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
+1FF6    3B 44 10                  CMP         AX,word ptr 0x10[SI] 
+1FF9    73 1A                     JAE         L$320 
+1FFB                          L$317:
+1FFB    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
+1FFE    8B 0F                     MOV         CX,word ptr [BX] 
+2000    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
+2003    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+2006    3B 44 12                  CMP         AX,word ptr 0x12[SI] 
+2009    76 03                     JBE         L$319 
+200B                          L$318:
+200B    E9 86 FE                  JMP         L$301 
+200E                          L$319:
+200E    75 05                     JNE         L$320 
+2010    3B 4C 10                  CMP         CX,word ptr 0x10[SI] 
+2013    73 F6                     JAE         L$318 
+2015                          L$320:
+2015    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+2018    8B 45 3C                  MOV         AX,word ptr 0x3c[DI] 
+201B    8B 5D 3E                  MOV         BX,word ptr 0x3e[DI] 
+201E    86 E0                     XCHG        AL,AH 
+2020    86 FB                     XCHG        BL,BH 
+2022    93                        XCHG        AX,BX 
+2023    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+2026    89 44 10                  MOV         word ptr 0x10[SI],AX 
+2029    89 5C 12                  MOV         word ptr 0x12[SI],BX 
+202C    89 EC                     MOV         SP,BP 
+202E    5D                        POP         BP 
+202F    5F                        POP         DI 
+2030    5E                        POP         SI 
+2031    C3                        RET         
+2032                          L$321:
+2032    89 D8                     MOV         AX,BX 
+2034    2B 84 CE 00               SUB         AX,word ptr 0xce[SI] 
+2038    E9 93 FE                  JMP         L$304 
+203B                          L$322:
+203B    3D B5 00                  CMP         AX,0x00b5 
+203E    77 03                     JA          L$323 
+2040    E9 B8 FE                  JMP         L$306 
+2043                          L$323:
+2043    C7 84 CE 00 B5 00         MOV         word ptr 0xce[SI],0x00b5 
+2049    E9 AF FE                  JMP         L$306 
 
-Routine Size: 544 bytes,    Routine Base: tcp_TEXT + 1E08
+Routine Size: 544 bytes,    Routine Base: tcp_TEXT + 1E2C
 
-2028                          char signed near TcpSocket::addToRcvBuf( char unsigned far *, short unsigned ):
-2028    56                        PUSH        SI 
-2029    57                        PUSH        DI 
-202A    55                        PUSH        BP 
-202B    89 E5                     MOV         BP,SP 
-202D    83 EC 08                  SUB         SP,0x0008 
-2030    89 C6                     MOV         SI,AX 
-2032    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-2035    89 5E FC                  MOV         word ptr -0x4[BP],BX 
-2038    89 CF                     MOV         DI,CX 
-203A    8E DA                     MOV         DS,DX 
-203C    8B 84 C6 00               MOV         AX,word ptr 0xc6[SI] 
-2040    2B 84 C4 00               SUB         AX,word ptr 0xc4[SI] 
-2044    3B 46 08                  CMP         AX,word ptr 0x8[BP] 
-2047    72 49                     JB          L$325 
-2049    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
-204F    75 45                     JNE         L$326 
-2051                          L$323:
-2051    8B 46 08                  MOV         AX,word ptr 0x8[BP] 
-2054    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2057    01 84 C4 00               ADD         word ptr 0xc4[SI],AX 
-205B    03 84 C2 00               ADD         AX,word ptr 0xc2[SI] 
-205F    3B 84 C6 00               CMP         AX,word ptr 0xc6[SI] 
-2063    73 4C                     JAE         L$327 
-2065    8B 84 BC 00               MOV         AX,word ptr 0xbc[SI] 
-2069    8B 94 BE 00               MOV         DX,word ptr 0xbe[SI] 
-206D    03 84 C2 00               ADD         AX,word ptr 0xc2[SI] 
-2071    FF 76 08                  PUSH        word ptr 0x8[BP] 
-2074    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
-2077    89 F9                     MOV         CX,DI 
-2079    9A 00 00 00 00            CALL        memcpy_ 
-207E    8B 46 08                  MOV         AX,word ptr 0x8[BP] 
-2081    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2084    01 84 C2 00               ADD         word ptr 0xc2[SI],AX 
-2088    30 C0                     XOR         AL,AL 
-208A                          L$324:
-208A    89 EC                     MOV         SP,BP 
-208C    5D                        POP         BP 
-208D    5F                        POP         DI 
-208E    5E                        POP         SI 
-208F    C2 02 00                  RET         0x0002 
-2092                          L$325:
-2092    B0 FF                     MOV         AL,0xff 
-2094    EB F4                     JMP         L$324 
-2096                          L$326:
-2096    FF 76 08                  PUSH        word ptr 0x8[BP] 
-2099    FF B4 C4 00               PUSH        word ptr 0xc4[SI] 
-209D    52                        PUSH        DX 
-209E    56                        PUSH        SI 
-209F    B8 00 00                  MOV         AX,tcp_DATA1 
-20A2    50                        PUSH        AX 
-20A3    B8 56 09                  MOV         AX,offset L$448 
-20A6    50                        PUSH        AX 
-20A7    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-20AC    83 C4 0C                  ADD         SP,0x000c 
-20AF    EB A0                     JMP         L$323 
-20B1                          L$327:
-20B1    8B 84 C6 00               MOV         AX,word ptr 0xc6[SI] 
-20B5    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-20B8    8B 84 C2 00               MOV         AX,word ptr 0xc2[SI] 
-20BC    29 46 FA                  SUB         word ptr -0x6[BP],AX 
-20BF    8B 84 BC 00               MOV         AX,word ptr 0xbc[SI] 
-20C3    8B 94 BE 00               MOV         DX,word ptr 0xbe[SI] 
-20C7    03 84 C2 00               ADD         AX,word ptr 0xc2[SI] 
-20CB    FF 76 FA                  PUSH        word ptr -0x6[BP] 
-20CE    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
-20D1    89 F9                     MOV         CX,DI 
-20D3    9A 00 00 00 00            CALL        memcpy_ 
-20D8    8B 46 08                  MOV         AX,word ptr 0x8[BP] 
-20DB    2B 46 FA                  SUB         AX,word ptr -0x6[BP] 
-20DE    89 46 F8                  MOV         word ptr -0x8[BP],AX 
-20E1    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
-20E4    03 5E FA                  ADD         BX,word ptr -0x6[BP] 
-20E7    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-20EA    8B 84 BC 00               MOV         AX,word ptr 0xbc[SI] 
-20EE    8B 94 BE 00               MOV         DX,word ptr 0xbe[SI] 
-20F2    FF 76 F8                  PUSH        word ptr -0x8[BP] 
+204C                          char signed near TcpSocket::addToRcvBuf( char unsigned far *, short unsigned ):
+204C    56                        PUSH        SI 
+204D    57                        PUSH        DI 
+204E    55                        PUSH        BP 
+204F    89 E5                     MOV         BP,SP 
+2051    83 EC 08                  SUB         SP,0x0008 
+2054    89 C6                     MOV         SI,AX 
+2056    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+2059    89 5E FC                  MOV         word ptr -0x4[BP],BX 
+205C    89 CF                     MOV         DI,CX 
+205E    8E DA                     MOV         DS,DX 
+2060    8B 84 C6 00               MOV         AX,word ptr 0xc6[SI] 
+2064    2B 84 C4 00               SUB         AX,word ptr 0xc4[SI] 
+2068    3B 46 08                  CMP         AX,word ptr 0x8[BP] 
+206B    72 49                     JB          L$326 
+206D    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
+2073    75 45                     JNE         L$327 
+2075                          L$324:
+2075    8B 46 08                  MOV         AX,word ptr 0x8[BP] 
+2078    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+207B    01 84 C4 00               ADD         word ptr 0xc4[SI],AX 
+207F    03 84 C2 00               ADD         AX,word ptr 0xc2[SI] 
+2083    3B 84 C6 00               CMP         AX,word ptr 0xc6[SI] 
+2087    73 4C                     JAE         L$328 
+2089    8B 84 BC 00               MOV         AX,word ptr 0xbc[SI] 
+208D    8B 94 BE 00               MOV         DX,word ptr 0xbe[SI] 
+2091    03 84 C2 00               ADD         AX,word ptr 0xc2[SI] 
+2095    FF 76 08                  PUSH        word ptr 0x8[BP] 
+2098    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
+209B    89 F9                     MOV         CX,DI 
+209D    9A 00 00 00 00            CALL        memcpy_ 
+20A2    8B 46 08                  MOV         AX,word ptr 0x8[BP] 
+20A5    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+20A8    01 84 C2 00               ADD         word ptr 0xc2[SI],AX 
+20AC    30 C0                     XOR         AL,AL 
+20AE                          L$325:
+20AE    89 EC                     MOV         SP,BP 
+20B0    5D                        POP         BP 
+20B1    5F                        POP         DI 
+20B2    5E                        POP         SI 
+20B3    C2 02 00                  RET         0x0002 
+20B6                          L$326:
+20B6    B0 FF                     MOV         AL,0xff 
+20B8    EB F4                     JMP         L$325 
+20BA                          L$327:
+20BA    FF 76 08                  PUSH        word ptr 0x8[BP] 
+20BD    FF B4 C4 00               PUSH        word ptr 0xc4[SI] 
+20C1    52                        PUSH        DX 
+20C2    56                        PUSH        SI 
+20C3    B8 00 00                  MOV         AX,tcp_DATA1 
+20C6    50                        PUSH        AX 
+20C7    B8 56 09                  MOV         AX,offset L$449 
+20CA    50                        PUSH        AX 
+20CB    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+20D0    83 C4 0C                  ADD         SP,0x000c 
+20D3    EB A0                     JMP         L$324 
+20D5                          L$328:
+20D5    8B 84 C6 00               MOV         AX,word ptr 0xc6[SI] 
+20D9    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+20DC    8B 84 C2 00               MOV         AX,word ptr 0xc2[SI] 
+20E0    29 46 FA                  SUB         word ptr -0x6[BP],AX 
+20E3    8B 84 BC 00               MOV         AX,word ptr 0xbc[SI] 
+20E7    8B 94 BE 00               MOV         DX,word ptr 0xbe[SI] 
+20EB    03 84 C2 00               ADD         AX,word ptr 0xc2[SI] 
+20EF    FF 76 FA                  PUSH        word ptr -0x6[BP] 
+20F2    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
 20F5    89 F9                     MOV         CX,DI 
 20F7    9A 00 00 00 00            CALL        memcpy_ 
-20FC    8B 46 F8                  MOV         AX,word ptr -0x8[BP] 
-20FF    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2102    89 84 C2 00               MOV         word ptr 0xc2[SI],AX 
-2106    30 C0                     XOR         AL,AL 
-2108    89 EC                     MOV         SP,BP 
-210A    5D                        POP         BP 
-210B    5F                        POP         DI 
-210C    5E                        POP         SI 
-210D    C2 02 00                  RET         0x0002 
+20FC    8B 46 08                  MOV         AX,word ptr 0x8[BP] 
+20FF    2B 46 FA                  SUB         AX,word ptr -0x6[BP] 
+2102    89 46 F8                  MOV         word ptr -0x8[BP],AX 
+2105    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
+2108    03 5E FA                  ADD         BX,word ptr -0x6[BP] 
+210B    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+210E    8B 84 BC 00               MOV         AX,word ptr 0xbc[SI] 
+2112    8B 94 BE 00               MOV         DX,word ptr 0xbe[SI] 
+2116    FF 76 F8                  PUSH        word ptr -0x8[BP] 
+2119    89 F9                     MOV         CX,DI 
+211B    9A 00 00 00 00            CALL        memcpy_ 
+2120    8B 46 F8                  MOV         AX,word ptr -0x8[BP] 
+2123    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+2126    89 84 C2 00               MOV         word ptr 0xc2[SI],AX 
+212A    30 C0                     XOR         AL,AL 
+212C    89 EC                     MOV         SP,BP 
+212E    5D                        POP         BP 
+212F    5F                        POP         DI 
+2130    5E                        POP         SI 
+2131    C2 02 00                  RET         0x0002 
 
-Routine Size: 232 bytes,    Routine Base: tcp_TEXT + 2028
+Routine Size: 232 bytes,    Routine Base: tcp_TEXT + 204C
 
-2110                          short far TcpSocket::recv( char unsigned far *, short unsigned ):
-2110    56                        PUSH        SI 
-2111    57                        PUSH        DI 
-2112    55                        PUSH        BP 
-2113    89 E5                     MOV         BP,SP 
-2115    83 EC 0C                  SUB         SP,0x000c 
-2118    89 C6                     MOV         SI,AX 
-211A    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-211D    89 5E FA                  MOV         word ptr -0x6[BP],BX 
-2120    89 4E FC                  MOV         word ptr -0x4[BP],CX 
-2123    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
-2126    8E DA                     MOV         DS,DX 
-2128    8B 84 C6 00               MOV         AX,word ptr 0xc6[SI] 
-212C    2B 84 C4 00               SUB         AX,word ptr 0xc4[SI] 
-2130    89 46 F8                  MOV         word ptr -0x8[BP],AX 
-2133    80 7C 20 05               CMP         byte ptr 0x20[SI],0x05 
-2137    73 5E                     JAE         L$331 
-2139    36 A0 00 00               MOV         AL,byte ptr SS:short unsigned far Trace_Debugging 
-213D    A8 20                     TEST        AL,0x20 
-213F    74 50                     JE          L$330 
-2141                          L$328:
-2141    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
-2147    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-214A    8A 5C 20                  MOV         BL,byte ptr 0x20[SI] 
-214D    30 FF                     XOR         BH,BH 
-214F    D1 E3                     SHL         BX,0x01 
-2151    D1 E3                     SHL         BX,0x01 
-2153    36 FF B7 02 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[]+0x2[BX] 
-2158    36 FF B7 00 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[][BX] 
-215D    FF 34                     PUSH        word ptr [SI] 
-215F    FF 74 06                  PUSH        word ptr 0x6[SI] 
-2162    8A 44 05                  MOV         AL,byte ptr 0x5[SI] 
-2165    30 E4                     XOR         AH,AH 
-2167    50                        PUSH        AX 
-2168    8A 44 04                  MOV         AL,byte ptr 0x4[SI] 
-216B    50                        PUSH        AX 
-216C    8A 44 03                  MOV         AL,byte ptr 0x3[SI] 
-216F    50                        PUSH        AX 
-2170    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
-2173    50                        PUSH        AX 
-2174    1E                        PUSH        DS 
-2175    56                        PUSH        SI 
-2176    B8 00 00                  MOV         AX,tcp_DATA1 
-2179    50                        PUSH        AX 
-217A    B8 85 09                  MOV         AX,offset L$449 
-217D    50                        PUSH        AX 
-217E    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-2183    83 C4 18                  ADD         SP,0x0018 
-2186                          L$329:
-2186    B8 FA FF                  MOV         AX,0xfffa 
-2189    89 EC                     MOV         SP,BP 
-218B    5D                        POP         BP 
-218C    5F                        POP         DI 
-218D    5E                        POP         SI 
-218E    CA 02 00                  RETF        0x0002 
-2191                          L$330:
-2191    A8 01                     TEST        AL,0x01 
-2193    75 AC                     JNE         L$328 
-2195    EB EF                     JMP         L$329 
-2197                          L$331:
-2197    8B 84 C4 00               MOV         AX,word ptr 0xc4[SI] 
-219B    85 C0                     TEST        AX,AX 
-219D    75 03                     JNE         L$333 
-219F                          L$332:
-219F    E9 91 00                  JMP         L$339 
-21A2                          L$333:
-21A2    85 DB                     TEST        BX,BX 
-21A4    74 F9                     JE          L$332 
-21A6    89 DF                     MOV         DI,BX 
-21A8    39 C3                     CMP         BX,AX 
-21AA    76 02                     JBE         L$334 
-21AC    89 C7                     MOV         DI,AX 
-21AE                          L$334:
-21AE    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
-21B4    74 1A                     JE          L$335 
-21B6    57                        PUSH        DI 
-21B7    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-21BA    FF B4 C4 00               PUSH        word ptr 0xc4[SI] 
-21BE    1E                        PUSH        DS 
-21BF    56                        PUSH        SI 
-21C0    B8 00 00                  MOV         AX,tcp_DATA1 
-21C3    50                        PUSH        AX 
-21C4    B8 BE 09                  MOV         AX,offset L$450 
-21C7    50                        PUSH        AX 
-21C8    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-21CD    83 C4 0C                  ADD         SP,0x000c 
-21D0                          L$335:
-21D0    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-21D3    29 BC C4 00               SUB         word ptr 0xc4[SI],DI 
-21D7    8B 84 C0 00               MOV         AX,word ptr 0xc0[SI] 
-21DB    01 F8                     ADD         AX,DI 
-21DD    3B 84 C6 00               CMP         AX,word ptr 0xc6[SI] 
-21E1    73 5C                     JAE         L$341 
-21E3    57                        PUSH        DI 
-21E4    8B 9C BC 00               MOV         BX,word ptr 0xbc[SI] 
-21E8    8B 8C BE 00               MOV         CX,word ptr 0xbe[SI] 
-21EC    03 9C C0 00               ADD         BX,word ptr 0xc0[SI] 
-21F0    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-21F3    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
-21F6    9A 00 00 00 00            CALL        memcpy_ 
-21FB    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-21FE    01 BC C0 00               ADD         word ptr 0xc0[SI],DI 
-2202                          L$336:
-2202    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2205    8B 84 C6 00               MOV         AX,word ptr 0xc6[SI] 
-2209    2B 84 C4 00               SUB         AX,word ptr 0xc4[SI] 
-220D    83 7E F8 00               CMP         word ptr -0x8[BP],0x0000 
-2211    75 2A                     JNE         L$340 
-2213                          L$337:
-2213    31 DB                     XOR         BX,BX 
-2215    89 F0                     MOV         AX,SI 
-2217    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-221A    E8 00 00                  CALL        void near TcpSocket::sendPureAck( bool ) 
-221D    36 83 06 00 00 01         ADD         word ptr SS:long unsigned far Tcp::OurWindowReopened,0x0001 
-2223    36 83 16 02 00 00         ADC         word ptr SS:long unsigned far Tcp::OurWindowReopened+0x2,0x0000 
-2229                          L$338:
-2229    89 F8                     MOV         AX,DI 
-222B    89 EC                     MOV         SP,BP 
-222D    5D                        POP         BP 
-222E    5F                        POP         DI 
-222F    5E                        POP         SI 
-2230    CA 02 00                  RETF        0x0002 
-2233                          L$339:
-2233    31 C0                     XOR         AX,AX 
-2235    89 EC                     MOV         SP,BP 
-2237    5D                        POP         BP 
-2238    5F                        POP         DI 
-2239    5E                        POP         SI 
-223A    CA 02 00                  RETF        0x0002 
-223D                          L$340:
-223D    EB 55                     JMP         L$342 
-223F                          L$341:
-223F    8B 84 C6 00               MOV         AX,word ptr 0xc6[SI] 
-2243    89 46 F6                  MOV         word ptr -0xa[BP],AX 
-2246    8B 84 C0 00               MOV         AX,word ptr 0xc0[SI] 
-224A    29 46 F6                  SUB         word ptr -0xa[BP],AX 
-224D    FF 76 F6                  PUSH        word ptr -0xa[BP] 
-2250    8B 9C BC 00               MOV         BX,word ptr 0xbc[SI] 
-2254    8B 8C BE 00               MOV         CX,word ptr 0xbe[SI] 
-2258    01 C3                     ADD         BX,AX 
-225A    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-225D    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
-2260    9A 00 00 00 00            CALL        memcpy_ 
-2265    89 F8                     MOV         AX,DI 
-2267    2B 46 F6                  SUB         AX,word ptr -0xa[BP] 
-226A    89 46 F4                  MOV         word ptr -0xc[BP],AX 
-226D    50                        PUSH        AX 
-226E    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2271    8B 9C BC 00               MOV         BX,word ptr 0xbc[SI] 
-2275    8B 8C BE 00               MOV         CX,word ptr 0xbe[SI] 
-2279    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-227C    03 46 F6                  ADD         AX,word ptr -0xa[BP] 
-227F    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
-2282    9A 00 00 00 00            CALL        memcpy_ 
-2287    8B 46 F4                  MOV         AX,word ptr -0xc[BP] 
-228A    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-228D    89 84 C0 00               MOV         word ptr 0xc0[SI],AX 
-2291    E9 6E FF                  JMP         L$336 
-2294                          L$342:
-2294    8B 9C C6 00               MOV         BX,word ptr 0xc6[SI] 
-2298    D1 EB                     SHR         BX,0x01 
-229A    3B 5E F8                  CMP         BX,word ptr -0x8[BP] 
-229D    76 8A                     JBE         L$338 
-229F    39 D8                     CMP         AX,BX 
-22A1    72 03                     JB          L$343 
-22A3    E9 6D FF                  JMP         L$337 
-22A6                          L$343:
-22A6    89 F8                     MOV         AX,DI 
-22A8    89 EC                     MOV         SP,BP 
-22AA    5D                        POP         BP 
-22AB    5F                        POP         DI 
-22AC    5E                        POP         SI 
-22AD    CA 02 00                  RETF        0x0002 
+2134                          short far TcpSocket::recv( char unsigned far *, short unsigned ):
+2134    56                        PUSH        SI 
+2135    57                        PUSH        DI 
+2136    55                        PUSH        BP 
+2137    89 E5                     MOV         BP,SP 
+2139    83 EC 0C                  SUB         SP,0x000c 
+213C    89 C6                     MOV         SI,AX 
+213E    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+2141    89 5E FA                  MOV         word ptr -0x6[BP],BX 
+2144    89 4E FC                  MOV         word ptr -0x4[BP],CX 
+2147    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
+214A    8E DA                     MOV         DS,DX 
+214C    8B 84 C6 00               MOV         AX,word ptr 0xc6[SI] 
+2150    2B 84 C4 00               SUB         AX,word ptr 0xc4[SI] 
+2154    89 46 F8                  MOV         word ptr -0x8[BP],AX 
+2157    80 7C 20 05               CMP         byte ptr 0x20[SI],0x05 
+215B    73 5E                     JAE         L$332 
+215D    36 A0 00 00               MOV         AL,byte ptr SS:short unsigned far Trace_Debugging 
+2161    A8 20                     TEST        AL,0x20 
+2163    74 50                     JE          L$331 
+2165                          L$329:
+2165    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
+216B    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+216E    8A 5C 20                  MOV         BL,byte ptr 0x20[SI] 
+2171    30 FF                     XOR         BH,BH 
+2173    D1 E3                     SHL         BX,0x01 
+2175    D1 E3                     SHL         BX,0x01 
+2177    36 FF B7 02 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[]+0x2[BX] 
+217C    36 FF B7 00 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[][BX] 
+2181    FF 34                     PUSH        word ptr [SI] 
+2183    FF 74 06                  PUSH        word ptr 0x6[SI] 
+2186    8A 44 05                  MOV         AL,byte ptr 0x5[SI] 
+2189    30 E4                     XOR         AH,AH 
+218B    50                        PUSH        AX 
+218C    8A 44 04                  MOV         AL,byte ptr 0x4[SI] 
+218F    50                        PUSH        AX 
+2190    8A 44 03                  MOV         AL,byte ptr 0x3[SI] 
+2193    50                        PUSH        AX 
+2194    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
+2197    50                        PUSH        AX 
+2198    1E                        PUSH        DS 
+2199    56                        PUSH        SI 
+219A    B8 00 00                  MOV         AX,tcp_DATA1 
+219D    50                        PUSH        AX 
+219E    B8 85 09                  MOV         AX,offset L$450 
+21A1    50                        PUSH        AX 
+21A2    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+21A7    83 C4 18                  ADD         SP,0x0018 
+21AA                          L$330:
+21AA    B8 FA FF                  MOV         AX,0xfffa 
+21AD    89 EC                     MOV         SP,BP 
+21AF    5D                        POP         BP 
+21B0    5F                        POP         DI 
+21B1    5E                        POP         SI 
+21B2    CA 02 00                  RETF        0x0002 
+21B5                          L$331:
+21B5    A8 01                     TEST        AL,0x01 
+21B7    75 AC                     JNE         L$329 
+21B9    EB EF                     JMP         L$330 
+21BB                          L$332:
+21BB    8B 84 C4 00               MOV         AX,word ptr 0xc4[SI] 
+21BF    85 C0                     TEST        AX,AX 
+21C1    75 03                     JNE         L$334 
+21C3                          L$333:
+21C3    E9 91 00                  JMP         L$340 
+21C6                          L$334:
+21C6    85 DB                     TEST        BX,BX 
+21C8    74 F9                     JE          L$333 
+21CA    89 DF                     MOV         DI,BX 
+21CC    39 C3                     CMP         BX,AX 
+21CE    76 02                     JBE         L$335 
+21D0    89 C7                     MOV         DI,AX 
+21D2                          L$335:
+21D2    36 F6 06 00 00 20         TEST        byte ptr SS:short unsigned far Trace_Debugging,0x20 
+21D8    74 1A                     JE          L$336 
+21DA    57                        PUSH        DI 
+21DB    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+21DE    FF B4 C4 00               PUSH        word ptr 0xc4[SI] 
+21E2    1E                        PUSH        DS 
+21E3    56                        PUSH        SI 
+21E4    B8 00 00                  MOV         AX,tcp_DATA1 
+21E7    50                        PUSH        AX 
+21E8    B8 BE 09                  MOV         AX,offset L$451 
+21EB    50                        PUSH        AX 
+21EC    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+21F1    83 C4 0C                  ADD         SP,0x000c 
+21F4                          L$336:
+21F4    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+21F7    29 BC C4 00               SUB         word ptr 0xc4[SI],DI 
+21FB    8B 84 C0 00               MOV         AX,word ptr 0xc0[SI] 
+21FF    01 F8                     ADD         AX,DI 
+2201    3B 84 C6 00               CMP         AX,word ptr 0xc6[SI] 
+2205    73 5C                     JAE         L$342 
+2207    57                        PUSH        DI 
+2208    8B 9C BC 00               MOV         BX,word ptr 0xbc[SI] 
+220C    8B 8C BE 00               MOV         CX,word ptr 0xbe[SI] 
+2210    03 9C C0 00               ADD         BX,word ptr 0xc0[SI] 
+2214    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+2217    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
+221A    9A 00 00 00 00            CALL        memcpy_ 
+221F    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+2222    01 BC C0 00               ADD         word ptr 0xc0[SI],DI 
+2226                          L$337:
+2226    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+2229    8B 84 C6 00               MOV         AX,word ptr 0xc6[SI] 
+222D    2B 84 C4 00               SUB         AX,word ptr 0xc4[SI] 
+2231    83 7E F8 00               CMP         word ptr -0x8[BP],0x0000 
+2235    75 2A                     JNE         L$341 
+2237                          L$338:
+2237    31 DB                     XOR         BX,BX 
+2239    89 F0                     MOV         AX,SI 
+223B    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+223E    E8 00 00                  CALL        void near TcpSocket::sendPureAck( bool ) 
+2241    36 83 06 00 00 01         ADD         word ptr SS:long unsigned far Tcp::OurWindowReopened,0x0001 
+2247    36 83 16 02 00 00         ADC         word ptr SS:long unsigned far Tcp::OurWindowReopened+0x2,0x0000 
+224D                          L$339:
+224D    89 F8                     MOV         AX,DI 
+224F    89 EC                     MOV         SP,BP 
+2251    5D                        POP         BP 
+2252    5F                        POP         DI 
+2253    5E                        POP         SI 
+2254    CA 02 00                  RETF        0x0002 
+2257                          L$340:
+2257    31 C0                     XOR         AX,AX 
+2259    89 EC                     MOV         SP,BP 
+225B    5D                        POP         BP 
+225C    5F                        POP         DI 
+225D    5E                        POP         SI 
+225E    CA 02 00                  RETF        0x0002 
+2261                          L$341:
+2261    EB 55                     JMP         L$343 
+2263                          L$342:
+2263    8B 84 C6 00               MOV         AX,word ptr 0xc6[SI] 
+2267    89 46 F6                  MOV         word ptr -0xa[BP],AX 
+226A    8B 84 C0 00               MOV         AX,word ptr 0xc0[SI] 
+226E    29 46 F6                  SUB         word ptr -0xa[BP],AX 
+2271    FF 76 F6                  PUSH        word ptr -0xa[BP] 
+2274    8B 9C BC 00               MOV         BX,word ptr 0xbc[SI] 
+2278    8B 8C BE 00               MOV         CX,word ptr 0xbe[SI] 
+227C    01 C3                     ADD         BX,AX 
+227E    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+2281    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
+2284    9A 00 00 00 00            CALL        memcpy_ 
+2289    89 F8                     MOV         AX,DI 
+228B    2B 46 F6                  SUB         AX,word ptr -0xa[BP] 
+228E    89 46 F4                  MOV         word ptr -0xc[BP],AX 
+2291    50                        PUSH        AX 
+2292    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+2295    8B 9C BC 00               MOV         BX,word ptr 0xbc[SI] 
+2299    8B 8C BE 00               MOV         CX,word ptr 0xbe[SI] 
+229D    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+22A0    03 46 F6                  ADD         AX,word ptr -0xa[BP] 
+22A3    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
+22A6    9A 00 00 00 00            CALL        memcpy_ 
+22AB    8B 46 F4                  MOV         AX,word ptr -0xc[BP] 
+22AE    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+22B1    89 84 C0 00               MOV         word ptr 0xc0[SI],AX 
+22B5    E9 6E FF                  JMP         L$337 
+22B8                          L$343:
+22B8    8B 9C C6 00               MOV         BX,word ptr 0xc6[SI] 
+22BC    D1 EB                     SHR         BX,0x01 
+22BE    3B 5E F8                  CMP         BX,word ptr -0x8[BP] 
+22C1    76 8A                     JBE         L$339 
+22C3    39 D8                     CMP         AX,BX 
+22C5    72 03                     JB          L$344 
+22C7    E9 6D FF                  JMP         L$338 
+22CA                          L$344:
+22CA    89 F8                     MOV         AX,DI 
+22CC    89 EC                     MOV         SP,BP 
+22CE    5D                        POP         BP 
+22CF    5F                        POP         DI 
+22D0    5E                        POP         SI 
+22D1    CA 02 00                  RETF        0x0002 
 
-Routine Size: 416 bytes,    Routine Base: tcp_TEXT + 2110
+Routine Size: 416 bytes,    Routine Base: tcp_TEXT + 2134
 
-22B0                          short far TcpSocket::send( char unsigned far *, short unsigned ):
-22B0    56                        PUSH        SI 
-22B1    57                        PUSH        DI 
-22B2    55                        PUSH        BP 
-22B3    89 E5                     MOV         BP,SP 
-22B5    83 EC 0C                  SUB         SP,0x000c 
-22B8    89 C6                     MOV         SI,AX 
-22BA    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-22BD    89 5E F4                  MOV         word ptr -0xc[BP],BX 
-22C0    89 4E F6                  MOV         word ptr -0xa[BP],CX 
-22C3    8E DA                     MOV         DS,DX 
-22C5    80 7C 20 05               CMP         byte ptr 0x20[SI],0x05 
-22C9    74 5E                     JE          L$348 
-22CB    36 A0 00 00               MOV         AL,byte ptr SS:short unsigned far Trace_Debugging 
-22CF    A8 20                     TEST        AL,0x20 
-22D1    74 50                     JE          L$347 
-22D3                          L$344:
-22D3    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
-22D9    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-22DC    8A 5C 20                  MOV         BL,byte ptr 0x20[SI] 
-22DF    30 FF                     XOR         BH,BH 
-22E1    D1 E3                     SHL         BX,0x01 
-22E3    D1 E3                     SHL         BX,0x01 
-22E5    36 FF B7 02 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[]+0x2[BX] 
-22EA    36 FF B7 00 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[][BX] 
-22EF    FF 34                     PUSH        word ptr [SI] 
-22F1    FF 74 06                  PUSH        word ptr 0x6[SI] 
-22F4    8A 44 05                  MOV         AL,byte ptr 0x5[SI] 
-22F7    30 E4                     XOR         AH,AH 
-22F9    50                        PUSH        AX 
-22FA    8A 44 04                  MOV         AL,byte ptr 0x4[SI] 
-22FD    50                        PUSH        AX 
-22FE    8A 44 03                  MOV         AL,byte ptr 0x3[SI] 
-2301    50                        PUSH        AX 
-2302    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
-2305    50                        PUSH        AX 
-2306    1E                        PUSH        DS 
-2307    56                        PUSH        SI 
-2308    B8 00 00                  MOV         AX,tcp_DATA1 
-230B    50                        PUSH        AX 
-230C    B8 F0 09                  MOV         AX,offset L$451 
-230F    50                        PUSH        AX 
-2310    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-2315    83 C4 18                  ADD         SP,0x0018 
-2318                          L$345:
-2318    B8 FF FF                  MOV         AX,0xffff 
-231B                          L$346:
-231B    89 EC                     MOV         SP,BP 
-231D    5D                        POP         BP 
-231E    5F                        POP         DI 
-231F    5E                        POP         SI 
-2320    CA 02 00                  RETF        0x0002 
-2323                          L$347:
-2323    A8 01                     TEST        AL,0x01 
-2325    75 AC                     JNE         L$344 
-2327    EB EF                     JMP         L$345 
-2329                          L$348:
-2329    8B 44 28                  MOV         AX,word ptr 0x28[SI] 
-232C    85 C0                     TEST        AX,AX 
-232E    74 EB                     JE          L$346 
-2330    C7 46 FC 00 00            MOV         word ptr -0x4[BP],0x0000 
-2335                          L$349:
-2335    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-2338    3B 46 0A                  CMP         AX,word ptr 0xa[BP] 
-233B    72 03                     JB          L$351 
-233D                          L$350:
-233D    E9 96 00                  JMP         L$359 
-2340                          L$351:
-2340    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2343    89 F3                     MOV         BX,SI 
-2345    83 C3 2A                  ADD         BX,0x002a 
-2348    83 7F 04 04               CMP         word ptr 0x4[BX],0x0004 
-234C    73 EF                     JAE         L$350 
-234E    36 A0 00 00               MOV         AL,byte ptr SS:char unsigned far TcpBuffer::freeXmitBuffers 
-2352    84 C0                     TEST        AL,AL 
-2354    74 71                     JE          L$356 
-2356    36 FE 0E 00 00            DEC         byte ptr SS:char unsigned far TcpBuffer::freeXmitBuffers 
-235B    36 A0 00 00               MOV         AL,byte ptr SS:char unsigned far TcpBuffer::freeXmitBuffers 
-235F    30 E4                     XOR         AH,AH 
-2361    89 C7                     MOV         DI,AX 
-2363    D1 E7                     SHL         DI,0x01 
-2365    D1 E7                     SHL         DI,0x01 
-2367    36 8B 9D 00 00            MOV         BX,word ptr SS:TcpBuffer far * far TcpBuffer::xmitBuffers[][DI] 
-236C    36 8B 85 02 00            MOV         AX,word ptr SS:TcpBuffer far * far TcpBuffer::xmitBuffers[]+0x2[DI] 
-2371                          L$352:
-2371    89 5E F8                  MOV         word ptr -0x8[BP],BX 
-2374    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-2377    85 C0                     TEST        AX,AX 
-2379    75 04                     JNE         L$353 
-237B    85 DB                     TEST        BX,BX 
-237D    74 57                     JE          L$359 
-237F                          L$353:
-237F    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2382    8B 44 26                  MOV         AX,word ptr 0x26[SI] 
-2385    3B 44 28                  CMP         AX,word ptr 0x28[SI] 
-2388    73 43                     JAE         L$357 
-238A    89 C3                     MOV         BX,AX 
-238C                          L$354:
-238C    89 DF                     MOV         DI,BX 
-238E    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
-2391    2B 46 FC                  SUB         AX,word ptr -0x4[BP] 
-2394    39 D8                     CMP         AX,BX 
-2396    72 3A                     JB          L$358 
-2398                          L$355:
-2398    8B 46 F8                  MOV         AX,word ptr -0x8[BP] 
-239B    05 4C 00                  ADD         AX,0x004c 
-239E    57                        PUSH        DI 
-239F    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
-23A2    03 5E FC                  ADD         BX,word ptr -0x4[BP] 
-23A5    8B 4E F6                  MOV         CX,word ptr -0xa[BP] 
-23A8    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
-23AB    9A 00 00 00 00            CALL        memcpy_ 
-23B0    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
-23B3    89 7F 04                  MOV         word ptr 0x4[BX],DI 
-23B6    8C D9                     MOV         CX,DS 
-23B8    89 F0                     MOV         AX,SI 
-23BA    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-23BD    0E                        PUSH        CS 
-23BE    E8 00 00                  CALL        short far TcpSocket::enqueue( TcpBuffer far * ) 
-23C1    01 7E FC                  ADD         word ptr -0x4[BP],DI 
-23C4    E9 6E FF                  JMP         L$349 
-23C7                          L$356:
-23C7    31 DB                     XOR         BX,BX 
-23C9    30 E4                     XOR         AH,AH 
-23CB    EB A4                     JMP         L$352 
-23CD                          L$357:
-23CD    8B 5C 28                  MOV         BX,word ptr 0x28[SI] 
-23D0    EB BA                     JMP         L$354 
-23D2                          L$358:
-23D2    89 C7                     MOV         DI,AX 
-23D4    EB C2                     JMP         L$355 
-23D6                          L$359:
-23D6    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-23D9    89 EC                     MOV         SP,BP 
-23DB    5D                        POP         BP 
-23DC    5F                        POP         DI 
-23DD    5E                        POP         SI 
-23DE    CA 02 00                  RETF        0x0002 
-23E1    FC                        CLD         
+22D4                          short far TcpSocket::send( char unsigned far *, short unsigned ):
+22D4    56                        PUSH        SI 
+22D5    57                        PUSH        DI 
+22D6    55                        PUSH        BP 
+22D7    89 E5                     MOV         BP,SP 
+22D9    83 EC 0C                  SUB         SP,0x000c 
+22DC    89 C6                     MOV         SI,AX 
+22DE    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+22E1    89 5E F4                  MOV         word ptr -0xc[BP],BX 
+22E4    89 4E F6                  MOV         word ptr -0xa[BP],CX 
+22E7    8E DA                     MOV         DS,DX 
+22E9    80 7C 20 05               CMP         byte ptr 0x20[SI],0x05 
+22ED    74 5E                     JE          L$349 
+22EF    36 A0 00 00               MOV         AL,byte ptr SS:short unsigned far Trace_Debugging 
+22F3    A8 20                     TEST        AL,0x20 
+22F5    74 50                     JE          L$348 
+22F7                          L$345:
+22F7    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
+22FD    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+2300    8A 5C 20                  MOV         BL,byte ptr 0x20[SI] 
+2303    30 FF                     XOR         BH,BH 
+2305    D1 E3                     SHL         BX,0x01 
+2307    D1 E3                     SHL         BX,0x01 
+2309    36 FF B7 02 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[]+0x2[BX] 
+230E    36 FF B7 00 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[][BX] 
+2313    FF 34                     PUSH        word ptr [SI] 
+2315    FF 74 06                  PUSH        word ptr 0x6[SI] 
+2318    8A 44 05                  MOV         AL,byte ptr 0x5[SI] 
+231B    30 E4                     XOR         AH,AH 
+231D    50                        PUSH        AX 
+231E    8A 44 04                  MOV         AL,byte ptr 0x4[SI] 
+2321    50                        PUSH        AX 
+2322    8A 44 03                  MOV         AL,byte ptr 0x3[SI] 
+2325    50                        PUSH        AX 
+2326    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
+2329    50                        PUSH        AX 
+232A    1E                        PUSH        DS 
+232B    56                        PUSH        SI 
+232C    B8 00 00                  MOV         AX,tcp_DATA1 
+232F    50                        PUSH        AX 
+2330    B8 F0 09                  MOV         AX,offset L$452 
+2333    50                        PUSH        AX 
+2334    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+2339    83 C4 18                  ADD         SP,0x0018 
+233C                          L$346:
+233C    B8 FF FF                  MOV         AX,0xffff 
+233F                          L$347:
+233F    89 EC                     MOV         SP,BP 
+2341    5D                        POP         BP 
+2342    5F                        POP         DI 
+2343    5E                        POP         SI 
+2344    CA 02 00                  RETF        0x0002 
+2347                          L$348:
+2347    A8 01                     TEST        AL,0x01 
+2349    75 AC                     JNE         L$345 
+234B    EB EF                     JMP         L$346 
+234D                          L$349:
+234D    8B 44 28                  MOV         AX,word ptr 0x28[SI] 
+2350    85 C0                     TEST        AX,AX 
+2352    74 EB                     JE          L$347 
+2354    C7 46 FC 00 00            MOV         word ptr -0x4[BP],0x0000 
+2359                          L$350:
+2359    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
+235C    3B 46 0A                  CMP         AX,word ptr 0xa[BP] 
+235F    72 03                     JB          L$352 
+2361                          L$351:
+2361    E9 96 00                  JMP         L$360 
+2364                          L$352:
+2364    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+2367    89 F3                     MOV         BX,SI 
+2369    83 C3 2A                  ADD         BX,0x002a 
+236C    83 7F 04 04               CMP         word ptr 0x4[BX],0x0004 
+2370    73 EF                     JAE         L$351 
+2372    36 A0 00 00               MOV         AL,byte ptr SS:char unsigned far TcpBuffer::freeXmitBuffers 
+2376    84 C0                     TEST        AL,AL 
+2378    74 71                     JE          L$357 
+237A    36 FE 0E 00 00            DEC         byte ptr SS:char unsigned far TcpBuffer::freeXmitBuffers 
+237F    36 A0 00 00               MOV         AL,byte ptr SS:char unsigned far TcpBuffer::freeXmitBuffers 
+2383    30 E4                     XOR         AH,AH 
+2385    89 C7                     MOV         DI,AX 
+2387    D1 E7                     SHL         DI,0x01 
+2389    D1 E7                     SHL         DI,0x01 
+238B    36 8B 9D 00 00            MOV         BX,word ptr SS:TcpBuffer far * far TcpBuffer::xmitBuffers[][DI] 
+2390    36 8B 85 02 00            MOV         AX,word ptr SS:TcpBuffer far * far TcpBuffer::xmitBuffers[]+0x2[DI] 
+2395                          L$353:
+2395    89 5E F8                  MOV         word ptr -0x8[BP],BX 
+2398    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+239B    85 C0                     TEST        AX,AX 
+239D    75 04                     JNE         L$354 
+239F    85 DB                     TEST        BX,BX 
+23A1    74 57                     JE          L$360 
+23A3                          L$354:
+23A3    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+23A6    8B 44 26                  MOV         AX,word ptr 0x26[SI] 
+23A9    3B 44 28                  CMP         AX,word ptr 0x28[SI] 
+23AC    73 43                     JAE         L$358 
+23AE    89 C3                     MOV         BX,AX 
+23B0                          L$355:
+23B0    89 DF                     MOV         DI,BX 
+23B2    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
+23B5    2B 46 FC                  SUB         AX,word ptr -0x4[BP] 
+23B8    39 D8                     CMP         AX,BX 
+23BA    72 3A                     JB          L$359 
+23BC                          L$356:
+23BC    8B 46 F8                  MOV         AX,word ptr -0x8[BP] 
+23BF    05 4C 00                  ADD         AX,0x004c 
+23C2    57                        PUSH        DI 
+23C3    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
+23C6    03 5E FC                  ADD         BX,word ptr -0x4[BP] 
+23C9    8B 4E F6                  MOV         CX,word ptr -0xa[BP] 
+23CC    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
+23CF    9A 00 00 00 00            CALL        memcpy_ 
+23D4    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
+23D7    89 7F 04                  MOV         word ptr 0x4[BX],DI 
+23DA    8C D9                     MOV         CX,DS 
+23DC    89 F0                     MOV         AX,SI 
+23DE    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+23E1    0E                        PUSH        CS 
+23E2    E8 00 00                  CALL        short far TcpSocket::enqueue( TcpBuffer far * ) 
+23E5    01 7E FC                  ADD         word ptr -0x4[BP],DI 
+23E8    E9 6E FF                  JMP         L$350 
+23EB                          L$357:
+23EB    31 DB                     XOR         BX,BX 
+23ED    30 E4                     XOR         AH,AH 
+23EF    EB A4                     JMP         L$353 
+23F1                          L$358:
+23F1    8B 5C 28                  MOV         BX,word ptr 0x28[SI] 
+23F4    EB BA                     JMP         L$355 
+23F6                          L$359:
+23F6    89 C7                     MOV         DI,AX 
+23F8    EB C2                     JMP         L$356 
+23FA                          L$360:
+23FA    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
+23FD    89 EC                     MOV         SP,BP 
+23FF    5D                        POP         BP 
+2400    5F                        POP         DI 
+2401    5E                        POP         SI 
+2402    CA 02 00                  RETF        0x0002 
+2405    FC                        CLD         
 
-Routine Size: 306 bytes,    Routine Base: tcp_TEXT + 22B0
+Routine Size: 306 bytes,    Routine Base: tcp_TEXT + 22D4
 
-23E2                          void far Tcp::drivePackets2():
-23E2    53                        PUSH        BX 
-23E3    51                        PUSH        CX 
-23E4    52                        PUSH        DX 
-23E5    56                        PUSH        SI 
-23E6    57                        PUSH        DI 
-23E7    55                        PUSH        BP 
-23E8    89 E5                     MOV         BP,SP 
-23EA    83 EC 0C                  SUB         SP,0x000c 
-23ED    C6 46 FE 00               MOV         byte ptr -0x2[BP],0x00 
-23F1                          L$360:
-23F1    36 A0 00 00               MOV         AL,byte ptr SS:char unsigned far TcpSocketMgr::activeSockets 
-23F5    3A 46 FE                  CMP         AL,byte ptr -0x2[BP] 
-23F8    76 2E                     JBE         L$363 
-23FA    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
-23FD    30 E4                     XOR         AH,AH 
-23FF    89 C3                     MOV         BX,AX 
-2401    D1 E3                     SHL         BX,0x01 
-2403    D1 E3                     SHL         BX,0x01 
-2405    36 8B BF 00 00            MOV         DI,word ptr SS:TcpSocket far * far TcpSocketMgr::socketTable[][BX] 
-240A    36 8B 87 02 00            MOV         AX,word ptr SS:TcpSocket far * far TcpSocketMgr::socketTable[]+0x2[BX] 
-240F    89 46 F4                  MOV         word ptr -0xc[BP],AX 
-2412    8E D8                     MOV         DS,AX 
-2414    83 7D 44 00               CMP         word ptr 0x44[DI],0x0000 
-2418    75 14                     JNE         L$365 
-241A                          L$361:
-241A    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
-241D    83 7D 2E 00               CMP         word ptr 0x2e[DI],0x0000 
-2421    75 08                     JNE         L$364 
-2423                          L$362:
-2423    FE 46 FE                  INC         byte ptr -0x2[BP] 
-2426    EB C9                     JMP         L$360 
-2428                          L$363:
-2428    E9 C0 00                  JMP         L$372 
-242B                          L$364:
-242B    E9 C5 01                  JMP         L$380 
-242E                          L$365:
-242E    89 FB                     MOV         BX,DI 
-2430    83 C3 40                  ADD         BX,0x0040 
-2433    8B 47 04                  MOV         AX,word ptr 0x4[BX] 
-2436    85 C0                     TEST        AX,AX 
-2438    74 03                     JE          L$366 
-243A    E9 B7 00                  JMP         L$373 
-243D                          L$366:
-243D    31 DB                     XOR         BX,BX 
-243F    8E D8                     MOV         DS,AX 
-2441                          L$367:
-2441    89 DE                     MOV         SI,BX 
-2443    8C 5E F6                  MOV         word ptr -0xa[BP],DS 
-2446    36 8B 16 00 00            MOV         DX,word ptr SS:long unsigned volatile far Timer_CurrentTicks 
-244B    36 A1 02 00               MOV         AX,word ptr SS:long unsigned volatile far Timer_CurrentTicks+0x2 
-244F    3B 47 0E                  CMP         AX,word ptr 0xe[BX] 
-2452    77 07                     JA          L$368 
-2454    75 C4                     JNE         L$361 
-2456    3B 57 0C                  CMP         DX,word ptr 0xc[BX] 
-2459    76 BF                     JBE         L$361 
-245B                          L$368:
-245B    80 7F 10 0A               CMP         byte ptr 0x10[BX],0x0a 
-245F    77 03                     JA          L$369 
-2461    E9 A7 00                  JMP         L$375 
-2464                          L$369:
-2464    36 A0 00 00               MOV         AL,byte ptr SS:short unsigned far Trace_Debugging 
-2468    A8 20                     TEST        AL,0x20 
-246A    75 03                     JNE         L$370 
-246C    E9 95 00                  JMP         L$374 
-246F                          L$370:
-246F    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
-2475    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
-2478    8B 44 40                  MOV         AX,word ptr 0x40[SI] 
-247B    8B 5C 42                  MOV         BX,word ptr 0x42[SI] 
-247E    86 E0                     XCHG        AL,AH 
-2480    86 FB                     XCHG        BL,BH 
-2482    93                        XCHG        AX,BX 
-2483    53                        PUSH        BX 
-2484    50                        PUSH        AX 
-2485    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
-2488    8B 44 3C                  MOV         AX,word ptr 0x3c[SI] 
-248B    8B 5C 3E                  MOV         BX,word ptr 0x3e[SI] 
-248E    86 E0                     XCHG        AL,AH 
-2490    86 FB                     XCHG        BL,BH 
-2492    93                        XCHG        AX,BX 
-2493    53                        PUSH        BX 
-2494    50                        PUSH        AX 
-2495    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
-2498    8A 44 10                  MOV         AL,byte ptr 0x10[SI] 
-249B    30 E4                     XOR         AH,AH 
-249D    50                        PUSH        AX 
-249E    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
-24A1    8A 45 20                  MOV         AL,byte ptr 0x20[DI] 
-24A4    89 C3                     MOV         BX,AX 
-24A6    D1 E3                     SHL         BX,0x01 
-24A8    D1 E3                     SHL         BX,0x01 
-24AA    36 FF B7 02 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[]+0x2[BX] 
-24AF    36 FF B7 00 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[][BX] 
-24B4    FF 35                     PUSH        word ptr [DI] 
-24B6    FF 75 06                  PUSH        word ptr 0x6[DI] 
-24B9    8A 45 05                  MOV         AL,byte ptr 0x5[DI] 
-24BC    50                        PUSH        AX 
-24BD    8A 45 04                  MOV         AL,byte ptr 0x4[DI] 
-24C0    50                        PUSH        AX 
-24C1    8A 45 03                  MOV         AL,byte ptr 0x3[DI] 
-24C4    50                        PUSH        AX 
-24C5    8A 45 02                  MOV         AL,byte ptr 0x2[DI] 
-24C8    50                        PUSH        AX 
-24C9    1E                        PUSH        DS 
-24CA    57                        PUSH        DI 
-24CB    B8 00 00                  MOV         AX,tcp_DATA1 
-24CE    50                        PUSH        AX 
-24CF    B8 35 0A                  MOV         AX,offset L$452 
-24D2    50                        PUSH        AX 
-24D3    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-24D8    83 C4 22                  ADD         SP,0x0022 
-24DB                          L$371:
-24DB    89 F8                     MOV         AX,DI 
-24DD    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
-24E0    0E                        PUSH        CS 
-24E1    E8 00 00                  CALL        void far TcpSocket::destroy() 
-24E4    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
-24E7    C6 45 23 04               MOV         byte ptr 0x23[DI],0x04 
-24EB                          L$372:
-24EB    89 EC                     MOV         SP,BP 
-24ED    5D                        POP         BP 
-24EE    5F                        POP         DI 
-24EF    5E                        POP         SI 
-24F0    5A                        POP         DX 
-24F1    59                        POP         CX 
-24F2    5B                        POP         BX 
-24F3    CB                        RETF        
-24F4                          L$373:
-24F4    8B 07                     MOV         AX,word ptr [BX] 
-24F6    D1 E0                     SHL         AX,0x01 
-24F8    D1 E0                     SHL         AX,0x01 
-24FA    89 DE                     MOV         SI,BX 
-24FC    01 C6                     ADD         SI,AX 
-24FE    C5 5C 06                  LDS         BX,dword ptr 0x6[SI] 
-2501    E9 3D FF                  JMP         L$367 
-2504                          L$374:
-2504    A8 01                     TEST        AL,0x01 
-2506    74 D3                     JE          L$371 
-2508    E9 64 FF                  JMP         L$370 
-250B                          L$375:
-250B    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
-250E    D1 A5 CE 00               SHL         word ptr 0xce[DI],0x01 
-2512    81 BD CE 00 B5 00         CMP         word ptr 0xce[DI],0x00b5 
-2518    76 06                     JBE         L$376 
-251A    C7 85 CE 00 B5 00         MOV         word ptr 0xce[DI],0x00b5 
-2520                          L$376:
-2520    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
-2523    89 54 08                  MOV         word ptr 0x8[SI],DX 
-2526    89 44 0A                  MOV         word ptr 0xa[SI],AX 
-2529    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
-252C    8B 9D D0 00               MOV         BX,word ptr 0xd0[DI] 
-2530    D1 E3                     SHL         BX,0x01 
-2532    D1 E3                     SHL         BX,0x01 
-2534    03 9D CE 00               ADD         BX,word ptr 0xce[DI] 
-2538    31 C9                     XOR         CX,CX 
-253A    01 DA                     ADD         DX,BX 
-253C    11 C8                     ADC         AX,CX 
-253E    83 C2 02                  ADD         DX,0x0002 
-2541    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
-2544    89 54 0C                  MOV         word ptr 0xc[SI],DX 
-2547    11 C8                     ADC         AX,CX 
-2549    89 44 0E                  MOV         word ptr 0xe[SI],AX 
-254C    36 83 06 00 00 01         ADD         word ptr SS:long unsigned far Tcp::Packets_Retransmitted,0x0001 
-2552    36 11 0E 02 00            ADC         word ptr SS:long unsigned far Tcp::Packets_Retransmitted+0x2,CX 
-2557    36 A0 00 00               MOV         AL,byte ptr SS:short unsigned far Trace_Debugging 
-255B    A8 20                     TEST        AL,0x20 
-255D    75 03                     JNE         L$377 
-255F    E9 8A 00                  JMP         L$379 
-2562                          L$377:
-2562    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
-2568    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
-256B    FF B5 D0 00               PUSH        word ptr 0xd0[DI] 
-256F    FF B5 CE 00               PUSH        word ptr 0xce[DI] 
-2573    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
-2576    8B 44 40                  MOV         AX,word ptr 0x40[SI] 
-2579    8B 5C 42                  MOV         BX,word ptr 0x42[SI] 
-257C    86 E0                     XCHG        AL,AH 
-257E    86 FB                     XCHG        BL,BH 
-2580    93                        XCHG        AX,BX 
-2581    53                        PUSH        BX 
-2582    50                        PUSH        AX 
-2583    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
-2586    8B 44 3C                  MOV         AX,word ptr 0x3c[SI] 
-2589    8B 5C 3E                  MOV         BX,word ptr 0x3e[SI] 
-258C    86 E0                     XCHG        AL,AH 
-258E    86 FB                     XCHG        BL,BH 
-2590    93                        XCHG        AX,BX 
-2591    53                        PUSH        BX 
-2592    50                        PUSH        AX 
-2593    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
-2596    8A 44 10                  MOV         AL,byte ptr 0x10[SI] 
-2599    30 E4                     XOR         AH,AH 
-259B    50                        PUSH        AX 
-259C    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
-259F    8A 45 20                  MOV         AL,byte ptr 0x20[DI] 
-25A2    89 C3                     MOV         BX,AX 
-25A4    D1 E3                     SHL         BX,0x01 
-25A6    D1 E3                     SHL         BX,0x01 
-25A8    36 FF B7 02 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[]+0x2[BX] 
-25AD    36 FF B7 00 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[][BX] 
-25B2    FF 35                     PUSH        word ptr [DI] 
-25B4    FF 75 06                  PUSH        word ptr 0x6[DI] 
-25B7    8A 45 05                  MOV         AL,byte ptr 0x5[DI] 
-25BA    50                        PUSH        AX 
-25BB    8A 45 04                  MOV         AL,byte ptr 0x4[DI] 
-25BE    50                        PUSH        AX 
-25BF    8A 45 03                  MOV         AL,byte ptr 0x3[DI] 
-25C2    50                        PUSH        AX 
-25C3    8A 45 02                  MOV         AL,byte ptr 0x2[DI] 
-25C6    50                        PUSH        AX 
-25C7    1E                        PUSH        DS 
-25C8    57                        PUSH        DI 
-25C9    B8 00 00                  MOV         AX,tcp_DATA1 
-25CC    50                        PUSH        AX 
-25CD    B8 98 0A                  MOV         AX,offset L$453 
-25D0    50                        PUSH        AX 
-25D1    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
-25D6    83 C4 26                  ADD         SP,0x0026 
-25D9                          L$378:
-25D9    89 F3                     MOV         BX,SI 
-25DB    8B 4E F6                  MOV         CX,word ptr -0xa[BP] 
-25DE    89 F8                     MOV         AX,DI 
-25E0    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
-25E3    E8 00 00                  CALL        void near TcpSocket::resendPacket( TcpBuffer far * ) 
-25E6    FE 46 FE                  INC         byte ptr -0x2[BP] 
-25E9    E9 05 FE                  JMP         L$360 
-25EC                          L$379:
-25EC    A8 01                     TEST        AL,0x01 
-25EE    74 E9                     JE          L$378 
-25F0    E9 6F FF                  JMP         L$377 
-25F3                          L$380:
-25F3    89 FB                     MOV         BX,DI 
-25F5    83 C3 40                  ADD         BX,0x0040 
-25F8    83 7F 04 04               CMP         word ptr 0x4[BX],0x0004 
-25FC    72 03                     JB          L$382 
-25FE                          L$381:
-25FE    E9 22 FE                  JMP         L$362 
-2601                          L$382:
-2601    89 FE                     MOV         SI,DI 
-2603    83 C6 2A                  ADD         SI,0x002a 
-2606    8B 44 04                  MOV         AX,word ptr 0x4[SI] 
-2609    85 C0                     TEST        AX,AX 
-260B    75 4B                     JNE         L$385 
-260D    31 F6                     XOR         SI,SI 
-260F                          L$383:
-260F    89 46 FC                  MOV         word ptr -0x4[BP],AX 
-2612    89 76 F8                  MOV         word ptr -0x8[BP],SI 
-2615    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-2618    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-261B    8E D8                     MOV         DS,AX 
-261D    8B 44 04                  MOV         AX,word ptr 0x4[SI] 
-2620    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
-2623    3B 45 28                  CMP         AX,word ptr 0x28[DI] 
-2626    76 42                     JBE         L$386 
-2628    36 8B 16 00 00            MOV         DX,word ptr SS:long unsigned volatile far Timer_CurrentTicks 
-262D    36 A1 02 00               MOV         AX,word ptr SS:long unsigned volatile far Timer_CurrentTicks+0x2 
-2631    89 D1                     MOV         CX,DX 
-2633    2B 4D 18                  SUB         CX,word ptr 0x18[DI] 
-2636    89 C3                     MOV         BX,AX 
-2638    1B 5D 1A                  SBB         BX,word ptr 0x1a[DI] 
-263B    75 05                     JNE         L$384 
-263D    83 F9 12                  CMP         CX,0x0012 
-2640    76 BC                     JBE         L$381 
-2642                          L$384:
-2642    89 55 18                  MOV         word ptr 0x18[DI],DX 
-2645    89 45 1A                  MOV         word ptr 0x1a[DI],AX 
-2648    BB 01 00                  MOV         BX,0x0001 
-264B    89 F8                     MOV         AX,DI 
-264D    8C DA                     MOV         DX,DS 
-264F    E8 00 00                  CALL        void near TcpSocket::sendPureAck( bool ) 
-2652    FE 46 FE                  INC         byte ptr -0x2[BP] 
-2655    E9 99 FD                  JMP         L$360 
-2658                          L$385:
-2658    8B 04                     MOV         AX,word ptr [SI] 
-265A    D1 E0                     SHL         AX,0x01 
-265C    D1 E0                     SHL         AX,0x01 
-265E    89 F3                     MOV         BX,SI 
-2660    01 C3                     ADD         BX,AX 
-2662    8B 77 06                  MOV         SI,word ptr 0x6[BX] 
-2665    8B 47 08                  MOV         AX,word ptr 0x8[BX] 
-2668    EB A5                     JMP         L$383 
-266A                          L$386:
-266A    89 F3                     MOV         BX,SI 
-266C    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+2406                          void far Tcp::drivePackets2():
+2406    53                        PUSH        BX 
+2407    51                        PUSH        CX 
+2408    52                        PUSH        DX 
+2409    56                        PUSH        SI 
+240A    57                        PUSH        DI 
+240B    55                        PUSH        BP 
+240C    89 E5                     MOV         BP,SP 
+240E    83 EC 0C                  SUB         SP,0x000c 
+2411    C6 46 FE 00               MOV         byte ptr -0x2[BP],0x00 
+2415                          L$361:
+2415    36 A0 00 00               MOV         AL,byte ptr SS:char unsigned far TcpSocketMgr::activeSockets 
+2419    3A 46 FE                  CMP         AL,byte ptr -0x2[BP] 
+241C    76 2E                     JBE         L$364 
+241E    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
+2421    30 E4                     XOR         AH,AH 
+2423    89 C3                     MOV         BX,AX 
+2425    D1 E3                     SHL         BX,0x01 
+2427    D1 E3                     SHL         BX,0x01 
+2429    36 8B BF 00 00            MOV         DI,word ptr SS:TcpSocket far * far TcpSocketMgr::socketTable[][BX] 
+242E    36 8B 87 02 00            MOV         AX,word ptr SS:TcpSocket far * far TcpSocketMgr::socketTable[]+0x2[BX] 
+2433    89 46 F4                  MOV         word ptr -0xc[BP],AX 
+2436    8E D8                     MOV         DS,AX 
+2438    83 7D 44 00               CMP         word ptr 0x44[DI],0x0000 
+243C    75 14                     JNE         L$366 
+243E                          L$362:
+243E    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
+2441    83 7D 2E 00               CMP         word ptr 0x2e[DI],0x0000 
+2445    75 08                     JNE         L$365 
+2447                          L$363:
+2447    FE 46 FE                  INC         byte ptr -0x2[BP] 
+244A    EB C9                     JMP         L$361 
+244C                          L$364:
+244C    E9 C0 00                  JMP         L$373 
+244F                          L$365:
+244F    E9 C5 01                  JMP         L$381 
+2452                          L$366:
+2452    89 FB                     MOV         BX,DI 
+2454    83 C3 40                  ADD         BX,0x0040 
+2457    8B 47 04                  MOV         AX,word ptr 0x4[BX] 
+245A    85 C0                     TEST        AX,AX 
+245C    74 03                     JE          L$367 
+245E    E9 B7 00                  JMP         L$374 
+2461                          L$367:
+2461    31 DB                     XOR         BX,BX 
+2463    8E D8                     MOV         DS,AX 
+2465                          L$368:
+2465    89 DE                     MOV         SI,BX 
+2467    8C 5E F6                  MOV         word ptr -0xa[BP],DS 
+246A    36 8B 16 00 00            MOV         DX,word ptr SS:long unsigned volatile far Timer_CurrentTicks 
+246F    36 A1 02 00               MOV         AX,word ptr SS:long unsigned volatile far Timer_CurrentTicks+0x2 
+2473    3B 47 0E                  CMP         AX,word ptr 0xe[BX] 
+2476    77 07                     JA          L$369 
+2478    75 C4                     JNE         L$362 
+247A    3B 57 0C                  CMP         DX,word ptr 0xc[BX] 
+247D    76 BF                     JBE         L$362 
+247F                          L$369:
+247F    80 7F 10 0A               CMP         byte ptr 0x10[BX],0x0a 
+2483    77 03                     JA          L$370 
+2485    E9 A7 00                  JMP         L$376 
+2488                          L$370:
+2488    36 A0 00 00               MOV         AL,byte ptr SS:short unsigned far Trace_Debugging 
+248C    A8 20                     TEST        AL,0x20 
+248E    75 03                     JNE         L$371 
+2490    E9 95 00                  JMP         L$375 
+2493                          L$371:
+2493    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
+2499    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
+249C    8B 44 40                  MOV         AX,word ptr 0x40[SI] 
+249F    8B 5C 42                  MOV         BX,word ptr 0x42[SI] 
+24A2    86 E0                     XCHG        AL,AH 
+24A4    86 FB                     XCHG        BL,BH 
+24A6    93                        XCHG        AX,BX 
+24A7    53                        PUSH        BX 
+24A8    50                        PUSH        AX 
+24A9    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
+24AC    8B 44 3C                  MOV         AX,word ptr 0x3c[SI] 
+24AF    8B 5C 3E                  MOV         BX,word ptr 0x3e[SI] 
+24B2    86 E0                     XCHG        AL,AH 
+24B4    86 FB                     XCHG        BL,BH 
+24B6    93                        XCHG        AX,BX 
+24B7    53                        PUSH        BX 
+24B8    50                        PUSH        AX 
+24B9    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
+24BC    8A 44 10                  MOV         AL,byte ptr 0x10[SI] 
+24BF    30 E4                     XOR         AH,AH 
+24C1    50                        PUSH        AX 
+24C2    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
+24C5    8A 45 20                  MOV         AL,byte ptr 0x20[DI] 
+24C8    89 C3                     MOV         BX,AX 
+24CA    D1 E3                     SHL         BX,0x01 
+24CC    D1 E3                     SHL         BX,0x01 
+24CE    36 FF B7 02 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[]+0x2[BX] 
+24D3    36 FF B7 00 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[][BX] 
+24D8    FF 35                     PUSH        word ptr [DI] 
+24DA    FF 75 06                  PUSH        word ptr 0x6[DI] 
+24DD    8A 45 05                  MOV         AL,byte ptr 0x5[DI] 
+24E0    50                        PUSH        AX 
+24E1    8A 45 04                  MOV         AL,byte ptr 0x4[DI] 
+24E4    50                        PUSH        AX 
+24E5    8A 45 03                  MOV         AL,byte ptr 0x3[DI] 
+24E8    50                        PUSH        AX 
+24E9    8A 45 02                  MOV         AL,byte ptr 0x2[DI] 
+24EC    50                        PUSH        AX 
+24ED    1E                        PUSH        DS 
+24EE    57                        PUSH        DI 
+24EF    B8 00 00                  MOV         AX,tcp_DATA1 
+24F2    50                        PUSH        AX 
+24F3    B8 35 0A                  MOV         AX,offset L$453 
+24F6    50                        PUSH        AX 
+24F7    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+24FC    83 C4 22                  ADD         SP,0x0022 
+24FF                          L$372:
+24FF    89 F8                     MOV         AX,DI 
+2501    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
+2504    0E                        PUSH        CS 
+2505    E8 00 00                  CALL        void far TcpSocket::destroy() 
+2508    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
+250B    C6 45 23 04               MOV         byte ptr 0x23[DI],0x04 
+250F                          L$373:
+250F    89 EC                     MOV         SP,BP 
+2511    5D                        POP         BP 
+2512    5F                        POP         DI 
+2513    5E                        POP         SI 
+2514    5A                        POP         DX 
+2515    59                        POP         CX 
+2516    5B                        POP         BX 
+2517    CB                        RETF        
+2518                          L$374:
+2518    8B 07                     MOV         AX,word ptr [BX] 
+251A    D1 E0                     SHL         AX,0x01 
+251C    D1 E0                     SHL         AX,0x01 
+251E    89 DE                     MOV         SI,BX 
+2520    01 C6                     ADD         SI,AX 
+2522    C5 5C 06                  LDS         BX,dword ptr 0x6[SI] 
+2525    E9 3D FF                  JMP         L$368 
+2528                          L$375:
+2528    A8 01                     TEST        AL,0x01 
+252A    74 D3                     JE          L$372 
+252C    E9 64 FF                  JMP         L$371 
+252F                          L$376:
+252F    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
+2532    D1 A5 CE 00               SHL         word ptr 0xce[DI],0x01 
+2536    81 BD CE 00 B5 00         CMP         word ptr 0xce[DI],0x00b5 
+253C    76 06                     JBE         L$377 
+253E    C7 85 CE 00 B5 00         MOV         word ptr 0xce[DI],0x00b5 
+2544                          L$377:
+2544    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
+2547    89 54 08                  MOV         word ptr 0x8[SI],DX 
+254A    89 44 0A                  MOV         word ptr 0xa[SI],AX 
+254D    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
+2550    8B 9D D0 00               MOV         BX,word ptr 0xd0[DI] 
+2554    D1 E3                     SHL         BX,0x01 
+2556    D1 E3                     SHL         BX,0x01 
+2558    03 9D CE 00               ADD         BX,word ptr 0xce[DI] 
+255C    31 C9                     XOR         CX,CX 
+255E    01 DA                     ADD         DX,BX 
+2560    11 C8                     ADC         AX,CX 
+2562    83 C2 02                  ADD         DX,0x0002 
+2565    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
+2568    89 54 0C                  MOV         word ptr 0xc[SI],DX 
+256B    11 C8                     ADC         AX,CX 
+256D    89 44 0E                  MOV         word ptr 0xe[SI],AX 
+2570    36 83 06 00 00 01         ADD         word ptr SS:long unsigned far Tcp::Packets_Retransmitted,0x0001 
+2576    36 11 0E 02 00            ADC         word ptr SS:long unsigned far Tcp::Packets_Retransmitted+0x2,CX 
+257B    36 A0 00 00               MOV         AL,byte ptr SS:short unsigned far Trace_Debugging 
+257F    A8 20                     TEST        AL,0x20 
+2581    75 03                     JNE         L$378 
+2583    E9 8A 00                  JMP         L$380 
+2586                          L$378:
+2586    36 C6 06 00 00 57         MOV         byte ptr SS:char far Trace_Severity,0x57 
+258C    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
+258F    FF B5 D0 00               PUSH        word ptr 0xd0[DI] 
+2593    FF B5 CE 00               PUSH        word ptr 0xce[DI] 
+2597    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
+259A    8B 44 40                  MOV         AX,word ptr 0x40[SI] 
+259D    8B 5C 42                  MOV         BX,word ptr 0x42[SI] 
+25A0    86 E0                     XCHG        AL,AH 
+25A2    86 FB                     XCHG        BL,BH 
+25A4    93                        XCHG        AX,BX 
+25A5    53                        PUSH        BX 
+25A6    50                        PUSH        AX 
+25A7    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
+25AA    8B 44 3C                  MOV         AX,word ptr 0x3c[SI] 
+25AD    8B 5C 3E                  MOV         BX,word ptr 0x3e[SI] 
+25B0    86 E0                     XCHG        AL,AH 
+25B2    86 FB                     XCHG        BL,BH 
+25B4    93                        XCHG        AX,BX 
+25B5    53                        PUSH        BX 
+25B6    50                        PUSH        AX 
+25B7    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
+25BA    8A 44 10                  MOV         AL,byte ptr 0x10[SI] 
+25BD    30 E4                     XOR         AH,AH 
+25BF    50                        PUSH        AX 
+25C0    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
+25C3    8A 45 20                  MOV         AL,byte ptr 0x20[DI] 
+25C6    89 C3                     MOV         BX,AX 
+25C8    D1 E3                     SHL         BX,0x01 
+25CA    D1 E3                     SHL         BX,0x01 
+25CC    36 FF B7 02 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[]+0x2[BX] 
+25D1    36 FF B7 00 00            PUSH        word ptr SS:char far * far TcpSocket::StateDesc[][BX] 
+25D6    FF 35                     PUSH        word ptr [DI] 
+25D8    FF 75 06                  PUSH        word ptr 0x6[DI] 
+25DB    8A 45 05                  MOV         AL,byte ptr 0x5[DI] 
+25DE    50                        PUSH        AX 
+25DF    8A 45 04                  MOV         AL,byte ptr 0x4[DI] 
+25E2    50                        PUSH        AX 
+25E3    8A 45 03                  MOV         AL,byte ptr 0x3[DI] 
+25E6    50                        PUSH        AX 
+25E7    8A 45 02                  MOV         AL,byte ptr 0x2[DI] 
+25EA    50                        PUSH        AX 
+25EB    1E                        PUSH        DS 
+25EC    57                        PUSH        DI 
+25ED    B8 00 00                  MOV         AX,tcp_DATA1 
+25F0    50                        PUSH        AX 
+25F1    B8 98 0A                  MOV         AX,offset L$454 
+25F4    50                        PUSH        AX 
+25F5    9A 00 00 00 00            CALL        void far Trace_tprintf( char far *, ... ) 
+25FA    83 C4 26                  ADD         SP,0x0026 
+25FD                          L$379:
+25FD    89 F3                     MOV         BX,SI 
+25FF    8B 4E F6                  MOV         CX,word ptr -0xa[BP] 
+2602    89 F8                     MOV         AX,DI 
+2604    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
+2607    E8 00 00                  CALL        void near TcpSocket::resendPacket( TcpBuffer far * ) 
+260A    FE 46 FE                  INC         byte ptr -0x2[BP] 
+260D    E9 05 FE                  JMP         L$361 
+2610                          L$380:
+2610    A8 01                     TEST        AL,0x01 
+2612    74 E9                     JE          L$379 
+2614    E9 6F FF                  JMP         L$378 
+2617                          L$381:
+2617    89 FB                     MOV         BX,DI 
+2619    83 C3 40                  ADD         BX,0x0040 
+261C    83 7F 04 04               CMP         word ptr 0x4[BX],0x0004 
+2620    72 03                     JB          L$383 
+2622                          L$382:
+2622    E9 22 FE                  JMP         L$363 
+2625                          L$383:
+2625    89 FE                     MOV         SI,DI 
+2627    83 C6 2A                  ADD         SI,0x002a 
+262A    8B 44 04                  MOV         AX,word ptr 0x4[SI] 
+262D    85 C0                     TEST        AX,AX 
+262F    75 4B                     JNE         L$386 
+2631    31 F6                     XOR         SI,SI 
+2633                          L$384:
+2633    89 46 FC                  MOV         word ptr -0x4[BP],AX 
+2636    89 76 F8                  MOV         word ptr -0x8[BP],SI 
+2639    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
+263C    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+263F    8E D8                     MOV         DS,AX 
+2641    8B 44 04                  MOV         AX,word ptr 0x4[SI] 
+2644    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
+2647    3B 45 28                  CMP         AX,word ptr 0x28[DI] 
+264A    76 42                     JBE         L$387 
+264C    36 8B 16 00 00            MOV         DX,word ptr SS:long unsigned volatile far Timer_CurrentTicks 
+2651    36 A1 02 00               MOV         AX,word ptr SS:long unsigned volatile far Timer_CurrentTicks+0x2 
+2655    89 D1                     MOV         CX,DX 
+2657    2B 4D 18                  SUB         CX,word ptr 0x18[DI] 
+265A    89 C3                     MOV         BX,AX 
+265C    1B 5D 1A                  SBB         BX,word ptr 0x1a[DI] 
+265F    75 05                     JNE         L$385 
+2661    83 F9 12                  CMP         CX,0x0012 
+2664    76 BC                     JBE         L$382 
+2666                          L$385:
+2666    89 55 18                  MOV         word ptr 0x18[DI],DX 
+2669    89 45 1A                  MOV         word ptr 0x1a[DI],AX 
+266C    BB 01 00                  MOV         BX,0x0001 
 266F    89 F8                     MOV         AX,DI 
 2671    8C DA                     MOV         DX,DS 
-2673    E8 00 00                  CALL        char signed near TcpSocket::sendPacket( TcpBuffer far * ) 
-2676    84 C0                     TEST        AL,AL 
-2678    75 84                     JNE         L$381 
-267A    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
-267D    FE 44 10                  INC         byte ptr 0x10[SI] 
-2680    36 8B 1E 00 00            MOV         BX,word ptr SS:long unsigned volatile far Timer_CurrentTicks 
-2685    36 A1 02 00               MOV         AX,word ptr SS:long unsigned volatile far Timer_CurrentTicks+0x2 
-2689    89 5C 08                  MOV         word ptr 0x8[SI],BX 
-268C    89 44 0A                  MOV         word ptr 0xa[SI],AX 
-268F    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
-2692    8B 85 D0 00               MOV         AX,word ptr 0xd0[DI] 
-2696    D1 E0                     SHL         AX,0x01 
-2698    D1 E0                     SHL         AX,0x01 
-269A    03 85 CE 00               ADD         AX,word ptr 0xce[DI] 
-269E    31 DB                     XOR         BX,BX 
-26A0    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
-26A3    03 44 08                  ADD         AX,word ptr 0x8[SI] 
-26A6    13 5C 0A                  ADC         BX,word ptr 0xa[SI] 
-26A9    05 02 00                  ADD         AX,0x0002 
-26AC    89 44 0C                  MOV         word ptr 0xc[SI],AX 
-26AF    83 D3 00                  ADC         BX,0x0000 
-26B2    89 5C 0E                  MOV         word ptr 0xe[SI],BX 
-26B5    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
-26B8    89 FE                     MOV         SI,DI 
-26BA    83 C6 2A                  ADD         SI,0x002a 
-26BD    83 7C 04 00               CMP         word ptr 0x4[SI],0x0000 
-26C1    75 3C                     JNE         L$389 
-26C3                          L$387:
-26C3    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
-26C6    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
-26C9    25 01 00                  AND         AX,0x0001 
-26CC    36 FF 0E 00 00            DEC         word ptr SS:short unsigned far Tcp::Pending_Outgoing 
-26D1    3D 01 00                  CMP         AX,0x0001 
-26D4    75 37                     JNE         L$390 
-26D6    80 7F 13 00               CMP         byte ptr 0x13[BX],0x00 
-26DA    75 03                     JNE         L$388 
-26DC    E9 3B FD                  JMP         L$361 
-26DF                          L$388:
-26DF    36 A0 00 00               MOV         AL,byte ptr SS:char unsigned far TcpBuffer::freeXmitBuffers 
-26E3    89 C3                     MOV         BX,AX 
-26E5    D1 E3                     SHL         BX,0x01 
-26E7    D1 E3                     SHL         BX,0x01 
-26E9    8B 76 F8                  MOV         SI,word ptr -0x8[BP] 
-26EC    36 89 B7 00 00            MOV         word ptr SS:TcpBuffer far * far TcpBuffer::xmitBuffers[][BX],SI 
-26F1    36 8C 9F 02 00            MOV         word ptr SS:TcpBuffer far * far TcpBuffer::xmitBuffers[]+0x2[BX],DS 
-26F6    FE C0                     INC         AL 
-26F8    36 A2 00 00               MOV         byte ptr SS:char unsigned far TcpBuffer::freeXmitBuffers,AL 
-26FC    E9 1B FD                  JMP         L$361 
-26FF                          L$389:
-26FF    FF 04                     INC         word ptr [SI] 
-2701    C6 44 01 00               MOV         byte ptr 0x1[SI],0x00 
-2705    80 24 03                  AND         byte ptr [SI],0x03 
-2708    FF 4C 04                  DEC         word ptr 0x4[SI] 
-270B    EB B6                     JMP         L$387 
-270D                          L$390:
-270D    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
-2710    89 FE                     MOV         SI,DI 
-2712    83 C6 40                  ADD         SI,0x0040 
-2715    83 7C 04 04               CMP         word ptr 0x4[SI],0x0004 
-2719    75 08                     JNE         L$391 
-271B    36 FF 06 00 00            INC         word ptr SS:short unsigned far Tcp::Pending_Sent 
-2720    E9 F7 FC                  JMP         L$361 
-2723                          L$391:
-2723    8B 44 02                  MOV         AX,word ptr 0x2[SI] 
-2726    D1 E0                     SHL         AX,0x01 
-2728    D1 E0                     SHL         AX,0x01 
-272A    89 F3                     MOV         BX,SI 
-272C    01 C3                     ADD         BX,AX 
-272E    8B 46 F8                  MOV         AX,word ptr -0x8[BP] 
-2731    89 47 06                  MOV         word ptr 0x6[BX],AX 
-2734    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-2737    89 47 08                  MOV         word ptr 0x8[BX],AX 
-273A    FF 44 02                  INC         word ptr 0x2[SI] 
-273D    C6 44 03 00               MOV         byte ptr 0x3[SI],0x00 
-2741    80 64 02 03               AND         byte ptr 0x2[SI],0x03 
-2745    FF 44 04                  INC         word ptr 0x4[SI] 
-2748    36 FF 06 00 00            INC         word ptr SS:short unsigned far Tcp::Pending_Sent 
-274D    E9 CA FC                  JMP         L$361 
+2673    E8 00 00                  CALL        void near TcpSocket::sendPureAck( bool ) 
+2676    FE 46 FE                  INC         byte ptr -0x2[BP] 
+2679    E9 99 FD                  JMP         L$361 
+267C                          L$386:
+267C    8B 04                     MOV         AX,word ptr [SI] 
+267E    D1 E0                     SHL         AX,0x01 
+2680    D1 E0                     SHL         AX,0x01 
+2682    89 F3                     MOV         BX,SI 
+2684    01 C3                     ADD         BX,AX 
+2686    8B 77 06                  MOV         SI,word ptr 0x6[BX] 
+2689    8B 47 08                  MOV         AX,word ptr 0x8[BX] 
+268C    EB A5                     JMP         L$384 
+268E                          L$387:
+268E    89 F3                     MOV         BX,SI 
+2690    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+2693    89 F8                     MOV         AX,DI 
+2695    8C DA                     MOV         DX,DS 
+2697    E8 00 00                  CALL        char signed near TcpSocket::sendPacket( TcpBuffer far * ) 
+269A    84 C0                     TEST        AL,AL 
+269C    75 84                     JNE         L$382 
+269E    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
+26A1    FE 44 10                  INC         byte ptr 0x10[SI] 
+26A4    36 8B 1E 00 00            MOV         BX,word ptr SS:long unsigned volatile far Timer_CurrentTicks 
+26A9    36 A1 02 00               MOV         AX,word ptr SS:long unsigned volatile far Timer_CurrentTicks+0x2 
+26AD    89 5C 08                  MOV         word ptr 0x8[SI],BX 
+26B0    89 44 0A                  MOV         word ptr 0xa[SI],AX 
+26B3    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
+26B6    8B 85 D0 00               MOV         AX,word ptr 0xd0[DI] 
+26BA    D1 E0                     SHL         AX,0x01 
+26BC    D1 E0                     SHL         AX,0x01 
+26BE    03 85 CE 00               ADD         AX,word ptr 0xce[DI] 
+26C2    31 DB                     XOR         BX,BX 
+26C4    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
+26C7    03 44 08                  ADD         AX,word ptr 0x8[SI] 
+26CA    13 5C 0A                  ADC         BX,word ptr 0xa[SI] 
+26CD    05 02 00                  ADD         AX,0x0002 
+26D0    89 44 0C                  MOV         word ptr 0xc[SI],AX 
+26D3    83 D3 00                  ADC         BX,0x0000 
+26D6    89 5C 0E                  MOV         word ptr 0xe[SI],BX 
+26D9    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
+26DC    89 FE                     MOV         SI,DI 
+26DE    83 C6 2A                  ADD         SI,0x002a 
+26E1    83 7C 04 00               CMP         word ptr 0x4[SI],0x0000 
+26E5    75 3C                     JNE         L$390 
+26E7                          L$388:
+26E7    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
+26EA    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
+26ED    25 01 00                  AND         AX,0x0001 
+26F0    36 FF 0E 00 00            DEC         word ptr SS:short unsigned far Tcp::Pending_Outgoing 
+26F5    3D 01 00                  CMP         AX,0x0001 
+26F8    75 37                     JNE         L$391 
+26FA    80 7F 13 00               CMP         byte ptr 0x13[BX],0x00 
+26FE    75 03                     JNE         L$389 
+2700    E9 3B FD                  JMP         L$362 
+2703                          L$389:
+2703    36 A0 00 00               MOV         AL,byte ptr SS:char unsigned far TcpBuffer::freeXmitBuffers 
+2707    89 C3                     MOV         BX,AX 
+2709    D1 E3                     SHL         BX,0x01 
+270B    D1 E3                     SHL         BX,0x01 
+270D    8B 76 F8                  MOV         SI,word ptr -0x8[BP] 
+2710    36 89 B7 00 00            MOV         word ptr SS:TcpBuffer far * far TcpBuffer::xmitBuffers[][BX],SI 
+2715    36 8C 9F 02 00            MOV         word ptr SS:TcpBuffer far * far TcpBuffer::xmitBuffers[]+0x2[BX],DS 
+271A    FE C0                     INC         AL 
+271C    36 A2 00 00               MOV         byte ptr SS:char unsigned far TcpBuffer::freeXmitBuffers,AL 
+2720    E9 1B FD                  JMP         L$362 
+2723                          L$390:
+2723    FF 04                     INC         word ptr [SI] 
+2725    C6 44 01 00               MOV         byte ptr 0x1[SI],0x00 
+2729    80 24 03                  AND         byte ptr [SI],0x03 
+272C    FF 4C 04                  DEC         word ptr 0x4[SI] 
+272F    EB B6                     JMP         L$388 
+2731                          L$391:
+2731    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
+2734    89 FE                     MOV         SI,DI 
+2736    83 C6 40                  ADD         SI,0x0040 
+2739    83 7C 04 04               CMP         word ptr 0x4[SI],0x0004 
+273D    75 08                     JNE         L$392 
+273F    36 FF 06 00 00            INC         word ptr SS:short unsigned far Tcp::Pending_Sent 
+2744    E9 F7 FC                  JMP         L$362 
+2747                          L$392:
+2747    8B 44 02                  MOV         AX,word ptr 0x2[SI] 
+274A    D1 E0                     SHL         AX,0x01 
+274C    D1 E0                     SHL         AX,0x01 
+274E    89 F3                     MOV         BX,SI 
+2750    01 C3                     ADD         BX,AX 
+2752    8B 46 F8                  MOV         AX,word ptr -0x8[BP] 
+2755    89 47 06                  MOV         word ptr 0x6[BX],AX 
+2758    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+275B    89 47 08                  MOV         word ptr 0x8[BX],AX 
+275E    FF 44 02                  INC         word ptr 0x2[SI] 
+2761    C6 44 03 00               MOV         byte ptr 0x3[SI],0x00 
+2765    80 64 02 03               AND         byte ptr 0x2[SI],0x03 
+2769    FF 44 04                  INC         word ptr 0x4[SI] 
+276C    36 FF 06 00 00            INC         word ptr SS:short unsigned far Tcp::Pending_Sent 
+2771    E9 CA FC                  JMP         L$362 
 
-Routine Size: 878 bytes,    Routine Base: tcp_TEXT + 23E2
+Routine Size: 878 bytes,    Routine Base: tcp_TEXT + 2406
 
-2750                          short unsigned near TcpHeader::readMSS( TcpHeader far * ):
-2750    53                        PUSH        BX 
-2751    51                        PUSH        CX 
-2752    56                        PUSH        SI 
-2753    57                        PUSH        DI 
-2754    89 C3                     MOV         BX,AX 
-2756    8E DA                     MOV         DS,DX 
-2758    B8 18 02                  MOV         AX,0x0218 
-275B    8A 57 0C                  MOV         DL,byte ptr 0xc[BX] 
-275E    30 F6                     XOR         DH,DH 
-2760    D1 FA                     SAR         DX,0x01 
-2762    D1 FA                     SAR         DX,0x01 
-2764    80 FA 14                  CMP         DL,0x14 
-2767    75 03                     JNE         L$393 
-2769                          L$392:
-2769    E9 14 E3                  JMP         L$105 
-276C                          L$393:
-276C    30 F6                     XOR         DH,DH 
-276E    8C D9                     MOV         CX,DS 
-2770    89 DE                     MOV         SI,BX 
-2772    01 D6                     ADD         SI,DX 
-2774    8C DF                     MOV         DI,DS 
-2776    83 C3 14                  ADD         BX,0x0014 
-2779    8E DF                     MOV         DS,DI 
-277B                          L$394:
-277B    39 CF                     CMP         DI,CX 
-277D    75 04                     JNE         L$395 
-277F    39 F3                     CMP         BX,SI 
-2781    74 E6                     JE          L$392 
-2783                          L$395:
-2783    80 3F 00                  CMP         byte ptr [BX],0x00 
-2786    74 E1                     JE          L$392 
-2788    80 3F 01                  CMP         byte ptr [BX],0x01 
-278B    75 03                     JNE         L$396 
-278D    43                        INC         BX 
-278E    EB EB                     JMP         L$394 
-2790                          L$396:
-2790    80 3F 02                  CMP         byte ptr [BX],0x02 
-2793    75 0B                     JNE         L$397 
-2795    8A 67 02                  MOV         AH,byte ptr 0x2[BX] 
-2798    8A 47 03                  MOV         AL,byte ptr 0x3[BX] 
-279B    83 C3 04                  ADD         BX,0x0004 
-279E    EB DB                     JMP         L$394 
-27A0                          L$397:
-27A0    8A 57 01                  MOV         DL,byte ptr 0x1[BX] 
-27A3    30 F6                     XOR         DH,DH 
-27A5    01 D3                     ADD         BX,DX 
-27A7    EB D2                     JMP         L$394 
+2774                          short unsigned near TcpHeader::readMSS( TcpHeader far * ):
+2774    53                        PUSH        BX 
+2775    51                        PUSH        CX 
+2776    56                        PUSH        SI 
+2777    57                        PUSH        DI 
+2778    89 C3                     MOV         BX,AX 
+277A    8E DA                     MOV         DS,DX 
+277C    B8 18 02                  MOV         AX,0x0218 
+277F    8A 57 0C                  MOV         DL,byte ptr 0xc[BX] 
+2782    30 F6                     XOR         DH,DH 
+2784    D1 FA                     SAR         DX,0x01 
+2786    D1 FA                     SAR         DX,0x01 
+2788    80 FA 14                  CMP         DL,0x14 
+278B    75 03                     JNE         L$394 
+278D                          L$393:
+278D    E9 F0 E2                  JMP         L$105 
+2790                          L$394:
+2790    30 F6                     XOR         DH,DH 
+2792    8C D9                     MOV         CX,DS 
+2794    89 DE                     MOV         SI,BX 
+2796    01 D6                     ADD         SI,DX 
+2798    8C DF                     MOV         DI,DS 
+279A    83 C3 14                  ADD         BX,0x0014 
+279D    8E DF                     MOV         DS,DI 
+279F                          L$395:
+279F    39 CF                     CMP         DI,CX 
+27A1    75 04                     JNE         L$396 
+27A3    39 F3                     CMP         BX,SI 
+27A5    74 E6                     JE          L$393 
+27A7                          L$396:
+27A7    80 3F 00                  CMP         byte ptr [BX],0x00 
+27AA    74 E1                     JE          L$393 
+27AC    80 3F 01                  CMP         byte ptr [BX],0x01 
+27AF    75 03                     JNE         L$397 
+27B1    43                        INC         BX 
+27B2    EB EB                     JMP         L$395 
+27B4                          L$397:
+27B4    80 3F 02                  CMP         byte ptr [BX],0x02 
+27B7    75 0B                     JNE         L$398 
+27B9    8A 67 02                  MOV         AH,byte ptr 0x2[BX] 
+27BC    8A 47 03                  MOV         AL,byte ptr 0x3[BX] 
+27BF    83 C3 04                  ADD         BX,0x0004 
+27C2    EB DB                     JMP         L$395 
+27C4                          L$398:
+27C4    8A 57 01                  MOV         DL,byte ptr 0x1[BX] 
+27C7    30 F6                     XOR         DH,DH 
+27C9    01 D3                     ADD         BX,DX 
+27CB    EB D2                     JMP         L$395 
 
-Routine Size: 89 bytes,    Routine Base: tcp_TEXT + 2750
+Routine Size: 89 bytes,    Routine Base: tcp_TEXT + 2774
 
 No disassembly errors
 
@@ -4452,10 +4474,10 @@ List of external references
 SYMBOL
 -------
 __U4D			0585 
-_ip_p_chksum		1050 134E 151C 
+_ip_p_chksum		1050 134E 1540 
 char far * far TcpSocket::StateDesc[]
-			03E6 03EB 06A3 06A8 06F1 06F6 0759 075E 08FE 0903 0B85 0B8A 113E 1143 1955 195A 1C6E 1C73 1CE9 1CEE 1DC7 1DCC 2156 215B 22E8 22ED 24AD 24B2 25AB 25B0 
-char far Trace_Severity	007D 00D2 02C9 0337 03D4 0690 08EB 0B73 0BDA 123D 13EE 144B 1532 1943 1BD8 1C5C 1DB5 2144 22D6 2472 2565 
+			03E6 03EB 06A3 06A8 06F1 06F6 0759 075E 08FE 0903 0B85 0B8A 113E 1143 1979 197E 1C92 1C97 1D0D 1D12 1DEB 1DF0 217A 217F 230C 2311 24D1 24D6 25CF 25D4 
+char far Trace_Severity	007D 00D2 02C9 0337 03D4 0690 08EB 0B73 0BDA 123D 13EE 144B 1556 1967 1BFC 1C80 1DD9 2168 22FA 2496 2589 
 char signed far IpHeader::setDestEth( char unsigned far * )
 			10D2 1166 1399 
 char signed far TcpSocket::isCloseDone()
@@ -4463,13 +4485,13 @@ char signed far TcpSocket::isCloseDone()
 char signed far TcpSocketMgr::freeSocket( TcpSocket far * )
 			0AFD 
 char signed near TcpSocket::addToRcvBuf( char unsigned far *, short unsigned )
-			1DA4 
+			1DC8 
 char signed near TcpSocket::closeLocal()
 			062D 063A 07CF 087B 08A8 
 char signed near TcpSocket::connect2( short unsigned, char unsigned far *, short unsigned )
 			04B5 05E5 
 char signed near TcpSocket::sendPacket( TcpBuffer far * )
-			149B 2674 
+			149B 2698 
 char unsigned const far Eth::Eth_Broadcast[]
 			0269 026F 0276 10AA 10B4 10BE 
 char unsigned far Buffer_first
@@ -4485,65 +4507,65 @@ char unsigned far mTCP_sleepCallEnabled
 char unsigned far MyEthAddr[]
 			107B 1085 108C 1373 137A 1381 
 char unsigned far MyIpAddr[]
-			1048 1346 150D 
+			1048 1346 1531 
 char unsigned far TcpBuffer::allocatedXmitBuffers
 			0067 010C 011A 
 char unsigned far TcpBuffer::freeXmitBuffers
-			0063 0111 0963 0991 0996 0C79 0C94 1F41 1F59 2350 2359 235D 26E1 26FA 
+			0063 0111 0963 0991 0996 0C79 0C94 1F65 1F7D 2374 237D 2381 2705 271E 
 char unsigned far TcpSocketMgr::activeSockets
-			15A0 23F3 
+			15C4 2417 
 char unsigned far TcpSocketMgr::pendingAccepts
-			1AE6 
+			1B0A 
 fprintf_		0048 
 free_			0179 0ABD 
 int far Tcp::processPacketData( TcpSocket far *, short unsigned, char unsigned far *, IpHeader far *, TcpHeader far * )
-			1AB0 
+			1AD4 
 long unsigned far Tcp::ChecksumErrors
-			0004 0009 1569 156F 
+			0004 0009 158D 1593 
 long unsigned far Tcp::OurWindowReopened
-			2220 2226 
+			14BB 14C1 2244 224A 
 long unsigned far Tcp::Packets_DroppedNoSpace
-			000E 0013 1CA7 1CAD 
+			000E 0013 1CCB 1CD1 
 long unsigned far Tcp::Packets_Received
-			002C 0031 1592 1598 
+			002C 0031 15B6 15BC 
 long unsigned far Tcp::Packets_Retransmitted
-			0022 0027 254F 2555 
+			0022 0027 2573 2579 
 long unsigned far Tcp::Packets_Sent
 			0036 003B 0E0A 0E10 12F5 12FB 
 long unsigned far Tcp::Packets_SeqOrAckError
-			0018 001D 1BA6 1BAC 
+			0018 001D 1BCA 1BD0 
 long unsigned far Tcp::SentZeroWindowProbe
 			1484 148A 
 long unsigned volatile far Timer_CurrentTicks
-			01E6 01EA 04C2 04C7 0567 0571 0598 059F 05A6 05AB 0822 0827 0882 0887 08C8 08CC 0C98 0C9D 167C 1681 1A12 1A17 1E53 1E57 2449 244D 262B 262F 2683 2687 
+			01E6 01EA 04C2 04C7 0567 0571 0598 059F 05A6 05AB 0822 0827 0882 0887 08C8 08CC 0C98 0C9D 16A0 16A5 1A36 1A3B 1E77 1E7B 246D 2471 264F 2653 26A7 26AB 
 malloc_			00B1 030E 
-memcpy_			207A 20D4 20F8 21F7 2261 2283 23AC 
+memcpy_			209E 20F8 211C 221B 2285 22A7 23D0 
 memset_			01AF 
 rand_			01B4 01BB 
 short far TcpSocket::enqueue( TcpBuffer far * )
-			0492 0740 178C 1883 23BF 
+			0492 0740 17B0 18A7 23E3 
 short unsigned far Arp::pendingEntries
 			0510 0800 
 short unsigned far Tcp::Pending_Outgoing
-			055A 0815 097B 0CDA 26CF 
+			055A 0815 097B 0CDA 26F3 
 short unsigned far Tcp::Pending_Sent
-			0504 080D 098C 1F31 271E 274B 
+			0504 080D 098C 1F55 2742 276F 
 short unsigned far TcpSocketMgr::MSS_to_advertise
 			00A5 0B21 0F01 0FA6 1229 
 short unsigned far Trace_Debugging
-			0070 00C9 019D 02C1 032E 0375 038B 03C7 0448 052A 05B3 05F2 0663 0683 06DC 0717 078A 07C5 0871 08DE 0A8F 0B2B 0B6A 0BD1 0C48 0D3A 0DE9 0FE2 1177 11D7 1234 13E1 1432 1529 1616 1746 17B8 1822 1893 1933 1A7F 1BCB 1C53 1CD7 1DAC 1E1E 1EDA 1F00 204C 213B 21B1 22CD 2466 2559 
+			0070 00C9 019D 02C1 032E 0375 038B 03C7 0448 052A 05B3 05F2 0663 0683 06DC 0717 078A 07C5 0871 08DE 0A8F 0B2B 0B6A 0BD1 0C48 0D3A 0DE9 0FE2 1177 11D7 1234 13E1 1432 154D 163A 176A 17DC 1846 18B7 1957 1AA3 1BEF 1C77 1CFB 1DD0 1E42 1EFE 1F24 2070 215F 21D5 22F1 248A 257D 
 short unsigned near TcpHeader::readMSS( TcpHeader far * )
 			0B15 
 TcpBuffer far * far TcpBuffer::xmitBuffers[]
-			0144 0149 014E 09D9 09DE 0A2E 0A33 0C89 0C8E 1F4E 1F53 236A 236F 26EF 26F4 
+			0144 0149 014E 09D9 09DE 0A2E 0A33 0C89 0C8E 1F72 1F77 238E 2393 2713 2718 
 TcpSocket far * far TcpSocketMgr::socketTable[]
-			15B3 2408 240D 
+			15D7 242C 2431 
 void far * far TcpBuffer::xmitBuffersMemPtr
 			0102 0107 0167 016C 
 void far Arp::driveArp2()
 			0516 0806 
 void far Buffer_free( char unsigned const far * )
-			09B0 0A76 1579 1AD7 
+			09B0 0A76 159D 1AFB 
 void far Ip::purgeOverdue()
 			04FD 07F9 
 void far IpHeader::set( char unsigned, char unsigned const far *, short unsigned, char unsigned, short unsigned )
@@ -4555,7 +4577,7 @@ void far Packet_send_pkt( void far *, short unsigned )
 void far Tcp::drivePackets2()
 			050B 081C 
 void far TcpSocket::destroy()
-			0932 0946 1768 24E2 
+			0932 0946 178C 2506 
 void far TcpSocket::reinit()
 			0188 
 void far TcpSocketMgr::makeActive( TcpSocket far * )
@@ -4563,21 +4585,21 @@ void far TcpSocketMgr::makeActive( TcpSocket far * )
 void far TcpSocketMgr::makeInactive( TcpSocket far * )
 			0AA6 
 void far Trace_tprintf( char far *, ... )
-			0090 00DE 02A2 02F1 035E 039F 040F 0472 053E 05C5 0619 06CA 0701 0725 076B 079B 083C 089C 0925 0AEF 0B48 0B97 0BEF 0C56 0DB3 100E 1150 1185 11E5 1271 1421 1459 155F 1627 1754 17C6 1830 18A7 197E 1A8D 1C00 1C99 1D12 1EF6 1F19 1F70 20A8 217F 21C9 2311 24D4 25D2 
+			0090 00DE 02A2 02F1 035E 039F 040F 0472 053E 05C5 0619 06CA 0701 0725 076B 079B 083C 089C 0925 0AEF 0B48 0B97 0BEF 0C56 0DB3 100E 1150 1185 11E5 1271 1421 1459 1583 164B 1778 17EA 1854 18CB 19A2 1AB1 1C24 1CBD 1D36 1F1A 1F3D 1F94 20CC 21A3 21ED 2335 24F8 25F6 
 void near Tcp::process2( char unsigned far *, IpHeader far *, TcpHeader far *, TcpSocket far * )
-			164A 
+			166E 
 void near TcpSocket::clearQueues()
-			0A99 186C 1B1C 
+			0A99 1890 1B40 
 void near TcpSocket::removeSentPackets( long unsigned )
-			17EC 1A31 
+			1810 1A55 
 void near TcpSocket::resendPacket( TcpBuffer far * )
-			25E4 
+			2608 
 void near TcpSocket::sendPureAck( bool )
-			1B99 221B 2650 
+			14B6 1BBD 223F 2674 
 void near TcpSocket::sendResetPacket( IpHeader far *, TcpHeader far *, short unsigned )
-			1611 17DC 1B2D 
+			1635 1800 1B51 
 void near TcpSocket::setMaxEnqueueSize( TcpHeader far * )
-			1811 185A 
+			1835 187E 
 
 Segment: CONST BYTE USE16 00000000 bytes
 
@@ -4585,21 +4607,21 @@ Segment: CONST2 BYTE USE16 00000000 bytes
 
 Segment: _DATA WORD USE16 0000003C bytes
 0000                          char far * far TcpSocket::StateDesc[]:
-0000    FC 0A 00 00                                     DD	L$454
-0004    FF 0A 00 00                                     DD	L$455
-0008    06 0B 00 00                                     DD	L$456
-000C    0D 0B 00 00                                     DD	L$457
-0010    16 0B 00 00                                     DD	L$458
-0014    21 0B 00 00                                     DD	L$459
-0018    2D 0B 00 00                                     DD	L$460
-001C    38 0B 00 00                                     DD	L$461
-0020    41 0B 00 00                                     DD	L$462
-0024    4C 0B 00 00                                     DD	L$463
-0028    57 0B 00 00                                     DD	L$464
-002C    5F 0B 00 00                                     DD	L$465
-0030    69 0B 00 00                                     DD	L$466
-0034    75 0B 00 00                                     DD	L$467
-0038    82 0B 00 00                                     DD	L$468
+0000    FC 0A 00 00                                     DD	L$455
+0004    FF 0A 00 00                                     DD	L$456
+0008    06 0B 00 00                                     DD	L$457
+000C    0D 0B 00 00                                     DD	L$458
+0010    16 0B 00 00                                     DD	L$459
+0014    21 0B 00 00                                     DD	L$460
+0018    2D 0B 00 00                                     DD	L$461
+001C    38 0B 00 00                                     DD	L$462
+0020    41 0B 00 00                                     DD	L$463
+0024    4C 0B 00 00                                     DD	L$464
+0028    57 0B 00 00                                     DD	L$465
+002C    5F 0B 00 00                                     DD	L$466
+0030    69 0B 00 00                                     DD	L$467
+0034    75 0B 00 00                                     DD	L$468
+0038    82 0B 00 00                                     DD	L$469
 
 Segment: _BSS PARA USE16 00000052 bytes
 0000                          long unsigned far Tcp::Packets_Sent:
@@ -4620,253 +4642,253 @@ Segment: _BSS PARA USE16 00000052 bytes
 BSS Size: 82 bytes
 
 Segment: tcp_DATA1 BYTE USE16 00000B8E bytes
-0000                          L$398:
+0000                          L$399:
 0000    54 63 70 3A 20 53 65 6E 74 20 25 6C 75 20 52 63 Tcp: Sent %lu Rc
 0010    76 64 20 25 6C 75 20 52 65 74 72 61 6E 73 20 25 vd %lu Retrans %
 0020    6C 75 20 53 65 71 2F 41 63 6B 20 65 72 72 73 20 lu Seq/Ack errs 
 0030    25 6C 75 20 44 72 6F 70 70 65 64 20 25 6C 75 0A %lu Dropped %lu.
 0040    20 20 20 20 20 43 68 65 63 6B 73 75 6D 20 65 72      Checksum er
 0050    72 73 20 25 6C 75 0A 00                         rs %lu..
-0058                          L$399:
+0058                          L$400:
 0058    54 63 70 3A 20 54 63 70 42 75 66 66 65 72 73 20 Tcp: TcpBuffers 
 0068    70 61 72 6D 20 28 25 75 29 20 74 6F 6F 20 62 69 parm (%u) too bi
 0078    67 2C 20 6C 69 6D 69 74 3D 25 75 3A 0A 00       g, limit=%u:..
-0086                          L$400:
+0086                          L$401:
 0086    54 63 70 3A 20 4D 65 6D 20 61 6C 6C 6F 63 20 65 Tcp: Mem alloc e
 0096    72 72 20 6F 6E 20 54 63 70 42 75 66 66 65 72 73 rr on TcpBuffers
 00A6    0A 00                                           ..
-00A8                          L$401:
+00A8                          L$402:
 00A8    54 63 70 3A 20 28 25 30 38 6C 78 29 20 52 65 2D Tcp: (%08lx) Re-
 00B8    69 6E 69 74 0A 00                               init..
-00BE                          L$402:
+00BE                          L$403:
 00BE    54 63 70 3A 20 28 25 30 38 6C 78 29 20 28 25 64 Tcp: (%08lx) (%d
 00CE    2E 25 64 2E 25 64 2E 25 64 3A 25 75 20 25 75 29 .%d.%d.%d:%u %u)
 00DE    20 42 61 64 20 72 65 63 76 42 75 66 66 65 72 53  Bad recvBufferS
 00EE    69 7A 65 20 73 70 65 63 69 66 69 65 64 3A 20 25 ize specified: %
 00FE    75 0A 00                                        u..
-0101                          L$403:
+0101                          L$404:
 0101    54 63 70 3A 20 28 25 30 38 6C 78 29 20 28 25 64 Tcp: (%08lx) (%d
 0111    2E 25 64 2E 25 64 2E 25 64 3A 25 75 20 25 75 29 .%d.%d.%d:%u %u)
 0121    20 46 61 69 6C 65 64 20 74 6F 20 61 6C 6C 6F 63  Failed to alloc
 0131    61 74 65 20 72 63 76 62 75 66 0A 00             ate rcvbuf..
-013D                          L$404:
+013D                          L$405:
 013D    54 63 70 3A 20 28 25 30 38 6C 78 29 20 52 65 63 Tcp: (%08lx) Rec
 014D    76 20 62 75 66 66 65 72 20 73 65 74 20 74 6F 20 v buffer set to 
 015D    25 75 0A 00                                     %u..
-0161                          L$405:
+0161                          L$406:
 0161    54 63 70 3A 20 28 25 30 38 6C 78 29 20 28 25 64 Tcp: (%08lx) (%d
 0171    2E 25 64 2E 25 64 2E 25 64 3A 25 75 20 25 75 29 .%d.%d.%d:%u %u)
 0181    20 54 72 69 65 64 20 74 6F 20 63 6F 6E 6E 65 63  Tried to connec
 0191    74 20 77 69 74 68 20 61 20 6E 6F 6E 20 43 4C 4F t with a non CLO
 01A1    53 45 44 20 73 6F 63 6B 65 74 20 28 25 73 29 0A SED socket (%s).
 01B1    00                                              .
-01B2                          L$406:
+01B2                          L$407:
 01B2    54 63 70 3A 20 28 25 30 38 6C 78 29 20 43 6F 6E Tcp: (%08lx) Con
 01C2    6E 65 63 74 69 6E 67 20 74 6F 20 25 64 2E 25 64 necting to %d.%d
 01D2    2E 25 64 2E 25 64 3A 25 75 20 66 72 6F 6D 20 70 .%d.%d:%u from p
 01E2    6F 72 74 20 25 75 0A 00                         ort %u..
-01EA                          L$407:
+01EA                          L$408:
 01EA    54 63 70 3A 20 28 25 30 38 6C 78 29 20 43 6F 6E Tcp: (%08lx) Con
 01FA    6E 65 63 74 65 64 0A 00                         nected..
-0202                          L$408:
+0202                          L$409:
 0202    54 63 70 3A 20 28 25 30 38 6C 78 29 20 54 69 6D Tcp: (%08lx) Tim
 0212    65 6F 75 74 0A 00                               eout..
-0218                          L$409:
+0218                          L$410:
 0218    54 63 70 3A 20 28 25 30 38 6C 78 29 20 53 68 75 Tcp: (%08lx) Shu
 0228    74 64 6F 77 6E 3D 25 64 0A 00                   tdown=%d..
-0232                          L$410:
+0232                          L$411:
 0232    54 63 70 3A 20 28 25 30 38 6C 78 29 20 63 6C 6F Tcp: (%08lx) clo
 0242    73 65 4C 6F 63 61 6C 3A 20 53 74 61 74 65 20 77 seLocal: State w
 0252    61 73 20 25 73 0A 00                            as %s..
-0259                          L$411:
+0259                          L$412:
 0259    54 63 70 3A 20 28 25 30 38 6C 78 29 20 28 25 64 Tcp: (%08lx) (%d
 0269    2E 25 64 2E 25 64 2E 25 64 3A 25 75 20 25 75 29 .%d.%d.%d:%u %u)
 0279    20 53 68 6F 75 6C 64 20 6E 6F 74 20 63 6C 6F 73  Should not clos
 0289    65 20 61 20 73 6F 63 6B 65 74 20 69 6E 20 73 74 e a socket in st
 0299    61 74 65 20 25 73 0A 00                         ate %s..
-02A1                          L$412:
+02A1                          L$413:
 02A1    20 20 20 20 20 63 6C 6F 73 65 4C 6F 63 61 6C 3A      closeLocal:
 02B1    20 53 74 61 74 65 20 69 73 20 6E 6F 77 20 25 73  State is now %s
 02C1    0A 00                                           ..
-02C3                          L$413:
+02C3                          L$414:
 02C3    20 20 20 20 20 45 6E 71 75 65 75 69 6E 67 20 73      Enqueuing s
 02D3    74 61 6E 64 61 6C 6F 6E 65 20 46 49 4E 20 70 6B tandalone FIN pk
 02E3    74 0A 00                                        t..
-02E6                          L$414:
+02E6                          L$415:
 02E6    20 20 20 20 20 50 69 67 67 79 62 61 63 6B 69 6E      Piggybackin
 02F6    67 20 46 49 4E 20 28 25 64 20 6F 75 74 67 6F 69 g FIN (%d outgoi
 0306    6E 67 20 70 6B 74 73 29 0A 00                   ng pkts)..
-0310                          L$415:
+0310                          L$416:
 0310    54 63 70 3A 20 28 25 30 38 6C 78 29 20 43 6C 6F Tcp: (%08lx) Clo
 0320    73 65 20 28 62 6C 6F 63 6B 69 6E 67 29 0A 00    se (blocking)..
-032F                          L$416:
+032F                          L$417:
 032F    54 63 70 3A 20 28 25 30 38 6C 78 29 20 43 6C 6F Tcp: (%08lx) Clo
 033F    73 65 20 28 6E 6F 6E 62 6C 6F 63 6B 69 6E 67 29 se (nonblocking)
 034F    0A 00                                           ..
-0351                          L$417:
+0351                          L$418:
 0351    54 63 70 3A 20 28 25 30 38 6C 78 29 20 28 25 64 Tcp: (%08lx) (%d
 0361    2E 25 64 2E 25 64 2E 25 64 3A 25 75 20 25 75 29 .%d.%d.%d:%u %u)
 0371    20 54 69 6D 65 6F 75 74 20 77 61 69 74 69 6E 67  Timeout waiting
 0381    20 66 6F 72 20 63 6C 6F 73 65 2C 20 53 74 61 74  for close, Stat
 0391    65 20 3D 20 25 73 0A 00                         e = %s..
-0399                          L$418:
+0399                          L$419:
 0399    54 63 70 3A 20 28 25 30 38 6C 78 29 20 44 65 73 Tcp: (%08lx) Des
 03A9    74 72 6F 79 20 20 20 46 69 6E 61 6C 20 53 52 54 troy   Final SRT
 03B9    54 3A 20 28 25 75 2C 20 25 75 29 0A 00          T: (%u, %u)..
-03C6                          L$419:
+03C6                          L$420:
 03C6    54 63 70 3A 20 28 25 30 38 6C 78 29 20 52 65 6D Tcp: (%08lx) Rem
 03D6    6F 74 65 20 4D 53 53 3D 25 75 0A 00             ote MSS=%u..
-03E2                          L$420:
+03E2                          L$421:
 03E2    54 63 70 3A 20 28 25 30 38 6C 78 29 20 54 72 69 Tcp: (%08lx) Tri
 03F2    65 64 20 74 6F 20 65 6E 71 75 65 75 65 20 61 20 ed to enqueue a 
 0402    70 61 63 6B 65 74 20 77 68 69 6C 65 20 69 6E 20 packet while in 
 0412    73 74 61 74 65 20 25 73 0A 00                   state %s..
-041C                          L$421:
+041C                          L$422:
 041C    54 63 70 3A 20 28 25 30 38 6C 78 29 20 54 72 69 Tcp: (%08lx) Tri
 042C    65 64 20 74 6F 20 65 6E 71 75 65 75 65 20 6F 76 ed to enqueue ov
 043C    65 72 73 69 7A 65 64 20 73 65 67 6D 65 6E 74 2C ersized segment,
 044C    20 6C 65 6E 3D 25 64 0A 00                       len=%d..
-0455                          L$422:
+0455                          L$423:
 0455    54 63 70 3A 20 45 6E 71 75 65 75 65 3A 20 50 69 Tcp: Enqueue: Pi
 0465    67 67 79 62 61 63 6B 69 6E 67 20 6F 6E 20 65 78 ggybacking on ex
 0475    69 73 74 69 6E 67 20 41 43 4B 0A 00             isting ACK..
-0481                          L$423:
+0481                          L$424:
 0481    54 63 70 3A 20 28 25 30 38 6C 78 29 20 52 65 73 Tcp: (%08lx) Res
 0491    65 6E 64 3A 20 42 75 66 3D 25 30 38 6C 78 20 53 end: Buf=%08lx S
 04A1    65 71 3D 25 30 38 6C 78 20 54 72 69 65 73 3D 25 eq=%08lx Tries=%
 04B1    75 0A 00                                        u..
-04B4                          L$424:
+04B4                          L$425:
 04B4    54 63 70 3A 20 28 25 30 38 6C 78 29 20 53 65 6E Tcp: (%08lx) Sen
 04C4    64 3A 20 53 74 61 74 65 3D 25 73 20 20 42 75 66 d: State=%s  Buf
 04D4    3D 25 30 38 6C 78 20 44 61 74 61 4C 65 6E 3D 25 =%08lx DataLen=%
 04E4    75 20 20 52 6D 74 57 69 6E 3D 25 75 0A 00       u  RmtWin=%u..
-04F2                          L$425:
+04F2                          L$426:
 04F2    20 20 20 20 20 41 72 70 20 73 61 74 69 73 66 69      Arp satisfi
 0502    65 64 0A 00                                     ed..
-0506                          L$426:
+0506                          L$427:
 0506    20 20 20 20 20 53 65 74 20 46 49 4E 20 62 69 74      Set FIN bit
 0516    20 6F 6E 20 6C 61 73 74 20 70 61 63 6B 65 74 0A  on last packet.
 0526    00                                              .
-0527                          L$427:
+0527                          L$428:
 0527    54 63 70 3A 20 28 25 30 38 6C 78 29 20 28 25 64 Tcp: (%08lx) (%d
 0537    2E 25 64 2E 25 64 2E 25 64 3A 25 75 20 25 75 29 .%d.%d.%d:%u %u)
 0547    20 53 65 6E 74 20 25 75 20 62 79 74 65 73 20 77  Sent %u bytes w
 0557    68 65 6E 20 77 69 6E 64 6F 77 20 77 61 73 20 25 hen window was %
 0567    75 0A 00                                        u..
-056A                          L$428:
+056A                          L$429:
 056A    20 20 20 20 20 53 65 71 3D 25 30 38 6C 78 20 20      Seq=%08lx  
 057A    41 63 6B 3D 25 30 38 6C 78 20 20 4D 79 57 69 6E Ack=%08lx  MyWin
 058A    3D 25 75 0A 00                                  =%u..
-058F                          L$429:
+058F                          L$430:
 058F    70 72 6F 62 65 00                               probe.
-0595                          L$430:
+0595                          L$431:
 0595    65 6D 70 74 79 20 61 63 6B 00                   empty ack.
-059F                          L$431:
+059F                          L$432:
 059F    54 63 70 3A 20 28 25 30 38 6C 78 29 20 28 25 64 Tcp: (%08lx) (%d
 05AF    2E 25 64 2E 25 64 2E 25 64 3A 25 75 20 25 75 29 .%d.%d.%d:%u %u)
 05BF    20 53 65 6E 64 69 6E 67 20 25 73 0A 00           Sending %s..
-05CC                          L$432:
+05CC                          L$433:
 05CC    54 63 70 3A 20 28 25 30 38 6C 78 29 20 42 61 64 Tcp: (%08lx) Bad
 05DC    6E 65 73 73 3A 20 74 72 69 65 64 20 74 6F 20 73 ness: tried to s
 05EC    65 6E 64 50 75 72 65 41 63 6B 20 69 6E 20 6E 6F endPureAck in no
 05FC    6E 2D 45 53 54 20 73 74 61 74 65 0A 00          n-EST state..
-0609                          L$433:
+0609                          L$434:
 0609    54 63 70 3A 20 42 61 64 20 63 68 6B 73 75 6D 20 Tcp: Bad chksum 
 0619    66 72 6F 6D 20 25 64 2E 25 64 2E 25 64 2E 25 64 from %d.%d.%d.%d
 0629    3A 25 75 20 74 6F 20 70 6F 72 74 20 25 75 20 6C :%u to port %u l
 0639    65 6E 3A 20 25 75 0A 00                         en: %u..
-0641                          L$434:
+0641                          L$435:
 0641    54 63 70 3A 20 4E 6F 20 73 6F 63 6B 65 74 20 66 Tcp: No socket f
 0651    6F 72 20 70 61 63 6B 65 74 2C 20 73 65 6E 74 20 or packet, sent 
 0661    72 65 73 65 74 0A 00                            reset..
-0668                          L$435:
+0668                          L$436:
 0668    20 20 20 20 20 52 53 54 20 72 65 63 65 69 76 65      RST receive
 0678    64 2C 20 67 6F 69 6E 67 20 74 6F 20 43 4C 4F 53 d, going to CLOS
 0688    45 44 0A 00                                     ED..
-068C                          L$436:
+068C                          L$437:
 068C    20 20 20 20 20 42 61 64 20 41 43 4B 20 66 6F 72      Bad ACK for
 069C    20 73 6F 63 6B 65 74 20 69 6E 20 53 59 4E 5F 53  socket in SYN_S
 06AC    45 4E 54 3B 20 73 65 6E 74 20 72 65 73 65 74 0A ENT; sent reset.
 06BC    00                                              .
-06BD                          L$437:
+06BD                          L$438:
 06BD    20 20 20 20 20 53 69 6D 75 6C 74 61 6E 65 6F 75      Simultaneou
 06CD    73 20 61 63 74 69 76 65 20 6F 70 65 6E 73 3B 20 s active opens; 
 06DD    67 6F 69 6E 67 20 74 6F 20 53 59 4E 5F 52 45 43 going to SYN_REC
 06ED    56 45 44 0A 00                                  VED..
-06F2                          L$438:
+06F2                          L$439:
 06F2    20 20 20 20 20 4F 6C 64 65 73 74 20 75 6E 61 63      Oldest unac
 0702    6B 65 64 20 73 65 71 3D 25 30 38 6C 78 0A 00    ked seq=%08lx..
-0711                          L$439:
+0711                          L$440:
 0711    54 63 70 3A 20 28 25 30 38 6C 78 29 20 28 25 64 Tcp: (%08lx) (%d
 0721    2E 25 64 2E 25 64 2E 25 64 3A 25 75 20 25 75 29 .%d.%d.%d:%u %u)
 0731    20 53 6F 63 6B 65 74 20 72 65 63 65 69 76 65 64  Socket received
 0741    20 72 65 73 65 74 20 69 6E 20 73 74 61 74 65 3A  reset in state:
 0751    20 25 73 0A 00                                   %s..
-0756                          L$440:
+0756                          L$441:
 0756    20 20 20 20 20 53 6F 63 6B 65 74 20 6D 6F 76 65      Socket move
 0766    64 20 74 6F 20 45 53 54 41 42 20 66 72 6F 6D 20 d to ESTAB from 
 0776    53 59 4E 5F 52 45 43 56 45 44 0A 00             SYN_RECVED..
-0782                          L$441:
+0782                          L$442:
 0782    54 63 70 3A 20 28 25 30 38 6C 78 29 20 28 25 64 Tcp: (%08lx) (%d
 0792    2E 25 64 2E 25 64 2E 25 64 3A 25 75 20 25 75 29 .%d.%d.%d:%u %u)
 07A2    20 52 65 73 74 72 69 63 74 69 6E 67 20 77 69 6E  Restricting win
 07B2    64 6F 77 20 73 69 7A 65 0A 00                   dow size..
-07BC                          L$442:
+07BC                          L$443:
 07BC    54 63 70 3A 20 28 25 30 38 6C 78 29 20 28 25 64 Tcp: (%08lx) (%d
 07CC    2E 25 64 2E 25 64 2E 25 64 3A 25 75 20 25 75 29 .%d.%d.%d:%u %u)
 07DC    20 53 74 61 74 65 3A 20 25 73 20 53 48 55 54 5F  State: %s SHUT_
 07EC    52 44 20 73 65 74 2C 20 74 6F 73 73 69 6E 67 20 RD set, tossing 
 07FC    69 6E 63 6F 6D 69 6E 67 20 64 61 74 61 20 6C 65 incoming data le
 080C    6E 20 25 75 0A 00                               n %u..
-0812                          L$443:
+0812                          L$444:
 0812    54 63 70 3A 20 28 25 30 38 6C 78 29 20 28 25 64 Tcp: (%08lx) (%d
 0822    2E 25 64 2E 25 64 2E 25 64 3A 25 75 20 25 75 29 .%d.%d.%d:%u %u)
 0832    20 53 74 61 74 65 3A 20 25 73 20 44 72 6F 70 70  State: %s Dropp
 0842    65 64 20 70 6B 74 3A 20 6E 6F 20 73 70 61 63 65 ed pkt: no space
 0852    20 69 6E 20 72 69 6E 67 20 62 75 66 0A 00        in ring buf..
-0860                          L$444:
+0860                          L$445:
 0860    54 63 70 3A 20 28 25 30 38 6C 78 29 20 28 25 64 Tcp: (%08lx) (%d
 0870    2E 25 64 2E 25 64 2E 25 64 3A 25 75 20 25 75 29 .%d.%d.%d:%u %u)
 0880    20 53 74 61 74 65 3A 20 25 73 20 44 72 6F 70 70  State: %s Dropp
 0890    65 64 20 70 6B 74 3A 20 72 65 63 76 42 75 66 66 ed pkt: recvBuff
 08A0    65 72 20 66 75 6C 6C 0A 00                      er full..
-08A9                          L$445:
+08A9                          L$446:
 08A9    54 63 70 3A 20 28 25 30 38 6C 78 29 20 52 65 6D Tcp: (%08lx) Rem
 08B9    6F 76 69 6E 67 20 73 65 6E 74 20 70 6B 74 73 20 oving sent pkts 
 08C9    77 2F 20 73 65 71 6E 75 6D 20 3C 20 25 30 38 6C w/ seqnum < %08l
 08D9    78 20 28 25 64 20 69 6E 20 71 75 65 75 65 29 0A x (%d in queue).
 08E9    00                                              .
-08EA                          L$446:
+08EA                          L$447:
 08EA    52 54 54 20 53 74 61 74 73 3A 20 28 25 30 38 6C RTT Stats: (%08l
 08FA    78 29 20 52 54 54 3A 20 25 35 75 20 20 20 6E 65 x) RTT: %5u   ne
 090A    77 53 52 54 54 3A 20 25 35 75 20 20 20 20 44 65 wSRTT: %5u    De
 091A    76 3A 20 25 35 75 0A 00                         v: %5u..
-0922                          L$447:
+0922                          L$448:
 0922    20 20 20 20 20 52 65 6D 6F 76 69 6E 67 20 70 6B      Removing pk
 0932    74 20 77 69 74 68 20 73 65 71 20 6E 75 6D 20 2B t with seq num +
 0942    20 6C 65 6E 20 25 30 38 6C 78 2C 20 6C 65 6E 20  len %08lx, len 
 0952    25 75 0A 00                                     %u..
-0956                          L$448:
+0956                          L$449:
 0956    54 63 70 3A 20 28 25 30 38 6C 78 29 20 41 64 64 Tcp: (%08lx) Add
 0966    3A 20 52 63 76 42 75 66 45 6E 74 72 69 65 73 3D : RcvBufEntries=
 0976    25 75 2C 20 41 64 64 69 6E 67 20 25 75 0A 00    %u, Adding %u..
-0985                          L$449:
+0985                          L$450:
 0985    54 63 70 3A 20 28 25 30 38 6C 78 29 20 28 25 64 Tcp: (%08lx) (%d
 0995    2E 25 64 2E 25 64 2E 25 64 3A 25 75 20 25 75 29 .%d.%d.%d:%u %u)
 09A5    20 54 72 69 65 64 20 72 65 63 76 20 69 6E 20 73  Tried recv in s
 09B5    74 61 74 65 20 25 73 0A 00                      tate %s..
-09BE                          L$450:
+09BE                          L$451:
 09BE    54 63 70 3A 20 28 25 30 38 6C 78 29 20 52 65 63 Tcp: (%08lx) Rec
 09CE    76 3A 20 52 63 76 42 75 66 45 6E 74 72 69 65 73 v: RcvBufEntries
 09DE    3D 25 75 2C 20 72 65 6D 6F 76 69 6E 67 20 25 75 =%u, removing %u
 09EE    0A 00                                           ..
-09F0                          L$451:
+09F0                          L$452:
 09F0    54 63 70 3A 20 28 25 30 38 6C 78 29 20 28 25 64 Tcp: (%08lx) (%d
 0A00    2E 25 64 2E 25 64 2E 25 64 3A 25 75 20 25 75 29 .%d.%d.%d:%u %u)
 0A10    20 54 72 69 65 64 20 74 6F 20 73 65 6E 64 20 61  Tried to send a
 0A20    20 70 61 63 6B 65 74 20 77 68 69 6C 65 20 69 6E  packet while in
 0A30    20 25 73 0A 00                                   %s..
-0A35                          L$452:
+0A35                          L$453:
 0A35    54 63 70 3A 20 28 25 30 38 6C 78 29 20 28 25 64 Tcp: (%08lx) (%d
 0A45    2E 25 64 2E 25 64 2E 25 64 3A 25 75 20 25 75 29 .%d.%d.%d:%u %u)
 0A55    20 53 74 61 74 65 3A 20 25 73 20 54 6F 6F 20 6D  State: %s Too m
@@ -4874,7 +4896,7 @@ Segment: tcp_DATA1 BYTE USE16 00000B8E bytes
 0A75    20 6F 6E 20 70 61 63 6B 65 74 20 28 53 45 51 3D  on packet (SEQ=
 0A85    25 30 38 6C 78 2C 20 41 43 4B 3D 25 30 38 6C 78 %08lx, ACK=%08lx
 0A95    29 0A 00                                        )..
-0A98                          L$453:
+0A98                          L$454:
 0A98    54 63 70 3A 20 28 25 30 38 6C 78 29 20 28 25 64 Tcp: (%08lx) (%d
 0AA8    2E 25 64 2E 25 64 2E 25 64 3A 25 75 20 25 75 29 .%d.%d.%d:%u %u)
 0AB8    20 53 74 61 74 65 3A 20 25 73 20 52 65 74 72 61  State: %s Retra
@@ -4882,35 +4904,35 @@ Segment: tcp_DATA1 BYTE USE16 00000B8E bytes
 0AD8    45 51 3D 25 30 38 6C 78 20 20 41 43 4B 3D 25 30 EQ=%08lx  ACK=%0
 0AE8    38 6C 78 20 20 53 52 54 54 20 28 25 75 2C 20 25 8lx  SRTT (%u, %
 0AF8    75 29 0A 00                                     u)..
-0AFC                          L$454:
+0AFC                          L$455:
 0AFC    4E 41 00                                        NA.
-0AFF                          L$455:
+0AFF                          L$456:
 0AFF    43 4C 4F 53 45 44 00                            CLOSED.
-0B06                          L$456:
+0B06                          L$457:
 0B06    4C 49 53 54 45 4E 00                            LISTEN.
-0B0D                          L$457:
+0B0D                          L$458:
 0B0D    53 59 4E 5F 53 45 4E 54 00                      SYN_SENT.
-0B16                          L$458:
+0B16                          L$459:
 0B16    53 59 4E 5F 52 45 43 56 45 44 00                SYN_RECVED.
-0B21                          L$459:
+0B21                          L$460:
 0B21    45 53 54 41 42 4C 49 53 48 45 44 00             ESTABLISHED.
-0B2D                          L$460:
+0B2D                          L$461:
 0B2D    43 4C 4F 53 45 5F 57 41 49 54 00                CLOSE_WAIT.
-0B38                          L$461:
+0B38                          L$462:
 0B38    4C 41 53 54 5F 41 43 4B 00                      LAST_ACK.
-0B41                          L$462:
+0B41                          L$463:
 0B41    46 49 4E 5F 57 41 49 54 5F 31 00                FIN_WAIT_1.
-0B4C                          L$463:
+0B4C                          L$464:
 0B4C    46 49 4E 5F 57 41 49 54 5F 32 00                FIN_WAIT_2.
-0B57                          L$464:
+0B57                          L$465:
 0B57    43 4C 4F 53 49 4E 47 00                         CLOSING.
-0B5F                          L$465:
+0B5F                          L$466:
 0B5F    54 49 4D 45 5F 57 41 49 54 00                   TIME_WAIT.
-0B69                          L$466:
+0B69                          L$467:
 0B69    46 49 4E 5F 57 41 49 54 5F 31 61 00             FIN_WAIT_1a.
-0B75                          L$467:
+0B75                          L$468:
 0B75    43 4C 4F 53 45 5F 57 41 49 54 5F 61 00          CLOSE_WAIT_a.
-0B82                          L$468:
+0B82                          L$469:
 0B82    46 49 4E 5F 57 41 49 54 5F 31 62 00             FIN_WAIT_1b.
 
 List of public symbols
@@ -4932,7 +4954,7 @@ char signed far TcpSocket::setRecvBuffer( short unsigned )
 char signed far TcpSocket::shutdown( char unsigned )
 			tcp_TEXT		000005EC
 char signed near TcpSocket::addToRcvBuf( char unsigned far *, short unsigned )
-			tcp_TEXT		00002028
+			tcp_TEXT		0000204C
 char signed near TcpSocket::closeLocal()
 			tcp_TEXT		00000656
 char signed near TcpSocket::connect2( short unsigned, char unsigned far *, short unsigned )
@@ -4946,7 +4968,7 @@ char unsigned far TcpBuffer::freeXmitBuffers
 far TcpSocket::TcpSocket()
 			tcp_TEXT		00000180
 int far Tcp::processPacketData( TcpSocket far *, short unsigned, char unsigned far *, IpHeader far *, TcpHeader far * )
-			tcp_TEXT		00001C0A
+			tcp_TEXT		00001C2E
 long unsigned far Tcp::ChecksumErrors
 			_BSS			0000001C
 long unsigned far Tcp::OurWindowReopened
@@ -4966,25 +4988,25 @@ long unsigned far Tcp::SentZeroWindowProbe
 short far TcpSocket::enqueue( TcpBuffer far * )
 			tcp_TEXT		00000B52
 short far TcpSocket::recv( char unsigned far *, short unsigned )
-			tcp_TEXT		00002110
+			tcp_TEXT		00002134
 short far TcpSocket::send( char unsigned far *, short unsigned )
-			tcp_TEXT		000022B0
+			tcp_TEXT		000022D4
 short unsigned far Tcp::Pending_Outgoing
 			_BSS			00000022
 short unsigned far Tcp::Pending_Sent
 			_BSS			00000020
 short unsigned near TcpHeader::readMSS( TcpHeader far * )
-			tcp_TEXT		00002750
+			tcp_TEXT		00002774
 TcpBuffer far * far TcpBuffer::xmitBuffers[]
 			_BSS			00000024
 void far * far TcpBuffer::xmitBuffersMemPtr
 			_BSS			0000004E
 void far Tcp::drivePackets2()
-			tcp_TEXT		000023E2
+			tcp_TEXT		00002406
 void far Tcp::dumpStats( __iobuf far * )
 			tcp_TEXT		00000000
 void far Tcp::process( char unsigned far *, IpHeader far * )
-			tcp_TEXT		000014A4
+			tcp_TEXT		000014C8
 void far TcpBuffer::stop()
 			tcp_TEXT		00000164
 void far TcpSocket::close()
@@ -4995,12 +5017,14 @@ void far TcpSocket::destroy()
 			tcp_TEXT		00000A86
 void far TcpSocket::reinit()
 			tcp_TEXT		00000192
+void far TcpSocket::sendWindowUpdateAck()
+			tcp_TEXT		000014A4
 void near Tcp::process2( char unsigned far *, IpHeader far *, TcpHeader far *, TcpSocket far * )
-			tcp_TEXT		00001668
+			tcp_TEXT		0000168C
 void near TcpSocket::clearQueues()
 			tcp_TEXT		00000956
 void near TcpSocket::removeSentPackets( long unsigned )
-			tcp_TEXT		00001E08
+			tcp_TEXT		00001E2C
 void near TcpSocket::resendPacket( TcpBuffer far * )
 			tcp_TEXT		00000D24
 void near TcpSocket::sendPureAck( bool )

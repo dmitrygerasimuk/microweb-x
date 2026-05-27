@@ -1418,6 +1418,18 @@ void near TcpSocket::sendPureAck( bool forceProbe ) {
 }
 
 
+void TcpSocket::sendWindowUpdateAck( void ) {
+
+  if ( state != TCP_STATE_ESTABLISHED ) {
+    return;
+  }
+
+  sendPureAck( );
+  Tcp::OurWindowReopened++;
+
+}
+
+
 
 
 void Tcp::process( uint8_t *packet, IpHeader *ip ) {

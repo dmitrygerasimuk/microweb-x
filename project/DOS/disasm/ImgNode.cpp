@@ -248,6 +248,10 @@ static ImageDecoder* CreateDecoderForImageLoad(ImageNode::Data* data, LoadTask& 
 
 	if (IsJpegLoad(data, loadTask))
 	{
+		if (!App::config.loadJpeg)
+		{
+			return NULL;
+		}
 		return ImageDecoder::Create(ImageDecoder::Jpeg);
 	}
 
@@ -441,13 +445,7 @@ ImageNode::Data* ImageNode::Construct(Allocator& allocator)
 
 bool ImageNode::ShouldLoadDimensionsWhenImagesDisabled(Node* node)
 {
-	if (!node || node->type != Node::Image)
-	{
-		return false;
-	}
-
-	ImageNode::Data* data = static_cast<ImageNode::Data*>(node);
-	return data && !data->HasDimensions() && IsJpegSource(data->source);
+	return false;
 }
 
 void ImageNode::BeginLayoutContext(Layout& layout, Node* node)
@@ -503,9 +501,19 @@ void ImageNode::LoadContent(Node* node, LoadTask& loadTask)
 	ImageNode::Data* data = static_cast<ImageNode::Data*>(node);
 	if (data && data->state != ImageNode::ErrorDownloading && data->state != ImageNode::FinishedDownloadingContent) 
 	{
+		if (!App::config.loadImages)
+		{
+			return;
+		}
+
 		bool dimensionsOnlyForNoImages = !App::config.loadImages;
 		if (dimensionsOnlyForNoImages && (data->HasDimensions() || !IsJpegSource(data->source)))
 		{
+			return;
+		}
+		if (!App::config.loadJpeg && IsJpegSource(data->source))
+		{
+			ImageLoadError(node);
 			return;
 		}
 

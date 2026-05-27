@@ -2,803 +2,862 @@ Module: F:\DOS\MICROWEB\dev\lib\inflate\inflate.c
 GROUP: 'DGROUP' CONST,CONST2,_DATA,_BSS
 
 File contains no line numbers.
-Segment: inflate_TEXT BYTE USE16 00000664 bytes
-0000                          deflate_rev_word_:
+Segment: inflate_TEXT BYTE USE16 0000070B bytes
+0000                          deflate_reverse16_:
 0000    53                        PUSH        BX 
-0001    51                        PUSH        CX 
-0002    56                        PUSH        SI 
-0003    89 C6                     MOV         SI,AX 
-0005    88 D0                     MOV         AL,DL 
-0007    31 D2                     XOR         DX,DX 
-0009    BB 01 00                  MOV         BX,0x0001 
-000C    30 E4                     XOR         AH,AH 
-000E    29 D8                     SUB         AX,BX 
-0010    88 C1                     MOV         CL,AL 
-0012    89 D8                     MOV         AX,BX 
-0014    D3 E0                     SHL         AX,CL 
-0016                          L$1:
-0016    85 C0                     TEST        AX,AX 
-0018    76 0C                     JBE         L$3 
-001A    85 C6                     TEST        SI,AX 
-001C    74 02                     JE          L$2 
-001E    09 DA                     OR          DX,BX 
-0020                          L$2:
-0020    D1 E3                     SHL         BX,0x01 
-0022    D1 E8                     SHR         AX,0x01 
-0024    EB F0                     JMP         L$1 
-0026                          L$3:
-0026    89 D0                     MOV         AX,DX 
-0028    5E                        POP         SI 
-0029    59                        POP         CX 
-002A    5B                        POP         BX 
-002B    C3                        RET         
-002C                          deflate_bitmask_:
-002C    51                        PUSH        CX 
-002D    88 C1                     MOV         CL,AL 
-002F    B8 01 00                  MOV         AX,0x0001 
-0032    D3 E0                     SHL         AX,CL 
-0034    48                        DEC         AX 
-0035    59                        POP         CX 
-0036    C3                        RET         
-0037                          deflate_get_word_:
-0037    53                        PUSH        BX 
-0038    51                        PUSH        CX 
-0039    52                        PUSH        DX 
-003A    56                        PUSH        SI 
-003B    57                        PUSH        DI 
-003C    55                        PUSH        BP 
-003D    89 E5                     MOV         BP,SP 
-003F    50                        PUSH        AX 
-0040    36 C5 1E 00 00            LDS         BX,dword ptr SS:_deflate_input_now 
-0045    8A 07                     MOV         AL,byte ptr [BX] 
-0047    30 E4                     XOR         AH,AH 
-0049    36 8A 16 00 00            MOV         DL,byte ptr SS:_deflate_bit_offset 
-004E    30 F6                     XOR         DH,DH 
-0050    89 D1                     MOV         CX,DX 
-0052    89 C7                     MOV         DI,AX 
-0054    D3 FF                     SAR         DI,CL 
-0056    8A 47 01                  MOV         AL,byte ptr 0x1[BX] 
-0059    88 46 FE                  MOV         byte ptr -0x2[BP],AL 
-005C    88 66 FF                  MOV         byte ptr -0x1[BP],AH 
-005F    88 D0                     MOV         AL,DL 
-0061    B9 08 00                  MOV         CX,0x0008 
-0064    29 D1                     SUB         CX,DX 
-0066    8B 76 FE                  MOV         SI,word ptr -0x2[BP] 
-0069    D3 E6                     SHL         SI,CL 
-006B    09 FE                     OR          SI,DI 
-006D    84 D2                     TEST        DL,DL 
-006F    74 1B                     JE          L$4 
-0071    8A 57 02                  MOV         DL,byte ptr 0x2[BX] 
-0074    E8 00 00                  CALL        deflate_bitmask_ 
-0077    20 C2                     AND         DL,AL 
-0079    36 A0 00 00               MOV         AL,byte ptr SS:_deflate_bit_offset 
-007D    30 E4                     XOR         AH,AH 
-007F    BB 10 00                  MOV         BX,0x0010 
-0082    29 C3                     SUB         BX,AX 
-0084    88 D9                     MOV         CL,BL 
-0086    89 D0                     MOV         AX,DX 
-0088    D3 E0                     SHL         AX,CL 
-008A    09 C6                     OR          SI,AX 
-008C                          L$4:
-008C    89 F0                     MOV         AX,SI 
-008E                          L$5:
-008E    89 EC                     MOV         SP,BP 
-0090    5D                        POP         BP 
-0091    5F                        POP         DI 
-0092                          L$6:
-0092    5E                        POP         SI 
-0093    5A                        POP         DX 
-0094    59                        POP         CX 
-0095    5B                        POP         BX 
-0096    C3                        RET         
-0097                          deflate_get_bits_:
-0097    53                        PUSH        BX 
-0098    52                        PUSH        DX 
-0099    55                        PUSH        BP 
-009A    31 ED                     XOR         BP,BP 
-009C    88 C2                     MOV         DL,AL 
-009E    E8 00 00                  CALL        deflate_get_word_ 
-00A1    89 C3                     MOV         BX,AX 
-00A3    00 96 00 00               ADD         byte ptr _deflate_bit_offset[BP],DL 
-00A7                          L$7:
-00A7    80 BE 00 00 08            CMP         byte ptr _deflate_bit_offset[BP],0x08 
-00AC    72 0B                     JB          L$8 
-00AE    FF 86 00 00               INC         word ptr _deflate_input_now[BP] 
-00B2    80 AE 00 00 08            SUB         byte ptr _deflate_bit_offset[BP],0x08 
-00B7    EB EE                     JMP         L$7 
-00B9                          L$8:
-00B9    88 D0                     MOV         AL,DL 
-00BB    30 E4                     XOR         AH,AH 
-00BD    E8 00 00                  CALL        deflate_bitmask_ 
-00C0    21 D8                     AND         AX,BX 
-00C2    5D                        POP         BP 
-00C3    5A                        POP         DX 
-00C4    5B                        POP         BX 
-00C5    C3                        RET         
-00C6                          deflate_build_alphabet_:
-00C6    51                        PUSH        CX 
-00C7    56                        PUSH        SI 
-00C8    57                        PUSH        DI 
-00C9    55                        PUSH        BP 
-00CA    89 E5                     MOV         BP,SP 
-00CC    83 EC 06                  SUB         SP,0x0006 
-00CF    89 C6                     MOV         SI,AX 
-00D1    8E DA                     MOV         DS,DX 
-00D3    89 5E FC                  MOV         word ptr -0x4[BP],BX 
-00D6    31 FF                     XOR         DI,DI 
-00D8    31 D2                     XOR         DX,DX 
-00DA    31 C0                     XOR         AX,AX 
-00DC    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
-00DF                          L$9:
-00DF    26 C6 07 00               MOV         byte ptr ES:[BX],0x00 
-00E3    43                        INC         BX 
-00E4    40                        INC         AX 
-00E5    3D 10 00                  CMP         AX,0x0010 
-00E8    72 F5                     JB          L$9 
-00EA    C7 46 FE 00 00            MOV         word ptr -0x2[BP],0x0000 
-00EF    89 F3                     MOV         BX,SI 
-00F1    8E 46 0C                  MOV         ES,word ptr 0xc[BP] 
-00F4                          L$10:
-00F4    8B 46 FE                  MOV         AX,word ptr -0x2[BP] 
-00F7    3B 46 FC                  CMP         AX,word ptr -0x4[BP] 
-00FA    73 20                     JAE         L$13 
-00FC    8A 07                     MOV         AL,byte ptr [BX] 
-00FE    84 C0                     TEST        AL,AL 
-0100    74 0A                     JE          L$11 
-0102    30 E4                     XOR         AH,AH 
-0104    8B 76 0A                  MOV         SI,word ptr 0xa[BP] 
-0107    01 C6                     ADD         SI,AX 
-0109    26 FE 04                  INC         byte ptr ES:[SI] 
-010C                          L$11:
-010C    8A 07                     MOV         AL,byte ptr [BX] 
-010E    30 E4                     XOR         AH,AH 
-0110    39 D0                     CMP         AX,DX 
-0112    76 02                     JBE         L$12 
-0114    89 C2                     MOV         DX,AX 
-0116                          L$12:
-0116    43                        INC         BX 
-0117    FF 46 FE                  INC         word ptr -0x2[BP] 
-011A    EB D8                     JMP         L$10 
-011C                          L$13:
-011C    B8 01 00                  MOV         AX,0x0001 
-011F    8B 5E 0E                  MOV         BX,word ptr 0xe[BP] 
-0122    43                        INC         BX 
-0123    43                        INC         BX 
-0124    8E 46 10                  MOV         ES,word ptr 0x10[BP] 
-0127    8B 76 0A                  MOV         SI,word ptr 0xa[BP] 
-012A    01 C6                     ADD         SI,AX 
-012C    8E 5E 0C                  MOV         DS,word ptr 0xc[BP] 
-012F                          L$14:
-012F    39 D0                     CMP         AX,DX 
-0131    77 18                     JA          L$15 
-0133    8A 4C FF                  MOV         CL,byte ptr -0x1[SI] 
-0136    88 4E FA                  MOV         byte ptr -0x6[BP],CL 
-0139    C6 46 FB 00               MOV         byte ptr -0x5[BP],0x00 
-013D    03 7E FA                  ADD         DI,word ptr -0x6[BP] 
-0140    D1 E7                     SHL         DI,0x01 
-0142    26 89 3F                  MOV         word ptr ES:[BX],DI 
-0145    43                        INC         BX 
-0146    43                        INC         BX 
-0147    46                        INC         SI 
-0148    40                        INC         AX 
-0149    EB E4                     JMP         L$14 
-014B                          L$15:
-014B    89 EC                     MOV         SP,BP 
-014D    5D                        POP         BP 
-014E    5F                        POP         DI 
-014F    5E                        POP         SI 
-0150    59                        POP         CX 
-0151    C2 08 00                  RET         0x0008 
-0154                          deflate_huff_:
-0154    51                        PUSH        CX 
-0155    56                        PUSH        SI 
-0156    57                        PUSH        DI 
-0157    55                        PUSH        BP 
-0158    89 E5                     MOV         BP,SP 
-015A    50                        PUSH        AX 
-015B    50                        PUSH        AX 
-015C    50                        PUSH        AX 
-015D    52                        PUSH        DX 
-015E    53                        PUSH        BX 
-015F    E8 00 00                  CALL        deflate_get_word_ 
-0162    89 46 FE                  MOV         word ptr -0x2[BP],AX 
-0165    B3 01                     MOV         BL,0x01 
-0167    EB 07                     JMP         L$17 
-0169                          L$16:
-0169    FE C3                     INC         BL 
-016B    80 FB 10                  CMP         BL,0x10 
-016E    73 4C                     JAE         L$19 
-0170                          L$17:
-0170    88 D9                     MOV         CL,BL 
-0172    30 ED                     XOR         CH,CH 
-0174    89 CA                     MOV         DX,CX 
-0176    8B 46 FE                  MOV         AX,word ptr -0x2[BP] 
-0179    E8 00 00                  CALL        deflate_rev_word_ 
-017C    89 46 FC                  MOV         word ptr -0x4[BP],AX 
-017F    C5 7E 0A                  LDS         DI,dword ptr 0xa[BP] 
-0182    01 CF                     ADD         DI,CX 
-0184    80 3D 00                  CMP         byte ptr [DI],0x00 
-0187    74 E0                     JE          L$16 
-0189    89 CA                     MOV         DX,CX 
-018B    D1 E2                     SHL         DX,0x01 
-018D    C4 76 0E                  LES         SI,dword ptr 0xe[BP] 
-0190    01 D6                     ADD         SI,DX 
-0192    26 3B 04                  CMP         AX,word ptr ES:[SI] 
-0195    72 D2                     JB          L$16 
-0197    8A 15                     MOV         DL,byte ptr [DI] 
-0199    30 F6                     XOR         DH,DH 
-019B    26 03 14                  ADD         DX,word ptr ES:[SI] 
-019E    39 D0                     CMP         AX,DX 
-01A0    73 C7                     JAE         L$16 
-01A2    36 00 1E 00 00            ADD         byte ptr SS:_deflate_bit_offset,BL 
-01A7                          L$18:
-01A7    36 80 3E 00 00 08         CMP         byte ptr SS:_deflate_bit_offset,0x08 
-01AD    72 0F                     JB          L$20 
-01AF    36 FF 06 00 00            INC         word ptr SS:_deflate_input_now 
-01B4    36 80 2E 00 00 08         SUB         byte ptr SS:_deflate_bit_offset,0x08 
-01BA    EB EB                     JMP         L$18 
-01BC                          L$19:
-01BC    EB 2E                     JMP         L$25 
-01BE                          L$20:
-01BE    8A 76 FC                  MOV         DH,byte ptr -0x4[BP] 
-01C1    88 D8                     MOV         AL,BL 
-01C3    30 E4                     XOR         AH,AH 
-01C5    D1 E0                     SHL         AX,0x01 
-01C7    C5 76 0E                  LDS         SI,dword ptr 0xe[BP] 
-01CA    01 C6                     ADD         SI,AX 
-01CC    8A 14                     MOV         DL,byte ptr [SI] 
-01CE    31 C0                     XOR         AX,AX 
-01D0    8B 76 FA                  MOV         SI,word ptr -0x6[BP] 
-01D3    8E 5E F8                  MOV         DS,word ptr -0x8[BP] 
-01D6                          L$21:
-01D6    3B 46 F6                  CMP         AX,word ptr -0xa[BP] 
-01D9    73 8E                     JAE         L$16 
-01DB    3A 1C                     CMP         BL,byte ptr [SI] 
-01DD    75 09                     JNE         L$24 
-01DF    38 F2                     CMP         DL,DH 
-01E1    75 03                     JNE         L$23 
-01E3                          L$22:
-01E3    E9 65 FF                  JMP         L$15 
-01E6                          L$23:
-01E6    FE C2                     INC         DL 
-01E8                          L$24:
-01E8    46                        INC         SI 
-01E9    40                        INC         AX 
-01EA    EB EA                     JMP         L$21 
-01EC                          L$25:
-01EC    B8 FF FF                  MOV         AX,0xffff 
-01EF    EB F2                     JMP         L$22 
-01F1                          deflate_huffman_:
-01F1    51                        PUSH        CX 
-01F2    56                        PUSH        SI 
-01F3    57                        PUSH        DI 
-01F4    55                        PUSH        BP 
-01F5    89 E5                     MOV         BP,SP 
-01F7    83 EC 06                  SUB         SP,0x0006 
-01FA    89 C6                     MOV         SI,AX 
-01FC    89 56 FA                  MOV         word ptr -0x6[BP],DX 
-01FF    89 5E FE                  MOV         word ptr -0x2[BP],BX 
-0202                          L$26:
-0202    16                        PUSH        SS 
-0203    B8 00 00                  MOV         AX,offset _deflate_next_code_ll 
-0206    50                        PUSH        AX 
-0207    16                        PUSH        SS 
-0208    B8 00 00                  MOV         AX,offset _deflate_bl_count_ll 
-020B    50                        PUSH        AX 
-020C    8B 5E FE                  MOV         BX,word ptr -0x2[BP] 
-020F    89 F0                     MOV         AX,SI 
-0211    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
-0214    E8 00 00                  CALL        deflate_huff_ 
-0217    89 C3                     MOV         BX,AX 
-0219    89 C2                     MOV         DX,AX 
-021B    3D 00 01                  CMP         AX,0x0100 
-021E    73 31                     JAE         L$29 
-0220    36 8B 1E 00 00            MOV         BX,word ptr SS:_deflate_output_now 
-0225    36 A1 02 00               MOV         AX,word ptr SS:_deflate_output_now+0x2 
-0229    36 8B 3E 00 00            MOV         DI,word ptr SS:_deflate_output_end 
-022E    36 8B 0E 02 00            MOV         CX,word ptr SS:_deflate_output_end+0x2 
-0233    39 C8                     CMP         AX,CX 
-0235    75 09                     JNE         L$28 
-0237    39 FB                     CMP         BX,DI 
-0239    75 05                     JNE         L$28 
-023B                          L$27:
-023B    B0 FA                     MOV         AL,0xfa 
-023D    E9 BA 00                  JMP         L$37 
-0240                          L$28:
-0240    8E D8                     MOV         DS,AX 
-0242    88 17                     MOV         byte ptr [BX],DL 
-0244    36 FF 06 00 00            INC         word ptr SS:_deflate_output_now 
-0249    36 FF 06 00 00            INC         word ptr SS:_deflate_output_count 
-024E    E9 96 00                  JMP         L$35 
-0251                          L$29:
-0251    74 07                     JE          L$30 
-0253    3D FF FF                  CMP         AX,0xffff 
-0256    75 05                     JNE         L$31 
-0258    B0 F7                     MOV         AL,0xf7 
-025A                          L$30:
-025A    E9 9D 00                  JMP         L$37 
-025D                          L$31:
-025D    89 C7                     MOV         DI,AX 
-025F    D1 E7                     SHL         DI,0x01 
-0261    36 8B 8D FE FD            MOV         CX,word ptr SS:_deflate_length_offsets-0x202[DI] 
-0266    36 8A 87 FF FE            MOV         AL,byte ptr SS:_deflate_length_bits-0x101[BX] 
-026B    84 C0                     TEST        AL,AL 
-026D    74 07                     JE          L$32 
-026F    30 E4                     XOR         AH,AH 
-0271    E8 00 00                  CALL        deflate_get_bits_ 
-0274    01 C1                     ADD         CX,AX 
-0276                          L$32:
-0276    16                        PUSH        SS 
-0277    B8 00 00                  MOV         AX,offset _deflate_next_code_d 
-027A    50                        PUSH        AX 
-027B    16                        PUSH        SS 
-027C    B8 00 00                  MOV         AX,offset _deflate_bl_count_d 
-027F    50                        PUSH        AX 
-0280    8A 5E 0E                  MOV         BL,byte ptr 0xe[BP] 
-0283    30 FF                     XOR         BH,BH 
-0285    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
-0288    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-028B    E8 00 00                  CALL        deflate_huff_ 
-028E    89 C3                     MOV         BX,AX 
-0290    89 C7                     MOV         DI,AX 
-0292    D1 E7                     SHL         DI,0x01 
-0294    36 8B 95 00 00            MOV         DX,word ptr SS:_deflate_distance_offsets[DI] 
-0299    36 8A 87 00 00            MOV         AL,byte ptr SS:_deflate_distance_bits[BX] 
-029E    84 C0                     TEST        AL,AL 
-02A0    74 07                     JE          L$33 
-02A2    30 E4                     XOR         AH,AH 
-02A4    E8 00 00                  CALL        deflate_get_bits_ 
-02A7    01 C2                     ADD         DX,AX 
-02A9                          L$33:
-02A9    49                        DEC         CX 
-02AA    83 F9 FF                  CMP         CX,0xffff 
-02AD    74 38                     JE          L$35 
-02AF    36 8B 1E 00 00            MOV         BX,word ptr SS:_deflate_output_now 
-02B4    36 A1 02 00               MOV         AX,word ptr SS:_deflate_output_now+0x2 
-02B8    36 8B 3E 00 00            MOV         DI,word ptr SS:_deflate_output_end 
-02BD    89 7E FC                  MOV         word ptr -0x4[BP],DI 
-02C0    36 8B 3E 02 00            MOV         DI,word ptr SS:_deflate_output_end+0x2 
-02C5    39 F8                     CMP         AX,DI 
-02C7    75 08                     JNE         L$34 
-02C9    3B 5E FC                  CMP         BX,word ptr -0x4[BP] 
-02CC    75 03                     JNE         L$34 
-02CE    E9 6A FF                  JMP         L$27 
-02D1                          L$34:
-02D1    8E D8                     MOV         DS,AX 
-02D3    89 DF                     MOV         DI,BX 
-02D5    29 D7                     SUB         DI,DX 
-02D7    8A 05                     MOV         AL,byte ptr [DI] 
-02D9    88 07                     MOV         byte ptr [BX],AL 
-02DB    36 FF 06 00 00            INC         word ptr SS:_deflate_output_now 
-02E0    36 FF 06 00 00            INC         word ptr SS:_deflate_output_count 
-02E5    EB C2                     JMP         L$33 
-02E7                          L$35:
-02E7    36 A1 00 00               MOV         AX,word ptr SS:_deflate_input_end 
-02EB    05 FC FF                  ADD         AX,0xfffc 
-02EE    36 3B 06 00 00            CMP         AX,word ptr SS:_deflate_input_now 
-02F3    76 03                     JBE         L$36 
-02F5    E9 0A FF                  JMP         L$26 
-02F8                          L$36:
-02F8    B0 FF                     MOV         AL,0xff 
-02FA                          L$37:
-02FA    89 EC                     MOV         SP,BP 
-02FC    5D                        POP         BP 
-02FD    5F                        POP         DI 
-02FE    5E                        POP         SI 
-02FF    59                        POP         CX 
-0300    C2 06 00                  RET         0x0006 
-0303                          deflate_uncompressed_:
-0303    53                        PUSH        BX 
-0304    51                        PUSH        CX 
-0305    52                        PUSH        DX 
-0306    56                        PUSH        SI 
-0307    55                        PUSH        BP 
-0308    89 E5                     MOV         BP,SP 
-030A    50                        PUSH        AX 
-030B    57                        PUSH        DI 
-030C    89 EF                     MOV         DI,BP 
-030E    F7 DF                     NEG         DI 
-0310    80 BB 00 00 00            CMP         byte ptr _deflate_bit_offset[BP+DI],0x00 
-0315    74 09                     JE          L$38 
-0317    C6 83 00 00 00            MOV         byte ptr _deflate_bit_offset[BP+DI],0x00 
-031C    FF 83 00 00               INC         word ptr _deflate_input_now[BP+DI] 
-0320                          L$38:
-0320    C5 9B 00 00               LDS         BX,dword ptr _deflate_input_now[BP+DI] 
-0324    8A 67 01                  MOV         AH,byte ptr 0x1[BX] 
-0327    8A 07                     MOV         AL,byte ptr [BX] 
-0329    8A 77 03                  MOV         DH,byte ptr 0x3[BX] 
-032C    30 D2                     XOR         DL,DL 
-032E    8A 4F 02                  MOV         CL,byte ptr 0x2[BX] 
-0331    88 4E FE                  MOV         byte ptr -0x2[BP],CL 
-0334    88 56 FF                  MOV         byte ptr -0x1[BP],DL 
-0337    03 56 FE                  ADD         DX,word ptr -0x2[BP] 
-033A    85 D0                     TEST        AX,DX 
-033C    74 04                     JE          L$39 
-033E    B0 F8                     MOV         AL,0xf8 
-0340    EB 4F                     JMP         L$44 
-0342                          L$39:
-0342    83 C3 04                  ADD         BX,0x0004 
-0345    89 9B 00 00               MOV         word ptr _deflate_input_now[BP+DI],BX 
-0349    89 DA                     MOV         DX,BX 
-034B    01 C2                     ADD         DX,AX 
-034D    3B 93 00 00               CMP         DX,word ptr _deflate_input_end[BP+DI] 
-0351    76 04                     JBE         L$40 
-0353    B0 FF                     MOV         AL,0xff 
-0355    EB 3A                     JMP         L$44 
-0357                          L$40:
-0357    8B 93 00 00               MOV         DX,word ptr _deflate_output_now[BP+DI] 
-035B    01 C2                     ADD         DX,AX 
-035D    3B 93 00 00               CMP         DX,word ptr _deflate_output_end[BP+DI] 
-0361    76 04                     JBE         L$41 
-0363    B0 FA                     MOV         AL,0xfa 
-0365    EB 2A                     JMP         L$44 
-0367                          L$41:
-0367    31 D2                     XOR         DX,DX 
-0369                          L$42:
-0369    39 C2                     CMP         DX,AX 
-036B    73 22                     JAE         L$43 
-036D    C4 9B 00 00               LES         BX,dword ptr _deflate_input_now[BP+DI] 
-0371    C5 B3 00 00               LDS         SI,dword ptr _deflate_output_now[BP+DI] 
-0375    8D 4F 01                  LEA         CX,0x1[BX] 
-0378    89 8B 00 00               MOV         word ptr _deflate_input_now[BP+DI],CX 
-037C    8D 4C 01                  LEA         CX,0x1[SI] 
-037F    89 8B 00 00               MOV         word ptr _deflate_output_now[BP+DI],CX 
-0383    26 8A 1F                  MOV         BL,byte ptr ES:[BX] 
-0386    88 1C                     MOV         byte ptr [SI],BL 
-0388    FF 83 00 00               INC         word ptr _deflate_output_count[BP+DI] 
-038C    42                        INC         DX 
-038D    EB DA                     JMP         L$42 
-038F                          L$43:
-038F    30 C0                     XOR         AL,AL 
-0391                          L$44:
-0391    5F                        POP         DI 
-0392    89 EC                     MOV         SP,BP 
-0394    5D                        POP         BP 
-0395    E9 FA FC                  JMP         L$6 
-0398                          deflate_static_huffman_:
-0398    53                        PUSH        BX 
-0399    52                        PUSH        DX 
-039A    31 DB                     XOR         BX,BX 
-039C                          L$45:
-039C    36 C6 87 00 00 08         MOV         byte ptr SS:_deflate_lld_lengths[BX],0x08 
-03A2    43                        INC         BX 
-03A3    81 FB 8F 00               CMP         BX,0x008f 
-03A7    76 F3                     JBE         L$45 
-03A9    BB 90 00                  MOV         BX,0x0090 
-03AC                          L$46:
-03AC    36 C6 87 00 00 09         MOV         byte ptr SS:_deflate_lld_lengths[BX],0x09 
-03B2    43                        INC         BX 
-03B3    81 FB FF 00               CMP         BX,0x00ff 
-03B7    76 F3                     JBE         L$46 
-03B9    BB 00 01                  MOV         BX,0x0100 
-03BC                          L$47:
-03BC    36 C6 87 00 00 07         MOV         byte ptr SS:_deflate_lld_lengths[BX],0x07 
-03C2    43                        INC         BX 
-03C3    81 FB 17 01               CMP         BX,0x0117 
-03C7    76 F3                     JBE         L$47 
-03C9    BB 18 01                  MOV         BX,0x0118 
-03CC                          L$48:
-03CC    36 C6 87 00 00 08         MOV         byte ptr SS:_deflate_lld_lengths[BX],0x08 
-03D2    43                        INC         BX 
-03D3    81 FB 1F 01               CMP         BX,0x011f 
-03D7    76 F3                     JBE         L$48 
-03D9    BB 20 01                  MOV         BX,0x0120 
-03DC                          L$49:
-03DC    36 C6 87 00 00 05         MOV         byte ptr SS:_deflate_lld_lengths[BX],0x05 
-03E2    43                        INC         BX 
-03E3    81 FB 3D 01               CMP         BX,0x013d 
-03E7    76 F3                     JBE         L$49 
-03E9    16                        PUSH        SS 
-03EA    B8 00 00                  MOV         AX,offset _deflate_next_code_ll 
-03ED    50                        PUSH        AX 
-03EE    16                        PUSH        SS 
-03EF    B8 00 00                  MOV         AX,offset _deflate_bl_count_ll 
-03F2    50                        PUSH        AX 
-03F3    BB 20 01                  MOV         BX,0x0120 
-03F6    B8 00 00                  MOV         AX,offset _deflate_lld_lengths 
-03F9    8C D2                     MOV         DX,SS 
-03FB    E8 00 00                  CALL        deflate_build_alphabet_ 
-03FE    16                        PUSH        SS 
-03FF    B8 00 00                  MOV         AX,offset _deflate_next_code_d 
-0402    50                        PUSH        AX 
-0403    16                        PUSH        SS 
-0404    B8 00 00                  MOV         AX,offset _deflate_bl_count_d 
-0407    50                        PUSH        AX 
-0408    BB 1D 00                  MOV         BX,0x001d 
-040B    B8 20 01                  MOV         AX,offset _deflate_lld_lengths+0x120 
-040E    8C D2                     MOV         DX,SS 
-0410    E8 00 00                  CALL        deflate_build_alphabet_ 
-0413    B8 1D 00                  MOV         AX,0x001d 
-0416    50                        PUSH        AX 
-0417    16                        PUSH        SS 
-0418    B8 20 01                  MOV         AX,offset _deflate_lld_lengths+0x120 
-041B    50                        PUSH        AX 
-041C    BB 20 01                  MOV         BX,0x0120 
-041F    B8 00 00                  MOV         AX,offset _deflate_lld_lengths 
-0422    8C D2                     MOV         DX,SS 
-0424    E8 00 00                  CALL        deflate_huffman_ 
-0427    5A                        POP         DX 
-0428    5B                        POP         BX 
-0429    C3                        RET         
-042A                          deflate_dynamic_huffman_:
-042A    53                        PUSH        BX 
-042B    51                        PUSH        CX 
-042C    52                        PUSH        DX 
-042D    56                        PUSH        SI 
-042E    57                        PUSH        DI 
-042F    55                        PUSH        BP 
-0430    89 E5                     MOV         BP,SP 
-0432    50                        PUSH        AX 
-0433    50                        PUSH        AX 
-0434    B8 05 00                  MOV         AX,0x0005 
-0437    E8 00 00                  CALL        deflate_get_bits_ 
-043A    89 C1                     MOV         CX,AX 
-043C    81 C1 01 01               ADD         CX,0x0101 
-0440    B8 05 00                  MOV         AX,0x0005 
-0443    E8 00 00                  CALL        deflate_get_bits_ 
-0446    FE C0                     INC         AL 
-0448    88 46 FE                  MOV         byte ptr -0x2[BP],AL 
-044B    B8 04 00                  MOV         AX,0x0004 
-044E    E8 00 00                  CALL        deflate_get_bits_ 
-0451    88 C6                     MOV         DH,AL 
-0453    80 C6 04                  ADD         DH,0x04 
-0456    30 D2                     XOR         DL,DL 
-0458                          L$50:
-0458    38 F2                     CMP         DL,DH 
-045A    73 18                     JAE         L$51 
-045C    B8 03 00                  MOV         AX,0x0003 
-045F    E8 00 00                  CALL        deflate_get_bits_ 
-0462    88 D3                     MOV         BL,DL 
-0464    30 FF                     XOR         BH,BH 
-0466    36 8A 9F 00 00            MOV         BL,byte ptr SS:_deflate_hclen_index[BX] 
-046B    36 88 87 00 00            MOV         byte ptr SS:_deflate_hc_lengths[BX],AL 
-0470    FE C2                     INC         DL 
-0472    EB E4                     JMP         L$50 
-0474                          L$51:
-0474    88 F0                     MOV         AL,DH 
-0476                          L$52:
-0476    3C 13                     CMP         AL,0x13 
-0478    73 12                     JAE         L$53 
-047A    88 C3                     MOV         BL,AL 
-047C    30 FF                     XOR         BH,BH 
-047E    36 8A 9F 00 00            MOV         BL,byte ptr SS:_deflate_hclen_index[BX] 
-0483    36 88 BF 00 00            MOV         byte ptr SS:_deflate_hc_lengths[BX],BH 
-0488    FE C0                     INC         AL 
-048A    EB EA                     JMP         L$52 
-048C                          L$53:
-048C    16                        PUSH        SS 
-048D    B8 00 00                  MOV         AX,offset _deflate_next_code_ll 
-0490    50                        PUSH        AX 
-0491    16                        PUSH        SS 
-0492    B8 00 00                  MOV         AX,offset _deflate_bl_count_ll 
-0495    50                        PUSH        AX 
-0496    BB 13 00                  MOV         BX,0x0013 
-0499    B8 00 00                  MOV         AX,offset _deflate_hc_lengths 
-049C    8C D2                     MOV         DX,SS 
-049E    E8 00 00                  CALL        deflate_build_alphabet_ 
-04A1    31 F6                     XOR         SI,SI 
-04A3                          L$54:
-04A3    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
-04A6    88 46 FC                  MOV         byte ptr -0x4[BP],AL 
-04A9    C6 46 FD 00               MOV         byte ptr -0x3[BP],0x00 
-04AD    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-04B0    01 C8                     ADD         AX,CX 
-04B2    39 C6                     CMP         SI,AX 
-04B4    73 59                     JAE         L$58 
-04B6    16                        PUSH        SS 
-04B7    B8 00 00                  MOV         AX,offset _deflate_next_code_ll 
-04BA    50                        PUSH        AX 
-04BB    16                        PUSH        SS 
-04BC    B8 00 00                  MOV         AX,offset _deflate_bl_count_ll 
-04BF    50                        PUSH        AX 
-04C0    BB 13 00                  MOV         BX,0x0013 
-04C3    B8 00 00                  MOV         AX,offset _deflate_hc_lengths 
-04C6    8C D2                     MOV         DX,SS 
-04C8    E8 00 00                  CALL        deflate_huff_ 
-04CB    3C 10                     CMP         AL,0x10 
-04CD    75 20                     JNE         L$56 
-04CF    B8 02 00                  MOV         AX,0x0002 
-04D2    E8 00 00                  CALL        deflate_get_bits_ 
-04D5    88 C2                     MOV         DL,AL 
-04D7    80 C2 03                  ADD         DL,0x03 
-04DA    30 C0                     XOR         AL,AL 
-04DC                          L$55:
-04DC    38 D0                     CMP         AL,DL 
-04DE    73 C3                     JAE         L$54 
-04E0    36 8A A4 FF FF            MOV         AH,byte ptr SS:_deflate_lld_lengths-0x1[SI] 
-04E5    36 88 A4 00 00            MOV         byte ptr SS:_deflate_lld_lengths[SI],AH 
-04EA    46                        INC         SI 
-04EB    FE C0                     INC         AL 
-04ED    EB ED                     JMP         L$55 
-04EF                          L$56:
-04EF    3C 11                     CMP         AL,0x11 
-04F1    75 1E                     JNE         L$59 
-04F3    B8 03 00                  MOV         AX,0x0003 
-04F6    E8 00 00                  CALL        deflate_get_bits_ 
-04F9    88 C4                     MOV         AH,AL 
-04FB    80 C4 03                  ADD         AH,0x03 
-04FE    30 C0                     XOR         AL,AL 
-0500                          L$57:
-0500    38 E0                     CMP         AL,AH 
-0502    73 9F                     JAE         L$54 
-0504    36 C6 84 00 00 00         MOV         byte ptr SS:_deflate_lld_lengths[SI],0x00 
-050A    46                        INC         SI 
-050B    FE C0                     INC         AL 
-050D    EB F1                     JMP         L$57 
-050F                          L$58:
-050F    EB 2B                     JMP         L$64 
-0511                          L$59:
-0511    3C 12                     CMP         AL,0x12 
-0513    75 1F                     JNE         L$63 
-0515    B8 07 00                  MOV         AX,0x0007 
-0518    E8 00 00                  CALL        deflate_get_bits_ 
-051B    88 C4                     MOV         AH,AL 
-051D    80 C4 0B                  ADD         AH,0x0b 
-0520    30 C0                     XOR         AL,AL 
-0522                          L$60:
-0522    38 E0                     CMP         AL,AH 
-0524    72 03                     JB          L$62 
-0526                          L$61:
-0526    E9 7A FF                  JMP         L$54 
-0529                          L$62:
-0529    36 C6 84 00 00 00         MOV         byte ptr SS:_deflate_lld_lengths[SI],0x00 
-052F    46                        INC         SI 
-0530    FE C0                     INC         AL 
-0532    EB EE                     JMP         L$60 
-0534                          L$63:
-0534    36 88 84 00 00            MOV         byte ptr SS:_deflate_lld_lengths[SI],AL 
-0539    46                        INC         SI 
-053A    EB EA                     JMP         L$61 
-053C                          L$64:
-053C    16                        PUSH        SS 
-053D    B8 00 00                  MOV         AX,offset _deflate_next_code_ll 
-0540    50                        PUSH        AX 
-0541    16                        PUSH        SS 
-0542    B8 00 00                  MOV         AX,offset _deflate_bl_count_ll 
-0545    50                        PUSH        AX 
-0546    89 CB                     MOV         BX,CX 
-0548    B8 00 00                  MOV         AX,offset _deflate_lld_lengths 
-054B    8C D2                     MOV         DX,SS 
-054D    E8 00 00                  CALL        deflate_build_alphabet_ 
-0550    16                        PUSH        SS 
-0551    B8 00 00                  MOV         AX,offset _deflate_next_code_d 
-0554    50                        PUSH        AX 
-0555    16                        PUSH        SS 
-0556    B8 00 00                  MOV         AX,offset _deflate_bl_count_d 
-0559    50                        PUSH        AX 
-055A    BF 00 00                  MOV         DI,offset _deflate_lld_lengths 
-055D    01 CF                     ADD         DI,CX 
-055F    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
-0562    89 F8                     MOV         AX,DI 
-0564    8C D2                     MOV         DX,SS 
-0566    E8 00 00                  CALL        deflate_build_alphabet_ 
-0569    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
-056C    30 E4                     XOR         AH,AH 
-056E    50                        PUSH        AX 
-056F    16                        PUSH        SS 
-0570    57                        PUSH        DI 
-0571    89 CB                     MOV         BX,CX 
-0573    B8 00 00                  MOV         AX,offset _deflate_lld_lengths 
-0576    8C D2                     MOV         DX,SS 
-0578    E8 00 00                  CALL        deflate_huffman_ 
-057B    E9 10 FB                  JMP         L$5 
+0001    52                        PUSH        DX 
+0002    89 C3                     MOV         BX,AX 
+0004    30 E7                     XOR         BH,AH 
+0006    36 8A 9F 00 00            MOV         BL,byte ptr SS:_deflate_rev8[BX] 
+000B    88 DE                     MOV         DH,BL 
+000D    88 E0                     MOV         AL,AH 
+000F    30 E4                     XOR         AH,AH 
+0011    89 C3                     MOV         BX,AX 
+0013    36 8A 87 00 00            MOV         AL,byte ptr SS:_deflate_rev8[BX] 
+0018    88 F4                     MOV         AH,DH 
+001A    5A                        POP         DX 
+001B    5B                        POP         BX 
+001C    C3                        RET         
+001D                          deflate_bitmask_:
+001D    51                        PUSH        CX 
+001E    88 C1                     MOV         CL,AL 
+0020    B8 01 00                  MOV         AX,0x0001 
+0023    D3 E0                     SHL         AX,CL 
+0025    48                        DEC         AX 
+0026    59                        POP         CX 
+0027    C3                        RET         
+0028                          deflate_get_word_:
+0028    53                        PUSH        BX 
+0029    51                        PUSH        CX 
+002A    52                        PUSH        DX 
+002B    56                        PUSH        SI 
+002C    57                        PUSH        DI 
+002D    55                        PUSH        BP 
+002E    89 E5                     MOV         BP,SP 
+0030    50                        PUSH        AX 
+0031    36 C5 1E 00 00            LDS         BX,dword ptr SS:_deflate_input_now 
+0036    8A 07                     MOV         AL,byte ptr [BX] 
+0038    30 E4                     XOR         AH,AH 
+003A    36 8A 16 00 00            MOV         DL,byte ptr SS:_deflate_bit_offset 
+003F    30 F6                     XOR         DH,DH 
+0041    89 D1                     MOV         CX,DX 
+0043    89 C7                     MOV         DI,AX 
+0045    D3 FF                     SAR         DI,CL 
+0047    8A 47 01                  MOV         AL,byte ptr 0x1[BX] 
+004A    88 46 FE                  MOV         byte ptr -0x2[BP],AL 
+004D    88 66 FF                  MOV         byte ptr -0x1[BP],AH 
+0050    88 D0                     MOV         AL,DL 
+0052    B9 08 00                  MOV         CX,0x0008 
+0055    29 D1                     SUB         CX,DX 
+0057    8B 76 FE                  MOV         SI,word ptr -0x2[BP] 
+005A    D3 E6                     SHL         SI,CL 
+005C    09 FE                     OR          SI,DI 
+005E    84 D2                     TEST        DL,DL 
+0060    74 1B                     JE          L$1 
+0062    8A 57 02                  MOV         DL,byte ptr 0x2[BX] 
+0065    E8 00 00                  CALL        deflate_bitmask_ 
+0068    20 C2                     AND         DL,AL 
+006A    36 A0 00 00               MOV         AL,byte ptr SS:_deflate_bit_offset 
+006E    30 E4                     XOR         AH,AH 
+0070    BB 10 00                  MOV         BX,0x0010 
+0073    29 C3                     SUB         BX,AX 
+0075    88 D9                     MOV         CL,BL 
+0077    89 D0                     MOV         AX,DX 
+0079    D3 E0                     SHL         AX,CL 
+007B    09 C6                     OR          SI,AX 
+007D                          L$1:
+007D    89 F0                     MOV         AX,SI 
+007F                          L$2:
+007F    89 EC                     MOV         SP,BP 
+0081    5D                        POP         BP 
+0082    5F                        POP         DI 
+0083                          L$3:
+0083    5E                        POP         SI 
+0084                          L$4:
+0084    5A                        POP         DX 
+0085    59                        POP         CX 
+0086    5B                        POP         BX 
+0087    C3                        RET         
+0088                          deflate_get_bits_:
+0088    53                        PUSH        BX 
+0089    52                        PUSH        DX 
+008A    55                        PUSH        BP 
+008B    31 ED                     XOR         BP,BP 
+008D    88 C2                     MOV         DL,AL 
+008F    E8 00 00                  CALL        deflate_get_word_ 
+0092    89 C3                     MOV         BX,AX 
+0094    00 96 00 00               ADD         byte ptr _deflate_bit_offset[BP],DL 
+0098                          L$5:
+0098    80 BE 00 00 08            CMP         byte ptr _deflate_bit_offset[BP],0x08 
+009D    72 0B                     JB          L$6 
+009F    FF 86 00 00               INC         word ptr _deflate_input_now[BP] 
+00A3    80 AE 00 00 08            SUB         byte ptr _deflate_bit_offset[BP],0x08 
+00A8    EB EE                     JMP         L$5 
+00AA                          L$6:
+00AA    88 D0                     MOV         AL,DL 
+00AC    30 E4                     XOR         AH,AH 
+00AE    E8 00 00                  CALL        deflate_bitmask_ 
+00B1    21 D8                     AND         AX,BX 
+00B3    5D                        POP         BP 
+00B4    5A                        POP         DX 
+00B5    5B                        POP         BX 
+00B6    C3                        RET         
+00B7                          deflate_build_alphabet_:
+00B7    51                        PUSH        CX 
+00B8    56                        PUSH        SI 
+00B9    57                        PUSH        DI 
+00BA    55                        PUSH        BP 
+00BB    89 E5                     MOV         BP,SP 
+00BD    83 EC 16                  SUB         SP,0x0016 
+00C0    50                        PUSH        AX 
+00C1    8E DA                     MOV         DS,DX 
+00C3    89 DF                     MOV         DI,BX 
+00C5    31 C0                     XOR         AX,AX 
+00C7    89 46 FE                  MOV         word ptr -0x2[BP],AX 
+00CA    31 C9                     XOR         CX,CX 
+00CC    8B 5E 0E                  MOV         BX,word ptr 0xe[BP] 
+00CF    8B 56 10                  MOV         DX,word ptr 0x10[BP] 
+00D2    89 56 F2                  MOV         word ptr -0xe[BP],DX 
+00D5    8B 76 0A                  MOV         SI,word ptr 0xa[BP] 
+00D8    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
+00DB    89 56 F0                  MOV         word ptr -0x10[BP],DX 
+00DE                          L$7:
+00DE    8E 46 F0                  MOV         ES,word ptr -0x10[BP] 
+00E1    26 C6 04 00               MOV         byte ptr ES:[SI],0x00 
+00E5    8E 46 F2                  MOV         ES,word ptr -0xe[BP] 
+00E8    26 C7 07 00 00            MOV         word ptr ES:[BX],0x0000 
+00ED    43                        INC         BX 
+00EE    43                        INC         BX 
+00EF    46                        INC         SI 
+00F0    40                        INC         AX 
+00F1    3D 10 00                  CMP         AX,0x0010 
+00F4    72 E8                     JB          L$7 
+00F6    C7 46 FA 00 00            MOV         word ptr -0x6[BP],0x0000 
+00FB    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
+00FE    8C 5E F6                  MOV         word ptr -0xa[BP],DS 
+0101                          L$8:
+0101    3B 7E FA                  CMP         DI,word ptr -0x6[BP] 
+0104    76 28                     JBE         L$11 
+0106    8E 46 F6                  MOV         ES,word ptr -0xa[BP] 
+0109    26 8A 07                  MOV         AL,byte ptr ES:[BX] 
+010C    84 C0                     TEST        AL,AL 
+010E    74 0A                     JE          L$9 
+0110    30 E4                     XOR         AH,AH 
+0112    C4 76 0A                  LES         SI,dword ptr 0xa[BP] 
+0115    01 C6                     ADD         SI,AX 
+0117    26 FE 04                  INC         byte ptr ES:[SI] 
+011A                          L$9:
+011A    8E 46 F6                  MOV         ES,word ptr -0xa[BP] 
+011D    26 8A 07                  MOV         AL,byte ptr ES:[BX] 
+0120    30 E4                     XOR         AH,AH 
+0122    39 C8                     CMP         AX,CX 
+0124    76 02                     JBE         L$10 
+0126    89 C1                     MOV         CX,AX 
+0128                          L$10:
+0128    43                        INC         BX 
+0129    FF 46 FA                  INC         word ptr -0x6[BP] 
+012C    EB D3                     JMP         L$8 
+012E                          L$11:
+012E    B8 01 00                  MOV         AX,0x0001 
+0131    8B 76 0E                  MOV         SI,word ptr 0xe[BP] 
+0134    46                        INC         SI 
+0135    46                        INC         SI 
+0136    8B 56 10                  MOV         DX,word ptr 0x10[BP] 
+0139    89 56 F4                  MOV         word ptr -0xc[BP],DX 
+013C    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
+013F    01 C3                     ADD         BX,AX 
+0141    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
+0144    89 56 EE                  MOV         word ptr -0x12[BP],DX 
+0147                          L$12:
+0147    39 C8                     CMP         AX,CX 
+0149    77 25                     JA          L$13 
+014B    8E 46 EE                  MOV         ES,word ptr -0x12[BP] 
+014E    26 8A 57 FF               MOV         DL,byte ptr ES:-0x1[BX] 
+0152    88 56 EA                  MOV         byte ptr -0x16[BP],DL 
+0155    C6 46 EB 00               MOV         byte ptr -0x15[BP],0x00 
+0159    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+015C    03 56 EA                  ADD         DX,word ptr -0x16[BP] 
+015F    D1 E2                     SHL         DX,0x01 
+0161    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+0164    8E 46 F4                  MOV         ES,word ptr -0xc[BP] 
+0167    26 89 14                  MOV         word ptr ES:[SI],DX 
+016A    46                        INC         SI 
+016B    46                        INC         SI 
+016C    43                        INC         BX 
+016D    40                        INC         AX 
+016E    EB D7                     JMP         L$12 
+0170                          L$13:
+0170    C7 46 FC 00 00            MOV         word ptr -0x4[BP],0x0000 
+0175    B2 01                     MOV         DL,0x01 
+0177                          L$14:
+0177    88 D0                     MOV         AL,DL 
+0179    30 E4                     XOR         AH,AH 
+017B    39 C8                     CMP         AX,CX 
+017D    77 3A                     JA          L$18 
+017F    30 D0                     XOR         AL,DL 
+0181    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
+0184    8C 5E EC                  MOV         word ptr -0x14[BP],DS 
+0187    8B 76 FC                  MOV         SI,word ptr -0x4[BP] 
+018A    D1 E6                     SHL         SI,0x01 
+018C    89 76 F8                  MOV         word ptr -0x8[BP],SI 
+018F                          L$15:
+018F    39 F8                     CMP         AX,DI 
+0191    73 22                     JAE         L$17 
+0193    8E 46 EC                  MOV         ES,word ptr -0x14[BP] 
+0196    26 3A 17                  CMP         DL,byte ptr ES:[BX] 
+0199    75 16                     JNE         L$16 
+019B    8B 76 F8                  MOV         SI,word ptr -0x8[BP] 
+019E    89 76 EA                  MOV         word ptr -0x16[BP],SI 
+01A1    83 46 F8 02               ADD         word ptr -0x8[BP],0x0002 
+01A5    FF 46 FC                  INC         word ptr -0x4[BP] 
+01A8    C4 76 12                  LES         SI,dword ptr 0x12[BP] 
+01AB    03 76 EA                  ADD         SI,word ptr -0x16[BP] 
+01AE    26 89 04                  MOV         word ptr ES:[SI],AX 
+01B1                          L$16:
+01B1    43                        INC         BX 
+01B2    40                        INC         AX 
+01B3    EB DA                     JMP         L$15 
+01B5                          L$17:
+01B5    FE C2                     INC         DL 
+01B7    EB BE                     JMP         L$14 
+01B9                          L$18:
+01B9    89 EC                     MOV         SP,BP 
+01BB    5D                        POP         BP 
+01BC    5F                        POP         DI 
+01BD    5E                        POP         SI 
+01BE    59                        POP         CX 
+01BF    C2 0C 00                  RET         0x000c 
+01C2                          deflate_huff_:
+01C2    56                        PUSH        SI 
+01C3    55                        PUSH        BP 
+01C4    89 E5                     MOV         BP,SP 
+01C6    83 EC 06                  SUB         SP,0x0006 
+01C9    50                        PUSH        AX 
+01CA    52                        PUSH        DX 
+01CB    53                        PUSH        BX 
+01CC    57                        PUSH        DI 
+01CD    89 EF                     MOV         DI,BP 
+01CF    F7 DF                     NEG         DI 
+01D1    89 CA                     MOV         DX,CX 
+01D3    E8 00 00                  CALL        deflate_get_word_ 
+01D6    E8 00 00                  CALL        deflate_reverse16_ 
+01D9    89 46 FE                  MOV         word ptr -0x2[BP],AX 
+01DC    C7 46 FC 00 00            MOV         word ptr -0x4[BP],0x0000 
+01E1    B0 01                     MOV         AL,0x01 
+01E3    8E C2                     MOV         ES,DX 
+01E5    EB 16                     JMP         L$20 
+01E7                          L$19:
+01E7    88 C3                     MOV         BL,AL 
+01E9    30 FF                     XOR         BH,BH 
+01EB    8E DA                     MOV         DS,DX 
+01ED    03 5E F4                  ADD         BX,word ptr -0xc[BP] 
+01F0    8A 1F                     MOV         BL,byte ptr [BX] 
+01F2    30 FF                     XOR         BH,BH 
+01F4    01 5E FC                  ADD         word ptr -0x4[BP],BX 
+01F7    FE C0                     INC         AL 
+01F9    3C 10                     CMP         AL,0x10 
+01FB    73 6C                     JAE         L$23 
+01FD                          L$20:
+01FD    88 C3                     MOV         BL,AL 
+01FF    30 FF                     XOR         BH,BH 
+0201    B9 10 00                  MOV         CX,0x0010 
+0204    29 D9                     SUB         CX,BX 
+0206    8B 76 FE                  MOV         SI,word ptr -0x2[BP] 
+0209    D3 EE                     SHR         SI,CL 
+020B    89 F1                     MOV         CX,SI 
+020D    8B 76 F4                  MOV         SI,word ptr -0xc[BP] 
+0210    01 DE                     ADD         SI,BX 
+0212    26 80 3C 00               CMP         byte ptr ES:[SI],0x00 
+0216    74 CF                     JE          L$19 
+0218    D1 E3                     SHL         BX,0x01 
+021A    8E 5E 08                  MOV         DS,word ptr 0x8[BP] 
+021D    03 5E 06                  ADD         BX,word ptr 0x6[BP] 
+0220    3B 0F                     CMP         CX,word ptr [BX] 
+0222    72 C3                     JB          L$19 
+0224    26 8A 24                  MOV         AH,byte ptr ES:[SI] 
+0227    88 66 FA                  MOV         byte ptr -0x6[BP],AH 
+022A    C6 46 FB 00               MOV         byte ptr -0x5[BP],0x00 
+022E    8B 1F                     MOV         BX,word ptr [BX] 
+0230    03 5E FA                  ADD         BX,word ptr -0x6[BP] 
+0233    39 D9                     CMP         CX,BX 
+0235    73 B0                     JAE         L$19 
+0237    00 83 00 00               ADD         byte ptr _deflate_bit_offset[BP+DI],AL 
+023B                          L$21:
+023B    80 BB 00 00 08            CMP         byte ptr _deflate_bit_offset[BP+DI],0x08 
+0240    72 0B                     JB          L$22 
+0242    FF 83 00 00               INC         word ptr _deflate_input_now[BP+DI] 
+0246    80 AB 00 00 08            SUB         byte ptr _deflate_bit_offset[BP+DI],0x08 
+024B    EB EE                     JMP         L$21 
+024D                          L$22:
+024D    30 E4                     XOR         AH,AH 
+024F    D1 E0                     SHL         AX,0x01 
+0251    C5 5E 06                  LDS         BX,dword ptr 0x6[BP] 
+0254    01 C3                     ADD         BX,AX 
+0256    2B 0F                     SUB         CX,word ptr [BX] 
+0258    89 CB                     MOV         BX,CX 
+025A    03 5E FC                  ADD         BX,word ptr -0x4[BP] 
+025D    D1 E3                     SHL         BX,0x01 
+025F    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
+0262    03 5E F8                  ADD         BX,word ptr -0x8[BP] 
+0265    8B 07                     MOV         AX,word ptr [BX] 
+0267    EB 03                     JMP         L$24 
+0269                          L$23:
+0269    B8 FF FF                  MOV         AX,0xffff 
+026C                          L$24:
+026C    5F                        POP         DI 
+026D    89 EC                     MOV         SP,BP 
+026F    5D                        POP         BP 
+0270    5E                        POP         SI 
+0271    C2 04 00                  RET         0x0004 
+0274                          deflate_huffman_:
+0274    56                        PUSH        SI 
+0275    57                        PUSH        DI 
+0276    55                        PUSH        BP 
+0277    89 E5                     MOV         BP,SP 
+0279    50                        PUSH        AX 
+027A    52                        PUSH        DX 
+027B    53                        PUSH        BX 
+027C    51                        PUSH        CX 
+027D                          L$25:
+027D    16                        PUSH        SS 
+027E    B8 00 00                  MOV         AX,offset _deflate_next_code_ll 
+0281    50                        PUSH        AX 
+0282    BB 00 00                  MOV         BX,offset _deflate_bl_count_ll 
+0285    8C D1                     MOV         CX,SS 
+0287    8B 46 FE                  MOV         AX,word ptr -0x2[BP] 
+028A    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
+028D    E8 00 00                  CALL        deflate_huff_ 
+0290    89 C3                     MOV         BX,AX 
+0292    89 C2                     MOV         DX,AX 
+0294    3D 00 01                  CMP         AX,0x0100 
+0297    73 31                     JAE         L$28 
+0299    36 8B 1E 00 00            MOV         BX,word ptr SS:_deflate_output_now 
+029E    36 A1 02 00               MOV         AX,word ptr SS:_deflate_output_now+0x2 
+02A2    36 8B 0E 00 00            MOV         CX,word ptr SS:_deflate_output_end 
+02A7    36 8B 36 02 00            MOV         SI,word ptr SS:_deflate_output_end+0x2 
+02AC    39 F0                     CMP         AX,SI 
+02AE    75 09                     JNE         L$27 
+02B0    39 CB                     CMP         BX,CX 
+02B2    75 05                     JNE         L$27 
+02B4                          L$26:
+02B4    B0 FA                     MOV         AL,0xfa 
+02B6    E9 BB 00                  JMP         L$37 
+02B9                          L$27:
+02B9    8E D8                     MOV         DS,AX 
+02BB    88 17                     MOV         byte ptr [BX],DL 
+02BD    36 FF 06 00 00            INC         word ptr SS:_deflate_output_now 
+02C2    36 FF 06 00 00            INC         word ptr SS:_deflate_output_count 
+02C7    E9 97 00                  JMP         L$35 
+02CA                          L$28:
+02CA    74 07                     JE          L$30 
+02CC    3D FF FF                  CMP         AX,0xffff 
+02CF    75 05                     JNE         L$31 
+02D1                          L$29:
+02D1    B0 F7                     MOV         AL,0xf7 
+02D3                          L$30:
+02D3    E9 9E 00                  JMP         L$37 
+02D6                          L$31:
+02D6    3D 1D 01                  CMP         AX,0x011d 
+02D9    77 F6                     JA          L$29 
+02DB    89 C6                     MOV         SI,AX 
+02DD    D1 E6                     SHL         SI,0x01 
+02DF    36 8B B4 FE FD            MOV         SI,word ptr SS:_deflate_length_offsets-0x202[SI] 
+02E4    36 8A 87 FF FE            MOV         AL,byte ptr SS:_deflate_length_bits-0x101[BX] 
+02E9    84 C0                     TEST        AL,AL 
+02EB    74 07                     JE          L$32 
+02ED    30 E4                     XOR         AH,AH 
+02EF    E8 00 00                  CALL        deflate_get_bits_ 
+02F2    01 C6                     ADD         SI,AX 
+02F4                          L$32:
+02F4    16                        PUSH        SS 
+02F5    B8 00 00                  MOV         AX,offset _deflate_next_code_d 
+02F8    50                        PUSH        AX 
+02F9    BB 00 00                  MOV         BX,offset _deflate_bl_count_d 
+02FC    8C D1                     MOV         CX,SS 
+02FE    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+0301    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
+0304    E8 00 00                  CALL        deflate_huff_ 
+0307    89 C3                     MOV         BX,AX 
+0309    3D 1E 00                  CMP         AX,0x001e 
+030C    73 C3                     JAE         L$29 
+030E    89 C7                     MOV         DI,AX 
+0310    D1 E7                     SHL         DI,0x01 
+0312    36 8B 95 00 00            MOV         DX,word ptr SS:_deflate_distance_offsets[DI] 
+0317    36 8A 87 00 00            MOV         AL,byte ptr SS:_deflate_distance_bits[BX] 
+031C    84 C0                     TEST        AL,AL 
+031E    74 07                     JE          L$33 
+0320    30 E4                     XOR         AH,AH 
+0322    E8 00 00                  CALL        deflate_get_bits_ 
+0325    01 C2                     ADD         DX,AX 
+0327                          L$33:
+0327    4E                        DEC         SI 
+0328    83 FE FF                  CMP         SI,0xffff 
+032B    74 34                     JE          L$35 
+032D    36 8B 1E 00 00            MOV         BX,word ptr SS:_deflate_output_now 
+0332    36 A1 02 00               MOV         AX,word ptr SS:_deflate_output_now+0x2 
+0336    36 8B 3E 00 00            MOV         DI,word ptr SS:_deflate_output_end 
+033B    36 8B 0E 02 00            MOV         CX,word ptr SS:_deflate_output_end+0x2 
+0340    39 C8                     CMP         AX,CX 
+0342    75 07                     JNE         L$34 
+0344    39 FB                     CMP         BX,DI 
+0346    75 03                     JNE         L$34 
+0348    E9 69 FF                  JMP         L$26 
+034B                          L$34:
+034B    89 DF                     MOV         DI,BX 
+034D    29 D7                     SUB         DI,DX 
+034F    8E D8                     MOV         DS,AX 
+0351    8A 05                     MOV         AL,byte ptr [DI] 
+0353    88 07                     MOV         byte ptr [BX],AL 
+0355    36 FF 06 00 00            INC         word ptr SS:_deflate_output_now 
+035A    36 FF 06 00 00            INC         word ptr SS:_deflate_output_count 
+035F    EB C6                     JMP         L$33 
+0361                          L$35:
+0361    36 A1 00 00               MOV         AX,word ptr SS:_deflate_input_end 
+0365    05 FC FF                  ADD         AX,0xfffc 
+0368    36 3B 06 00 00            CMP         AX,word ptr SS:_deflate_input_now 
+036D    76 03                     JBE         L$36 
+036F    E9 0B FF                  JMP         L$25 
+0372                          L$36:
+0372    B0 FF                     MOV         AL,0xff 
+0374                          L$37:
+0374    89 EC                     MOV         SP,BP 
+0376    5D                        POP         BP 
+0377    5F                        POP         DI 
+0378    5E                        POP         SI 
+0379    C3                        RET         
+037A                          deflate_uncompressed_:
+037A    53                        PUSH        BX 
+037B    51                        PUSH        CX 
+037C    52                        PUSH        DX 
+037D    56                        PUSH        SI 
+037E    55                        PUSH        BP 
+037F    31 ED                     XOR         BP,BP 
+0381    80 BE 00 00 00            CMP         byte ptr _deflate_bit_offset[BP],0x00 
+0386    74 09                     JE          L$38 
+0388    C6 86 00 00 00            MOV         byte ptr _deflate_bit_offset[BP],0x00 
+038D    FF 86 00 00               INC         word ptr _deflate_input_now[BP] 
+0391                          L$38:
+0391    C5 9E 00 00               LDS         BX,dword ptr _deflate_input_now[BP] 
+0395    8A 67 01                  MOV         AH,byte ptr 0x1[BX] 
+0398    8A 07                     MOV         AL,byte ptr [BX] 
+039A    8A 77 03                  MOV         DH,byte ptr 0x3[BX] 
+039D    8A 57 02                  MOV         DL,byte ptr 0x2[BX] 
+03A0    31 C2                     XOR         DX,AX 
+03A2    83 FA FF                  CMP         DX,0xffff 
+03A5    74 04                     JE          L$39 
+03A7    B0 F8                     MOV         AL,0xf8 
+03A9    EB 4F                     JMP         L$44 
+03AB                          L$39:
+03AB    83 C3 04                  ADD         BX,0x0004 
+03AE    89 9E 00 00               MOV         word ptr _deflate_input_now[BP],BX 
+03B2    89 DA                     MOV         DX,BX 
+03B4    01 C2                     ADD         DX,AX 
+03B6    3B 96 00 00               CMP         DX,word ptr _deflate_input_end[BP] 
+03BA    76 04                     JBE         L$40 
+03BC    B0 FF                     MOV         AL,0xff 
+03BE    EB 3A                     JMP         L$44 
+03C0                          L$40:
+03C0    8B 96 00 00               MOV         DX,word ptr _deflate_output_now[BP] 
+03C4    01 C2                     ADD         DX,AX 
+03C6    3B 96 00 00               CMP         DX,word ptr _deflate_output_end[BP] 
+03CA    76 04                     JBE         L$41 
+03CC    B0 FA                     MOV         AL,0xfa 
+03CE    EB 2A                     JMP         L$44 
+03D0                          L$41:
+03D0    31 D2                     XOR         DX,DX 
+03D2                          L$42:
+03D2    39 C2                     CMP         DX,AX 
+03D4    73 22                     JAE         L$43 
+03D6    C5 9E 00 00               LDS         BX,dword ptr _deflate_input_now[BP] 
+03DA    C4 B6 00 00               LES         SI,dword ptr _deflate_output_now[BP] 
+03DE    8D 4F 01                  LEA         CX,0x1[BX] 
+03E1    89 8E 00 00               MOV         word ptr _deflate_input_now[BP],CX 
+03E5    8D 4C 01                  LEA         CX,0x1[SI] 
+03E8    89 8E 00 00               MOV         word ptr _deflate_output_now[BP],CX 
+03EC    8A 1F                     MOV         BL,byte ptr [BX] 
+03EE    26 88 1C                  MOV         byte ptr ES:[SI],BL 
+03F1    FF 86 00 00               INC         word ptr _deflate_output_count[BP] 
+03F5    42                        INC         DX 
+03F6    EB DA                     JMP         L$42 
+03F8                          L$43:
+03F8    30 C0                     XOR         AL,AL 
+03FA                          L$44:
+03FA    5D                        POP         BP 
+03FB    E9 85 FC                  JMP         L$3 
+03FE                          deflate_static_huffman_:
+03FE    53                        PUSH        BX 
+03FF    51                        PUSH        CX 
+0400    52                        PUSH        DX 
+0401    31 DB                     XOR         BX,BX 
+0403                          L$45:
+0403    36 C6 87 00 00 08         MOV         byte ptr SS:_deflate_lld_lengths[BX],0x08 
+0409    43                        INC         BX 
+040A    81 FB 8F 00               CMP         BX,0x008f 
+040E    76 F3                     JBE         L$45 
+0410    BB 90 00                  MOV         BX,0x0090 
+0413                          L$46:
+0413    36 C6 87 00 00 09         MOV         byte ptr SS:_deflate_lld_lengths[BX],0x09 
+0419    43                        INC         BX 
+041A    81 FB FF 00               CMP         BX,0x00ff 
+041E    76 F3                     JBE         L$46 
+0420    BB 00 01                  MOV         BX,0x0100 
+0423                          L$47:
+0423    36 C6 87 00 00 07         MOV         byte ptr SS:_deflate_lld_lengths[BX],0x07 
+0429    43                        INC         BX 
+042A    81 FB 17 01               CMP         BX,0x0117 
+042E    76 F3                     JBE         L$47 
+0430    BB 18 01                  MOV         BX,0x0118 
+0433                          L$48:
+0433    36 C6 87 00 00 08         MOV         byte ptr SS:_deflate_lld_lengths[BX],0x08 
+0439    43                        INC         BX 
+043A    81 FB 1F 01               CMP         BX,0x011f 
+043E    76 F3                     JBE         L$48 
+0440    BB 20 01                  MOV         BX,0x0120 
+0443                          L$49:
+0443    36 C6 87 00 00 05         MOV         byte ptr SS:_deflate_lld_lengths[BX],0x05 
+0449    43                        INC         BX 
+044A    81 FB 3D 01               CMP         BX,0x013d 
+044E    76 F3                     JBE         L$49 
+0450    16                        PUSH        SS 
+0451    B8 00 00                  MOV         AX,offset _deflate_ll_codes 
+0454    50                        PUSH        AX 
+0455    16                        PUSH        SS 
+0456    B8 00 00                  MOV         AX,offset _deflate_next_code_ll 
+0459    50                        PUSH        AX 
+045A    16                        PUSH        SS 
+045B    B8 00 00                  MOV         AX,offset _deflate_bl_count_ll 
+045E    50                        PUSH        AX 
+045F    BB 20 01                  MOV         BX,0x0120 
+0462    B8 00 00                  MOV         AX,offset _deflate_lld_lengths 
+0465    8C D2                     MOV         DX,SS 
+0467    E8 00 00                  CALL        deflate_build_alphabet_ 
+046A    16                        PUSH        SS 
+046B    B8 00 00                  MOV         AX,offset _deflate_d_codes 
+046E    50                        PUSH        AX 
+046F    16                        PUSH        SS 
+0470    B8 00 00                  MOV         AX,offset _deflate_next_code_d 
+0473    50                        PUSH        AX 
+0474    16                        PUSH        SS 
+0475    B8 00 00                  MOV         AX,offset _deflate_bl_count_d 
+0478    50                        PUSH        AX 
+0479    BB 1D 00                  MOV         BX,0x001d 
+047C    B8 20 01                  MOV         AX,offset _deflate_lld_lengths+0x120 
+047F    8C D2                     MOV         DX,SS 
+0481    E8 00 00                  CALL        deflate_build_alphabet_ 
+0484    BB 00 00                  MOV         BX,offset _deflate_d_codes 
+0487    8C D1                     MOV         CX,SS 
+0489    B8 00 00                  MOV         AX,offset _deflate_ll_codes 
+048C    8C D2                     MOV         DX,SS 
+048E    E8 00 00                  CALL        deflate_huffman_ 
+0491    E9 F0 FB                  JMP         L$4 
+0494                          deflate_dynamic_huffman_:
+0494    53                        PUSH        BX 
+0495    51                        PUSH        CX 
+0496    52                        PUSH        DX 
+0497    56                        PUSH        SI 
+0498    57                        PUSH        DI 
+0499    55                        PUSH        BP 
+049A    89 E5                     MOV         BP,SP 
+049C    50                        PUSH        AX 
+049D    50                        PUSH        AX 
+049E    B8 05 00                  MOV         AX,0x0005 
+04A1    E8 00 00                  CALL        deflate_get_bits_ 
+04A4    89 C7                     MOV         DI,AX 
+04A6    81 C7 01 01               ADD         DI,0x0101 
+04AA    B8 05 00                  MOV         AX,0x0005 
+04AD    E8 00 00                  CALL        deflate_get_bits_ 
+04B0    FE C0                     INC         AL 
+04B2    88 46 FE                  MOV         byte ptr -0x2[BP],AL 
+04B5    B8 04 00                  MOV         AX,0x0004 
+04B8    E8 00 00                  CALL        deflate_get_bits_ 
+04BB    88 C6                     MOV         DH,AL 
+04BD    80 C6 04                  ADD         DH,0x04 
+04C0    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
+04C3    30 E4                     XOR         AH,AH 
+04C5    89 FB                     MOV         BX,DI 
+04C7    01 C3                     ADD         BX,AX 
+04C9    89 5E FC                  MOV         word ptr -0x4[BP],BX 
+04CC    30 D2                     XOR         DL,DL 
+04CE                          L$50:
+04CE    38 F2                     CMP         DL,DH 
+04D0    73 18                     JAE         L$51 
+04D2    B8 03 00                  MOV         AX,0x0003 
+04D5    E8 00 00                  CALL        deflate_get_bits_ 
+04D8    88 D3                     MOV         BL,DL 
+04DA    30 FF                     XOR         BH,BH 
+04DC    36 8A 9F 00 00            MOV         BL,byte ptr SS:_deflate_hclen_index[BX] 
+04E1    36 88 87 00 00            MOV         byte ptr SS:_deflate_hc_lengths[BX],AL 
+04E6    FE C2                     INC         DL 
+04E8    EB E4                     JMP         L$50 
+04EA                          L$51:
+04EA    88 F0                     MOV         AL,DH 
+04EC                          L$52:
+04EC    3C 13                     CMP         AL,0x13 
+04EE    73 12                     JAE         L$53 
+04F0    88 C3                     MOV         BL,AL 
+04F2    30 FF                     XOR         BH,BH 
+04F4    36 8A 9F 00 00            MOV         BL,byte ptr SS:_deflate_hclen_index[BX] 
+04F9    36 88 BF 00 00            MOV         byte ptr SS:_deflate_hc_lengths[BX],BH 
+04FE    FE C0                     INC         AL 
+0500    EB EA                     JMP         L$52 
+0502                          L$53:
+0502    16                        PUSH        SS 
+0503    B8 00 00                  MOV         AX,offset _deflate_ll_codes 
+0506    50                        PUSH        AX 
+0507    16                        PUSH        SS 
+0508    B8 00 00                  MOV         AX,offset _deflate_next_code_ll 
+050B    50                        PUSH        AX 
+050C    16                        PUSH        SS 
+050D    B8 00 00                  MOV         AX,offset _deflate_bl_count_ll 
+0510    50                        PUSH        AX 
+0511    BB 13 00                  MOV         BX,0x0013 
+0514    B8 00 00                  MOV         AX,offset _deflate_hc_lengths 
+0517    8C D2                     MOV         DX,SS 
+0519    E8 00 00                  CALL        deflate_build_alphabet_ 
+051C    31 F6                     XOR         SI,SI 
+051E                          L$54:
+051E    3B 76 FC                  CMP         SI,word ptr -0x4[BP] 
+0521    73 50                     JAE         L$58 
+0523    16                        PUSH        SS 
+0524    B8 00 00                  MOV         AX,offset _deflate_next_code_ll 
+0527    50                        PUSH        AX 
+0528    BB 00 00                  MOV         BX,offset _deflate_bl_count_ll 
+052B    8C D1                     MOV         CX,SS 
+052D    B8 00 00                  MOV         AX,offset _deflate_ll_codes 
+0530    8C D2                     MOV         DX,SS 
+0532    E8 00 00                  CALL        deflate_huff_ 
+0535    89 C2                     MOV         DX,AX 
+0537    3D FF FF                  CMP         AX,0xffff 
+053A    75 05                     JNE         L$56 
+053C                          L$55:
+053C    B0 F7                     MOV         AL,0xf7 
+053E    E9 3E FB                  JMP         L$2 
+0541                          L$56:
+0541    3D 10 00                  CMP         AX,0x0010 
+0544    75 2F                     JNE         L$59 
+0546    85 F6                     TEST        SI,SI 
+0548    74 F2                     JE          L$55 
+054A    B8 02 00                  MOV         AX,0x0002 
+054D    E8 00 00                  CALL        deflate_get_bits_ 
+0550    88 C4                     MOV         AH,AL 
+0552    80 C4 03                  ADD         AH,0x03 
+0555    88 E2                     MOV         DL,AH 
+0557    01 F2                     ADD         DX,SI 
+0559    3B 56 FC                  CMP         DX,word ptr -0x4[BP] 
+055C    77 DE                     JA          L$55 
+055E    30 C0                     XOR         AL,AL 
+0560                          L$57:
+0560    38 E0                     CMP         AL,AH 
+0562    73 BA                     JAE         L$54 
+0564    36 8A 94 FF FF            MOV         DL,byte ptr SS:_deflate_lld_lengths-0x1[SI] 
+0569    36 88 94 00 00            MOV         byte ptr SS:_deflate_lld_lengths[SI],DL 
+056E    46                        INC         SI 
+056F    FE C0                     INC         AL 
+0571    EB ED                     JMP         L$57 
+0573                          L$58:
+0573    EB 66                     JMP         L$67 
+0575                          L$59:
+0575    3D 11 00                  CMP         AX,0x0011 
+0578    75 25                     JNE         L$61 
+057A    B8 03 00                  MOV         AX,0x0003 
+057D    E8 00 00                  CALL        deflate_get_bits_ 
+0580    88 C4                     MOV         AH,AL 
+0582    80 C4 03                  ADD         AH,0x03 
+0585    88 E2                     MOV         DL,AH 
+0587    01 F2                     ADD         DX,SI 
+0589    3B 56 FC                  CMP         DX,word ptr -0x4[BP] 
+058C    77 AE                     JA          L$55 
+058E    30 C0                     XOR         AL,AL 
+0590                          L$60:
+0590    38 E0                     CMP         AL,AH 
+0592    73 8A                     JAE         L$54 
+0594    36 C6 84 00 00 00         MOV         byte ptr SS:_deflate_lld_lengths[SI],0x00 
+059A    46                        INC         SI 
+059B    FE C0                     INC         AL 
+059D    EB F1                     JMP         L$60 
+059F                          L$61:
+059F    3D 12 00                  CMP         AX,0x0012 
+05A2    75 27                     JNE         L$65 
+05A4    B8 07 00                  MOV         AX,0x0007 
+05A7    E8 00 00                  CALL        deflate_get_bits_ 
+05AA    04 0B                     ADD         AL,0x0b 
+05AC    88 C2                     MOV         DL,AL 
+05AE    30 E4                     XOR         AH,AH 
+05B0    01 F0                     ADD         AX,SI 
+05B2    3B 46 FC                  CMP         AX,word ptr -0x4[BP] 
+05B5    77 85                     JA          L$55 
+05B7    30 C0                     XOR         AL,AL 
+05B9                          L$62:
+05B9    38 D0                     CMP         AL,DL 
+05BB    72 03                     JB          L$64 
+05BD                          L$63:
+05BD    E9 5E FF                  JMP         L$54 
+05C0                          L$64:
+05C0    36 C6 84 00 00 00         MOV         byte ptr SS:_deflate_lld_lengths[SI],0x00 
+05C6    46                        INC         SI 
+05C7    FE C0                     INC         AL 
+05C9    EB EE                     JMP         L$62 
+05CB                          L$65:
+05CB    3D 0F 00                  CMP         AX,0x000f 
+05CE    76 03                     JBE         L$66 
+05D0    E9 69 FF                  JMP         L$55 
+05D3                          L$66:
+05D3    36 88 84 00 00            MOV         byte ptr SS:_deflate_lld_lengths[SI],AL 
+05D8    46                        INC         SI 
+05D9    EB E2                     JMP         L$63 
+05DB                          L$67:
+05DB    16                        PUSH        SS 
+05DC    B8 00 00                  MOV         AX,offset _deflate_ll_codes 
+05DF    50                        PUSH        AX 
+05E0    16                        PUSH        SS 
+05E1    B8 00 00                  MOV         AX,offset _deflate_next_code_ll 
+05E4    50                        PUSH        AX 
+05E5    16                        PUSH        SS 
+05E6    B8 00 00                  MOV         AX,offset _deflate_bl_count_ll 
+05E9    50                        PUSH        AX 
+05EA    89 FB                     MOV         BX,DI 
+05EC    B8 00 00                  MOV         AX,offset _deflate_lld_lengths 
+05EF    8C D2                     MOV         DX,SS 
+05F1    E8 00 00                  CALL        deflate_build_alphabet_ 
+05F4    16                        PUSH        SS 
+05F5    B8 00 00                  MOV         AX,offset _deflate_d_codes 
+05F8    50                        PUSH        AX 
+05F9    16                        PUSH        SS 
+05FA    B8 00 00                  MOV         AX,offset _deflate_next_code_d 
+05FD    50                        PUSH        AX 
+05FE    16                        PUSH        SS 
+05FF    B8 00 00                  MOV         AX,offset _deflate_bl_count_d 
+0602    50                        PUSH        AX 
+0603    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
+0606    30 E4                     XOR         AH,AH 
+0608    8C D2                     MOV         DX,SS 
+060A    81 C7 00 00               ADD         DI,offset _deflate_lld_lengths 
+060E    89 C3                     MOV         BX,AX 
+0610    89 F8                     MOV         AX,DI 
+0612    E8 00 00                  CALL        deflate_build_alphabet_ 
+0615    BB 00 00                  MOV         BX,offset _deflate_d_codes 
+0618    8C D1                     MOV         CX,SS 
+061A    B8 00 00                  MOV         AX,offset _deflate_ll_codes 
+061D    8C D2                     MOV         DX,SS 
+061F    E8 00 00                  CALL        deflate_huffman_ 
+0622    E9 5A FA                  JMP         L$2 
 
-Routine Size: 1406 bytes,    Routine Base: inflate_TEXT + 0000
+Routine Size: 1573 bytes,    Routine Base: inflate_TEXT + 0000
 
-057E                          inflate_:
-057E    55                        PUSH        BP 
-057F    89 E5                     MOV         BP,SP 
-0581    36 A3 00 00               MOV         word ptr SS:_deflate_input_now,AX 
-0585    36 89 16 02 00            MOV         word ptr SS:_deflate_input_now+0x2,DX 
-058A    36 89 16 02 00            MOV         word ptr SS:_deflate_input_end+0x2,DX 
-058F    01 D8                     ADD         AX,BX 
-0591    36 A3 00 00               MOV         word ptr SS:_deflate_input_end,AX 
-0595    36 C6 06 00 00 00         MOV         byte ptr SS:_deflate_bit_offset,0x00 
-059B    8B 46 06                  MOV         AX,word ptr 0x6[BP] 
-059E    36 A3 00 00               MOV         word ptr SS:_deflate_output_now,AX 
-05A2    8B 46 08                  MOV         AX,word ptr 0x8[BP] 
-05A5    36 A3 02 00               MOV         word ptr SS:_deflate_output_now+0x2,AX 
-05A9    36 A3 02 00               MOV         word ptr SS:_deflate_output_end+0x2,AX 
-05AD    8B 46 06                  MOV         AX,word ptr 0x6[BP] 
-05B0    03 46 0A                  ADD         AX,word ptr 0xa[BP] 
-05B3    36 A3 00 00               MOV         word ptr SS:_deflate_output_end,AX 
-05B7    31 C0                     XOR         AX,AX 
-05B9    36 A3 00 00               MOV         word ptr SS:_deflate_output_count,AX 
-05BD                          L$65:
-05BD    B8 03 00                  MOV         AX,0x0003 
-05C0    E8 00 00                  CALL        deflate_get_bits_ 
-05C3    88 C2                     MOV         DL,AL 
-05C5    80 E2 01                  AND         DL,0x01 
-05C8    D0 E8                     SHR         AL,0x01 
-05CA    3C 02                     CMP         AL,0x02 
-05CC    74 12                     JE          L$67 
-05CE    3C 01                     CMP         AL,0x01 
-05D0    74 09                     JE          L$66 
-05D2    84 C0                     TEST        AL,AL 
-05D4    75 0F                     JNE         L$68 
-05D6    E8 00 00                  CALL        deflate_uncompressed_ 
-05D9    EB 12                     JMP         L$69 
-05DB                          L$66:
-05DB    E8 00 00                  CALL        deflate_static_huffman_ 
-05DE    EB 0D                     JMP         L$69 
-05E0                          L$67:
-05E0    E8 00 00                  CALL        deflate_dynamic_huffman_ 
-05E3    EB 08                     JMP         L$69 
-05E5                          L$68:
-05E5    B8 FC FF                  MOV         AX,0xfffc 
-05E8    BA FF FF                  MOV         DX,0xffff 
-05EB    EB 12                     JMP         L$71 
-05ED                          L$69:
-05ED    84 C0                     TEST        AL,AL 
-05EF    7D 04                     JGE         L$70 
-05F1    98                        CBW         
-05F2    99                        CWD         
-05F3    EB 0A                     JMP         L$71 
-05F5                          L$70:
-05F5    84 D2                     TEST        DL,DL 
-05F7    74 C4                     JE          L$65 
-05F9    36 A1 00 00               MOV         AX,word ptr SS:_deflate_output_count 
-05FD    31 D2                     XOR         DX,DX 
-05FF                          L$71:
-05FF    5D                        POP         BP 
-0600    CA 06 00                  RETF        0x0006 
+0625                          inflate_:
+0625    55                        PUSH        BP 
+0626    89 E5                     MOV         BP,SP 
+0628    36 A3 00 00               MOV         word ptr SS:_deflate_input_now,AX 
+062C    36 89 16 02 00            MOV         word ptr SS:_deflate_input_now+0x2,DX 
+0631    36 89 16 02 00            MOV         word ptr SS:_deflate_input_end+0x2,DX 
+0636    01 D8                     ADD         AX,BX 
+0638    36 A3 00 00               MOV         word ptr SS:_deflate_input_end,AX 
+063C    36 C6 06 00 00 00         MOV         byte ptr SS:_deflate_bit_offset,0x00 
+0642    8B 46 06                  MOV         AX,word ptr 0x6[BP] 
+0645    36 A3 00 00               MOV         word ptr SS:_deflate_output_now,AX 
+0649    8B 46 08                  MOV         AX,word ptr 0x8[BP] 
+064C    36 A3 02 00               MOV         word ptr SS:_deflate_output_now+0x2,AX 
+0650    36 A3 02 00               MOV         word ptr SS:_deflate_output_end+0x2,AX 
+0654    8B 46 06                  MOV         AX,word ptr 0x6[BP] 
+0657    03 46 0A                  ADD         AX,word ptr 0xa[BP] 
+065A    36 A3 00 00               MOV         word ptr SS:_deflate_output_end,AX 
+065E    31 C0                     XOR         AX,AX 
+0660    36 A3 00 00               MOV         word ptr SS:_deflate_output_count,AX 
+0664                          L$68:
+0664    B8 03 00                  MOV         AX,0x0003 
+0667    E8 00 00                  CALL        deflate_get_bits_ 
+066A    88 C2                     MOV         DL,AL 
+066C    80 E2 01                  AND         DL,0x01 
+066F    D0 E8                     SHR         AL,0x01 
+0671    3C 02                     CMP         AL,0x02 
+0673    74 12                     JE          L$70 
+0675    3C 01                     CMP         AL,0x01 
+0677    74 09                     JE          L$69 
+0679    84 C0                     TEST        AL,AL 
+067B    75 0F                     JNE         L$71 
+067D    E8 00 00                  CALL        deflate_uncompressed_ 
+0680    EB 12                     JMP         L$72 
+0682                          L$69:
+0682    E8 00 00                  CALL        deflate_static_huffman_ 
+0685    EB 0D                     JMP         L$72 
+0687                          L$70:
+0687    E8 00 00                  CALL        deflate_dynamic_huffman_ 
+068A    EB 08                     JMP         L$72 
+068C                          L$71:
+068C    B8 FC FF                  MOV         AX,0xfffc 
+068F    BA FF FF                  MOV         DX,0xffff 
+0692    EB 12                     JMP         L$74 
+0694                          L$72:
+0694    84 C0                     TEST        AL,AL 
+0696    7D 04                     JGE         L$73 
+0698    98                        CBW         
+0699    99                        CWD         
+069A    EB 0A                     JMP         L$74 
+069C                          L$73:
+069C    84 D2                     TEST        DL,DL 
+069E    74 C4                     JE          L$68 
+06A0    36 A1 00 00               MOV         AX,word ptr SS:_deflate_output_count 
+06A4    31 D2                     XOR         DX,DX 
+06A6                          L$74:
+06A6    5D                        POP         BP 
+06A7    CA 06 00                  RETF        0x0006 
 
-Routine Size: 133 bytes,    Routine Base: inflate_TEXT + 057E
+Routine Size: 133 bytes,    Routine Base: inflate_TEXT + 0625
 
-0603                          inflate_zlib_:
-0603    51                        PUSH        CX 
-0604    56                        PUSH        SI 
-0605    55                        PUSH        BP 
-0606    89 E5                     MOV         BP,SP 
-0608    89 C6                     MOV         SI,AX 
-060A    8E DA                     MOV         DS,DX 
-060C    83 FB 04                  CMP         BX,0x0004 
-060F    73 07                     JAE         L$72 
-0611    B8 FF FF                  MOV         AX,0xffff 
-0614    89 C2                     MOV         DX,AX 
-0616    EB 46                     JMP         L$77 
-0618                          L$72:
-0618    8A 24                     MOV         AH,byte ptr [SI] 
-061A    80 E4 0F                  AND         AH,0x0f 
-061D    8A 44 01                  MOV         AL,byte ptr 0x1[SI] 
-0620    80 FC 08                  CMP         AH,0x08 
-0623    74 08                     JE          L$74 
-0625    B8 FE FF                  MOV         AX,0xfffe 
-0628                          L$73:
-0628    BA FF FF                  MOV         DX,0xffff 
-062B    EB 31                     JMP         L$77 
-062D                          L$74:
-062D    A8 20                     TEST        AL,0x20 
-062F    74 05                     JE          L$75 
-0631    B8 FD FF                  MOV         AX,0xfffd 
-0634    EB F2                     JMP         L$73 
-0636                          L$75:
-0636    8A 24                     MOV         AH,byte ptr [SI] 
-0638    30 D2                     XOR         DL,DL 
-063A    30 F6                     XOR         DH,DH 
-063C    B9 1F 00                  MOV         CX,0x001f 
-063F    F7 F1                     DIV         CX 
-0641    85 D2                     TEST        DX,DX 
-0643    74 05                     JE          L$76 
-0645    B8 F9 FF                  MOV         AX,0xfff9 
-0648    EB DE                     JMP         L$73 
-064A                          L$76:
-064A    FF 76 0E                  PUSH        word ptr 0xe[BP] 
-064D    FF 76 0C                  PUSH        word ptr 0xc[BP] 
-0650    FF 76 0A                  PUSH        word ptr 0xa[BP] 
-0653    4B                        DEC         BX 
-0654    4B                        DEC         BX 
-0655    8D 44 02                  LEA         AX,0x2[SI] 
-0658    8C DA                     MOV         DX,DS 
-065A    0E                        PUSH        CS 
-065B    E8 00 00                  CALL        inflate_ 
-065E                          L$77:
-065E    5D                        POP         BP 
-065F    5E                        POP         SI 
-0660    59                        POP         CX 
-0661    CA 06 00                  RETF        0x0006 
+06AA                          inflate_zlib_:
+06AA    51                        PUSH        CX 
+06AB    56                        PUSH        SI 
+06AC    55                        PUSH        BP 
+06AD    89 E5                     MOV         BP,SP 
+06AF    89 C6                     MOV         SI,AX 
+06B1    8E DA                     MOV         DS,DX 
+06B3    83 FB 04                  CMP         BX,0x0004 
+06B6    73 07                     JAE         L$75 
+06B8    B8 FF FF                  MOV         AX,0xffff 
+06BB    89 C2                     MOV         DX,AX 
+06BD    EB 46                     JMP         L$80 
+06BF                          L$75:
+06BF    8A 24                     MOV         AH,byte ptr [SI] 
+06C1    80 E4 0F                  AND         AH,0x0f 
+06C4    8A 44 01                  MOV         AL,byte ptr 0x1[SI] 
+06C7    80 FC 08                  CMP         AH,0x08 
+06CA    74 08                     JE          L$77 
+06CC    B8 FE FF                  MOV         AX,0xfffe 
+06CF                          L$76:
+06CF    BA FF FF                  MOV         DX,0xffff 
+06D2    EB 31                     JMP         L$80 
+06D4                          L$77:
+06D4    A8 20                     TEST        AL,0x20 
+06D6    74 05                     JE          L$78 
+06D8    B8 FD FF                  MOV         AX,0xfffd 
+06DB    EB F2                     JMP         L$76 
+06DD                          L$78:
+06DD    8A 24                     MOV         AH,byte ptr [SI] 
+06DF    30 D2                     XOR         DL,DL 
+06E1    30 F6                     XOR         DH,DH 
+06E3    B9 1F 00                  MOV         CX,0x001f 
+06E6    F7 F1                     DIV         CX 
+06E8    85 D2                     TEST        DX,DX 
+06EA    74 05                     JE          L$79 
+06EC    B8 F9 FF                  MOV         AX,0xfff9 
+06EF    EB DE                     JMP         L$76 
+06F1                          L$79:
+06F1    FF 76 0E                  PUSH        word ptr 0xe[BP] 
+06F4    FF 76 0C                  PUSH        word ptr 0xc[BP] 
+06F7    FF 76 0A                  PUSH        word ptr 0xa[BP] 
+06FA    4B                        DEC         BX 
+06FB    4B                        DEC         BX 
+06FC    8D 44 02                  LEA         AX,0x2[SI] 
+06FF    8C DA                     MOV         DX,DS 
+0701    0E                        PUSH        CS 
+0702    E8 00 00                  CALL        inflate_ 
+0705                          L$80:
+0705    5D                        POP         BP 
+0706    5E                        POP         SI 
+0707    59                        POP         CX 
+0708    CA 06 00                  RETF        0x0006 
 
-Routine Size: 97 bytes,    Routine Base: inflate_TEXT + 0603
+Routine Size: 97 bytes,    Routine Base: inflate_TEXT + 06AA
 
 No disassembly errors
 
@@ -806,39 +865,42 @@ List of external references
 
 SYMBOL
 -------
-_deflate_bit_offset	004C 007B 00A5 00A9 00B4 01A5 01AA 01B7 0312 0319 0598 
-_deflate_bl_count_d	027D 0405 0557 
-_deflate_bl_count_ll	0209 03F0 0493 04BD 0543 
-_deflate_distance_bits	029C 
+_deflate_bit_offset	003D 006C 0096 009A 00A5 0239 023D 0248 0383 038A 063F 
+_deflate_bl_count_d	02FA 0476 0600 
+_deflate_bl_count_ll	0283 045C 050E 0529 05E7 
+_deflate_d_codes	046C 0485 05F6 0616 
+_deflate_distance_bits	031A 
 _deflate_distance_offsets
-			0297 
-_deflate_hc_lengths	046E 0486 049A 04C4 
-_deflate_hclen_index	0469 0481 
-_deflate_input_end	02E9 034F 058D 0593 
-_deflate_input_now	0043 00B0 01B2 02F1 031E 0322 0347 036F 037A 0583 0588 
-_deflate_length_bits	0269 
-_deflate_length_offsets	0264 
-_deflate_lld_lengths	039F 03AF 03BF 03CF 03DF 03F7 040C 0419 0420 04E3 04E8 0507 052C 0537 0549 055B 0574 
-_deflate_next_code_d	0278 0400 0552 
-_deflate_next_code_ll	0204 03EB 048E 04B8 053E 
-_deflate_output_count	024C 02E3 038A 05BB 05FB 
-_deflate_output_end	022C 0231 02BB 02C3 035F 05AB 05B5 
-_deflate_output_now	0223 0227 0247 02B2 02B6 02DE 0359 0373 0381 05A0 05A7 
-deflate_bitmask_	0075 00BE 
-deflate_build_alphabet_	03FC 0411 049F 054E 0567 
-deflate_dynamic_huffman_05E1 
-deflate_get_bits_	0272 02A5 0438 0444 044F 0460 04D3 04F7 0519 05C1 
-deflate_get_word_	009F 0160 
-deflate_huff_		0215 028C 04C9 
-deflate_huffman_	0425 0579 
-deflate_rev_word_	017A 
-deflate_static_huffman_	05DC 
-deflate_uncompressed_	05D7 
-inflate_		065C 
+			0315 
+_deflate_hc_lengths	04E4 04FC 0515 
+_deflate_hclen_index	04DF 04F7 
+_deflate_input_end	0363 03B8 0634 063A 
+_deflate_input_now	0034 00A1 0244 036B 038F 0393 03B0 03D8 03E3 062A 062F 
+_deflate_length_bits	02E7 
+_deflate_length_offsets	02E2 
+_deflate_ll_codes	0452 048A 0504 052E 05DD 061B 
+_deflate_lld_lengths	0406 0416 0426 0436 0446 0463 047D 0567 056C 0597 05C3 05D6 05ED 060C 
+_deflate_next_code_d	02F6 0471 05FB 
+_deflate_next_code_ll	027F 0457 0509 0525 05E2 
+_deflate_output_count	02C5 035D 03F3 0662 06A2 
+_deflate_output_end	02A5 02AA 0339 033E 03C8 0652 065C 
+_deflate_output_now	029C 02A0 02C0 0330 0334 0358 03C2 03DC 03EA 0647 064E 
+_deflate_rev8		0009 0016 
+deflate_bitmask_	0066 00AF 
+deflate_build_alphabet_	0468 0482 051A 05F2 0613 
+deflate_dynamic_huffman_0688 
+deflate_get_bits_	02F0 0323 04A2 04AE 04B9 04D6 054E 057E 05A8 0668 
+deflate_get_word_	0090 01D4 
+deflate_huff_		028E 0305 0533 
+deflate_huffman_	048F 0620 
+deflate_reverse16_	01D7 
+deflate_static_huffman_	0683 
+deflate_uncompressed_	067E 
+inflate_		0703 
 
 Segment: CONST WORD USE16 00000000 bytes
 
-Segment: CONST2 WORD USE16 000000C4 bytes
+Segment: CONST2 WORD USE16 000001C4 bytes
 0000                          _deflate_length_offsets:
 0000    03 00 04 00 05 00 06 00 07 00 08 00 09 00 0A 00 ................
 0010    0B 00 0D 00 0F 00 11 00 13 00 17 00 1B 00 1F 00 ................
@@ -858,47 +920,68 @@ Segment: CONST2 WORD USE16 000000C4 bytes
 00B1                          _deflate_hclen_index:
 00B1    10 11 12 00 08 07 09 06 0A 05 0B 04 0C 03 0D 02 ................
 00C1    0E 01 0F                                        ...
+00C4                          _deflate_rev8:
+00C4    00 80 40 C0 20 A0 60 E0 10 90 50 D0 30 B0 70 F0 ..@. .`...P.0.p.
+00D4    08 88 48 C8 28 A8 68 E8 18 98 58 D8 38 B8 78 F8 ..H.(.h...X.8.x.
+00E4    04 84 44 C4 24 A4 64 E4 14 94 54 D4 34 B4 74 F4 ..D.$.d...T.4.t.
+00F4    0C 8C 4C CC 2C AC 6C EC 1C 9C 5C DC 3C BC 7C FC ..L.,.l...\.<.|.
+0104    02 82 42 C2 22 A2 62 E2 12 92 52 D2 32 B2 72 F2 ..B.".b...R.2.r.
+0114    0A 8A 4A CA 2A AA 6A EA 1A 9A 5A DA 3A BA 7A FA ..J.*.j...Z.:.z.
+0124    06 86 46 C6 26 A6 66 E6 16 96 56 D6 36 B6 76 F6 ..F.&.f...V.6.v.
+0134    0E 8E 4E CE 2E AE 6E EE 1E 9E 5E DE 3E BE 7E FE ..N...n...^.>.~.
+0144    01 81 41 C1 21 A1 61 E1 11 91 51 D1 31 B1 71 F1 ..A.!.a...Q.1.q.
+0154    09 89 49 C9 29 A9 69 E9 19 99 59 D9 39 B9 79 F9 ..I.).i...Y.9.y.
+0164    05 85 45 C5 25 A5 65 E5 15 95 55 D5 35 B5 75 F5 ..E.%.e...U.5.u.
+0174    0D 8D 4D CD 2D AD 6D ED 1D 9D 5D DD 3D BD 7D FD ..M.-.m...].=.}.
+0184    03 83 43 C3 23 A3 63 E3 13 93 53 D3 33 B3 73 F3 ..C.#.c...S.3.s.
+0194    0B 8B 4B CB 2B AB 6B EB 1B 9B 5B DB 3B BB 7B FB ..K.+.k...[.;.{.
+01A4    07 87 47 C7 27 A7 67 E7 17 97 57 D7 37 B7 77 F7 ..G.'.g...W.7.w.
+01B4    0F 8F 4F CF 2F AF 6F EF 1F 9F 5F DF 3F BF 7F FF ..O./.o..._.?...
 
 Segment: _DATA WORD USE16 00000001 bytes
 0000                          _deflate_bit_offset:
 0000    00                                              .
 
-Segment: _BSS WORD USE16 000001C3 bytes
-0000                          _deflate_next_code_ll:
-0020                          _deflate_next_code_d:
-0040                          _deflate_bl_count_d:
-0050                          _deflate_bl_count_ll:
-0060                          _deflate_output_end:
-0064                          _deflate_input_now:
-0068                          _deflate_output_now:
-006C                          _deflate_input_end:
-0070                          _deflate_lld_lengths:
-01AE                          _deflate_output_count:
-01B0                          _deflate_hc_lengths:
+Segment: _BSS WORD USE16 0000043F bytes
+0000                          _deflate_bl_count_ll:
+0010                          _deflate_next_code_ll:
+0030                          _deflate_next_code_d:
+0050                          _deflate_bl_count_d:
+0060                          _deflate_ll_codes:
+02A0                          _deflate_d_codes:
+02DC                          _deflate_output_end:
+02E0                          _deflate_input_now:
+02E4                          _deflate_output_now:
+02E8                          _deflate_input_end:
+02EC                          _deflate_lld_lengths:
+042A                          _deflate_output_count:
+042C                          _deflate_hc_lengths:
 
-BSS Size: 451 bytes
+BSS Size: 1087 bytes
 
 List of public symbols
 
 SYMBOL			SECTION			OFFSET
 --------------------------------------------------------
 _deflate_bit_offset	_DATA			00000000
-_deflate_bl_count_d	_BSS			00000040
-_deflate_bl_count_ll	_BSS			00000050
+_deflate_bl_count_d	_BSS			00000050
+_deflate_bl_count_ll	_BSS			00000000
+_deflate_d_codes	_BSS			000002A0
 _deflate_distance_bits	CONST2			00000093
 _deflate_distance_offsets
 			CONST2			00000057
-_deflate_hc_lengths	_BSS			000001B0
+_deflate_hc_lengths	_BSS			0000042C
 _deflate_hclen_index	CONST2			000000B1
-_deflate_input_end	_BSS			0000006C
-_deflate_input_now	_BSS			00000064
+_deflate_input_end	_BSS			000002E8
+_deflate_input_now	_BSS			000002E0
 _deflate_length_bits	CONST2			0000003A
 _deflate_length_offsets	CONST2			00000000
-_deflate_lld_lengths	_BSS			00000070
-_deflate_next_code_d	_BSS			00000020
-_deflate_next_code_ll	_BSS			00000000
-_deflate_output_count	_BSS			000001AE
-_deflate_output_end	_BSS			00000060
-_deflate_output_now	_BSS			00000068
-inflate_		inflate_TEXT		0000057E
-inflate_zlib_		inflate_TEXT		00000603
+_deflate_ll_codes	_BSS			00000060
+_deflate_lld_lengths	_BSS			000002EC
+_deflate_next_code_d	_BSS			00000030
+_deflate_next_code_ll	_BSS			00000010
+_deflate_output_count	_BSS			0000042A
+_deflate_output_end	_BSS			000002DC
+_deflate_output_now	_BSS			000002E4
+inflate_		inflate_TEXT		00000625
+inflate_zlib_		inflate_TEXT		000006AA

@@ -328,6 +328,7 @@ void App::Run(int argc, char* argv[])
 	config.legacyNetworkPump = false;
 	config.pageDrain = false;
 	config.networkStats = false;
+	config.loadJpeg = true;
 	config.fastJpegPalette = true;
 	config.bulkPumpBytes = DEFAULT_BULK_PUMP_BYTES;
 	config.linearAllocatorChunkSize = LinearAllocator::DefaultChunkSize();
@@ -423,8 +424,8 @@ void App::Run(int argc, char* argv[])
 	if (config.networkStats)
 	{
 		NetworkStatsReset();
-		NetworkStatsLog("config netlegacy=%d pagedrain=%d jpegfast=%d bulkpump=%lu clocksPerSec=%ld",
-			config.legacyNetworkPump, config.pageDrain, config.fastJpegPalette,
+		NetworkStatsLog("config netlegacy=%d pagedrain=%d jpeg=%d jpegfast=%d bulkpump=%lu clocksPerSec=%ld",
+			config.legacyNetworkPump, config.pageDrain, config.loadJpeg, config.fastJpegPalette,
 			config.bulkPumpBytes, (long)CLOCKS_PER_SEC);
 		pageLoadStatsStatus = -1;
 		pageContentStatsStatus = -1;
@@ -436,9 +437,9 @@ void App::Run(int argc, char* argv[])
 		pageContentStatsTime = pageLoadStatsTime;
 		loopStatsTime = pageLoadStatsTime;
 	}
-	MemoryDebugLog("BOOT app config parsed images=%d ems=%d xms=%d swap=%d netlegacy=%d pagedrain=%d netstats=%d jpegfast=%d bulkpump=%lu",
+	MemoryDebugLog("BOOT app config parsed images=%d ems=%d xms=%d swap=%d netlegacy=%d pagedrain=%d netstats=%d jpeg=%d jpegfast=%d bulkpump=%lu",
 		config.loadImages, config.useEMS, config.useXMS, config.useSwap, config.legacyNetworkPump,
-		config.pageDrain, config.networkStats, config.fastJpegPalette, config.bulkPumpBytes);
+		config.pageDrain, config.networkStats, config.loadJpeg, config.fastJpegPalette, config.bulkPumpBytes);
 	MemoryManager::pageAllocator.SetChunkSize(config.linearAllocatorChunkSize);
 	MemoryDebugLog("LINALLOC config chunk=%u", (unsigned)MemoryManager::pageAllocator.GetChunkSize());
 	MemoryDebugLog("BOOT memblock init begin");
@@ -1084,6 +1085,14 @@ size_t LoadTask::GetContent(char* buffer, size_t count)
 	return 0;
 }
 
+void LoadTask::RefreshReceiveWindow()
+{
+	if (type == LoadTask::RemoteFile && request)
+	{
+		request->RefreshReceiveWindow();
+	}
+}
+
 const char* LoadTask::GetContentType()
 {
 	if (type == LoadTask::RemoteFile)
@@ -1295,17 +1304,18 @@ void App::PumpBulkTransfer()
 	}
 }
 
-void App::LogZeroReadNetStats(const char* name, LoadTask& task, clock_t& lastLogTime, bool includeTarget)
+bool App::LogZeroReadNetStats(const char* name, LoadTask& task, clock_t& lastLogTime, bool includeTarget)
 {
-	if (!config.networkStats)
-	{
-		return;
-	}
-
 	clock_t now = clock();
 	if ((now - lastLogTime) < (CLOCKS_PER_SEC / 2))
 	{
-		return;
+		return false;
+	}
+	lastLogTime = now;
+
+	if (!config.networkStats)
+	{
+		return true;
 	}
 
 	const char* status = "local";
@@ -1324,7 +1334,7 @@ void App::LogZeroReadNetStats(const char* name, LoadTask& task, clock_t& lastLog
 		NetworkStatsLog("read-zero task=%s ticks=%ld bytes=%ld status=\"%s\"",
 			name, (long)now, task.GetBytesDownloaded(), status);
 	}
-	lastLogTime = now;
+	return true;
 }
 
 void App::HandleEmptyRead(const char* name, LoadTask& task, clock_t& lastLogTime, bool includeTarget)
@@ -1344,7 +1354,14 @@ void App::HandleEmptyRead(const char* name, LoadTask& task, clock_t& lastLogTime
 	{
 		Platform::network->UpdateIdle();
 	}
-	LogZeroReadNetStats(name, task, lastLogTime, includeTarget);
+	if (LogZeroReadNetStats(name, task, lastLogTime, includeTarget))
+	{
+		task.RefreshReceiveWindow();
+		if (config.networkStats && Platform::network)
+		{
+			Platform::network->LogDriverStats(name);
+		}
+	}
 }
 
 void App::UpdateIdleNetwork()

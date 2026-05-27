@@ -16,7 +16,7 @@ Segment: Platform_TEXT BYTE USE16 000007D9 bytes
 0010    C6 86 00 00 01            MOV         byte ptr bool far platformShutdownStarted[BP],0x01 
 0015    B8 00 00                  MOV         AX,Platform_DATA2 
 0018    50                        PUSH        AX 
-0019    B8 00 00                  MOV         AX,offset L$84 
+0019    B8 00 00                  MOV         AX,offset L$85 
 001C    50                        PUSH        AX 
 001D    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 0022    83 C4 04                  ADD         SP,0x0004 
@@ -29,7 +29,7 @@ Segment: Platform_TEXT BYTE USE16 000007D9 bytes
 0035                          L$2:
 0035    B8 00 00                  MOV         AX,Platform_DATA2 
 0038    50                        PUSH        AX 
-0039    B8 20 00                  MOV         AX,offset L$85 
+0039    B8 20 00                  MOV         AX,offset L$86 
 003C    50                        PUSH        AX 
 003D    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 0042    83 C4 04                  ADD         SP,0x0004 
@@ -40,7 +40,7 @@ Segment: Platform_TEXT BYTE USE16 000007D9 bytes
 004F    26 FF 5C 04               CALL        dword ptr ES:0x4[SI] 
 0053    B8 00 00                  MOV         AX,Platform_DATA2 
 0056    50                        PUSH        AX 
-0057    B8 38 00                  MOV         AX,offset L$86 
+0057    B8 38 00                  MOV         AX,offset L$87 
 005A    50                        PUSH        AX 
 005B    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 0060    83 C4 04                  ADD         SP,0x0004 
@@ -54,7 +54,7 @@ Segment: Platform_TEXT BYTE USE16 000007D9 bytes
 0073                          L$4:
 0073    B8 00 00                  MOV         AX,Platform_DATA2 
 0076    50                        PUSH        AX 
-0077    B8 4F 00                  MOV         AX,offset L$87 
+0077    B8 4F 00                  MOV         AX,offset L$88 
 007A    50                        PUSH        AX 
 007B    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 0080    83 C4 04                  ADD         SP,0x0004 
@@ -65,7 +65,7 @@ Segment: Platform_TEXT BYTE USE16 000007D9 bytes
 008D    26 FF 5C 04               CALL        dword ptr ES:0x4[SI] 
 0091    B8 00 00                  MOV         AX,Platform_DATA2 
 0094    50                        PUSH        AX 
-0095    B8 69 00                  MOV         AX,offset L$88 
+0095    B8 69 00                  MOV         AX,offset L$89 
 0098    50                        PUSH        AX 
 0099    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 009E    83 C4 04                  ADD         SP,0x0004 
@@ -82,7 +82,7 @@ Segment: Platform_TEXT BYTE USE16 000007D9 bytes
 00BB                          L$6:
 00BB    B8 00 00                  MOV         AX,Platform_DATA2 
 00BE    50                        PUSH        AX 
-00BF    B8 82 00                  MOV         AX,offset L$89 
+00BF    B8 82 00                  MOV         AX,offset L$90 
 00C2    50                        PUSH        AX 
 00C3    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 00C8    83 C4 04                  ADD         SP,0x0004 
@@ -93,7 +93,7 @@ Segment: Platform_TEXT BYTE USE16 000007D9 bytes
 00D6    26 FF 5C 04               CALL        dword ptr ES:0x4[SI] 
 00DA    B8 00 00                  MOV         AX,Platform_DATA2 
 00DD    50                        PUSH        AX 
-00DE    B8 9C 00                  MOV         AX,offset L$90 
+00DE    B8 9C 00                  MOV         AX,offset L$91 
 00E1    50                        PUSH        AX 
 00E2    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 00E7    83 C4 04                  ADD         SP,0x0004 
@@ -110,7 +110,7 @@ Segment: Platform_TEXT BYTE USE16 000007D9 bytes
 010D    36 A3 02 00               MOV         word ptr SS:NetworkDriver far * far Platform::network+0x2,AX 
 0111    B8 00 00                  MOV         AX,Platform_DATA2 
 0114    50                        PUSH        AX 
-0115    B8 B5 00                  MOV         AX,offset L$91 
+0115    B8 B5 00                  MOV         AX,offset L$92 
 0118    50                        PUSH        AX 
 0119    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 011E    83 C4 04                  ADD         SP,0x0004 
@@ -322,7 +322,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 029B    89 4E FA                  MOV         word ptr -0x6[BP],CX 
 029E    B8 00 00                  MOV         AX,Platform_DATA2 
 02A1    50                        PUSH        AX 
-02A2    B8 D4 00                  MOV         AX,offset L$92 
+02A2    B8 D4 00                  MOV         AX,offset L$93 
 02A5    50                        PUSH        AX 
 02A6    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 02AB    83 C4 04                  ADD         SP,0x0004 
@@ -335,7 +335,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 02C7                          L$28:
 02C7    B8 00 00                  MOV         AX,Platform_DATA2 
 02CA    50                        PUSH        AX 
-02CB    B8 F1 00                  MOV         AX,offset L$93 
+02CB    B8 F1 00                  MOV         AX,offset L$94 
 02CE    50                        PUSH        AX 
 02CF    89 FB                     MOV         BX,DI 
 02D1    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
@@ -345,7 +345,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 02DC    74 31                     JE          L$31 
 02DE    B8 00 00                  MOV         AX,Platform_DATA2 
 02E1    50                        PUSH        AX 
-02E2    B8 F8 00                  MOV         AX,offset L$94 
+02E2    B8 F8 00                  MOV         AX,offset L$95 
 02E5    50                        PUSH        AX 
 02E6    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 02EB    83 C4 04                  ADD         SP,0x0004 
@@ -364,7 +364,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 030F                          L$31:
 030F    B8 00 00                  MOV         AX,Platform_DATA2 
 0312    50                        PUSH        AX 
-0313    B8 13 01                  MOV         AX,offset L$95 
+0313    B8 13 01                  MOV         AX,offset L$96 
 0316    50                        PUSH        AX 
 0317    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 031C    83 C4 04                  ADD         SP,0x0004 
@@ -388,7 +388,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 0348                          L$34:
 0348    B8 00 00                  MOV         AX,Platform_DATA2 
 034B    50                        PUSH        AX 
-034C    B8 28 01                  MOV         AX,offset L$96 
+034C    B8 28 01                  MOV         AX,offset L$97 
 034F    50                        PUSH        AX 
 0350    89 FB                     MOV         BX,DI 
 0352    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
@@ -398,7 +398,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 035D    74 18                     JE          L$35 
 035F    B8 00 00                  MOV         AX,Platform_DATA2 
 0362    50                        PUSH        AX 
-0363    B8 33 01                  MOV         AX,offset L$97 
+0363    B8 33 01                  MOV         AX,offset L$98 
 0366    50                        PUSH        AX 
 0367    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 036C    83 C4 04                  ADD         SP,0x0004 
@@ -413,7 +413,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 037F                          L$36:
 037F    B8 00 00                  MOV         AX,Platform_DATA2 
 0382    50                        PUSH        AX 
-0383    B8 50 01                  MOV         AX,offset L$98 
+0383    B8 50 01                  MOV         AX,offset L$99 
 0386    50                        PUSH        AX 
 0387    89 FB                     MOV         BX,DI 
 0389    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
@@ -423,7 +423,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 0394    75 17                     JNE         L$37 
 0396    B8 00 00                  MOV         AX,Platform_DATA2 
 0399    50                        PUSH        AX 
-039A    B8 59 01                  MOV         AX,offset L$99 
+039A    B8 59 01                  MOV         AX,offset L$100 
 039D    50                        PUSH        AX 
 039E    89 FB                     MOV         BX,DI 
 03A0    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
@@ -434,7 +434,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 03AD                          L$37:
 03AD    B8 00 00                  MOV         AX,Platform_DATA2 
 03B0    50                        PUSH        AX 
-03B1    B8 6A 01                  MOV         AX,offset L$100 
+03B1    B8 6A 01                  MOV         AX,offset L$101 
 03B4    50                        PUSH        AX 
 03B5    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 03BA    83 C4 04                  ADD         SP,0x0004 
@@ -450,7 +450,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 03D5                          L$39:
 03D5    B8 00 00                  MOV         AX,Platform_DATA2 
 03D8    50                        PUSH        AX 
-03D9    B8 8C 01                  MOV         AX,offset L$101 
+03D9    B8 8C 01                  MOV         AX,offset L$102 
 03DC    50                        PUSH        AX 
 03DD    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 03E2    83 C4 04                  ADD         SP,0x0004 
@@ -468,7 +468,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 0404    50                        PUSH        AX 
 0405    B8 00 00                  MOV         AX,Platform_DATA2 
 0408    50                        PUSH        AX 
-0409    B8 A0 01                  MOV         AX,offset L$102 
+0409    B8 A0 01                  MOV         AX,offset L$103 
 040C    50                        PUSH        AX 
 040D    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 0412    83 C4 06                  ADD         SP,0x0006 
@@ -476,7 +476,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 0417                          L$40:
 0417    B8 00 00                  MOV         AX,Platform_DATA2 
 041A    50                        PUSH        AX 
-041B    B8 C0 01                  MOV         AX,offset L$103 
+041B    B8 C0 01                  MOV         AX,offset L$104 
 041E    50                        PUSH        AX 
 041F    0E                        PUSH        CS 
 0420    E8 00 00                  CALL        void far Platform::FatalError( char const far *, ... ) 
@@ -502,7 +502,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 044E    8E DB                     MOV         DS,BX 
 0450    8B 04                     MOV         AX,word ptr [SI] 
 0452    8B 54 02                  MOV         DX,word ptr 0x2[SI] 
-0455    BB E0 01                  MOV         BX,offset L$104 
+0455    BB E0 01                  MOV         BX,offset L$105 
 0458    B9 00 00                  MOV         CX,Platform_DATA2 
 045B    9A 00 00 00 00            CALL        strstr_ 
 0460    89 C3                     MOV         BX,AX 
@@ -540,7 +540,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 04B2    75 45                     JNE         L$45 
 04B4    B8 00 00                  MOV         AX,Platform_DATA2 
 04B7    50                        PUSH        AX 
-04B8    B8 E8 01                  MOV         AX,offset L$105 
+04B8    B8 E8 01                  MOV         AX,offset L$106 
 04BB    50                        PUSH        AX 
 04BC    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 04C1    83 C4 04                  ADD         SP,0x0004 
@@ -549,7 +549,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 04C9    50                        PUSH        AX 
 04CA    B8 00 00                  MOV         AX,Platform_DATA2 
 04CD    50                        PUSH        AX 
-04CE    B8 00 02                  MOV         AX,offset L$106 
+04CE    B8 00 02                  MOV         AX,offset L$107 
 04D1    50                        PUSH        AX 
 04D2    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 04D7    83 C4 06                  ADD         SP,0x0006 
@@ -561,7 +561,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 04E8    50                        PUSH        AX 
 04E9    B8 00 00                  MOV         AX,Platform_DATA2 
 04EC    50                        PUSH        AX 
-04ED    B8 23 02                  MOV         AX,offset L$107 
+04ED    B8 23 02                  MOV         AX,offset L$108 
 04F0    50                        PUSH        AX 
 04F1    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 04F6    83 C4 08                  ADD         SP,0x0008 
@@ -572,7 +572,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 0503    75 15                     JNE         L$46 
 0505    B8 00 00                  MOV         AX,Platform_DATA2 
 0508    50                        PUSH        AX 
-0509    B8 42 02                  MOV         AX,offset L$108 
+0509    B8 42 02                  MOV         AX,offset L$109 
 050C    50                        PUSH        AX 
 050D    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 0512    83 C4 04                  ADD         SP,0x0004 
@@ -595,7 +595,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 053F    FF 77 04                  PUSH        word ptr 0x4[BX] 
 0542    B8 00 00                  MOV         AX,Platform_DATA2 
 0545    50                        PUSH        AX 
-0546    B8 5E 02                  MOV         AX,offset L$109 
+0546    B8 5E 02                  MOV         AX,offset L$110 
 0549    50                        PUSH        AX 
 054A    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 054F    83 C4 06                  ADD         SP,0x0006 
@@ -637,7 +637,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 05AC    75 0F                     JNE         L$56 
 05AE    B8 00 00                  MOV         AX,Platform_DATA2 
 05B1    50                        PUSH        AX 
-05B2    B8 84 02                  MOV         AX,offset L$110 
+05B2    B8 84 02                  MOV         AX,offset L$111 
 05B5    50                        PUSH        AX 
 05B6    0E                        PUSH        CS 
 05B7    E8 00 00                  CALL        void far Platform::FatalError( char const far *, ... ) 
@@ -645,7 +645,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 05BD                          L$56:
 05BD    B8 00 00                  MOV         AX,Platform_DATA2 
 05C0    50                        PUSH        AX 
-05C1    B8 A2 02                  MOV         AX,offset L$111 
+05C1    B8 A2 02                  MOV         AX,offset L$112 
 05C4    50                        PUSH        AX 
 05C5    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 05CA    83 C4 04                  ADD         SP,0x0004 
@@ -664,7 +664,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 05F3    FF 37                     PUSH        word ptr [BX] 
 05F5    B8 00 00                  MOV         AX,Platform_DATA2 
 05F8    50                        PUSH        AX 
-05F9    B8 B8 02                  MOV         AX,offset L$112 
+05F9    B8 B8 02                  MOV         AX,offset L$113 
 05FC    50                        PUSH        AX 
 05FD    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 0602    83 C4 08                  ADD         SP,0x0008 
@@ -696,7 +696,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 063C                          L$60:
 063C    B8 00 00                  MOV         AX,Platform_DATA2 
 063F    50                        PUSH        AX 
-0640    B8 D3 02                  MOV         AX,offset L$113 
+0640    B8 D3 02                  MOV         AX,offset L$114 
 0643    50                        PUSH        AX 
 0644    89 FB                     MOV         BX,DI 
 0646    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
@@ -715,7 +715,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 0667                          L$62:
 0667    B8 00 00                  MOV         AX,Platform_DATA2 
 066A    50                        PUSH        AX 
-066B    B8 DC 02                  MOV         AX,offset L$114 
+066B    B8 DC 02                  MOV         AX,offset L$115 
 066E    50                        PUSH        AX 
 066F    89 FB                     MOV         BX,DI 
 0671    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
@@ -725,7 +725,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 067C    75 17                     JNE         L$63 
 067E    B8 00 00                  MOV         AX,Platform_DATA2 
 0681    50                        PUSH        AX 
-0682    B8 E7 02                  MOV         AX,offset L$115 
+0682    B8 E7 02                  MOV         AX,offset L$116 
 0685    50                        PUSH        AX 
 0686    89 FB                     MOV         BX,DI 
 0688    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
@@ -748,7 +748,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 06B3                          L$65:
 06B3    B8 00 00                  MOV         AX,Platform_DATA2 
 06B6    50                        PUSH        AX 
-06B7    B8 F5 02                  MOV         AX,offset L$116 
+06B7    B8 F5 02                  MOV         AX,offset L$117 
 06BA    50                        PUSH        AX 
 06BB    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 06C0    83 C4 04                  ADD         SP,0x0004 
@@ -759,14 +759,14 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 06CE    26 FF 1C                  CALL        dword ptr ES:[SI] 
 06D1    B8 00 00                  MOV         AX,Platform_DATA2 
 06D4    50                        PUSH        AX 
-06D5    B8 0B 03                  MOV         AX,offset L$117 
+06D5    B8 0B 03                  MOV         AX,offset L$118 
 06D8    50                        PUSH        AX 
 06D9    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 06DE    EB 0C                     JMP         L$67 
 06E0                          L$66:
 06E0    B8 00 00                  MOV         AX,Platform_DATA2 
 06E3    50                        PUSH        AX 
-06E4    B8 20 03                  MOV         AX,offset L$118 
+06E4    B8 20 03                  MOV         AX,offset L$119 
 06E7    50                        PUSH        AX 
 06E8    0E                        PUSH        CS 
 06E9    E8 00 00                  CALL        void far Platform::FatalError( char const far *, ... ) 
@@ -774,7 +774,7 @@ Routine Size: 655 bytes,    Routine Base: Platform_TEXT + 0000
 06EC    83 C4 04                  ADD         SP,0x0004 
 06EF    B8 00 00                  MOV         AX,Platform_DATA2 
 06F2    50                        PUSH        AX 
-06F3    B8 3E 03                  MOV         AX,offset L$119 
+06F3    B8 3E 03                  MOV         AX,offset L$120 
 06F6    50                        PUSH        AX 
 06F7    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 06FC    83 C4 04                  ADD         SP,0x0004 
@@ -792,14 +792,14 @@ Routine Size: 1145 bytes,    Routine Base: Platform_TEXT + 028F
 0708                          void far Platform::Shutdown():
 0708    B8 00 00                  MOV         AX,Platform_DATA2 
 070B    50                        PUSH        AX 
-070C    B8 5A 03                  MOV         AX,offset L$120 
+070C    B8 5A 03                  MOV         AX,offset L$121 
 070F    50                        PUSH        AX 
 0710    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 0715    83 C4 04                  ADD         SP,0x0004 
 0718    E8 00 00                  CALL        void far ShutdownDOSPlatformDevices() 
 071B    B8 00 00                  MOV         AX,Platform_DATA2 
 071E    50                        PUSH        AX 
-071F    B8 7B 03                  MOV         AX,offset L$121 
+071F    B8 7B 03                  MOV         AX,offset L$122 
 0722    50                        PUSH        AX 
 0723    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 0728    83 C4 04                  ADD         SP,0x0004 
@@ -852,7 +852,7 @@ Routine Size: 61 bytes,    Routine Base: Platform_TEXT + 072C
 0770    50                        PUSH        AX 
 0771    B8 00 00                  MOV         AX,Platform_DATA2 
 0774    50                        PUSH        AX 
-0775    B8 9B 03                  MOV         AX,offset L$122 
+0775    B8 9B 03                  MOV         AX,offset L$123 
 0778    50                        PUSH        AX 
 0779    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 077E    83 C4 04                  ADD         SP,0x0004 
@@ -870,7 +870,7 @@ Routine Size: 61 bytes,    Routine Base: Platform_TEXT + 072C
 079D    9A 00 00 00 00            CALL        vfprintf_ 
 07A2    B8 00 00                  MOV         AX,Platform_DATA2 
 07A5    50                        PUSH        AX 
-07A6    B8 AC 03                  MOV         AX,offset L$123 
+07A6    B8 AC 03                  MOV         AX,offset L$124 
 07A9    50                        PUSH        AX 
 07AA    9A 00 00 00 00            CALL        printf_ 
 07AF    83 C4 04                  ADD         SP,0x0004 
@@ -879,7 +879,7 @@ Routine Size: 61 bytes,    Routine Base: Platform_TEXT + 072C
 07B7    89 46 FE                  MOV         word ptr -0x2[BP],AX 
 07BA    B8 00 00                  MOV         AX,Platform_DATA2 
 07BD    50                        PUSH        AX 
-07BE    B8 AE 03                  MOV         AX,offset L$124 
+07BE    B8 AE 03                  MOV         AX,offset L$125 
 07C1    50                        PUSH        AX 
 07C2    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
 07C7    83 C4 04                  ADD         SP,0x0004 
@@ -1161,124 +1161,139 @@ List of external references
 SYMBOL
 -------
 
-Segment: Platform_DATA2 BYTE USE16 000003BE bytes
+File contains no line numbers.
+Comdat: void far NetworkDriver::LogDriverStats( char const far * ) SEGMENT ANY 'Platform_TEXT' 00000001 bytes
 0000                          L$84:
+0000                          void far NetworkDriver::LogDriverStats( char const far * ):
+0000    CB                        RETF        
+
+Routine Size: 1 bytes,    Routine Base: W?LogDriverStats$:NetworkDriver$f(pfxa)v + 0000
+
+No disassembly errors
+
+List of external references
+
+SYMBOL
+-------
+
+Segment: Platform_DATA2 BYTE USE16 000003BE bytes
+0000                          L$85:
 0000    42 4F 4F 54 20 64 6F 73 20 70 6C 61 74 66 6F 72 BOOT dos platfor
 0010    6D 20 63 6C 65 61 6E 75 70 20 62 65 67 69 6E 00 m cleanup begin.
-0020                          L$85:
+0020                          L$86:
 0020    42 4F 4F 54 20 6E 65 74 20 73 68 75 74 64 6F 77 BOOT net shutdow
 0030    6E 20 62 65 67 69 6E 00                         n begin.
-0038                          L$86:
+0038                          L$87:
 0038    42 4F 4F 54 20 6E 65 74 20 73 68 75 74 64 6F 77 BOOT net shutdow
 0048    6E 20 64 6F 6E 65 00                            n done.
-004F                          L$87:
+004F                          L$88:
 004F    42 4F 4F 54 20 69 6E 70 75 74 20 73 68 75 74 64 BOOT input shutd
 005F    6F 77 6E 20 62 65 67 69 6E 00                   own begin.
-0069                          L$88:
+0069                          L$89:
 0069    42 4F 4F 54 20 69 6E 70 75 74 20 73 68 75 74 64 BOOT input shutd
 0079    6F 77 6E 20 64 6F 6E 65 00                      own done.
-0082                          L$89:
+0082                          L$90:
 0082    42 4F 4F 54 20 76 69 64 65 6F 20 73 68 75 74 64 BOOT video shutd
 0092    6F 77 6E 20 62 65 67 69 6E 00                   own begin.
-009C                          L$90:
+009C                          L$91:
 009C    42 4F 4F 54 20 76 69 64 65 6F 20 73 68 75 74 64 BOOT video shutd
 00AC    6F 77 6E 20 64 6F 6E 65 00                      own done.
-00B5                          L$91:
+00B5                          L$92:
 00B5    42 4F 4F 54 20 64 6F 73 20 70 6C 61 74 66 6F 72 BOOT dos platfor
 00C5    6D 20 63 6C 65 61 6E 75 70 20 64 6F 6E 65 00    m cleanup done.
-00D4                          L$92:
+00D4                          L$93:
 00D4    42 4F 4F 54 20 64 6F 73 20 70 6C 61 74 66 6F 72 BOOT dos platfor
 00E4    6D 20 69 6E 69 74 20 62 65 67 69 6E 00          m init begin.
-00F1                          L$93:
+00F1                          L$94:
 00F1    2D 6E 6F 6E 65 74 00                            -nonet.
-00F8                          L$94:
+00F8                          L$95:
 00F8    42 4F 4F 54 20 6E 65 74 20 73 6B 69 70 70 65 64 BOOT net skipped
 0108    20 62 79 20 2D 6E 6F 6E 65 74 00                 by -nonet.
-0113                          L$95:
+0113                          L$96:
 0113    42 4F 4F 54 20 6E 65 74 20 61 6C 6C 6F 63 20 62 BOOT net alloc b
 0123    65 67 69 6E 00                                  egin.
-0128                          L$96:
+0128                          L$97:
 0128    2D 6E 65 74 6C 65 67 61 63 79 00                -netlegacy.
-0133                          L$97:
+0133                          L$98:
 0133    42 4F 4F 54 20 6E 65 74 20 6C 65 67 61 63 79 20 BOOT net legacy 
 0143    70 75 6D 70 20 65 6E 61 62 6C 65 64 00          pump enabled.
-0150                          L$98:
+0150                          L$99:
 0150    2D 64 6E 73 73 61 66 65 00                      -dnssafe.
-0159                          L$99:
+0159                          L$100:
 0159    2D 64 6E 73 63 6F 6E 73 65 72 76 61 74 69 76 65 -dnsconservative
 0169    00                                              .
-016A                          L$100:
+016A                          L$101:
 016A    42 4F 4F 54 20 6E 65 74 20 63 6F 6E 73 65 72 76 BOOT net conserv
 017A    61 74 69 76 65 20 64 6E 73 20 65 6E 61 62 6C 65 ative dns enable
 018A    64 00                                           d.
-018C                          L$101:
+018C                          L$102:
 018C    42 4F 4F 54 20 6E 65 74 20 69 6E 69 74 20 62 65 BOOT net init be
 019C    67 69 6E 00                                     gin.
-01A0                          L$102:
+01A0                          L$103:
 01A0    42 4F 4F 54 20 6E 65 74 20 69 6E 69 74 20 64 6F BOOT net init do
 01B0    6E 65 20 63 6F 6E 6E 65 63 74 65 64 3D 25 64 00 ne connected=%d.
-01C0                          L$103:
+01C0                          L$104:
 01C0    43 6F 75 6C 64 20 6E 6F 74 20 63 72 65 61 74 65 Could not create
 01D0    20 6E 65 74 77 6F 72 6B 20 64 72 69 76 65 72 00  network driver.
-01E0                          L$104:
+01E0                          L$105:
 01E0    2D 76 69 64 65 6F 3D 00                         -video=.
-01E8                          L$105:
+01E8                          L$106:
 01E8    42 4F 4F 54 20 76 69 64 65 6F 20 70 69 63 6B 65 BOOT video picke
 01F8    72 20 62 65 67 69 6E 00                         r begin.
-0200                          L$106:
+0200                          L$107:
 0200    42 4F 4F 54 20 76 69 64 65 6F 20 61 75 74 6F 64 BOOT video autod
 0210    65 74 65 63 74 20 73 75 67 67 65 73 74 65 64 3D etect suggested=
 0220    25 64 00                                        %d.
-0223                          L$107:
+0223                          L$108:
 0223    42 4F 4F 54 20 76 69 64 65 6F 20 70 69 63 6B 65 BOOT video picke
 0233    72 20 64 6F 6E 65 20 6D 6F 64 65 3D 25 70 00    r done mode=%p.
-0242                          L$108:
+0242                          L$109:
 0242    42 4F 4F 54 20 76 69 64 65 6F 20 70 69 63 6B 65 BOOT video picke
 0252    72 20 63 61 6E 63 65 6C 6C 65 64 00             r cancelled.
-025E                          L$109:
+025E                          L$110:
 025E    42 4F 4F 54 20 76 69 64 65 6F 20 64 72 69 76 65 BOOT video drive
 026E    72 20 61 6C 6C 6F 63 20 62 65 67 69 6E 20 62 69 r alloc begin bi
 027E    6F 73 3D 25 75 00                               os=%u.
-0284                          L$110:
+0284                          L$111:
 0284    43 6F 75 6C 64 20 6E 6F 74 20 63 72 65 61 74 65 Could not create
 0294    20 76 69 64 65 6F 20 64 72 69 76 65 72 00        video driver.
-02A2                          L$111:
+02A2                          L$112:
 02A2    42 4F 4F 54 20 76 69 64 65 6F 20 69 6E 69 74 20 BOOT video init 
 02B2    62 65 67 69 6E 00                               begin.
-02B8                          L$112:
+02B8                          L$113:
 02B8    42 4F 4F 54 20 76 69 64 65 6F 20 69 6E 69 74 20 BOOT video init 
 02C8    64 6F 6E 65 20 25 64 78 25 64 00                done %dx%d.
-02D3                          L$113:
+02D3                          L$114:
 02D3    2D 6E 6F 6D 6F 75 73 65 00                      -nomouse.
-02DC                          L$114:
+02DC                          L$115:
 02DC    2D 6D 6F 75 73 65 73 61 66 65 00                -mousesafe.
-02E7                          L$115:
+02E7                          L$116:
 02E7    2D 6E 6F 6D 6F 75 73 65 72 65 73 65 74 00       -nomousereset.
-02F5                          L$116:
+02F5                          L$117:
 02F5    42 4F 4F 54 20 69 6E 70 75 74 20 69 6E 69 74 20 BOOT input init 
 0305    62 65 67 69 6E 00                               begin.
-030B                          L$117:
+030B                          L$118:
 030B    42 4F 4F 54 20 69 6E 70 75 74 20 69 6E 69 74 20 BOOT input init 
 031B    64 6F 6E 65 00                                  done.
-0320                          L$118:
+0320                          L$119:
 0320    43 6F 75 6C 64 20 6E 6F 74 20 63 72 65 61 74 65 Could not create
 0330    20 69 6E 70 75 74 20 64 72 69 76 65 72 00        input driver.
-033E                          L$119:
+033E                          L$120:
 033E    42 4F 4F 54 20 64 6F 73 20 70 6C 61 74 66 6F 72 BOOT dos platfor
 034E    6D 20 69 6E 69 74 20 64 6F 6E 65 00             m init done.
-035A                          L$120:
+035A                          L$121:
 035A    42 4F 4F 54 20 64 6F 73 20 70 6C 61 74 66 6F 72 BOOT dos platfor
 036A    6D 20 73 68 75 74 64 6F 77 6E 20 62 65 67 69 6E m shutdown begin
 037A    00                                              .
-037B                          L$121:
+037B                          L$122:
 037B    42 4F 4F 54 20 64 6F 73 20 70 6C 61 74 66 6F 72 BOOT dos platfor
 038B    6D 20 73 68 75 74 64 6F 77 6E 20 64 6F 6E 65 00 m shutdown done.
-039B                          L$122:
+039B                          L$123:
 039B    42 4F 4F 54 20 66 61 74 61 6C 20 62 65 67 69 6E BOOT fatal begin
 03AB    00                                              .
-03AC                          L$123:
+03AC                          L$124:
 03AC    0A 00                                           ..
-03AE                          L$124:
+03AE                          L$125:
 03AE    42 4F 4F 54 20 66 61 74 61 6C 20 65 78 69 74 00 BOOT fatal exit.
 
 File contains no line numbers.
@@ -1303,7 +1318,7 @@ SYMBOL
 void (far * const far __vftbl[])()
 			0007 000C 
 
-Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Platform_DATA1' 00000030 bytes
+Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Platform_DATA1' 00000034 bytes
 0000                          void (far * const far __vftbl[])():
 0000    00 00 00 00                                     ....
 0004    00 00 00 00                                     DD	L$73
@@ -1317,6 +1332,7 @@ Comdat: void (far * const far __vftbl[])() SEGMENT ANY 'Platform_DATA1' 00000030
 0024    00 00 00 00                                     DD	L$81
 0028    00 00 00 00                                     DD	L$82
 002C    00 00 00 00                                     DD	L$83
+0030    00 00 00 00                                     DD	L$84
 
 File contains no line numbers.
 Comdat: Stack<Coord far >::Entry far * far Allocator::Alloc<Stack<Coord far >::Entry far >() SEGMENT ANY 'Platform_TEXT' 0000002F bytes
@@ -1331,19 +1347,19 @@ Comdat: Stack<Coord far >::Entry far * far Allocator::Alloc<Stack<Coord far >::E
 000A    BB 0C 00                  MOV         BX,0x000c 
 000D    26 FF 1D                  CALL        dword ptr ES:[DI] 
 0010    85 D2                     TEST        DX,DX 
-0012    75 04                     JNE         L$125 
+0012    75 04                     JNE         L$126 
 0014    85 C0                     TEST        AX,AX 
-0016    74 0E                     JE          L$126 
-0018                          L$125:
+0016    74 0E                     JE          L$127 
+0018                          L$126:
 0018    89 C3                     MOV         BX,AX 
 001A    89 D1                     MOV         CX,DX 
 001C    B8 0C 00                  MOV         AX,0x000c 
 001F    9A 00 00 00 00            CALL        void far * far operator new( int unsigned, void far * ) 
-0024    EB 04                     JMP         L$127 
-0026                          L$126:
+0024    EB 04                     JMP         L$128 
+0026                          L$127:
 0026    31 C0                     XOR         AX,AX 
 0028    31 D2                     XOR         DX,DX 
-002A                          L$127:
+002A                          L$128:
 002A    5F                        POP         DI 
 002B    5E                        POP         SI 
 002C    59                        POP         CX 
@@ -1374,19 +1390,19 @@ Comdat: Stack<LayoutParams far >::Entry far * far Allocator::Alloc<Stack<LayoutP
 000A    BB 0C 00                  MOV         BX,0x000c 
 000D    26 FF 1D                  CALL        dword ptr ES:[DI] 
 0010    85 D2                     TEST        DX,DX 
-0012    75 04                     JNE         L$128 
+0012    75 04                     JNE         L$129 
 0014    85 C0                     TEST        AX,AX 
-0016    74 0E                     JE          L$129 
-0018                          L$128:
+0016    74 0E                     JE          L$130 
+0018                          L$129:
 0018    89 C3                     MOV         BX,AX 
 001A    89 D1                     MOV         CX,DX 
 001C    B8 0C 00                  MOV         AX,0x000c 
 001F    9A 00 00 00 00            CALL        void far * far operator new( int unsigned, void far * ) 
-0024    EB 04                     JMP         L$130 
-0026                          L$129:
+0024    EB 04                     JMP         L$131 
+0026                          L$130:
 0026    31 C0                     XOR         AX,AX 
 0028    31 D2                     XOR         DX,DX 
-002A                          L$130:
+002A                          L$131:
 002A    5F                        POP         DI 
 002B    5E                        POP         SI 
 002C    59                        POP         CX 

@@ -114,7 +114,6 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 				}
 			}
 
-
 			if (!data->cells)
 			{
 				data->cells = (TableCellNode::Data**)MemoryManager::pageAllocator.Allocate(sizeof(TableCellNode::Data*) * data->numRows * data->numColumns);
@@ -151,7 +150,7 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 
 				for (TableCellNode::Data* cell = row->firstCell; cell; cell = cell->nextCell)
 				{
-					while (data->cells[rowIndex * data->numColumns + columnIndex] && columnIndex < data->numColumns)
+					while (columnIndex < data->numColumns && data->cells[rowIndex * data->numColumns + columnIndex])
 					{
 						columnIndex++;
 					}
@@ -160,9 +159,9 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 						break;
 					}
 
-					for (int j = 0; j < cell->rowSpan; j++)
+					for (int j = 0; j < cell->rowSpan && rowIndex + j < data->numRows; j++)
 					{
-						for (int i = 0; i < cell->columnSpan; i++)
+						for (int i = 0; i < cell->columnSpan && columnIndex + i < data->numColumns; i++)
 						{
 							data->cells[(rowIndex + j) * data->numColumns + columnIndex + i] = cell;
 						}
@@ -319,6 +318,12 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 			int maxAvailableWidthForCells = layout.MaxAvailableWidth() - totalCellSpacing;
 			int widthRemaining = maxAvailableWidthForCells;
 
+			if (maxAvailableWidthForCells < 0)
+			{
+				maxAvailableWidthForCells = 0;
+				widthRemaining = 0;
+			}
+
 			for (int i = 0; i < data->numColumns; i++)
 			{
 				if (data->columns[i].explicitWidthPixels)
@@ -336,7 +341,8 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 				totalPreferredWidth += data->columns[i].calculatedWidth;
 			}
 
-			// Enforce percentage constraints
+			// Enforce percentage constraints.
+			// For tables without explicit width this old code estimates a natural table width.
 			for (int it = 0; it < data->numColumns; it++)
 			{
 				bool changesMade = false;
@@ -395,32 +401,98 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 			int minUnsetWidth = 0;
 			minCellWidth = data->numColumns ? data->totalWidth / (data->numColumns * 2) : 0;
 
-			// First pass allocate widths to explicit pixels widths
+			if (maxAvailableWidthForCells < 0)
+			{
+				maxAvailableWidthForCells = 0;
+				widthRemaining = 0;
+			}
+
+			// First pass allocate widths to explicit pixel widths.
+			// Percentage widths are handled after fixed pixel columns have been removed.
+			// This is important for old table layouts like:
+			//
+			//   <td width=211>...</td>
+			//   <td width=100%>...</td>
+			//   <td width=214>...</td>
+			//
+			// In this case width=100% means "take the remaining flexible space",
+			// not "take the full table width".
+			int totalPercent = 0;
+			int percentColumns = 0;
+
 			for (int i = 0; i < data->numColumns; i++)
 			{
 				if (data->columns[i].explicitWidthPixels)
 				{
 					data->columns[i].calculatedWidth = data->columns[i].explicitWidthPixels;
 				}
-				if (data->columns[i].explicitWidthPercentage)
+				else
 				{
-					int calculatedWidth = (long)(data->columns[i].explicitWidthPercentage * maxAvailableWidthForCells) / 100;
-					if (calculatedWidth > data->columns[i].calculatedWidth)
-					{
-						data->columns[i].calculatedWidth = calculatedWidth;
-					}
+					data->columns[i].calculatedWidth = 0;
 				}
 
 				if (data->columns[i].calculatedWidth)
 				{
 					widthRemaining -= data->columns[i].calculatedWidth;
 				}
+				else if (data->columns[i].explicitWidthPercentage)
+				{
+					totalPercent += data->columns[i].explicitWidthPercentage;
+					percentColumns++;
+				}
 				else
 				{
 					totalUnsetWidth += data->columns[i].preferredWidth;
 
-					if(data->columns[i].preferredWidth)
+					if (data->columns[i].preferredWidth)
+					{
 						minUnsetWidth += minCellWidth;
+					}
+				}
+			}
+
+			if (widthRemaining < 0)
+			{
+				widthRemaining = 0;
+			}
+
+			// Second pass allocate percentage widths from the remaining space,
+			// not from maxAvailableWidthForCells.
+			if (percentColumns && widthRemaining > 0)
+			{
+				int percentBase = widthRemaining;
+				int percentUsed = 0;
+
+				for (int i = 0; i < data->numColumns; i++)
+				{
+					if (data->columns[i].explicitWidthPercentage && !data->columns[i].calculatedWidth)
+					{
+						int calculatedWidth;
+
+						if (totalPercent >= 100)
+						{
+							calculatedWidth = ((long)percentBase * data->columns[i].explicitWidthPercentage) / totalPercent;
+						}
+						else
+						{
+							calculatedWidth = ((long)percentBase * data->columns[i].explicitWidthPercentage) / 100;
+						}
+
+						if (calculatedWidth < data->columns[i].preferredWidth &&
+							data->columns[i].preferredWidth < percentBase)
+						{
+							calculatedWidth = data->columns[i].preferredWidth;
+						}
+
+						data->columns[i].calculatedWidth = calculatedWidth;
+						percentUsed += calculatedWidth;
+					}
+				}
+
+				widthRemaining -= percentUsed;
+				if (widthRemaining < 0)
+				{
+					widthRemaining = 0;
 				}
 			}
 
@@ -431,15 +503,26 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 				int widthForSetCells = maxAvailableWidthForCells - minUnsetWidth;
 				int totalSetWidth = maxAvailableWidthForCells - widthRemaining;
 
+				if (widthForSetCells < 0)
+				{
+					widthForSetCells = 0;
+				}
+				if (totalSetWidth <= 0)
+				{
+					totalSetWidth = 1;
+				}
+
 				// Explicit cell widths too large to fit in table, readjust
 				for (int i = 0; i < data->numColumns; i++)
 				{
 					if (!data->columns[i].calculatedWidth)
 					{
 						if (data->columns[i].preferredWidth)
+						{
 							data->columns[i].calculatedWidth = minCellWidth;
+						}
 					}
-					else if(RESCALE_TO_FIT_SCREEN_WIDTH)
+					else if (RESCALE_TO_FIT_SCREEN_WIDTH)
 					{
 						data->columns[i].calculatedWidth = ((long)widthForSetCells * data->columns[i].calculatedWidth) / totalSetWidth;
 					}
@@ -460,7 +543,40 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 
 			if (totalCellsWidth < maxAvailableWidthForCells && data->numColumns > 0)
 			{
-				data->columns[data->numColumns - 1].calculatedWidth += maxAvailableWidthForCells - totalCellsWidth;
+				int extra = maxAvailableWidthForCells - totalCellsWidth;
+				int targetColumn = -1;
+
+				// Prefer giving extra space to an explicit percentage column.
+				// This matches common old HTML layouts where width=100% is the flexible middle column.
+				for (int i = 0; i < data->numColumns; i++)
+				{
+					if (data->columns[i].explicitWidthPercentage)
+					{
+						targetColumn = i;
+						break;
+					}
+				}
+
+				// If there is no percentage column, use the last non-fixed column.
+				if (targetColumn < 0)
+				{
+					for (int i = data->numColumns - 1; i >= 0; i--)
+					{
+						if (!data->columns[i].explicitWidthPixels)
+						{
+							targetColumn = i;
+							break;
+						}
+					}
+				}
+
+				// Fallback to the old behaviour only if all columns are fixed.
+				if (targetColumn < 0)
+				{
+					targetColumn = data->numColumns - 1;
+				}
+
+				data->columns[targetColumn].calculatedWidth += extra;
 			}
 		}
 
@@ -600,6 +716,7 @@ void TableRowNode::ApplyStyle(Node* node)
 }
 
 // Table cell node
+
 TableCellNode::Data* TableCellNode::Construct(Allocator& allocator, bool isHeader)
 {
 	return allocator.Alloc<TableCellNode::Data>(isHeader);
@@ -621,7 +738,6 @@ void TableCellNode::ApplyStyle(Node* node)
 	}
 	node->SetStyle(style);
 }
-
 
 void TableCellNode::BeginLayoutContext(Layout& layout, Node* node)
 {
@@ -749,5 +865,4 @@ void TableCellNode::Draw(DrawContext& context, Node* node)
 			}
 		}
 	}
-
 }
