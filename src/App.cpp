@@ -24,6 +24,10 @@
 #include "Memory/Memory.h"
 #include "Memory/MemoryLog.h"
 
+#ifndef ENABLE_NETWORK_STATS
+#define ENABLE_NETWORK_STATS 0
+#endif
+
 App* App::app;
 AppConfig App::config;
 
@@ -188,6 +192,8 @@ static bool IsCommandLineArg(const char* value, const char* arg)
 	return !stricmp(value, arg);
 }
 
+#if ENABLE_NETWORK_STATS
+
 static void NetworkStatsReset()
 {
 	FILE* file = fopen("NETSTAT.TXT", "w");
@@ -248,6 +254,17 @@ static const char* NetworkStatsTaskName(LoadTask* task)
 	return "task";
 }
 
+#else
+
+void App::LogNetworkStats(const char*, ...)
+
+{
+
+}
+
+
+#endif
+
 static void PumpNetwork()
 {
 	if (!App::config.legacyNetworkPump && !App::Get().IsBulkTransferActive() && Platform::network)
@@ -259,11 +276,14 @@ static void PumpNetwork()
 void App::DebugPumpNetwork()
 {
 	PumpNetwork();
+
+#if ENABLE_NETWORK_STATS
 	if (config.networkStats)
 	{
 		NetworkStatsLog("manual-pump ticks=%ld pageBusy=%d contentBusy=%d",
 			(long)clock(), pageLoadTask.IsBusy(), pageContentLoadTask.IsBusy());
 	}
+#endif
 }
 
 App::App() 
@@ -276,11 +296,18 @@ App::App()
 	restartImageLoadFromRoot = false;
 	loadTaskTargetNode = nullptr;
 	running = false;
+
 	bulkTransferStartTime = 0;
 	bulkTransferFirstByteTime = 0;
+
+	pageNetworkCompletedBytes = 0;
+
+	pageLoadStatsTime = 0;
+	pageContentStatsTime = 0;
+
+#if ENABLE_NETWORK_STATS
 	bulkTransferLastStatsTime = 0;
 	bulkTransferLastStatsBytes = 0;
-	pageNetworkCompletedBytes = 0;
 	bulkTransferReadCalls = 0;
 	bulkTransferZeroReads = 0;
 	bulkTransferPumpCalls = 0;
@@ -290,9 +317,9 @@ App::App()
 	pageContentStatsText[0] = '\0';
 	pageLoadStatsBytes = -1;
 	pageContentStatsBytes = -1;
-	pageLoadStatsTime = 0;
-	pageContentStatsTime = 0;
 	loopStatsTime = 0;
+#endif
+
 	memset(pageHistoryBuffer, 0, MAX_PAGE_HISTORY_BUFFER_SIZE);
 	pageHistoryPtr = pageHistoryBuffer;
 }
@@ -327,21 +354,29 @@ void App::Run(int argc, char* argv[])
 	config.transliterateCyrillic = false;
 	config.legacyNetworkPump = false;
 	config.pageDrain = false;
+
+#if ENABLE_NETWORK_STATS
 	config.networkStats = false;
+#endif
+
 	config.loadJpeg = true;
 	config.fastJpegPalette = true;
 	config.bulkPumpBytes = DEFAULT_BULK_PUMP_BYTES;
 	config.linearAllocatorChunkSize = LinearAllocator::DefaultChunkSize();
+
 	if (argc > 1)
 	{
 		for (int n = 1; n < argc; n++)
 		{
+#if ENABLE_NETWORK_STATS
 			if (IsCommandLineArg(argv[n], "netstats") || IsCommandLineArg(argv[n], "netstat") ||
 				IsCommandLineArg(argv[n], "downloadstats"))
 			{
 				config.networkStats = true;
 			}
-			else if (*argv[n] != '-' && *argv[n] != '/')
+			else
+#endif
+			if (*argv[n] != '-' && *argv[n] != '/')
 			{
 				if (!targetURL)
 				{
@@ -420,7 +455,10 @@ void App::Run(int argc, char* argv[])
 			}
 		}
 	}
+
 	MemoryDebugLogSetEnabled(config.debugMemoryLog);
+
+#if ENABLE_NETWORK_STATS
 	if (config.networkStats)
 	{
 		NetworkStatsReset();
@@ -437,20 +475,31 @@ void App::Run(int argc, char* argv[])
 		pageContentStatsTime = pageLoadStatsTime;
 		loopStatsTime = pageLoadStatsTime;
 	}
+#endif
+
+#if ENABLE_NETWORK_STATS
+	int netStatsEnabled = config.networkStats;
+#else
+	int netStatsEnabled = 0;
+#endif
+
 	MemoryDebugLog("BOOT app config parsed images=%d ems=%d xms=%d swap=%d netlegacy=%d pagedrain=%d netstats=%d jpeg=%d jpegfast=%d bulkpump=%lu",
 		config.loadImages, config.useEMS, config.useXMS, config.useSwap, config.legacyNetworkPump,
-		config.pageDrain, config.networkStats, config.loadJpeg, config.fastJpegPalette, config.bulkPumpBytes);
+		config.pageDrain, netStatsEnabled, config.loadJpeg, config.fastJpegPalette, config.bulkPumpBytes);
+
 	MemoryManager::pageAllocator.SetChunkSize(config.linearAllocatorChunkSize);
 	MemoryDebugLog("LINALLOC config chunk=%u", (unsigned)MemoryManager::pageAllocator.GetChunkSize());
 	MemoryDebugLog("BOOT memblock init begin");
 	MemoryManager::pageBlockAllocator.Init();
 	MemoryDebugLog("BOOT memblock init done");
+
 	if (config.loadImages)
 	{
 		MemoryDebugLog("BOOT image decoder allocate begin");
 		ImageDecoder::Allocate();
 		MemoryDebugLog("BOOT image decoder allocate done");
 	}
+
 	MemoryDebugLog("BOOT style pool init begin");
 	StylePool::Get().Init();
 	MemoryDebugLog("BOOT style pool init done");
@@ -463,6 +512,7 @@ void App::Run(int argc, char* argv[])
 	MemoryDebugLog("BOOT page renderer init begin");
 	pageRenderer.Init();
 	MemoryDebugLog("BOOT page renderer init done");
+
 	if (targetURL)
 	{
 		MemoryDebugLog("BOOT initial open url begin");
@@ -475,45 +525,59 @@ void App::Run(int argc, char* argv[])
 		ui.FocusNode(ui.addressBarNode);
 		MemoryDebugLog("BOOT initial focus address done");
 	}
+
 	bool firstLoop = true;
 	MemoryDebugLog("BOOT app main loop begin");
+
 	while (running)
 	{
 		if (firstLoop)
 		{
 			MemoryDebugLog("BOOT first loop platform update begin");
 		}
+
 		Platform::Update();
+
 		if (firstLoop)
 		{
 			MemoryDebugLog("BOOT first loop platform update done");
 			MemoryDebugLog("BOOT first loop mouse refresh begin");
 		}
+
 		Platform::input->RefreshMouse();
+
 		if (firstLoop)
 		{
 			MemoryDebugLog("BOOT first loop mouse refresh done");
 		}
+
+#if ENABLE_NETWORK_STATS
 		LogLoadTaskNetStats("page", pageLoadTask);
 		LogLoadTaskNetStats("content", pageContentLoadTask);
+#endif
+
 		bool pageLoadHasContent = pageLoadTask.HasContent();
+
 		if (firstLoop)
 		{
 			MemoryDebugLog("BOOT first loop page load begin has=%d requested=%d parserFinished=%d download=%d",
 				pageLoadHasContent, requestedNewPage, parser.IsFinished(), pageLoadTask.downloadFile != NULL);
 		}
+
 		if (pageLoadHasContent)
 		{
 			if (firstLoop)
 			{
 				MemoryDebugLog("BOOT first loop page load content begin");
 			}
+
 			if (requestedNewPage)
 			{
 				if (firstLoop)
 				{
 					MemoryDebugLog("BOOT first loop page load requested begin");
 				}
+
 				if (pageLoadTask.downloadFile)
 				{
 					ui.SetStatusMessage("Downloading content...", StatusBarNode::GeneralStatus);
@@ -549,43 +613,58 @@ void App::Run(int argc, char* argv[])
 						}
 					}
 				}
+
 				requestedNewPage = false;
+
 				if (firstLoop)
 				{
 					MemoryDebugLog("BOOT first loop page load requested done");
 				}
 			}
+
 			if (firstLoop)
 			{
 				MemoryDebugLog("BOOT first loop page load read begin");
 			}
+
 			bool drainPageLoad = config.pageDrain && !pageLoadTask.downloadFile && pageLoadTask.type == LoadTask::RemoteFile;
 			clock_t loadEndTime = clock() + UPDATE_TIME_SLICE;
 			size_t totalBytesRead = 0;
 			unsigned long bulkBytesSincePump = 0;
+
 			if (drainPageLoad)
 			{
 				PumpNetwork();
 			}
+
 			do 
 			{
 				size_t bytesRead = pageLoadTask.GetContent(loadBuffer, APP_LOAD_BUFFER_SIZE);
 				if (bytesRead)
 				{
 					totalBytesRead += bytesRead;
+
 					if (pageLoadTask.downloadFile)
 					{
 						if (!bulkTransferFirstByteTime)
 						{
 							bulkTransferFirstByteTime = clock();
+
+#if ENABLE_NETWORK_STATS
 							if (config.networkStats)
 							{
 								long setupMs = ((long)(bulkTransferFirstByteTime - bulkTransferStartTime) * 1000L) / CLOCKS_PER_SEC;
 								NetworkStatsLog("firstByte ticks=%ld setupMs=%ld", (long)(bulkTransferFirstByteTime - bulkTransferStartTime), setupMs);
 							}
+#endif
 						}
+
 						fwrite(loadBuffer, 1, bytesRead, pageLoadTask.downloadFile);
+
+#if ENABLE_NETWORK_STATS
 						bulkTransferReadCalls++;
+#endif
+
 						bulkBytesSincePump += bytesRead;
 						if (config.bulkPumpBytes && bulkBytesSincePump >= config.bulkPumpBytes)
 						{
@@ -609,19 +688,24 @@ void App::Run(int argc, char* argv[])
 						FinishFileDownload();
 						break;
 					}
+
 					HandleEmptyRead("page", pageLoadTask, pageLoadStatsTime);
 					break;
 				}
+
 				if (!pageLoadTask.downloadFile)
 				{
 					PumpNetwork();
 				}
+
 				Platform::input->RefreshMouse();
 			} while (clock() < loadEndTime && !Platform::input->HasInputPending());
+
 			if (firstLoop)
 			{
 				MemoryDebugLog("BOOT first loop page load read done bytes=%u", (unsigned)totalBytesRead);
 			}
+
 			if (totalBytesRead && pageLoadTask.type == LoadTask::RemoteFile)
 			{
 				char statusMessage[96];
@@ -646,12 +730,14 @@ void App::Run(int argc, char* argv[])
 					}
 					ui.SetStatusMessage(statusMessage, StatusBarNode::GeneralStatus);
 				}
+
 				if (pageLoadTask.downloadFile)
 				{
+#if ENABLE_NETWORK_STATS
 					MaybeLogBulkTransferStats();
+#endif
 				}
 			}
-			
 		}
 		else
 		{
@@ -660,6 +746,7 @@ void App::Run(int argc, char* argv[])
 				MemoryDebugLog("BOOT first loop page load empty begin requested=%d busy=%d parserFinished=%d",
 					requestedNewPage, pageLoadTask.IsBusy(), parser.IsFinished());
 			}
+
 			if (requestedNewPage)
 			{
 				if (pageLoadTask.type == LoadTask::RemoteFile)
@@ -717,35 +804,44 @@ void App::Run(int argc, char* argv[])
 				{
 					MemoryDebugLog("BOOT first loop parser finish call begin");
 				}
+
 				parser.Finish();
+
 				if (firstLoop)
 				{
 					MemoryDebugLog("BOOT first loop parser finish call done");
 				}
 			}
+
 			if (firstLoop)
 			{
 				MemoryDebugLog("BOOT first loop page load empty done");
 			}
 		}
+
 		if (firstLoop)
 		{
 			MemoryDebugLog("BOOT first loop page load done");
 		}
+
 		if (bulkTransferActive && !pageLoadTask.downloadFile)
 		{
 			SetBulkTransferActive(false);
 		}
+
 		bool pageContentHasContent = pageContentLoadTask.HasContent();
+
 		if (firstLoop)
 		{
 			MemoryDebugLog("BOOT first loop content load begin has=%d busy=%d target=%p",
 				pageContentHasContent, pageContentLoadTask.IsBusy(), loadTaskTargetNode);
 		}
+
 		if (pageContentHasContent)
 		{
 			clock_t contentLoadEndTime = clock() + UPDATE_TIME_SLICE;
 			size_t totalBytesRead = 0;
+
 			do
 			{
 				size_t bytesRead = pageContentLoadTask.GetContent(loadBuffer, APP_LOAD_BUFFER_SIZE);
@@ -763,13 +859,16 @@ void App::Run(int argc, char* argv[])
 					HandleEmptyRead("content", pageContentLoadTask, pageContentStatsTime, true);
 					break;
 				}
+
 				PumpNetwork();
 				Platform::input->RefreshMouse();
 			} while (clock() < contentLoadEndTime && !Platform::input->HasInputPending());
+
 			if (totalBytesRead && pageContentLoadTask.type == LoadTask::RemoteFile)
 			{
 				char statusMessage[64];
 				ImageDecoder* decoder = ImageDecoder::Get();
+
 				if (decoder && decoder->GetState() == ImageDecoder::Cancelled)
 				{
 					ui.SetStatusMessage("JPEG decode cancelled", StatusBarNode::GeneralStatus);
@@ -777,11 +876,14 @@ void App::Run(int argc, char* argv[])
 				else if (pageContentLoadTask.IsDownloadComplete())
 				{
 					ui.SetStatusMessage("Image loaded", StatusBarNode::GeneralStatus);
+
+#if ENABLE_NETWORK_STATS
 					if (config.networkStats)
 					{
 						NetworkStatsLog("content image-loaded ticks=%ld bytes=%ld target=%p",
 							(long)clock(), pageContentLoadTask.GetBytesDownloaded(), loadTaskTargetNode);
 					}
+#endif
 				}
 				else
 				{
@@ -796,13 +898,17 @@ void App::Run(int argc, char* argv[])
 			{
 				MemoryDebugLog("BOOT first loop content load idle begin target=%p", loadTaskTargetNode);
 			}
+
 			if (loadTaskTargetNode)
 			{
+#if ENABLE_NETWORK_STATS
 				if (config.networkStats)
 				{
 					NetworkStatsLog("content finish begin ticks=%ld target=%p layoutFinished=%d",
 						(long)clock(), loadTaskTargetNode, page.layout.IsFinished());
 				}
+#endif
+
 				Node* nextLoadStartNode = restartImageLoadFromRoot ? page.GetRootNode() : loadTaskTargetNode;
 				restartImageLoadFromRoot = false;
 				loadTaskTargetNode->Handler().FinishContent(loadTaskTargetNode, pageContentLoadTask);
@@ -811,11 +917,15 @@ void App::Run(int argc, char* argv[])
 				pageContentLoadTask.bytesDownloaded = 0;
 				pageContentLoadTask.contentSize = 0;
 				loadTaskTargetNode = page.ProcessNextLoadTask(nextLoadStartNode, pageContentLoadTask);
+
+#if ENABLE_NETWORK_STATS
 				if (config.networkStats)
 				{
 					NetworkStatsLog("content finish done ticks=%ld next=%p layoutFinished=%d pageMemErr=%d",
 						(long)clock(), loadTaskTargetNode, page.layout.IsFinished(), MemoryManager::pageAllocator.GetError());
 				}
+#endif
+
 				if (!loadTaskTargetNode && page.layout.IsFinished())
 				{
 					if (MemoryManager::pageAllocator.GetError())
@@ -828,41 +938,52 @@ void App::Run(int argc, char* argv[])
 					}
 				}
 			}
+
 			if (firstLoop)
 			{
 				MemoryDebugLog("BOOT first loop content load idle done");
 			}
 		}
+
 		if (firstLoop)
 		{
 			MemoryDebugLog("BOOT first loop content load done");
 		}
-		//if (loadTask.type == LoadTask::RemoteFile && loadTask.request && loadTask.request->GetStatus() == HTTPRequest::Connecting)
-		//	ui.SetStatusMessage(loadTask.request->GetStatusString());
+
 		if (firstLoop)
 		{
 			MemoryDebugLog("BOOT first loop layout update begin");
 		}
+
 		PumpNetwork();
 		page.layout.Update();
+
 		if (firstLoop)
 		{
 			MemoryDebugLog("BOOT first loop layout update done");
 			MemoryDebugLog("BOOT first loop renderer update begin");
 		}
+
 		PumpNetwork();
 		pageRenderer.Update();
+
 		if (firstLoop)
 		{
 			MemoryDebugLog("BOOT first loop renderer update done");
 			MemoryDebugLog("BOOT first loop ui update begin");
 		}
+
 		PumpNetwork();
 		ui.Update();
 
 		UpdateIdleNetwork();
+
+#if ENABLE_NETWORK_STATS
 		MaybeLogLoopNetStats();
+#endif
+
 		ui.UpdateStatusBarNetwork();
+
 		if (firstLoop)
 		{
 			MemoryDebugLog("BOOT first loop ui update done");
@@ -878,7 +999,7 @@ void LoadTask::Load(HTTPRequest::RequestType requestType, const char* targetURL,
 	contentSize = 0;
 	downloadComplete = false;
 	url = targetURL;
-	// Check for protocol substring
+
 	if (strstr(url.url, "http://") == url.url)
 	{
 		type = LoadTask::RemoteFile;
@@ -891,28 +1012,23 @@ void LoadTask::Load(HTTPRequest::RequestType requestType, const char* targetURL,
 	else if (strstr(url.url, "https://") == url.url)
 	{
 		type = LoadTask::RemoteFile;
-		// Bit of a hack: try forcing http:// first
 		strcpy(url.url + 4, url.url + 5);
 	}
 	else if (strstr(url.url, "://"))
 	{
-		// Will be an unsupported protocol
 		type = LoadTask::RemoteFile;
 	}
 	else
 	{
-		// User did not include protocol, first check for local file
 		type = LoadTask::LocalFile;
 		fs = fopen(targetURL, "rb");
 		if (fs)
 		{
-			// Local file exists, prepend with file:// protocol
 			strcpy(url.url, "file://");
 			strcpy(url.url + 7, targetURL);
 		}
 		else
 		{
-			// did this start with X:\ ?
 			if (targetURL[0] >= 'A' && targetURL[0] <= 'z' && targetURL[1] == ':' && targetURL[2] == '\\')
 			{
 				type = LoadTask::LocalFile;
@@ -920,19 +1036,23 @@ void LoadTask::Load(HTTPRequest::RequestType requestType, const char* targetURL,
 			}
 			else
 			{
-				// Assume this should be http://
 				type = LoadTask::RemoteFile;
 				strcpy(url.url, "http://");
 				strcpy(url.url + 7, targetURL);
 			}
 		}
 	}
+
 	url.CleanUp();
+
+#if ENABLE_NETWORK_STATS
 	if (App::config.networkStats)
 	{
 		NetworkStatsLog("task-open %s ticks=%ld type=%d url=\"%.120s\"",
 			NetworkStatsTaskName(this), (long)clock(), (int)type, url.url);
 	}
+#endif
+
 	if (type == LoadTask::RemoteFile)
 	{
 		request = Platform::network->CreateRequest();
@@ -955,28 +1075,34 @@ void LoadTask::Load(HTTPRequest::RequestType requestType, const char* targetURL,
 
 void LoadTask::Stop()
 {
+#if ENABLE_NETWORK_STATS
 	if (App::config.networkStats)
 	{
 		NetworkStatsLog("task-stop %s ticks=%ld type=%d bytes=%ld size=%ld status=\"%s\"",
 			NetworkStatsTaskName(this), (long)clock(), (int)type, GetBytesDownloaded(), GetContentSize(),
 			(type == LoadTask::RemoteFile && request) ? request->GetStatusString() : "local");
 	}
+#endif
+
 	if (type == LoadTask::RemoteFile && request)
 	{
 		bytesDownloaded = request->GetBytesDownloaded();
 		contentSize = request->GetContentSize();
 		downloadComplete = request->GetStatus() == HTTPRequest::Finished || (contentSize > 0 && bytesDownloaded >= contentSize);
 	}
+
 	if (debugDumpFile)
 	{
 		fclose(debugDumpFile);
 		debugDumpFile = NULL;
 	}
+
 	if (downloadFile)
 	{
 		fclose(downloadFile);
 		downloadFile = NULL;
 	}
+
 	switch (type)
 	{
 	case LoadTask::LocalFile:
@@ -986,6 +1112,7 @@ void LoadTask::Stop()
 			fs = nullptr;
 		}
 		break;
+
 	case LoadTask::RemoteFile:
 		if (request)
 		{
@@ -1056,9 +1183,11 @@ size_t LoadTask::GetContent(char* buffer, size_t count)
 				downloadComplete = request->GetStatus() == HTTPRequest::Finished || (contentSize > 0 && bytesDownloaded >= contentSize);
 				return bytesRead;
 			}
+
 			case HTTPRequest::Error:
 				Stop();
 				break;
+
 			case HTTPRequest::Finished:
 				bytesDownloaded = request->GetBytesDownloaded();
 				contentSize = request->GetContentSize();
@@ -1069,6 +1198,7 @@ size_t LoadTask::GetContent(char* buffer, size_t count)
 				}
 				Stop();
 				break;
+
 			case HTTPRequest::Stopped:
 				bytesDownloaded = request->GetBytesDownloaded();
 				contentSize = request->GetContentSize();
@@ -1164,13 +1294,14 @@ void App::RequestNewPage(HTTPRequest::RequestType requestType, const char* url, 
 {
 	if (!url || !*url)
 		return;
+
 	StopLoad();
 	pageNetworkCompletedBytes = 0;
 	requestedDownload = false;
 	pageLoadTask.Load(requestType, url, options);
 	requestedNewPage = true;
 	loadTaskTargetNode = nullptr;
-	//ui.UpdateAddressBar(loadTask.url);
+
 	if (pageLoadTask.type == LoadTask::RemoteFile && pageLoadTask.request)
 	{
 		ui.SetStatusMessage("Connecting to server...", StatusBarNode::GeneralStatus);
@@ -1189,24 +1320,25 @@ void App::AddPageHistoryEntry(const char* url)
 	{
 		return;
 	}
+
 	size_t urlStringLength = strlen(url) + 1;
 	if (*pageHistoryPtr)
 	{
 		pageHistoryPtr += strlen(pageHistoryPtr) + 1;
 	}
-	// If not enough space in the buffer then move to previous space
+
 	while (pageHistoryPtr + urlStringLength > pageHistoryBuffer + MAX_PAGE_HISTORY_BUFFER_SIZE)
 	{
 		size_t firstLength = strlen(pageHistoryBuffer);
 		if (!firstLength)
 		{
-			// This shouldn't happen
 			pageHistoryPtr = pageHistoryBuffer;
 			break;
 		}
 		memmove(pageHistoryBuffer, pageHistoryBuffer + firstLength + 1, MAX_PAGE_HISTORY_BUFFER_SIZE - firstLength - 1);
 		pageHistoryPtr -= firstLength + 1;
 	}
+
 	strcpy(pageHistoryPtr, url);
 	memset(pageHistoryPtr + urlStringLength, 0, MAX_PAGE_HISTORY_BUFFER_SIZE - (pageHistoryPtr + urlStringLength - pageHistoryBuffer));
 }
@@ -1218,6 +1350,7 @@ void App::DownloadURL(const char* url)
 		ui.SetStatusMessage("No URL to download", StatusBarNode::GeneralStatus);
 		return;
 	}
+
 	RequestNewPage(HTTPRequest::Get, url);
 	requestedDownload = true;
 	AddPageHistoryEntry(pageLoadTask.GetURL());
@@ -1246,11 +1379,14 @@ void App::FinishFileDownload()
 	clock_t startTicks = bulkTransferFirstByteTime ? bulkTransferFirstByteTime : bulkTransferStartTime;
 	clock_t downloadTicks = startTicks ? (now - startTicks) : 0;
 	FormatDownloadResult(downloadResult, sizeof(downloadResult), downloadedBytes, downloadTicks);
+
+#if ENABLE_NETWORK_STATS
 	if (config.networkStats)
 	{
 		long elapsedMs = ((long)downloadTicks * 1000L) / CLOCKS_PER_SEC;
 		NetworkStatsLog("complete bytes=%ld ticks=%ld ms=%ld", downloadedBytes, (long)downloadTicks, elapsedMs);
 	}
+#endif
 
 	SetBulkTransferActive(false);
 	FILE* completedFile = pageLoadTask.downloadFile;
@@ -1266,29 +1402,39 @@ void App::SetBulkTransferActive(bool active)
 	{
 		return;
 	}
+
 	bulkTransferActive = active;
+
 	if (active)
 	{
 		bulkTransferStartTime = clock();
 		bulkTransferFirstByteTime = 0;
+
+#if ENABLE_NETWORK_STATS
 		bulkTransferLastStatsTime = bulkTransferStartTime;
 		bulkTransferLastStatsBytes = pageLoadTask.GetBytesDownloaded();
 		bulkTransferReadCalls = 0;
 		bulkTransferZeroReads = 0;
 		bulkTransferPumpCalls = 0;
+
 		if (config.networkStats)
 		{
 			NetworkStatsLog("begin bytes=%ld bulkpump=%lu", bulkTransferLastStatsBytes, config.bulkPumpBytes);
 		}
+#endif
 	}
 	else
 	{
+#if ENABLE_NETWORK_STATS
 		MaybeLogBulkTransferStats(true);
+
 		if (config.networkStats)
 		{
 			NetworkStatsLog("end bytes=%ld", pageLoadTask.GetBytesDownloaded());
 		}
+#endif
 	}
+
 	if (Platform::network)
 	{
 		Platform::network->SetBulkTransferMode(active);
@@ -1300,9 +1446,14 @@ void App::PumpBulkTransfer()
 	if (Platform::network)
 	{
 		Platform::network->Update();
+
+#if ENABLE_NETWORK_STATS
 		bulkTransferPumpCalls++;
+#endif
 	}
 }
+
+#if ENABLE_NETWORK_STATS
 
 bool App::LogZeroReadNetStats(const char* name, LoadTask& task, clock_t& lastLogTime, bool includeTarget)
 {
@@ -1337,6 +1488,8 @@ bool App::LogZeroReadNetStats(const char* name, LoadTask& task, clock_t& lastLog
 	return true;
 }
 
+#endif
+
 void App::HandleEmptyRead(const char* name, LoadTask& task, clock_t& lastLogTime, bool includeTarget)
 {
 	if (!task.HasContent() || task.IsDownloadComplete())
@@ -1346,7 +1499,9 @@ void App::HandleEmptyRead(const char* name, LoadTask& task, clock_t& lastLogTime
 
 	if (task.downloadFile)
 	{
+#if ENABLE_NETWORK_STATS
 		bulkTransferZeroReads++;
+#endif
 		return;
 	}
 
@@ -1354,14 +1509,23 @@ void App::HandleEmptyRead(const char* name, LoadTask& task, clock_t& lastLogTime
 	{
 		Platform::network->UpdateIdle();
 	}
+
+#if ENABLE_NETWORK_STATS
 	if (LogZeroReadNetStats(name, task, lastLogTime, includeTarget))
 	{
 		task.RefreshReceiveWindow();
+
 		if (config.networkStats && Platform::network)
 		{
 			Platform::network->LogDriverStats(name);
 		}
 	}
+#else
+	(void)name;
+	(void)lastLogTime;
+	(void)includeTarget;
+	task.RefreshReceiveWindow();
+#endif
 }
 
 void App::UpdateIdleNetwork()
@@ -1383,6 +1547,8 @@ void App::UpdateIdleNetwork()
 		Platform::network->UpdateIdle();
 	}
 }
+
+#if ENABLE_NETWORK_STATS
 
 void App::MaybeLogBulkTransferStats(bool force)
 {
@@ -1407,6 +1573,7 @@ void App::MaybeLogBulkTransferStats(bool force)
 		elapsedMs = ((long)(now - bulkTransferStartTime) * 1000L) / CLOCKS_PER_SEC;
 		sampleMs = ((long)sampleTicks * 1000L) / CLOCKS_PER_SEC;
 	}
+
 	NetworkStatsLog("download ticks=%ld ms=%ld sampleTicks=%ld sampleMs=%ld bytes=%ld sample=%ld reads=%lu zero=%lu pumps=%lu bulkpump=%lu",
 		(long)(now - bulkTransferStartTime), elapsedMs, (long)sampleTicks, sampleMs, totalBytes, sampleBytes,
 		bulkTransferReadCalls, bulkTransferZeroReads, bulkTransferPumpCalls, config.bulkPumpBytes);
@@ -1429,6 +1596,7 @@ void App::LogLoadTaskNetStats(const char* name, LoadTask& task, bool force)
 	char* lastText = pageLoadStatsText;
 	long* lastBytes = &pageLoadStatsBytes;
 	clock_t* lastTime = &pageLoadStatsTime;
+
 	if (&task == &pageContentLoadTask)
 	{
 		lastStatus = &pageContentStatsStatus;
@@ -1440,6 +1608,7 @@ void App::LogLoadTaskNetStats(const char* name, LoadTask& task, bool force)
 	int status = -1;
 	const char* statusText = "local";
 	const char* url = task.GetURL();
+
 	if (task.type == LoadTask::RemoteFile)
 	{
 		if (task.request)
@@ -1462,6 +1631,7 @@ void App::LogLoadTaskNetStats(const char* name, LoadTask& task, bool force)
 	clock_t now = clock();
 	bool changed = status != *lastStatus || strcmp(statusText, lastText);
 	bool progressed = bytes != *lastBytes;
+
 	if (!force && !changed && (!progressed || (now - *lastTime) < (CLOCKS_PER_SEC / 2)))
 	{
 		return;
@@ -1490,12 +1660,16 @@ void App::MaybeLogLoopNetStats(bool force)
 	{
 		return;
 	}
+
 	loopStatsTime = now;
+
 	NetworkStatsLog("loop ticks=%ld pageBusy=%d pageHas=%d contentBusy=%d contentHas=%d requested=%d parserFinished=%d layoutFinished=%d rendering=%d target=%p bulk=%d",
 		(long)now, pageLoadTask.IsBusy(), pageLoadTask.HasContent(), pageContentLoadTask.IsBusy(),
 		pageContentLoadTask.HasContent(), requestedNewPage, parser.IsFinished(), page.layout.IsFinished(),
 		pageRenderer.IsRendering(), loadTaskTargetNode, bulkTransferActive);
 }
+
+#endif
 
 void App::ShowErrorPage(const char* message)
 {
@@ -1578,6 +1752,7 @@ void App::LoadImageNodeContent(Node* node)
 		}
 		return;
 	}
+
 	loadTaskTargetNode = node;
 	node->Handler().LoadContent(node, pageContentLoadTask);
 }
@@ -1615,17 +1790,19 @@ void App::ShowDownloadDialogPage()
 {
 	char temp[32];
 	char filename[14];
+
 	parser.Write("<html><body><center>");
 	parser.Write("<h1>Do you want to download this file?</h1>");
 	parser.Write("<hr>");
 	parser.Write(pageLoadTask.url.url);
 	parser.Write("<br><b>Content type: ");
 	parser.Write(pageLoadTask.GetContentType());
+
 	long contentSize = pageLoadTask.request->GetContentSize();
 	if (contentSize != 0)
 	{
 		parser.Write("<br>Size: ");
-			
+
 		if (contentSize < 1000)
 		{
 			snprintf(temp, 32, "%d bytes", contentSize);
@@ -1640,12 +1817,15 @@ void App::ShowDownloadDialogPage()
 		}
 		parser.Write(temp);
 	}
+
 	const char* srcFilename = pageLoadTask.url.url;
 	const char* ptr;
+
 	while (ptr = strchr(srcFilename, '/'))
 	{
 		srcFilename = ptr + 1;
 	}
+
 	int filenameLength = 0;
 	for (int n = 0; n < 8; n++)
 	{
@@ -1656,6 +1836,7 @@ void App::ShowDownloadDialogPage()
 		filename[n] = srcFilename[n];
 		filenameLength++;
 	}
+
 	if (ptr = strchr(srcFilename, '.'))
 	{
 		for (int n = 0; n < 4; n++)
@@ -1663,10 +1844,12 @@ void App::ShowDownloadDialogPage()
 			filename[filenameLength++] = ptr[n];
 		}
 	}
+
 	filename[filenameLength] = '\0';
 	parser.Write("</b><hr>");
 	parser.Write("<form action=\"download://\">");
 	parser.Write("<input name=\"path\" type=\"text\" width=\"75%\" value=\"");
+
 	char currentDirectory[PATH_MAX + 1];
 	if (getcwd(currentDirectory, (PATH_MAX + 1)) == NULL)
 	{
@@ -1676,13 +1859,15 @@ void App::ShowDownloadDialogPage()
 	else
 	{
 		parser.Write(currentDirectory);
-		// Non-root folders has no \ at the end - let's add it!
+
 		if (currentDirectory[strlen(currentDirectory) - 1] != '\\')
 		{
 			parser.Write("\\");
 		}
+
 		parser.Write(filename);
 	}
+
 	parser.Write("\"/><br>");
 	parser.Write("<br>");
 	parser.Write("<input type=\"button\" value=\"Download\"/>");

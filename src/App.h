@@ -24,6 +24,10 @@
 #include "Render.h"
 #include "HTTP.h"
 
+#ifndef ENABLE_NETWORK_STATS
+#define ENABLE_NETWORK_STATS 0
+#endif
+
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
@@ -93,7 +97,11 @@ struct AppConfig
 	bool transliterateCyrillic : 1;
 	bool legacyNetworkPump : 1;
 	bool pageDrain : 1;
+
+ 
 	bool networkStats : 1;
+ 
+
 	bool loadJpeg : 1;
 	bool fastJpegPalette : 1;
 	unsigned int linearAllocatorChunkSize;
@@ -125,7 +133,9 @@ public:
 	void DebugPumpNetwork();
 
 	static App& Get() { return *app; }
+ 
 	static void LogNetworkStats(const char* fmt, ...);
+ 
 
 	Page page;
 	PageRenderer pageRenderer;
@@ -150,10 +160,14 @@ private:
 	void FinishFileDownload();
 	void SetBulkTransferActive(bool active);
 	void PumpBulkTransfer();
+
+#if ENABLE_NETWORK_STATS
 	void MaybeLogBulkTransferStats(bool force = false);
 	void LogLoadTaskNetStats(const char* name, LoadTask& task, bool force = false);
 	void MaybeLogLoopNetStats(bool force = false);
 	bool LogZeroReadNetStats(const char* name, LoadTask& task, clock_t& lastLogTime, bool includeTarget = false);
+#endif
+
 	void HandleEmptyRead(const char* name, LoadTask& task, clock_t& lastLogTime, bool includeTarget = false);
 	void UpdateIdleNetwork();
 
@@ -171,9 +185,12 @@ private:
 
 	clock_t bulkTransferStartTime;
 	clock_t bulkTransferFirstByteTime;
+
+	long pageNetworkCompletedBytes;
+
+#if ENABLE_NETWORK_STATS
 	clock_t bulkTransferLastStatsTime;
 	long bulkTransferLastStatsBytes;
-	long pageNetworkCompletedBytes;
 	unsigned long bulkTransferReadCalls;
 	unsigned long bulkTransferZeroReads;
 	unsigned long bulkTransferPumpCalls;
@@ -184,12 +201,18 @@ private:
 	char pageContentStatsText[48];
 	long pageLoadStatsBytes;
 	long pageContentStatsBytes;
+	clock_t loopStatsTime;
+#endif
+
+	/*
+		These are kept even when ENABLE_NETWORK_STATS == 0 because App.cpp still
+		passes them into HandleEmptyRead(). In non-netstats builds they are only
+		dummy throttle state and are not used for file logging.
+	*/
 	clock_t pageLoadStatsTime;
 	clock_t pageContentStatsTime;
-	clock_t loopStatsTime;
 
 	char loadBuffer[APP_LOAD_BUFFER_SIZE];
 };
-
 
 #endif
