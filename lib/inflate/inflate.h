@@ -18,6 +18,10 @@
 #define DEFLATE_ERR_NLEN (-8)
 #define DEFLATE_ERR_HUFFMAN (-9)
 
+
+#define DEFLATE_WITH_LUT
+
+
 int32_t inflate(unsigned char *input_buf, uint16_t input_len,
 		unsigned char *output_buf, uint16_t output_len);
 int32_t inflate_zlib(unsigned char *input_buf, uint16_t input_len,
