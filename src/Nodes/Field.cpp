@@ -233,17 +233,19 @@ bool TextFieldNode::HandleEvent(Node* node, const Event& event)
 				DeleteSelectionContents(node);
 			}
 
-			if (cursorPosition < data->bufferSize)
-			{
-				int len = (int)strlen(data->buffer);
-				for (int n = len; n >= cursorPosition; n--)
-				{
-					data->buffer[n + 1] = data->buffer[n];
-				}
-				data->buffer[cursorPosition] = (char)(event.key);
-				MoveCursorPosition(node, cursorPosition + 1);
-				RedrawModified(node, cursorPosition - 1);
-			}
+			int len = (int)strlen(data->buffer);
+
+if (len < data->bufferSize - 1 && cursorPosition <= len)
+{
+	for (int n = len; n >= cursorPosition; n--)
+	{
+		data->buffer[n + 1] = data->buffer[n];
+	}
+
+	data->buffer[cursorPosition] = (char)(event.key);
+	MoveCursorPosition(node, cursorPosition + 1);
+	RedrawModified(node, cursorPosition - 1);
+}
 			ShiftIntoView(node);
 			return true;
 		}
@@ -484,28 +486,72 @@ void TextFieldNode::RedrawModified(Node* node, int position)
 {
 	TextFieldNode::Data* data = static_cast<TextFieldNode::Data*>(node);
 	Font* font = node->GetStyleFont();
+
 	DrawContext context;
+	App::Get().pageRenderer.GenerateDrawContext(context, node);
+
 	uint8_t textColour = Platform::video->colourScheme.textColour;
 	uint8_t clearColour = Platform::video->colourScheme.pageColour;
-	context.clipRight = node->anchor.x + node->size.x - 2;
+
+	int fieldClipLeft = node->anchor.x + 1;
+	int fieldClipRight = node->anchor.x + node->size.x - 2;
+
+	if (context.clipLeft < fieldClipLeft)
+	{
+		context.clipLeft = fieldClipLeft;
+	}
+	if (context.clipRight > fieldClipRight)
+	{
+		context.clipRight = fieldClipRight;
+	}
 
 	int drawPosition = GetBufferPixelWidth(node, shiftPosition, position) + LEFT_PADDING;
 	int clearWidth = node->size.x - 2 - drawPosition;
+
+	if (clearWidth <= 0)
+	{
+		return;
+	}
+
 	drawPosition += node->anchor.x;
 
-	App::Get().pageRenderer.GenerateDrawContext(context, node);
-
 	Platform::input->HideMouse();
-	context.surface->FillRect(context, drawPosition, node->anchor.y + 2, clearWidth, node->size.y - 4, clearColour);
+
+	context.surface->FillRect(
+		context,
+		drawPosition,
+		node->anchor.y + 2,
+		clearWidth,
+		node->size.y - 4,
+		clearColour
+	);
+
 	if (data->isPassword)
 	{
-		DrawPasswordString(context, font, data->buffer + position, drawPosition, node->anchor.y + 2, textColour);
+		DrawPasswordString(
+			context,
+			font,
+			data->buffer + position,
+			drawPosition,
+			node->anchor.y + 2,
+			textColour
+		);
 	}
 	else
 	{
-		context.surface->DrawString(context, font, data->buffer + position, drawPosition, node->anchor.y + 2, textColour, node->GetStyle().fontStyle);
+		context.surface->DrawString(
+			context,
+			font,
+			data->buffer + position,
+			drawPosition,
+			node->anchor.y + 2,
+			textColour,
+			node->GetStyle().fontStyle
+		);
 	}
+
 	DrawCursor(context, node);
+
 	Platform::input->ShowMouse();
 }
 
