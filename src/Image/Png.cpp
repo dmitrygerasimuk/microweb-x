@@ -11,7 +11,7 @@
 
 extern "C"
 {
-
+	
 #include "../../lib/inflate/inflate.h"
 
 }
@@ -370,26 +370,16 @@ bool PngDecoder::BeginImage()
 
 	if (width == 0 || height == 0 || width > 65535UL || height > 65535UL)
 	{
-		MemoryDebugLog("PNG begin error reason=bad-dimensions w=%lu h=%lu",
-			(unsigned long)width,
-			(unsigned long)height);
 		return false;
 	}
 
 	if (imageHeader.compressionMethod != 0 || imageHeader.filterMethod != 0)
 	{
-		MemoryDebugLog("PNG begin error reason=bad-method compression=%u filter=%u",
-			(unsigned)imageHeader.compressionMethod,
-			(unsigned)imageHeader.filterMethod);
 		return false;
 	}
 
 	if (imageHeader.interlaceMode != 0)
 	{
-		MemoryDebugLog("PNG begin error reason=interlace unsupported mode=%u w=%lu h=%lu",
-			(unsigned)imageHeader.interlaceMode,
-			(unsigned long)width,
-			(unsigned long)height);
 		return false;
 	}
 
@@ -401,7 +391,6 @@ bool PngDecoder::BeginImage()
 	case 0:
 		if (bitDepth != 1 && bitDepth != 2 && bitDepth != 4 && bitDepth != 8 && bitDepth != 16)
 		{
-			MemoryDebugLog("PNG begin error reason=bad-gray-depth depth=%u", (unsigned)bitDepth);
 			return false;
 		}
 		channels = 1;
@@ -411,7 +400,6 @@ bool PngDecoder::BeginImage()
 	case 2:
 		if (bitDepth != 8 && bitDepth != 16)
 		{
-			MemoryDebugLog("PNG begin error reason=bad-rgb-depth depth=%u", (unsigned)bitDepth);
 			return false;
 		}
 		channels = 3;
@@ -421,7 +409,6 @@ bool PngDecoder::BeginImage()
 	case 3:
 		if (bitDepth != 1 && bitDepth != 2 && bitDepth != 4 && bitDepth != 8)
 		{
-			MemoryDebugLog("PNG begin error reason=bad-palette-depth depth=%u", (unsigned)bitDepth);
 			return false;
 		}
 		channels = 1;
@@ -431,7 +418,6 @@ bool PngDecoder::BeginImage()
 	case 4:
 		if (bitDepth != 8 && bitDepth != 16)
 		{
-			MemoryDebugLog("PNG begin error reason=bad-la-depth depth=%u", (unsigned)bitDepth);
 			return false;
 		}
 		channels = 2;
@@ -441,7 +427,6 @@ bool PngDecoder::BeginImage()
 	case 6:
 		if (bitDepth != 8 && bitDepth != 16)
 		{
-			MemoryDebugLog("PNG begin error reason=bad-rgba-depth depth=%u", (unsigned)bitDepth);
 			return false;
 		}
 		channels = 4;
@@ -449,98 +434,24 @@ bool PngDecoder::BeginImage()
 		break;
 
 	default:
-		MemoryDebugLog("PNG begin error reason=bad-colour-type colour=%u depth=%u",
-			(unsigned)colourType,
-			(unsigned)bitDepth);
 		return false;
-	}
-
-	/*
-		Important:
-
-		For dimensions-only pass we only need IHDR.
-		Do not reject large RGB/RGBA PNGs just because their future inflated
-		buffer would exceed 64K. That limit matters only for full decode.
-	*/
-	sourceWidth = (uint16_t)width;
-	sourceHeight = (uint16_t)height;
-
-	CalculateImageDimensions(sourceWidth, sourceHeight);
-	headerParsed = true;
-
-	if (onlyDownloadDimensions)
-	{
-		MemoryDebugLog("PNG dimensions ok src=%ux%u out=%ux%u colour=%u depth=%u light=1",
-			(unsigned)sourceWidth,
-			(unsigned)sourceHeight,
-			(unsigned)outputImage->width,
-			(unsigned)outputImage->height,
-			(unsigned)colourType,
-			(unsigned)bitDepth);
-
-		state = ImageDecoder::Success;
-		return true;
 	}
 
 	rawRowBytes = (width * bitsPerPixel + 7) >> 3;
-
-	if (rawRowBytes == 0)
-	{
-		MemoryDebugLog("PNG begin error reason=bad-rowbytes src=%lux%lu colour=%u depth=%u",
-			(unsigned long)width,
-			(unsigned long)height,
-			(unsigned)colourType,
-			(unsigned)bitDepth);
-		return false;
-	}
-
-	if (rawRowBytes > 65534UL)
-	{
-		MemoryDebugLog("PNG begin error reason=row-too-large src=%lux%lu row=%lu colour=%u depth=%u",
-			(unsigned long)width,
-			(unsigned long)height,
-			(unsigned long)rawRowBytes,
-			(unsigned)colourType,
-			(unsigned)bitDepth);
-		return false;
-	}
-
 	if (height > 0 && rawRowBytes + 1 > PNG_MAX_INFLATED_SIZE / height)
 	{
-		MemoryDebugLog("PNG begin error reason=inflated-too-large-early src=%lux%lu row=%lu limit=%lu colour=%u depth=%u",
-			(unsigned long)width,
-			(unsigned long)height,
-			(unsigned long)rawRowBytes,
-			(unsigned long)PNG_MAX_INFLATED_SIZE,
-			(unsigned)colourType,
-			(unsigned)bitDepth);
 		return false;
 	}
 
 	rawSize = (rawRowBytes + 1) * height;
 
-	if (rawSize == 0)
+	if (rawRowBytes == 0 || rawRowBytes > 65534UL || rawSize == 0 || rawSize > PNG_MAX_INFLATED_SIZE || rawSize > 65535UL)
 	{
-		MemoryDebugLog("PNG begin error reason=bad-inflated-size src=%lux%lu row=%lu",
-			(unsigned long)width,
-			(unsigned long)height,
-			(unsigned long)rawRowBytes);
 		return false;
 	}
 
-	if (rawSize > PNG_MAX_INFLATED_SIZE || rawSize > 65535UL)
-	{
-		MemoryDebugLog("PNG begin error reason=inflated-too-large src=%lux%lu row=%lu inflated=%lu limit=%lu colour=%u depth=%u",
-			(unsigned long)width,
-			(unsigned long)height,
-			(unsigned long)rawRowBytes,
-			(unsigned long)rawSize,
-			(unsigned long)PNG_MAX_INFLATED_SIZE,
-			(unsigned)colourType,
-			(unsigned)bitDepth);
-		return false;
-	}
-
+	sourceWidth = (uint16_t)width;
+	sourceHeight = (uint16_t)height;
 	rowBytes = (uint16_t)rawRowBytes;
 	inflatedSize = rawSize;
 
@@ -548,6 +459,15 @@ bool PngDecoder::BeginImage()
 	if (filterBytesPerPixel == 0)
 	{
 		filterBytesPerPixel = 1;
+	}
+
+	CalculateImageDimensions(sourceWidth, sourceHeight);
+	headerParsed = true;
+
+	if (onlyDownloadDimensions)
+	{
+		state = ImageDecoder::Success;
+		return true;
 	}
 
 	return AllocateOutputImage();
