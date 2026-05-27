@@ -11,6 +11,8 @@
 #include <string.h>
 #include <time.h>
 
+
+
 #ifdef _WIN32
 #define DEBUG_MESSAGE(...) printf(__VA_ARGS__);
 #else
@@ -22,6 +24,11 @@
 #define BLOCK_TYPE_TRAILER 0x3B
 #define BLOCK_TYPE_GRAPHIC_CONTROL_EXTENSION 0xF9
 
+
+#define GIF_NEXT_BYTE(dataPtr, dataLen) \
+	((dataLen)--, *((dataPtr)++))
+
+	
 #define GIF_MONO_PACK_PIXEL(outByte, srcValue, threshold, bitMask) \
 	do \
 	{ \
@@ -352,209 +359,227 @@ void GifDecoder::Process(uint8_t* data, size_t dataLength)
 			break;
 			
 			case ParseImageSubBlock:
+{
+	while (imageSubBlockSize && dataLength)
+	{
+		imageSubBlockSize--;
+
+		uint8_t dataByte = GIF_NEXT_BYTE(data, dataLength);
+
+#if GIF_PROFILE
+		profileLzwBytes++;
+#endif
+
+		if (bitCount < 8)
+		{
+			bitBuffer |= (uint16_t)((uint16_t)dataByte << bitCount);
+		}
+		else
+		{
+			bitBuffer |= (uint16_t)((uint16_t)dataByte << bitCount);
+			bitBufferHigh |= (uint8_t)(dataByte >> (16 - bitCount));
+		}
+		bitCount += 8;
+
+		while (bitCount >= codeLength)
+		{
+			int currentCode = (int)(bitBuffer & codeMask);
+			bitBuffer = (uint16_t)((bitBuffer >> codeLength) | ((uint16_t)bitBufferHigh << (16 - codeLength)));
+			bitBufferHigh = (uint8_t)(bitBufferHigh >> codeLength);
+			bitCount -= codeLength;
+
+#if GIF_PROFILE
+			profileLzwCodes++;
+#endif
+
+			if (currentCode == clearCode)
 			{
-				if(imageSubBlockSize)
+				DEBUG_MESSAGE("CLEAR\n");
+
+#if GIF_PROFILE
+				profileClearCodes++;
+#endif
+
+				codeLength = resetCodeLength;
+				codeLimit = 1 << codeLength;
+				codeMask = (uint16_t)(codeLimit - 1);
+				GIF_RESET_DICTIONARY();
+				prev = -1;
+				continue;
+			}
+			else if (currentCode == stopCode)
+			{
+				DEBUG_MESSAGE("STOP\n");
+
+#if GIF_PROFILE
+				profileStopCodes++;
+#endif
+
+				/*
+					Some GIF streams keep padding bits or even bytes in the
+					current sub-block after EOI. Keep consuming the sub-block
+					payload and let the zero-sized sub-block finish the image.
+				*/
+				continue;
+			}
+
+			if (currentCode >= GIF_MAX_DICTIONARY_ENTRIES)
+			{
+				DEBUG_MESSAGE("Error: code = %x\n", currentCode);
+				state = ImageDecoder::Error;
+				GIF_PROFILE_FINISH("bad-code");
+				return;
+			}
+
+			if (prev < 0 && currentCode < clearCode)
+			{
+				prev = currentCode;
+
+				if (lineBufferSkipCount == lineBufferDivider - 1)
 				{
-					imageSubBlockSize--;
-					uint8_t dataByte = NextByte(&data, dataLength);
-					//DEBUG_MESSAGE("-Data: %x\n", dataByte);
+					lineBuffer[lineBufferSize++] = (uint8_t)currentCode;
+					lineBufferSkipCount = 0;
+
 #if GIF_PROFILE
-					profileLzwBytes++;
+					profileStoredPixels++;
 #endif
-
-					if (bitCount < 8)
-					{
-						bitBuffer |= (uint16_t)((uint16_t)dataByte << bitCount);
-					}
-					else
-					{
-						bitBuffer |= (uint16_t)((uint16_t)dataByte << bitCount);
-						bitBufferHigh |= (uint8_t)(dataByte >> (16 - bitCount));
-					}
-					bitCount += 8;
-
-					while (bitCount >= codeLength)
-					{
-						int currentCode = (int)(bitBuffer & codeMask);
-						bitBuffer = (uint16_t)((bitBuffer >> codeLength) | ((uint16_t)bitBufferHigh << (16 - codeLength)));
-						bitBufferHigh = (uint8_t)(bitBufferHigh >> codeLength);
-						bitCount -= codeLength;
-#if GIF_PROFILE
-						profileLzwCodes++;
-#endif
-
-						//DEBUG_MESSAGE("code: %x [len=%d]\n", currentCode, codeLength);
-
-						// Code complete
-						if (currentCode == clearCode)
-						{
-							DEBUG_MESSAGE("CLEAR\n");
-#if GIF_PROFILE
-							profileClearCodes++;
-#endif
-							codeLength = resetCodeLength;
-							codeLimit = 1 << codeLength;
-							codeMask = (uint16_t)(codeLimit - 1);
-							GIF_RESET_DICTIONARY();
-							prev = -1;
-							continue;
-						}
-						else if (currentCode == stopCode)
-						{
-							DEBUG_MESSAGE("STOP\n");
-#if GIF_PROFILE
-							profileStopCodes++;
-#endif
-							if (imageSubBlockSize)
-							{
-								DEBUG_MESSAGE("Malformed GIF\n");
-								// FIXME
-								//state = ImageDecoder::Success;
-								//return;
-								//state = ImageDecoder::Error;
-							}
-							continue;
-						}
-						if (currentCode >= GIF_MAX_DICTIONARY_ENTRIES)
-						{
-							DEBUG_MESSAGE("Error: code = %x\n", currentCode);
-							state = ImageDecoder::Error;
-							GIF_PROFILE_FINISH("bad-code");
-							return;
-						}
-
-						if (prev < 0 && currentCode < clearCode)
-						{
-							prev = currentCode;
-
-							if (lineBufferSkipCount == lineBufferDivider - 1)
-							{
-								lineBuffer[lineBufferSize++] = (uint8_t)currentCode;
-								lineBufferSkipCount = 0;
-#if GIF_PROFILE
-								profileStoredPixels++;
-#endif
-							}
-							else
-							{
-								lineBufferSkipCount++;
-#if GIF_PROFILE
-								profileSkippedPixels++;
-#endif
-							}
-
-							lineBufferFlushCount++;
-#if GIF_PROFILE
-							profileDecodedPixels++;
-#endif
-
-							if (lineBufferFlushCount == imageDescriptor.width)
-							{
-								ProcessLineBuffer();
-								lineBufferSize = 0;
-								lineBufferFlushCount = 0;
-							}
-							continue;
-						}
-
-						if (prev > -1 && dictionaryIndex < GIF_MAX_DICTIONARY_ENTRIES)
-						{
-							if (currentCode > dictionaryIndex)
-							{
-								DEBUG_MESSAGE("Error: code = %x, but dictionaryIndex = %x\n", currentCode, dictionaryIndex);
-								state = ImageDecoder::Error;
-								GIF_PROFILE_FINISH("bad-dict");
-								return;
-							}
-
-							int ptr = (currentCode == dictionaryIndex) ? prev : currentCode;
-							dictionary[dictionaryIndex].byte = dictionary[ptr].first;
-							dictionary[dictionaryIndex].prev = prev;
-							dictionary[dictionaryIndex].first = dictionary[prev].first;
-
-							dictionaryIndex++;
-#if GIF_PROFILE
-							profileDictionaryAdds++;
-#endif
-
-							if(dictionaryIndex == codeLimit && codeLength < 12)
-							{
-								codeLength++;
-								codeLimit <<= 1;
-								codeMask = (uint16_t)(codeLimit - 1);
-								//DEBUG_MESSAGE("Code length: %d\n", codeLength);
-							}
-						}
-
-						prev = currentCode;
-
-						{
-							int stackSize = 0;
-							code = currentCode;
-
-							while(code != -1)
-							{
-								if (stackSize >= GIF_MAX_DICTIONARY_ENTRIES)
-								{
-									Platform::FatalError("Stack overflow in GIF decoding");
-								}
-
-								decodeStack[stackSize++] = dictionary[code].byte;
-#if GIF_PROFILE
-								profileDictionarySteps++;
-#endif
-								//DEBUG_MESSAGE(" value: %x\n", dictionary[code].byte);
-
-								code = dictionary[code].prev;
-							}
-#if GIF_PROFILE
-							if ((unsigned long)stackSize > profileMaxStackSize)
-							{
-								profileMaxStackSize = (unsigned long)stackSize;
-							}
-#endif
-
-							while (stackSize)
-							{
-								if (lineBufferSkipCount == lineBufferDivider - 1)
-								{
-									lineBuffer[lineBufferSize++] = decodeStack[stackSize - 1];
-									lineBufferSkipCount = 0;
-#if GIF_PROFILE
-									profileStoredPixels++;
-#endif
-								}
-								else
-								{
-									lineBufferSkipCount++;
-#if GIF_PROFILE
-									profileSkippedPixels++;
-#endif
-								}
-
-								lineBufferFlushCount++;
-#if GIF_PROFILE
-								profileDecodedPixels++;
-#endif
-								stackSize--;
-
-								if (lineBufferFlushCount == imageDescriptor.width)
-								{
-									ProcessLineBuffer();
-									lineBufferSize = 0;
-									lineBufferFlushCount = 0;
-								}
-							}
-						}
-					}
 				}
 				else
 				{
-				//DEBUG_MESSAGE("--\n");
-					internalState = ParseImageSubBlockSize;
+					lineBufferSkipCount++;
+
+#if GIF_PROFILE
+					profileSkippedPixels++;
+#endif
+				}
+
+				lineBufferFlushCount++;
+
+#if GIF_PROFILE
+				profileDecodedPixels++;
+#endif
+
+				if (lineBufferFlushCount == imageDescriptor.width)
+				{
+					ProcessLineBuffer();
+					lineBufferSize = 0;
+					lineBufferFlushCount = 0;
+					lineBufferSkipCount = 0;
+				}
+
+				continue;
+			}
+
+			if (prev > -1 && dictionaryIndex < GIF_MAX_DICTIONARY_ENTRIES)
+			{
+				if (currentCode > dictionaryIndex)
+				{
+					DEBUG_MESSAGE("Error: code = %x, but dictionaryIndex = %x\n", currentCode, dictionaryIndex);
+					state = ImageDecoder::Error;
+					GIF_PROFILE_FINISH("bad-dict");
+					return;
+				}
+
+				int ptr = (currentCode == dictionaryIndex) ? prev : currentCode;
+
+				dictionary[dictionaryIndex].byte = dictionary[ptr].first;
+				dictionary[dictionaryIndex].prev = prev;
+				dictionary[dictionaryIndex].first = dictionary[prev].first;
+
+				dictionaryIndex++;
+
+#if GIF_PROFILE
+				profileDictionaryAdds++;
+#endif
+
+				if (dictionaryIndex == codeLimit && codeLength < 12)
+				{
+					codeLength++;
+					codeLimit <<= 1;
+					codeMask = (uint16_t)(codeLimit - 1);
 				}
 			}
-			break;
+
+			prev = currentCode;
+
+			{
+				int stackSize = 0;
+				code = currentCode;
+
+				while (code != -1)
+				{
+					if (stackSize >= GIF_MAX_DICTIONARY_ENTRIES)
+					{
+						Platform::FatalError("Stack overflow in GIF decoding");
+					}
+
+					decodeStack[stackSize++] = dictionary[code].byte;
+
+#if GIF_PROFILE
+					profileDictionarySteps++;
+#endif
+
+					code = dictionary[code].prev;
+				}
+
+#if GIF_PROFILE
+				if ((unsigned long)stackSize > profileMaxStackSize)
+				{
+					profileMaxStackSize = (unsigned long)stackSize;
+				}
+#endif
+
+				while (stackSize)
+				{
+					if (lineBufferSkipCount == lineBufferDivider - 1)
+					{
+						lineBuffer[lineBufferSize++] = decodeStack[stackSize - 1];
+						lineBufferSkipCount = 0;
+
+#if GIF_PROFILE
+						profileStoredPixels++;
+#endif
+					}
+					else
+					{
+						lineBufferSkipCount++;
+
+#if GIF_PROFILE
+						profileSkippedPixels++;
+#endif
+					}
+
+					lineBufferFlushCount++;
+
+#if GIF_PROFILE
+					profileDecodedPixels++;
+#endif
+
+					stackSize--;
+
+					if (lineBufferFlushCount == imageDescriptor.width)
+					{
+						ProcessLineBuffer();
+						lineBufferSize = 0;
+						lineBufferFlushCount = 0;
+						lineBufferSkipCount = 0;
+					}
+				}
+			}
+
+			if (state != ImageDecoder::Decoding)
+			{
+				return;
+			}
+		}
+	}
+
+	if (imageSubBlockSize == 0)
+	{
+		internalState = ParseImageSubBlockSize;
+	}
+}
+break;
 			
 			case ParseExtension:
 			{

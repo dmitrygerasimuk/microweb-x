@@ -2,7 +2,7 @@ Module: F:\DOS\MICROWEB\dev\src\Page.cpp
 GROUP: 'DGROUP' CONST,CONST2,_DATA,_BSS
 
 File contains no line numbers.
-Segment: Page_TEXT BYTE USE16 0000116E bytes
+Segment: Page_TEXT BYTE USE16 0000107C bytes
 0000                          char const far * far GetURLHostStart( char const far * ):
 0000    53                        PUSH        BX 
 0001    51                        PUSH        CX 
@@ -1191,813 +1191,722 @@ Routine Size: 56 bytes,    Routine Base: Page_TEXT + 09B5
 09F0    55                        PUSH        BP 
 09F1    89 E5                     MOV         BP,SP 
 09F3    83 EC 08                  SUB         SP,0x0008 
-09F6    57                        PUSH        DI 
-09F7    89 EF                     MOV         DI,BP 
-09F9    F7 DF                     NEG         DI 
-09FB    89 C6                     MOV         SI,AX 
-09FD    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-0A00    B8 00 00                  MOV         AX,Page_DATA2 
-0A03    50                        PUSH        AX 
-0A04    B8 38 00                  MOV         AX,offset L$204 
-0A07    50                        PUSH        AX 
-0A08    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0A0D    83 C4 04                  ADD         SP,0x0004 
-0A10    8E DA                     MOV         DS,DX 
-0A12    C5 9C 46 02               LDS         BX,dword ptr 0x246[SI] 
-0A16    8B 87 2A 1F               MOV         AX,word ptr 0x1f2a[BX] 
-0A1A    8E DA                     MOV         DS,DX 
-0A1C    89 84 4E 02               MOV         word ptr 0x24e[SI],AX 
-0A20    C7 84 50 02 00 00         MOV         word ptr 0x250[SI],0x0000 
-0A26    C7 84 56 02 00 00         MOV         word ptr 0x256[SI],0x0000 
-0A2C    C7 84 DE 02 00 00         MOV         word ptr 0x2de[SI],0x0000 
-0A32    C7 84 58 02 01 00         MOV         word ptr 0x258[SI],0x0001 
-0A38    8B 84 58 02               MOV         AX,word ptr 0x258[SI] 
-0A3C    89 84 52 02               MOV         word ptr 0x252[SI],AX 
-0A40    C7 84 54 02 01 00         MOV         word ptr 0x254[SI],0x0001 
-0A46    C5 9B 00 00               LDS         BX,dword ptr VideoDriver far * far Platform::video[BP+DI] 
-0A4A    8B 47 08                  MOV         AX,word ptr 0x8[BX] 
-0A4D    8B 57 0A                  MOV         DX,word ptr 0xa[BX] 
-0A50    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0A53    89 84 42 02               MOV         word ptr 0x242[SI],AX 
-0A57    89 94 44 02               MOV         word ptr 0x244[SI],DX 
-0A5B    B8 00 00                  MOV         AX,Page_DATA2 
-0A5E    50                        PUSH        AX 
-0A5F    B8 58 00                  MOV         AX,offset L$205 
-0A62    50                        PUSH        AX 
-0A63    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0A68    83 C4 04                  ADD         SP,0x0004 
-0A6B    FF B3 0C 00               PUSH        word ptr LinearAllocator far MemoryManager::pageAllocator+0xc[BP+DI] 
-0A6F    FF B3 1A 00               PUSH        word ptr LinearAllocator far MemoryManager::pageAllocator+0x1a[BP+DI] 
-0A73    FF B3 18 00               PUSH        word ptr LinearAllocator far MemoryManager::pageAllocator+0x18[BP+DI] 
-0A77    FF B3 12 00               PUSH        word ptr LinearAllocator far MemoryManager::pageAllocator+0x12[BP+DI] 
-0A7B    FF B3 10 00               PUSH        word ptr LinearAllocator far MemoryManager::pageAllocator+0x10[BP+DI] 
-0A7F    B8 00 00                  MOV         AX,Page_DATA2 
-0A82    50                        PUSH        AX 
-0A83    B8 83 00                  MOV         AX,offset L$206 
-0A86    50                        PUSH        AX 
-0A87    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0A8C    83 C4 0E                  ADD         SP,0x000e 
-0A8F    36 A1 04 00               MOV         AX,word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x4 
-0A93    8B 93 06 00               MOV         DX,word ptr LinearAllocator far MemoryManager::pageAllocator+0x6[BP+DI] 
-0A97    36 A3 08 00               MOV         word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x8,AX 
-0A9B    89 93 0A 00               MOV         word ptr LinearAllocator far MemoryManager::pageAllocator+0xa[BP+DI],DX 
-0A9F    31 C0                     XOR         AX,AX 
-0AA1    36 A3 0C 00               MOV         word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0xc,AX 
-0AA5    36 A3 18 00               MOV         word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x18,AX 
-0AA9    36 A3 1A 00               MOV         word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x1a,AX 
-0AAD    36 A2 1C 00               MOV         byte ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x1c,AL 
-0AB1    B8 00 00                  MOV         AX,Page_DATA2 
-0AB4    50                        PUSH        AX 
-0AB5    B8 B0 00                  MOV         AX,offset L$207 
-0AB8    50                        PUSH        AX 
-0AB9    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0ABE    83 C4 04                  ADD         SP,0x0004 
-0AC1    B8 00 00                  MOV         AX,Page_DATA2 
-0AC4    50                        PUSH        AX 
-0AC5    B8 DA 00                  MOV         AX,offset L$208 
-0AC8    50                        PUSH        AX 
-0AC9    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0ACE    83 C4 04                  ADD         SP,0x0004 
-0AD1    B8 00 00                  MOV         AX,offset MemBlockAllocator far MemoryManager::pageBlockAllocator 
-0AD4    8C D2                     MOV         DX,SS 
-0AD6    9A 00 00 00 00            CALL        void far MemBlockAllocator::Reset() 
-0ADB    B8 00 00                  MOV         AX,Page_DATA2 
-0ADE    50                        PUSH        AX 
-0ADF    B8 06 01                  MOV         AX,offset L$209 
-0AE2    50                        PUSH        AX 
-0AE3    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0AE8    83 C4 04                  ADD         SP,0x0004 
-0AEB    B8 00 00                  MOV         AX,Page_DATA2 
-0AEE    50                        PUSH        AX 
-0AEF    B8 31 01                  MOV         AX,offset L$210 
-0AF2    50                        PUSH        AX 
-0AF3    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0AF8    83 C4 04                  ADD         SP,0x0004 
-0AFB    31 DB                     XOR         BX,BX 
-0AFD    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
-0B00    8C D2                     MOV         DX,SS 
-0B02    9A 00 00 00 00            CALL        SectionElement::Data far * far SectionElement::Construct( Allocator far &, SectionElement::Type ) 
-0B07    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0B0A    89 84 5A 02               MOV         word ptr 0x25a[SI],AX 
-0B0E    89 94 5C 02               MOV         word ptr 0x25c[SI],DX 
-0B12    52                        PUSH        DX 
-0B13    FF B4 5A 02               PUSH        word ptr 0x25a[SI] 
-0B17    B8 00 00                  MOV         AX,Page_DATA2 
-0B1A    50                        PUSH        AX 
-0B1B    B8 56 01                  MOV         AX,offset L$211 
-0B1E    50                        PUSH        AX 
-0B1F    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0B24    83 C4 08                  ADD         SP,0x0008 
-0B27    80 66 FB 00               AND         byte ptr -0x5[BP],0x00 
-0B2B    C6 46 F9 01               MOV         byte ptr -0x7[BP],0x01 
-0B2F    80 66 F8 00               AND         byte ptr -0x8[BP],0x00 
-0B33    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0B36    8A 84 43 02               MOV         AL,byte ptr 0x243[SI] 
-0B3A    88 46 FC                  MOV         byte ptr -0x4[BP],AL 
-0B3D    B8 00 00                  MOV         AX,Page_DATA2 
-0B40    50                        PUSH        AX 
-0B41    B8 82 01                  MOV         AX,offset L$212 
-0B44    50                        PUSH        AX 
-0B45    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0B4A    83 C4 04                  ADD         SP,0x0004 
-0B4D    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0B50    8B 84 5A 02               MOV         AX,word ptr 0x25a[SI] 
-0B54    8B 94 5C 02               MOV         DX,word ptr 0x25c[SI] 
-0B58    8C D1                     MOV         CX,SS 
-0B5A    8D 5E F8                  LEA         BX,-0x8[BP] 
-0B5D    9A 00 00 00 00            CALL        void far Node::SetStyle( ElementStyle const far & ) 
-0B62    B8 00 00                  MOV         AX,Page_DATA2 
-0B65    50                        PUSH        AX 
-0B66    B8 A6 01                  MOV         AX,offset L$213 
-0B69    50                        PUSH        AX 
-0B6A    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0B6F    83 C4 04                  ADD         SP,0x0004 
-0B72    B8 00 00                  MOV         AX,Page_DATA2 
-0B75    50                        PUSH        AX 
-0B76    B8 C9 01                  MOV         AX,offset L$214 
-0B79    50                        PUSH        AX 
-0B7A    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0B7F    83 C4 04                  ADD         SP,0x0004 
-0B82    89 F0                     MOV         AX,SI 
-0B84    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-0B87    9A 00 00 00 00            CALL        void far Layout::Reset() 
-0B8C    B8 00 00                  MOV         AX,Page_DATA2 
-0B8F    50                        PUSH        AX 
-0B90    B8 EC 01                  MOV         AX,offset L$215 
-0B93    50                        PUSH        AX 
-0B94    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0B99    83 C4 04                  ADD         SP,0x0004 
-0B9C    B8 00 00                  MOV         AX,Page_DATA2 
-0B9F    50                        PUSH        AX 
-0BA0    B8 0E 02                  MOV         AX,offset L$216 
-0BA3    50                        PUSH        AX 
-0BA4    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0BA9    83 C4 04                  ADD         SP,0x0004 
-0BAC    5F                        POP         DI 
-0BAD    89 EC                     MOV         SP,BP 
-0BAF    5D                        POP         BP 
-0BB0                          L$142:
-0BB0    5E                        POP         SI 
-0BB1    59                        POP         CX 
-0BB2    5B                        POP         BX 
-0BB3    CB                        RETF        
+09F6    89 C6                     MOV         SI,AX 
+09F8    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+09FB    8E DA                     MOV         DS,DX 
+09FD    C5 9C 46 02               LDS         BX,dword ptr 0x246[SI] 
+0A01    8B 87 2A 1F               MOV         AX,word ptr 0x1f2a[BX] 
+0A05    8E DA                     MOV         DS,DX 
+0A07    89 84 4E 02               MOV         word ptr 0x24e[SI],AX 
+0A0B    C7 84 50 02 00 00         MOV         word ptr 0x250[SI],0x0000 
+0A11    C7 84 56 02 00 00         MOV         word ptr 0x256[SI],0x0000 
+0A17    C7 84 DE 02 00 00         MOV         word ptr 0x2de[SI],0x0000 
+0A1D    C7 84 58 02 01 00         MOV         word ptr 0x258[SI],0x0001 
+0A23    8B 84 58 02               MOV         AX,word ptr 0x258[SI] 
+0A27    89 84 52 02               MOV         word ptr 0x252[SI],AX 
+0A2B    C7 84 54 02 01 00         MOV         word ptr 0x254[SI],0x0001 
+0A31    36 C5 1E 00 00            LDS         BX,dword ptr SS:VideoDriver far * far Platform::video 
+0A36    8B 47 08                  MOV         AX,word ptr 0x8[BX] 
+0A39    8B 57 0A                  MOV         DX,word ptr 0xa[BX] 
+0A3C    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0A3F    89 84 42 02               MOV         word ptr 0x242[SI],AX 
+0A43    89 94 44 02               MOV         word ptr 0x244[SI],DX 
+0A47    36 8B 16 04 00            MOV         DX,word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x4 
+0A4C    36 A1 06 00               MOV         AX,word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x6 
+0A50    36 89 16 08 00            MOV         word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x8,DX 
+0A55    36 A3 0A 00               MOV         word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0xa,AX 
+0A59    31 C0                     XOR         AX,AX 
+0A5B    36 A3 0C 00               MOV         word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0xc,AX 
+0A5F    36 A3 18 00               MOV         word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x18,AX 
+0A63    36 A3 1A 00               MOV         word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x1a,AX 
+0A67    36 A2 1C 00               MOV         byte ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x1c,AL 
+0A6B    B8 00 00                  MOV         AX,offset MemBlockAllocator far MemoryManager::pageBlockAllocator 
+0A6E    8C D2                     MOV         DX,SS 
+0A70    9A 00 00 00 00            CALL        void far MemBlockAllocator::Reset() 
+0A75    31 DB                     XOR         BX,BX 
+0A77    B8 00 00                  MOV         AX,offset LinearAllocator far MemoryManager::pageAllocator 
+0A7A    8C D2                     MOV         DX,SS 
+0A7C    9A 00 00 00 00            CALL        SectionElement::Data far * far SectionElement::Construct( Allocator far &, SectionElement::Type ) 
+0A81    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0A84    89 84 5A 02               MOV         word ptr 0x25a[SI],AX 
+0A88    89 94 5C 02               MOV         word ptr 0x25c[SI],DX 
+0A8C    80 66 FB 00               AND         byte ptr -0x5[BP],0x00 
+0A90    C6 46 F9 01               MOV         byte ptr -0x7[BP],0x01 
+0A94    80 66 F8 00               AND         byte ptr -0x8[BP],0x00 
+0A98    8A 84 43 02               MOV         AL,byte ptr 0x243[SI] 
+0A9C    88 46 FC                  MOV         byte ptr -0x4[BP],AL 
+0A9F    8B 84 5A 02               MOV         AX,word ptr 0x25a[SI] 
+0AA3    8B 94 5C 02               MOV         DX,word ptr 0x25c[SI] 
+0AA7    8C D1                     MOV         CX,SS 
+0AA9    8D 5E F8                  LEA         BX,-0x8[BP] 
+0AAC    9A 00 00 00 00            CALL        void far Node::SetStyle( ElementStyle const far & ) 
+0AB1    89 F0                     MOV         AX,SI 
+0AB3    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+0AB6    9A 00 00 00 00            CALL        void far Layout::Reset() 
+0ABB    89 EC                     MOV         SP,BP 
+0ABD    5D                        POP         BP 
+0ABE                          L$142:
+0ABE    5E                        POP         SI 
+0ABF    59                        POP         CX 
+0AC0    5B                        POP         BX 
+0AC1    CB                        RETF        
 
-Routine Size: 455 bytes,    Routine Base: Page_TEXT + 09ED
+Routine Size: 213 bytes,    Routine Base: Page_TEXT + 09ED
 
-0BB4                          void far Page::SetTitle( char const far * ):
-0BB4    56                        PUSH        SI 
-0BB5    89 C6                     MOV         SI,AX 
-0BB7    8E DA                     MOV         DS,DX 
-0BB9    8B 84 46 02               MOV         AX,word ptr 0x246[SI] 
-0BBD    8B 94 48 02               MOV         DX,word ptr 0x248[SI] 
-0BC1    05 22 1D                  ADD         AX,0x1d22 
-0BC4    9A 00 00 00 00            CALL        void far AppInterface::SetTitle( char const far * ) 
-0BC9    5E                        POP         SI 
-0BCA    CB                        RETF        
+0AC2                          void far Page::SetTitle( char const far * ):
+0AC2    56                        PUSH        SI 
+0AC3    89 C6                     MOV         SI,AX 
+0AC5    8E DA                     MOV         DS,DX 
+0AC7    8B 84 46 02               MOV         AX,word ptr 0x246[SI] 
+0ACB    8B 94 48 02               MOV         DX,word ptr 0x248[SI] 
+0ACF    05 22 1D                  ADD         AX,0x1d22 
+0AD2    9A 00 00 00 00            CALL        void far AppInterface::SetTitle( char const far * ) 
+0AD7    5E                        POP         SI 
+0AD8    CB                        RETF        
 
-Routine Size: 23 bytes,    Routine Base: Page_TEXT + 0BB4
+Routine Size: 23 bytes,    Routine Base: Page_TEXT + 0AC2
 
-0BCB                          void far Page::DebugDumpNodeGraph():
-0BCB    53                        PUSH        BX 
-0BCC    51                        PUSH        CX 
-0BCD    56                        PUSH        SI 
-0BCE    57                        PUSH        DI 
-0BCF    55                        PUSH        BP 
-0BD0    89 E5                     MOV         BP,SP 
-0BD2    83 EC 2A                  SUB         SP,0x002a 
-0BD5    89 C6                     MOV         SI,AX 
-0BD7    89 D7                     MOV         DI,DX 
-0BD9    31 C0                     XOR         AX,AX 
-0BDB    50                        PUSH        AX 
-0BDC    8E DA                     MOV         DS,DX 
-0BDE    8B 9C 5A 02               MOV         BX,word ptr 0x25a[SI] 
-0BE2    8B 8C 5C 02               MOV         CX,word ptr 0x25c[SI] 
-0BE6    89 F0                     MOV         AX,SI 
-0BE8    0E                        PUSH        CS 
-0BE9    E8 00 00                  CALL        void far Page::DebugDumpNodeGraph( Node far *, int ) 
-0BEC    B9 2A 00                  MOV         CX,0x002a 
-0BEF    31 DB                     XOR         BX,BX 
-0BF1    8C D2                     MOV         DX,SS 
-0BF3    8D 46 D6                  LEA         AX,-0x2a[BP] 
-0BF6    9A 00 00 00 00            CALL        memset_ 
-0BFB    31 DB                     XOR         BX,BX 
-0BFD    8E DF                     MOV         DS,DI 
-0BFF    8B 94 5A 02               MOV         DX,word ptr 0x25a[SI] 
-0C03    8B 84 5C 02               MOV         AX,word ptr 0x25c[SI] 
-0C07    89 D6                     MOV         SI,DX 
-0C09    89 C2                     MOV         DX,AX 
-0C0B    EB 1D                     JMP         L$144 
-0C0D                          L$143:
-0C0D    8E DA                     MOV         DS,DX 
-0C0F    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
-0C12    24 7F                     AND         AL,0x7f 
-0C14    34 C0                     XOR         AL,0xc0 
-0C16    04 40                     ADD         AL,0x40 
-0C18    98                        CBW         
-0C19    89 C7                     MOV         DI,AX 
-0C1B    D1 E7                     SHL         DI,0x01 
-0C1D    FF 43 D6                  INC         word ptr -0x2a[BP+DI] 
-0C20    43                        INC         BX 
-0C21    89 F0                     MOV         AX,SI 
-0C23    9A 00 00 00 00            CALL        Node far * far Node::GetNextInTree() 
-0C28    89 C6                     MOV         SI,AX 
-0C2A                          L$144:
-0C2A    85 D2                     TEST        DX,DX 
-0C2C    75 DF                     JNE         L$143 
-0C2E    85 F6                     TEST        SI,SI 
-0C30    75 DB                     JNE         L$143 
-0C32    31 D2                     XOR         DX,DX 
-0C34                          L$145:
-0C34    89 D6                     MOV         SI,DX 
-0C36    D1 E6                     SHL         SI,0x01 
-0C38    FF 72 D6                  PUSH        word ptr -0x2a[BP+SI] 
-0C3B    89 D6                     MOV         SI,DX 
-0C3D    D1 E6                     SHL         SI,0x01 
-0C3F    D1 E6                     SHL         SI,0x01 
-0C41    36 FF B4 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[SI] 
-0C46    36 FF B4 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][SI] 
-0C4B    B8 00 00                  MOV         AX,Page_DATA2 
-0C4E    50                        PUSH        AX 
-0C4F    B8 2D 02                  MOV         AX,offset L$217 
-0C52    50                        PUSH        AX 
-0C53    9A 00 00 00 00            CALL        printf_ 
-0C58    83 C4 0A                  ADD         SP,0x000a 
-0C5B    42                        INC         DX 
-0C5C    83 FA 15                  CMP         DX,0x0015 
-0C5F    7C D3                     JL          L$145 
-0C61    53                        PUSH        BX 
-0C62    B8 00 00                  MOV         AX,Page_DATA2 
-0C65    50                        PUSH        AX 
-0C66    B8 36 02                  MOV         AX,offset L$218 
-0C69    50                        PUSH        AX 
-0C6A    9A 00 00 00 00            CALL        printf_ 
-0C6F    83 C4 06                  ADD         SP,0x0006 
-0C72    89 EC                     MOV         SP,BP 
-0C74    5D                        POP         BP 
-0C75    5F                        POP         DI 
-0C76    E9 37 FF                  JMP         L$142 
+0AD9                          void far Page::DebugDumpNodeGraph():
+0AD9    53                        PUSH        BX 
+0ADA    51                        PUSH        CX 
+0ADB    56                        PUSH        SI 
+0ADC    57                        PUSH        DI 
+0ADD    55                        PUSH        BP 
+0ADE    89 E5                     MOV         BP,SP 
+0AE0    83 EC 2A                  SUB         SP,0x002a 
+0AE3    89 C6                     MOV         SI,AX 
+0AE5    89 D7                     MOV         DI,DX 
+0AE7    31 C0                     XOR         AX,AX 
+0AE9    50                        PUSH        AX 
+0AEA    8E DA                     MOV         DS,DX 
+0AEC    8B 9C 5A 02               MOV         BX,word ptr 0x25a[SI] 
+0AF0    8B 8C 5C 02               MOV         CX,word ptr 0x25c[SI] 
+0AF4    89 F0                     MOV         AX,SI 
+0AF6    0E                        PUSH        CS 
+0AF7    E8 00 00                  CALL        void far Page::DebugDumpNodeGraph( Node far *, int ) 
+0AFA    B9 2A 00                  MOV         CX,0x002a 
+0AFD    31 DB                     XOR         BX,BX 
+0AFF    8C D2                     MOV         DX,SS 
+0B01    8D 46 D6                  LEA         AX,-0x2a[BP] 
+0B04    9A 00 00 00 00            CALL        memset_ 
+0B09    31 DB                     XOR         BX,BX 
+0B0B    8E DF                     MOV         DS,DI 
+0B0D    8B 94 5A 02               MOV         DX,word ptr 0x25a[SI] 
+0B11    8B 84 5C 02               MOV         AX,word ptr 0x25c[SI] 
+0B15    89 D6                     MOV         SI,DX 
+0B17    89 C2                     MOV         DX,AX 
+0B19    EB 1D                     JMP         L$144 
+0B1B                          L$143:
+0B1B    8E DA                     MOV         DS,DX 
+0B1D    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
+0B20    24 7F                     AND         AL,0x7f 
+0B22    34 C0                     XOR         AL,0xc0 
+0B24    04 40                     ADD         AL,0x40 
+0B26    98                        CBW         
+0B27    89 C7                     MOV         DI,AX 
+0B29    D1 E7                     SHL         DI,0x01 
+0B2B    FF 43 D6                  INC         word ptr -0x2a[BP+DI] 
+0B2E    43                        INC         BX 
+0B2F    89 F0                     MOV         AX,SI 
+0B31    9A 00 00 00 00            CALL        Node far * far Node::GetNextInTree() 
+0B36    89 C6                     MOV         SI,AX 
+0B38                          L$144:
+0B38    85 D2                     TEST        DX,DX 
+0B3A    75 DF                     JNE         L$143 
+0B3C    85 F6                     TEST        SI,SI 
+0B3E    75 DB                     JNE         L$143 
+0B40    31 D2                     XOR         DX,DX 
+0B42                          L$145:
+0B42    89 D6                     MOV         SI,DX 
+0B44    D1 E6                     SHL         SI,0x01 
+0B46    FF 72 D6                  PUSH        word ptr -0x2a[BP+SI] 
+0B49    89 D6                     MOV         SI,DX 
+0B4B    D1 E6                     SHL         SI,0x01 
+0B4D    D1 E6                     SHL         SI,0x01 
+0B4F    36 FF B4 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[SI] 
+0B54    36 FF B4 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][SI] 
+0B59    B8 00 00                  MOV         AX,Page_DATA2 
+0B5C    50                        PUSH        AX 
+0B5D    B8 2D 02                  MOV         AX,offset L$204 
+0B60    50                        PUSH        AX 
+0B61    9A 00 00 00 00            CALL        printf_ 
+0B66    83 C4 0A                  ADD         SP,0x000a 
+0B69    42                        INC         DX 
+0B6A    83 FA 15                  CMP         DX,0x0015 
+0B6D    7C D3                     JL          L$145 
+0B6F    53                        PUSH        BX 
+0B70    B8 00 00                  MOV         AX,Page_DATA2 
+0B73    50                        PUSH        AX 
+0B74    B8 36 02                  MOV         AX,offset L$205 
+0B77    50                        PUSH        AX 
+0B78    9A 00 00 00 00            CALL        printf_ 
+0B7D    83 C4 06                  ADD         SP,0x0006 
+0B80    89 EC                     MOV         SP,BP 
+0B82    5D                        POP         BP 
+0B83    5F                        POP         DI 
+0B84    E9 37 FF                  JMP         L$142 
 
-Routine Size: 174 bytes,    Routine Base: Page_TEXT + 0BCB
+Routine Size: 174 bytes,    Routine Base: Page_TEXT + 0AD9
 
-0C79                          void far Page::DebugDumpNodeGraph( Node far *, int ):
-0C79    56                        PUSH        SI 
-0C7A    57                        PUSH        DI 
-0C7B    55                        PUSH        BP 
-0C7C    89 E5                     MOV         BP,SP 
-0C7E    50                        PUSH        AX 
-0C7F    50                        PUSH        AX 
-0C80    50                        PUSH        AX 
-0C81    52                        PUSH        DX 
-0C82    89 DE                     MOV         SI,BX 
-0C84    89 4E FC                  MOV         word ptr -0x4[BP],CX 
-0C87    31 DB                     XOR         BX,BX 
-0C89    EB 11                     JMP         L$147 
-0C8B                          L$146:
-0C8B    B8 00 00                  MOV         AX,Page_DATA2 
-0C8E    50                        PUSH        AX 
-0C8F    B8 72 02                  MOV         AX,offset L$226 
-0C92    50                        PUSH        AX 
-0C93    9A 00 00 00 00            CALL        printf_ 
-0C98    83 C4 04                  ADD         SP,0x0004 
-0C9B    43                        INC         BX 
-0C9C                          L$147:
-0C9C    3B 5E 0A                  CMP         BX,word ptr 0xa[BP] 
-0C9F    7C EA                     JL          L$146 
-0CA1    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
-0CA4    8A 54 02                  MOV         DL,byte ptr 0x2[SI] 
-0CA7    80 E2 7F                  AND         DL,0x7f 
-0CAA    80 F2 C0                  XOR         DL,0xc0 
-0CAD    80 C2 40                  ADD         DL,0x40 
-0CB0    80 FA 05                  CMP         DL,0x05 
-0CB3    72 5F                     JB          L$151 
-0CB5    76 60                     JBE         L$152 
-0CB7    80 FA 11                  CMP         DL,0x11 
-0CBA    74 5E                     JE          L$153 
-0CBC    80 FA 0A                  CMP         DL,0x0a 
-0CBF    74 5C                     JE          L$154 
-0CC1    80 FA 06                  CMP         DL,0x06 
-0CC4    74 5A                     JE          L$155 
-0CC6    E9 1E 03                  JMP         L$177 
-0CC9                          L$148:
-0CC9    8D 5C 11                  LEA         BX,0x11[SI] 
-0CCC    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
-0CCF    30 E4                     XOR         AH,AH 
-0CD1    8B 17                     MOV         DX,word ptr [BX] 
-0CD3    85 D2                     TEST        DX,DX 
-0CD5    75 04                     JNE         L$149 
-0CD7    85 C0                     TEST        AX,AX 
-0CD9    74 48                     JE          L$156 
-0CDB                          L$149:
-0CDB    FF 74 09                  PUSH        word ptr 0x9[SI] 
-0CDE    FF 74 07                  PUSH        word ptr 0x7[SI] 
-0CE1    FF 74 05                  PUSH        word ptr 0x5[SI] 
-0CE4    FF 74 03                  PUSH        word ptr 0x3[SI] 
-0CE7    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
-0CEA    24 7F                     AND         AL,0x7f 
-0CEC    34 C0                     XOR         AL,0xc0 
-0CEE    04 40                     ADD         AL,0x40 
-0CF0    98                        CBW         
-0CF1    89 C3                     MOV         BX,AX 
-0CF3    D1 E3                     SHL         BX,0x01 
-0CF5    D1 E3                     SHL         BX,0x01 
-0CF7    36 FF B7 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[BX] 
-0CFC    36 FF B7 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][BX] 
-0D01    B8 00 00                  MOV         AX,Page_DATA2 
-0D04    50                        PUSH        AX 
-0D05    B8 74 02                  MOV         AX,offset L$227 
-0D08                          L$150:
-0D08    50                        PUSH        AX 
-0D09    9A 00 00 00 00            CALL        printf_ 
-0D0E    83 C4 10                  ADD         SP,0x0010 
-0D11    E9 5E 00                  JMP         L$158 
-0D14                          L$151:
-0D14    E9 B9 02                  JMP         L$174 
-0D17                          L$152:
-0D17    E9 E7 01                  JMP         L$167 
-0D1A                          L$153:
-0D1A    E9 E2 00                  JMP         L$160 
-0D1D                          L$154:
-0D1D    E9 91 01                  JMP         L$163 
-0D20                          L$155:
-0D20    E9 08 01                  JMP         L$161 
-0D23                          L$156:
-0D23    8D 44 14                  LEA         AX,0x14[SI] 
-0D26    BA D0 00                  MOV         DX,0x00d0 
-0D29    52                        PUSH        DX 
-0D2A    BB 88 02                  MOV         BX,offset L$228 
-0D2D    B9 00 00                  MOV         CX,Page_DATA2 
-0D30    8C DA                     MOV         DX,DS 
-0D32    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
-0D37    52                        PUSH        DX 
-0D38    50                        PUSH        AX 
-0D39    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
-0D3C    FF 74 09                  PUSH        word ptr 0x9[SI] 
-0D3F    FF 74 07                  PUSH        word ptr 0x7[SI] 
-0D42    FF 74 05                  PUSH        word ptr 0x5[SI] 
-0D45    FF 74 03                  PUSH        word ptr 0x3[SI] 
-0D48    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
-0D4B    24 7F                     AND         AL,0x7f 
-0D4D    34 C0                     XOR         AL,0xc0 
-0D4F    04 40                     ADD         AL,0x40 
-0D51    98                        CBW         
-0D52    89 C3                     MOV         BX,AX 
-0D54    D1 E3                     SHL         BX,0x01 
-0D56    D1 E3                     SHL         BX,0x01 
-0D58    36 FF B7 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[BX] 
-0D5D    36 FF B7 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][BX] 
-0D62    B8 00 00                  MOV         AX,Page_DATA2 
-0D65    50                        PUSH        AX 
-0D66    B8 9B 02                  MOV         AX,offset L$229 
-0D69                          L$157:
-0D69    50                        PUSH        AX 
-0D6A    9A 00 00 00 00            CALL        printf_ 
-0D6F    83 C4 14                  ADD         SP,0x0014 
-0D72                          L$158:
-0D72    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
-0D75    8D 5C 11                  LEA         BX,0x11[SI] 
-0D78    E9 B7 02                  JMP         L$179 
-0D7B                          L$159:
-0D7B    8D 5C 0B                  LEA         BX,0xb[SI] 
-0D7E    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
-0D81    30 E4                     XOR         AH,AH 
-0D83    8B 17                     MOV         DX,word ptr [BX] 
-0D85    05 14 00                  ADD         AX,0x0014 
-0D88    BB D8 00                  MOV         BX,0x00d8 
-0D8B    53                        PUSH        BX 
-0D8C    BB B2 02                  MOV         BX,offset L$230 
-0D8F    B9 00 00                  MOV         CX,Page_DATA2 
-0D92    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
-0D97    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
-0D9A    8B 4C 14                  MOV         CX,word ptr 0x14[SI] 
-0D9D    01 C1                     ADD         CX,AX 
-0D9F    8E DA                     MOV         DS,DX 
-0DA1    8E 46 FC                  MOV         ES,word ptr -0x4[BP] 
-0DA4    26 8B 5C 16               MOV         BX,word ptr ES:0x16[SI] 
-0DA8    01 CB                     ADD         BX,CX 
-0DAA    8A 07                     MOV         AL,byte ptr [BX] 
-0DAC    88 46 FE                  MOV         byte ptr -0x2[BP],AL 
-0DAF    C6 07 00                  MOV         byte ptr [BX],0x00 
-0DB2    52                        PUSH        DX 
-0DB3    51                        PUSH        CX 
-0DB4    06                        PUSH        ES 
-0DB5    1F                        POP         DS 
-0DB6    FF 74 09                  PUSH        word ptr 0x9[SI] 
-0DB9    FF 74 07                  PUSH        word ptr 0x7[SI] 
-0DBC    FF 74 05                  PUSH        word ptr 0x5[SI] 
-0DBF    FF 74 03                  PUSH        word ptr 0x3[SI] 
-0DC2    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
-0DC5    24 7F                     AND         AL,0x7f 
-0DC7    34 C0                     XOR         AL,0xc0 
-0DC9    04 40                     ADD         AL,0x40 
-0DCB    98                        CBW         
-0DCC    89 C3                     MOV         BX,AX 
-0DCE    D1 E3                     SHL         BX,0x01 
-0DD0    D1 E3                     SHL         BX,0x01 
-0DD2    36 FF B7 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[BX] 
-0DD7    36 FF B7 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][BX] 
-0DDC    B8 00 00                  MOV         AX,Page_DATA2 
-0DDF    50                        PUSH        AX 
-0DE0    B8 C5 02                  MOV         AX,offset L$231 
-0DE3    50                        PUSH        AX 
-0DE4    9A 00 00 00 00            CALL        printf_ 
-0DE9    83 C4 14                  ADD         SP,0x0014 
-0DEC    8E DA                     MOV         DS,DX 
-0DEE    8E 46 FC                  MOV         ES,word ptr -0x4[BP] 
-0DF1    26 8B 5C 16               MOV         BX,word ptr ES:0x16[SI] 
-0DF5    01 CB                     ADD         BX,CX 
-0DF7    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
-0DFA    88 07                     MOV         byte ptr [BX],AL 
-0DFC    E9 73 FF                  JMP         L$158 
-0DFF                          L$160:
-0DFF    FF 74 16                  PUSH        word ptr 0x16[SI] 
-0E02    FF 74 14                  PUSH        word ptr 0x14[SI] 
-0E05    88 D0                     MOV         AL,DL 
-0E07    98                        CBW         
-0E08    89 C3                     MOV         BX,AX 
-0E0A    D1 E3                     SHL         BX,0x01 
-0E0C    D1 E3                     SHL         BX,0x01 
-0E0E    36 FF B7 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[BX] 
-0E13    36 FF B7 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][BX] 
-0E18    B8 00 00                  MOV         AX,Page_DATA2 
-0E1B    50                        PUSH        AX 
-0E1C    B8 DC 02                  MOV         AX,offset L$232 
-0E1F    50                        PUSH        AX 
-0E20    9A 00 00 00 00            CALL        printf_ 
-0E25    83 C4 0C                  ADD         SP,0x000c 
-0E28    E9 47 FF                  JMP         L$158 
-0E2B                          L$161:
-0E2B    8D 44 14                  LEA         AX,0x14[SI] 
-0E2E    BA 0E 00                  MOV         DX,0x000e 
-0E31    52                        PUSH        DX 
-0E32    BB FE 02                  MOV         BX,offset L$234 
-0E35    B9 00 00                  MOV         CX,Page_DATA2 
-0E38    8C DA                     MOV         DX,DS 
-0E3A    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
-0E3F    52                        PUSH        DX 
-0E40    50                        PUSH        AX 
-0E41    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
-0E44    FF 74 09                  PUSH        word ptr 0x9[SI] 
-0E47    FF 74 07                  PUSH        word ptr 0x7[SI] 
-0E4A    FF 74 05                  PUSH        word ptr 0x5[SI] 
-0E4D    FF 74 03                  PUSH        word ptr 0x3[SI] 
-0E50    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
-0E53    24 7F                     AND         AL,0x7f 
-0E55    34 C0                     XOR         AL,0xc0 
-0E57    04 40                     ADD         AL,0x40 
-0E59    98                        CBW         
-0E5A    89 C3                     MOV         BX,AX 
-0E5C    D1 E3                     SHL         BX,0x01 
-0E5E    D1 E3                     SHL         BX,0x01 
-0E60    36 FF B7 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[BX] 
-0E65    36 FF B7 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][BX] 
-0E6A    B8 00 00                  MOV         AX,Page_DATA2 
-0E6D    50                        PUSH        AX 
-0E6E    B8 E7 02                  MOV         AX,offset L$233 
-0E71    E9 F5 FE                  JMP         L$157 
-0E74                          L$162:
-0E74    8A 44 14                  MOV         AL,byte ptr 0x14[SI] 
-0E77    98                        CBW         
-0E78    89 C3                     MOV         BX,AX 
-0E7A    D1 E3                     SHL         BX,0x01 
-0E7C    D1 E3                     SHL         BX,0x01 
-0E7E    36 FF B7 02 00            PUSH        word ptr SS:char const far * far Page::void far DebugDumpNodeGraph( Node far *, int )::.0::sectionTypeNames[]+0x2[BX] 
-0E83    36 FF B7 00 00            PUSH        word ptr SS:char const far * far Page::void far DebugDumpNodeGraph( Node far *, int )::.0::sectionTypeNames[][BX] 
-0E88    FF 74 09                  PUSH        word ptr 0x9[SI] 
-0E8B    FF 74 07                  PUSH        word ptr 0x7[SI] 
-0E8E    FF 74 05                  PUSH        word ptr 0x5[SI] 
-0E91    FF 74 03                  PUSH        word ptr 0x3[SI] 
-0E94    88 D0                     MOV         AL,DL 
-0E96    98                        CBW         
-0E97    89 C3                     MOV         BX,AX 
-0E99    D1 E3                     SHL         BX,0x01 
-0E9B    D1 E3                     SHL         BX,0x01 
-0E9D    36 FF B7 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[BX] 
-0EA2    36 FF B7 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][BX] 
-0EA7    B8 00 00                  MOV         AX,Page_DATA2 
-0EAA    50                        PUSH        AX 
-0EAB    B8 19 03                  MOV         AX,offset L$235 
-0EAE    E9 B8 FE                  JMP         L$157 
-0EB1                          L$163:
-0EB1    8B 54 14                  MOV         DX,word ptr 0x14[SI] 
-0EB4    8B 44 16                  MOV         AX,word ptr 0x16[SI] 
-0EB7    85 C0                     TEST        AX,AX 
-0EB9    75 04                     JNE         L$164 
-0EBB    85 D2                     TEST        DX,DX 
-0EBD    74 07                     JE          L$165 
-0EBF                          L$164:
-0EBF    89 D0                     MOV         AX,DX 
-0EC1    8B 54 16                  MOV         DX,word ptr 0x16[SI] 
-0EC4    EB 06                     JMP         L$166 
-0EC6                          L$165:
-0EC6    B8 30 03                  MOV         AX,offset L$236 
-0EC9    BA 00 00                  MOV         DX,Page_DATA2 
-0ECC                          L$166:
-0ECC    52                        PUSH        DX 
-0ECD    50                        PUSH        AX 
-0ECE    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
-0ED1    FF 74 09                  PUSH        word ptr 0x9[SI] 
-0ED4    FF 74 07                  PUSH        word ptr 0x7[SI] 
-0ED7    FF 74 05                  PUSH        word ptr 0x5[SI] 
-0EDA    FF 74 03                  PUSH        word ptr 0x3[SI] 
-0EDD    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
-0EE0    24 7F                     AND         AL,0x7f 
-0EE2    34 C0                     XOR         AL,0xc0 
-0EE4    04 40                     ADD         AL,0x40 
-0EE6    98                        CBW         
-0EE7    89 C3                     MOV         BX,AX 
-0EE9    D1 E3                     SHL         BX,0x01 
-0EEB    D1 E3                     SHL         BX,0x01 
-0EED    36 FF B7 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[BX] 
-0EF2    36 FF B7 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][BX] 
-0EF7    B8 00 00                  MOV         AX,Page_DATA2 
-0EFA    50                        PUSH        AX 
-0EFB    B8 35 03                  MOV         AX,offset L$237 
-0EFE    E9 68 FE                  JMP         L$157 
-0F01                          L$167:
-0F01    89 F3                     MOV         BX,SI 
-0F03    8C D9                     MOV         CX,DS 
-0F05    FF 74 09                  PUSH        word ptr 0x9[SI] 
-0F08    FF 74 07                  PUSH        word ptr 0x7[SI] 
-0F0B    FF 74 05                  PUSH        word ptr 0x5[SI] 
-0F0E    FF 74 03                  PUSH        word ptr 0x3[SI] 
-0F11    88 D0                     MOV         AL,DL 
-0F13    98                        CBW         
-0F14    89 C7                     MOV         DI,AX 
-0F16    D1 E7                     SHL         DI,0x01 
-0F18    D1 E7                     SHL         DI,0x01 
-0F1A    36 FF B5 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[DI] 
-0F1F    36 FF B5 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][DI] 
-0F24    B8 00 00                  MOV         AX,Page_DATA2 
-0F27    50                        PUSH        AX 
-0F28    B8 54 03                  MOV         AX,offset L$238 
-0F2B    50                        PUSH        AX 
-0F2C    9A 00 00 00 00            CALL        printf_ 
-0F31    83 C4 10                  ADD         SP,0x0010 
-0F34    8E D9                     MOV         DS,CX 
-0F36    8A 44 15                  MOV         AL,byte ptr 0x15[SI] 
-0F39    D0 E8                     SHR         AL,0x01 
-0F3B    D0 E8                     SHR         AL,0x01 
-0F3D    24 01                     AND         AL,0x01 
-0F3F    75 14                     JNE         L$169 
-0F41    EB 1D                     JMP         L$170 
-0F43                          L$168:
-0F43    B8 00 00                  MOV         AX,Page_DATA2 
-0F46    50                        PUSH        AX 
-0F47    B8 68 03                  MOV         AX,offset L$239 
-0F4A    50                        PUSH        AX 
-0F4B    9A 00 00 00 00            CALL        printf_ 
-0F50    83 C4 04                  ADD         SP,0x0004 
-0F53    EB 0B                     JMP         L$170 
-0F55                          L$169:
-0F55    8A 44 19                  MOV         AL,byte ptr 0x19[SI] 
-0F58    34 80                     XOR         AL,0x80 
-0F5A    04 80                     ADD         AL,0x80 
-0F5C    3C 01                     CMP         AL,0x01 
-0F5E    74 E3                     JE          L$168 
-0F60                          L$170:
-0F60    8E D9                     MOV         DS,CX 
-0F62    80 7F 14 00               CMP         byte ptr 0x14[BX],0x00 
-0F66    74 55                     JE          L$173 
-0F68    8A 47 16                  MOV         AL,byte ptr 0x16[BX] 
-0F6B    34 80                     XOR         AL,0x80 
-0F6D    04 80                     ADD         AL,0x80 
-0F6F    A8 01                     TEST        AL,0x01 
-0F71    74 10                     JE          L$171 
-0F73    B8 00 00                  MOV         AX,Page_DATA2 
-0F76    50                        PUSH        AX 
-0F77    B8 76 03                  MOV         AX,offset L$240 
-0F7A    50                        PUSH        AX 
-0F7B    9A 00 00 00 00            CALL        printf_ 
-0F80    83 C4 04                  ADD         SP,0x0004 
-0F83                          L$171:
-0F83    8E D9                     MOV         DS,CX 
-0F85    8A 47 16                  MOV         AL,byte ptr 0x16[BX] 
-0F88    34 80                     XOR         AL,0x80 
-0F8A    04 80                     ADD         AL,0x80 
-0F8C    A8 02                     TEST        AL,0x02 
-0F8E    74 10                     JE          L$172 
-0F90    B8 00 00                  MOV         AX,Page_DATA2 
-0F93    50                        PUSH        AX 
-0F94    B8 7C 03                  MOV         AX,offset L$241 
-0F97    50                        PUSH        AX 
-0F98    9A 00 00 00 00            CALL        printf_ 
-0F9D    83 C4 04                  ADD         SP,0x0004 
-0FA0                          L$172:
-0FA0    8E D9                     MOV         DS,CX 
-0FA2    8A 47 16                  MOV         AL,byte ptr 0x16[BX] 
-0FA5    34 80                     XOR         AL,0x80 
-0FA7    04 80                     ADD         AL,0x80 
-0FA9    A8 04                     TEST        AL,0x04 
-0FAB    74 10                     JE          L$173 
-0FAD    B8 00 00                  MOV         AX,Page_DATA2 
-0FB0    50                        PUSH        AX 
-0FB1    B8 84 03                  MOV         AX,offset L$242 
-0FB4    50                        PUSH        AX 
-0FB5    9A 00 00 00 00            CALL        printf_ 
-0FBA    83 C4 04                  ADD         SP,0x0004 
-0FBD                          L$173:
-0FBD    B8 00 00                  MOV         AX,Page_DATA2 
-0FC0    50                        PUSH        AX 
-0FC1    B8 8F 03                  MOV         AX,offset L$243 
-0FC4    50                        PUSH        AX 
-0FC5    9A 00 00 00 00            CALL        printf_ 
-0FCA    83 C4 04                  ADD         SP,0x0004 
-0FCD    E9 A2 FD                  JMP         L$158 
-0FD0                          L$174:
-0FD0    80 FA 02                  CMP         DL,0x02 
-0FD3    75 03                     JNE         L$175 
-0FD5    E9 A3 FD                  JMP         L$159 
-0FD8                          L$175:
-0FD8    80 FA 01                  CMP         DL,0x01 
-0FDB    75 03                     JNE         L$176 
-0FDD    E9 E9 FC                  JMP         L$148 
-0FE0                          L$176:
-0FE0    84 D2                     TEST        DL,DL 
-0FE2    75 03                     JNE         L$177 
-0FE4    E9 8D FE                  JMP         L$162 
-0FE7                          L$177:
-0FE7    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
-0FEA    FF 74 09                  PUSH        word ptr 0x9[SI] 
-0FED    FF 74 07                  PUSH        word ptr 0x7[SI] 
-0FF0    FF 74 05                  PUSH        word ptr 0x5[SI] 
-0FF3    FF 74 03                  PUSH        word ptr 0x3[SI] 
-0FF6    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
-0FF9    24 7F                     AND         AL,0x7f 
-0FFB    34 C0                     XOR         AL,0xc0 
-0FFD    04 40                     ADD         AL,0x40 
-0FFF    98                        CBW         
-1000    89 C3                     MOV         BX,AX 
-1002    D1 E3                     SHL         BX,0x01 
-1004    D1 E3                     SHL         BX,0x01 
-1006    36 FF B7 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[BX] 
-100B    36 FF B7 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][BX] 
-1010    B8 00 00                  MOV         AX,Page_DATA2 
-1013    50                        PUSH        AX 
-1014    B8 91 03                  MOV         AX,offset L$244 
-1017    E9 EE FC                  JMP         L$150 
-101A                          L$178:
-101A    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
-101D    40                        INC         AX 
-101E    50                        PUSH        AX 
-101F    89 FB                     MOV         BX,DI 
-1021    89 F1                     MOV         CX,SI 
-1023    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-1026    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
-1029    0E                        PUSH        CS 
-102A    E8 00 00                  CALL        void far Page::DebugDumpNodeGraph( Node far *, int ) 
-102D    8E DE                     MOV         DS,SI 
-102F    8D 5D 0E                  LEA         BX,0xe[DI] 
-1032                          L$179:
-1032    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
-1035    30 E4                     XOR         AH,AH 
-1037    8B 37                     MOV         SI,word ptr [BX] 
-1039    89 C7                     MOV         DI,AX 
-103B    85 F6                     TEST        SI,SI 
-103D    75 DB                     JNE         L$178 
-103F    85 FF                     TEST        DI,DI 
-1041    75 D7                     JNE         L$178 
-1043    89 EC                     MOV         SP,BP 
-1045    5D                        POP         BP 
-1046    5F                        POP         DI 
-1047    5E                        POP         SI 
-1048    CA 02 00                  RETF        0x0002 
+0B87                          void far Page::DebugDumpNodeGraph( Node far *, int ):
+0B87    56                        PUSH        SI 
+0B88    57                        PUSH        DI 
+0B89    55                        PUSH        BP 
+0B8A    89 E5                     MOV         BP,SP 
+0B8C    50                        PUSH        AX 
+0B8D    50                        PUSH        AX 
+0B8E    50                        PUSH        AX 
+0B8F    52                        PUSH        DX 
+0B90    89 DE                     MOV         SI,BX 
+0B92    89 4E FC                  MOV         word ptr -0x4[BP],CX 
+0B95    31 DB                     XOR         BX,BX 
+0B97    EB 11                     JMP         L$147 
+0B99                          L$146:
+0B99    B8 00 00                  MOV         AX,Page_DATA2 
+0B9C    50                        PUSH        AX 
+0B9D    B8 72 02                  MOV         AX,offset L$213 
+0BA0    50                        PUSH        AX 
+0BA1    9A 00 00 00 00            CALL        printf_ 
+0BA6    83 C4 04                  ADD         SP,0x0004 
+0BA9    43                        INC         BX 
+0BAA                          L$147:
+0BAA    3B 5E 0A                  CMP         BX,word ptr 0xa[BP] 
+0BAD    7C EA                     JL          L$146 
+0BAF    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
+0BB2    8A 54 02                  MOV         DL,byte ptr 0x2[SI] 
+0BB5    80 E2 7F                  AND         DL,0x7f 
+0BB8    80 F2 C0                  XOR         DL,0xc0 
+0BBB    80 C2 40                  ADD         DL,0x40 
+0BBE    80 FA 05                  CMP         DL,0x05 
+0BC1    72 5F                     JB          L$151 
+0BC3    76 60                     JBE         L$152 
+0BC5    80 FA 11                  CMP         DL,0x11 
+0BC8    74 5E                     JE          L$153 
+0BCA    80 FA 0A                  CMP         DL,0x0a 
+0BCD    74 5C                     JE          L$154 
+0BCF    80 FA 06                  CMP         DL,0x06 
+0BD2    74 5A                     JE          L$155 
+0BD4    E9 1E 03                  JMP         L$177 
+0BD7                          L$148:
+0BD7    8D 5C 11                  LEA         BX,0x11[SI] 
+0BDA    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
+0BDD    30 E4                     XOR         AH,AH 
+0BDF    8B 17                     MOV         DX,word ptr [BX] 
+0BE1    85 D2                     TEST        DX,DX 
+0BE3    75 04                     JNE         L$149 
+0BE5    85 C0                     TEST        AX,AX 
+0BE7    74 48                     JE          L$156 
+0BE9                          L$149:
+0BE9    FF 74 09                  PUSH        word ptr 0x9[SI] 
+0BEC    FF 74 07                  PUSH        word ptr 0x7[SI] 
+0BEF    FF 74 05                  PUSH        word ptr 0x5[SI] 
+0BF2    FF 74 03                  PUSH        word ptr 0x3[SI] 
+0BF5    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
+0BF8    24 7F                     AND         AL,0x7f 
+0BFA    34 C0                     XOR         AL,0xc0 
+0BFC    04 40                     ADD         AL,0x40 
+0BFE    98                        CBW         
+0BFF    89 C3                     MOV         BX,AX 
+0C01    D1 E3                     SHL         BX,0x01 
+0C03    D1 E3                     SHL         BX,0x01 
+0C05    36 FF B7 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[BX] 
+0C0A    36 FF B7 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][BX] 
+0C0F    B8 00 00                  MOV         AX,Page_DATA2 
+0C12    50                        PUSH        AX 
+0C13    B8 74 02                  MOV         AX,offset L$214 
+0C16                          L$150:
+0C16    50                        PUSH        AX 
+0C17    9A 00 00 00 00            CALL        printf_ 
+0C1C    83 C4 10                  ADD         SP,0x0010 
+0C1F    E9 5E 00                  JMP         L$158 
+0C22                          L$151:
+0C22    E9 B9 02                  JMP         L$174 
+0C25                          L$152:
+0C25    E9 E7 01                  JMP         L$167 
+0C28                          L$153:
+0C28    E9 E2 00                  JMP         L$160 
+0C2B                          L$154:
+0C2B    E9 91 01                  JMP         L$163 
+0C2E                          L$155:
+0C2E    E9 08 01                  JMP         L$161 
+0C31                          L$156:
+0C31    8D 44 14                  LEA         AX,0x14[SI] 
+0C34    BA D0 00                  MOV         DX,0x00d0 
+0C37    52                        PUSH        DX 
+0C38    BB 88 02                  MOV         BX,offset L$215 
+0C3B    B9 00 00                  MOV         CX,Page_DATA2 
+0C3E    8C DA                     MOV         DX,DS 
+0C40    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
+0C45    52                        PUSH        DX 
+0C46    50                        PUSH        AX 
+0C47    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
+0C4A    FF 74 09                  PUSH        word ptr 0x9[SI] 
+0C4D    FF 74 07                  PUSH        word ptr 0x7[SI] 
+0C50    FF 74 05                  PUSH        word ptr 0x5[SI] 
+0C53    FF 74 03                  PUSH        word ptr 0x3[SI] 
+0C56    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
+0C59    24 7F                     AND         AL,0x7f 
+0C5B    34 C0                     XOR         AL,0xc0 
+0C5D    04 40                     ADD         AL,0x40 
+0C5F    98                        CBW         
+0C60    89 C3                     MOV         BX,AX 
+0C62    D1 E3                     SHL         BX,0x01 
+0C64    D1 E3                     SHL         BX,0x01 
+0C66    36 FF B7 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[BX] 
+0C6B    36 FF B7 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][BX] 
+0C70    B8 00 00                  MOV         AX,Page_DATA2 
+0C73    50                        PUSH        AX 
+0C74    B8 9B 02                  MOV         AX,offset L$216 
+0C77                          L$157:
+0C77    50                        PUSH        AX 
+0C78    9A 00 00 00 00            CALL        printf_ 
+0C7D    83 C4 14                  ADD         SP,0x0014 
+0C80                          L$158:
+0C80    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
+0C83    8D 5C 11                  LEA         BX,0x11[SI] 
+0C86    E9 B7 02                  JMP         L$179 
+0C89                          L$159:
+0C89    8D 5C 0B                  LEA         BX,0xb[SI] 
+0C8C    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
+0C8F    30 E4                     XOR         AH,AH 
+0C91    8B 17                     MOV         DX,word ptr [BX] 
+0C93    05 14 00                  ADD         AX,0x0014 
+0C96    BB D8 00                  MOV         BX,0x00d8 
+0C99    53                        PUSH        BX 
+0C9A    BB B2 02                  MOV         BX,offset L$217 
+0C9D    B9 00 00                  MOV         CX,Page_DATA2 
+0CA0    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
+0CA5    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
+0CA8    8B 4C 14                  MOV         CX,word ptr 0x14[SI] 
+0CAB    01 C1                     ADD         CX,AX 
+0CAD    8E DA                     MOV         DS,DX 
+0CAF    8E 46 FC                  MOV         ES,word ptr -0x4[BP] 
+0CB2    26 8B 5C 16               MOV         BX,word ptr ES:0x16[SI] 
+0CB6    01 CB                     ADD         BX,CX 
+0CB8    8A 07                     MOV         AL,byte ptr [BX] 
+0CBA    88 46 FE                  MOV         byte ptr -0x2[BP],AL 
+0CBD    C6 07 00                  MOV         byte ptr [BX],0x00 
+0CC0    52                        PUSH        DX 
+0CC1    51                        PUSH        CX 
+0CC2    06                        PUSH        ES 
+0CC3    1F                        POP         DS 
+0CC4    FF 74 09                  PUSH        word ptr 0x9[SI] 
+0CC7    FF 74 07                  PUSH        word ptr 0x7[SI] 
+0CCA    FF 74 05                  PUSH        word ptr 0x5[SI] 
+0CCD    FF 74 03                  PUSH        word ptr 0x3[SI] 
+0CD0    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
+0CD3    24 7F                     AND         AL,0x7f 
+0CD5    34 C0                     XOR         AL,0xc0 
+0CD7    04 40                     ADD         AL,0x40 
+0CD9    98                        CBW         
+0CDA    89 C3                     MOV         BX,AX 
+0CDC    D1 E3                     SHL         BX,0x01 
+0CDE    D1 E3                     SHL         BX,0x01 
+0CE0    36 FF B7 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[BX] 
+0CE5    36 FF B7 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][BX] 
+0CEA    B8 00 00                  MOV         AX,Page_DATA2 
+0CED    50                        PUSH        AX 
+0CEE    B8 C5 02                  MOV         AX,offset L$218 
+0CF1    50                        PUSH        AX 
+0CF2    9A 00 00 00 00            CALL        printf_ 
+0CF7    83 C4 14                  ADD         SP,0x0014 
+0CFA    8E DA                     MOV         DS,DX 
+0CFC    8E 46 FC                  MOV         ES,word ptr -0x4[BP] 
+0CFF    26 8B 5C 16               MOV         BX,word ptr ES:0x16[SI] 
+0D03    01 CB                     ADD         BX,CX 
+0D05    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
+0D08    88 07                     MOV         byte ptr [BX],AL 
+0D0A    E9 73 FF                  JMP         L$158 
+0D0D                          L$160:
+0D0D    FF 74 16                  PUSH        word ptr 0x16[SI] 
+0D10    FF 74 14                  PUSH        word ptr 0x14[SI] 
+0D13    88 D0                     MOV         AL,DL 
+0D15    98                        CBW         
+0D16    89 C3                     MOV         BX,AX 
+0D18    D1 E3                     SHL         BX,0x01 
+0D1A    D1 E3                     SHL         BX,0x01 
+0D1C    36 FF B7 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[BX] 
+0D21    36 FF B7 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][BX] 
+0D26    B8 00 00                  MOV         AX,Page_DATA2 
+0D29    50                        PUSH        AX 
+0D2A    B8 DC 02                  MOV         AX,offset L$219 
+0D2D    50                        PUSH        AX 
+0D2E    9A 00 00 00 00            CALL        printf_ 
+0D33    83 C4 0C                  ADD         SP,0x000c 
+0D36    E9 47 FF                  JMP         L$158 
+0D39                          L$161:
+0D39    8D 44 14                  LEA         AX,0x14[SI] 
+0D3C    BA 0E 00                  MOV         DX,0x000e 
+0D3F    52                        PUSH        DX 
+0D40    BB FE 02                  MOV         BX,offset L$221 
+0D43    B9 00 00                  MOV         CX,Page_DATA2 
+0D46    8C DA                     MOV         DX,DS 
+0D48    9A 00 00 00 00            CALL        void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned ) 
+0D4D    52                        PUSH        DX 
+0D4E    50                        PUSH        AX 
+0D4F    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
+0D52    FF 74 09                  PUSH        word ptr 0x9[SI] 
+0D55    FF 74 07                  PUSH        word ptr 0x7[SI] 
+0D58    FF 74 05                  PUSH        word ptr 0x5[SI] 
+0D5B    FF 74 03                  PUSH        word ptr 0x3[SI] 
+0D5E    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
+0D61    24 7F                     AND         AL,0x7f 
+0D63    34 C0                     XOR         AL,0xc0 
+0D65    04 40                     ADD         AL,0x40 
+0D67    98                        CBW         
+0D68    89 C3                     MOV         BX,AX 
+0D6A    D1 E3                     SHL         BX,0x01 
+0D6C    D1 E3                     SHL         BX,0x01 
+0D6E    36 FF B7 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[BX] 
+0D73    36 FF B7 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][BX] 
+0D78    B8 00 00                  MOV         AX,Page_DATA2 
+0D7B    50                        PUSH        AX 
+0D7C    B8 E7 02                  MOV         AX,offset L$220 
+0D7F    E9 F5 FE                  JMP         L$157 
+0D82                          L$162:
+0D82    8A 44 14                  MOV         AL,byte ptr 0x14[SI] 
+0D85    98                        CBW         
+0D86    89 C3                     MOV         BX,AX 
+0D88    D1 E3                     SHL         BX,0x01 
+0D8A    D1 E3                     SHL         BX,0x01 
+0D8C    36 FF B7 02 00            PUSH        word ptr SS:char const far * far Page::void far DebugDumpNodeGraph( Node far *, int )::.0::sectionTypeNames[]+0x2[BX] 
+0D91    36 FF B7 00 00            PUSH        word ptr SS:char const far * far Page::void far DebugDumpNodeGraph( Node far *, int )::.0::sectionTypeNames[][BX] 
+0D96    FF 74 09                  PUSH        word ptr 0x9[SI] 
+0D99    FF 74 07                  PUSH        word ptr 0x7[SI] 
+0D9C    FF 74 05                  PUSH        word ptr 0x5[SI] 
+0D9F    FF 74 03                  PUSH        word ptr 0x3[SI] 
+0DA2    88 D0                     MOV         AL,DL 
+0DA4    98                        CBW         
+0DA5    89 C3                     MOV         BX,AX 
+0DA7    D1 E3                     SHL         BX,0x01 
+0DA9    D1 E3                     SHL         BX,0x01 
+0DAB    36 FF B7 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[BX] 
+0DB0    36 FF B7 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][BX] 
+0DB5    B8 00 00                  MOV         AX,Page_DATA2 
+0DB8    50                        PUSH        AX 
+0DB9    B8 19 03                  MOV         AX,offset L$222 
+0DBC    E9 B8 FE                  JMP         L$157 
+0DBF                          L$163:
+0DBF    8B 54 14                  MOV         DX,word ptr 0x14[SI] 
+0DC2    8B 44 16                  MOV         AX,word ptr 0x16[SI] 
+0DC5    85 C0                     TEST        AX,AX 
+0DC7    75 04                     JNE         L$164 
+0DC9    85 D2                     TEST        DX,DX 
+0DCB    74 07                     JE          L$165 
+0DCD                          L$164:
+0DCD    89 D0                     MOV         AX,DX 
+0DCF    8B 54 16                  MOV         DX,word ptr 0x16[SI] 
+0DD2    EB 06                     JMP         L$166 
+0DD4                          L$165:
+0DD4    B8 30 03                  MOV         AX,offset L$223 
+0DD7    BA 00 00                  MOV         DX,Page_DATA2 
+0DDA                          L$166:
+0DDA    52                        PUSH        DX 
+0DDB    50                        PUSH        AX 
+0DDC    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
+0DDF    FF 74 09                  PUSH        word ptr 0x9[SI] 
+0DE2    FF 74 07                  PUSH        word ptr 0x7[SI] 
+0DE5    FF 74 05                  PUSH        word ptr 0x5[SI] 
+0DE8    FF 74 03                  PUSH        word ptr 0x3[SI] 
+0DEB    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
+0DEE    24 7F                     AND         AL,0x7f 
+0DF0    34 C0                     XOR         AL,0xc0 
+0DF2    04 40                     ADD         AL,0x40 
+0DF4    98                        CBW         
+0DF5    89 C3                     MOV         BX,AX 
+0DF7    D1 E3                     SHL         BX,0x01 
+0DF9    D1 E3                     SHL         BX,0x01 
+0DFB    36 FF B7 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[BX] 
+0E00    36 FF B7 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][BX] 
+0E05    B8 00 00                  MOV         AX,Page_DATA2 
+0E08    50                        PUSH        AX 
+0E09    B8 35 03                  MOV         AX,offset L$224 
+0E0C    E9 68 FE                  JMP         L$157 
+0E0F                          L$167:
+0E0F    89 F3                     MOV         BX,SI 
+0E11    8C D9                     MOV         CX,DS 
+0E13    FF 74 09                  PUSH        word ptr 0x9[SI] 
+0E16    FF 74 07                  PUSH        word ptr 0x7[SI] 
+0E19    FF 74 05                  PUSH        word ptr 0x5[SI] 
+0E1C    FF 74 03                  PUSH        word ptr 0x3[SI] 
+0E1F    88 D0                     MOV         AL,DL 
+0E21    98                        CBW         
+0E22    89 C7                     MOV         DI,AX 
+0E24    D1 E7                     SHL         DI,0x01 
+0E26    D1 E7                     SHL         DI,0x01 
+0E28    36 FF B5 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[DI] 
+0E2D    36 FF B5 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][DI] 
+0E32    B8 00 00                  MOV         AX,Page_DATA2 
+0E35    50                        PUSH        AX 
+0E36    B8 54 03                  MOV         AX,offset L$225 
+0E39    50                        PUSH        AX 
+0E3A    9A 00 00 00 00            CALL        printf_ 
+0E3F    83 C4 10                  ADD         SP,0x0010 
+0E42    8E D9                     MOV         DS,CX 
+0E44    8A 44 15                  MOV         AL,byte ptr 0x15[SI] 
+0E47    D0 E8                     SHR         AL,0x01 
+0E49    D0 E8                     SHR         AL,0x01 
+0E4B    24 01                     AND         AL,0x01 
+0E4D    75 14                     JNE         L$169 
+0E4F    EB 1D                     JMP         L$170 
+0E51                          L$168:
+0E51    B8 00 00                  MOV         AX,Page_DATA2 
+0E54    50                        PUSH        AX 
+0E55    B8 68 03                  MOV         AX,offset L$226 
+0E58    50                        PUSH        AX 
+0E59    9A 00 00 00 00            CALL        printf_ 
+0E5E    83 C4 04                  ADD         SP,0x0004 
+0E61    EB 0B                     JMP         L$170 
+0E63                          L$169:
+0E63    8A 44 19                  MOV         AL,byte ptr 0x19[SI] 
+0E66    34 80                     XOR         AL,0x80 
+0E68    04 80                     ADD         AL,0x80 
+0E6A    3C 01                     CMP         AL,0x01 
+0E6C    74 E3                     JE          L$168 
+0E6E                          L$170:
+0E6E    8E D9                     MOV         DS,CX 
+0E70    80 7F 14 00               CMP         byte ptr 0x14[BX],0x00 
+0E74    74 55                     JE          L$173 
+0E76    8A 47 16                  MOV         AL,byte ptr 0x16[BX] 
+0E79    34 80                     XOR         AL,0x80 
+0E7B    04 80                     ADD         AL,0x80 
+0E7D    A8 01                     TEST        AL,0x01 
+0E7F    74 10                     JE          L$171 
+0E81    B8 00 00                  MOV         AX,Page_DATA2 
+0E84    50                        PUSH        AX 
+0E85    B8 76 03                  MOV         AX,offset L$227 
+0E88    50                        PUSH        AX 
+0E89    9A 00 00 00 00            CALL        printf_ 
+0E8E    83 C4 04                  ADD         SP,0x0004 
+0E91                          L$171:
+0E91    8E D9                     MOV         DS,CX 
+0E93    8A 47 16                  MOV         AL,byte ptr 0x16[BX] 
+0E96    34 80                     XOR         AL,0x80 
+0E98    04 80                     ADD         AL,0x80 
+0E9A    A8 02                     TEST        AL,0x02 
+0E9C    74 10                     JE          L$172 
+0E9E    B8 00 00                  MOV         AX,Page_DATA2 
+0EA1    50                        PUSH        AX 
+0EA2    B8 7C 03                  MOV         AX,offset L$228 
+0EA5    50                        PUSH        AX 
+0EA6    9A 00 00 00 00            CALL        printf_ 
+0EAB    83 C4 04                  ADD         SP,0x0004 
+0EAE                          L$172:
+0EAE    8E D9                     MOV         DS,CX 
+0EB0    8A 47 16                  MOV         AL,byte ptr 0x16[BX] 
+0EB3    34 80                     XOR         AL,0x80 
+0EB5    04 80                     ADD         AL,0x80 
+0EB7    A8 04                     TEST        AL,0x04 
+0EB9    74 10                     JE          L$173 
+0EBB    B8 00 00                  MOV         AX,Page_DATA2 
+0EBE    50                        PUSH        AX 
+0EBF    B8 84 03                  MOV         AX,offset L$229 
+0EC2    50                        PUSH        AX 
+0EC3    9A 00 00 00 00            CALL        printf_ 
+0EC8    83 C4 04                  ADD         SP,0x0004 
+0ECB                          L$173:
+0ECB    B8 00 00                  MOV         AX,Page_DATA2 
+0ECE    50                        PUSH        AX 
+0ECF    B8 8F 03                  MOV         AX,offset L$230 
+0ED2    50                        PUSH        AX 
+0ED3    9A 00 00 00 00            CALL        printf_ 
+0ED8    83 C4 04                  ADD         SP,0x0004 
+0EDB    E9 A2 FD                  JMP         L$158 
+0EDE                          L$174:
+0EDE    80 FA 02                  CMP         DL,0x02 
+0EE1    75 03                     JNE         L$175 
+0EE3    E9 A3 FD                  JMP         L$159 
+0EE6                          L$175:
+0EE6    80 FA 01                  CMP         DL,0x01 
+0EE9    75 03                     JNE         L$176 
+0EEB    E9 E9 FC                  JMP         L$148 
+0EEE                          L$176:
+0EEE    84 D2                     TEST        DL,DL 
+0EF0    75 03                     JNE         L$177 
+0EF2    E9 8D FE                  JMP         L$162 
+0EF5                          L$177:
+0EF5    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
+0EF8    FF 74 09                  PUSH        word ptr 0x9[SI] 
+0EFB    FF 74 07                  PUSH        word ptr 0x7[SI] 
+0EFE    FF 74 05                  PUSH        word ptr 0x5[SI] 
+0F01    FF 74 03                  PUSH        word ptr 0x3[SI] 
+0F04    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
+0F07    24 7F                     AND         AL,0x7f 
+0F09    34 C0                     XOR         AL,0xc0 
+0F0B    04 40                     ADD         AL,0x40 
+0F0D    98                        CBW         
+0F0E    89 C3                     MOV         BX,AX 
+0F10    D1 E3                     SHL         BX,0x01 
+0F12    D1 E3                     SHL         BX,0x01 
+0F14    36 FF B7 02 00            PUSH        word ptr SS:char const far * far nodeTypeNames[]+0x2[BX] 
+0F19    36 FF B7 00 00            PUSH        word ptr SS:char const far * far nodeTypeNames[][BX] 
+0F1E    B8 00 00                  MOV         AX,Page_DATA2 
+0F21    50                        PUSH        AX 
+0F22    B8 91 03                  MOV         AX,offset L$231 
+0F25    E9 EE FC                  JMP         L$150 
+0F28                          L$178:
+0F28    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
+0F2B    40                        INC         AX 
+0F2C    50                        PUSH        AX 
+0F2D    89 FB                     MOV         BX,DI 
+0F2F    89 F1                     MOV         CX,SI 
+0F31    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+0F34    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
+0F37    0E                        PUSH        CS 
+0F38    E8 00 00                  CALL        void far Page::DebugDumpNodeGraph( Node far *, int ) 
+0F3B    8E DE                     MOV         DS,SI 
+0F3D    8D 5D 0E                  LEA         BX,0xe[DI] 
+0F40                          L$179:
+0F40    8A 47 02                  MOV         AL,byte ptr 0x2[BX] 
+0F43    30 E4                     XOR         AH,AH 
+0F45    8B 37                     MOV         SI,word ptr [BX] 
+0F47    89 C7                     MOV         DI,AX 
+0F49    85 F6                     TEST        SI,SI 
+0F4B    75 DB                     JNE         L$178 
+0F4D    85 FF                     TEST        DI,DI 
+0F4F    75 D7                     JNE         L$178 
+0F51    89 EC                     MOV         SP,BP 
+0F53    5D                        POP         BP 
+0F54    5F                        POP         DI 
+0F55    5E                        POP         SI 
+0F56    CA 02 00                  RETF        0x0002 
 
-Routine Size: 978 bytes,    Routine Base: Page_TEXT + 0C79
+Routine Size: 978 bytes,    Routine Base: Page_TEXT + 0B87
 
-104B                          Node far * far Page::ProcessNextLoadTask( Node far *, LoadTask far & ):
-104B    56                        PUSH        SI 
-104C    57                        PUSH        DI 
-104D    55                        PUSH        BP 
-104E    89 E5                     MOV         BP,SP 
-1050    50                        PUSH        AX 
-1051    50                        PUSH        AX 
-1052    50                        PUSH        AX 
-1053    52                        PUSH        DX 
-1054    53                        PUSH        BX 
-1055    51                        PUSH        CX 
-1056    89 D8                     MOV         AX,BX 
-1058    89 CA                     MOV         DX,CX 
-105A    EB 05                     JMP         L$181 
-105C                          L$180:
-105C    89 F0                     MOV         AX,SI 
-105E    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-1061                          L$181:
-1061    9A 00 00 00 00            CALL        Node far * far Node::GetNextInTree() 
-1066    89 C6                     MOV         SI,AX 
-1068    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-106B    83 7E FE 00               CMP         word ptr -0x2[BP],0x0000 
-106F    75 04                     JNE         L$182 
-1071    85 F6                     TEST        SI,SI 
-1073    74 62                     JE          L$184 
-1075                          L$182:
-1075    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
-1078    83 C3 42                  ADD         BX,0x0042 
-107B    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
-107E    89 F0                     MOV         AX,SI 
-1080    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-1083    E8 00 00                  CALL        bool far IsSameHostImage( Node far *, char const far * ) 
-1086    84 C0                     TEST        AL,AL 
-1088    74 D2                     JE          L$180 
-108A    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-108D    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
-1090    24 7F                     AND         AL,0x7f 
-1092    34 C0                     XOR         AL,0xc0 
-1094    04 40                     ADD         AL,0x40 
-1096    98                        CBW         
-1097    89 C3                     MOV         BX,AX 
-1099    D1 E3                     SHL         BX,0x01 
-109B    D1 E3                     SHL         BX,0x01 
-109D    36 C5 BF 00 00            LDS         DI,dword ptr SS:NodeHandler far * far Node::nodeHandlers[][BX] 
-10A2    8B 1D                     MOV         BX,word ptr [DI] 
-10A4    89 5E FC                  MOV         word ptr -0x4[BP],BX 
-10A7    8E 45 02                  MOV         ES,word ptr 0x2[DI] 
-10AA    FF 76 0C                  PUSH        word ptr 0xc[BP] 
-10AD    FF 76 0A                  PUSH        word ptr 0xa[BP] 
-10B0    89 F3                     MOV         BX,SI 
-10B2    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
-10B5    89 F8                     MOV         AX,DI 
-10B7    8C DA                     MOV         DX,DS 
-10B9    8B 7E FC                  MOV         DI,word ptr -0x4[BP] 
-10BC    26 FF 5D 20               CALL        dword ptr ES:0x20[DI] 
-10C0    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
-10C3    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-10C6    9A 00 00 00 00            CALL        bool far LoadTask::IsBusy() 
-10CB    84 C0                     TEST        AL,AL 
-10CD    74 8D                     JE          L$180 
-10CF                          L$183:
-10CF    89 F0                     MOV         AX,SI 
-10D1    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-10D4    E9 8F 00                  JMP         L$191 
-10D7                          L$184:
-10D7    8E 5E F8                  MOV         DS,word ptr -0x8[BP] 
-10DA    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
-10DD    80 7F 40 00               CMP         byte ptr 0x40[BX],0x00 
-10E1    74 0A                     JE          L$185 
-10E3    8B 87 5A 02               MOV         AX,word ptr 0x25a[BX] 
-10E7    8B 97 5C 02               MOV         DX,word ptr 0x25c[BX] 
-10EB    EB 0D                     JMP         L$187 
-10ED                          L$185:
-10ED    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
-10F0    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
-10F3    EB 05                     JMP         L$187 
-10F5                          L$186:
-10F5    89 F0                     MOV         AX,SI 
-10F7    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-10FA                          L$187:
-10FA    9A 00 00 00 00            CALL        Node far * far Node::GetNextInTree() 
-10FF    89 C6                     MOV         SI,AX 
-1101    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-1104    8B 46 FE                  MOV         AX,word ptr -0x2[BP] 
-1107    85 C0                     TEST        AX,AX 
-1109    75 04                     JNE         L$188 
-110B    85 F6                     TEST        SI,SI 
-110D    74 53                     JE          L$190 
-110F                          L$188:
-110F    85 C0                     TEST        AX,AX 
-1111    75 04                     JNE         L$189 
-1113    85 F6                     TEST        SI,SI 
-1115    74 DE                     JE          L$186 
-1117                          L$189:
-1117    8E D8                     MOV         DS,AX 
-1119    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
-111C    24 7F                     AND         AL,0x7f 
-111E    34 C0                     XOR         AL,0xc0 
-1120    04 40                     ADD         AL,0x40 
-1122    3C 03                     CMP         AL,0x03 
-1124    75 CF                     JNE         L$186 
-1126    98                        CBW         
-1127    89 C3                     MOV         BX,AX 
-1129    D1 E3                     SHL         BX,0x01 
-112B    D1 E3                     SHL         BX,0x01 
-112D    36 C5 BF 00 00            LDS         DI,dword ptr SS:NodeHandler far * far Node::nodeHandlers[][BX] 
-1132    8B 1D                     MOV         BX,word ptr [DI] 
-1134    89 5E FC                  MOV         word ptr -0x4[BP],BX 
-1137    8E 45 02                  MOV         ES,word ptr 0x2[DI] 
-113A    FF 76 0C                  PUSH        word ptr 0xc[BP] 
-113D    FF 76 0A                  PUSH        word ptr 0xa[BP] 
-1140    89 F3                     MOV         BX,SI 
-1142    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
-1145    89 F8                     MOV         AX,DI 
-1147    8C DA                     MOV         DX,DS 
-1149    8B 7E FC                  MOV         DI,word ptr -0x4[BP] 
-114C    26 FF 5D 20               CALL        dword ptr ES:0x20[DI] 
-1150    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
-1153    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-1156    9A 00 00 00 00            CALL        bool far LoadTask::IsBusy() 
-115B    84 C0                     TEST        AL,AL 
-115D    74 96                     JE          L$186 
-115F    E9 6D FF                  JMP         L$183 
-1162                          L$190:
-1162    31 C0                     XOR         AX,AX 
-1164    31 D2                     XOR         DX,DX 
-1166                          L$191:
-1166    89 EC                     MOV         SP,BP 
-1168    5D                        POP         BP 
-1169    5F                        POP         DI 
-116A    5E                        POP         SI 
-116B    CA 04 00                  RETF        0x0004 
+0F59                          Node far * far Page::ProcessNextLoadTask( Node far *, LoadTask far & ):
+0F59    56                        PUSH        SI 
+0F5A    57                        PUSH        DI 
+0F5B    55                        PUSH        BP 
+0F5C    89 E5                     MOV         BP,SP 
+0F5E    50                        PUSH        AX 
+0F5F    50                        PUSH        AX 
+0F60    50                        PUSH        AX 
+0F61    52                        PUSH        DX 
+0F62    53                        PUSH        BX 
+0F63    51                        PUSH        CX 
+0F64    89 D8                     MOV         AX,BX 
+0F66    89 CA                     MOV         DX,CX 
+0F68    EB 05                     JMP         L$181 
+0F6A                          L$180:
+0F6A    89 F0                     MOV         AX,SI 
+0F6C    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+0F6F                          L$181:
+0F6F    9A 00 00 00 00            CALL        Node far * far Node::GetNextInTree() 
+0F74    89 C6                     MOV         SI,AX 
+0F76    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+0F79    83 7E FE 00               CMP         word ptr -0x2[BP],0x0000 
+0F7D    75 04                     JNE         L$182 
+0F7F    85 F6                     TEST        SI,SI 
+0F81    74 62                     JE          L$184 
+0F83                          L$182:
+0F83    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
+0F86    83 C3 42                  ADD         BX,0x0042 
+0F89    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
+0F8C    89 F0                     MOV         AX,SI 
+0F8E    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+0F91    E8 00 00                  CALL        bool far IsSameHostImage( Node far *, char const far * ) 
+0F94    84 C0                     TEST        AL,AL 
+0F96    74 D2                     JE          L$180 
+0F98    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0F9B    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
+0F9E    24 7F                     AND         AL,0x7f 
+0FA0    34 C0                     XOR         AL,0xc0 
+0FA2    04 40                     ADD         AL,0x40 
+0FA4    98                        CBW         
+0FA5    89 C3                     MOV         BX,AX 
+0FA7    D1 E3                     SHL         BX,0x01 
+0FA9    D1 E3                     SHL         BX,0x01 
+0FAB    36 C5 BF 00 00            LDS         DI,dword ptr SS:NodeHandler far * far Node::nodeHandlers[][BX] 
+0FB0    8B 1D                     MOV         BX,word ptr [DI] 
+0FB2    89 5E FC                  MOV         word ptr -0x4[BP],BX 
+0FB5    8E 45 02                  MOV         ES,word ptr 0x2[DI] 
+0FB8    FF 76 0C                  PUSH        word ptr 0xc[BP] 
+0FBB    FF 76 0A                  PUSH        word ptr 0xa[BP] 
+0FBE    89 F3                     MOV         BX,SI 
+0FC0    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
+0FC3    89 F8                     MOV         AX,DI 
+0FC5    8C DA                     MOV         DX,DS 
+0FC7    8B 7E FC                  MOV         DI,word ptr -0x4[BP] 
+0FCA    26 FF 5D 20               CALL        dword ptr ES:0x20[DI] 
+0FCE    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
+0FD1    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
+0FD4    9A 00 00 00 00            CALL        bool far LoadTask::IsBusy() 
+0FD9    84 C0                     TEST        AL,AL 
+0FDB    74 8D                     JE          L$180 
+0FDD                          L$183:
+0FDD    89 F0                     MOV         AX,SI 
+0FDF    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+0FE2    E9 8F 00                  JMP         L$191 
+0FE5                          L$184:
+0FE5    8E 5E F8                  MOV         DS,word ptr -0x8[BP] 
+0FE8    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
+0FEB    80 7F 40 00               CMP         byte ptr 0x40[BX],0x00 
+0FEF    74 0A                     JE          L$185 
+0FF1    8B 87 5A 02               MOV         AX,word ptr 0x25a[BX] 
+0FF5    8B 97 5C 02               MOV         DX,word ptr 0x25c[BX] 
+0FF9    EB 0D                     JMP         L$187 
+0FFB                          L$185:
+0FFB    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
+0FFE    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
+1001    EB 05                     JMP         L$187 
+1003                          L$186:
+1003    89 F0                     MOV         AX,SI 
+1005    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+1008                          L$187:
+1008    9A 00 00 00 00            CALL        Node far * far Node::GetNextInTree() 
+100D    89 C6                     MOV         SI,AX 
+100F    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+1012    8B 46 FE                  MOV         AX,word ptr -0x2[BP] 
+1015    85 C0                     TEST        AX,AX 
+1017    75 04                     JNE         L$188 
+1019    85 F6                     TEST        SI,SI 
+101B    74 53                     JE          L$190 
+101D                          L$188:
+101D    85 C0                     TEST        AX,AX 
+101F    75 04                     JNE         L$189 
+1021    85 F6                     TEST        SI,SI 
+1023    74 DE                     JE          L$186 
+1025                          L$189:
+1025    8E D8                     MOV         DS,AX 
+1027    8A 44 02                  MOV         AL,byte ptr 0x2[SI] 
+102A    24 7F                     AND         AL,0x7f 
+102C    34 C0                     XOR         AL,0xc0 
+102E    04 40                     ADD         AL,0x40 
+1030    3C 03                     CMP         AL,0x03 
+1032    75 CF                     JNE         L$186 
+1034    98                        CBW         
+1035    89 C3                     MOV         BX,AX 
+1037    D1 E3                     SHL         BX,0x01 
+1039    D1 E3                     SHL         BX,0x01 
+103B    36 C5 BF 00 00            LDS         DI,dword ptr SS:NodeHandler far * far Node::nodeHandlers[][BX] 
+1040    8B 1D                     MOV         BX,word ptr [DI] 
+1042    89 5E FC                  MOV         word ptr -0x4[BP],BX 
+1045    8E 45 02                  MOV         ES,word ptr 0x2[DI] 
+1048    FF 76 0C                  PUSH        word ptr 0xc[BP] 
+104B    FF 76 0A                  PUSH        word ptr 0xa[BP] 
+104E    89 F3                     MOV         BX,SI 
+1050    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
+1053    89 F8                     MOV         AX,DI 
+1055    8C DA                     MOV         DX,DS 
+1057    8B 7E FC                  MOV         DI,word ptr -0x4[BP] 
+105A    26 FF 5D 20               CALL        dword ptr ES:0x20[DI] 
+105E    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
+1061    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
+1064    9A 00 00 00 00            CALL        bool far LoadTask::IsBusy() 
+1069    84 C0                     TEST        AL,AL 
+106B    74 96                     JE          L$186 
+106D    E9 6D FF                  JMP         L$183 
+1070                          L$190:
+1070    31 C0                     XOR         AX,AX 
+1072    31 D2                     XOR         DX,DX 
+1074                          L$191:
+1074    89 EC                     MOV         SP,BP 
+1076    5D                        POP         BP 
+1077    5F                        POP         DI 
+1078    5E                        POP         SI 
+1079    CA 04 00                  RETF        0x0004 
 
-Routine Size: 291 bytes,    Routine Base: Page_TEXT + 104B
+Routine Size: 291 bytes,    Routine Base: Page_TEXT + 0F59
 
 No disassembly errors
 
@@ -2008,9 +1917,9 @@ SYMBOL
 bool far HostsMatch( char const far *, char const far * )
 			09A9 
 bool far IsSameHostImage( Node far *, char const far * )
-			1084 
+			0F92 
 bool far LoadTask::IsBusy()
-			10C7 1157 
+			0FD5 1065 
 char const const far URL::bool far IsAmpEscape( char const far * )::.0::__staticinit[]
 			02AA 0473 0650 093B 
 char const far * far GetURLHostEnd( char const far * )
@@ -2018,9 +1927,9 @@ char const far * far GetURLHostEnd( char const far * )
 char const far * far GetURLHostStart( char const far * )
 			0054 0065 
 char const far * far nodeTypeNames[]
-			0C44 0C49 0CFA 0CFF 0D5B 0D60 0DD5 0DDA 0E11 0E16 0E63 0E68 0EA0 0EA5 0EF0 0EF5 0F1D 0F22 1009 100E 
+			0B52 0B57 0C08 0C0D 0C69 0C6E 0CE3 0CE8 0D1F 0D24 0D71 0D76 0DAE 0DB3 0DFE 0E03 0E2B 0E30 0F17 0F1C 
 char const far * far Page::void far DebugDumpNodeGraph( Node far *, int )::.0::sectionTypeNames[]
-			0E81 0E86 
+			0D8F 0D94 
 char unsigned far URL::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::__onceonly[]
 			0126 012E 
 far Layout::Layout( Page far & )
@@ -2028,38 +1937,36 @@ far Layout::Layout( Page far & )
 GenerateFromRelative far GenerateFromRelative::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::result
 			0134 0170 017A 0197 01BF 01D4 01FE 020D 022A 0251 028B 032C 033B 0345 0362 038A 039F 03C9 03D8 03F5 041C 0456 04E3 04F0 0509 0515 0522 0542 0567 057C 05A6 05B5 05D2 05F9 0633 07B4 07F9 0808 0812 082F 0854 0869 0891 08A0 08BD 08E4 091E 099C 
 LinearAllocator far MemoryManager::pageAllocator
-			0A6D 0A71 0A75 0A79 0A7D 0A91 0A95 0A99 0A9D 0AA3 0AA7 0AAB 0AAF 0AFE 
+			0A4A 0A4E 0A53 0A57 0A5D 0A61 0A65 0A69 0A78 
 MemBlockAllocator far MemoryManager::pageBlockAllocator
-			0AD2 
+			0A6C 
 memmove_		0305 04CE 06AB 0995 
-memset_			0BF7 
+memset_			0B05 
 Node far * far Node::GetNextInTree()
-			0C24 1062 10FB 
+			0B32 0F70 1009 
 NodeHandler far * far Node::nodeHandlers[]
-			10A0 1130 
-printf_			0C54 0C6B 0C94 0D0A 0D6B 0DE5 0E21 0F2D 0F4C 0F7C 0F99 0FB6 0FC6 
+			0FAE 103E 
+printf_			0B62 0B79 0BA2 0C18 0C79 0CF3 0D2F 0E3B 0E5A 0E8A 0EA7 0EC4 0ED4 
 SectionElement::Data far * far SectionElement::Construct( Allocator far &, SectionElement::Type )
-			0B03 
+			0A7D 
 strchr_			015A 04F5 06BB 06D3 06F4 0795 
 strcpy_			0175 01AF 0246 026E 0331 0340 037A 0411 0439 04E8 051D 055A 05EE 0616 07FE 080D 0847 08D9 0901 
 strlen_			02F4 04BD 050E 069A 0750 0984 
 strrchr_		0733 
 strstr_			000F 0143 019C 01C4 01D9 0256 027E 0318 0367 038F 03A4 0421 0449 0547 056C 0581 05FE 0626 0713 0782 0834 0859 086E 08E9 0911 
 VideoDriver far * far Platform::video
-			0A48 
+			0A34 
 void far * far MemBlockHandle::GetPtrDebug( char const far *, int unsigned )
-			0D33 0D93 0E3B 
+			0C41 0CA1 0D49 
 void far AppInterface::SetTitle( char const far * )
-			0BC5 
-void far Layout::Reset()0B88 
+			0AD3 
+void far Layout::Reset()0AB7 
 void far MemBlockAllocator::Reset()
-			0AD7 
-void far MemoryDebugLog( char const far *, ... )
-			0A09 0A64 0A88 0ABA 0ACA 0AE4 0AF4 0B20 0B46 0B6B 0B7B 0B95 0BA5 
+			0A71 
 void far Node::SetStyle( ElementStyle const far & )
-			0B5E 
+			0AAD 
 void far Page::DebugDumpNodeGraph( Node far *, int )
-			0BEA 102B 
+			0AF8 0F39 
 
 Segment: CONST BYTE USE16 00000000 bytes
 
@@ -2067,35 +1974,35 @@ Segment: CONST2 BYTE USE16 00000000 bytes
 
 Segment: _DATA PARA USE16 00000070 bytes
 0000                          char const far * far Page::void far DebugDumpNodeGraph( Node far *, int )::.0::sectionTypeNames[]:
-0000    47 02 00 00                                     DD	L$219
-0004    50 02 00 00                                     DD	L$220
-0008    55 02 00 00                                     DD	L$221
-000C    5A 02 00 00                                     DD	L$222
-0010    5F 02 00 00                                     DD	L$223
-0014    66 02 00 00                                     DD	L$224
-0018    6C 02 00 00                                     DD	L$225
+0000    47 02 00 00                                     DD	L$206
+0004    50 02 00 00                                     DD	L$207
+0008    55 02 00 00                                     DD	L$208
+000C    5A 02 00 00                                     DD	L$209
+0010    5F 02 00 00                                     DD	L$210
+0014    66 02 00 00                                     DD	L$211
+0018    6C 02 00 00                                     DD	L$212
 001C    00 00 00 00                                     ....
 0020                          char const far * far nodeTypeNames[]:
-0020    A5 03 00 00                                     DD	L$245
-0024    AD 03 00 00                                     DD	L$246
-0028    B2 03 00 00                                     DD	L$247
-002C    BA 03 00 00                                     DD	L$248
-0030    C0 03 00 00                                     DD	L$249
-0034    C6 03 00 00                                     DD	L$250
-0038    CC 03 00 00                                     DD	L$251
-003C    D1 03 00 00                                     DD	L$252
-0040    D7 03 00 00                                     DD	L$253
-0044    DE 03 00 00                                     DD	L$254
-0048    E8 03 00 00                                     DD	L$255
-004C    ED 03 00 00                                     DD	L$256
-0050    F7 03 00 00                                     DD	L$257
-0054    01 04 00 00                                     DD	L$258
-0058    07 04 00 00                                     DD	L$259
-005C    10 04 00 00                                     DD	L$260
-0060    1A 04 00 00                                     DD	L$261
-0064    21 04 00 00                                     DD	L$262
-0068    28 04 00 00                                     DD	L$263
-006C    2D 04 00 00                                     DD	L$264
+0020    A5 03 00 00                                     DD	L$232
+0024    AD 03 00 00                                     DD	L$233
+0028    B2 03 00 00                                     DD	L$234
+002C    BA 03 00 00                                     DD	L$235
+0030    C0 03 00 00                                     DD	L$236
+0034    C6 03 00 00                                     DD	L$237
+0038    CC 03 00 00                                     DD	L$238
+003C    D1 03 00 00                                     DD	L$239
+0040    D7 03 00 00                                     DD	L$240
+0044    DE 03 00 00                                     DD	L$241
+0048    E8 03 00 00                                     DD	L$242
+004C    ED 03 00 00                                     DD	L$243
+0050    F7 03 00 00                                     DD	L$244
+0054    01 04 00 00                                     DD	L$245
+0058    07 04 00 00                                     DD	L$246
+005C    10 04 00 00                                     DD	L$247
+0060    1A 04 00 00                                     DD	L$248
+0064    21 04 00 00                                     DD	L$249
+0068    28 04 00 00                                     DD	L$250
+006C    2D 04 00 00                                     DD	L$251
 
 Segment: _BSS PARA USE16 00000001 bytes
 0000                          char unsigned far URL::URL const far & far GenerateFromRelative( char const far *, char const far * )::.0::__onceonly[]:
@@ -2128,164 +2035,145 @@ Segment: Page_DATA2 BYTE USE16 00000436 bytes
 002C                          L$202:
 002C    3A 2F 2F 00                                     ://.
 0030                          L$203:
-0030    68 74 74 70 3A 2F 2F 00                         http://.
-0038                          L$204:
-0038    42 4F 4F 54 20 70 61 67 65 20 72 65 73 65 74 20 BOOT page reset 
-0048    69 6E 74 65 72 6E 61 6C 73 20 62 65 67 69 6E 00 internals begin.
-0058                          L$205:
-0058    42 4F 4F 54 20 70 61 67 65 20 72 65 73 65 74 20 BOOT page reset 
-0068    70 61 67 65 20 61 6C 6C 6F 63 61 74 6F 72 20 72 page allocator r
-0078    65 73 65 74 20 62 65 67 69 6E 00                eset begin.
-0083                          L$206:
-0083    4C 49 4E 41 4C 4C 4F 43 20 72 65 73 65 74 20 63 LINALLOC reset c
-0093    68 75 6E 6B 73 3D 25 6C 64 20 75 73 65 64 3D 25 hunks=%ld used=%
-00A3    6C 64 20 6F 66 66 73 65 74 3D 25 75 00          ld offset=%u.
-00B0                          L$207:
+0030    68 74 74 70 3A 2F 2F 00 42 4F 4F 54 20 70 61 67 http://.BOOT pag
+0040    65 20 72 65 73 65 74 20 69 6E 74 65 72 6E 61 6C e reset internal
+0050    73 20 62 65 67 69 6E 00 42 4F 4F 54 20 70 61 67 s begin.BOOT pag
+0060    65 20 72 65 73 65 74 20 70 61 67 65 20 61 6C 6C e reset page all
+0070    6F 63 61 74 6F 72 20 72 65 73 65 74 20 62 65 67 ocator reset beg
+0080    69 6E 00 4C 49 4E 41 4C 4C 4F 43 20 72 65 73 65 in.LINALLOC rese
+0090    74 20 63 68 75 6E 6B 73 3D 25 6C 64 20 75 73 65 t chunks=%ld use
+00A0    64 3D 25 6C 64 20 6F 66 66 73 65 74 3D 25 75 00 d=%ld offset=%u.
 00B0    42 4F 4F 54 20 70 61 67 65 20 72 65 73 65 74 20 BOOT page reset 
 00C0    70 61 67 65 20 61 6C 6C 6F 63 61 74 6F 72 20 72 page allocator r
-00D0    65 73 65 74 20 64 6F 6E 65 00                   eset done.
-00DA                          L$208:
-00DA    42 4F 4F 54 20 70 61 67 65 20 72 65 73 65 74 20 BOOT page reset 
-00EA    62 6C 6F 63 6B 20 61 6C 6C 6F 63 61 74 6F 72 20 block allocator 
-00FA    72 65 73 65 74 20 62 65 67 69 6E 00             reset begin.
-0106                          L$209:
-0106    42 4F 4F 54 20 70 61 67 65 20 72 65 73 65 74 20 BOOT page reset 
-0116    62 6C 6F 63 6B 20 61 6C 6C 6F 63 61 74 6F 72 20 block allocator 
-0126    72 65 73 65 74 20 64 6F 6E 65 00                reset done.
-0131                          L$210:
-0131    42 4F 4F 54 20 70 61 67 65 20 72 65 73 65 74 20 BOOT page reset 
-0141    72 6F 6F 74 20 63 6F 6E 73 74 72 75 63 74 20 62 root construct b
-0151    65 67 69 6E 00                                  egin.
-0156                          L$211:
-0156    42 4F 4F 54 20 70 61 67 65 20 72 65 73 65 74 20 BOOT page reset 
-0166    72 6F 6F 74 20 63 6F 6E 73 74 72 75 63 74 20 64 root construct d
-0176    6F 6E 65 20 72 6F 6F 74 3D 25 70 00             one root=%p.
-0182                          L$212:
-0182    42 4F 4F 54 20 70 61 67 65 20 72 65 73 65 74 20 BOOT page reset 
-0192    72 6F 6F 74 20 73 65 74 73 74 79 6C 65 20 62 65 root setstyle be
-01A2    67 69 6E 00                                     gin.
-01A6                          L$213:
-01A6    42 4F 4F 54 20 70 61 67 65 20 72 65 73 65 74 20 BOOT page reset 
-01B6    72 6F 6F 74 20 73 65 74 73 74 79 6C 65 20 64 6F root setstyle do
-01C6    6E 65 00                                        ne.
-01C9                          L$214:
-01C9    42 4F 4F 54 20 70 61 67 65 20 72 65 73 65 74 20 BOOT page reset 
-01D9    6C 61 79 6F 75 74 20 72 65 73 65 74 20 62 65 67 layout reset beg
-01E9    69 6E 00                                        in.
-01EC                          L$215:
-01EC    42 4F 4F 54 20 70 61 67 65 20 72 65 73 65 74 20 BOOT page reset 
-01FC    6C 61 79 6F 75 74 20 72 65 73 65 74 20 64 6F 6E layout reset don
-020C    65 00                                           e.
-020E                          L$216:
-020E    42 4F 4F 54 20 70 61 67 65 20 72 65 73 65 74 20 BOOT page reset 
-021E    69 6E 74 65 72 6E 61 6C 73 20 64 6F 6E 65 00    internals done.
-022D                          L$217:
+00D0    65 73 65 74 20 64 6F 6E 65 00 42 4F 4F 54 20 70 eset done.BOOT p
+00E0    61 67 65 20 72 65 73 65 74 20 62 6C 6F 63 6B 20 age reset block 
+00F0    61 6C 6C 6F 63 61 74 6F 72 20 72 65 73 65 74 20 allocator reset 
+0100    62 65 67 69 6E 00 42 4F 4F 54 20 70 61 67 65 20 begin.BOOT page 
+0110    72 65 73 65 74 20 62 6C 6F 63 6B 20 61 6C 6C 6F reset block allo
+0120    63 61 74 6F 72 20 72 65 73 65 74 20 64 6F 6E 65 cator reset done
+0130    00 42 4F 4F 54 20 70 61 67 65 20 72 65 73 65 74 .BOOT page reset
+0140    20 72 6F 6F 74 20 63 6F 6E 73 74 72 75 63 74 20  root construct 
+0150    62 65 67 69 6E 00 42 4F 4F 54 20 70 61 67 65 20 begin.BOOT page 
+0160    72 65 73 65 74 20 72 6F 6F 74 20 63 6F 6E 73 74 reset root const
+0170    72 75 63 74 20 64 6F 6E 65 20 72 6F 6F 74 3D 25 ruct done root=%
+0180    70 00 42 4F 4F 54 20 70 61 67 65 20 72 65 73 65 p.BOOT page rese
+0190    74 20 72 6F 6F 74 20 73 65 74 73 74 79 6C 65 20 t root setstyle 
+01A0    62 65 67 69 6E 00 42 4F 4F 54 20 70 61 67 65 20 begin.BOOT page 
+01B0    72 65 73 65 74 20 72 6F 6F 74 20 73 65 74 73 74 reset root setst
+01C0    79 6C 65 20 64 6F 6E 65 00 42 4F 4F 54 20 70 61 yle done.BOOT pa
+01D0    67 65 20 72 65 73 65 74 20 6C 61 79 6F 75 74 20 ge reset layout 
+01E0    72 65 73 65 74 20 62 65 67 69 6E 00 42 4F 4F 54 reset begin.BOOT
+01F0    20 70 61 67 65 20 72 65 73 65 74 20 6C 61 79 6F  page reset layo
+0200    75 74 20 72 65 73 65 74 20 64 6F 6E 65 00 42 4F ut reset done.BO
+0210    4F 54 20 70 61 67 65 20 72 65 73 65 74 20 69 6E OT page reset in
+0220    74 65 72 6E 61 6C 73 20 64 6F 6E 65 00          ternals done.
+022D                          L$204:
 022D    25 73 20 3A 09 25 64 0A 00                      %s :.%d..
-0236                          L$218:
+0236                          L$205:
 0236    54 6F 74 61 6C 3A 20 25 64 20 6E 6F 64 65 73 0A Total: %d nodes.
 0246    00                                              .
-0247                          L$219:
+0247                          L$206:
 0247    44 6F 63 75 6D 65 6E 74 00                      Document.
-0250                          L$220:
+0250                          L$207:
 0250    48 54 4D 4C 00                                  HTML.
-0255                          L$221:
+0255                          L$208:
 0255    48 65 61 64 00                                  Head.
-025A                          L$222:
+025A                          L$209:
 025A    42 6F 64 79 00                                  Body.
-025F                          L$223:
+025F                          L$210:
 025F    53 63 72 69 70 74 00                            Script.
-0266                          L$224:
+0266                          L$211:
 0266    53 74 79 6C 65 00                               Style.
-026C                          L$225:
+026C                          L$212:
 026C    54 69 74 6C 65 00                               Title.
-0272                          L$226:
+0272                          L$213:
 0272    20 00                                            .
-0274                          L$227:
+0274                          L$214:
 0274    3C 25 73 3E 20 5B 25 64 2C 25 64 3A 25 64 2C 25 <%s> [%d,%d:%d,%
 0284    64 5D 0A 00                                     d]..
-0288                          L$228:
+0288                          L$215:
 0288    2E 2E 5C 2E 2E 5C 73 72 63 5C 50 61 67 65 2E 63 ..\..\src\Page.c
 0298    70 70 00                                        pp.
-029B                          L$229:
+029B                          L$216:
 029B    3C 25 73 3E 20 5B 25 64 2C 25 64 3A 25 64 2C 25 <%s> [%d,%d:%d,%
 02AB    64 5D 20 25 73 0A 00                            d] %s..
-02B2                          L$230:
+02B2                          L$217:
 02B2    2E 2E 5C 2E 2E 5C 73 72 63 5C 50 61 67 65 2E 63 ..\..\src\Page.c
 02C2    70 70 00                                        pp.
-02C5                          L$231:
+02C5                          L$218:
 02C5    3C 25 73 3E 20 5B 25 64 2C 25 64 3A 25 64 2C 25 <%s> [%d,%d:%d,%
 02D5    64 5D 20 25 73 0A 00                            d] %s..
-02DC                          L$232:
+02DC                          L$219:
 02DC    3C 25 73 3E 20 5B 25 73 5D 0A 00                <%s> [%s]..
-02E7                          L$233:
+02E7                          L$220:
 02E7    3C 25 73 3E 20 5B 25 64 2C 25 64 3A 25 64 2C 25 <%s> [%d,%d:%d,%
 02F7    64 5D 20 25 73 0A 00                            d] %s..
-02FE                          L$234:
+02FE                          L$221:
 02FE    2E 2E 5C 2E 2E 5C 73 72 63 5C 4E 6F 64 65 73 5C ..\..\src\Nodes\
 030E    4C 69 6E 6B 4E 6F 64 65 2E 68 00                LinkNode.h.
-0319                          L$235:
+0319                          L$222:
 0319    3C 25 73 3E 20 5B 25 64 2C 25 64 3A 25 64 2C 25 <%s> [%d,%d:%d,%
 0329    64 5D 20 25 73 0A 00                            d] %s..
-0330                          L$236:
+0330                          L$223:
 0330    4E 4F 4E 45 00                                  NONE.
-0335                          L$237:
+0335                          L$224:
 0335    3C 25 73 3E 20 5B 25 64 2C 25 64 3A 25 64 2C 25 <%s> [%d,%d:%d,%
 0345    64 5D 20 61 63 74 69 6F 6E 3A 20 25 73 0A 00    d] action: %s..
-0354                          L$238:
+0354                          L$225:
 0354    3C 25 73 3E 20 5B 25 64 2C 25 64 3A 25 64 2C 25 <%s> [%d,%d:%d,%
 0364    64 5D 20 00                                     d] .
-0368                          L$239:
+0368                          L$226:
 0368    61 6C 69 67 6E 20 63 65 6E 74 65 72 20 00       align center .
-0376                          L$240:
+0376                          L$227:
 0376    62 6F 6C 64 20 00                               bold .
-037C                          L$241:
+037C                          L$228:
 037C    69 74 61 6C 69 63 20 00                         italic .
-0384                          L$242:
+0384                          L$229:
 0384    75 6E 64 65 72 6C 69 6E 65 20 00                underline .
-038F                          L$243:
+038F                          L$230:
 038F    0A 00                                           ..
-0391                          L$244:
+0391                          L$231:
 0391    3C 25 73 3E 20 5B 25 64 2C 25 64 3A 25 64 2C 25 <%s> [%d,%d:%d,%
 03A1    64 5D 0A 00                                     d]..
-03A5                          L$245:
+03A5                          L$232:
 03A5    53 65 63 74 69 6F 6E 00                         Section.
-03AD                          L$246:
+03AD                          L$233:
 03AD    54 65 78 74 00                                  Text.
-03B2                          L$247:
+03B2                          L$234:
 03B2    53 75 62 54 65 78 74 00                         SubText.
-03BA                          L$248:
+03BA                          L$235:
 03BA    49 6D 61 67 65 00                               Image.
-03C0                          L$249:
+03C0                          L$236:
 03C0    42 72 65 61 6B 00                               Break.
-03C6                          L$250:
+03C6                          L$237:
 03C6    53 74 79 6C 65 00                               Style.
-03CC                          L$251:
+03CC                          L$238:
 03CC    4C 69 6E 6B 00                                  Link.
-03D1                          L$252:
+03D1                          L$239:
 03D1    42 6C 6F 63 6B 00                               Block.
-03D7                          L$253:
+03D7                          L$240:
 03D7    42 75 74 74 6F 6E 00                            Button.
-03DE                          L$254:
+03DE                          L$241:
 03DE    54 65 78 74 46 69 65 6C 64 00                   TextField.
-03E8                          L$255:
+03E8                          L$242:
 03E8    46 6F 72 6D 00                                  Form.
-03ED                          L$256:
+03ED                          L$243:
 03ED    53 74 61 74 75 73 42 61 72 00                   StatusBar.
-03F7                          L$257:
+03F7                          L$244:
 03F7    53 63 72 6F 6C 6C 42 61 72 00                   ScrollBar.
-0401                          L$258:
+0401                          L$245:
 0401    54 61 62 6C 65 00                               Table.
-0407                          L$259:
+0407                          L$246:
 0407    54 61 62 6C 65 52 6F 77 00                      TableRow.
-0410                          L$260:
+0410                          L$247:
 0410    54 61 62 6C 65 43 65 6C 6C 00                   TableCell.
-041A                          L$261:
+041A                          L$248:
 041A    53 65 6C 65 63 74 00                            Select.
-0421                          L$262:
+0421                          L$249:
 0421    4F 70 74 69 6F 6E 00                            Option.
-0428                          L$263:
+0428                          L$250:
 0428    4C 69 73 74 00                                  List.
-042D                          L$264:
+042D                          L$251:
 042D    4C 69 73 74 49 74 65 6D 00                      ListItem.
 
 File contains no line numbers.
@@ -2357,19 +2245,19 @@ Comdat: Stack<Coord far >::Entry far * far Allocator::Alloc<Stack<Coord far >::E
 000A    BB 0C 00                  MOV         BX,0x000c 
 000D    26 FF 1D                  CALL        dword ptr ES:[DI] 
 0010    85 D2                     TEST        DX,DX 
-0012    75 04                     JNE         L$265 
+0012    75 04                     JNE         L$252 
 0014    85 C0                     TEST        AX,AX 
-0016    74 0E                     JE          L$266 
-0018                          L$265:
+0016    74 0E                     JE          L$253 
+0018                          L$252:
 0018    89 C3                     MOV         BX,AX 
 001A    89 D1                     MOV         CX,DX 
 001C    B8 0C 00                  MOV         AX,0x000c 
 001F    9A 00 00 00 00            CALL        void far * far operator new( int unsigned, void far * ) 
-0024    EB 04                     JMP         L$267 
-0026                          L$266:
+0024    EB 04                     JMP         L$254 
+0026                          L$253:
 0026    31 C0                     XOR         AX,AX 
 0028    31 D2                     XOR         DX,DX 
-002A                          L$267:
+002A                          L$254:
 002A    5F                        POP         DI 
 002B    5E                        POP         SI 
 002C    59                        POP         CX 
@@ -2400,19 +2288,19 @@ Comdat: Stack<LayoutParams far >::Entry far * far Allocator::Alloc<Stack<LayoutP
 000A    BB 0C 00                  MOV         BX,0x000c 
 000D    26 FF 1D                  CALL        dword ptr ES:[DI] 
 0010    85 D2                     TEST        DX,DX 
-0012    75 04                     JNE         L$268 
+0012    75 04                     JNE         L$255 
 0014    85 C0                     TEST        AX,AX 
-0016    74 0E                     JE          L$269 
-0018                          L$268:
+0016    74 0E                     JE          L$256 
+0018                          L$255:
 0018    89 C3                     MOV         BX,AX 
 001A    89 D1                     MOV         CX,DX 
 001C    B8 0C 00                  MOV         AX,0x000c 
 001F    9A 00 00 00 00            CALL        void far * far operator new( int unsigned, void far * ) 
-0024    EB 04                     JMP         L$270 
-0026                          L$269:
+0024    EB 04                     JMP         L$257 
+0026                          L$256:
 0026    31 C0                     XOR         AX,AX 
 0028    31 D2                     XOR         DX,DX 
-002A                          L$270:
+002A                          L$257:
 002A    5F                        POP         DI 
 002B    5E                        POP         SI 
 002C    59                        POP         CX 
@@ -2437,11 +2325,11 @@ SYMBOL			SECTION			OFFSET
 far Page::Page( App far & )
 			Page_TEXT		000009B5
 Node far * far Page::ProcessNextLoadTask( Node far *, LoadTask far & )
-			Page_TEXT		0000104B
+			Page_TEXT		00000F59
 void far Page::DebugDumpNodeGraph( Node far *, int )
-			Page_TEXT		00000C79
+			Page_TEXT		00000B87
 void far Page::DebugDumpNodeGraph()
-			Page_TEXT		00000BCB
+			Page_TEXT		00000AD9
 void far Page::Reset()	Page_TEXT		000009ED
 void far Page::SetTitle( char const far * )
-			Page_TEXT		00000BB4
+			Page_TEXT		00000AC2

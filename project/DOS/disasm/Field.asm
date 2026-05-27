@@ -2,7 +2,7 @@ Module: F:\DOS\MICROWEB\dev\src\Nodes\Field.cpp
 GROUP: 'DGROUP' CONST,CONST2,_DATA,_BSS
 
 File contains no line numbers.
-Segment: Field_TEXT BYTE USE16 00001212 bytes
+Segment: Field_TEXT BYTE USE16 00001240 bytes
 0000                          void far TextFieldNode::Draw( DrawContext far &, Node far * ):
 0000    56                        PUSH        SI 
 0001    57                        PUSH        DI 
@@ -544,7 +544,7 @@ Routine Size: 1047 bytes,    Routine Base: Field_TEXT + 0000
 050A    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
 050D    8B 56 EE                  MOV         DX,word ptr -0x12[BP] 
 0510    FF 5D 08                  CALL        dword ptr 0x8[DI] 
-0513    E9 13 08                  JMP         L$83 
+0513    E9 1C 08                  JMP         L$83 
 
 Routine Size: 255 bytes,    Routine Base: Field_TEXT + 0417
 
@@ -583,7 +583,7 @@ Routine Size: 255 bytes,    Routine Base: Field_TEXT + 0417
 0565    FF 76 12                  PUSH        word ptr 0x12[BP] 
 0568    B8 00 00                  MOV         AX,Field_DATA2 
 056B    50                        PUSH        AX 
-056C    B8 00 00                  MOV         AX,offset L$107 
+056C    B8 00 00                  MOV         AX,offset L$111 
 056F    50                        PUSH        AX 
 0570    FF 76 0C                  PUSH        word ptr 0xc[BP] 
 0573    FF 76 0A                  PUSH        word ptr 0xa[BP] 
@@ -783,7 +783,7 @@ Routine Size: 235 bytes,    Routine Base: Field_TEXT + 0637
 0723    57                        PUSH        DI 
 0724    55                        PUSH        BP 
 0725    89 E5                     MOV         BP,SP 
-0727    83 EC 1E                  SUB         SP,0x001e 
+0727    83 EC 1C                  SUB         SP,0x001c 
 072A    89 C6                     MOV         SI,AX 
 072C    89 56 FE                  MOV         word ptr -0x2[BP],DX 
 072F    89 DF                     MOV         DI,BX 
@@ -796,13 +796,13 @@ Routine Size: 235 bytes,    Routine Base: Field_TEXT + 0637
 0740    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
 0745    05 E0 02                  ADD         AX,0x02e0 
 0748    8C D1                     MOV         CX,SS 
-074A    8D 5E E2                  LEA         BX,-0x1e[BP] 
+074A    8D 5E E4                  LEA         BX,-0x1c[BP] 
 074D    9A 00 00 00 00            CALL        void far PageRenderer::GenerateDrawContext( DrawContext far &, Node far * ) 
 0752    C5 5E 0A                  LDS         BX,dword ptr 0xa[BP] 
 0755    8A 47 04                  MOV         AL,byte ptr 0x4[BX] 
 0758    3C 03                     CMP         AL,0x03 
 075A    73 03                     JAE         L$21 
-075C    E9 4D 04                  JMP         L$72 
+075C    E9 56 04                  JMP         L$72 
 075F                          L$21:
 075F    77 03                     JA          L$22 
 0761    E9 D9 01                  JMP         L$39 
@@ -847,14 +847,14 @@ Routine Size: 235 bytes,    Routine Base: Field_TEXT + 0637
 07CF    FF 76 FC                  PUSH        word ptr -0x4[BP] 
 07D2    57                        PUSH        DI 
 07D3    8C D1                     MOV         CX,SS 
-07D5    8D 5E E2                  LEA         BX,-0x1e[BP] 
+07D5    8D 5E E4                  LEA         BX,-0x1c[BP] 
 07D8    89 F0                     MOV         AX,SI 
 07DA    8C DA                     MOV         DX,DS 
 07DC    0E                        PUSH        CS 
 07DD    E8 00 00                  CALL        void far TextFieldNode::DrawSelection( DrawContext far &, Node far * ) 
 07E0    EB 3E                     JMP         L$27 
 07E2                          L$24:
-07E2    E9 D5 03                  JMP         L$74 
+07E2    E9 DE 03                  JMP         L$74 
 07E5                          L$25:
 07E5    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
 07E8    C7 44 0A 00 00            MOV         word ptr 0xa[SI],0x0000 
@@ -873,7 +873,7 @@ Routine Size: 235 bytes,    Routine Base: Field_TEXT + 0637
 080F    FF 76 FC                  PUSH        word ptr -0x4[BP] 
 0812    57                        PUSH        DI 
 0813    8C D1                     MOV         CX,SS 
-0815    8D 5E E2                  LEA         BX,-0x1e[BP] 
+0815    8D 5E E4                  LEA         BX,-0x1c[BP] 
 0818    89 F0                     MOV         AX,SI 
 081A    8C DA                     MOV         DX,DS 
 081C    0E                        PUSH        CS 
@@ -890,7 +890,7 @@ Routine Size: 235 bytes,    Routine Base: Field_TEXT + 0637
 0832    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
 0835    0E                        PUSH        CS 
 0836    E8 00 00                  CALL        void far TextFieldNode::DrawHighlight( Node far *, char unsigned ) 
-0839    E9 D6 02                  JMP         L$65 
+0839    E9 DF 02                  JMP         L$65 
 083C                          L$29:
 083C    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
 083F    C7 44 0C FF FF            MOV         word ptr 0xc[SI],0xffff 
@@ -929,18 +929,18 @@ Routine Size: 235 bytes,    Routine Base: Field_TEXT + 0637
 08A1    05 22 1D                  ADD         AX,0x1d22 
 08A4    89 46 F6                  MOV         word ptr -0xa[BP],AX 
 08A7    89 C3                     MOV         BX,AX 
-08A9    8B 87 18 02               MOV         AX,word ptr 0x218[BX] 
-08AD    8B 8F 1A 02               MOV         CX,word ptr 0x21a[BX] 
-08B1    3B 4E FC                  CMP         CX,word ptr -0x4[BP] 
+08A9    8B 8F 18 02               MOV         CX,word ptr 0x218[BX] 
+08AD    8B 87 1A 02               MOV         AX,word ptr 0x21a[BX] 
+08B1    3B 46 FC                  CMP         AX,word ptr -0x4[BP] 
 08B4    75 04                     JNE         L$33 
-08B6    39 F8                     CMP         AX,DI 
+08B6    39 F9                     CMP         CX,DI 
 08B8    74 10                     JE          L$34 
 08BA                          L$33:
 08BA    89 FB                     MOV         BX,DI 
 08BC    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
 08BF    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
 08C2    9A 00 00 00 00            CALL        bool far AppInterface::FocusNode( Node far * ) 
-08C7    E9 F0 02                  JMP         L$74 
+08C7    E9 F9 02                  JMP         L$74 
 08CA                          L$34:
 08CA    89 FB                     MOV         BX,DI 
 08CC    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
@@ -956,7 +956,7 @@ Routine Size: 235 bytes,    Routine Base: Field_TEXT + 0637
 08E5    8C DA                     MOV         DX,DS 
 08E7    0E                        PUSH        CS 
 08E8    E8 00 00                  CALL        void far TextFieldNode::MoveCursorPosition( Node far *, int ) 
-08EB    E9 CC 02                  JMP         L$74 
+08EB    E9 D5 02                  JMP         L$74 
 08EE                          L$35:
 08EE    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
 08F1    83 7C 0C FF               CMP         word ptr 0xc[SI],0xffff 
@@ -989,16 +989,16 @@ Routine Size: 235 bytes,    Routine Base: Field_TEXT + 0637
 0932    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
 0935    9A 00 00 00 00            CALL        void far Node::Redraw() 
 093A                          L$38:
-093A    E9 7D 02                  JMP         L$74 
+093A    E9 86 02                  JMP         L$74 
 093D                          L$39:
 093D    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
 0940    C7 44 0C FF FF            MOV         word ptr 0xc[SI],0xffff 
 0945    8E 5E 0C                  MOV         DS,word ptr 0xc[BP] 
 0948    8B 47 06                  MOV         AX,word ptr 0x6[BX] 
 094B    3D 20 00                  CMP         AX,0x0020 
-094E    72 36                     JB          L$41 
+094E    72 3E                     JB          L$41 
 0950    3D FF 00                  CMP         AX,0x00ff 
-0953    77 31                     JA          L$41 
+0953    77 39                     JA          L$41 
 0955    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
 0958    83 7C 0A 00               CMP         word ptr 0xa[SI],0x0000 
 095C    7E 0D                     JLE         L$40 
@@ -1009,989 +1009,1013 @@ Routine Size: 235 bytes,    Routine Base: Field_TEXT + 0637
 0967    0E                        PUSH        CS 
 0968    E8 00 00                  CALL        void far TextFieldNode::DeleteSelectionContents( Node far * ) 
 096B                          L$40:
-096B    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-096E    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
-0971    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
-0974    3B 47 18                  CMP         AX,word ptr 0x18[BX] 
-0977    7D 61                     JGE         L$44 
-0979    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
-097C    8B 57 16                  MOV         DX,word ptr 0x16[BX] 
-097F    9A 00 00 00 00            CALL        strlen_ 
-0984    EB 12                     JMP         L$43 
-0986                          L$41:
-0986    EB 55                     JMP         L$45 
-0988                          L$42:
-0988    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
-098B    C5 57 14                  LDS         DX,dword ptr 0x14[BX] 
-098E    89 D3                     MOV         BX,DX 
-0990    01 C3                     ADD         BX,AX 
-0992    8A 17                     MOV         DL,byte ptr [BX] 
-0994    88 57 01                  MOV         byte ptr 0x1[BX],DL 
-0997    48                        DEC         AX 
-0998                          L$43:
-0998    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-099B    3B 44 06                  CMP         AX,word ptr 0x6[SI] 
-099E    7D E8                     JGE         L$42 
-09A0    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
-09A3    C5 47 14                  LDS         AX,dword ptr 0x14[BX] 
-09A6    8E 46 FE                  MOV         ES,word ptr -0x2[BP] 
-09A9    26 8B 54 06               MOV         DX,word ptr ES:0x6[SI] 
-09AD    01 C2                     ADD         DX,AX 
-09AF    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
-09B2    26 8A 47 06               MOV         AL,byte ptr ES:0x6[BX] 
-09B6    89 D3                     MOV         BX,DX 
-09B8    88 07                     MOV         byte ptr [BX],AL 
-09BA    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-09BD    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
-09C0    40                        INC         AX 
-09C1    50                        PUSH        AX 
-09C2    89 FB                     MOV         BX,DI 
-09C4    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-09C7    89 F0                     MOV         AX,SI 
-09C9    8C DA                     MOV         DX,DS 
-09CB    0E                        PUSH        CS 
-09CC    E8 00 00                  CALL        void far TextFieldNode::MoveCursorPosition( Node far *, int ) 
-09CF    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-09D2    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
-09D5    48                        DEC         AX 
-09D6    50                        PUSH        AX 
-09D7    E9 78 00                  JMP         L$51 
-09DA                          L$44:
-09DA    E9 27 01                  JMP         L$64 
-09DD                          L$45:
-09DD    C5 5E 0A                  LDS         BX,dword ptr 0xa[BP] 
-09E0    8B 47 06                  MOV         AX,word ptr 0x6[BX] 
-09E3    3D 08 00                  CMP         AX,0x0008 
-09E6    75 38                     JNE         L$47 
-09E8    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-09EB    83 7C 0A 00               CMP         word ptr 0xa[SI],0x0000 
-09EF    7E 0F                     JLE         L$46 
-09F1    89 FB                     MOV         BX,DI 
-09F3    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-09F6    89 F0                     MOV         AX,SI 
-09F8    8C DA                     MOV         DX,DS 
-09FA    0E                        PUSH        CS 
-09FB    E8 00 00                  CALL        void far TextFieldNode::DeleteSelectionContents( Node far * ) 
-09FE    EB DA                     JMP         L$44 
-0A00                          L$46:
-0A00    83 7C 06 00               CMP         word ptr 0x6[SI],0x0000 
-0A04    7E 59                     JLE         L$52 
-0A06    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
-0A09    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
-0A0C    8B 57 16                  MOV         DX,word ptr 0x16[BX] 
-0A0F    9A 00 00 00 00            CALL        strlen_ 
-0A14    89 46 F4                  MOV         word ptr -0xc[BP],AX 
-0A17    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0A1A    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
-0A1D    48                        DEC         AX 
-0A1E    EB 12                     JMP         L$49 
-0A20                          L$47:
-0A20    EB 40                     JMP         L$53 
-0A22                          L$48:
-0A22    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
-0A25    C5 57 14                  LDS         DX,dword ptr 0x14[BX] 
-0A28    89 D3                     MOV         BX,DX 
-0A2A    01 C3                     ADD         BX,AX 
-0A2C    8A 57 01                  MOV         DL,byte ptr 0x1[BX] 
-0A2F    88 17                     MOV         byte ptr [BX],DL 
-0A31    40                        INC         AX 
-0A32                          L$49:
-0A32    3B 46 F4                  CMP         AX,word ptr -0xc[BP] 
-0A35    7C EB                     JL          L$48 
-0A37    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0A3A    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
-0A3D    48                        DEC         AX 
-0A3E    50                        PUSH        AX 
-0A3F    89 FB                     MOV         BX,DI 
-0A41    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-0A44    89 F0                     MOV         AX,SI 
-0A46    8C DA                     MOV         DX,DS 
-0A48    0E                        PUSH        CS 
-0A49    E8 00 00                  CALL        void far TextFieldNode::MoveCursorPosition( Node far *, int ) 
-0A4C                          L$50:
-0A4C    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0A4F    FF 74 06                  PUSH        word ptr 0x6[SI] 
-0A52                          L$51:
-0A52    89 FB                     MOV         BX,DI 
-0A54    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-0A57    89 F0                     MOV         AX,SI 
-0A59    8C DA                     MOV         DX,DS 
-0A5B    0E                        PUSH        CS 
-0A5C    E8 00 00                  CALL        void far TextFieldNode::RedrawModified( Node far *, int ) 
-0A5F                          L$52:
-0A5F    E9 A2 00                  JMP         L$64 
-0A62                          L$53:
-0A62    3D 00 53                  CMP         AX,0x5300 
-0A65    75 4A                     JNE         L$57 
-0A67    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
-0A6A    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
-0A6D    8B 57 16                  MOV         DX,word ptr 0x16[BX] 
-0A70    9A 00 00 00 00            CALL        strlen_ 
-0A75    89 46 F2                  MOV         word ptr -0xe[BP],AX 
-0A78    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0A7B    83 7C 0A 00               CMP         word ptr 0xa[SI],0x0000 
-0A7F    7E 0F                     JLE         L$54 
-0A81    89 FB                     MOV         BX,DI 
-0A83    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-0A86    89 F0                     MOV         AX,SI 
-0A88    8C DA                     MOV         DX,DS 
-0A8A    0E                        PUSH        CS 
-0A8B    E8 00 00                  CALL        void far TextFieldNode::DeleteSelectionContents( Node far * ) 
-0A8E    EB CF                     JMP         L$52 
-0A90                          L$54:
-0A90    3B 44 06                  CMP         AX,word ptr 0x6[SI] 
-0A93    7E 57                     JLE         L$60 
-0A95    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
-0A98    EB 10                     JMP         L$56 
-0A9A                          L$55:
-0A9A    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
-0A9D    C5 57 14                  LDS         DX,dword ptr 0x14[BX] 
-0AA0    89 D3                     MOV         BX,DX 
-0AA2    01 C3                     ADD         BX,AX 
-0AA4    8A 57 01                  MOV         DL,byte ptr 0x1[BX] 
-0AA7    88 17                     MOV         byte ptr [BX],DL 
-0AA9    40                        INC         AX 
-0AAA                          L$56:
-0AAA    3B 46 F2                  CMP         AX,word ptr -0xe[BP] 
-0AAD    7C EB                     JL          L$55 
-0AAF    EB 9B                     JMP         L$50 
-0AB1                          L$57:
-0AB1    3D 0D 00                  CMP         AX,0x000d 
-0AB4    75 1B                     JNE         L$59 
-0AB6    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
-0AB9    8B 57 20                  MOV         DX,word ptr 0x20[BX] 
-0ABC    8B 47 22                  MOV         AX,word ptr 0x22[BX] 
-0ABF    85 C0                     TEST        AX,AX 
-0AC1    75 04                     JNE         L$58 
-0AC3    85 D2                     TEST        DX,DX 
-0AC5    74 4B                     JE          L$65 
-0AC7                          L$58:
-0AC7    89 F8                     MOV         AX,DI 
-0AC9    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
-0ACC    FF 5F 20                  CALL        dword ptr 0x20[BX] 
-0ACF    EB 41                     JMP         L$65 
-0AD1                          L$59:
-0AD1    3D 00 4B                  CMP         AX,0x4b00 
-0AD4    75 41                     JNE         L$66 
-0AD6    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0AD9    83 7C 0A 00               CMP         word ptr 0xa[SI],0x0000 
-0ADD    7E 0F                     JLE         L$61 
-0ADF    89 FB                     MOV         BX,DI 
-0AE1    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-0AE4    89 F0                     MOV         AX,SI 
-0AE6    8C DA                     MOV         DX,DS 
-0AE8    0E                        PUSH        CS 
-0AE9    E8 00 00                  CALL        void far TextFieldNode::ClearSelection( Node far * ) 
-0AEC                          L$60:
-0AEC    EB 16                     JMP         L$64 
-0AEE                          L$61:
-0AEE    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
-0AF1    85 C0                     TEST        AX,AX 
-0AF3    7E 0F                     JLE         L$64 
-0AF5    48                        DEC         AX 
-0AF6                          L$62:
-0AF6    50                        PUSH        AX 
-0AF7    89 FB                     MOV         BX,DI 
-0AF9    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-0AFC    89 F0                     MOV         AX,SI 
-0AFE    8C DA                     MOV         DX,DS 
-0B00                          L$63:
-0B00    0E                        PUSH        CS 
-0B01    E8 00 00                  CALL        void far TextFieldNode::MoveCursorPosition( Node far *, int ) 
-0B04                          L$64:
-0B04    89 FB                     MOV         BX,DI 
-0B06    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-0B09    89 F0                     MOV         AX,SI 
-0B0B    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-0B0E    0E                        PUSH        CS 
-0B0F    E8 00 00                  CALL        void far TextFieldNode::ShiftIntoView( Node far * ) 
-0B12                          L$65:
-0B12    B0 01                     MOV         AL,0x01 
-0B14    E9 F8 F8                  JMP         L$8 
-0B17                          L$66:
-0B17    3D 00 4D                  CMP         AX,0x4d00 
-0B1A    75 34                     JNE         L$68 
-0B1C    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0B1F    83 7C 0A 00               CMP         word ptr 0xa[SI],0x0000 
-0B23    7E 0F                     JLE         L$67 
-0B25    89 FB                     MOV         BX,DI 
-0B27    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-0B2A    89 F0                     MOV         AX,SI 
-0B2C    8C DA                     MOV         DX,DS 
-0B2E    0E                        PUSH        CS 
-0B2F    E8 00 00                  CALL        void far TextFieldNode::ClearSelection( Node far * ) 
-0B32    EB D0                     JMP         L$64 
-0B34                          L$67:
-0B34    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
-0B37    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
-0B3A    8B 57 16                  MOV         DX,word ptr 0x16[BX] 
-0B3D    9A 00 00 00 00            CALL        strlen_ 
-0B42    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0B45    3B 44 06                  CMP         AX,word ptr 0x6[SI] 
-0B48    76 BA                     JBE         L$64 
-0B4A    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
-0B4D    40                        INC         AX 
-0B4E    EB A6                     JMP         L$62 
-0B50                          L$68:
-0B50    3D 00 4F                  CMP         AX,0x4f00 
-0B53    75 34                     JNE         L$70 
-0B55    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0B58    83 7C 0A 00               CMP         word ptr 0xa[SI],0x0000 
-0B5C    7E 0F                     JLE         L$69 
-0B5E    89 FB                     MOV         BX,DI 
-0B60    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-0B63    89 F0                     MOV         AX,SI 
-0B65    8C DA                     MOV         DX,DS 
-0B67    0E                        PUSH        CS 
-0B68    E8 00 00                  CALL        void far TextFieldNode::ClearSelection( Node far * ) 
-0B6B    EB 97                     JMP         L$64 
-0B6D                          L$69:
-0B6D    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
-0B70    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
-0B73    8B 57 16                  MOV         DX,word ptr 0x16[BX] 
-0B76    9A 00 00 00 00            CALL        strlen_ 
-0B7B    50                        PUSH        AX 
-0B7C    89 FB                     MOV         BX,DI 
-0B7E    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-0B81    89 F0                     MOV         AX,SI 
-0B83    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-0B86    E9 77 FF                  JMP         L$63 
-0B89                          L$70:
-0B89    3D 00 47                  CMP         AX,0x4700 
-0B8C    75 2C                     JNE         L$74 
-0B8E    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0B91    83 7C 0A 00               CMP         word ptr 0xa[SI],0x0000 
-0B95    7E 10                     JLE         L$71 
-0B97    89 FB                     MOV         BX,DI 
-0B99    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-0B9C    89 F0                     MOV         AX,SI 
-0B9E    8C DA                     MOV         DX,DS 
-0BA0    0E                        PUSH        CS 
-0BA1    E8 00 00                  CALL        void far TextFieldNode::ClearSelection( Node far * ) 
-0BA4    E9 5D FF                  JMP         L$64 
-0BA7                          L$71:
-0BA7    30 E4                     XOR         AH,AH 
-0BA9    E9 4A FF                  JMP         L$62 
-0BAC                          L$72:
-0BAC    3C 02                     CMP         AL,0x02 
-0BAE    75 03                     JNE         L$73 
-0BB0    E9 3B FD                  JMP         L$35 
-0BB3                          L$73:
-0BB3    84 C0                     TEST        AL,AL 
-0BB5    75 03                     JNE         L$74 
-0BB7    E9 C2 FC                  JMP         L$32 
-0BBA                          L$74:
-0BBA    30 C0                     XOR         AL,AL 
-0BBC    E9 50 F8                  JMP         L$8 
+096B    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
+096E    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
+0971    8B 57 16                  MOV         DX,word ptr 0x16[BX] 
+0974    9A 00 00 00 00            CALL        strlen_ 
+0979    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+097C    8B 57 18                  MOV         DX,word ptr 0x18[BX] 
+097F    4A                        DEC         DX 
+0980    39 D0                     CMP         AX,DX 
+0982    7D 5E                     JGE         L$44 
+0984    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0987    3B 44 06                  CMP         AX,word ptr 0x6[SI] 
+098A    7C 56                     JL          L$44 
+098C    EB 12                     JMP         L$43 
+098E                          L$41:
+098E    EB 55                     JMP         L$45 
+0990                          L$42:
+0990    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
+0993    C5 57 14                  LDS         DX,dword ptr 0x14[BX] 
+0996    89 D3                     MOV         BX,DX 
+0998    01 C3                     ADD         BX,AX 
+099A    8A 17                     MOV         DL,byte ptr [BX] 
+099C    88 57 01                  MOV         byte ptr 0x1[BX],DL 
+099F    48                        DEC         AX 
+09A0                          L$43:
+09A0    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+09A3    3B 44 06                  CMP         AX,word ptr 0x6[SI] 
+09A6    7D E8                     JGE         L$42 
+09A8    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
+09AB    C5 47 14                  LDS         AX,dword ptr 0x14[BX] 
+09AE    8E 46 FE                  MOV         ES,word ptr -0x2[BP] 
+09B1    26 8B 54 06               MOV         DX,word ptr ES:0x6[SI] 
+09B5    01 C2                     ADD         DX,AX 
+09B7    C4 5E 0A                  LES         BX,dword ptr 0xa[BP] 
+09BA    26 8A 47 06               MOV         AL,byte ptr ES:0x6[BX] 
+09BE    89 D3                     MOV         BX,DX 
+09C0    88 07                     MOV         byte ptr [BX],AL 
+09C2    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+09C5    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
+09C8    40                        INC         AX 
+09C9    50                        PUSH        AX 
+09CA    89 FB                     MOV         BX,DI 
+09CC    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+09CF    89 F0                     MOV         AX,SI 
+09D1    8C DA                     MOV         DX,DS 
+09D3    0E                        PUSH        CS 
+09D4    E8 00 00                  CALL        void far TextFieldNode::MoveCursorPosition( Node far *, int ) 
+09D7    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+09DA    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
+09DD    48                        DEC         AX 
+09DE    50                        PUSH        AX 
+09DF    E9 78 00                  JMP         L$51 
+09E2                          L$44:
+09E2    E9 28 01                  JMP         L$64 
+09E5                          L$45:
+09E5    C5 5E 0A                  LDS         BX,dword ptr 0xa[BP] 
+09E8    8B 47 06                  MOV         AX,word ptr 0x6[BX] 
+09EB    3D 08 00                  CMP         AX,0x0008 
+09EE    75 38                     JNE         L$47 
+09F0    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+09F3    83 7C 0A 00               CMP         word ptr 0xa[SI],0x0000 
+09F7    7E 0F                     JLE         L$46 
+09F9    89 FB                     MOV         BX,DI 
+09FB    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+09FE    89 F0                     MOV         AX,SI 
+0A00    8C DA                     MOV         DX,DS 
+0A02    0E                        PUSH        CS 
+0A03    E8 00 00                  CALL        void far TextFieldNode::DeleteSelectionContents( Node far * ) 
+0A06    EB DA                     JMP         L$44 
+0A08                          L$46:
+0A08    83 7C 06 00               CMP         word ptr 0x6[SI],0x0000 
+0A0C    7E 59                     JLE         L$52 
+0A0E    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
+0A11    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
+0A14    8B 57 16                  MOV         DX,word ptr 0x16[BX] 
+0A17    9A 00 00 00 00            CALL        strlen_ 
+0A1C    89 46 F4                  MOV         word ptr -0xc[BP],AX 
+0A1F    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0A22    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
+0A25    48                        DEC         AX 
+0A26    EB 12                     JMP         L$49 
+0A28                          L$47:
+0A28    EB 40                     JMP         L$53 
+0A2A                          L$48:
+0A2A    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
+0A2D    C5 57 14                  LDS         DX,dword ptr 0x14[BX] 
+0A30    89 D3                     MOV         BX,DX 
+0A32    01 C3                     ADD         BX,AX 
+0A34    8A 57 01                  MOV         DL,byte ptr 0x1[BX] 
+0A37    88 17                     MOV         byte ptr [BX],DL 
+0A39    40                        INC         AX 
+0A3A                          L$49:
+0A3A    3B 46 F4                  CMP         AX,word ptr -0xc[BP] 
+0A3D    7C EB                     JL          L$48 
+0A3F    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0A42    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
+0A45    48                        DEC         AX 
+0A46    50                        PUSH        AX 
+0A47    89 FB                     MOV         BX,DI 
+0A49    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+0A4C    89 F0                     MOV         AX,SI 
+0A4E    8C DA                     MOV         DX,DS 
+0A50    0E                        PUSH        CS 
+0A51    E8 00 00                  CALL        void far TextFieldNode::MoveCursorPosition( Node far *, int ) 
+0A54                          L$50:
+0A54    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0A57    FF 74 06                  PUSH        word ptr 0x6[SI] 
+0A5A                          L$51:
+0A5A    89 FB                     MOV         BX,DI 
+0A5C    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+0A5F    89 F0                     MOV         AX,SI 
+0A61    8C DA                     MOV         DX,DS 
+0A63    0E                        PUSH        CS 
+0A64    E8 00 00                  CALL        void far TextFieldNode::RedrawModified( Node far *, int ) 
+0A67                          L$52:
+0A67    E9 A3 00                  JMP         L$64 
+0A6A                          L$53:
+0A6A    3D 00 53                  CMP         AX,0x5300 
+0A6D    75 4B                     JNE         L$57 
+0A6F    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
+0A72    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
+0A75    8B 57 16                  MOV         DX,word ptr 0x16[BX] 
+0A78    9A 00 00 00 00            CALL        strlen_ 
+0A7D    89 C2                     MOV         DX,AX 
+0A7F    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0A82    83 7C 0A 00               CMP         word ptr 0xa[SI],0x0000 
+0A86    7E 0F                     JLE         L$54 
+0A88    89 FB                     MOV         BX,DI 
+0A8A    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+0A8D    89 F0                     MOV         AX,SI 
+0A8F    8C DA                     MOV         DX,DS 
+0A91    0E                        PUSH        CS 
+0A92    E8 00 00                  CALL        void far TextFieldNode::DeleteSelectionContents( Node far * ) 
+0A95    EB D0                     JMP         L$52 
+0A97                          L$54:
+0A97    3B 44 06                  CMP         AX,word ptr 0x6[SI] 
+0A9A    7E 59                     JLE         L$60 
+0A9C    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
+0A9F    EB 13                     JMP         L$56 
+0AA1                          L$55:
+0AA1    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
+0AA4    8B 4F 14                  MOV         CX,word ptr 0x14[BX] 
+0AA7    8E 5F 16                  MOV         DS,word ptr 0x16[BX] 
+0AAA    89 CB                     MOV         BX,CX 
+0AAC    01 C3                     ADD         BX,AX 
+0AAE    8A 4F 01                  MOV         CL,byte ptr 0x1[BX] 
+0AB1    88 0F                     MOV         byte ptr [BX],CL 
+0AB3    40                        INC         AX 
+0AB4                          L$56:
+0AB4    39 D0                     CMP         AX,DX 
+0AB6    7C E9                     JL          L$55 
+0AB8    EB 9A                     JMP         L$50 
+0ABA                          L$57:
+0ABA    3D 0D 00                  CMP         AX,0x000d 
+0ABD    75 1B                     JNE         L$59 
+0ABF    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
+0AC2    8B 57 20                  MOV         DX,word ptr 0x20[BX] 
+0AC5    8B 47 22                  MOV         AX,word ptr 0x22[BX] 
+0AC8    85 C0                     TEST        AX,AX 
+0ACA    75 04                     JNE         L$58 
+0ACC    85 D2                     TEST        DX,DX 
+0ACE    74 4B                     JE          L$65 
+0AD0                          L$58:
+0AD0    89 F8                     MOV         AX,DI 
+0AD2    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
+0AD5    FF 5F 20                  CALL        dword ptr 0x20[BX] 
+0AD8    EB 41                     JMP         L$65 
+0ADA                          L$59:
+0ADA    3D 00 4B                  CMP         AX,0x4b00 
+0ADD    75 41                     JNE         L$66 
+0ADF    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0AE2    83 7C 0A 00               CMP         word ptr 0xa[SI],0x0000 
+0AE6    7E 0F                     JLE         L$61 
+0AE8    89 FB                     MOV         BX,DI 
+0AEA    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+0AED    89 F0                     MOV         AX,SI 
+0AEF    8C DA                     MOV         DX,DS 
+0AF1    0E                        PUSH        CS 
+0AF2    E8 00 00                  CALL        void far TextFieldNode::ClearSelection( Node far * ) 
+0AF5                          L$60:
+0AF5    EB 16                     JMP         L$64 
+0AF7                          L$61:
+0AF7    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
+0AFA    85 C0                     TEST        AX,AX 
+0AFC    7E 0F                     JLE         L$64 
+0AFE    48                        DEC         AX 
+0AFF                          L$62:
+0AFF    50                        PUSH        AX 
+0B00    89 FB                     MOV         BX,DI 
+0B02    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+0B05    89 F0                     MOV         AX,SI 
+0B07    8C DA                     MOV         DX,DS 
+0B09                          L$63:
+0B09    0E                        PUSH        CS 
+0B0A    E8 00 00                  CALL        void far TextFieldNode::MoveCursorPosition( Node far *, int ) 
+0B0D                          L$64:
+0B0D    89 FB                     MOV         BX,DI 
+0B0F    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+0B12    89 F0                     MOV         AX,SI 
+0B14    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+0B17    0E                        PUSH        CS 
+0B18    E8 00 00                  CALL        void far TextFieldNode::ShiftIntoView( Node far * ) 
+0B1B                          L$65:
+0B1B    B0 01                     MOV         AL,0x01 
+0B1D    E9 EF F8                  JMP         L$8 
+0B20                          L$66:
+0B20    3D 00 4D                  CMP         AX,0x4d00 
+0B23    75 34                     JNE         L$68 
+0B25    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0B28    83 7C 0A 00               CMP         word ptr 0xa[SI],0x0000 
+0B2C    7E 0F                     JLE         L$67 
+0B2E    89 FB                     MOV         BX,DI 
+0B30    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+0B33    89 F0                     MOV         AX,SI 
+0B35    8C DA                     MOV         DX,DS 
+0B37    0E                        PUSH        CS 
+0B38    E8 00 00                  CALL        void far TextFieldNode::ClearSelection( Node far * ) 
+0B3B    EB D0                     JMP         L$64 
+0B3D                          L$67:
+0B3D    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
+0B40    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
+0B43    8B 57 16                  MOV         DX,word ptr 0x16[BX] 
+0B46    9A 00 00 00 00            CALL        strlen_ 
+0B4B    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0B4E    3B 44 06                  CMP         AX,word ptr 0x6[SI] 
+0B51    76 BA                     JBE         L$64 
+0B53    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
+0B56    40                        INC         AX 
+0B57    EB A6                     JMP         L$62 
+0B59                          L$68:
+0B59    3D 00 4F                  CMP         AX,0x4f00 
+0B5C    75 34                     JNE         L$70 
+0B5E    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0B61    83 7C 0A 00               CMP         word ptr 0xa[SI],0x0000 
+0B65    7E 0F                     JLE         L$69 
+0B67    89 FB                     MOV         BX,DI 
+0B69    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+0B6C    89 F0                     MOV         AX,SI 
+0B6E    8C DA                     MOV         DX,DS 
+0B70    0E                        PUSH        CS 
+0B71    E8 00 00                  CALL        void far TextFieldNode::ClearSelection( Node far * ) 
+0B74    EB 97                     JMP         L$64 
+0B76                          L$69:
+0B76    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
+0B79    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
+0B7C    8B 57 16                  MOV         DX,word ptr 0x16[BX] 
+0B7F    9A 00 00 00 00            CALL        strlen_ 
+0B84    50                        PUSH        AX 
+0B85    89 FB                     MOV         BX,DI 
+0B87    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+0B8A    89 F0                     MOV         AX,SI 
+0B8C    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+0B8F    E9 77 FF                  JMP         L$63 
+0B92                          L$70:
+0B92    3D 00 47                  CMP         AX,0x4700 
+0B95    75 2C                     JNE         L$74 
+0B97    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0B9A    83 7C 0A 00               CMP         word ptr 0xa[SI],0x0000 
+0B9E    7E 10                     JLE         L$71 
+0BA0    89 FB                     MOV         BX,DI 
+0BA2    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+0BA5    89 F0                     MOV         AX,SI 
+0BA7    8C DA                     MOV         DX,DS 
+0BA9    0E                        PUSH        CS 
+0BAA    E8 00 00                  CALL        void far TextFieldNode::ClearSelection( Node far * ) 
+0BAD    E9 5D FF                  JMP         L$64 
+0BB0                          L$71:
+0BB0    30 E4                     XOR         AH,AH 
+0BB2    E9 4A FF                  JMP         L$62 
+0BB5                          L$72:
+0BB5    3C 02                     CMP         AL,0x02 
+0BB7    75 03                     JNE         L$73 
+0BB9    E9 32 FD                  JMP         L$35 
+0BBC                          L$73:
+0BBC    84 C0                     TEST        AL,AL 
+0BBE    75 03                     JNE         L$74 
+0BC0    E9 B9 FC                  JMP         L$32 
+0BC3                          L$74:
+0BC3    30 C0                     XOR         AL,AL 
+0BC5    E9 47 F8                  JMP         L$8 
 
-Routine Size: 1181 bytes,    Routine Base: Field_TEXT + 0722
+Routine Size: 1190 bytes,    Routine Base: Field_TEXT + 0722
 
-0BBF                          int far TextFieldNode::GetBufferPixelWidth( Node far *, int, int ):
-0BBF    56                        PUSH        SI 
-0BC0    57                        PUSH        DI 
-0BC1    55                        PUSH        BP 
-0BC2    89 E5                     MOV         BP,SP 
-0BC4    83 EC 08                  SUB         SP,0x0008 
-0BC7    89 CA                     MOV         DX,CX 
-0BC9    89 DE                     MOV         SI,BX 
-0BCB    89 4E FC                  MOV         word ptr -0x4[BP],CX 
-0BCE    89 D8                     MOV         AX,BX 
-0BD0    9A 00 00 00 00            CALL        Font far * far Node::GetStyleFont() 
-0BD5    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-0BD8    89 56 F8                  MOV         word ptr -0x8[BP],DX 
-0BDB    31 FF                     XOR         DI,DI 
-0BDD    89 7E FE                  MOV         word ptr -0x2[BP],DI 
-0BE0    EB 03                     JMP         L$76 
-0BE2                          L$75:
-0BE2    FF 46 FE                  INC         word ptr -0x2[BP] 
-0BE5                          L$76:
-0BE5    8B 46 FE                  MOV         AX,word ptr -0x2[BP] 
-0BE8    3B 46 0C                  CMP         AX,word ptr 0xc[BP] 
-0BEB    7D 38                     JGE         L$79 
-0BED    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
-0BF0    C5 5C 14                  LDS         BX,dword ptr 0x14[SI] 
-0BF3    01 C3                     ADD         BX,AX 
-0BF5    80 3F 00                  CMP         byte ptr [BX],0x00 
-0BF8    74 2B                     JE          L$79 
-0BFA    3B 46 0A                  CMP         AX,word ptr 0xa[BP] 
-0BFD    7C E3                     JL          L$75 
-0BFF    8E 46 FC                  MOV         ES,word ptr -0x4[BP] 
-0C02    26 80 7C 1E 00            CMP         byte ptr ES:0x1e[SI],0x00 
-0C07    74 14                     JE          L$78 
-0C09    31 C9                     XOR         CX,CX 
-0C0B    BB 95 00                  MOV         BX,0x0095 
-0C0E                          L$77:
-0C0E    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-0C11    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
-0C14    9A 00 00 00 00            CALL        int far Font::GetGlyphWidth( char, FontStyle::Type ) 
-0C19    01 C7                     ADD         DI,AX 
-0C1B    EB C5                     JMP         L$75 
-0C1D                          L$78:
-0C1D    8A 1F                     MOV         BL,byte ptr [BX] 
-0C1F    30 FF                     XOR         BH,BH 
-0C21    31 C9                     XOR         CX,CX 
-0C23    EB E9                     JMP         L$77 
-0C25                          L$79:
-0C25    89 F8                     MOV         AX,DI 
-0C27    E9 E5 F7                  JMP         L$8 
+0BC8                          int far TextFieldNode::GetBufferPixelWidth( Node far *, int, int ):
+0BC8    56                        PUSH        SI 
+0BC9    57                        PUSH        DI 
+0BCA    55                        PUSH        BP 
+0BCB    89 E5                     MOV         BP,SP 
+0BCD    83 EC 08                  SUB         SP,0x0008 
+0BD0    89 CA                     MOV         DX,CX 
+0BD2    89 DE                     MOV         SI,BX 
+0BD4    89 4E FC                  MOV         word ptr -0x4[BP],CX 
+0BD7    89 D8                     MOV         AX,BX 
+0BD9    9A 00 00 00 00            CALL        Font far * far Node::GetStyleFont() 
+0BDE    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+0BE1    89 56 F8                  MOV         word ptr -0x8[BP],DX 
+0BE4    31 FF                     XOR         DI,DI 
+0BE6    89 7E FE                  MOV         word ptr -0x2[BP],DI 
+0BE9    EB 03                     JMP         L$76 
+0BEB                          L$75:
+0BEB    FF 46 FE                  INC         word ptr -0x2[BP] 
+0BEE                          L$76:
+0BEE    8B 46 FE                  MOV         AX,word ptr -0x2[BP] 
+0BF1    3B 46 0C                  CMP         AX,word ptr 0xc[BP] 
+0BF4    7D 38                     JGE         L$79 
+0BF6    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
+0BF9    C5 5C 14                  LDS         BX,dword ptr 0x14[SI] 
+0BFC    01 C3                     ADD         BX,AX 
+0BFE    80 3F 00                  CMP         byte ptr [BX],0x00 
+0C01    74 2B                     JE          L$79 
+0C03    3B 46 0A                  CMP         AX,word ptr 0xa[BP] 
+0C06    7C E3                     JL          L$75 
+0C08    8E 46 FC                  MOV         ES,word ptr -0x4[BP] 
+0C0B    26 80 7C 1E 00            CMP         byte ptr ES:0x1e[SI],0x00 
+0C10    74 14                     JE          L$78 
+0C12    31 C9                     XOR         CX,CX 
+0C14    BB 95 00                  MOV         BX,0x0095 
+0C17                          L$77:
+0C17    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+0C1A    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
+0C1D    9A 00 00 00 00            CALL        int far Font::GetGlyphWidth( char, FontStyle::Type ) 
+0C22    01 C7                     ADD         DI,AX 
+0C24    EB C5                     JMP         L$75 
+0C26                          L$78:
+0C26    8A 1F                     MOV         BL,byte ptr [BX] 
+0C28    30 FF                     XOR         BH,BH 
+0C2A    31 C9                     XOR         CX,CX 
+0C2C    EB E9                     JMP         L$77 
+0C2E                          L$79:
+0C2E    89 F8                     MOV         AX,DI 
+0C30    E9 DC F7                  JMP         L$8 
 
-Routine Size: 107 bytes,    Routine Base: Field_TEXT + 0BBF
+Routine Size: 107 bytes,    Routine Base: Field_TEXT + 0BC8
 
-0C2A                          void far TextFieldNode::DrawCursor( DrawContext far &, Node far * ):
-0C2A    56                        PUSH        SI 
-0C2B    57                        PUSH        DI 
-0C2C    55                        PUSH        BP 
-0C2D    89 E5                     MOV         BP,SP 
-0C2F    83 EC 0A                  SUB         SP,0x000a 
-0C32    89 C6                     MOV         SI,AX 
-0C34    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-0C37    89 5E F8                  MOV         word ptr -0x8[BP],BX 
-0C3A    89 4E FA                  MOV         word ptr -0x6[BP],CX 
-0C3D    8B 7E 0A                  MOV         DI,word ptr 0xa[BP] 
-0C40    8E DA                     MOV         DS,DX 
-0C42    83 7C 06 00               CMP         word ptr 0x6[SI],0x0000 
-0C46    7D 03                     JGE         L$81 
-0C48                          L$80:
-0C48    E9 C4 F7                  JMP         L$8 
-0C4B                          L$81:
-0C4B    89 F8                     MOV         AX,DI 
-0C4D    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-0C50    9A 00 00 00 00            CALL        Font far * far Node::GetStyleFont() 
-0C55    89 C3                     MOV         BX,AX 
-0C57    8E DA                     MOV         DS,DX 
-0C59    8E 46 0C                  MOV         ES,word ptr 0xc[BP] 
-0C5C    26 8B 45 03               MOV         AX,word ptr ES:0x3[DI] 
-0C60    05 04 00                  ADD         AX,0x0004 
-0C63    89 46 FC                  MOV         word ptr -0x4[BP],AX 
-0C66    8A 87 60 04               MOV         AL,byte ptr 0x460[BX] 
-0C6A    88 46 F6                  MOV         byte ptr -0xa[BP],AL 
-0C6D    C6 46 F7 00               MOV         byte ptr -0x9[BP],0x00 
-0C71    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-0C74    FF 74 06                  PUSH        word ptr 0x6[SI] 
-0C77    FF 74 04                  PUSH        word ptr 0x4[SI] 
-0C7A    89 FB                     MOV         BX,DI 
-0C7C    8C C1                     MOV         CX,ES 
-0C7E    89 F0                     MOV         AX,SI 
-0C80    8C DA                     MOV         DX,DS 
-0C82    0E                        PUSH        CS 
-0C83    E8 00 00                  CALL        int far TextFieldNode::GetBufferPixelWidth( Node far *, int, int ) 
-0C86    01 46 FC                  ADD         word ptr -0x4[BP],AX 
-0C89    8E 5E 0C                  MOV         DS,word ptr 0xc[BP] 
-0C8C    8B 5D 03                  MOV         BX,word ptr 0x3[DI] 
-0C8F    03 5D 07                  ADD         BX,word ptr 0x7[DI] 
-0C92    4B                        DEC         BX 
-0C93    3B 5E FC                  CMP         BX,word ptr -0x4[BP] 
-0C96    7E B0                     JLE         L$80 
-0C98    8B 45 05                  MOV         AX,word ptr 0x5[DI] 
-0C9B    40                        INC         AX 
-0C9C    40                        INC         AX 
-0C9D    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
-0CA0    C5 37                     LDS         SI,dword ptr [BX] 
-0CA2    C4 7C 0A                  LES         DI,dword ptr 0xa[SI] 
-0CA5    FF 76 F6                  PUSH        word ptr -0xa[BP] 
-0CA8    BB 01 00                  MOV         BX,0x0001 
-0CAB    53                        PUSH        BX 
-0CAC    50                        PUSH        AX 
-0CAD    FF 76 FC                  PUSH        word ptr -0x4[BP] 
-0CB0    8B 5E F8                  MOV         BX,word ptr -0x8[BP] 
-0CB3    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-0CB6    89 F0                     MOV         AX,SI 
-0CB8    8C DA                     MOV         DX,DS 
-0CBA    26 FF 5D 10               CALL        dword ptr ES:0x10[DI] 
-0CBE    EB 88                     JMP         L$80 
+0C33                          void far TextFieldNode::DrawCursor( DrawContext far &, Node far * ):
+0C33    56                        PUSH        SI 
+0C34    57                        PUSH        DI 
+0C35    55                        PUSH        BP 
+0C36    89 E5                     MOV         BP,SP 
+0C38    83 EC 0A                  SUB         SP,0x000a 
+0C3B    89 C6                     MOV         SI,AX 
+0C3D    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+0C40    89 5E F8                  MOV         word ptr -0x8[BP],BX 
+0C43    89 4E FA                  MOV         word ptr -0x6[BP],CX 
+0C46    8B 7E 0A                  MOV         DI,word ptr 0xa[BP] 
+0C49    8E DA                     MOV         DS,DX 
+0C4B    83 7C 06 00               CMP         word ptr 0x6[SI],0x0000 
+0C4F    7D 03                     JGE         L$81 
+0C51                          L$80:
+0C51    E9 BB F7                  JMP         L$8 
+0C54                          L$81:
+0C54    89 F8                     MOV         AX,DI 
+0C56    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
+0C59    9A 00 00 00 00            CALL        Font far * far Node::GetStyleFont() 
+0C5E    89 C3                     MOV         BX,AX 
+0C60    8E DA                     MOV         DS,DX 
+0C62    8E 46 0C                  MOV         ES,word ptr 0xc[BP] 
+0C65    26 8B 45 03               MOV         AX,word ptr ES:0x3[DI] 
+0C69    05 04 00                  ADD         AX,0x0004 
+0C6C    89 46 FC                  MOV         word ptr -0x4[BP],AX 
+0C6F    8A 87 60 04               MOV         AL,byte ptr 0x460[BX] 
+0C73    88 46 F6                  MOV         byte ptr -0xa[BP],AL 
+0C76    C6 46 F7 00               MOV         byte ptr -0x9[BP],0x00 
+0C7A    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+0C7D    FF 74 06                  PUSH        word ptr 0x6[SI] 
+0C80    FF 74 04                  PUSH        word ptr 0x4[SI] 
+0C83    89 FB                     MOV         BX,DI 
+0C85    8C C1                     MOV         CX,ES 
+0C87    89 F0                     MOV         AX,SI 
+0C89    8C DA                     MOV         DX,DS 
+0C8B    0E                        PUSH        CS 
+0C8C    E8 00 00                  CALL        int far TextFieldNode::GetBufferPixelWidth( Node far *, int, int ) 
+0C8F    01 46 FC                  ADD         word ptr -0x4[BP],AX 
+0C92    8E 5E 0C                  MOV         DS,word ptr 0xc[BP] 
+0C95    8B 5D 03                  MOV         BX,word ptr 0x3[DI] 
+0C98    03 5D 07                  ADD         BX,word ptr 0x7[DI] 
+0C9B    4B                        DEC         BX 
+0C9C    3B 5E FC                  CMP         BX,word ptr -0x4[BP] 
+0C9F    7E B0                     JLE         L$80 
+0CA1    8B 45 05                  MOV         AX,word ptr 0x5[DI] 
+0CA4    40                        INC         AX 
+0CA5    40                        INC         AX 
+0CA6    C5 5E F8                  LDS         BX,dword ptr -0x8[BP] 
+0CA9    C5 37                     LDS         SI,dword ptr [BX] 
+0CAB    C4 7C 0A                  LES         DI,dword ptr 0xa[SI] 
+0CAE    FF 76 F6                  PUSH        word ptr -0xa[BP] 
+0CB1    BB 01 00                  MOV         BX,0x0001 
+0CB4    53                        PUSH        BX 
+0CB5    50                        PUSH        AX 
+0CB6    FF 76 FC                  PUSH        word ptr -0x4[BP] 
+0CB9    8B 5E F8                  MOV         BX,word ptr -0x8[BP] 
+0CBC    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+0CBF    89 F0                     MOV         AX,SI 
+0CC1    8C DA                     MOV         DX,DS 
+0CC3    26 FF 5D 10               CALL        dword ptr ES:0x10[DI] 
+0CC7    EB 88                     JMP         L$80 
 
-Routine Size: 150 bytes,    Routine Base: Field_TEXT + 0C2A
+Routine Size: 150 bytes,    Routine Base: Field_TEXT + 0C33
 
-0CC0                          void far TextFieldNode::MoveCursorPosition( Node far *, int ):
-0CC0    56                        PUSH        SI 
-0CC1    57                        PUSH        DI 
-0CC2    55                        PUSH        BP 
-0CC3    89 E5                     MOV         BP,SP 
-0CC5    83 EC 14                  SUB         SP,0x0014 
-0CC8    89 C6                     MOV         SI,AX 
-0CCA    89 56 FC                  MOV         word ptr -0x4[BP],DX 
-0CCD    89 5E FE                  MOV         word ptr -0x2[BP],BX 
-0CD0    89 CF                     MOV         DI,CX 
-0CD2    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
-0CD7    C4 0F                     LES         CX,dword ptr [BX] 
-0CD9    89 D8                     MOV         AX,BX 
-0CDB    8C DA                     MOV         DX,DS 
-0CDD    89 CB                     MOV         BX,CX 
-0CDF    26 FF 5F 0C               CALL        dword ptr ES:0xc[BX] 
-0CE3    57                        PUSH        DI 
-0CE4    FF 76 FE                  PUSH        word ptr -0x2[BP] 
-0CE7    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
-0CEB    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
-0CF0    05 E0 02                  ADD         AX,0x02e0 
-0CF3    8C D1                     MOV         CX,SS 
-0CF5    8D 5E EC                  LEA         BX,-0x14[BP] 
-0CF8    9A 00 00 00 00            CALL        void far PageRenderer::GenerateDrawContext( DrawContext far &, Node far * ) 
-0CFD    57                        PUSH        DI 
-0CFE    FF 76 FE                  PUSH        word ptr -0x2[BP] 
-0D01    8C D1                     MOV         CX,SS 
-0D03    8D 5E EC                  LEA         BX,-0x14[BP] 
-0D06    89 F0                     MOV         AX,SI 
-0D08    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
-0D0B    0E                        PUSH        CS 
-0D0C    E8 00 00                  CALL        void far TextFieldNode::DrawCursor( DrawContext far &, Node far * ) 
-0D0F    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
-0D12    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
-0D15    89 44 06                  MOV         word ptr 0x6[SI],AX 
-0D18    57                        PUSH        DI 
-0D19    FF 76 FE                  PUSH        word ptr -0x2[BP] 
-0D1C    8C D1                     MOV         CX,SS 
-0D1E    8D 5E EC                  LEA         BX,-0x14[BP] 
-0D21    89 F0                     MOV         AX,SI 
-0D23    8C DA                     MOV         DX,DS 
-0D25                          L$82:
-0D25    0E                        PUSH        CS 
-0D26    E8 00 00                  CALL        void far TextFieldNode::DrawCursor( DrawContext far &, Node far * ) 
-0D29                          L$83:
-0D29    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
-0D2E    C4 37                     LES         SI,dword ptr [BX] 
-0D30    89 D8                     MOV         AX,BX 
-0D32    8C DA                     MOV         DX,DS 
-0D34    26 FF 5C 10               CALL        dword ptr ES:0x10[SI] 
-0D38    89 EC                     MOV         SP,BP 
-0D3A    5D                        POP         BP 
-0D3B    5F                        POP         DI 
-0D3C    5E                        POP         SI 
-0D3D    CA 02 00                  RETF        0x0002 
+0CC9                          void far TextFieldNode::MoveCursorPosition( Node far *, int ):
+0CC9    56                        PUSH        SI 
+0CCA    57                        PUSH        DI 
+0CCB    55                        PUSH        BP 
+0CCC    89 E5                     MOV         BP,SP 
+0CCE    83 EC 14                  SUB         SP,0x0014 
+0CD1    89 C6                     MOV         SI,AX 
+0CD3    89 56 FC                  MOV         word ptr -0x4[BP],DX 
+0CD6    89 5E FE                  MOV         word ptr -0x2[BP],BX 
+0CD9    89 CF                     MOV         DI,CX 
+0CDB    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
+0CE0    C4 0F                     LES         CX,dword ptr [BX] 
+0CE2    89 D8                     MOV         AX,BX 
+0CE4    8C DA                     MOV         DX,DS 
+0CE6    89 CB                     MOV         BX,CX 
+0CE8    26 FF 5F 0C               CALL        dword ptr ES:0xc[BX] 
+0CEC    57                        PUSH        DI 
+0CED    FF 76 FE                  PUSH        word ptr -0x2[BP] 
+0CF0    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
+0CF4    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
+0CF9    05 E0 02                  ADD         AX,0x02e0 
+0CFC    8C D1                     MOV         CX,SS 
+0CFE    8D 5E EC                  LEA         BX,-0x14[BP] 
+0D01    9A 00 00 00 00            CALL        void far PageRenderer::GenerateDrawContext( DrawContext far &, Node far * ) 
+0D06    57                        PUSH        DI 
+0D07    FF 76 FE                  PUSH        word ptr -0x2[BP] 
+0D0A    8C D1                     MOV         CX,SS 
+0D0C    8D 5E EC                  LEA         BX,-0x14[BP] 
+0D0F    89 F0                     MOV         AX,SI 
+0D11    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
+0D14    0E                        PUSH        CS 
+0D15    E8 00 00                  CALL        void far TextFieldNode::DrawCursor( DrawContext far &, Node far * ) 
+0D18    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
+0D1B    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
+0D1E    89 44 06                  MOV         word ptr 0x6[SI],AX 
+0D21    57                        PUSH        DI 
+0D22    FF 76 FE                  PUSH        word ptr -0x2[BP] 
+0D25    8C D1                     MOV         CX,SS 
+0D27    8D 5E EC                  LEA         BX,-0x14[BP] 
+0D2A    89 F0                     MOV         AX,SI 
+0D2C    8C DA                     MOV         DX,DS 
+0D2E                          L$82:
+0D2E    0E                        PUSH        CS 
+0D2F    E8 00 00                  CALL        void far TextFieldNode::DrawCursor( DrawContext far &, Node far * ) 
+0D32                          L$83:
+0D32    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
+0D37    C4 37                     LES         SI,dword ptr [BX] 
+0D39    89 D8                     MOV         AX,BX 
+0D3B    8C DA                     MOV         DX,DS 
+0D3D    26 FF 5C 10               CALL        dword ptr ES:0x10[SI] 
+0D41                          L$84:
+0D41    89 EC                     MOV         SP,BP 
+0D43    5D                        POP         BP 
+0D44    5F                        POP         DI 
+0D45    5E                        POP         SI 
+0D46    CA 02 00                  RETF        0x0002 
 
-Routine Size: 128 bytes,    Routine Base: Field_TEXT + 0CC0
+Routine Size: 128 bytes,    Routine Base: Field_TEXT + 0CC9
 
-0D40                          void far TextFieldNode::DrawSelection( DrawContext far &, Node far * ):
-0D40    56                        PUSH        SI 
-0D41    57                        PUSH        DI 
-0D42    55                        PUSH        BP 
-0D43    89 E5                     MOV         BP,SP 
-0D45    83 EC 30                  SUB         SP,0x0030 
-0D48    50                        PUSH        AX 
-0D49    52                        PUSH        DX 
-0D4A    89 DE                     MOV         SI,BX 
-0D4C    89 4E EA                  MOV         word ptr -0x16[BP],CX 
-0D4F    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
-0D52    89 5E F4                  MOV         word ptr -0xc[BP],BX 
-0D55    8B 46 0C                  MOV         AX,word ptr 0xc[BP] 
-0D58    89 46 F6                  MOV         word ptr -0xa[BP],AX 
-0D5B    89 D8                     MOV         AX,BX 
-0D5D    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-0D60    9A 00 00 00 00            CALL        Font far * far Node::GetStyleFont() 
-0D65    89 46 F0                  MOV         word ptr -0x10[BP],AX 
-0D68    89 56 F2                  MOV         word ptr -0xe[BP],DX 
-0D6B    8E 5E CC                  MOV         DS,word ptr -0x34[BP] 
-0D6E    8B 5E CE                  MOV         BX,word ptr -0x32[BP] 
-0D71    8B 47 08                  MOV         AX,word ptr 0x8[BX] 
-0D74    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-0D77    03 47 0A                  ADD         AX,word ptr 0xa[BX] 
-0D7A    89 46 F8                  MOV         word ptr -0x8[BP],AX 
-0D7D    C5 5E 0A                  LDS         BX,dword ptr 0xa[BP] 
-0D80    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
-0D83    8B 57 16                  MOV         DX,word ptr 0x16[BX] 
-0D86    9A 00 00 00 00            CALL        strlen_ 
-0D8B    89 C2                     MOV         DX,AX 
-0D8D    8E 5E CC                  MOV         DS,word ptr -0x34[BP] 
-0D90    8B 5E CE                  MOV         BX,word ptr -0x32[BP] 
-0D93    83 7F 0A 00               CMP         word ptr 0xa[BX],0x0000 
-0D97    7F 03                     JG          L$85 
-0D99                          L$84:
-0D99    E9 73 F6                  JMP         L$8 
-0D9C                          L$85:
-0D9C    8B 5E F8                  MOV         BX,word ptr -0x8[BP] 
-0D9F    8B 7E CE                  MOV         DI,word ptr -0x32[BP] 
-0DA2    3B 5D 04                  CMP         BX,word ptr 0x4[DI] 
-0DA5    7E F2                     JLE         L$84 
-0DA7    3B 46 FA                  CMP         AX,word ptr -0x6[BP] 
-0DAA    7E ED                     JLE         L$84 
-0DAC    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-0DAF    89 FB                     MOV         BX,DI 
-0DB1    3B 47 04                  CMP         AX,word ptr 0x4[BX] 
-0DB4    7D 06                     JGE         L$86 
-0DB6    8B 47 04                  MOV         AX,word ptr 0x4[BX] 
-0DB9    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-0DBC                          L$86:
-0DBC    3B 56 F8                  CMP         DX,word ptr -0x8[BP] 
-0DBF    7D 03                     JGE         L$87 
-0DC1    89 56 F8                  MOV         word ptr -0x8[BP],DX 
-0DC4                          L$87:
-0DC4    FF 76 FA                  PUSH        word ptr -0x6[BP] 
-0DC7    8E 5E CC                  MOV         DS,word ptr -0x34[BP] 
-0DCA    8B 5E CE                  MOV         BX,word ptr -0x32[BP] 
-0DCD    FF 77 04                  PUSH        word ptr 0x4[BX] 
-0DD0    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
-0DD3    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
-0DD6    8B 46 CE                  MOV         AX,word ptr -0x32[BP] 
-0DD9    8C DA                     MOV         DX,DS 
-0DDB    0E                        PUSH        CS 
-0DDC    E8 00 00                  CALL        int far TextFieldNode::GetBufferPixelWidth( Node far *, int, int ) 
-0DDF    89 C7                     MOV         DI,AX 
-0DE1    89 46 E6                  MOV         word ptr -0x1a[BP],AX 
-0DE4    FF 76 F8                  PUSH        word ptr -0x8[BP] 
-0DE7    8E 5E CC                  MOV         DS,word ptr -0x34[BP] 
-0DEA    8B 5E CE                  MOV         BX,word ptr -0x32[BP] 
-0DED    FF 77 04                  PUSH        word ptr 0x4[BX] 
-0DF0    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
-0DF3    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
-0DF6    8B 46 CE                  MOV         AX,word ptr -0x32[BP] 
-0DF9    8C DA                     MOV         DX,DS 
-0DFB    0E                        PUSH        CS 
-0DFC    E8 00 00                  CALL        int far TextFieldNode::GetBufferPixelWidth( Node far *, int, int ) 
-0DFF    89 46 E8                  MOV         word ptr -0x18[BP],AX 
-0E02    39 F8                     CMP         AX,DI 
-0E04    7E 93                     JLE         L$84 
-0E06    B9 08 00                  MOV         CX,0x0008 
-0E09    16                        PUSH        SS 
-0E0A    07                        POP         ES 
-0E0B    8D 7E D0                  LEA         DI,-0x30[BP] 
-0E0E    8E 5E EA                  MOV         DS,word ptr -0x16[BP] 
-0E11    F3 A5                     REP MOVSW   
-0E13    C5 5E 0A                  LDS         BX,dword ptr 0xa[BP] 
-0E16    8B 47 03                  MOV         AX,word ptr 0x3[BX] 
-0E19    40                        INC         AX 
-0E1A    8B 5F 03                  MOV         BX,word ptr 0x3[BX] 
-0E1D    8B 76 0A                  MOV         SI,word ptr 0xa[BP] 
-0E20    03 5C 07                  ADD         BX,word ptr 0x7[SI] 
-0E23    4B                        DEC         BX 
-0E24    4B                        DEC         BX 
-0E25    3B 46 D4                  CMP         AX,word ptr -0x2c[BP] 
-0E28    7E 03                     JLE         L$88 
-0E2A    89 46 D4                  MOV         word ptr -0x2c[BP],AX 
-0E2D                          L$88:
-0E2D    3B 5E D8                  CMP         BX,word ptr -0x28[BP] 
-0E30    7D 03                     JGE         L$89 
-0E32    89 5E D8                  MOV         word ptr -0x28[BP],BX 
-0E35                          L$89:
-0E35    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
-0E3A    C4 37                     LES         SI,dword ptr [BX] 
-0E3C    89 D8                     MOV         AX,BX 
-0E3E    8C DA                     MOV         DX,DS 
-0E40    26 FF 5C 0C               CALL        dword ptr ES:0xc[SI] 
-0E44    8B 7E E6                  MOV         DI,word ptr -0x1a[BP] 
-0E47    C5 5E 0A                  LDS         BX,dword ptr 0xa[BP] 
-0E4A    03 7F 03                  ADD         DI,word ptr 0x3[BX] 
-0E4D    83 C7 04                  ADD         DI,0x0004 
-0E50    8B 47 05                  MOV         AX,word ptr 0x5[BX] 
-0E53    40                        INC         AX 
-0E54    40                        INC         AX 
-0E55    89 46 EE                  MOV         word ptr -0x12[BP],AX 
-0E58    36 C5 1E 00 00            LDS         BX,dword ptr SS:VideoDriver far * far Platform::video 
-0E5D    8A 47 08                  MOV         AL,byte ptr 0x8[BX] 
-0E60    88 46 FE                  MOV         byte ptr -0x2[BP],AL 
-0E63    8A 47 09                  MOV         AL,byte ptr 0x9[BX] 
-0E66    C5 5E D0                  LDS         BX,dword ptr -0x30[BP] 
-0E69    C5 77 0A                  LDS         SI,dword ptr 0xa[BX] 
-0E6C    30 E4                     XOR         AH,AH 
-0E6E    50                        PUSH        AX 
-0E6F    C4 5E F0                  LES         BX,dword ptr -0x10[BP] 
-0E72    26 8A 87 60 04            MOV         AL,byte ptr ES:0x460[BX] 
+0D49                          void far TextFieldNode::DrawSelection( DrawContext far &, Node far * ):
+0D49    56                        PUSH        SI 
+0D4A    57                        PUSH        DI 
+0D4B    55                        PUSH        BP 
+0D4C    89 E5                     MOV         BP,SP 
+0D4E    83 EC 30                  SUB         SP,0x0030 
+0D51    50                        PUSH        AX 
+0D52    52                        PUSH        DX 
+0D53    89 DE                     MOV         SI,BX 
+0D55    89 4E EA                  MOV         word ptr -0x16[BP],CX 
+0D58    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
+0D5B    89 5E F4                  MOV         word ptr -0xc[BP],BX 
+0D5E    8B 46 0C                  MOV         AX,word ptr 0xc[BP] 
+0D61    89 46 F6                  MOV         word ptr -0xa[BP],AX 
+0D64    89 D8                     MOV         AX,BX 
+0D66    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
+0D69    9A 00 00 00 00            CALL        Font far * far Node::GetStyleFont() 
+0D6E    89 46 F0                  MOV         word ptr -0x10[BP],AX 
+0D71    89 56 F2                  MOV         word ptr -0xe[BP],DX 
+0D74    8E 5E CC                  MOV         DS,word ptr -0x34[BP] 
+0D77    8B 5E CE                  MOV         BX,word ptr -0x32[BP] 
+0D7A    8B 47 08                  MOV         AX,word ptr 0x8[BX] 
+0D7D    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+0D80    03 47 0A                  ADD         AX,word ptr 0xa[BX] 
+0D83    89 46 F8                  MOV         word ptr -0x8[BP],AX 
+0D86    C5 5E 0A                  LDS         BX,dword ptr 0xa[BP] 
+0D89    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
+0D8C    8B 57 16                  MOV         DX,word ptr 0x16[BX] 
+0D8F    9A 00 00 00 00            CALL        strlen_ 
+0D94    89 C2                     MOV         DX,AX 
+0D96    8E 5E CC                  MOV         DS,word ptr -0x34[BP] 
+0D99    8B 5E CE                  MOV         BX,word ptr -0x32[BP] 
+0D9C    83 7F 0A 00               CMP         word ptr 0xa[BX],0x0000 
+0DA0    7F 03                     JG          L$86 
+0DA2                          L$85:
+0DA2    E9 6A F6                  JMP         L$8 
+0DA5                          L$86:
+0DA5    8B 5E F8                  MOV         BX,word ptr -0x8[BP] 
+0DA8    8B 7E CE                  MOV         DI,word ptr -0x32[BP] 
+0DAB    3B 5D 04                  CMP         BX,word ptr 0x4[DI] 
+0DAE    7E F2                     JLE         L$85 
+0DB0    3B 46 FA                  CMP         AX,word ptr -0x6[BP] 
+0DB3    7E ED                     JLE         L$85 
+0DB5    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+0DB8    89 FB                     MOV         BX,DI 
+0DBA    3B 47 04                  CMP         AX,word ptr 0x4[BX] 
+0DBD    7D 06                     JGE         L$87 
+0DBF    8B 47 04                  MOV         AX,word ptr 0x4[BX] 
+0DC2    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+0DC5                          L$87:
+0DC5    3B 56 F8                  CMP         DX,word ptr -0x8[BP] 
+0DC8    7D 03                     JGE         L$88 
+0DCA    89 56 F8                  MOV         word ptr -0x8[BP],DX 
+0DCD                          L$88:
+0DCD    FF 76 FA                  PUSH        word ptr -0x6[BP] 
+0DD0    8E 5E CC                  MOV         DS,word ptr -0x34[BP] 
+0DD3    8B 5E CE                  MOV         BX,word ptr -0x32[BP] 
+0DD6    FF 77 04                  PUSH        word ptr 0x4[BX] 
+0DD9    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
+0DDC    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
+0DDF    8B 46 CE                  MOV         AX,word ptr -0x32[BP] 
+0DE2    8C DA                     MOV         DX,DS 
+0DE4    0E                        PUSH        CS 
+0DE5    E8 00 00                  CALL        int far TextFieldNode::GetBufferPixelWidth( Node far *, int, int ) 
+0DE8    89 C7                     MOV         DI,AX 
+0DEA    89 46 E6                  MOV         word ptr -0x1a[BP],AX 
+0DED    FF 76 F8                  PUSH        word ptr -0x8[BP] 
+0DF0    8E 5E CC                  MOV         DS,word ptr -0x34[BP] 
+0DF3    8B 5E CE                  MOV         BX,word ptr -0x32[BP] 
+0DF6    FF 77 04                  PUSH        word ptr 0x4[BX] 
+0DF9    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
+0DFC    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
+0DFF    8B 46 CE                  MOV         AX,word ptr -0x32[BP] 
+0E02    8C DA                     MOV         DX,DS 
+0E04    0E                        PUSH        CS 
+0E05    E8 00 00                  CALL        int far TextFieldNode::GetBufferPixelWidth( Node far *, int, int ) 
+0E08    89 46 E8                  MOV         word ptr -0x18[BP],AX 
+0E0B    39 F8                     CMP         AX,DI 
+0E0D    7E 93                     JLE         L$85 
+0E0F    B9 08 00                  MOV         CX,0x0008 
+0E12    16                        PUSH        SS 
+0E13    07                        POP         ES 
+0E14    8D 7E D0                  LEA         DI,-0x30[BP] 
+0E17    8E 5E EA                  MOV         DS,word ptr -0x16[BP] 
+0E1A    F3 A5                     REP MOVSW   
+0E1C    C5 5E 0A                  LDS         BX,dword ptr 0xa[BP] 
+0E1F    8B 47 03                  MOV         AX,word ptr 0x3[BX] 
+0E22    40                        INC         AX 
+0E23    8B 5F 03                  MOV         BX,word ptr 0x3[BX] 
+0E26    8B 76 0A                  MOV         SI,word ptr 0xa[BP] 
+0E29    03 5C 07                  ADD         BX,word ptr 0x7[SI] 
+0E2C    4B                        DEC         BX 
+0E2D    4B                        DEC         BX 
+0E2E    3B 46 D4                  CMP         AX,word ptr -0x2c[BP] 
+0E31    7E 03                     JLE         L$89 
+0E33    89 46 D4                  MOV         word ptr -0x2c[BP],AX 
+0E36                          L$89:
+0E36    3B 5E D8                  CMP         BX,word ptr -0x28[BP] 
+0E39    7D 03                     JGE         L$90 
+0E3B    89 5E D8                  MOV         word ptr -0x28[BP],BX 
+0E3E                          L$90:
+0E3E    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
+0E43    C4 37                     LES         SI,dword ptr [BX] 
+0E45    89 D8                     MOV         AX,BX 
+0E47    8C DA                     MOV         DX,DS 
+0E49    26 FF 5C 0C               CALL        dword ptr ES:0xc[SI] 
+0E4D    8B 7E E6                  MOV         DI,word ptr -0x1a[BP] 
+0E50    C5 5E 0A                  LDS         BX,dword ptr 0xa[BP] 
+0E53    03 7F 03                  ADD         DI,word ptr 0x3[BX] 
+0E56    83 C7 04                  ADD         DI,0x0004 
+0E59    8B 47 05                  MOV         AX,word ptr 0x5[BX] 
+0E5C    40                        INC         AX 
+0E5D    40                        INC         AX 
+0E5E    89 46 EE                  MOV         word ptr -0x12[BP],AX 
+0E61    36 C5 1E 00 00            LDS         BX,dword ptr SS:VideoDriver far * far Platform::video 
+0E66    8A 47 08                  MOV         AL,byte ptr 0x8[BX] 
+0E69    88 46 FE                  MOV         byte ptr -0x2[BP],AL 
+0E6C    8A 47 09                  MOV         AL,byte ptr 0x9[BX] 
+0E6F    C5 5E D0                  LDS         BX,dword ptr -0x30[BP] 
+0E72    C5 77 0A                  LDS         SI,dword ptr 0xa[BX] 
+0E75    30 E4                     XOR         AH,AH 
 0E77    50                        PUSH        AX 
-0E78    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
-0E7B    2B 46 E6                  SUB         AX,word ptr -0x1a[BP] 
-0E7E    50                        PUSH        AX 
-0E7F    FF 76 EE                  PUSH        word ptr -0x12[BP] 
-0E82    57                        PUSH        DI 
-0E83    8C D1                     MOV         CX,SS 
-0E85    8D 5E D0                  LEA         BX,-0x30[BP] 
-0E88    8B 46 D0                  MOV         AX,word ptr -0x30[BP] 
-0E8B    8B 56 D2                  MOV         DX,word ptr -0x2e[BP] 
-0E8E    FF 5C 0C                  CALL        dword ptr 0xc[SI] 
-0E91    C5 5E F4                  LDS         BX,dword ptr -0xc[BP] 
-0E94    8B 5F 14                  MOV         BX,word ptr 0x14[BX] 
-0E97    8B 76 F4                  MOV         SI,word ptr -0xc[BP] 
-0E9A    8B 4C 16                  MOV         CX,word ptr 0x16[SI] 
-0E9D    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-0EA0    01 D8                     ADD         AX,BX 
-0EA2    89 46 EC                  MOV         word ptr -0x14[BP],AX 
-0EA5    8E D9                     MOV         DS,CX 
-0EA7    03 5E F8                  ADD         BX,word ptr -0x8[BP] 
-0EAA    8A 07                     MOV         AL,byte ptr [BX] 
-0EAC    88 46 FC                  MOV         byte ptr -0x4[BP],AL 
-0EAF    C6 07 00                  MOV         byte ptr [BX],0x00 
-0EB2    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
-0EB5    89 F3                     MOV         BX,SI 
-0EB7    80 7F 1E 00               CMP         byte ptr 0x1e[BX],0x00 
-0EBB    74 25                     JE          L$90 
-0EBD    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
-0EC0    30 E4                     XOR         AH,AH 
-0EC2    50                        PUSH        AX 
-0EC3    FF 76 EE                  PUSH        word ptr -0x12[BP] 
-0EC6    57                        PUSH        DI 
-0EC7    51                        PUSH        CX 
-0EC8    FF 76 EC                  PUSH        word ptr -0x14[BP] 
-0ECB    FF 76 F2                  PUSH        word ptr -0xe[BP] 
-0ECE    FF 76 F0                  PUSH        word ptr -0x10[BP] 
-0ED1    8C D1                     MOV         CX,SS 
-0ED3    8D 5E D0                  LEA         BX,-0x30[BP] 
-0ED6    8B 46 CE                  MOV         AX,word ptr -0x32[BP] 
-0ED9    8B 56 CC                  MOV         DX,word ptr -0x34[BP] 
-0EDC    0E                        PUSH        CS 
-0EDD    E8 00 00                  CALL        void far TextFieldNode::DrawPasswordString( DrawContext far &, Font far *, char const far *, int, int, char unsigned ) 
-0EE0    EB 50                     JMP         L$91 
-0EE2                          L$90:
-0EE2    8B 5E D0                  MOV         BX,word ptr -0x30[BP] 
-0EE5    89 5E E0                  MOV         word ptr -0x20[BP],BX 
-0EE8    8B 46 D2                  MOV         AX,word ptr -0x2e[BP] 
-0EEB    89 46 E2                  MOV         word ptr -0x1e[BP],AX 
-0EEE    8E D8                     MOV         DS,AX 
-0EF0    8B 77 0A                  MOV         SI,word ptr 0xa[BX] 
-0EF3    8B 47 0C                  MOV         AX,word ptr 0xc[BX] 
-0EF6    89 46 E4                  MOV         word ptr -0x1c[BP],AX 
-0EF9    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
-0EFC    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-0EFF    9A 00 00 00 00            CALL        ElementStyle const far & far Node::GetStyle() 
-0F04    89 C3                     MOV         BX,AX 
-0F06    8E DA                     MOV         DS,DX 
-0F08    8A 07                     MOV         AL,byte ptr [BX] 
-0F0A    34 80                     XOR         AL,0x80 
-0F0C    04 80                     ADD         AL,0x80 
-0F0E    98                        CBW         
-0F0F    50                        PUSH        AX 
-0F10    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
-0F13    30 E4                     XOR         AH,AH 
-0F15    50                        PUSH        AX 
-0F16    FF 76 EE                  PUSH        word ptr -0x12[BP] 
-0F19    57                        PUSH        DI 
-0F1A    51                        PUSH        CX 
-0F1B    FF 76 EC                  PUSH        word ptr -0x14[BP] 
-0F1E    FF 76 F2                  PUSH        word ptr -0xe[BP] 
-0F21    FF 76 F0                  PUSH        word ptr -0x10[BP] 
-0F24    8C D1                     MOV         CX,SS 
-0F26    8D 5E D0                  LEA         BX,-0x30[BP] 
-0F29    8B 46 E0                  MOV         AX,word ptr -0x20[BP] 
-0F2C    C5 56 E2                  LDS         DX,dword ptr -0x1e[BP] 
-0F2F    FF 5C 14                  CALL        dword ptr 0x14[SI] 
-0F32                          L$91:
-0F32    C5 5E F4                  LDS         BX,dword ptr -0xc[BP] 
-0F35    8B 5F 14                  MOV         BX,word ptr 0x14[BX] 
-0F38    8B 76 F4                  MOV         SI,word ptr -0xc[BP] 
-0F3B    8E 5C 16                  MOV         DS,word ptr 0x16[SI] 
-0F3E    03 5E F8                  ADD         BX,word ptr -0x8[BP] 
-0F41    8A 46 FC                  MOV         AL,byte ptr -0x4[BP] 
-0F44    88 07                     MOV         byte ptr [BX],AL 
-0F46    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
-0F4B    C4 37                     LES         SI,dword ptr [BX] 
-0F4D    89 D8                     MOV         AX,BX 
-0F4F    8C DA                     MOV         DX,DS 
-0F51    26 FF 5C 10               CALL        dword ptr ES:0x10[SI] 
-0F55    E9 B7 F4                  JMP         L$8 
+0E78    C4 5E F0                  LES         BX,dword ptr -0x10[BP] 
+0E7B    26 8A 87 60 04            MOV         AL,byte ptr ES:0x460[BX] 
+0E80    50                        PUSH        AX 
+0E81    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
+0E84    2B 46 E6                  SUB         AX,word ptr -0x1a[BP] 
+0E87    50                        PUSH        AX 
+0E88    FF 76 EE                  PUSH        word ptr -0x12[BP] 
+0E8B    57                        PUSH        DI 
+0E8C    8C D1                     MOV         CX,SS 
+0E8E    8D 5E D0                  LEA         BX,-0x30[BP] 
+0E91    8B 46 D0                  MOV         AX,word ptr -0x30[BP] 
+0E94    8B 56 D2                  MOV         DX,word ptr -0x2e[BP] 
+0E97    FF 5C 0C                  CALL        dword ptr 0xc[SI] 
+0E9A    C5 5E F4                  LDS         BX,dword ptr -0xc[BP] 
+0E9D    8B 5F 14                  MOV         BX,word ptr 0x14[BX] 
+0EA0    8B 76 F4                  MOV         SI,word ptr -0xc[BP] 
+0EA3    8B 4C 16                  MOV         CX,word ptr 0x16[SI] 
+0EA6    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+0EA9    01 D8                     ADD         AX,BX 
+0EAB    89 46 EC                  MOV         word ptr -0x14[BP],AX 
+0EAE    8E D9                     MOV         DS,CX 
+0EB0    03 5E F8                  ADD         BX,word ptr -0x8[BP] 
+0EB3    8A 07                     MOV         AL,byte ptr [BX] 
+0EB5    88 46 FC                  MOV         byte ptr -0x4[BP],AL 
+0EB8    C6 07 00                  MOV         byte ptr [BX],0x00 
+0EBB    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
+0EBE    89 F3                     MOV         BX,SI 
+0EC0    80 7F 1E 00               CMP         byte ptr 0x1e[BX],0x00 
+0EC4    74 25                     JE          L$91 
+0EC6    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
+0EC9    30 E4                     XOR         AH,AH 
+0ECB    50                        PUSH        AX 
+0ECC    FF 76 EE                  PUSH        word ptr -0x12[BP] 
+0ECF    57                        PUSH        DI 
+0ED0    51                        PUSH        CX 
+0ED1    FF 76 EC                  PUSH        word ptr -0x14[BP] 
+0ED4    FF 76 F2                  PUSH        word ptr -0xe[BP] 
+0ED7    FF 76 F0                  PUSH        word ptr -0x10[BP] 
+0EDA    8C D1                     MOV         CX,SS 
+0EDC    8D 5E D0                  LEA         BX,-0x30[BP] 
+0EDF    8B 46 CE                  MOV         AX,word ptr -0x32[BP] 
+0EE2    8B 56 CC                  MOV         DX,word ptr -0x34[BP] 
+0EE5    0E                        PUSH        CS 
+0EE6    E8 00 00                  CALL        void far TextFieldNode::DrawPasswordString( DrawContext far &, Font far *, char const far *, int, int, char unsigned ) 
+0EE9    EB 50                     JMP         L$92 
+0EEB                          L$91:
+0EEB    8B 5E D0                  MOV         BX,word ptr -0x30[BP] 
+0EEE    89 5E E0                  MOV         word ptr -0x20[BP],BX 
+0EF1    8B 46 D2                  MOV         AX,word ptr -0x2e[BP] 
+0EF4    89 46 E2                  MOV         word ptr -0x1e[BP],AX 
+0EF7    8E D8                     MOV         DS,AX 
+0EF9    8B 77 0A                  MOV         SI,word ptr 0xa[BX] 
+0EFC    8B 47 0C                  MOV         AX,word ptr 0xc[BX] 
+0EFF    89 46 E4                  MOV         word ptr -0x1c[BP],AX 
+0F02    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
+0F05    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
+0F08    9A 00 00 00 00            CALL        ElementStyle const far & far Node::GetStyle() 
+0F0D    89 C3                     MOV         BX,AX 
+0F0F    8E DA                     MOV         DS,DX 
+0F11    8A 07                     MOV         AL,byte ptr [BX] 
+0F13    34 80                     XOR         AL,0x80 
+0F15    04 80                     ADD         AL,0x80 
+0F17    98                        CBW         
+0F18    50                        PUSH        AX 
+0F19    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
+0F1C    30 E4                     XOR         AH,AH 
+0F1E    50                        PUSH        AX 
+0F1F    FF 76 EE                  PUSH        word ptr -0x12[BP] 
+0F22    57                        PUSH        DI 
+0F23    51                        PUSH        CX 
+0F24    FF 76 EC                  PUSH        word ptr -0x14[BP] 
+0F27    FF 76 F2                  PUSH        word ptr -0xe[BP] 
+0F2A    FF 76 F0                  PUSH        word ptr -0x10[BP] 
+0F2D    8C D1                     MOV         CX,SS 
+0F2F    8D 5E D0                  LEA         BX,-0x30[BP] 
+0F32    8B 46 E0                  MOV         AX,word ptr -0x20[BP] 
+0F35    C5 56 E2                  LDS         DX,dword ptr -0x1e[BP] 
+0F38    FF 5C 14                  CALL        dword ptr 0x14[SI] 
+0F3B                          L$92:
+0F3B    C5 5E F4                  LDS         BX,dword ptr -0xc[BP] 
+0F3E    8B 5F 14                  MOV         BX,word ptr 0x14[BX] 
+0F41    8B 76 F4                  MOV         SI,word ptr -0xc[BP] 
+0F44    8E 5C 16                  MOV         DS,word ptr 0x16[SI] 
+0F47    03 5E F8                  ADD         BX,word ptr -0x8[BP] 
+0F4A    8A 46 FC                  MOV         AL,byte ptr -0x4[BP] 
+0F4D    88 07                     MOV         byte ptr [BX],AL 
+0F4F    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
+0F54    C4 37                     LES         SI,dword ptr [BX] 
+0F56    89 D8                     MOV         AX,BX 
+0F58    8C DA                     MOV         DX,DS 
+0F5A    26 FF 5C 10               CALL        dword ptr ES:0x10[SI] 
+0F5E    E9 AE F4                  JMP         L$8 
 
-Routine Size: 536 bytes,    Routine Base: Field_TEXT + 0D40
+Routine Size: 536 bytes,    Routine Base: Field_TEXT + 0D49
 
-0F58                          void far TextFieldNode::RedrawModified( Node far *, int ):
-0F58    56                        PUSH        SI 
-0F59    57                        PUSH        DI 
-0F5A    55                        PUSH        BP 
-0F5B    89 E5                     MOV         BP,SP 
-0F5D    83 EC 24                  SUB         SP,0x0024 
-0F60    50                        PUSH        AX 
-0F61    52                        PUSH        DX 
-0F62    89 DE                     MOV         SI,BX 
-0F64    89 4E FA                  MOV         word ptr -0x6[BP],CX 
-0F67    89 D8                     MOV         AX,BX 
-0F69    89 CA                     MOV         DX,CX 
-0F6B    9A 00 00 00 00            CALL        Font far * far Node::GetStyleFont() 
-0F70    89 46 F4                  MOV         word ptr -0xc[BP],AX 
-0F73    89 56 F6                  MOV         word ptr -0xa[BP],DX 
-0F76    36 C5 1E 00 00            LDS         BX,dword ptr SS:VideoDriver far * far Platform::video 
-0F7B    8A 47 09                  MOV         AL,byte ptr 0x9[BX] 
-0F7E    88 46 FE                  MOV         byte ptr -0x2[BP],AL 
-0F81    8A 47 08                  MOV         AL,byte ptr 0x8[BX] 
-0F84    88 46 FC                  MOV         byte ptr -0x4[BP],AL 
-0F87    8E D9                     MOV         DS,CX 
-0F89    8B 5C 03                  MOV         BX,word ptr 0x3[SI] 
-0F8C    03 5C 07                  ADD         BX,word ptr 0x7[SI] 
-0F8F    4B                        DEC         BX 
-0F90    4B                        DEC         BX 
-0F91    89 5E E4                  MOV         word ptr -0x1c[BP],BX 
-0F94    FF 76 0A                  PUSH        word ptr 0xa[BP] 
-0F97    8E 5E D8                  MOV         DS,word ptr -0x28[BP] 
-0F9A    8B 5E DA                  MOV         BX,word ptr -0x26[BP] 
-0F9D    FF 77 04                  PUSH        word ptr 0x4[BX] 
-0FA0    89 F3                     MOV         BX,SI 
-0FA2    8B 46 DA                  MOV         AX,word ptr -0x26[BP] 
-0FA5    8C DA                     MOV         DX,DS 
-0FA7    0E                        PUSH        CS 
-0FA8    E8 00 00                  CALL        int far TextFieldNode::GetBufferPixelWidth( Node far *, int, int ) 
-0FAB    05 04 00                  ADD         AX,0x0004 
-0FAE    89 46 F8                  MOV         word ptr -0x8[BP],AX 
-0FB1    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-0FB4    8B 44 07                  MOV         AX,word ptr 0x7[SI] 
-0FB7    48                        DEC         AX 
-0FB8    48                        DEC         AX 
-0FB9    2B 46 F8                  SUB         AX,word ptr -0x8[BP] 
-0FBC    89 46 F2                  MOV         word ptr -0xe[BP],AX 
-0FBF    8B 44 03                  MOV         AX,word ptr 0x3[SI] 
-0FC2    01 46 F8                  ADD         word ptr -0x8[BP],AX 
-0FC5    1E                        PUSH        DS 
-0FC6    56                        PUSH        SI 
-0FC7    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
-0FCB    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
-0FD0    05 E0 02                  ADD         AX,0x02e0 
-0FD3    8C D1                     MOV         CX,SS 
-0FD5    8D 5E DC                  LEA         BX,-0x24[BP] 
-0FD8    9A 00 00 00 00            CALL        void far PageRenderer::GenerateDrawContext( DrawContext far &, Node far * ) 
-0FDD    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
-0FE2    C4 3F                     LES         DI,dword ptr [BX] 
-0FE4    89 D8                     MOV         AX,BX 
-0FE6    8C DA                     MOV         DX,DS 
-0FE8    26 FF 5D 0C               CALL        dword ptr ES:0xc[DI] 
-0FEC    C5 5E DC                  LDS         BX,dword ptr -0x24[BP] 
-0FEF    C5 7F 0A                  LDS         DI,dword ptr 0xa[BX] 
-0FF2    8A 5E FC                  MOV         BL,byte ptr -0x4[BP] 
-0FF5    30 FF                     XOR         BH,BH 
-0FF7    53                        PUSH        BX 
-0FF8    8E 46 FA                  MOV         ES,word ptr -0x6[BP] 
-0FFB    26 8B 44 09               MOV         AX,word ptr ES:0x9[SI] 
-0FFF    2D 04 00                  SUB         AX,0x0004 
-1002    50                        PUSH        AX 
-1003    FF 76 F2                  PUSH        word ptr -0xe[BP] 
-1006    26 8B 44 05               MOV         AX,word ptr ES:0x5[SI] 
-100A    40                        INC         AX 
-100B    40                        INC         AX 
-100C    50                        PUSH        AX 
-100D    FF 76 F8                  PUSH        word ptr -0x8[BP] 
-1010    8C D1                     MOV         CX,SS 
-1012    8D 5E DC                  LEA         BX,-0x24[BP] 
-1015    8B 46 DC                  MOV         AX,word ptr -0x24[BP] 
-1018    8B 56 DE                  MOV         DX,word ptr -0x22[BP] 
-101B    FF 5D 0C                  CALL        dword ptr 0xc[DI] 
-101E    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-1021    80 7C 1E 00               CMP         byte ptr 0x1e[SI],0x00 
-1025    74 31                     JE          L$92 
-1027    8A 5E FE                  MOV         BL,byte ptr -0x2[BP] 
-102A    30 FF                     XOR         BH,BH 
-102C    53                        PUSH        BX 
-102D    8B 44 05                  MOV         AX,word ptr 0x5[SI] 
+0F61                          void far TextFieldNode::RedrawModified( Node far *, int ):
+0F61    56                        PUSH        SI 
+0F62    57                        PUSH        DI 
+0F63    55                        PUSH        BP 
+0F64    89 E5                     MOV         BP,SP 
+0F66    83 EC 26                  SUB         SP,0x0026 
+0F69    50                        PUSH        AX 
+0F6A    52                        PUSH        DX 
+0F6B    89 DE                     MOV         SI,BX 
+0F6D    89 4E FA                  MOV         word ptr -0x6[BP],CX 
+0F70    89 5E F4                  MOV         word ptr -0xc[BP],BX 
+0F73    89 4E F6                  MOV         word ptr -0xa[BP],CX 
+0F76    89 D8                     MOV         AX,BX 
+0F78    89 CA                     MOV         DX,CX 
+0F7A    9A 00 00 00 00            CALL        Font far * far Node::GetStyleFont() 
+0F7F    89 46 F2                  MOV         word ptr -0xe[BP],AX 
+0F82    89 56 F0                  MOV         word ptr -0x10[BP],DX 
+0F85    51                        PUSH        CX 
+0F86    53                        PUSH        BX 
+0F87    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
+0F8B    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
+0F90    05 E0 02                  ADD         AX,0x02e0 
+0F93    8C D1                     MOV         CX,SS 
+0F95    8D 5E DA                  LEA         BX,-0x26[BP] 
+0F98    9A 00 00 00 00            CALL        void far PageRenderer::GenerateDrawContext( DrawContext far &, Node far * ) 
+0F9D    36 C5 1E 00 00            LDS         BX,dword ptr SS:VideoDriver far * far Platform::video 
+0FA2    8A 47 09                  MOV         AL,byte ptr 0x9[BX] 
+0FA5    88 46 FC                  MOV         byte ptr -0x4[BP],AL 
+0FA8    8A 47 08                  MOV         AL,byte ptr 0x8[BX] 
+0FAB    88 46 FE                  MOV         byte ptr -0x2[BP],AL 
+0FAE    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+0FB1    8B 44 03                  MOV         AX,word ptr 0x3[SI] 
+0FB4    40                        INC         AX 
+0FB5    8B 5C 03                  MOV         BX,word ptr 0x3[SI] 
+0FB8    03 5C 07                  ADD         BX,word ptr 0x7[SI] 
+0FBB    4B                        DEC         BX 
+0FBC    4B                        DEC         BX 
+0FBD    3B 46 DE                  CMP         AX,word ptr -0x22[BP] 
+0FC0    7E 03                     JLE         L$93 
+0FC2    89 46 DE                  MOV         word ptr -0x22[BP],AX 
+0FC5                          L$93:
+0FC5    3B 5E E2                  CMP         BX,word ptr -0x1e[BP] 
+0FC8    7D 03                     JGE         L$94 
+0FCA    89 5E E2                  MOV         word ptr -0x1e[BP],BX 
+0FCD                          L$94:
+0FCD    FF 76 0A                  PUSH        word ptr 0xa[BP] 
+0FD0    8E 5E D6                  MOV         DS,word ptr -0x2a[BP] 
+0FD3    8B 5E D8                  MOV         BX,word ptr -0x28[BP] 
+0FD6    FF 77 04                  PUSH        word ptr 0x4[BX] 
+0FD9    89 F3                     MOV         BX,SI 
+0FDB    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+0FDE    8B 46 D8                  MOV         AX,word ptr -0x28[BP] 
+0FE1    8C DA                     MOV         DX,DS 
+0FE3    0E                        PUSH        CS 
+0FE4    E8 00 00                  CALL        int far TextFieldNode::GetBufferPixelWidth( Node far *, int, int ) 
+0FE7    05 04 00                  ADD         AX,0x0004 
+0FEA    89 46 F8                  MOV         word ptr -0x8[BP],AX 
+0FED    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+0FF0    8B 4C 07                  MOV         CX,word ptr 0x7[SI] 
+0FF3    49                        DEC         CX 
+0FF4    49                        DEC         CX 
+0FF5    29 C1                     SUB         CX,AX 
+0FF7    85 C9                     TEST        CX,CX 
+0FF9    7F 03                     JG          L$95 
+0FFB    E9 43 FD                  JMP         L$84 
+0FFE                          L$95:
+0FFE    8B 44 03                  MOV         AX,word ptr 0x3[SI] 
+1001    01 46 F8                  ADD         word ptr -0x8[BP],AX 
+1004    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
+1009    C4 3F                     LES         DI,dword ptr [BX] 
+100B    89 D8                     MOV         AX,BX 
+100D    8C DA                     MOV         DX,DS 
+100F    26 FF 5D 0C               CALL        dword ptr ES:0xc[DI] 
+1013    C5 5E DA                  LDS         BX,dword ptr -0x26[BP] 
+1016    C5 7F 0A                  LDS         DI,dword ptr 0xa[BX] 
+1019    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
+101C    30 E4                     XOR         AH,AH 
+101E    50                        PUSH        AX 
+101F    8E 46 FA                  MOV         ES,word ptr -0x6[BP] 
+1022    26 8B 44 09               MOV         AX,word ptr ES:0x9[SI] 
+1026    2D 04 00                  SUB         AX,0x0004 
+1029    50                        PUSH        AX 
+102A    51                        PUSH        CX 
+102B    26 8B 44 05               MOV         AX,word ptr ES:0x5[SI] 
+102F    40                        INC         AX 
 1030    40                        INC         AX 
-1031    40                        INC         AX 
-1032    50                        PUSH        AX 
-1033    FF 76 F8                  PUSH        word ptr -0x8[BP] 
-1036    8B 54 14                  MOV         DX,word ptr 0x14[SI] 
-1039    8B 44 16                  MOV         AX,word ptr 0x16[SI] 
-103C    03 56 0A                  ADD         DX,word ptr 0xa[BP] 
-103F    50                        PUSH        AX 
-1040    52                        PUSH        DX 
-1041    FF 76 F6                  PUSH        word ptr -0xa[BP] 
-1044    FF 76 F4                  PUSH        word ptr -0xc[BP] 
-1047    8C D1                     MOV         CX,SS 
-1049    8D 5E DC                  LEA         BX,-0x24[BP] 
-104C    8B 46 DA                  MOV         AX,word ptr -0x26[BP] 
-104F    8B 56 D8                  MOV         DX,word ptr -0x28[BP] 
-1052    0E                        PUSH        CS 
-1053    E8 00 00                  CALL        void far TextFieldNode::DrawPasswordString( DrawContext far &, Font far *, char const far *, int, int, char unsigned ) 
-1056    EB 5E                     JMP         L$93 
-1058                          L$92:
-1058    8B 5E DC                  MOV         BX,word ptr -0x24[BP] 
-105B    89 5E EC                  MOV         word ptr -0x14[BP],BX 
-105E    8B 46 DE                  MOV         AX,word ptr -0x22[BP] 
-1061    89 46 EE                  MOV         word ptr -0x12[BP],AX 
-1064    8E D8                     MOV         DS,AX 
-1066    8B 7F 0A                  MOV         DI,word ptr 0xa[BX] 
-1069    8B 47 0C                  MOV         AX,word ptr 0xc[BX] 
-106C    89 46 F0                  MOV         word ptr -0x10[BP],AX 
-106F    89 F0                     MOV         AX,SI 
-1071    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
-1074    9A 00 00 00 00            CALL        ElementStyle const far & far Node::GetStyle() 
-1079    89 C3                     MOV         BX,AX 
-107B    8E DA                     MOV         DS,DX 
-107D    8A 07                     MOV         AL,byte ptr [BX] 
-107F    34 80                     XOR         AL,0x80 
-1081    04 80                     ADD         AL,0x80 
-1083    98                        CBW         
-1084    50                        PUSH        AX 
-1085    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
-1088    30 E4                     XOR         AH,AH 
-108A    50                        PUSH        AX 
-108B    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-108E    8B 44 05                  MOV         AX,word ptr 0x5[SI] 
-1091    40                        INC         AX 
-1092    40                        INC         AX 
-1093    50                        PUSH        AX 
-1094    FF 76 F8                  PUSH        word ptr -0x8[BP] 
-1097    8B 44 14                  MOV         AX,word ptr 0x14[SI] 
-109A    8B 54 16                  MOV         DX,word ptr 0x16[SI] 
-109D    03 46 0A                  ADD         AX,word ptr 0xa[BP] 
-10A0    52                        PUSH        DX 
-10A1    50                        PUSH        AX 
-10A2    FF 76 F6                  PUSH        word ptr -0xa[BP] 
-10A5    FF 76 F4                  PUSH        word ptr -0xc[BP] 
-10A8    8C D1                     MOV         CX,SS 
-10AA    8D 5E DC                  LEA         BX,-0x24[BP] 
-10AD    8B 46 EC                  MOV         AX,word ptr -0x14[BP] 
-10B0    C5 56 EE                  LDS         DX,dword ptr -0x12[BP] 
-10B3    FF 5D 14                  CALL        dword ptr 0x14[DI] 
-10B6                          L$93:
-10B6    FF 76 FA                  PUSH        word ptr -0x6[BP] 
-10B9    56                        PUSH        SI 
-10BA    8C D1                     MOV         CX,SS 
-10BC    8D 5E DC                  LEA         BX,-0x24[BP] 
-10BF    8B 46 DA                  MOV         AX,word ptr -0x26[BP] 
-10C2    8B 56 D8                  MOV         DX,word ptr -0x28[BP] 
-10C5    E9 5D FC                  JMP         L$82 
+1031    50                        PUSH        AX 
+1032    FF 76 F8                  PUSH        word ptr -0x8[BP] 
+1035    8C D1                     MOV         CX,SS 
+1037    8D 5E DA                  LEA         BX,-0x26[BP] 
+103A    8B 46 DA                  MOV         AX,word ptr -0x26[BP] 
+103D    8B 56 DC                  MOV         DX,word ptr -0x24[BP] 
+1040    FF 5D 0C                  CALL        dword ptr 0xc[DI] 
+1043    C5 5E F4                  LDS         BX,dword ptr -0xc[BP] 
+1046    80 7F 1E 00               CMP         byte ptr 0x1e[BX],0x00 
+104A    74 37                     JE          L$96 
+104C    8A 46 FC                  MOV         AL,byte ptr -0x4[BP] 
+104F    30 E4                     XOR         AH,AH 
+1051    50                        PUSH        AX 
+1052    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+1055    8B 44 05                  MOV         AX,word ptr 0x5[SI] 
+1058    40                        INC         AX 
+1059    40                        INC         AX 
+105A    50                        PUSH        AX 
+105B    FF 76 F8                  PUSH        word ptr -0x8[BP] 
+105E    8E 5E F6                  MOV         DS,word ptr -0xa[BP] 
+1061    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
+1064    8B 57 16                  MOV         DX,word ptr 0x16[BX] 
+1067    03 46 0A                  ADD         AX,word ptr 0xa[BP] 
+106A    52                        PUSH        DX 
+106B    50                        PUSH        AX 
+106C    FF 76 F0                  PUSH        word ptr -0x10[BP] 
+106F    FF 76 F2                  PUSH        word ptr -0xe[BP] 
+1072    8C D1                     MOV         CX,SS 
+1074    8D 5E DA                  LEA         BX,-0x26[BP] 
+1077    8B 46 D8                  MOV         AX,word ptr -0x28[BP] 
+107A    8B 56 D6                  MOV         DX,word ptr -0x2a[BP] 
+107D    0E                        PUSH        CS 
+107E    E8 00 00                  CALL        void far TextFieldNode::DrawPasswordString( DrawContext far &, Font far *, char const far *, int, int, char unsigned ) 
+1081    EB 61                     JMP         L$97 
+1083                          L$96:
+1083    8B 5E DA                  MOV         BX,word ptr -0x26[BP] 
+1086    89 5E EA                  MOV         word ptr -0x16[BP],BX 
+1089    8B 46 DC                  MOV         AX,word ptr -0x24[BP] 
+108C    89 46 EC                  MOV         word ptr -0x14[BP],AX 
+108F    8E D8                     MOV         DS,AX 
+1091    8B 7F 0A                  MOV         DI,word ptr 0xa[BX] 
+1094    8B 47 0C                  MOV         AX,word ptr 0xc[BX] 
+1097    89 46 EE                  MOV         word ptr -0x12[BP],AX 
+109A    89 F0                     MOV         AX,SI 
+109C    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
+109F    9A 00 00 00 00            CALL        ElementStyle const far & far Node::GetStyle() 
+10A4    89 C3                     MOV         BX,AX 
+10A6    8E DA                     MOV         DS,DX 
+10A8    8A 07                     MOV         AL,byte ptr [BX] 
+10AA    34 80                     XOR         AL,0x80 
+10AC    04 80                     ADD         AL,0x80 
+10AE    98                        CBW         
+10AF    50                        PUSH        AX 
+10B0    8A 46 FC                  MOV         AL,byte ptr -0x4[BP] 
+10B3    30 E4                     XOR         AH,AH 
+10B5    50                        PUSH        AX 
+10B6    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+10B9    8B 44 05                  MOV         AX,word ptr 0x5[SI] 
+10BC    40                        INC         AX 
+10BD    40                        INC         AX 
+10BE    50                        PUSH        AX 
+10BF    FF 76 F8                  PUSH        word ptr -0x8[BP] 
+10C2    C5 5E F4                  LDS         BX,dword ptr -0xc[BP] 
+10C5    8B 47 14                  MOV         AX,word ptr 0x14[BX] 
+10C8    8B 57 16                  MOV         DX,word ptr 0x16[BX] 
+10CB    03 46 0A                  ADD         AX,word ptr 0xa[BP] 
+10CE    52                        PUSH        DX 
+10CF    50                        PUSH        AX 
+10D0    FF 76 F0                  PUSH        word ptr -0x10[BP] 
+10D3    FF 76 F2                  PUSH        word ptr -0xe[BP] 
+10D6    8C D1                     MOV         CX,SS 
+10D8    8D 5E DA                  LEA         BX,-0x26[BP] 
+10DB    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
+10DE    C5 56 EC                  LDS         DX,dword ptr -0x14[BP] 
+10E1    FF 5D 14                  CALL        dword ptr 0x14[DI] 
+10E4                          L$97:
+10E4    FF 76 FA                  PUSH        word ptr -0x6[BP] 
+10E7    56                        PUSH        SI 
+10E8    8C D1                     MOV         CX,SS 
+10EA    8D 5E DA                  LEA         BX,-0x26[BP] 
+10ED    8B 46 D8                  MOV         AX,word ptr -0x28[BP] 
+10F0    8B 56 D6                  MOV         DX,word ptr -0x2a[BP] 
+10F3    E9 38 FC                  JMP         L$82 
 
-Routine Size: 368 bytes,    Routine Base: Field_TEXT + 0F58
+Routine Size: 405 bytes,    Routine Base: Field_TEXT + 0F61
 
-10C8                          void far TextFieldNode::ShiftIntoView( Node far * ):
-10C8    56                        PUSH        SI 
-10C9    57                        PUSH        DI 
-10CA    55                        PUSH        BP 
-10CB    89 E5                     MOV         BP,SP 
-10CD    83 EC 06                  SUB         SP,0x0006 
-10D0    89 C6                     MOV         SI,AX 
-10D2    89 56 FC                  MOV         word ptr -0x4[BP],DX 
-10D5    89 DF                     MOV         DI,BX 
-10D7    89 4E FA                  MOV         word ptr -0x6[BP],CX 
-10DA    C6 46 FE 00               MOV         byte ptr -0x2[BP],0x00 
-10DE    8E DA                     MOV         DS,DX 
-10E0    83 7C 06 00               CMP         word ptr 0x6[SI],0x0000 
-10E4    7D 05                     JGE         L$94 
-10E6    C7 44 06 00 00            MOV         word ptr 0x6[SI],0x0000 
-10EB                          L$94:
-10EB    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
-10EE    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
-10F1    3B 44 04                  CMP         AX,word ptr 0x4[SI] 
-10F4    7D 05                     JGE         L$95 
-10F6    89 44 04                  MOV         word ptr 0x4[SI],AX 
-10F9    EB 33                     JMP         L$98 
-10FB                          L$95:
-10FB    50                        PUSH        AX 
-10FC                          L$96:
-10FC    FF 74 04                  PUSH        word ptr 0x4[SI] 
-10FF    89 FB                     MOV         BX,DI 
-1101    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-1104    89 F0                     MOV         AX,SI 
-1106    8C DA                     MOV         DX,DS 
-1108    0E                        PUSH        CS 
-1109    E8 00 00                  CALL        int far TextFieldNode::GetBufferPixelWidth( Node far *, int, int ) 
-110C    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-110F    8B 55 07                  MOV         DX,word ptr 0x7[DI] 
-1112    83 EA 04                  SUB         DX,0x0004 
-1115    39 D0                     CMP         AX,DX 
-1117    7E 0F                     JLE         L$97 
-1119    C6 46 FE 01               MOV         byte ptr -0x2[BP],0x01 
-111D    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
-1120    FF 44 04                  INC         word ptr 0x4[SI] 
-1123    FF 74 06                  PUSH        word ptr 0x6[SI] 
-1126    EB D4                     JMP         L$96 
-1128                          L$97:
-1128    80 7E FE 00               CMP         byte ptr -0x2[BP],0x00 
-112C    74 13                     JE          L$100 
-112E                          L$98:
-112E    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
-1131    FF 74 04                  PUSH        word ptr 0x4[SI] 
-1134    89 FB                     MOV         BX,DI 
-1136    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-1139                          L$99:
-1139    89 F0                     MOV         AX,SI 
-113B    8C DA                     MOV         DX,DS 
-113D    0E                        PUSH        CS 
-113E    E8 00 00                  CALL        void far TextFieldNode::RedrawModified( Node far *, int ) 
-1141                          L$100:
-1141    89 EC                     MOV         SP,BP 
-1143    5D                        POP         BP 
-1144    5F                        POP         DI 
-1145    5E                        POP         SI 
-1146    CB                        RETF        
+10F6                          void far TextFieldNode::ShiftIntoView( Node far * ):
+10F6    56                        PUSH        SI 
+10F7    57                        PUSH        DI 
+10F8    55                        PUSH        BP 
+10F9    89 E5                     MOV         BP,SP 
+10FB    83 EC 06                  SUB         SP,0x0006 
+10FE    89 C6                     MOV         SI,AX 
+1100    89 56 FC                  MOV         word ptr -0x4[BP],DX 
+1103    89 DF                     MOV         DI,BX 
+1105    89 4E FA                  MOV         word ptr -0x6[BP],CX 
+1108    C6 46 FE 00               MOV         byte ptr -0x2[BP],0x00 
+110C    8E DA                     MOV         DS,DX 
+110E    83 7C 06 00               CMP         word ptr 0x6[SI],0x0000 
+1112    7D 05                     JGE         L$98 
+1114    C7 44 06 00 00            MOV         word ptr 0x6[SI],0x0000 
+1119                          L$98:
+1119    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
+111C    8B 44 06                  MOV         AX,word ptr 0x6[SI] 
+111F    3B 44 04                  CMP         AX,word ptr 0x4[SI] 
+1122    7D 05                     JGE         L$99 
+1124    89 44 04                  MOV         word ptr 0x4[SI],AX 
+1127    EB 33                     JMP         L$102 
+1129                          L$99:
+1129    50                        PUSH        AX 
+112A                          L$100:
+112A    FF 74 04                  PUSH        word ptr 0x4[SI] 
+112D    89 FB                     MOV         BX,DI 
+112F    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+1132    89 F0                     MOV         AX,SI 
+1134    8C DA                     MOV         DX,DS 
+1136    0E                        PUSH        CS 
+1137    E8 00 00                  CALL        int far TextFieldNode::GetBufferPixelWidth( Node far *, int, int ) 
+113A    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+113D    8B 55 07                  MOV         DX,word ptr 0x7[DI] 
+1140    83 EA 04                  SUB         DX,0x0004 
+1143    39 D0                     CMP         AX,DX 
+1145    7E 0F                     JLE         L$101 
+1147    C6 46 FE 01               MOV         byte ptr -0x2[BP],0x01 
+114B    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
+114E    FF 44 04                  INC         word ptr 0x4[SI] 
+1151    FF 74 06                  PUSH        word ptr 0x6[SI] 
+1154    EB D4                     JMP         L$100 
+1156                          L$101:
+1156    80 7E FE 00               CMP         byte ptr -0x2[BP],0x00 
+115A    74 13                     JE          L$104 
+115C                          L$102:
+115C    8E 5E FC                  MOV         DS,word ptr -0x4[BP] 
+115F    FF 74 04                  PUSH        word ptr 0x4[SI] 
+1162    89 FB                     MOV         BX,DI 
+1164    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
+1167                          L$103:
+1167    89 F0                     MOV         AX,SI 
+1169    8C DA                     MOV         DX,DS 
+116B    0E                        PUSH        CS 
+116C    E8 00 00                  CALL        void far TextFieldNode::RedrawModified( Node far *, int ) 
+116F                          L$104:
+116F    89 EC                     MOV         SP,BP 
+1171    5D                        POP         BP 
+1172    5F                        POP         DI 
+1173    5E                        POP         SI 
+1174    CB                        RETF        
 
-Routine Size: 127 bytes,    Routine Base: Field_TEXT + 10C8
+Routine Size: 127 bytes,    Routine Base: Field_TEXT + 10F6
 
-1147                          void far TextFieldNode::DeleteSelectionContents( Node far * ):
-1147    56                        PUSH        SI 
-1148    57                        PUSH        DI 
-1149    55                        PUSH        BP 
-114A    89 E5                     MOV         BP,SP 
-114C    50                        PUSH        AX 
-114D    50                        PUSH        AX 
-114E    89 C6                     MOV         SI,AX 
-1150    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-1153    89 DF                     MOV         DI,BX 
-1155    89 4E FC                  MOV         word ptr -0x4[BP],CX 
-1158    8E D9                     MOV         DS,CX 
-115A    8B 45 14                  MOV         AX,word ptr 0x14[DI] 
-115D    8B 55 16                  MOV         DX,word ptr 0x16[DI] 
-1160    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-1163    03 44 08                  ADD         AX,word ptr 0x8[SI] 
-1166    8B 5C 0A                  MOV         BX,word ptr 0xa[SI] 
-1169    01 C3                     ADD         BX,AX 
-116B    89 D1                     MOV         CX,DX 
-116D    9A 00 00 00 00            CALL        strcpy_ 
-1172    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-1175    8B 44 08                  MOV         AX,word ptr 0x8[SI] 
-1178    89 44 06                  MOV         word ptr 0x6[SI],AX 
-117B    C7 44 0A 00 00            MOV         word ptr 0xa[SI],0x0000 
-1180    FF 74 06                  PUSH        word ptr 0x6[SI] 
-1183    89 FB                     MOV         BX,DI 
-1185    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-1188    EB AF                     JMP         L$99 
+1175                          void far TextFieldNode::DeleteSelectionContents( Node far * ):
+1175    56                        PUSH        SI 
+1176    57                        PUSH        DI 
+1177    55                        PUSH        BP 
+1178    89 E5                     MOV         BP,SP 
+117A    50                        PUSH        AX 
+117B    50                        PUSH        AX 
+117C    89 C6                     MOV         SI,AX 
+117E    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+1181    89 DF                     MOV         DI,BX 
+1183    89 4E FC                  MOV         word ptr -0x4[BP],CX 
+1186    8E D9                     MOV         DS,CX 
+1188    8B 45 14                  MOV         AX,word ptr 0x14[DI] 
+118B    8B 55 16                  MOV         DX,word ptr 0x16[DI] 
+118E    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1191    03 44 08                  ADD         AX,word ptr 0x8[SI] 
+1194    8B 5C 0A                  MOV         BX,word ptr 0xa[SI] 
+1197    01 C3                     ADD         BX,AX 
+1199    89 D1                     MOV         CX,DX 
+119B    9A 00 00 00 00            CALL        strcpy_ 
+11A0    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+11A3    8B 44 08                  MOV         AX,word ptr 0x8[SI] 
+11A6    89 44 06                  MOV         word ptr 0x6[SI],AX 
+11A9    C7 44 0A 00 00            MOV         word ptr 0xa[SI],0x0000 
+11AE    FF 74 06                  PUSH        word ptr 0x6[SI] 
+11B1    89 FB                     MOV         BX,DI 
+11B3    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+11B6    EB AF                     JMP         L$103 
 
-Routine Size: 67 bytes,    Routine Base: Field_TEXT + 1147
+Routine Size: 67 bytes,    Routine Base: Field_TEXT + 1175
 
-118A                          void far TextFieldNode::ClearSelection( Node far * ):
-118A    56                        PUSH        SI 
-118B    89 C6                     MOV         SI,AX 
-118D    8E DA                     MOV         DS,DX 
-118F    89 D8                     MOV         AX,BX 
-1191    89 CA                     MOV         DX,CX 
-1193    83 7C 0A 00               CMP         word ptr 0xa[SI],0x0000 
-1197    7E 0A                     JLE         L$101 
-1199    C7 44 0A 00 00            MOV         word ptr 0xa[SI],0x0000 
-119E    9A 00 00 00 00            CALL        void far Node::Redraw() 
-11A3                          L$101:
-11A3    5E                        POP         SI 
-11A4    CB                        RETF        
+11B8                          void far TextFieldNode::ClearSelection( Node far * ):
+11B8    56                        PUSH        SI 
+11B9    89 C6                     MOV         SI,AX 
+11BB    8E DA                     MOV         DS,DX 
+11BD    89 D8                     MOV         AX,BX 
+11BF    89 CA                     MOV         DX,CX 
+11C1    83 7C 0A 00               CMP         word ptr 0xa[SI],0x0000 
+11C5    7E 0A                     JLE         L$105 
+11C7    C7 44 0A 00 00            MOV         word ptr 0xa[SI],0x0000 
+11CC    9A 00 00 00 00            CALL        void far Node::Redraw() 
+11D1                          L$105:
+11D1    5E                        POP         SI 
+11D2    CB                        RETF        
 
-Routine Size: 27 bytes,    Routine Base: Field_TEXT + 118A
+Routine Size: 27 bytes,    Routine Base: Field_TEXT + 11B8
 
-11A5                          int far TextFieldNode::PickPosition( Node far *, int, int ):
-11A5    56                        PUSH        SI 
-11A6    57                        PUSH        DI 
-11A7    55                        PUSH        BP 
-11A8    89 E5                     MOV         BP,SP 
-11AA    83 EC 06                  SUB         SP,0x0006 
-11AD    89 C7                     MOV         DI,AX 
-11AF    8E C2                     MOV         ES,DX 
-11B1    8E D9                     MOV         DS,CX 
-11B3    8B 47 03                  MOV         AX,word ptr 0x3[BX] 
-11B6    05 04 00                  ADD         AX,0x0004 
-11B9    29 46 0A                  SUB         word ptr 0xa[BP],AX 
-11BC    26 8B 7D 04               MOV         DI,word ptr ES:0x4[DI] 
-11C0    89 DE                     MOV         SI,BX 
-11C2    89 4E FE                  MOV         word ptr -0x2[BP],CX 
-11C5    89 D8                     MOV         AX,BX 
-11C7    89 CA                     MOV         DX,CX 
-11C9    9A 00 00 00 00            CALL        Font far * far Node::GetStyleFont() 
-11CE    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-11D1    89 56 FC                  MOV         word ptr -0x4[BP],DX 
-11D4                          L$102:
-11D4    83 7E 0A 00               CMP         word ptr 0xa[BP],0x0000 
-11D8    7F 03                     JG          L$104 
-11DA                          L$103:
-11DA    E9 48 FA                  JMP         L$79 
-11DD                          L$104:
-11DD    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-11E0    C5 5C 14                  LDS         BX,dword ptr 0x14[SI] 
-11E3    01 FB                     ADD         BX,DI 
-11E5    80 3F 00                  CMP         byte ptr [BX],0x00 
-11E8    74 F0                     JE          L$103 
-11EA    8E 46 FE                  MOV         ES,word ptr -0x2[BP] 
-11ED    26 80 7C 1E 00            CMP         byte ptr ES:0x1e[SI],0x00 
-11F2    74 07                     JE          L$105 
-11F4    31 C9                     XOR         CX,CX 
-11F6    BB 95 00                  MOV         BX,0x0095 
-11F9    EB 06                     JMP         L$106 
-11FB                          L$105:
-11FB    8A 1F                     MOV         BL,byte ptr [BX] 
-11FD    30 FF                     XOR         BH,BH 
-11FF    31 C9                     XOR         CX,CX 
-1201                          L$106:
-1201    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-1204    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
-1207    9A 00 00 00 00            CALL        int far Font::GetGlyphWidth( char, FontStyle::Type ) 
-120C    29 46 0A                  SUB         word ptr 0xa[BP],AX 
-120F    47                        INC         DI 
-1210    EB C2                     JMP         L$102 
+11D3                          int far TextFieldNode::PickPosition( Node far *, int, int ):
+11D3    56                        PUSH        SI 
+11D4    57                        PUSH        DI 
+11D5    55                        PUSH        BP 
+11D6    89 E5                     MOV         BP,SP 
+11D8    83 EC 06                  SUB         SP,0x0006 
+11DB    89 C7                     MOV         DI,AX 
+11DD    8E C2                     MOV         ES,DX 
+11DF    8E D9                     MOV         DS,CX 
+11E1    8B 47 03                  MOV         AX,word ptr 0x3[BX] 
+11E4    05 04 00                  ADD         AX,0x0004 
+11E7    29 46 0A                  SUB         word ptr 0xa[BP],AX 
+11EA    26 8B 7D 04               MOV         DI,word ptr ES:0x4[DI] 
+11EE    89 DE                     MOV         SI,BX 
+11F0    89 4E FE                  MOV         word ptr -0x2[BP],CX 
+11F3    89 D8                     MOV         AX,BX 
+11F5    89 CA                     MOV         DX,CX 
+11F7    9A 00 00 00 00            CALL        Font far * far Node::GetStyleFont() 
+11FC    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+11FF    89 56 FC                  MOV         word ptr -0x4[BP],DX 
+1202                          L$106:
+1202    83 7E 0A 00               CMP         word ptr 0xa[BP],0x0000 
+1206    7F 03                     JG          L$108 
+1208                          L$107:
+1208    E9 23 FA                  JMP         L$79 
+120B                          L$108:
+120B    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+120E    C5 5C 14                  LDS         BX,dword ptr 0x14[SI] 
+1211    01 FB                     ADD         BX,DI 
+1213    80 3F 00                  CMP         byte ptr [BX],0x00 
+1216    74 F0                     JE          L$107 
+1218    8E 46 FE                  MOV         ES,word ptr -0x2[BP] 
+121B    26 80 7C 1E 00            CMP         byte ptr ES:0x1e[SI],0x00 
+1220    74 07                     JE          L$109 
+1222    31 C9                     XOR         CX,CX 
+1224    BB 95 00                  MOV         BX,0x0095 
+1227    EB 06                     JMP         L$110 
+1229                          L$109:
+1229    8A 1F                     MOV         BL,byte ptr [BX] 
+122B    30 FF                     XOR         BH,BH 
+122D    31 C9                     XOR         CX,CX 
+122F                          L$110:
+122F    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+1232    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
+1235    9A 00 00 00 00            CALL        int far Font::GetGlyphWidth( char, FontStyle::Type ) 
+123A    29 46 0A                  SUB         word ptr 0xa[BP],AX 
+123D    47                        INC         DI 
+123E    EB C2                     JMP         L$106 
 
-Routine Size: 109 bytes,    Routine Base: Field_TEXT + 11A5
+Routine Size: 109 bytes,    Routine Base: Field_TEXT + 11D3
 
 No disassembly errors
 
@@ -1999,57 +2023,57 @@ List of external references
 
 SYMBOL
 -------
-App far * far App::app	0188 0429 042E 073E 0743 0786 078B 0898 089D 0CE9 0CEE 0FC9 0FCE 
+App far * far App::app	0188 0429 042E 073E 0743 0786 078B 0898 089D 0CF2 0CF7 0F89 0F8E 
 bool far AppInterface::FocusNode( Node far * )
 			08C3 
 bool far AppInterface::IsInterfaceNode( Node far * )
 			0796 
 ElementStyle const far & far Node::GetStyle()
-			0202 03D0 0F00 1075 
+			0202 03D0 0F09 10A0 
 Font far * far Node::GetStyleFont()
-			0013 0653 0BD1 0C51 0D61 0F6C 11CA 
+			0013 0653 0BDA 0C5A 0D6A 0F7B 11F8 
 InputDriver far * far Platform::input
-			0441 0CD5 0D2C 0E38 0F49 0FE0 
+			0441 0CDE 0D35 0E41 0F52 1007 
 int far Font::GetGlyphWidth( char, FontStyle::Type )
-			053D 0C15 1208 
+			053D 0C1E 1236 
 int far Layout::CalculateWidth( ExplicitDimension )
 			0673 
 int far TextFieldNode::GetBufferPixelWidth( Node far *, int, int )
-			0C84 0DDD 0DFD 0FA9 110A 
+			0C8D 0DE6 0E06 0FE5 1138 
 int far TextFieldNode::PickPosition( Node far *, int, int )
 			088E 090C 
-strcpy_			116E 
-strlen_			052A 07A8 07BA 0805 0980 0A10 0A71 0B3E 0B77 0D87 
+strcpy_			119C 
+strlen_			052A 07A8 07BA 0805 0975 0A18 0A79 0B47 0B80 0D90 
 strncpy_		0600 
 TextFieldNode::Data far * far Allocator::Alloc<TextFieldNode::Data far,char far * far,int far,void (far * far)( Node far * )>( char far *, int, void (far *)( ))
 			05D3 062F 
 VideoDriver far * far Platform::video
-			0020 067C 0823 0875 0E5B 0F79 
+			0020 067C 0823 0875 0E64 0FA0 
 void far Layout::BreakNewLine()
 			06DF 
 void far Layout::ProgressCursor( Node far *, int, int )
 			071B 
-void far Node::Redraw()	086E 0936 119F 
+void far Node::Redraw()	086E 0936 11CD 
 void far PageRenderer::GenerateDrawContext( DrawContext far &, Node far * )
-			043A 074E 0CF9 0FD9 
+			043A 074E 0D02 0F99 
 void far TextFieldNode::ClearSelection( Node far * )
-			08D6 0AEA 0B30 0B69 0BA2 
+			08D6 0AF3 0B39 0B72 0BAB 
 void far TextFieldNode::DeleteSelectionContents( Node far * )
-			0969 09FC 0A8C 
+			0969 0A04 0A93 
 void far TextFieldNode::DrawCursor( DrawContext far &, Node far * )
-			027E 081E 0D0D 0D27 
+			027E 081E 0D16 0D30 
 void far TextFieldNode::DrawHighlight( Node far *, char unsigned )
 			0837 
 void far TextFieldNode::DrawPasswordString( DrawContext far &, Font far *, char const far *, int, int, char unsigned )
-			01DE 03B1 0EDE 1054 
+			01DE 03B1 0EE7 107F 
 void far TextFieldNode::DrawSelection( DrawContext far &, Node far * )
 			0267 07DE 
 void far TextFieldNode::MoveCursorPosition( Node far *, int )
-			08E9 09CD 0A4A 0B02 
+			08E9 09D5 0A52 0B0B 
 void far TextFieldNode::RedrawModified( Node far *, int )
-			0A5D 113F 
+			0A65 116D 
 void far TextFieldNode::ShiftIntoView( Node far * )
-			0782 0B10 
+			0782 0B19 
 
 Segment: CONST BYTE USE16 00000000 bytes
 
@@ -2064,7 +2088,7 @@ BSS Size: 0 bytes
 Segment: Field_DATA1 PARA USE16 00000000 bytes
 
 Segment: Field_DATA2 BYTE USE16 00000002 bytes
-0000                          L$107:
+0000                          L$111:
 0000    95 00                                           ..
 
 File contains no line numbers.
@@ -2084,19 +2108,19 @@ Comdat: TextFieldNode::Data far * far Allocator::Alloc<TextFieldNode::Data far,c
 0013    BB 26 00                  MOV         BX,0x0026 
 0016    26 FF 1D                  CALL        dword ptr ES:[DI] 
 0019    85 D2                     TEST        DX,DX 
-001B    75 04                     JNE         L$108 
+001B    75 04                     JNE         L$112 
 001D    85 C0                     TEST        AX,AX 
-001F    74 58                     JE          L$110 
-0021                          L$108:
+001F    74 58                     JE          L$114 
+0021                          L$112:
 0021    89 C3                     MOV         BX,AX 
 0023    89 D1                     MOV         CX,DX 
 0025    B8 26 00                  MOV         AX,0x0026 
 0028    9A 00 00 00 00            CALL        void far * far operator new( int unsigned, void far * ) 
 002D    85 D2                     TEST        DX,DX 
-002F    75 04                     JNE         L$109 
+002F    75 04                     JNE         L$113 
 0031    85 C0                     TEST        AX,AX 
-0033    74 48                     JE          L$111 
-0035                          L$109:
+0033    74 48                     JE          L$115 
+0035                          L$113:
 0035    BB 09 00                  MOV         BX,0x0009 
 0038    9A 00 00 00 00            CALL        far Node::Node( Node::Type ) 
 003D    89 C3                     MOV         BX,AX 
@@ -2117,11 +2141,11 @@ Comdat: TextFieldNode::Data far * far Allocator::Alloc<TextFieldNode::Data far,c
 006D    83 C3 24                  ADD         BX,0x0024 
 0070    C7 07 00 00               MOV         word ptr [BX],0x0000 
 0074    8D 47 DC                  LEA         AX,-0x24[BX] 
-0077    EB 04                     JMP         L$111 
-0079                          L$110:
+0077    EB 04                     JMP         L$115 
+0079                          L$114:
 0079    31 C0                     XOR         AX,AX 
 007B    31 D2                     XOR         DX,DX 
-007D                          L$111:
+007D                          L$115:
 007D    89 EC                     MOV         SP,BP 
 007F    5D                        POP         BP 
 0080    5F                        POP         DI 
@@ -2154,19 +2178,19 @@ Comdat: Stack<Coord far >::Entry far * far Allocator::Alloc<Stack<Coord far >::E
 000A    BB 0C 00                  MOV         BX,0x000c 
 000D    26 FF 1D                  CALL        dword ptr ES:[DI] 
 0010    85 D2                     TEST        DX,DX 
-0012    75 04                     JNE         L$112 
+0012    75 04                     JNE         L$116 
 0014    85 C0                     TEST        AX,AX 
-0016    74 0E                     JE          L$113 
-0018                          L$112:
+0016    74 0E                     JE          L$117 
+0018                          L$116:
 0018    89 C3                     MOV         BX,AX 
 001A    89 D1                     MOV         CX,DX 
 001C    B8 0C 00                  MOV         AX,0x000c 
 001F    9A 00 00 00 00            CALL        void far * far operator new( int unsigned, void far * ) 
-0024    EB 04                     JMP         L$114 
-0026                          L$113:
+0024    EB 04                     JMP         L$118 
+0026                          L$117:
 0026    31 C0                     XOR         AX,AX 
 0028    31 D2                     XOR         DX,DX 
-002A                          L$114:
+002A                          L$118:
 002A    5F                        POP         DI 
 002B    5E                        POP         SI 
 002C    59                        POP         CX 
@@ -2197,19 +2221,19 @@ Comdat: Stack<LayoutParams far >::Entry far * far Allocator::Alloc<Stack<LayoutP
 000A    BB 0C 00                  MOV         BX,0x000c 
 000D    26 FF 1D                  CALL        dword ptr ES:[DI] 
 0010    85 D2                     TEST        DX,DX 
-0012    75 04                     JNE         L$115 
+0012    75 04                     JNE         L$119 
 0014    85 C0                     TEST        AX,AX 
-0016    74 0E                     JE          L$116 
-0018                          L$115:
+0016    74 0E                     JE          L$120 
+0018                          L$119:
 0018    89 C3                     MOV         BX,AX 
 001A    89 D1                     MOV         CX,DX 
 001C    B8 0C 00                  MOV         AX,0x000c 
 001F    9A 00 00 00 00            CALL        void far * far operator new( int unsigned, void far * ) 
-0024    EB 04                     JMP         L$117 
-0026                          L$116:
+0024    EB 04                     JMP         L$121 
+0026                          L$120:
 0026    31 C0                     XOR         AX,AX 
 0028    31 D2                     XOR         DX,DX 
-002A                          L$117:
+002A                          L$121:
 002A    5F                        POP         DI 
 002B    5E                        POP         SI 
 002C    59                        POP         CX 
@@ -2238,32 +2262,32 @@ SYMBOL			SECTION			OFFSET
 bool far TextFieldNode::HandleEvent( Node far *, Event const far & )
 			Field_TEXT		00000722
 int far TextFieldNode::GetBufferPixelWidth( Node far *, int, int )
-			Field_TEXT		00000BBF
+			Field_TEXT		00000BC8
 int far TextFieldNode::PickPosition( Node far *, int, int )
-			Field_TEXT		000011A5
+			Field_TEXT		000011D3
 TextFieldNode::Data far * far TextFieldNode::Construct( Allocator far &, char const far *, void (far *)( ))
 			Field_TEXT		00000596
 TextFieldNode::Data far * far TextFieldNode::Construct( Allocator far &, char far *, int, void (far *)( ))
 			Field_TEXT		00000622
 void far TextFieldNode::ClearSelection( Node far * )
-			Field_TEXT		0000118A
+			Field_TEXT		000011B8
 void far TextFieldNode::DeleteSelectionContents( Node far * )
-			Field_TEXT		00001147
+			Field_TEXT		00001175
 void far TextFieldNode::Draw( DrawContext far &, Node far * )
 			Field_TEXT		00000000
 void far TextFieldNode::DrawCursor( DrawContext far &, Node far * )
-			Field_TEXT		00000C2A
+			Field_TEXT		00000C33
 void far TextFieldNode::DrawHighlight( Node far *, char unsigned )
 			Field_TEXT		00000417
 void far TextFieldNode::DrawPasswordString( DrawContext far &, Font far *, char const far *, int, int, char unsigned )
 			Field_TEXT		00000516
 void far TextFieldNode::DrawSelection( DrawContext far &, Node far * )
-			Field_TEXT		00000D40
+			Field_TEXT		00000D49
 void far TextFieldNode::GenerateLayout( Layout far &, Node far * )
 			Field_TEXT		00000637
 void far TextFieldNode::MoveCursorPosition( Node far *, int )
-			Field_TEXT		00000CC0
+			Field_TEXT		00000CC9
 void far TextFieldNode::RedrawModified( Node far *, int )
-			Field_TEXT		00000F58
+			Field_TEXT		00000F61
 void far TextFieldNode::ShiftIntoView( Node far * )
-			Field_TEXT		000010C8
+			Field_TEXT		000010F6

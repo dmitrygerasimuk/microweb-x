@@ -594,10 +594,23 @@ void JpegDecoder::BuildXScaleBuffer()
 		return;
 	}
 
-	for (uint16_t x = 0; x < outputImage->width; x++)
+	uint16_t srcX = 0;
+	uint16_t err = 0;
+	uint16_t outW = outputImage->width;
+	uint16_t srcW = decompWidth;
+
+	for (uint16_t x = 0; x < outW; x++)
 	{
-		xScaleBuffer[x] = (uint16_t)(((uint32_t)x * decompWidth) / outputImage->width);
+		xScaleBuffer[x] = srcX;
+
+		err += srcW;
+		while (err >= outW)
+		{
+			err -= outW;
+			srcX++;
+		}
 	}
+
 	xScaleReady = true;
 }
 
@@ -966,12 +979,19 @@ size_t JpegDecoder::InputCallback(JDEC* jd, uint8_t* buffer, size_t bytes)
 }
 
 int JpegDecoder::OutputCallback(JDEC* jd, void* bitmap, JRECT* rect)
+
 {
+
 	JpegDecoder* decoder = (JpegDecoder*)jd->device;
-	if (decoder->CheckCancelRequested())
+	if (decoder->cancelRequested)
 	{
 		return 0;
 	}
 	decoder->EmitRect((uint8_t*)bitmap, rect);
-	return decoder->CheckCancelRequested() ? 0 : 1;
+	if ((decoder->linesDecoded & 15) == 0)
+	{
+		return decoder->CheckCancelRequested() ? 0 : 1;
+	}
+	return 1;
+
 }

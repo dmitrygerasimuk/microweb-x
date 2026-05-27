@@ -2,7 +2,7 @@ Module: F:\DOS\MICROWEB\dev\src\App.cpp
 GROUP: 'DGROUP' CONST,CONST2,_DATA,_BSS
 
 File contains no line numbers.
-Segment: App_TEXT BYTE USE16 00003B64 bytes
+Segment: App_TEXT BYTE USE16 00002A93 bytes
 0000                          void far FormatByteCount( char far *, int, long ):
 0000    51                        PUSH        CX 
 0001    56                        PUSH        SI 
@@ -24,7 +24,7 @@ Segment: App_TEXT BYTE USE16 00003B64 bytes
 001D    50                        PUSH        AX 
 001E    B8 00 00                  MOV         AX,App_DATA2 
 0021    50                        PUSH        AX 
-0022    B8 00 00                  MOV         AX,offset L$458 
+0022    B8 00 00                  MOV         AX,offset L$357 
 0025    50                        PUSH        AX 
 0026    53                        PUSH        BX 
 0027    EB 39                     JMP         L$5 
@@ -42,7 +42,7 @@ Segment: App_TEXT BYTE USE16 00003B64 bytes
 0040    50                        PUSH        AX 
 0041    B8 00 00                  MOV         AX,App_DATA2 
 0044    50                        PUSH        AX 
-0045    B8 06 00                  MOV         AX,offset L$459 
+0045    B8 06 00                  MOV         AX,offset L$358 
 0048    50                        PUSH        AX 
 0049    56                        PUSH        SI 
 004A    EB 16                     JMP         L$5 
@@ -54,7 +54,7 @@ Segment: App_TEXT BYTE USE16 00003B64 bytes
 0058    50                        PUSH        AX 
 0059    B8 00 00                  MOV         AX,App_DATA2 
 005C    50                        PUSH        AX 
-005D    B8 0D 00                  MOV         AX,offset L$460 
+005D    B8 0D 00                  MOV         AX,offset L$359 
 0060    50                        PUSH        AX 
 0061    56                        PUSH        SI 
 0062                          L$5:
@@ -117,7 +117,7 @@ Segment: App_TEXT BYTE USE16 00003B64 bytes
 00D6    FF 76 0A                  PUSH        word ptr 0xa[BP] 
 00D9    B8 00 00                  MOV         AX,App_DATA2 
 00DC    50                        PUSH        AX 
-00DD    B8 14 00                  MOV         AX,offset L$461 
+00DD    B8 14 00                  MOV         AX,offset L$360 
 00E0    50                        PUSH        AX 
 00E1    FF 76 FC                  PUSH        word ptr -0x4[BP] 
 00E4    56                        PUSH        SI 
@@ -133,7 +133,7 @@ Segment: App_TEXT BYTE USE16 00003B64 bytes
 00F8    FF 76 0A                  PUSH        word ptr 0xa[BP] 
 00FB    B8 00 00                  MOV         AX,App_DATA2 
 00FE    50                        PUSH        AX 
-00FF    B8 1D 00                  MOV         AX,offset L$462 
+00FF    B8 1D 00                  MOV         AX,offset L$361 
 0102    50                        PUSH        AX 
 0103    FF 76 FC                  PUSH        word ptr -0x4[BP] 
 0106    56                        PUSH        SI 
@@ -188,7 +188,7 @@ Segment: App_TEXT BYTE USE16 00003B64 bytes
 0161    FF 76 0A                  PUSH        word ptr 0xa[BP] 
 0164    B8 00 00                  MOV         AX,App_DATA2 
 0167    50                        PUSH        AX 
-0168    B8 23 00                  MOV         AX,offset L$463 
+0168    B8 23 00                  MOV         AX,offset L$362 
 016B    50                        PUSH        AX 
 016C    BB 30 00                  MOV         BX,0x0030 
 016F    8C D2                     MOV         DX,SS 
@@ -224,7 +224,7 @@ Segment: App_TEXT BYTE USE16 00003B64 bytes
 01AE    52                        PUSH        DX 
 01AF    B8 00 00                  MOV         AX,App_DATA2 
 01B2    50                        PUSH        AX 
-01B3    B8 2F 00                  MOV         AX,offset L$464 
+01B3    B8 2F 00                  MOV         AX,offset L$363 
 01B6    50                        PUSH        AX 
 01B7    56                        PUSH        SI 
 01B8    FF 76 FE                  PUSH        word ptr -0x2[BP] 
@@ -238,7 +238,7 @@ Segment: App_TEXT BYTE USE16 00003B64 bytes
 01CA    52                        PUSH        DX 
 01CB    B8 00 00                  MOV         AX,App_DATA2 
 01CE    50                        PUSH        AX 
-01CF    B8 3D 00                  MOV         AX,offset L$465 
+01CF    B8 3D 00                  MOV         AX,offset L$364 
 01D2    50                        PUSH        AX 
 01D3    56                        PUSH        SI 
 01D4    FF 76 FE                  PUSH        word ptr -0x2[BP] 
@@ -331,7 +331,7 @@ Segment: App_TEXT BYTE USE16 00003B64 bytes
 0299    52                        PUSH        DX 
 029A    B8 00 00                  MOV         AX,App_DATA2 
 029D    50                        PUSH        AX 
-029E    B8 40 00                  MOV         AX,offset L$466 
+029E    B8 40 00                  MOV         AX,offset L$365 
 02A1    50                        PUSH        AX 
 02A2    FF 76 E6                  PUSH        word ptr -0x1a[BP] 
 02A5    FF 76 E8                  PUSH        word ptr -0x18[BP] 
@@ -462,9 +462,9 @@ Routine Size: 846 bytes,    Routine Base: App_TEXT + 0000
 03AF    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
 03B2    E8 00 00                  CALL        void far UpdateNetworkStatusTaskActivity( LoadTask far &, bool far &, bool far & ) 
 03B5    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-03B8    8B 84 2E 26               MOV         AX,word ptr 0x262e[SI] 
+03B8    8B 84 26 26               MOV         AX,word ptr 0x2626[SI] 
 03BC    03 46 F6                  ADD         AX,word ptr -0xa[BP] 
-03BF    8B 94 30 26               MOV         DX,word ptr 0x2630[SI] 
+03BF    8B 94 28 26               MOV         DX,word ptr 0x2628[SI] 
 03C3    13 56 F2                  ADC         DX,word ptr -0xe[BP] 
 03C6    8B 5E F8                  MOV         BX,word ptr -0x8[BP] 
 03C9    01 C3                     ADD         BX,AX 
@@ -540,7 +540,6 @@ Routine Size: 846 bytes,    Routine Base: App_TEXT + 0000
 044B    89 EC                     MOV         SP,BP 
 044D    5D                        POP         BP 
 044E    5F                        POP         DI 
-044F                          L$35:
 044F    5E                        POP         SI 
 0450    59                        POP         CX 
 0451    5B                        POP         BX 
@@ -549,5855 +548,4105 @@ Routine Size: 846 bytes,    Routine Base: App_TEXT + 0000
 0453    56                        PUSH        SI 
 0454    89 C6                     MOV         SI,AX 
 0456    85 D2                     TEST        DX,DX 
-0458    75 04                     JNE         L$36 
+0458    75 04                     JNE         L$35 
 045A    85 C0                     TEST        AX,AX 
-045C    74 31                     JE          L$42 
-045E                          L$36:
+045C    74 31                     JE          L$41 
+045E                          L$35:
 045E    85 C9                     TEST        CX,CX 
-0460    75 04                     JNE         L$37 
+0460    75 04                     JNE         L$36 
 0462    85 DB                     TEST        BX,BX 
-0464    74 29                     JE          L$42 
-0466                          L$37:
+0464    74 29                     JE          L$41 
+0466                          L$36:
 0466    8E DA                     MOV         DS,DX 
 0468    8A 04                     MOV         AL,byte ptr [SI] 
 046A    3C 2D                     CMP         AL,0x2d 
-046C    74 04                     JE          L$38 
+046C    74 04                     JE          L$37 
 046E    3C 2F                     CMP         AL,0x2f 
-0470    75 01                     JNE         L$39 
-0472                          L$38:
+0470    75 01                     JNE         L$38 
+0472                          L$37:
 0472    46                        INC         SI 
-0473                          L$39:
+0473                          L$38:
 0473    8E D9                     MOV         DS,CX 
 0475    8A 07                     MOV         AL,byte ptr [BX] 
 0477    3C 2D                     CMP         AL,0x2d 
-0479    74 04                     JE          L$40 
+0479    74 04                     JE          L$39 
 047B    3C 2F                     CMP         AL,0x2f 
-047D    75 01                     JNE         L$41 
-047F                          L$40:
+047D    75 01                     JNE         L$40 
+047F                          L$39:
 047F    43                        INC         BX 
-0480                          L$41:
+0480                          L$40:
 0480    89 F0                     MOV         AX,SI 
 0482    9A 00 00 00 00            CALL        stricmp_ 
 0487    85 C0                     TEST        AX,AX 
-0489    75 04                     JNE         L$42 
+0489    75 04                     JNE         L$41 
 048B    B0 01                     MOV         AL,0x01 
 048D    5E                        POP         SI 
 048E    C3                        RET         
-048F                          L$42:
+048F                          L$41:
 048F    30 C0                     XOR         AL,AL 
 0491    5E                        POP         SI 
 0492    C3                        RET         
-0493                          void far NetworkStatsReset():
-0493    53                        PUSH        BX 
-0494    51                        PUSH        CX 
-0495    52                        PUSH        DX 
-0496    BB 70 00                  MOV         BX,offset L$467 
-0499    B9 00 00                  MOV         CX,App_DATA2 
-049C    B8 72 00                  MOV         AX,offset L$468 
-049F    89 CA                     MOV         DX,CX 
-04A1    9A 00 00 00 00            CALL        fopen_ 
-04A6    89 D1                     MOV         CX,DX 
-04A8    89 C2                     MOV         DX,AX 
-04AA    89 CB                     MOV         BX,CX 
-04AC    85 C9                     TEST        CX,CX 
-04AE    75 1C                     JNE         L$43 
-04B0    85 C0                     TEST        AX,AX 
-04B2    75 18                     JNE         L$43 
-04B4    BB 7E 00                  MOV         BX,offset L$469 
-04B7    B9 00 00                  MOV         CX,App_DATA2 
-04BA    B8 80 00                  MOV         AX,offset L$470 
-04BD    89 CA                     MOV         DX,CX 
-04BF    9A 00 00 00 00            CALL        fopen_ 
-04C4    89 C3                     MOV         BX,AX 
-04C6    89 D0                     MOV         AX,DX 
-04C8    89 DA                     MOV         DX,BX 
-04CA    89 C3                     MOV         BX,AX 
-04CC                          L$43:
-04CC    85 DB                     TEST        BX,BX 
-04CE    75 04                     JNE         L$44 
-04D0    85 D2                     TEST        DX,DX 
-04D2    74 1B                     JE          L$45 
-04D4                          L$44:
-04D4    B8 00 00                  MOV         AX,App_DATA2 
-04D7    50                        PUSH        AX 
-04D8    B8 8F 00                  MOV         AX,offset L$471 
-04DB    50                        PUSH        AX 
-04DC    53                        PUSH        BX 
-04DD    52                        PUSH        DX 
-04DE    9A 00 00 00 00            CALL        fprintf_ 
-04E3    83 C4 08                  ADD         SP,0x0008 
-04E6    89 D0                     MOV         AX,DX 
-04E8    89 DA                     MOV         DX,BX 
-04EA    9A 00 00 00 00            CALL        fclose_ 
-04EF                          L$45:
-04EF    5A                        POP         DX 
-04F0    59                        POP         CX 
-04F1    5B                        POP         BX 
-04F2    C3                        RET         
-04F3                          void far NetworkStatsVLog( char const far *, char far * far * ):
-04F3    56                        PUSH        SI 
-04F4    57                        PUSH        DI 
-04F5    55                        PUSH        BP 
-04F6    89 E5                     MOV         BP,SP 
-04F8    50                        PUSH        AX 
-04F9    52                        PUSH        DX 
-04FA    53                        PUSH        BX 
-04FB    51                        PUSH        CX 
-04FC    BB A0 00                  MOV         BX,offset L$472 
-04FF    B9 00 00                  MOV         CX,App_DATA2 
-0502    B8 A2 00                  MOV         AX,offset L$473 
-0505    89 CA                     MOV         DX,CX 
-0507    9A 00 00 00 00            CALL        fopen_ 
-050C    89 C7                     MOV         DI,AX 
-050E    89 D6                     MOV         SI,DX 
-0510    85 D2                     TEST        DX,DX 
-0512    75 18                     JNE         L$46 
-0514    85 C0                     TEST        AX,AX 
-0516    75 14                     JNE         L$46 
-0518    BB AE 00                  MOV         BX,offset L$474 
-051B    B9 00 00                  MOV         CX,App_DATA2 
-051E    B8 B0 00                  MOV         AX,offset L$475 
-0521    89 CA                     MOV         DX,CX 
-0523    9A 00 00 00 00            CALL        fopen_ 
-0528    89 C7                     MOV         DI,AX 
-052A    89 D6                     MOV         SI,DX 
-052C                          L$46:
-052C    85 F6                     TEST        SI,SI 
-052E    75 04                     JNE         L$47 
-0530    85 FF                     TEST        DI,DI 
-0532    74 30                     JE          L$48 
-0534                          L$47:
-0534    FF 76 F8                  PUSH        word ptr -0x8[BP] 
-0537    FF 76 FA                  PUSH        word ptr -0x6[BP] 
-053A    8B 5E FE                  MOV         BX,word ptr -0x2[BP] 
-053D    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-0540    89 F8                     MOV         AX,DI 
-0542    89 F2                     MOV         DX,SI 
-0544    9A 00 00 00 00            CALL        vfprintf_ 
-0549    B8 00 00                  MOV         AX,App_DATA2 
-054C    50                        PUSH        AX 
-054D    B8 BF 00                  MOV         AX,offset L$476 
-0550    50                        PUSH        AX 
-0551    56                        PUSH        SI 
-0552    57                        PUSH        DI 
-0553    9A 00 00 00 00            CALL        fprintf_ 
-0558    83 C4 08                  ADD         SP,0x0008 
-055B    89 F8                     MOV         AX,DI 
-055D    89 F2                     MOV         DX,SI 
-055F    9A 00 00 00 00            CALL        fclose_ 
-0564                          L$48:
-0564    89 EC                     MOV         SP,BP 
-0566    5D                        POP         BP 
-0567    5F                        POP         DI 
-0568    5E                        POP         SI 
-0569    C3                        RET         
 
-Routine Size: 540 bytes,    Routine Base: App_TEXT + 034E
+Routine Size: 325 bytes,    Routine Base: App_TEXT + 034E
 
-056A                          void far App::LogNetworkStats( char const far *, ... ):
-056A    53                        PUSH        BX 
-056B    51                        PUSH        CX 
-056C    52                        PUSH        DX 
-056D    55                        PUSH        BP 
-056E    89 E5                     MOV         BP,SP 
-0570    50                        PUSH        AX 
-0571    50                        PUSH        AX 
-0572    8D 5E 10                  LEA         BX,0x10[BP] 
-0575    89 5E FC                  MOV         word ptr -0x4[BP],BX 
-0578    8C 56 FE                  MOV         word ptr -0x2[BP],SS 
-057B    8C D1                     MOV         CX,SS 
-057D    8D 5E FC                  LEA         BX,-0x4[BP] 
-0580    8B 46 0C                  MOV         AX,word ptr 0xc[BP] 
-0583    8B 56 0E                  MOV         DX,word ptr 0xe[BP] 
-0586    E8 00 00                  CALL        void far NetworkStatsVLog( char const far *, char far * far * ) 
-0589    31 C0                     XOR         AX,AX 
-058B    89 46 FC                  MOV         word ptr -0x4[BP],AX 
-058E    89 46 FE                  MOV         word ptr -0x2[BP],AX 
-0591    89 EC                     MOV         SP,BP 
-0593    5D                        POP         BP 
-0594    5A                        POP         DX 
-0595    59                        POP         CX 
-0596    5B                        POP         BX 
-0597    CB                        RETF        
-0598                          void far NetworkStatsLog( char const far *, ... ):
-0598    53                        PUSH        BX 
-0599    51                        PUSH        CX 
-059A    52                        PUSH        DX 
-059B    55                        PUSH        BP 
-059C    89 E5                     MOV         BP,SP 
-059E    50                        PUSH        AX 
-059F    50                        PUSH        AX 
-05A0    8D 5E 0E                  LEA         BX,0xe[BP] 
-05A3    89 5E FC                  MOV         word ptr -0x4[BP],BX 
-05A6    8C 56 FE                  MOV         word ptr -0x2[BP],SS 
-05A9    8C D1                     MOV         CX,SS 
-05AB    8D 5E FC                  LEA         BX,-0x4[BP] 
-05AE    8B 46 0A                  MOV         AX,word ptr 0xa[BP] 
-05B1    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-05B4    E8 00 00                  CALL        void far NetworkStatsVLog( char const far *, char far * far * ) 
-05B7    31 C0                     XOR         AX,AX 
-05B9    89 46 FC                  MOV         word ptr -0x4[BP],AX 
-05BC    89 46 FE                  MOV         word ptr -0x2[BP],AX 
-05BF    89 EC                     MOV         SP,BP 
-05C1    5D                        POP         BP 
-05C2    E9 2A FF                  JMP         L$45 
-05C5                          char const far * far NetworkStatsTaskName( LoadTask far * ):
-05C5    53                        PUSH        BX 
-05C6    51                        PUSH        CX 
-05C7    56                        PUSH        SI 
-05C8    36 8B 0E 00 00            MOV         CX,word ptr SS:App far * far App::app 
-05CD    36 8B 1E 02 00            MOV         BX,word ptr SS:App far * far App::app+0x2 
-05D2    89 CE                     MOV         SI,CX 
-05D4    81 C6 E0 1F               ADD         SI,0x1fe0 
-05D8    39 DA                     CMP         DX,BX 
-05DA    75 09                     JNE         L$49 
-05DC    39 F0                     CMP         AX,SI 
-05DE    75 05                     JNE         L$49 
-05E0    B8 C1 00                  MOV         AX,offset L$477 
-05E3    EB 14                     JMP         L$51 
-05E5                          L$49:
-05E5    81 C1 F8 21               ADD         CX,0x21f8 
-05E9    39 DA                     CMP         DX,BX 
-05EB    75 09                     JNE         L$50 
-05ED    39 C8                     CMP         AX,CX 
-05EF    75 05                     JNE         L$50 
-05F1    B8 C6 00                  MOV         AX,offset L$478 
-05F4    EB 03                     JMP         L$51 
-05F6                          L$50:
-05F6    B8 CE 00                  MOV         AX,offset L$479 
-05F9                          L$51:
-05F9    BA 00 00                  MOV         DX,App_DATA2 
-05FC    E9 50 FE                  JMP         L$35 
-05FF                          void far PumpNetwork():
-05FF    53                        PUSH        BX 
-0600    52                        PUSH        DX 
-0601    56                        PUSH        SI 
-0602    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-0606    24 01                     AND         AL,0x01 
-0608    75 27                     JNE         L$53 
-060A    36 C5 1E 00 00            LDS         BX,dword ptr SS:App far * far App::app 
-060F    80 BF 12 24 00            CMP         byte ptr 0x2412[BX],0x00 
-0614    75 1B                     JNE         L$53 
-0616    36 8B 1E 00 00            MOV         BX,word ptr SS:NetworkDriver far * far Platform::network 
-061B    36 8B 16 02 00            MOV         DX,word ptr SS:NetworkDriver far * far Platform::network+0x2 
-0620    85 D2                     TEST        DX,DX 
-0622    75 04                     JNE         L$52 
-0624    85 DB                     TEST        BX,BX 
-0626    74 09                     JE          L$53 
-0628                          L$52:
-0628    8E DA                     MOV         DS,DX 
-062A    C5 37                     LDS         SI,dword ptr [BX] 
-062C    89 D8                     MOV         AX,BX 
-062E    FF 5C 08                  CALL        dword ptr 0x8[SI] 
-0631                          L$53:
-0631    5E                        POP         SI 
-0632    5A                        POP         DX 
-0633    5B                        POP         BX 
-0634    C3                        RET         
+0493                          void far App::LogNetworkStats( char const far *, ... ):
+0493    55                        PUSH        BP 
+0494    89 E5                     MOV         BP,SP 
+0496    5D                        POP         BP 
+0497    CB                        RETF        
+0498                          void far PumpNetwork():
+0498    53                        PUSH        BX 
+0499    52                        PUSH        DX 
+049A    56                        PUSH        SI 
+049B    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
+049F    24 01                     AND         AL,0x01 
+04A1    75 27                     JNE         L$43 
+04A3    36 C5 1E 00 00            LDS         BX,dword ptr SS:App far * far App::app 
+04A8    80 BF 12 24 00            CMP         byte ptr 0x2412[BX],0x00 
+04AD    75 1B                     JNE         L$43 
+04AF    36 8B 1E 00 00            MOV         BX,word ptr SS:NetworkDriver far * far Platform::network 
+04B4    36 8B 16 02 00            MOV         DX,word ptr SS:NetworkDriver far * far Platform::network+0x2 
+04B9    85 D2                     TEST        DX,DX 
+04BB    75 04                     JNE         L$42 
+04BD    85 DB                     TEST        BX,BX 
+04BF    74 09                     JE          L$43 
+04C1                          L$42:
+04C1    8E DA                     MOV         DS,DX 
+04C3    C5 37                     LDS         SI,dword ptr [BX] 
+04C5    89 D8                     MOV         AX,BX 
+04C7    FF 5C 08                  CALL        dword ptr 0x8[SI] 
+04CA                          L$43:
+04CA    5E                        POP         SI 
+04CB    5A                        POP         DX 
+04CC    5B                        POP         BX 
+04CD    C3                        RET         
 
-Routine Size: 203 bytes,    Routine Base: App_TEXT + 056A
+Routine Size: 59 bytes,    Routine Base: App_TEXT + 0493
 
-0635                          void far App::DebugPumpNetwork():
-0635    53                        PUSH        BX 
-0636    51                        PUSH        CX 
-0637    89 C1                     MOV         CX,AX 
-0639    89 D3                     MOV         BX,DX 
-063B    E8 00 00                  CALL        void far PumpNetwork() 
-063E    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-0642    D0 E8                     SHR         AL,0x01 
-0644    D0 E8                     SHR         AL,0x01 
-0646    24 01                     AND         AL,0x01 
-0648    74 2F                     JE          L$54 
-064A    89 C8                     MOV         AX,CX 
-064C    05 F8 21                  ADD         AX,0x21f8 
-064F    0E                        PUSH        CS 
-0650    E8 00 00                  CALL        bool far LoadTask::IsBusy() 
-0653    30 E4                     XOR         AH,AH 
-0655    50                        PUSH        AX 
-0656    89 C8                     MOV         AX,CX 
-0658    05 E0 1F                  ADD         AX,0x1fe0 
-065B    89 DA                     MOV         DX,BX 
-065D    0E                        PUSH        CS 
-065E    E8 00 00                  CALL        bool far LoadTask::IsBusy() 
-0661    30 E4                     XOR         AH,AH 
-0663    50                        PUSH        AX 
-0664    9A 00 00 00 00            CALL        clock_ 
-0669    52                        PUSH        DX 
-066A    50                        PUSH        AX 
-066B    B8 00 00                  MOV         AX,App_DATA2 
-066E    50                        PUSH        AX 
-066F    B8 D3 00                  MOV         AX,offset L$480 
-0672    50                        PUSH        AX 
-0673    E8 00 00                  CALL        void far NetworkStatsLog( char const far *, ... ) 
-0676    83 C4 0C                  ADD         SP,0x000c 
-0679                          L$54:
-0679    59                        POP         CX 
-067A    5B                        POP         BX 
-067B    CB                        RETF        
+04CE                          void far App::DebugPumpNetwork():
+04CE    E8 00 00                  CALL        void far PumpNetwork() 
+04D1    CB                        RETF        
 
-Routine Size: 71 bytes,    Routine Base: App_TEXT + 0635
+Routine Size: 4 bytes,    Routine Base: App_TEXT + 04CE
 
-067C                          far App::App():
-067C    53                        PUSH        BX 
-067D    51                        PUSH        CX 
-067E    56                        PUSH        SI 
-067F    57                        PUSH        DI 
-0680    55                        PUSH        BP 
-0681    89 E5                     MOV         BP,SP 
-0683    50                        PUSH        AX 
-0684    50                        PUSH        AX 
-0685    89 C6                     MOV         SI,AX 
-0687    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-068A    89 C3                     MOV         BX,AX 
-068C    89 D1                     MOV         CX,DX 
-068E    9A 00 00 00 00            CALL        far Page::Page( App far & ) 
-0693    89 C6                     MOV         SI,AX 
-0695    81 C6 E0 02               ADD         SI,0x02e0 
-0699    89 C3                     MOV         BX,AX 
-069B    89 D1                     MOV         CX,DX 
-069D    89 F0                     MOV         AX,SI 
-069F    9A 00 00 00 00            CALL        far PageRenderer::PageRenderer( App far & ) 
-06A4    89 C3                     MOV         BX,AX 
-06A6    81 EB E0 02               SUB         BX,0x02e0 
-06AA    05 10 10                  ADD         AX,0x1010 
-06AD    89 D1                     MOV         CX,DX 
-06AF    9A 00 00 00 00            CALL        far HTMLParser::HTMLParser( Page far & ) 
-06B4    89 C3                     MOV         BX,AX 
-06B6    81 EB F0 12               SUB         BX,0x12f0 
-06BA    05 32 0A                  ADD         AX,0x0a32 
-06BD    89 D1                     MOV         CX,DX 
-06BF    9A 00 00 00 00            CALL        far AppInterface::AppInterface( App far & ) 
-06C4    89 D7                     MOV         DI,DX 
-06C6    8E DA                     MOV         DS,DX 
-06C8    89 C6                     MOV         SI,AX 
-06CA    81 C6 BE 02               ADD         SI,0x02be 
-06CE    C6 04 00                  MOV         byte ptr [SI],0x00 
-06D1    C6 84 00 02 00            MOV         byte ptr 0x200[SI],0x00 
-06D6    C7 84 02 02 00 00         MOV         word ptr 0x202[SI],0x0000 
-06DC    C7 84 04 02 00 00         MOV         word ptr 0x204[SI],0x0000 
-06E2    C7 84 06 02 00 00         MOV         word ptr 0x206[SI],0x0000 
-06E8    C7 84 08 02 00 00         MOV         word ptr 0x208[SI],0x0000 
-06EE    C7 84 0A 02 00 00         MOV         word ptr 0x20a[SI],0x0000 
-06F4    C7 84 0C 02 00 00         MOV         word ptr 0x20c[SI],0x0000 
-06FA    C7 84 0E 02 00 00         MOV         word ptr 0x20e[SI],0x0000 
-0700    C7 84 10 02 00 00         MOV         word ptr 0x210[SI],0x0000 
-0706    C7 84 12 02 00 00         MOV         word ptr 0x212[SI],0x0000 
-070C    C7 84 14 02 00 00         MOV         word ptr 0x214[SI],0x0000 
-0712    C6 84 16 02 00            MOV         byte ptr 0x216[SI],0x00 
-0717    81 C6 18 02               ADD         SI,0x0218 
-071B    C6 04 00                  MOV         byte ptr [SI],0x00 
-071E    C6 84 00 02 00            MOV         byte ptr 0x200[SI],0x00 
-0723    C7 84 02 02 00 00         MOV         word ptr 0x202[SI],0x0000 
-0729    C7 84 04 02 00 00         MOV         word ptr 0x204[SI],0x0000 
-072F    C7 84 06 02 00 00         MOV         word ptr 0x206[SI],0x0000 
-0735    C7 84 08 02 00 00         MOV         word ptr 0x208[SI],0x0000 
-073B    C7 84 0A 02 00 00         MOV         word ptr 0x20a[SI],0x0000 
-0741    C7 84 0C 02 00 00         MOV         word ptr 0x20c[SI],0x0000 
-0747    C7 84 0E 02 00 00         MOV         word ptr 0x20e[SI],0x0000 
-074D    C7 84 10 02 00 00         MOV         word ptr 0x210[SI],0x0000 
-0753    C7 84 12 02 00 00         MOV         word ptr 0x212[SI],0x0000 
-0759    C7 84 14 02 00 00         MOV         word ptr 0x214[SI],0x0000 
-075F    C6 84 16 02 00            MOV         byte ptr 0x216[SI],0x00 
-0764    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-0767    81 EE F8 21               SUB         SI,0x21f8 
-076B    36 89 36 00 00            MOV         word ptr SS:App far * far App::app,SI 
-0770    36 89 16 02 00            MOV         word ptr SS:App far * far App::app+0x2,DX 
-0775    C7 84 10 24 00 00         MOV         word ptr 0x2410[SI],0x0000 
-077B    C7 84 12 24 00 00         MOV         word ptr 0x2412[SI],0x0000 
-0781    C7 84 14 24 00 00         MOV         word ptr 0x2414[SI],0x0000 
-0787    C7 84 16 24 00 00         MOV         word ptr 0x2416[SI],0x0000 
-078D    C6 84 18 24 00            MOV         byte ptr 0x2418[SI],0x00 
-0792    C7 84 1E 26 00 00         MOV         word ptr 0x261e[SI],0x0000 
-0798    C7 84 20 26 00 00         MOV         word ptr 0x2620[SI],0x0000 
-079E    C7 84 22 26 00 00         MOV         word ptr 0x2622[SI],0x0000 
-07A4    C7 84 24 26 00 00         MOV         word ptr 0x2624[SI],0x0000 
-07AA    C7 84 26 26 00 00         MOV         word ptr 0x2626[SI],0x0000 
-07B0    C7 84 28 26 00 00         MOV         word ptr 0x2628[SI],0x0000 
-07B6    C7 84 2A 26 00 00         MOV         word ptr 0x262a[SI],0x0000 
-07BC    C7 84 2C 26 00 00         MOV         word ptr 0x262c[SI],0x0000 
-07C2    C7 84 2E 26 00 00         MOV         word ptr 0x262e[SI],0x0000 
-07C8    C7 84 30 26 00 00         MOV         word ptr 0x2630[SI],0x0000 
-07CE    C7 84 32 26 00 00         MOV         word ptr 0x2632[SI],0x0000 
-07D4    C7 84 34 26 00 00         MOV         word ptr 0x2634[SI],0x0000 
-07DA    C7 84 36 26 00 00         MOV         word ptr 0x2636[SI],0x0000 
-07E0    C7 84 38 26 00 00         MOV         word ptr 0x2638[SI],0x0000 
-07E6    C7 84 3A 26 00 00         MOV         word ptr 0x263a[SI],0x0000 
-07EC    C7 84 3C 26 00 00         MOV         word ptr 0x263c[SI],0x0000 
-07F2    C7 84 3E 26 FF FF         MOV         word ptr 0x263e[SI],0xffff 
-07F8    C7 84 40 26 FF FF         MOV         word ptr 0x2640[SI],0xffff 
-07FE    C6 84 42 26 00            MOV         byte ptr 0x2642[SI],0x00 
-0803    C6 84 72 26 00            MOV         byte ptr 0x2672[SI],0x00 
-0808    C7 84 A2 26 FF FF         MOV         word ptr 0x26a2[SI],0xffff 
-080E    C7 84 A4 26 FF FF         MOV         word ptr 0x26a4[SI],0xffff 
-0814    C7 84 A6 26 FF FF         MOV         word ptr 0x26a6[SI],0xffff 
-081A    C7 84 A8 26 FF FF         MOV         word ptr 0x26a8[SI],0xffff 
-0820    C7 84 AA 26 00 00         MOV         word ptr 0x26aa[SI],0x0000 
-0826    C7 84 AC 26 00 00         MOV         word ptr 0x26ac[SI],0x0000 
-082C    C7 84 AE 26 00 00         MOV         word ptr 0x26ae[SI],0x0000 
-0832    C7 84 B0 26 00 00         MOV         word ptr 0x26b0[SI],0x0000 
-0838    C7 84 B2 26 00 00         MOV         word ptr 0x26b2[SI],0x0000 
-083E    C7 84 B4 26 00 00         MOV         word ptr 0x26b4[SI],0x0000 
-0844    8D 84 19 24               LEA         AX,0x2419[SI] 
-0848    89 46 FC                  MOV         word ptr -0x4[BP],AX 
-084B    B9 00 02                  MOV         CX,0x0200 
-084E    31 DB                     XOR         BX,BX 
-0850    9A 00 00 00 00            CALL        memset_ 
-0855    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-0858    8E DF                     MOV         DS,DI 
-085A    89 84 1A 26               MOV         word ptr 0x261a[SI],AX 
-085E    89 BC 1C 26               MOV         word ptr 0x261c[SI],DI 
-0862    89 F0                     MOV         AX,SI 
-0864    89 FA                     MOV         DX,DI 
-0866                          L$55:
-0866    89 EC                     MOV         SP,BP 
-0868                          L$56:
-0868    5D                        POP         BP 
-0869                          L$57:
-0869    5F                        POP         DI 
-086A                          L$58:
-086A    5E                        POP         SI 
-086B    59                        POP         CX 
-086C    5B                        POP         BX 
-086D    CB                        RETF        
+04D2                          far App::App():
+04D2    53                        PUSH        BX 
+04D3    51                        PUSH        CX 
+04D4    56                        PUSH        SI 
+04D5    57                        PUSH        DI 
+04D6    55                        PUSH        BP 
+04D7    89 E5                     MOV         BP,SP 
+04D9    50                        PUSH        AX 
+04DA    50                        PUSH        AX 
+04DB    89 C6                     MOV         SI,AX 
+04DD    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+04E0    89 C3                     MOV         BX,AX 
+04E2    89 D1                     MOV         CX,DX 
+04E4    9A 00 00 00 00            CALL        far Page::Page( App far & ) 
+04E9    89 C6                     MOV         SI,AX 
+04EB    81 C6 E0 02               ADD         SI,0x02e0 
+04EF    89 C3                     MOV         BX,AX 
+04F1    89 D1                     MOV         CX,DX 
+04F3    89 F0                     MOV         AX,SI 
+04F5    9A 00 00 00 00            CALL        far PageRenderer::PageRenderer( App far & ) 
+04FA    89 C3                     MOV         BX,AX 
+04FC    81 EB E0 02               SUB         BX,0x02e0 
+0500    05 10 10                  ADD         AX,0x1010 
+0503    89 D1                     MOV         CX,DX 
+0505    9A 00 00 00 00            CALL        far HTMLParser::HTMLParser( Page far & ) 
+050A    89 C3                     MOV         BX,AX 
+050C    81 EB F0 12               SUB         BX,0x12f0 
+0510    05 32 0A                  ADD         AX,0x0a32 
+0513    89 D1                     MOV         CX,DX 
+0515    9A 00 00 00 00            CALL        far AppInterface::AppInterface( App far & ) 
+051A    89 D7                     MOV         DI,DX 
+051C    8E DA                     MOV         DS,DX 
+051E    89 C6                     MOV         SI,AX 
+0520    81 C6 BE 02               ADD         SI,0x02be 
+0524    C6 04 00                  MOV         byte ptr [SI],0x00 
+0527    C6 84 00 02 00            MOV         byte ptr 0x200[SI],0x00 
+052C    C7 84 02 02 00 00         MOV         word ptr 0x202[SI],0x0000 
+0532    C7 84 04 02 00 00         MOV         word ptr 0x204[SI],0x0000 
+0538    C7 84 06 02 00 00         MOV         word ptr 0x206[SI],0x0000 
+053E    C7 84 08 02 00 00         MOV         word ptr 0x208[SI],0x0000 
+0544    C7 84 0A 02 00 00         MOV         word ptr 0x20a[SI],0x0000 
+054A    C7 84 0C 02 00 00         MOV         word ptr 0x20c[SI],0x0000 
+0550    C7 84 0E 02 00 00         MOV         word ptr 0x20e[SI],0x0000 
+0556    C7 84 10 02 00 00         MOV         word ptr 0x210[SI],0x0000 
+055C    C7 84 12 02 00 00         MOV         word ptr 0x212[SI],0x0000 
+0562    C7 84 14 02 00 00         MOV         word ptr 0x214[SI],0x0000 
+0568    C6 84 16 02 00            MOV         byte ptr 0x216[SI],0x00 
+056D    81 C6 18 02               ADD         SI,0x0218 
+0571    C6 04 00                  MOV         byte ptr [SI],0x00 
+0574    C6 84 00 02 00            MOV         byte ptr 0x200[SI],0x00 
+0579    C7 84 02 02 00 00         MOV         word ptr 0x202[SI],0x0000 
+057F    C7 84 04 02 00 00         MOV         word ptr 0x204[SI],0x0000 
+0585    C7 84 06 02 00 00         MOV         word ptr 0x206[SI],0x0000 
+058B    C7 84 08 02 00 00         MOV         word ptr 0x208[SI],0x0000 
+0591    C7 84 0A 02 00 00         MOV         word ptr 0x20a[SI],0x0000 
+0597    C7 84 0C 02 00 00         MOV         word ptr 0x20c[SI],0x0000 
+059D    C7 84 0E 02 00 00         MOV         word ptr 0x20e[SI],0x0000 
+05A3    C7 84 10 02 00 00         MOV         word ptr 0x210[SI],0x0000 
+05A9    C7 84 12 02 00 00         MOV         word ptr 0x212[SI],0x0000 
+05AF    C7 84 14 02 00 00         MOV         word ptr 0x214[SI],0x0000 
+05B5    C6 84 16 02 00            MOV         byte ptr 0x216[SI],0x00 
+05BA    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+05BD    81 EE F8 21               SUB         SI,0x21f8 
+05C1    36 89 36 00 00            MOV         word ptr SS:App far * far App::app,SI 
+05C6    36 89 16 02 00            MOV         word ptr SS:App far * far App::app+0x2,DX 
+05CB    C7 84 10 24 00 00         MOV         word ptr 0x2410[SI],0x0000 
+05D1    C7 84 12 24 00 00         MOV         word ptr 0x2412[SI],0x0000 
+05D7    C7 84 14 24 00 00         MOV         word ptr 0x2414[SI],0x0000 
+05DD    C7 84 16 24 00 00         MOV         word ptr 0x2416[SI],0x0000 
+05E3    C6 84 18 24 00            MOV         byte ptr 0x2418[SI],0x00 
+05E8    C7 84 1E 26 00 00         MOV         word ptr 0x261e[SI],0x0000 
+05EE    C7 84 20 26 00 00         MOV         word ptr 0x2620[SI],0x0000 
+05F4    C7 84 22 26 00 00         MOV         word ptr 0x2622[SI],0x0000 
+05FA    C7 84 24 26 00 00         MOV         word ptr 0x2624[SI],0x0000 
+0600    C7 84 26 26 00 00         MOV         word ptr 0x2626[SI],0x0000 
+0606    C7 84 28 26 00 00         MOV         word ptr 0x2628[SI],0x0000 
+060C    C7 84 2A 26 00 00         MOV         word ptr 0x262a[SI],0x0000 
+0612    C7 84 2C 26 00 00         MOV         word ptr 0x262c[SI],0x0000 
+0618    C7 84 2E 26 00 00         MOV         word ptr 0x262e[SI],0x0000 
+061E    C7 84 30 26 00 00         MOV         word ptr 0x2630[SI],0x0000 
+0624    8D 84 19 24               LEA         AX,0x2419[SI] 
+0628    89 46 FC                  MOV         word ptr -0x4[BP],AX 
+062B    B9 00 02                  MOV         CX,0x0200 
+062E    31 DB                     XOR         BX,BX 
+0630    9A 00 00 00 00            CALL        memset_ 
+0635    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
+0638    8E DF                     MOV         DS,DI 
+063A    89 84 1A 26               MOV         word ptr 0x261a[SI],AX 
+063E    89 BC 1C 26               MOV         word ptr 0x261c[SI],DI 
+0642    89 F0                     MOV         AX,SI 
+0644    89 FA                     MOV         DX,DI 
+0646                          L$44:
+0646    89 EC                     MOV         SP,BP 
+0648                          L$45:
+0648    5D                        POP         BP 
+0649                          L$46:
+0649    5F                        POP         DI 
+064A                          L$47:
+064A    5E                        POP         SI 
+064B    59                        POP         CX 
+064C    5B                        POP         BX 
+064D    CB                        RETF        
 
-Routine Size: 498 bytes,    Routine Base: App_TEXT + 067C
+Routine Size: 380 bytes,    Routine Base: App_TEXT + 04D2
 
-086E                          far App::~App():
-086E    36 C7 06 00 00 00 00      MOV         word ptr SS:App far * far App::app,0x0000 
-0875    36 C7 06 02 00 00 00      MOV         word ptr SS:App far * far App::app+0x2,0x0000 
-087C    CB                        RETF        
+064E                          far App::~App():
+064E    36 C7 06 00 00 00 00      MOV         word ptr SS:App far * far App::app,0x0000 
+0655    36 C7 06 02 00 00 00      MOV         word ptr SS:App far * far App::app+0x2,0x0000 
+065C    CB                        RETF        
 
-Routine Size: 15 bytes,    Routine Base: App_TEXT + 086E
+Routine Size: 15 bytes,    Routine Base: App_TEXT + 064E
 
-087D                          void far App::ResetPage():
-087D    53                        PUSH        BX 
-087E    51                        PUSH        CX 
-087F    56                        PUSH        SI 
-0880    89 C3                     MOV         BX,AX 
-0882    89 D1                     MOV         CX,DX 
-0884    8E DA                     MOV         DS,DX 
-0886    C7 87 14 24 00 00         MOV         word ptr 0x2414[BX],0x0000 
-088C    C7 87 16 24 00 00         MOV         word ptr 0x2416[BX],0x0000 
-0892    C6 87 13 24 00            MOV         byte ptr 0x2413[BX],0x00 
-0897    9A 00 00 00 00            CALL        StylePool far & far StylePool::Get() 
-089C    89 C6                     MOV         SI,AX 
-089E    8E DA                     MOV         DS,DX 
-08A0    8B 44 1A                  MOV         AX,word ptr 0x1a[SI] 
-08A3    89 44 18                  MOV         word ptr 0x18[SI],AX 
-08A6    89 D8                     MOV         AX,BX 
-08A8    89 CA                     MOV         DX,CX 
-08AA    9A 00 00 00 00            CALL        void far Page::Reset() 
-08AF    8D 87 F0 12               LEA         AX,0x12f0[BX] 
-08B3    89 CA                     MOV         DX,CX 
-08B5    9A 00 00 00 00            CALL        void far HTMLParser::Reset() 
-08BA    8D B7 E0 02               LEA         SI,0x2e0[BX] 
-08BE    89 F0                     MOV         AX,SI 
-08C0    89 CA                     MOV         DX,CX 
-08C2    9A 00 00 00 00            CALL        void far PageRenderer::Reset() 
-08C7    8D 87 22 1D               LEA         AX,0x1d22[BX] 
-08CB    89 CA                     MOV         DX,CX 
-08CD    9A 00 00 00 00            CALL        void far AppInterface::Reset() 
-08D2    89 F0                     MOV         AX,SI 
-08D4    89 CA                     MOV         DX,CX 
-08D6    9A 00 00 00 00            CALL        void far PageRenderer::RefreshAll() 
-08DB    EB 8D                     JMP         L$58 
+065D                          void far App::ResetPage():
+065D    53                        PUSH        BX 
+065E    51                        PUSH        CX 
+065F    56                        PUSH        SI 
+0660    89 C3                     MOV         BX,AX 
+0662    89 D1                     MOV         CX,DX 
+0664    8E DA                     MOV         DS,DX 
+0666    C7 87 14 24 00 00         MOV         word ptr 0x2414[BX],0x0000 
+066C    C7 87 16 24 00 00         MOV         word ptr 0x2416[BX],0x0000 
+0672    C6 87 13 24 00            MOV         byte ptr 0x2413[BX],0x00 
+0677    9A 00 00 00 00            CALL        StylePool far & far StylePool::Get() 
+067C    89 C6                     MOV         SI,AX 
+067E    8E DA                     MOV         DS,DX 
+0680    8B 44 1A                  MOV         AX,word ptr 0x1a[SI] 
+0683    89 44 18                  MOV         word ptr 0x18[SI],AX 
+0686    89 D8                     MOV         AX,BX 
+0688    89 CA                     MOV         DX,CX 
+068A    9A 00 00 00 00            CALL        void far Page::Reset() 
+068F    8D 87 F0 12               LEA         AX,0x12f0[BX] 
+0693    89 CA                     MOV         DX,CX 
+0695    9A 00 00 00 00            CALL        void far HTMLParser::Reset() 
+069A    8D B7 E0 02               LEA         SI,0x2e0[BX] 
+069E    89 F0                     MOV         AX,SI 
+06A0    89 CA                     MOV         DX,CX 
+06A2    9A 00 00 00 00            CALL        void far PageRenderer::Reset() 
+06A7    8D 87 22 1D               LEA         AX,0x1d22[BX] 
+06AB    89 CA                     MOV         DX,CX 
+06AD    9A 00 00 00 00            CALL        void far AppInterface::Reset() 
+06B2    89 F0                     MOV         AX,SI 
+06B4    89 CA                     MOV         DX,CX 
+06B6    9A 00 00 00 00            CALL        void far PageRenderer::RefreshAll() 
+06BB    EB 8D                     JMP         L$47 
 
-Routine Size: 96 bytes,    Routine Base: App_TEXT + 087D
+Routine Size: 96 bytes,    Routine Base: App_TEXT + 065D
 
-08DD                          void far App::Run( int, char far * far * ):
-08DD    51                        PUSH        CX 
-08DE    56                        PUSH        SI 
-08DF    57                        PUSH        DI 
-08E0    55                        PUSH        BP 
-08E1    89 E5                     MOV         BP,SP 
-08E3    81 EC D2 02               SUB         SP,0x02d2 
-08E7    83 ED 7C                  SUB         BP,0x007c 
-08EA    89 C6                     MOV         SI,AX 
-08EC    89 56 78                  MOV         word ptr 0x78[BP],DX 
-08EF    89 5E 64                  MOV         word ptr 0x64[BP],BX 
-08F2    8E DA                     MOV         DS,DX 
-08F4    C6 84 18 24 01            MOV         byte ptr 0x2418[SI],0x01 
-08F9    31 C0                     XOR         AX,AX 
-08FB    89 46 6C                  MOV         word ptr 0x6c[BP],AX 
-08FE    89 46 6E                  MOV         word ptr 0x6e[BP],AX 
-0901    36 80 0E 00 00 31         OR          byte ptr SS:AppConfig far App::config,0x31 
-0907    36 80 26 00 00 35         AND         byte ptr SS:AppConfig far App::config,0x35 
-090D    36 80 26 01 00 E0         AND         byte ptr SS:AppConfig far App::config+0x1,0xe0 
-0913    36 80 0E 01 00 18         OR          byte ptr SS:AppConfig far App::config+0x1,0x18 
-0919    36 A3 04 00               MOV         word ptr SS:AppConfig far App::config+0x4,AX 
-091D    36 A3 06 00               MOV         word ptr SS:AppConfig far App::config+0x6,AX 
-0921    36 C7 06 02 00 00 40      MOV         word ptr SS:AppConfig far App::config+0x2,0x4000 
-0928    83 FB 01                  CMP         BX,0x0001 
-092B    7E 08                     JLE         L$59 
-092D    C7 46 74 01 00            MOV         word ptr 0x74[BP],0x0001 
-0932    E9 69 04                  JMP         L$90 
-0935                          L$59:
-0935    B1 06                     MOV         CL,0x06 
-0937    36 A0 00 00               MOV         AL,byte ptr SS:AppConfig far App::config 
-093B    D2 E8                     SHR         AL,CL 
-093D    24 01                     AND         AL,0x01 
-093F    74 02                     JE          L$60 
-0941    B0 01                     MOV         AL,0x01 
-0943                          L$60:
-0943    30 E4                     XOR         AH,AH 
-0945    9A 00 00 00 00            CALL        void far MemoryDebugLogSetEnabled( bool ) 
-094A    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-094E    D0 E8                     SHR         AL,0x01 
-0950    D0 E8                     SHR         AL,0x01 
-0952    24 01                     AND         AL,0x01 
-0954    75 03                     JNE         L$61 
-0956    E9 A7 00                  JMP         L$62 
-0959                          L$61:
-0959    E8 00 00                  CALL        void far NetworkStatsReset() 
-095C    31 C0                     XOR         AX,AX 
-095E    50                        PUSH        AX 
-095F    B8 E8 03                  MOV         AX,0x03e8 
-0962    50                        PUSH        AX 
-0963    36 FF 36 06 00            PUSH        word ptr SS:AppConfig far App::config+0x6 
-0968    36 FF 36 04 00            PUSH        word ptr SS:AppConfig far App::config+0x4 
-096D    B1 04                     MOV         CL,0x04 
-096F    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-0973    D2 E8                     SHR         AL,CL 
-0975    24 01                     AND         AL,0x01 
-0977    30 E4                     XOR         AH,AH 
-0979    50                        PUSH        AX 
-097A    B1 03                     MOV         CL,0x03 
-097C    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-0980    D2 E8                     SHR         AL,CL 
-0982    24 01                     AND         AL,0x01 
-0984    50                        PUSH        AX 
-0985    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-0989    D0 E8                     SHR         AL,0x01 
-098B    24 01                     AND         AL,0x01 
-098D    50                        PUSH        AX 
-098E    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-0992    24 01                     AND         AL,0x01 
-0994    50                        PUSH        AX 
-0995    B8 00 00                  MOV         AX,App_DATA2 
-0998    50                        PUSH        AX 
-0999    B8 F0 01                  MOV         AX,offset L$507 
-099C    50                        PUSH        AX 
-099D    E8 00 00                  CALL        void far NetworkStatsLog( char const far *, ... ) 
-09A0    83 C4 14                  ADD         SP,0x0014 
-09A3    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-09A6    C7 84 3E 26 FF FF         MOV         word ptr 0x263e[SI],0xffff 
-09AC    C7 84 40 26 FF FF         MOV         word ptr 0x2640[SI],0xffff 
-09B2    C6 84 42 26 00            MOV         byte ptr 0x2642[SI],0x00 
-09B7    C6 84 72 26 00            MOV         byte ptr 0x2672[SI],0x00 
-09BC    C7 84 A2 26 FF FF         MOV         word ptr 0x26a2[SI],0xffff 
-09C2    C7 84 A4 26 FF FF         MOV         word ptr 0x26a4[SI],0xffff 
-09C8    C7 84 A6 26 FF FF         MOV         word ptr 0x26a6[SI],0xffff 
-09CE    C7 84 A8 26 FF FF         MOV         word ptr 0x26a8[SI],0xffff 
-09D4    9A 00 00 00 00            CALL        clock_ 
-09D9    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-09DC    89 84 AA 26               MOV         word ptr 0x26aa[SI],AX 
-09E0    89 94 AC 26               MOV         word ptr 0x26ac[SI],DX 
-09E4    8B 84 AA 26               MOV         AX,word ptr 0x26aa[SI] 
-09E8    89 84 AE 26               MOV         word ptr 0x26ae[SI],AX 
-09EC    89 94 B0 26               MOV         word ptr 0x26b0[SI],DX 
-09F0    8B 94 AA 26               MOV         DX,word ptr 0x26aa[SI] 
-09F4    8B 84 AC 26               MOV         AX,word ptr 0x26ac[SI] 
-09F8    89 94 B2 26               MOV         word ptr 0x26b2[SI],DX 
-09FC    89 84 B4 26               MOV         word ptr 0x26b4[SI],AX 
-0A00                          L$62:
-0A00    36 FF 36 06 00            PUSH        word ptr SS:AppConfig far App::config+0x6 
-0A05    36 FF 36 04 00            PUSH        word ptr SS:AppConfig far App::config+0x4 
-0A0A    B1 04                     MOV         CL,0x04 
-0A0C    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-0A10    D2 E8                     SHR         AL,CL 
-0A12    24 01                     AND         AL,0x01 
-0A14    30 E4                     XOR         AH,AH 
-0A16    50                        PUSH        AX 
-0A17    B1 03                     MOV         CL,0x03 
-0A19    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-0A1D    D2 E8                     SHR         AL,CL 
-0A1F    24 01                     AND         AL,0x01 
-0A21    50                        PUSH        AX 
-0A22    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-0A26    D0 E8                     SHR         AL,0x01 
-0A28    D0 E8                     SHR         AL,0x01 
-0A2A    24 01                     AND         AL,0x01 
-0A2C    50                        PUSH        AX 
-0A2D    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-0A31    D0 E8                     SHR         AL,0x01 
-0A33    24 01                     AND         AL,0x01 
-0A35    50                        PUSH        AX 
-0A36    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-0A3A    24 01                     AND         AL,0x01 
-0A3C    50                        PUSH        AX 
-0A3D    36 A0 00 00               MOV         AL,byte ptr SS:AppConfig far App::config 
-0A41    D2 E8                     SHR         AL,CL 
-0A43    24 01                     AND         AL,0x01 
-0A45    50                        PUSH        AX 
-0A46    B1 05                     MOV         CL,0x05 
-0A48    36 A0 00 00               MOV         AL,byte ptr SS:AppConfig far App::config 
-0A4C    D2 E8                     SHR         AL,CL 
-0A4E    24 01                     AND         AL,0x01 
-0A50    50                        PUSH        AX 
-0A51    B1 04                     MOV         CL,0x04 
-0A53    36 A0 00 00               MOV         AL,byte ptr SS:AppConfig far App::config 
-0A57    D2 E8                     SHR         AL,CL 
-0A59    24 01                     AND         AL,0x01 
-0A5B    50                        PUSH        AX 
-0A5C    36 A0 00 00               MOV         AL,byte ptr SS:AppConfig far App::config 
-0A60    24 01                     AND         AL,0x01 
-0A62    50                        PUSH        AX 
-0A63    B8 00 00                  MOV         AX,App_DATA2 
-0A66    50                        PUSH        AX 
-0A67    B8 43 02                  MOV         AX,offset L$508 
-0A6A    50                        PUSH        AX 
-0A6B    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0A70    83 C4 1A                  ADD         SP,0x001a 
-0A73    36 8B 16 02 00            MOV         DX,word ptr SS:AppConfig far App::config+0x2 
-0A78    89 D0                     MOV         AX,DX 
-0A7A    81 FA 00 04               CMP         DX,0x0400 
-0A7E    73 59                     JAE         L$65 
-0A80    B8 00 04                  MOV         AX,0x0400 
-0A83    E9 86 03                  JMP         L$94 
-0A86                          L$63:
-0A86    8E 5E 72                  MOV         DS,word ptr 0x72[BP] 
-0A89    C5 1D                     LDS         BX,dword ptr [DI] 
-0A8B    8A 07                     MOV         AL,byte ptr [BX] 
-0A8D    3C 2D                     CMP         AL,0x2d 
-0A8F    74 18                     JE          L$64 
-0A91    3C 2F                     CMP         AL,0x2f 
-0A93    74 14                     JE          L$64 
-0A95    83 7E 6E 00               CMP         word ptr 0x6e[BP],0x0000 
-0A99    75 5C                     JNE         L$67 
-0A9B    83 7E 6C 00               CMP         word ptr 0x6c[BP],0x0000 
-0A9F    75 56                     JNE         L$67 
-0AA1    89 5E 6C                  MOV         word ptr 0x6c[BP],BX 
-0AA4    8C 5E 6E                  MOV         word ptr 0x6e[BP],DS 
-0AA7    EB 4E                     JMP         L$67 
-0AA9                          L$64:
-0AA9    8B 46 74                  MOV         AX,word ptr 0x74[BP] 
-0AAC    D1 E0                     SHL         AX,0x01 
-0AAE    D1 E0                     SHL         AX,0x01 
-0AB0    8B 96 8A 00               MOV         DX,word ptr 0x8a[BP] 
-0AB4    89 56 76                  MOV         word ptr 0x76[BP],DX 
-0AB7    8B BE 88 00               MOV         DI,word ptr 0x88[BP] 
-0ABB    01 C7                     ADD         DI,AX 
-0ABD    8E DA                     MOV         DS,DX 
-0ABF    8B 05                     MOV         AX,word ptr [DI] 
-0AC1    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0AC4    BB 23 01                  MOV         BX,offset L$484 
-0AC7    B9 00 00                  MOV         CX,App_DATA2 
-0ACA    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0ACD    84 C0                     TEST        AL,AL 
-0ACF    74 0B                     JE          L$66 
-0AD1    36 80 26 00 00 FE         AND         byte ptr SS:AppConfig far App::config,0xfe 
-0AD7    EB 1E                     JMP         L$67 
-0AD9                          L$65:
-0AD9    E9 27 03                  JMP         L$93 
-0ADC                          L$66:
-0ADC    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0ADF    8B 05                     MOV         AX,word ptr [DI] 
-0AE1    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0AE4    BB 2C 01                  MOV         BX,offset L$485 
-0AE7    B9 00 00                  MOV         CX,App_DATA2 
-0AEA    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0AED    84 C0                     TEST        AL,AL 
-0AEF    74 09                     JE          L$68 
-0AF1    36 80 0E 00 00 02         OR          byte ptr SS:AppConfig far App::config,0x02 
-0AF7                          L$67:
-0AF7    E9 A1 02                  JMP         L$89 
-0AFA                          L$68:
-0AFA    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0AFD    8B 05                     MOV         AX,word ptr [DI] 
-0AFF    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0B02    BB 35 01                  MOV         BX,offset L$486 
-0B05    B9 00 00                  MOV         CX,App_DATA2 
-0B08    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0B0B    84 C0                     TEST        AL,AL 
-0B0D    74 08                     JE          L$69 
-0B0F    36 80 0E 00 00 04         OR          byte ptr SS:AppConfig far App::config,0x04 
-0B15    EB E0                     JMP         L$67 
-0B17                          L$69:
-0B17    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0B1A    8B 05                     MOV         AX,word ptr [DI] 
-0B1C    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0B1F    BB 3C 01                  MOV         BX,offset L$487 
-0B22    B9 00 00                  MOV         CX,App_DATA2 
-0B25    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0B28    84 C0                     TEST        AL,AL 
-0B2A    74 08                     JE          L$70 
-0B2C    36 80 0E 00 00 08         OR          byte ptr SS:AppConfig far App::config,0x08 
-0B32    EB C3                     JMP         L$67 
-0B34                          L$70:
-0B34    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0B37    8B 05                     MOV         AX,word ptr [DI] 
-0B39    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0B3C    BB 44 01                  MOV         BX,offset L$488 
-0B3F    B9 00 00                  MOV         CX,App_DATA2 
-0B42    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0B45    84 C0                     TEST        AL,AL 
-0B47    74 08                     JE          L$71 
-0B49    36 80 26 00 00 EF         AND         byte ptr SS:AppConfig far App::config,0xef 
-0B4F    EB A6                     JMP         L$67 
-0B51                          L$71:
-0B51    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0B54    8B 05                     MOV         AX,word ptr [DI] 
-0B56    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0B59    BB 4A 01                  MOV         BX,offset L$489 
-0B5C    B9 00 00                  MOV         CX,App_DATA2 
-0B5F    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0B62    84 C0                     TEST        AL,AL 
-0B64    74 08                     JE          L$72 
-0B66    36 80 26 00 00 DF         AND         byte ptr SS:AppConfig far App::config,0xdf 
-0B6C    EB 89                     JMP         L$67 
-0B6E                          L$72:
-0B6E    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0B71    8B 05                     MOV         AX,word ptr [DI] 
-0B73    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0B76    BB 50 01                  MOV         BX,offset L$490 
+06BD                          void far App::Run( int, char far * far * ):
+06BD    51                        PUSH        CX 
+06BE    56                        PUSH        SI 
+06BF    57                        PUSH        DI 
+06C0    55                        PUSH        BP 
+06C1    89 E5                     MOV         BP,SP 
+06C3    81 EC CE 02               SUB         SP,0x02ce 
+06C7    83 ED 7C                  SUB         BP,0x007c 
+06CA    89 C6                     MOV         SI,AX 
+06CC    89 56 78                  MOV         word ptr 0x78[BP],DX 
+06CF    89 5E 6A                  MOV         word ptr 0x6a[BP],BX 
+06D2    8E DA                     MOV         DS,DX 
+06D4    C6 84 18 24 01            MOV         byte ptr 0x2418[SI],0x01 
+06D9    31 C0                     XOR         AX,AX 
+06DB    89 46 72                  MOV         word ptr 0x72[BP],AX 
+06DE    89 46 50                  MOV         word ptr 0x50[BP],AX 
+06E1    36 80 0E 00 00 31         OR          byte ptr SS:AppConfig far App::config,0x31 
+06E7    36 80 26 00 00 35         AND         byte ptr SS:AppConfig far App::config,0x35 
+06ED    36 80 26 01 00 E4         AND         byte ptr SS:AppConfig far App::config+0x1,0xe4 
+06F3    36 80 0E 01 00 18         OR          byte ptr SS:AppConfig far App::config+0x1,0x18 
+06F9    36 A3 04 00               MOV         word ptr SS:AppConfig far App::config+0x4,AX 
+06FD    36 A3 06 00               MOV         word ptr SS:AppConfig far App::config+0x6,AX 
+0701    36 C7 06 02 00 00 40      MOV         word ptr SS:AppConfig far App::config+0x2,0x4000 
+0708    83 FB 01                  CMP         BX,0x0001 
+070B    7E 08                     JLE         L$48 
+070D    C7 46 74 01 00            MOV         word ptr 0x74[BP],0x0001 
+0712    E9 0B 03                  JMP         L$74 
+0715                          L$48:
+0715    36 A1 02 00               MOV         AX,word ptr SS:AppConfig far App::config+0x2 
+0719    89 C2                     MOV         DX,AX 
+071B    3D 00 04                  CMP         AX,0x0400 
+071E    73 73                     JAE         L$52 
+0720    BA 00 04                  MOV         DX,0x0400 
+0723    E9 3A 03                  JMP         L$79 
+0726                          L$49:
+0726    8B 46 74                  MOV         AX,word ptr 0x74[BP] 
+0729    D1 E0                     SHL         AX,0x01 
+072B    D1 E0                     SHL         AX,0x01 
+072D    8B 96 8A 00               MOV         DX,word ptr 0x8a[BP] 
+0731    89 56 76                  MOV         word ptr 0x76[BP],DX 
+0734    8B BE 88 00               MOV         DI,word ptr 0x88[BP] 
+0738    01 C7                     ADD         DI,AX 
+073A    8E DA                     MOV         DS,DX 
+073C    8B 05                     MOV         AX,word ptr [DI] 
+073E    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
+0741    BB 70 00                  MOV         BX,offset L$366 
+0744    B9 00 00                  MOV         CX,App_DATA2 
+0747    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
+074A    84 C0                     TEST        AL,AL 
+074C    74 09                     JE          L$50 
+074E    36 80 26 00 00 FE         AND         byte ptr SS:AppConfig far App::config,0xfe 
+0754    E9 C6 02                  JMP         L$73 
+0757                          L$50:
+0757    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+075A    8B 05                     MOV         AX,word ptr [DI] 
+075C    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
+075F    BB 79 00                  MOV         BX,offset L$367 
+0762    B9 00 00                  MOV         CX,App_DATA2 
+0765    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
+0768    84 C0                     TEST        AL,AL 
+076A    74 09                     JE          L$51 
+076C    36 80 0E 00 00 02         OR          byte ptr SS:AppConfig far App::config,0x02 
+0772    E9 A8 02                  JMP         L$73 
+0775                          L$51:
+0775    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+0778    8B 05                     MOV         AX,word ptr [DI] 
+077A    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
+077D    BB 82 00                  MOV         BX,offset L$368 
+0780    B9 00 00                  MOV         CX,App_DATA2 
+0783    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
+0786    84 C0                     TEST        AL,AL 
+0788    74 0C                     JE          L$53 
+078A    36 80 0E 00 00 04         OR          byte ptr SS:AppConfig far App::config,0x04 
+0790    E9 8A 02                  JMP         L$73 
+0793                          L$52:
+0793    E9 C2 02                  JMP         L$78 
+0796                          L$53:
+0796    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+0799    8B 05                     MOV         AX,word ptr [DI] 
+079B    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
+079E    BB 89 00                  MOV         BX,offset L$369 
+07A1    B9 00 00                  MOV         CX,App_DATA2 
+07A4    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
+07A7    84 C0                     TEST        AL,AL 
+07A9    74 09                     JE          L$54 
+07AB    36 80 0E 00 00 08         OR          byte ptr SS:AppConfig far App::config,0x08 
+07B1    E9 69 02                  JMP         L$73 
+07B4                          L$54:
+07B4    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+07B7    8B 05                     MOV         AX,word ptr [DI] 
+07B9    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
+07BC    BB 91 00                  MOV         BX,offset L$370 
+07BF    B9 00 00                  MOV         CX,App_DATA2 
+07C2    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
+07C5    84 C0                     TEST        AL,AL 
+07C7    74 09                     JE          L$55 
+07C9    36 80 26 00 00 EF         AND         byte ptr SS:AppConfig far App::config,0xef 
+07CF    E9 4B 02                  JMP         L$73 
+07D2                          L$55:
+07D2    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+07D5    8B 05                     MOV         AX,word ptr [DI] 
+07D7    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
+07DA    BB 97 00                  MOV         BX,offset L$371 
+07DD    B9 00 00                  MOV         CX,App_DATA2 
+07E0    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
+07E3    84 C0                     TEST        AL,AL 
+07E5    74 09                     JE          L$56 
+07E7    36 80 26 00 00 DF         AND         byte ptr SS:AppConfig far App::config,0xdf 
+07ED    E9 2D 02                  JMP         L$73 
+07F0                          L$56:
+07F0    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+07F3    8B 05                     MOV         AX,word ptr [DI] 
+07F5    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
+07F8    BB 9D 00                  MOV         BX,offset L$372 
+07FB    B9 00 00                  MOV         CX,App_DATA2 
+07FE    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
+0801    84 C0                     TEST        AL,AL 
+0803    75 3F                     JNE         L$57 
+0805    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+0808    8B 05                     MOV         AX,word ptr [DI] 
+080A    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
+080D    BB A3 00                  MOV         BX,offset L$373 
+0810    B9 00 00                  MOV         CX,App_DATA2 
+0813    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
+0816    84 C0                     TEST        AL,AL 
+0818    75 2A                     JNE         L$57 
+081A    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+081D    8B 05                     MOV         AX,word ptr [DI] 
+081F    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
+0822    BB AC 00                  MOV         BX,offset L$374 
+0825    B9 00 00                  MOV         CX,App_DATA2 
+0828    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
+082B    84 C0                     TEST        AL,AL 
+082D    75 15                     JNE         L$57 
+082F    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+0832    8B 05                     MOV         AX,word ptr [DI] 
+0834    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
+0837    BB B3 00                  MOV         BX,offset L$375 
+083A    B9 00 00                  MOV         CX,App_DATA2 
+083D    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
+0840    84 C0                     TEST        AL,AL 
+0842    74 09                     JE          L$58 
+0844                          L$57:
+0844    36 80 0E 00 00 40         OR          byte ptr SS:AppConfig far App::config,0x40 
+084A    E9 D0 01                  JMP         L$73 
+084D                          L$58:
+084D    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+0850    8B 05                     MOV         AX,word ptr [DI] 
+0852    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
+0855    BB BB 00                  MOV         BX,offset L$376 
+0858    B9 00 00                  MOV         CX,App_DATA2 
+085B    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
+085E    84 C0                     TEST        AL,AL 
+0860    75 15                     JNE         L$59 
+0862    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+0865    8B 05                     MOV         AX,word ptr [DI] 
+0867    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
+086A    BB C4 00                  MOV         BX,offset L$377 
+086D    B9 00 00                  MOV         CX,App_DATA2 
+0870    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
+0873    84 C0                     TEST        AL,AL 
+0875    74 09                     JE          L$60 
+0877                          L$59:
+0877    36 80 0E 00 00 80         OR          byte ptr SS:AppConfig far App::config,0x80 
+087D    E9 9D 01                  JMP         L$73 
+0880                          L$60:
+0880    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+0883    8B 05                     MOV         AX,word ptr [DI] 
+0885    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
+0888    BB D2 00                  MOV         BX,offset L$378 
+088B    B9 00 00                  MOV         CX,App_DATA2 
+088E    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
+0891    84 C0                     TEST        AL,AL 
+0893    74 09                     JE          L$61 
+0895    36 80 0E 01 00 01         OR          byte ptr SS:AppConfig far App::config+0x1,0x01 
+089B    E9 7F 01                  JMP         L$73 
+089E                          L$61:
+089E    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+08A1    8B 05                     MOV         AX,word ptr [DI] 
+08A3    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
+08A6    BB DC 00                  MOV         BX,offset L$379 
+08A9    B9 00 00                  MOV         CX,App_DATA2 
+08AC    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
+08AF    84 C0                     TEST        AL,AL 
+08B1    74 09                     JE          L$62 
+08B3    36 80 0E 01 00 02         OR          byte ptr SS:AppConfig far App::config+0x1,0x02 
+08B9    E9 61 01                  JMP         L$73 
+08BC                          L$62:
+08BC    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+08BF    8B 05                     MOV         AX,word ptr [DI] 
+08C1    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
+08C4    BB E6 00                  MOV         BX,offset L$380 
+08C7    B9 00 00                  MOV         CX,App_DATA2 
+08CA    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
+08CD    84 C0                     TEST        AL,AL 
+08CF    75 15                     JNE         L$63 
+08D1    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+08D4    8B 05                     MOV         AX,word ptr [DI] 
+08D6    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
+08D9    BB EF 00                  MOV         BX,offset L$381 
+08DC    B9 00 00                  MOV         CX,App_DATA2 
+08DF    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
+08E2    84 C0                     TEST        AL,AL 
+08E4    74 09                     JE          L$64 
+08E6                          L$63:
+08E6    36 80 0E 01 00 10         OR          byte ptr SS:AppConfig far App::config+0x1,0x10 
+08EC    E9 2E 01                  JMP         L$73 
+08EF                          L$64:
+08EF    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+08F2    8B 05                     MOV         AX,word ptr [DI] 
+08F4    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
+08F7    BB F7 00                  MOV         BX,offset L$382 
+08FA    B9 00 00                  MOV         CX,App_DATA2 
+08FD    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
+0900    84 C0                     TEST        AL,AL 
+0902    75 15                     JNE         L$65 
+0904    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+0907    8B 05                     MOV         AX,word ptr [DI] 
+0909    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
+090C    BB 00 01                  MOV         BX,offset L$383 
+090F    B9 00 00                  MOV         CX,App_DATA2 
+0912    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
+0915    84 C0                     TEST        AL,AL 
+0917    74 09                     JE          L$66 
+0919                          L$65:
+0919    36 80 26 01 00 EF         AND         byte ptr SS:AppConfig far App::config+0x1,0xef 
+091F    E9 FB 00                  JMP         L$73 
+0922                          L$66:
+0922    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+0925    8B 05                     MOV         AX,word ptr [DI] 
+0927    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
+092A    BB 08 01                  MOV         BX,offset L$384 
+092D    B9 00 00                  MOV         CX,App_DATA2 
+0930    9A 00 00 00 00            CALL        strstr_ 
+0935    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+0938    8B 0D                     MOV         CX,word ptr [DI] 
+093A    8B 5D 02                  MOV         BX,word ptr 0x2[DI] 
+093D    39 DA                     CMP         DX,BX 
+093F    75 04                     JNE         L$67 
+0941    39 C8                     CMP         AX,CX 
+0943    74 1F                     JE          L$68 
+0945                          L$67:
+0945    89 C8                     MOV         AX,CX 
+0947    89 DA                     MOV         DX,BX 
+0949    BB 13 01                  MOV         BX,offset L$385 
+094C    B9 00 00                  MOV         CX,App_DATA2 
+094F    9A 00 00 00 00            CALL        strstr_ 
+0954    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+0957    8B 1D                     MOV         BX,word ptr [DI] 
+0959    8B 4D 02                  MOV         CX,word ptr 0x2[DI] 
+095C    39 CA                     CMP         DX,CX 
+095E    75 2A                     JNE         L$69 
+0960    39 D8                     CMP         AX,BX 
+0962    75 26                     JNE         L$69 
+0964                          L$68:
+0964    8B 5E 74                  MOV         BX,word ptr 0x74[BP] 
+0967    D1 E3                     SHL         BX,0x01 
+0969    D1 E3                     SHL         BX,0x01 
+096B    8E 9E 8A 00               MOV         DS,word ptr 0x8a[BP] 
+096F    03 9E 88 00               ADD         BX,word ptr 0x88[BP] 
+0973    8B 07                     MOV         AX,word ptr [BX] 
+0975    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
+0978    05 0A 00                  ADD         AX,0x000a 
+097B    E8 00 00                  CALL        long unsigned far ParseByteSize( char const far * ) 
+097E    36 A3 04 00               MOV         word ptr SS:AppConfig far App::config+0x4,AX 
+0982    36 89 16 06 00            MOV         word ptr SS:AppConfig far App::config+0x6,DX 
+0987    E9 93 00                  JMP         L$73 
+098A                          L$69:
+098A    89 D8                     MOV         AX,BX 
+098C    89 CA                     MOV         DX,CX 
+098E    BB 1E 01                  MOV         BX,offset L$386 
+0991    B9 00 00                  MOV         CX,App_DATA2 
+0994    9A 00 00 00 00            CALL        strstr_ 
+0999    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+099C    8B 1D                     MOV         BX,word ptr [DI] 
+099E    8B 4D 02                  MOV         CX,word ptr 0x2[DI] 
+09A1    39 CA                     CMP         DX,CX 
+09A3    75 04                     JNE         L$70 
+09A5    39 D8                     CMP         AX,BX 
+09A7    74 1F                     JE          L$71 
+09A9                          L$70:
+09A9    89 D8                     MOV         AX,BX 
+09AB    89 CA                     MOV         DX,CX 
+09AD    BB 29 01                  MOV         BX,offset L$387 
+09B0    B9 00 00                  MOV         CX,App_DATA2 
+09B3    9A 00 00 00 00            CALL        strstr_ 
+09B8    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+09BB    8B 1D                     MOV         BX,word ptr [DI] 
+09BD    8B 4D 02                  MOV         CX,word ptr 0x2[DI] 
+09C0    39 CA                     CMP         DX,CX 
+09C2    75 28                     JNE         L$72 
+09C4    39 D8                     CMP         AX,BX 
+09C6    75 24                     JNE         L$72 
+09C8                          L$71:
+09C8    8B 5E 74                  MOV         BX,word ptr 0x74[BP] 
+09CB    D1 E3                     SHL         BX,0x01 
+09CD    D1 E3                     SHL         BX,0x01 
+09CF    8E 9E 8A 00               MOV         DS,word ptr 0x8a[BP] 
+09D3    03 9E 88 00               ADD         BX,word ptr 0x88[BP] 
+09D7    8B 07                     MOV         AX,word ptr [BX] 
+09D9    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
+09DC    05 0A 00                  ADD         AX,0x000a 
+09DF    E8 00 00                  CALL        long unsigned far ParseByteSize( char const far * ) 
+09E2    85 C0                     TEST        AX,AX 
+09E4    74 37                     JE          L$73 
+09E6    36 A3 02 00               MOV         word ptr SS:AppConfig far App::config+0x2,AX 
+09EA    EB 31                     JMP         L$73 
+09EC                          L$72:
+09EC    89 D8                     MOV         AX,BX 
+09EE    89 CA                     MOV         DX,CX 
+09F0    BB 34 01                  MOV         BX,offset L$388 
+09F3    B9 00 00                  MOV         CX,App_DATA2 
+09F6    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
+09F9    84 C0                     TEST        AL,AL 
+09FB    74 20                     JE          L$73 
+09FD    8B 5E 74                  MOV         BX,word ptr 0x74[BP] 
+0A00    43                        INC         BX 
+0A01    3B 5E 6A                  CMP         BX,word ptr 0x6a[BP] 
+0A04    7D 17                     JGE         L$73 
+0A06    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
+0A09    8B 45 04                  MOV         AX,word ptr 0x4[DI] 
+0A0C    8B 55 06                  MOV         DX,word ptr 0x6[DI] 
+0A0F    E8 00 00                  CALL        long unsigned far ParseByteSize( char const far * ) 
+0A12    85 C0                     TEST        AX,AX 
+0A14    74 07                     JE          L$73 
+0A16    36 A3 02 00               MOV         word ptr SS:AppConfig far App::config+0x2,AX 
+0A1A    89 5E 74                  MOV         word ptr 0x74[BP],BX 
+0A1D                          L$73:
+0A1D    FF 46 74                  INC         word ptr 0x74[BP] 
+0A20                          L$74:
+0A20    8B 46 74                  MOV         AX,word ptr 0x74[BP] 
+0A23    3B 46 6A                  CMP         AX,word ptr 0x6a[BP] 
+0A26    7C 03                     JL          L$75 
+0A28    E9 EA FC                  JMP         L$48 
+0A2B                          L$75:
+0A2B    D1 E0                     SHL         AX,0x01 
+0A2D    D1 E0                     SHL         AX,0x01 
+0A2F    C5 BE 88 00               LDS         DI,dword ptr 0x88[BP] 
+0A33    01 C7                     ADD         DI,AX 
+0A35    C5 1D                     LDS         BX,dword ptr [DI] 
+0A37    8A 07                     MOV         AL,byte ptr [BX] 
+0A39    3C 2D                     CMP         AL,0x2d 
+0A3B    75 03                     JNE         L$77 
+0A3D                          L$76:
+0A3D    E9 E6 FC                  JMP         L$49 
+0A40                          L$77:
+0A40    3C 2F                     CMP         AL,0x2f 
+0A42    74 F9                     JE          L$76 
+0A44    83 7E 50 00               CMP         word ptr 0x50[BP],0x0000 
+0A48    75 D3                     JNE         L$73 
+0A4A    83 7E 72 00               CMP         word ptr 0x72[BP],0x0000 
+0A4E    75 CD                     JNE         L$73 
+0A50    89 5E 72                  MOV         word ptr 0x72[BP],BX 
+0A53    8C 5E 50                  MOV         word ptr 0x50[BP],DS 
+0A56    EB C5                     JMP         L$73 
+0A58                          L$78:
+0A58    3D 00 40                  CMP         AX,0x4000 
+0A5B    76 03                     JBE         L$79 
+0A5D    BA 00 40                  MOV         DX,0x4000 
+0A60                          L$79:
+0A60    36 89 16 0E 00            MOV         word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0xe,DX 
+0A65    B8 00 00                  MOV         AX,offset MemBlockAllocator far MemoryManager::pageBlockAllocator 
+0A68    8C D2                     MOV         DX,SS 
+0A6A    9A 00 00 00 00            CALL        void far MemBlockAllocator::Init() 
+0A6F    36 A0 00 00               MOV         AL,byte ptr SS:AppConfig far App::config 
+0A73    24 01                     AND         AL,0x01 
+0A75    74 05                     JE          L$80 
+0A77    9A 00 00 00 00            CALL        void far ImageDecoder::Allocate() 
+0A7C                          L$80:
+0A7C    9A 00 00 00 00            CALL        StylePool far & far StylePool::Get() 
+0A81    9A 00 00 00 00            CALL        void far StylePool::Init() 
+0A86    8D BC 22 1D               LEA         DI,0x1d22[SI] 
+0A8A    89 F8                     MOV         AX,DI 
+0A8C    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+0A8F    9A 00 00 00 00            CALL        void far AppInterface::Init() 
+0A94    89 F0                     MOV         AX,SI 
+0A96    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+0A99    9A 00 00 00 00            CALL        void far Page::Reset() 
+0A9E    8D 84 E0 02               LEA         AX,0x2e0[SI] 
+0AA2    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+0AA5    9A 00 00 00 00            CALL        void far PageRenderer::Init() 
+0AAA    83 7E 50 00               CMP         word ptr 0x50[BP],0x0000 
+0AAE    75 06                     JNE         L$81 
+0AB0    83 7E 72 00               CMP         word ptr 0x72[BP],0x0000 
+0AB4    74 17                     JE          L$82 
+0AB6                          L$81:
+0AB6    31 C0                     XOR         AX,AX 
+0AB8    50                        PUSH        AX 
+0AB9    50                        PUSH        AX 
+0ABA    FF 76 50                  PUSH        word ptr 0x50[BP] 
+0ABD    FF 76 72                  PUSH        word ptr 0x72[BP] 
+0AC0    31 DB                     XOR         BX,BX 
+0AC2    89 F0                     MOV         AX,SI 
+0AC4    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+0AC7    0E                        PUSH        CS 
+0AC8    E8 00 00                  CALL        void far App::OpenURL( HTTPRequest::RequestType, char const far *, HTTPOptions far * ) 
+0ACB    EB 14                     JMP         L$83 
+0ACD                          L$82:
+0ACD    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0AD0    8B 9C 22 1D               MOV         BX,word ptr 0x1d22[SI] 
+0AD4    8B 8C 24 1D               MOV         CX,word ptr 0x1d24[SI] 
+0AD8    89 F8                     MOV         AX,DI 
+0ADA    8C DA                     MOV         DX,DS 
+0ADC    9A 00 00 00 00            CALL        bool far AppInterface::FocusNode( Node far * ) 
+0AE1                          L$83:
+0AE1    C6 46 7A 01               MOV         byte ptr 0x7a[BP],0x01 
+0AE5                          L$84:
+0AE5    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0AE8    80 BC 18 24 00            CMP         byte ptr 0x2418[SI],0x00 
+0AED    74 56                     JE          L$86 
+0AEF    9A 00 00 00 00            CALL        void far Platform::Update() 
+0AF4    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
+0AF9    C4 3F                     LES         DI,dword ptr [BX] 
+0AFB    89 D8                     MOV         AX,BX 
+0AFD    8C DA                     MOV         DX,DS 
+0AFF    26 FF 5D 28               CALL        dword ptr ES:0x28[DI] 
+0B03    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
+0B07    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+0B0A    0E                        PUSH        CS 
+0B0B    E8 00 00                  CALL        bool far LoadTask::HasContent() 
+0B0E    84 C0                     TEST        AL,AL 
+0B10    74 5E                     JE          L$89 
+0B12    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0B15    80 BC 10 24 00            CMP         byte ptr 0x2410[SI],0x00 
+0B1A    74 57                     JE          L$90 
+0B1C    8C DA                     MOV         DX,DS 
+0B1E    8D BC 22 1D               LEA         DI,0x1d22[SI] 
+0B22    8B 9C EA 21               MOV         BX,word ptr 0x21ea[SI] 
+0B26    8B 84 EC 21               MOV         AX,word ptr 0x21ec[SI] 
+0B2A    85 C0                     TEST        AX,AX 
+0B2C    75 04                     JNE         L$85 
+0B2E    85 DB                     TEST        BX,BX 
+0B30    74 16                     JE          L$87 
+0B32                          L$85:
+0B32    31 C0                     XOR         AX,AX 
+0B34    50                        PUSH        AX 
+0B35    BB CF 04                  MOV         BX,offset L$389 
+0B38    B9 00 00                  MOV         CX,App_DATA2 
+0B3B    89 F8                     MOV         AX,DI 
+0B3D    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
+0B42    E9 EA 00                  JMP         L$95 
+0B45                          L$86:
+0B45    E9 BB 07                  JMP         L$162 
+0B48                          L$87:
+0B48    80 BC 11 24 00            CMP         byte ptr 0x2411[SI],0x00 
+0B4D    74 41                     JE          L$93 
+0B4F    80 BC E0 21 01            CMP         byte ptr 0x21e0[SI],0x01 
+0B54    75 20                     JNE         L$91 
+0B56    8B 84 E2 21               MOV         AX,word ptr 0x21e2[SI] 
+0B5A    8B 94 E4 21               MOV         DX,word ptr 0x21e4[SI] 
+0B5E    85 D2                     TEST        DX,DX 
+0B60    75 04                     JNE         L$88 
+0B62    85 C0                     TEST        AX,AX 
+0B64    74 10                     JE          L$91 
+0B66                          L$88:
+0B66    89 F0                     MOV         AX,SI 
+0B68    8C DA                     MOV         DX,DS 
+0B6A    0E                        PUSH        CS 
+0B6B    E8 00 00                  CALL        void far App::ShowRequestedDownloadDialogPage() 
+0B6E    EB 15                     JMP         L$92 
+0B70                          L$89:
+0B70    E9 80 03                  JMP         L$125 
+0B73                          L$90:
+0B73    E9 C1 00                  JMP         L$96 
+0B76                          L$91:
+0B76    BB E6 04                  MOV         BX,offset L$390 
 0B79    B9 00 00                  MOV         CX,App_DATA2 
-0B7C    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0B7F    84 C0                     TEST        AL,AL 
-0B81    75 3F                     JNE         L$73 
-0B83    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0B86    8B 05                     MOV         AX,word ptr [DI] 
-0B88    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0B8B    BB 56 01                  MOV         BX,offset L$491 
-0B8E    B9 00 00                  MOV         CX,App_DATA2 
-0B91    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0B94    84 C0                     TEST        AL,AL 
-0B96    75 2A                     JNE         L$73 
-0B98    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0B9B    8B 05                     MOV         AX,word ptr [DI] 
-0B9D    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0BA0    BB 5F 01                  MOV         BX,offset L$492 
-0BA3    B9 00 00                  MOV         CX,App_DATA2 
-0BA6    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0BA9    84 C0                     TEST        AL,AL 
-0BAB    75 15                     JNE         L$73 
-0BAD    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0BB0    8B 05                     MOV         AX,word ptr [DI] 
-0BB2    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0BB5    BB 66 01                  MOV         BX,offset L$493 
-0BB8    B9 00 00                  MOV         CX,App_DATA2 
-0BBB    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0BBE    84 C0                     TEST        AL,AL 
-0BC0    74 09                     JE          L$74 
-0BC2                          L$73:
-0BC2    36 80 0E 00 00 40         OR          byte ptr SS:AppConfig far App::config,0x40 
-0BC8    E9 D0 01                  JMP         L$89 
-0BCB                          L$74:
-0BCB    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0BCE    8B 05                     MOV         AX,word ptr [DI] 
-0BD0    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0BD3    BB 6E 01                  MOV         BX,offset L$494 
-0BD6    B9 00 00                  MOV         CX,App_DATA2 
-0BD9    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0BDC    84 C0                     TEST        AL,AL 
-0BDE    75 15                     JNE         L$75 
-0BE0    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0BE3    8B 05                     MOV         AX,word ptr [DI] 
-0BE5    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0BE8    BB 77 01                  MOV         BX,offset L$495 
-0BEB    B9 00 00                  MOV         CX,App_DATA2 
-0BEE    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0BF1    84 C0                     TEST        AL,AL 
-0BF3    74 09                     JE          L$76 
-0BF5                          L$75:
-0BF5    36 80 0E 00 00 80         OR          byte ptr SS:AppConfig far App::config,0x80 
-0BFB    E9 9D 01                  JMP         L$89 
-0BFE                          L$76:
-0BFE    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0C01    8B 05                     MOV         AX,word ptr [DI] 
-0C03    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0C06    BB 85 01                  MOV         BX,offset L$496 
-0C09    B9 00 00                  MOV         CX,App_DATA2 
-0C0C    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0C0F    84 C0                     TEST        AL,AL 
-0C11    74 09                     JE          L$77 
-0C13    36 80 0E 01 00 01         OR          byte ptr SS:AppConfig far App::config+0x1,0x01 
-0C19    E9 7F 01                  JMP         L$89 
-0C1C                          L$77:
-0C1C    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0C1F    8B 05                     MOV         AX,word ptr [DI] 
-0C21    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0C24    BB 8F 01                  MOV         BX,offset L$497 
-0C27    B9 00 00                  MOV         CX,App_DATA2 
-0C2A    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0C2D    84 C0                     TEST        AL,AL 
-0C2F    74 09                     JE          L$78 
-0C31    36 80 0E 01 00 02         OR          byte ptr SS:AppConfig far App::config+0x1,0x02 
-0C37    E9 61 01                  JMP         L$89 
-0C3A                          L$78:
-0C3A    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0C3D    8B 05                     MOV         AX,word ptr [DI] 
-0C3F    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0C42    BB 99 01                  MOV         BX,offset L$498 
-0C45    B9 00 00                  MOV         CX,App_DATA2 
-0C48    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0C4B    84 C0                     TEST        AL,AL 
-0C4D    75 15                     JNE         L$79 
-0C4F    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0C52    8B 05                     MOV         AX,word ptr [DI] 
-0C54    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0C57    BB A2 01                  MOV         BX,offset L$499 
-0C5A    B9 00 00                  MOV         CX,App_DATA2 
-0C5D    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0C60    84 C0                     TEST        AL,AL 
-0C62    74 09                     JE          L$80 
-0C64                          L$79:
-0C64    36 80 0E 01 00 10         OR          byte ptr SS:AppConfig far App::config+0x1,0x10 
-0C6A    E9 2E 01                  JMP         L$89 
-0C6D                          L$80:
-0C6D    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0C70    8B 05                     MOV         AX,word ptr [DI] 
-0C72    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0C75    BB AA 01                  MOV         BX,offset L$500 
-0C78    B9 00 00                  MOV         CX,App_DATA2 
-0C7B    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0C7E    84 C0                     TEST        AL,AL 
-0C80    75 15                     JNE         L$81 
-0C82    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0C85    8B 05                     MOV         AX,word ptr [DI] 
-0C87    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0C8A    BB B3 01                  MOV         BX,offset L$501 
-0C8D    B9 00 00                  MOV         CX,App_DATA2 
-0C90    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0C93    84 C0                     TEST        AL,AL 
-0C95    74 09                     JE          L$82 
-0C97                          L$81:
-0C97    36 80 26 01 00 EF         AND         byte ptr SS:AppConfig far App::config+0x1,0xef 
-0C9D    E9 FB 00                  JMP         L$89 
-0CA0                          L$82:
-0CA0    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0CA3    8B 05                     MOV         AX,word ptr [DI] 
-0CA5    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0CA8    BB BB 01                  MOV         BX,offset L$502 
-0CAB    B9 00 00                  MOV         CX,App_DATA2 
-0CAE    9A 00 00 00 00            CALL        strstr_ 
-0CB3    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0CB6    8B 0D                     MOV         CX,word ptr [DI] 
-0CB8    8B 5D 02                  MOV         BX,word ptr 0x2[DI] 
-0CBB    39 DA                     CMP         DX,BX 
-0CBD    75 04                     JNE         L$83 
-0CBF    39 C8                     CMP         AX,CX 
-0CC1    74 1F                     JE          L$84 
-0CC3                          L$83:
-0CC3    89 C8                     MOV         AX,CX 
-0CC5    89 DA                     MOV         DX,BX 
-0CC7    BB C6 01                  MOV         BX,offset L$503 
-0CCA    B9 00 00                  MOV         CX,App_DATA2 
-0CCD    9A 00 00 00 00            CALL        strstr_ 
-0CD2    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0CD5    8B 0D                     MOV         CX,word ptr [DI] 
-0CD7    8B 5D 02                  MOV         BX,word ptr 0x2[DI] 
-0CDA    39 DA                     CMP         DX,BX 
-0CDC    75 2A                     JNE         L$85 
-0CDE    39 C8                     CMP         AX,CX 
-0CE0    75 26                     JNE         L$85 
-0CE2                          L$84:
-0CE2    8B 5E 74                  MOV         BX,word ptr 0x74[BP] 
-0CE5    D1 E3                     SHL         BX,0x01 
-0CE7    D1 E3                     SHL         BX,0x01 
-0CE9    8E 9E 8A 00               MOV         DS,word ptr 0x8a[BP] 
-0CED    03 9E 88 00               ADD         BX,word ptr 0x88[BP] 
-0CF1    8B 07                     MOV         AX,word ptr [BX] 
-0CF3    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
-0CF6    05 0A 00                  ADD         AX,0x000a 
-0CF9    E8 00 00                  CALL        long unsigned far ParseByteSize( char const far * ) 
-0CFC    36 A3 04 00               MOV         word ptr SS:AppConfig far App::config+0x4,AX 
-0D00    36 89 16 06 00            MOV         word ptr SS:AppConfig far App::config+0x6,DX 
-0D05    E9 93 00                  JMP         L$89 
-0D08                          L$85:
-0D08    89 C8                     MOV         AX,CX 
-0D0A    89 DA                     MOV         DX,BX 
-0D0C    BB D1 01                  MOV         BX,offset L$504 
-0D0F    B9 00 00                  MOV         CX,App_DATA2 
-0D12    9A 00 00 00 00            CALL        strstr_ 
-0D17    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0D1A    8B 0D                     MOV         CX,word ptr [DI] 
-0D1C    8B 5D 02                  MOV         BX,word ptr 0x2[DI] 
-0D1F    39 DA                     CMP         DX,BX 
-0D21    75 04                     JNE         L$86 
-0D23    39 C8                     CMP         AX,CX 
-0D25    74 1F                     JE          L$87 
-0D27                          L$86:
-0D27    89 C8                     MOV         AX,CX 
-0D29    89 DA                     MOV         DX,BX 
-0D2B    BB DC 01                  MOV         BX,offset L$505 
-0D2E    B9 00 00                  MOV         CX,App_DATA2 
-0D31    9A 00 00 00 00            CALL        strstr_ 
-0D36    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0D39    8B 1D                     MOV         BX,word ptr [DI] 
-0D3B    8B 4D 02                  MOV         CX,word ptr 0x2[DI] 
-0D3E    39 CA                     CMP         DX,CX 
-0D40    75 28                     JNE         L$88 
-0D42    39 D8                     CMP         AX,BX 
-0D44    75 24                     JNE         L$88 
-0D46                          L$87:
-0D46    8B 5E 74                  MOV         BX,word ptr 0x74[BP] 
-0D49    D1 E3                     SHL         BX,0x01 
-0D4B    D1 E3                     SHL         BX,0x01 
-0D4D    8E 9E 8A 00               MOV         DS,word ptr 0x8a[BP] 
-0D51    03 9E 88 00               ADD         BX,word ptr 0x88[BP] 
-0D55    8B 07                     MOV         AX,word ptr [BX] 
-0D57    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
-0D5A    05 0A 00                  ADD         AX,0x000a 
-0D5D    E8 00 00                  CALL        long unsigned far ParseByteSize( char const far * ) 
-0D60    85 C0                     TEST        AX,AX 
-0D62    74 37                     JE          L$89 
-0D64    36 A3 02 00               MOV         word ptr SS:AppConfig far App::config+0x2,AX 
-0D68    EB 31                     JMP         L$89 
-0D6A                          L$88:
-0D6A    89 D8                     MOV         AX,BX 
-0D6C    89 CA                     MOV         DX,CX 
-0D6E    BB E7 01                  MOV         BX,offset L$506 
-0D71    B9 00 00                  MOV         CX,App_DATA2 
-0D74    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0D77    84 C0                     TEST        AL,AL 
-0D79    74 20                     JE          L$89 
-0D7B    8B 5E 74                  MOV         BX,word ptr 0x74[BP] 
-0D7E    43                        INC         BX 
-0D7F    3B 5E 64                  CMP         BX,word ptr 0x64[BP] 
-0D82    7D 17                     JGE         L$89 
-0D84    8E 5E 76                  MOV         DS,word ptr 0x76[BP] 
-0D87    8B 45 04                  MOV         AX,word ptr 0x4[DI] 
-0D8A    8B 55 06                  MOV         DX,word ptr 0x6[DI] 
-0D8D    E8 00 00                  CALL        long unsigned far ParseByteSize( char const far * ) 
-0D90    85 C0                     TEST        AX,AX 
-0D92    74 07                     JE          L$89 
-0D94    36 A3 02 00               MOV         word ptr SS:AppConfig far App::config+0x2,AX 
-0D98    89 5E 74                  MOV         word ptr 0x74[BP],BX 
-0D9B                          L$89:
-0D9B    FF 46 74                  INC         word ptr 0x74[BP] 
-0D9E                          L$90:
-0D9E    8B 46 74                  MOV         AX,word ptr 0x74[BP] 
-0DA1    3B 46 64                  CMP         AX,word ptr 0x64[BP] 
-0DA4    7C 03                     JL          L$91 
-0DA6    E9 8C FB                  JMP         L$59 
-0DA9                          L$91:
-0DA9    D1 E0                     SHL         AX,0x01 
-0DAB    D1 E0                     SHL         AX,0x01 
-0DAD    8B 96 8A 00               MOV         DX,word ptr 0x8a[BP] 
-0DB1    89 56 72                  MOV         word ptr 0x72[BP],DX 
-0DB4    8B BE 88 00               MOV         DI,word ptr 0x88[BP] 
-0DB8    01 C7                     ADD         DI,AX 
-0DBA    8E DA                     MOV         DS,DX 
-0DBC    8B 05                     MOV         AX,word ptr [DI] 
-0DBE    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0DC1    BB 04 01                  MOV         BX,offset L$481 
-0DC4    B9 00 00                  MOV         CX,App_DATA2 
-0DC7    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0DCA    84 C0                     TEST        AL,AL 
-0DCC    75 2D                     JNE         L$92 
-0DCE    8E 5E 72                  MOV         DS,word ptr 0x72[BP] 
-0DD1    8B 05                     MOV         AX,word ptr [DI] 
-0DD3    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0DD6    BB 0D 01                  MOV         BX,offset L$482 
-0DD9    B9 00 00                  MOV         CX,App_DATA2 
-0DDC    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0DDF    84 C0                     TEST        AL,AL 
-0DE1    75 18                     JNE         L$92 
-0DE3    8E 5E 72                  MOV         DS,word ptr 0x72[BP] 
-0DE6    8B 05                     MOV         AX,word ptr [DI] 
-0DE8    8B 55 02                  MOV         DX,word ptr 0x2[DI] 
-0DEB    BB 15 01                  MOV         BX,offset L$483 
-0DEE    B9 00 00                  MOV         CX,App_DATA2 
-0DF1    E8 00 00                  CALL        bool far IsCommandLineArg( char const far *, char const far * ) 
-0DF4    84 C0                     TEST        AL,AL 
-0DF6    75 03                     JNE         L$92 
-0DF8    E9 8B FC                  JMP         L$63 
-0DFB                          L$92:
-0DFB    36 80 0E 01 00 04         OR          byte ptr SS:AppConfig far App::config+0x1,0x04 
-0E01    EB 98                     JMP         L$89 
-0E03                          L$93:
-0E03    81 FA 00 40               CMP         DX,0x4000 
-0E07    76 03                     JBE         L$94 
-0E09    B8 00 40                  MOV         AX,0x4000 
-0E0C                          L$94:
-0E0C    36 A3 0E 00               MOV         word ptr SS:LinearAllocator far MemoryManager::pageAllocator+0xe,AX 
-0E10    50                        PUSH        AX 
-0E11    B8 00 00                  MOV         AX,App_DATA2 
-0E14    50                        PUSH        AX 
-0E15    B8 C1 02                  MOV         AX,offset L$509 
-0E18    50                        PUSH        AX 
-0E19    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0E1E    83 C4 06                  ADD         SP,0x0006 
-0E21    B8 00 00                  MOV         AX,App_DATA2 
-0E24    50                        PUSH        AX 
-0E25    B8 DA 02                  MOV         AX,offset L$510 
-0E28    50                        PUSH        AX 
-0E29    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0E2E    83 C4 04                  ADD         SP,0x0004 
-0E31    B8 00 00                  MOV         AX,offset MemBlockAllocator far MemoryManager::pageBlockAllocator 
-0E34    8C D2                     MOV         DX,SS 
-0E36    9A 00 00 00 00            CALL        void far MemBlockAllocator::Init() 
-0E3B    B8 00 00                  MOV         AX,App_DATA2 
-0E3E    50                        PUSH        AX 
-0E3F    B8 F3 02                  MOV         AX,offset L$511 
-0E42    50                        PUSH        AX 
-0E43    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0E48    83 C4 04                  ADD         SP,0x0004 
-0E4B    36 A0 00 00               MOV         AL,byte ptr SS:AppConfig far App::config 
-0E4F    24 01                     AND         AL,0x01 
-0E51    74 25                     JE          L$95 
-0E53    B8 00 00                  MOV         AX,App_DATA2 
-0E56    50                        PUSH        AX 
-0E57    B8 0B 03                  MOV         AX,offset L$512 
-0E5A    50                        PUSH        AX 
-0E5B    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0E60    83 C4 04                  ADD         SP,0x0004 
-0E63    9A 00 00 00 00            CALL        void far ImageDecoder::Allocate() 
-0E68    B8 00 00                  MOV         AX,App_DATA2 
-0E6B    50                        PUSH        AX 
-0E6C    B8 2D 03                  MOV         AX,offset L$513 
-0E6F    50                        PUSH        AX 
-0E70    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0E75    83 C4 04                  ADD         SP,0x0004 
-0E78                          L$95:
-0E78    B8 00 00                  MOV         AX,App_DATA2 
-0E7B    50                        PUSH        AX 
-0E7C    B8 4E 03                  MOV         AX,offset L$514 
-0E7F    50                        PUSH        AX 
-0E80    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0E85    83 C4 04                  ADD         SP,0x0004 
-0E88    9A 00 00 00 00            CALL        StylePool far & far StylePool::Get() 
-0E8D    9A 00 00 00 00            CALL        void far StylePool::Init() 
-0E92    B8 00 00                  MOV         AX,App_DATA2 
-0E95    50                        PUSH        AX 
-0E96    B8 69 03                  MOV         AX,offset L$515 
-0E99    50                        PUSH        AX 
-0E9A    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0E9F    83 C4 04                  ADD         SP,0x0004 
-0EA2    B8 00 00                  MOV         AX,App_DATA2 
-0EA5    50                        PUSH        AX 
-0EA6    B8 83 03                  MOV         AX,offset L$516 
-0EA9    50                        PUSH        AX 
-0EAA    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0EAF    83 C4 04                  ADD         SP,0x0004 
-0EB2    8D BC 22 1D               LEA         DI,0x1d22[SI] 
-0EB6    89 F8                     MOV         AX,DI 
-0EB8    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-0EBB    9A 00 00 00 00            CALL        void far AppInterface::Init() 
-0EC0    B8 00 00                  MOV         AX,App_DATA2 
-0EC3    50                        PUSH        AX 
-0EC4    B8 96 03                  MOV         AX,offset L$517 
-0EC7    50                        PUSH        AX 
-0EC8    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0ECD    83 C4 04                  ADD         SP,0x0004 
-0ED0    B8 00 00                  MOV         AX,App_DATA2 
-0ED3    50                        PUSH        AX 
-0ED4    B8 A8 03                  MOV         AX,offset L$518 
-0ED7    50                        PUSH        AX 
-0ED8    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0EDD    83 C4 04                  ADD         SP,0x0004 
-0EE0    89 F0                     MOV         AX,SI 
-0EE2    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-0EE5    9A 00 00 00 00            CALL        void far Page::Reset() 
-0EEA    B8 00 00                  MOV         AX,App_DATA2 
-0EED    50                        PUSH        AX 
-0EEE    B8 BE 03                  MOV         AX,offset L$519 
-0EF1    50                        PUSH        AX 
-0EF2    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0EF7    83 C4 04                  ADD         SP,0x0004 
-0EFA    B8 00 00                  MOV         AX,App_DATA2 
-0EFD    50                        PUSH        AX 
-0EFE    B8 D3 03                  MOV         AX,offset L$520 
-0F01    50                        PUSH        AX 
-0F02    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0F07    83 C4 04                  ADD         SP,0x0004 
-0F0A    8D 84 E0 02               LEA         AX,0x2e0[SI] 
-0F0E    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-0F11    9A 00 00 00 00            CALL        void far PageRenderer::Init() 
-0F16    B8 00 00                  MOV         AX,App_DATA2 
-0F19    50                        PUSH        AX 
-0F1A    B8 F1 03                  MOV         AX,offset L$521 
-0F1D    50                        PUSH        AX 
-0F1E    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0F23    83 C4 04                  ADD         SP,0x0004 
-0F26    83 7E 6E 00               CMP         word ptr 0x6e[BP],0x0000 
-0F2A    75 06                     JNE         L$96 
-0F2C    83 7E 6C 00               CMP         word ptr 0x6c[BP],0x0000 
-0F30    74 2E                     JE          L$97 
-0F32                          L$96:
-0F32    B8 00 00                  MOV         AX,App_DATA2 
-0F35    50                        PUSH        AX 
-0F36    B8 0E 04                  MOV         AX,offset L$522 
-0F39    50                        PUSH        AX 
-0F3A    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0F3F    83 C4 04                  ADD         SP,0x0004 
-0F42    31 C0                     XOR         AX,AX 
-0F44    50                        PUSH        AX 
-0F45    50                        PUSH        AX 
-0F46    FF 76 6E                  PUSH        word ptr 0x6e[BP] 
-0F49    FF 76 6C                  PUSH        word ptr 0x6c[BP] 
-0F4C    31 DB                     XOR         BX,BX 
-0F4E    89 F0                     MOV         AX,SI 
-0F50    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-0F53    0E                        PUSH        CS 
-0F54    E8 00 00                  CALL        void far App::OpenURL( HTTPRequest::RequestType, char const far *, HTTPOptions far * ) 
-0F57    B8 00 00                  MOV         AX,App_DATA2 
-0F5A    50                        PUSH        AX 
-0F5B    B8 2A 04                  MOV         AX,offset L$523 
-0F5E    EB 2B                     JMP         L$98 
-0F60                          L$97:
-0F60    B8 00 00                  MOV         AX,App_DATA2 
-0F63    50                        PUSH        AX 
-0F64    B8 45 04                  MOV         AX,offset L$524 
-0F67    50                        PUSH        AX 
-0F68    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0F6D    83 C4 04                  ADD         SP,0x0004 
-0F70    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-0F73    8B 9C 22 1D               MOV         BX,word ptr 0x1d22[SI] 
-0F77    8B 8C 24 1D               MOV         CX,word ptr 0x1d24[SI] 
-0F7B    89 F8                     MOV         AX,DI 
-0F7D    8C DA                     MOV         DX,DS 
-0F7F    9A 00 00 00 00            CALL        bool far AppInterface::FocusNode( Node far * ) 
-0F84    B8 00 00                  MOV         AX,App_DATA2 
-0F87    50                        PUSH        AX 
-0F88    B8 66 04                  MOV         AX,offset L$525 
-0F8B                          L$98:
-0F8B    50                        PUSH        AX 
-0F8C    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0F91    83 C4 04                  ADD         SP,0x0004 
-0F94    C6 46 7A 01               MOV         byte ptr 0x7a[BP],0x01 
-0F98    B8 00 00                  MOV         AX,App_DATA2 
-0F9B    50                        PUSH        AX 
-0F9C    B8 86 04                  MOV         AX,offset L$526 
-0F9F    50                        PUSH        AX 
-0FA0    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0FA5    83 C4 04                  ADD         SP,0x0004 
-0FA8                          L$99:
-0FA8    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-0FAB    80 BC 18 24 00            CMP         byte ptr 0x2418[SI],0x00 
-0FB0    75 03                     JNE         L$100 
-0FB2    E9 59 0C                  JMP         L$213 
-0FB5                          L$100:
-0FB5    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-0FB9    74 10                     JE          L$101 
-0FBB    B8 00 00                  MOV         AX,App_DATA2 
-0FBE    50                        PUSH        AX 
-0FBF    B8 9F 04                  MOV         AX,offset L$527 
-0FC2    50                        PUSH        AX 
-0FC3    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0FC8    83 C4 04                  ADD         SP,0x0004 
-0FCB                          L$101:
-0FCB    9A 00 00 00 00            CALL        void far Platform::Update() 
-0FD0    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-0FD4    74 20                     JE          L$102 
-0FD6    B8 00 00                  MOV         AX,App_DATA2 
-0FD9    50                        PUSH        AX 
-0FDA    B8 C5 04                  MOV         AX,offset L$528 
-0FDD    50                        PUSH        AX 
-0FDE    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0FE3    83 C4 04                  ADD         SP,0x0004 
-0FE6    B8 00 00                  MOV         AX,App_DATA2 
-0FE9    50                        PUSH        AX 
-0FEA    B8 EA 04                  MOV         AX,offset L$529 
-0FED    50                        PUSH        AX 
-0FEE    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-0FF3    83 C4 04                  ADD         SP,0x0004 
-0FF6                          L$102:
-0FF6    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
-0FFB    C4 3F                     LES         DI,dword ptr [BX] 
-0FFD    89 D8                     MOV         AX,BX 
-0FFF    8C DA                     MOV         DX,DS 
-1001    26 FF 5D 28               CALL        dword ptr ES:0x28[DI] 
-1005    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-1009    74 10                     JE          L$103 
-100B    B8 00 00                  MOV         AX,App_DATA2 
-100E    50                        PUSH        AX 
-100F    B8 0E 05                  MOV         AX,offset L$530 
-1012    50                        PUSH        AX 
-1013    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-1018    83 C4 04                  ADD         SP,0x0004 
-101B                          L$103:
-101B    31 C0                     XOR         AX,AX 
-101D    50                        PUSH        AX 
-101E    8D BC E0 1F               LEA         DI,0x1fe0[SI] 
-1022    FF 76 78                  PUSH        word ptr 0x78[BP] 
-1025    57                        PUSH        DI 
-1026    BB 31 05                  MOV         BX,offset L$531 
-1029    B9 00 00                  MOV         CX,App_DATA2 
-102C    89 F0                     MOV         AX,SI 
-102E    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-1031    0E                        PUSH        CS 
-1032    E8 00 00                  CALL        void far App::LogLoadTaskNetStats( char const far *, LoadTask far &, bool ) 
-1035    31 C0                     XOR         AX,AX 
-1037    50                        PUSH        AX 
-1038    8D 84 F8 21               LEA         AX,0x21f8[SI] 
-103C    FF 76 78                  PUSH        word ptr 0x78[BP] 
-103F    50                        PUSH        AX 
-1040    BB 36 05                  MOV         BX,offset L$532 
-1043    B9 00 00                  MOV         CX,App_DATA2 
-1046    89 F0                     MOV         AX,SI 
-1048    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-104B    0E                        PUSH        CS 
-104C    E8 00 00                  CALL        void far App::LogLoadTaskNetStats( char const far *, LoadTask far &, bool ) 
-104F    89 F8                     MOV         AX,DI 
-1051    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-1054    0E                        PUSH        CS 
-1055    E8 00 00                  CALL        bool far LoadTask::HasContent() 
-1058    84 C0                     TEST        AL,AL 
-105A    74 02                     JE          L$104 
-105C    B0 01                     MOV         AL,0x01 
-105E                          L$104:
-105E    88 C2                     MOV         DL,AL 
-1060    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-1064    74 4C                     JE          L$110 
-1066    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1069    8B 9C EA 21               MOV         BX,word ptr 0x21ea[SI] 
-106D    8B 84 EC 21               MOV         AX,word ptr 0x21ec[SI] 
-1071    85 C0                     TEST        AX,AX 
-1073    75 04                     JNE         L$105 
-1075    85 DB                     TEST        BX,BX 
-1077    74 05                     JE          L$106 
-1079                          L$105:
-1079    B8 01 00                  MOV         AX,0x0001 
-107C    EB 02                     JMP         L$107 
-107E                          L$106:
-107E    31 C0                     XOR         AX,AX 
-1080                          L$107:
-1080    50                        PUSH        AX 
-1081    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1084    8D 9C F0 12               LEA         BX,0x12f0[SI] 
-1088    80 7F 04 05               CMP         byte ptr 0x4[BX],0x05 
-108C    75 04                     JNE         L$108 
-108E    B0 01                     MOV         AL,0x01 
-1090    EB 02                     JMP         L$109 
-1092                          L$108:
-1092    30 C0                     XOR         AL,AL 
-1094                          L$109:
-1094    30 E4                     XOR         AH,AH 
-1096    50                        PUSH        AX 
-1097    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-109A    8A 84 10 24               MOV         AL,byte ptr 0x2410[SI] 
-109E    50                        PUSH        AX 
-109F    88 D0                     MOV         AL,DL 
-10A1    50                        PUSH        AX 
-10A2    B8 00 00                  MOV         AX,App_DATA2 
-10A5    50                        PUSH        AX 
-10A6    B8 3E 05                  MOV         AX,offset L$533 
-10A9    50                        PUSH        AX 
-10AA    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-10AF    83 C4 0C                  ADD         SP,0x000c 
-10B2                          L$110:
-10B2    84 D2                     TEST        DL,DL 
-10B4    74 62                     JE          L$114 
-10B6    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-10BA    74 10                     JE          L$111 
-10BC    B8 00 00                  MOV         AX,App_DATA2 
-10BF    50                        PUSH        AX 
-10C0    B8 90 05                  MOV         AX,offset L$534 
-10C3    50                        PUSH        AX 
-10C4    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-10C9    83 C4 04                  ADD         SP,0x0004 
-10CC                          L$111:
-10CC    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-10CF    80 BC 10 24 00            CMP         byte ptr 0x2410[SI],0x00 
-10D4    74 45                     JE          L$115 
-10D6    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-10DA    74 10                     JE          L$112 
-10DC    B8 00 00                  MOV         AX,App_DATA2 
-10DF    50                        PUSH        AX 
-10E0    B8 B8 05                  MOV         AX,offset L$535 
-10E3    50                        PUSH        AX 
-10E4    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-10E9    83 C4 04                  ADD         SP,0x0004 
-10EC                          L$112:
-10EC    8D BC 22 1D               LEA         DI,0x1d22[SI] 
-10F0    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-10F3    8B 84 EA 21               MOV         AX,word ptr 0x21ea[SI] 
-10F7    8B 94 EC 21               MOV         DX,word ptr 0x21ec[SI] 
-10FB    85 D2                     TEST        DX,DX 
-10FD    75 04                     JNE         L$113 
-10FF    85 C0                     TEST        AX,AX 
-1101    74 1B                     JE          L$116 
-1103                          L$113:
-1103    31 C0                     XOR         AX,AX 
-1105    50                        PUSH        AX 
-1106    BB E2 05                  MOV         BX,offset L$536 
-1109    B9 00 00                  MOV         CX,App_DATA2 
-110C    89 F8                     MOV         AX,DI 
-110E    8C DA                     MOV         DX,DS 
-1110    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
-1115    E9 E9 00                  JMP         L$122 
-1118                          L$114:
-1118    E9 65 04                  JMP         L$156 
-111B                          L$115:
-111B    E9 01 01                  JMP         L$123 
-111E                          L$116:
-111E    80 BC 11 24 00            CMP         byte ptr 0x2411[SI],0x00 
-1123    74 3B                     JE          L$120 
-1125    80 BC E0 21 01            CMP         byte ptr 0x21e0[SI],0x01 
-112A    75 1A                     JNE         L$118 
-112C    8B 84 E2 21               MOV         AX,word ptr 0x21e2[SI] 
-1130    8B 94 E4 21               MOV         DX,word ptr 0x21e4[SI] 
-1134    85 D2                     TEST        DX,DX 
-1136    75 04                     JNE         L$117 
-1138    85 C0                     TEST        AX,AX 
-113A    74 0A                     JE          L$118 
-113C                          L$117:
-113C    89 F0                     MOV         AX,SI 
-113E    8C DA                     MOV         DX,DS 
-1140    0E                        PUSH        CS 
-1141    E8 00 00                  CALL        void far App::ShowRequestedDownloadDialogPage() 
-1144    EB 0F                     JMP         L$119 
-1146                          L$118:
-1146    BB F9 05                  MOV         BX,offset L$537 
-1149    B9 00 00                  MOV         CX,App_DATA2 
-114C    89 F0                     MOV         AX,SI 
-114E    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-1151    0E                        PUSH        CS 
-1152    E8 00 00                  CALL        void far App::ShowErrorPage( char const far * ) 
-1155                          L$119:
-1155    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1158    C6 84 11 24 00            MOV         byte ptr 0x2411[SI],0x00 
-115D    E9 A1 00                  JMP         L$122 
-1160                          L$120:
-1160    89 F0                     MOV         AX,SI 
-1162    8C DA                     MOV         DX,DS 
-1164    0E                        PUSH        CS 
-1165    E8 00 00                  CALL        void far App::ResetPage() 
-1168    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
-116C    89 46 50                  MOV         word ptr 0x50[BP],AX 
-116F    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-1172    0E                        PUSH        CS 
-1173    E8 00 00                  CALL        char const far * far LoadTask::GetURL() 
-1176    8D 5C 42                  LEA         BX,0x42[SI] 
-1179    89 5E 4E                  MOV         word ptr 0x4e[BP],BX 
-117C    89 C3                     MOV         BX,AX 
-117E    89 D1                     MOV         CX,DX 
-1180    8B 46 4E                  MOV         AX,word ptr 0x4e[BP] 
-1183    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-1186    9A 00 00 00 00            CALL        strcpy_ 
-118B    8B 5E 4E                  MOV         BX,word ptr 0x4e[BP] 
-118E    8B 4E 78                  MOV         CX,word ptr 0x78[BP] 
-1191    89 F8                     MOV         AX,DI 
-1193    89 CA                     MOV         DX,CX 
-1195    9A 00 00 00 00            CALL        void far AppInterface::UpdateAddressBar( URL const far & ) 
-119A    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-119D    8B 94 5A 02               MOV         DX,word ptr 0x25a[SI] 
-11A1    8B 84 5C 02               MOV         AX,word ptr 0x25c[SI] 
-11A5    89 94 14 24               MOV         word ptr 0x2414[SI],DX 
-11A9    89 84 16 24               MOV         word ptr 0x2416[SI],AX 
-11AD    31 C0                     XOR         AX,AX 
-11AF    50                        PUSH        AX 
-11B0    BB 24 06                  MOV         BX,offset L$538 
-11B3    B9 00 00                  MOV         CX,App_DATA2 
-11B6    89 F8                     MOV         AX,DI 
-11B8    8C DA                     MOV         DX,DS 
-11BA    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
-11BF    8B 46 50                  MOV         AX,word ptr 0x50[BP] 
-11C2    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-11C5    0E                        PUSH        CS 
-11C6    E8 00 00                  CALL        char const far * far LoadTask::GetContentType() 
-11C9    8D BC F0 12               LEA         DI,0x12f0[SI] 
-11CD    89 C3                     MOV         BX,AX 
-11CF    89 D1                     MOV         CX,DX 
-11D1    89 F8                     MOV         AX,DI 
-11D3    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-11D6    9A 00 00 00 00            CALL        bool far HTMLParser::SetContentType( char const far * ) 
-11DB    84 C0                     TEST        AL,AL 
-11DD    75 22                     JNE         L$122 
-11DF    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-11E2    80 BC E0 21 01            CMP         byte ptr 0x21e0[SI],0x01 
-11E7    75 0A                     JNE         L$121 
-11E9    89 F0                     MOV         AX,SI 
-11EB    8C DA                     MOV         DX,DS 
-11ED    0E                        PUSH        CS 
-11EE    E8 00 00                  CALL        void far App::ShowDownloadDialogPage() 
-11F1    EB 0E                     JMP         L$122 
-11F3                          L$121:
-11F3    BB 3C 06                  MOV         BX,offset L$539 
-11F6    B9 00 00                  MOV         CX,App_DATA2 
-11F9    89 F0                     MOV         AX,SI 
-11FB    8C DA                     MOV         DX,DS 
-11FD    0E                        PUSH        CS 
-11FE    E8 00 00                  CALL        void far App::ShowErrorPage( char const far * ) 
-1201                          L$122:
-1201    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1204    C6 84 10 24 00            MOV         byte ptr 0x2410[SI],0x00 
-1209    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-120D    74 10                     JE          L$123 
-120F    B8 00 00                  MOV         AX,App_DATA2 
-1212    50                        PUSH        AX 
-1213    B8 54 06                  MOV         AX,offset L$540 
-1216    50                        PUSH        AX 
-1217    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-121C    83 C4 04                  ADD         SP,0x0004 
-121F                          L$123:
-121F    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-1223    74 10                     JE          L$124 
-1225    B8 00 00                  MOV         AX,App_DATA2 
-1228    50                        PUSH        AX 
-1229    B8 7D 06                  MOV         AX,offset L$541 
-122C    50                        PUSH        AX 
-122D    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-1232    83 C4 04                  ADD         SP,0x0004 
-1235                          L$124:
-1235    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-1239    D0 E8                     SHR         AL,0x01 
-123B    24 01                     AND         AL,0x01 
-123D    74 1F                     JE          L$125 
-123F    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1242    8B 84 EA 21               MOV         AX,word ptr 0x21ea[SI] 
-1246    8B 94 EC 21               MOV         DX,word ptr 0x21ec[SI] 
-124A    85 D2                     TEST        DX,DX 
-124C    75 10                     JNE         L$125 
-124E    85 C0                     TEST        AX,AX 
-1250    75 0C                     JNE         L$125 
-1252    8A 84 E0 21               MOV         AL,byte ptr 0x21e0[SI] 
-1256    3C 01                     CMP         AL,0x01 
-1258    75 04                     JNE         L$125 
-125A    88 C3                     MOV         BL,AL 
-125C    EB 02                     JMP         L$126 
-125E                          L$125:
-125E    30 DB                     XOR         BL,BL 
-1260                          L$126:
-1260    9A 00 00 00 00            CALL        clock_ 
-1265    05 C8 00                  ADD         AX,0x00c8 
-1268    89 46 56                  MOV         word ptr 0x56[BP],AX 
-126B    83 D2 00                  ADC         DX,0x0000 
-126E    89 56 62                  MOV         word ptr 0x62[BP],DX 
-1271    31 C0                     XOR         AX,AX 
-1273    89 46 68                  MOV         word ptr 0x68[BP],AX 
-1276    89 46 6A                  MOV         word ptr 0x6a[BP],AX 
-1279    89 46 70                  MOV         word ptr 0x70[BP],AX 
-127C    84 DB                     TEST        BL,BL 
-127E    74 03                     JE          L$127 
-1280    E8 00 00                  CALL        void far PumpNetwork() 
-1283                          L$127:
-1283    B8 00 02                  MOV         AX,0x0200 
-1286    50                        PUSH        AX 
-1287    8D 84 B6 26               LEA         AX,0x26b6[SI] 
-128B    89 46 4A                  MOV         word ptr 0x4a[BP],AX 
-128E    8D BC E0 1F               LEA         DI,0x1fe0[SI] 
-1292    89 C3                     MOV         BX,AX 
-1294    8B 4E 78                  MOV         CX,word ptr 0x78[BP] 
-1297    89 F8                     MOV         AX,DI 
-1299    89 CA                     MOV         DX,CX 
-129B    0E                        PUSH        CS 
-129C    E8 00 00                  CALL        int unsigned far LoadTask::GetContent( char far *, int unsigned ) 
-129F    89 46 66                  MOV         word ptr 0x66[BP],AX 
-12A2    85 C0                     TEST        AX,AX 
-12A4    75 03                     JNE         L$128 
-12A6    E9 BB 01                  JMP         L$141 
-12A9                          L$128:
-12A9    01 46 68                  ADD         word ptr 0x68[BP],AX 
-12AC    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-12AF    8B 94 EA 21               MOV         DX,word ptr 0x21ea[SI] 
-12B3    8B 9C EC 21               MOV         BX,word ptr 0x21ec[SI] 
-12B7    85 DB                     TEST        BX,BX 
-12B9    75 07                     JNE         L$129 
-12BB    85 D2                     TEST        DX,DX 
-12BD    75 03                     JNE         L$129 
-12BF    E9 CD 00                  JMP         L$132 
-12C2                          L$129:
-12C2    8B 84 24 26               MOV         AX,word ptr 0x2624[SI] 
-12C6    0B 84 22 26               OR          AX,word ptr 0x2622[SI] 
-12CA    75 5D                     JNE         L$130 
-12CC    9A 00 00 00 00            CALL        clock_ 
-12D1    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-12D4    89 84 22 26               MOV         word ptr 0x2622[SI],AX 
-12D8    89 94 24 26               MOV         word ptr 0x2624[SI],DX 
-12DC    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-12E0    D0 E8                     SHR         AL,0x01 
-12E2    D0 E8                     SHR         AL,0x01 
-12E4    24 01                     AND         AL,0x01 
-12E6    74 41                     JE          L$130 
-12E8    8B 84 22 26               MOV         AX,word ptr 0x2622[SI] 
-12EC    89 46 52                  MOV         word ptr 0x52[BP],AX 
-12EF    89 D7                     MOV         DI,DX 
-12F1    8B 84 1E 26               MOV         AX,word ptr 0x261e[SI] 
-12F5    29 46 52                  SUB         word ptr 0x52[BP],AX 
-12F8    1B BC 20 26               SBB         DI,word ptr 0x2620[SI] 
-12FC    8B 46 52                  MOV         AX,word ptr 0x52[BP] 
-12FF    89 FA                     MOV         DX,DI 
-1301    BB E8 03                  MOV         BX,0x03e8 
-1304    31 C9                     XOR         CX,CX 
-1306    9A 00 00 00 00            CALL        __I4M 
-130B    BB E8 03                  MOV         BX,0x03e8 
-130E    31 C9                     XOR         CX,CX 
-1310    9A 00 00 00 00            CALL        __I4D 
-1315    52                        PUSH        DX 
+0B7C    89 F0                     MOV         AX,SI 
+0B7E    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+0B81    0E                        PUSH        CS 
+0B82    E8 00 00                  CALL        void far App::ShowErrorPage( char const far * ) 
+0B85                          L$92:
+0B85    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0B88    C6 84 11 24 00            MOV         byte ptr 0x2411[SI],0x00 
+0B8D    E9 9F 00                  JMP         L$95 
+0B90                          L$93:
+0B90    89 F0                     MOV         AX,SI 
+0B92    0E                        PUSH        CS 
+0B93    E8 00 00                  CALL        void far App::ResetPage() 
+0B96    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
+0B9A    89 46 56                  MOV         word ptr 0x56[BP],AX 
+0B9D    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+0BA0    0E                        PUSH        CS 
+0BA1    E8 00 00                  CALL        char const far * far LoadTask::GetURL() 
+0BA4    8D 5C 42                  LEA         BX,0x42[SI] 
+0BA7    89 5E 5A                  MOV         word ptr 0x5a[BP],BX 
+0BAA    89 C3                     MOV         BX,AX 
+0BAC    89 D1                     MOV         CX,DX 
+0BAE    8B 46 5A                  MOV         AX,word ptr 0x5a[BP] 
+0BB1    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+0BB4    9A 00 00 00 00            CALL        strcpy_ 
+0BB9    8B 5E 5A                  MOV         BX,word ptr 0x5a[BP] 
+0BBC    8B 4E 78                  MOV         CX,word ptr 0x78[BP] 
+0BBF    89 F8                     MOV         AX,DI 
+0BC1    89 CA                     MOV         DX,CX 
+0BC3    9A 00 00 00 00            CALL        void far AppInterface::UpdateAddressBar( URL const far & ) 
+0BC8    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0BCB    8B 84 5A 02               MOV         AX,word ptr 0x25a[SI] 
+0BCF    8B 94 5C 02               MOV         DX,word ptr 0x25c[SI] 
+0BD3    89 84 14 24               MOV         word ptr 0x2414[SI],AX 
+0BD7    89 94 16 24               MOV         word ptr 0x2416[SI],DX 
+0BDB    31 C0                     XOR         AX,AX 
+0BDD    50                        PUSH        AX 
+0BDE    BB 11 05                  MOV         BX,offset L$391 
+0BE1    B9 00 00                  MOV         CX,App_DATA2 
+0BE4    89 F8                     MOV         AX,DI 
+0BE6    8C DA                     MOV         DX,DS 
+0BE8    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
+0BED    8B 46 56                  MOV         AX,word ptr 0x56[BP] 
+0BF0    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+0BF3    0E                        PUSH        CS 
+0BF4    E8 00 00                  CALL        char const far * far LoadTask::GetContentType() 
+0BF7    8D BC F0 12               LEA         DI,0x12f0[SI] 
+0BFB    89 C3                     MOV         BX,AX 
+0BFD    89 D1                     MOV         CX,DX 
+0BFF    89 F8                     MOV         AX,DI 
+0C01    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+0C04    9A 00 00 00 00            CALL        bool far HTMLParser::SetContentType( char const far * ) 
+0C09    84 C0                     TEST        AL,AL 
+0C0B    75 22                     JNE         L$95 
+0C0D    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0C10    80 BC E0 21 01            CMP         byte ptr 0x21e0[SI],0x01 
+0C15    75 0A                     JNE         L$94 
+0C17    89 F0                     MOV         AX,SI 
+0C19    8C DA                     MOV         DX,DS 
+0C1B    0E                        PUSH        CS 
+0C1C    E8 00 00                  CALL        void far App::ShowDownloadDialogPage() 
+0C1F    EB 0E                     JMP         L$95 
+0C21                          L$94:
+0C21    BB 29 05                  MOV         BX,offset L$392 
+0C24    B9 00 00                  MOV         CX,App_DATA2 
+0C27    89 F0                     MOV         AX,SI 
+0C29    8C DA                     MOV         DX,DS 
+0C2B    0E                        PUSH        CS 
+0C2C    E8 00 00                  CALL        void far App::ShowErrorPage( char const far * ) 
+0C2F                          L$95:
+0C2F    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0C32    C6 84 10 24 00            MOV         byte ptr 0x2410[SI],0x00 
+0C37                          L$96:
+0C37    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
+0C3B    D0 E8                     SHR         AL,0x01 
+0C3D    24 01                     AND         AL,0x01 
+0C3F    74 1F                     JE          L$97 
+0C41    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0C44    8B 94 EA 21               MOV         DX,word ptr 0x21ea[SI] 
+0C48    8B 84 EC 21               MOV         AX,word ptr 0x21ec[SI] 
+0C4C    85 C0                     TEST        AX,AX 
+0C4E    75 10                     JNE         L$97 
+0C50    85 D2                     TEST        DX,DX 
+0C52    75 0C                     JNE         L$97 
+0C54    8A 84 E0 21               MOV         AL,byte ptr 0x21e0[SI] 
+0C58    3C 01                     CMP         AL,0x01 
+0C5A    75 04                     JNE         L$97 
+0C5C    88 C3                     MOV         BL,AL 
+0C5E    EB 02                     JMP         L$98 
+0C60                          L$97:
+0C60    30 DB                     XOR         BL,BL 
+0C62                          L$98:
+0C62    9A 00 00 00 00            CALL        clock_ 
+0C67    05 C8 00                  ADD         AX,0x00c8 
+0C6A    89 46 5E                  MOV         word ptr 0x5e[BP],AX 
+0C6D    83 D2 00                  ADC         DX,0x0000 
+0C70    89 56 66                  MOV         word ptr 0x66[BP],DX 
+0C73    31 C0                     XOR         AX,AX 
+0C75    89 46 68                  MOV         word ptr 0x68[BP],AX 
+0C78    89 46 70                  MOV         word ptr 0x70[BP],AX 
+0C7B    31 FF                     XOR         DI,DI 
+0C7D    84 DB                     TEST        BL,BL 
+0C7F    74 03                     JE          L$99 
+0C81    E8 00 00                  CALL        void far PumpNetwork() 
+0C84                          L$99:
+0C84    B8 00 02                  MOV         AX,0x0200 
+0C87    50                        PUSH        AX 
+0C88    8D 84 32 26               LEA         AX,0x2632[SI] 
+0C8C    89 46 4E                  MOV         word ptr 0x4e[BP],AX 
+0C8F    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
+0C93    89 46 64                  MOV         word ptr 0x64[BP],AX 
+0C96    8B 5E 4E                  MOV         BX,word ptr 0x4e[BP] 
+0C99    8B 4E 78                  MOV         CX,word ptr 0x78[BP] 
+0C9C    89 CA                     MOV         DX,CX 
+0C9E    0E                        PUSH        CS 
+0C9F    E8 00 00                  CALL        int unsigned far LoadTask::GetContent( char far *, int unsigned ) 
+0CA2    89 46 6E                  MOV         word ptr 0x6e[BP],AX 
+0CA5    85 C0                     TEST        AX,AX 
+0CA7    75 03                     JNE         L$100 
+0CA9    E9 4A 01                  JMP         L$114 
+0CAC                          L$100:
+0CAC    01 46 68                  ADD         word ptr 0x68[BP],AX 
+0CAF    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0CB2    8B 9C EA 21               MOV         BX,word ptr 0x21ea[SI] 
+0CB6    8B 94 EC 21               MOV         DX,word ptr 0x21ec[SI] 
+0CBA    85 D2                     TEST        DX,DX 
+0CBC    75 07                     JNE         L$101 
+0CBE    85 DB                     TEST        BX,BX 
+0CC0    75 03                     JNE         L$101 
+0CC2    E9 71 00                  JMP         L$104 
+0CC5                          L$101:
+0CC5    8B 84 24 26               MOV         AX,word ptr 0x2624[SI] 
+0CC9    0B 84 22 26               OR          AX,word ptr 0x2622[SI] 
+0CCD    75 10                     JNE         L$102 
+0CCF    9A 00 00 00 00            CALL        clock_ 
+0CD4    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0CD7    89 84 22 26               MOV         word ptr 0x2622[SI],AX 
+0CDB    89 94 24 26               MOV         word ptr 0x2624[SI],DX 
+0CDF                          L$102:
+0CDF    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0CE2    FF B4 EC 21               PUSH        word ptr 0x21ec[SI] 
+0CE6    FF B4 EA 21               PUSH        word ptr 0x21ea[SI] 
+0CEA    8D 84 32 26               LEA         AX,0x2632[SI] 
+0CEE    8B 4E 6E                  MOV         CX,word ptr 0x6e[BP] 
+0CF1    BB 01 00                  MOV         BX,0x0001 
+0CF4    8C DA                     MOV         DX,DS 
+0CF6    9A 00 00 00 00            CALL        fwrite_ 
+0CFB    31 C0                     XOR         AX,AX 
+0CFD    8B 56 6E                  MOV         DX,word ptr 0x6e[BP] 
+0D00    01 56 70                  ADD         word ptr 0x70[BP],DX 
+0D03    11 C7                     ADC         DI,AX 
+0D05    36 A1 06 00               MOV         AX,word ptr SS:AppConfig far App::config+0x6 
+0D09    36 0B 06 04 00            OR          AX,word ptr SS:AppConfig far App::config+0x4 
+0D0E    74 5C                     JE          L$107 
+0D10    36 A1 06 00               MOV         AX,word ptr SS:AppConfig far App::config+0x6 
+0D14    39 C7                     CMP         DI,AX 
+0D16    77 0C                     JA          L$103 
+0D18    75 52                     JNE         L$107 
+0D1A    8B 46 70                  MOV         AX,word ptr 0x70[BP] 
+0D1D    36 3B 06 04 00            CMP         AX,word ptr SS:AppConfig far App::config+0x4 
+0D22    72 48                     JB          L$107 
+0D24                          L$103:
+0D24    89 F0                     MOV         AX,SI 
+0D26    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+0D29    0E                        PUSH        CS 
+0D2A    E8 00 00                  CALL        void far App::PumpBulkTransfer() 
+0D2D    C7 46 70 00 00            MOV         word ptr 0x70[BP],0x0000 
+0D32    31 FF                     XOR         DI,DI 
+0D34    EB 36                     JMP         L$107 
+0D36                          L$104:
+0D36    8B 9C E6 21               MOV         BX,word ptr 0x21e6[SI] 
+0D3A    8B 94 E8 21               MOV         DX,word ptr 0x21e8[SI] 
+0D3E    85 D2                     TEST        DX,DX 
+0D40    75 04                     JNE         L$105 
+0D42    85 DB                     TEST        BX,BX 
+0D44    74 11                     JE          L$106 
+0D46                          L$105:
+0D46    52                        PUSH        DX 
+0D47    53                        PUSH        BX 
+0D48    89 C1                     MOV         CX,AX 
+0D4A    BB 01 00                  MOV         BX,0x0001 
+0D4D    8B 46 4E                  MOV         AX,word ptr 0x4e[BP] 
+0D50    8C DA                     MOV         DX,DS 
+0D52    9A 00 00 00 00            CALL        fwrite_ 
+0D57                          L$106:
+0D57    FF 76 6E                  PUSH        word ptr 0x6e[BP] 
+0D5A    8D 9C 32 26               LEA         BX,0x2632[SI] 
+0D5E    8D 84 F0 12               LEA         AX,0x12f0[SI] 
+0D62    8B 4E 78                  MOV         CX,word ptr 0x78[BP] 
+0D65    89 CA                     MOV         DX,CX 
+0D67    9A 00 00 00 00            CALL        void far HTMLParser::Parse( char far *, int unsigned ) 
+0D6C                          L$107:
+0D6C    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0D6F    8B 84 EA 21               MOV         AX,word ptr 0x21ea[SI] 
+0D73    8B 94 EC 21               MOV         DX,word ptr 0x21ec[SI] 
+0D77    85 D2                     TEST        DX,DX 
+0D79    75 07                     JNE         L$108 
+0D7B    85 C0                     TEST        AX,AX 
+0D7D    75 03                     JNE         L$108 
+0D7F    E8 00 00                  CALL        void far PumpNetwork() 
+0D82                          L$108:
+0D82    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
+0D87    C4 0F                     LES         CX,dword ptr [BX] 
+0D89    89 D8                     MOV         AX,BX 
+0D8B    8C DA                     MOV         DX,DS 
+0D8D    89 CB                     MOV         BX,CX 
+0D8F    26 FF 5F 28               CALL        dword ptr ES:0x28[BX] 
+0D93    9A 00 00 00 00            CALL        clock_ 
+0D98    3B 56 66                  CMP         DX,word ptr 0x66[BP] 
+0D9B    72 07                     JB          L$109 
+0D9D    75 1D                     JNE         L$110 
+0D9F    3B 46 5E                  CMP         AX,word ptr 0x5e[BP] 
+0DA2    73 18                     JAE         L$110 
+0DA4                          L$109:
+0DA4    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
+0DA9    C4 0F                     LES         CX,dword ptr [BX] 
+0DAB    89 D8                     MOV         AX,BX 
+0DAD    8C DA                     MOV         DX,DS 
+0DAF    89 CB                     MOV         BX,CX 
+0DB1    26 FF 5F 30               CALL        dword ptr ES:0x30[BX] 
+0DB5    84 C0                     TEST        AL,AL 
+0DB7    75 03                     JNE         L$110 
+0DB9    E9 C8 FE                  JMP         L$99 
+0DBC                          L$110:
+0DBC    83 7E 68 00               CMP         word ptr 0x68[BP],0x0000 
+0DC0    74 31                     JE          L$113 
+0DC2    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0DC5    80 BC E0 21 01            CMP         byte ptr 0x21e0[SI],0x01 
+0DCA    75 27                     JNE         L$113 
+0DCC    8B 94 EA 21               MOV         DX,word ptr 0x21ea[SI] 
+0DD0    8B 84 EC 21               MOV         AX,word ptr 0x21ec[SI] 
+0DD4    85 C0                     TEST        AX,AX 
+0DD6    75 04                     JNE         L$111 
+0DD8    85 D2                     TEST        DX,DX 
+0DDA    74 6A                     JE          L$117 
+0DDC                          L$111:
+0DDC    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
+0DE0    8C DA                     MOV         DX,DS 
+0DE2    0E                        PUSH        CS 
+0DE3    E8 00 00                  CALL        bool far LoadTask::IsDownloadComplete() 
+0DE6    84 C0                     TEST        AL,AL 
+0DE8    74 5C                     JE          L$117 
+0DEA                          L$112:
+0DEA    89 F0                     MOV         AX,SI 
+0DEC    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+0DEF    0E                        PUSH        CS 
+0DF0    E8 00 00                  CALL        void far App::FinishFileDownload() 
+0DF3                          L$113:
+0DF3    E9 01 02                  JMP         L$140 
+0DF6                          L$114:
+0DF6    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0DF9    8B 94 EA 21               MOV         DX,word ptr 0x21ea[SI] 
+0DFD    8B 84 EC 21               MOV         AX,word ptr 0x21ec[SI] 
+0E01    85 C0                     TEST        AX,AX 
+0E03    75 04                     JNE         L$115 
+0E05    85 D2                     TEST        DX,DX 
+0E07    74 18                     JE          L$116 
+0E09                          L$115:
+0E09    8B 46 64                  MOV         AX,word ptr 0x64[BP] 
+0E0C    8C DA                     MOV         DX,DS 
+0E0E    0E                        PUSH        CS 
+0E0F    E8 00 00                  CALL        bool far LoadTask::IsDownloadComplete() 
+0E12    84 C0                     TEST        AL,AL 
+0E14    74 0B                     JE          L$116 
+0E16    89 F0                     MOV         AX,SI 
+0E18    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+0E1B    0E                        PUSH        CS 
+0E1C    E8 00 00                  CALL        void far App::FinishFileDownload() 
+0E1F    EB 9B                     JMP         L$110 
+0E21                          L$116:
+0E21    31 C0                     XOR         AX,AX 
+0E23    50                        PUSH        AX 
+0E24    8D 84 2A 26               LEA         AX,0x262a[SI] 
+0E28    FF 76 78                  PUSH        word ptr 0x78[BP] 
+0E2B    50                        PUSH        AX 
+0E2C    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
+0E30    FF 76 78                  PUSH        word ptr 0x78[BP] 
+0E33    50                        PUSH        AX 
+0E34    BB 8F 05                  MOV         BX,offset L$393 
+0E37    B9 00 00                  MOV         CX,App_DATA2 
+0E3A    89 F0                     MOV         AX,SI 
+0E3C    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+0E3F    0E                        PUSH        CS 
+0E40    E8 00 00                  CALL        void far App::HandleEmptyRead( char const far *, LoadTask far &, long unsigned far &, bool ) 
+0E43    E9 76 FF                  JMP         L$110 
+0E46                          L$117:
+0E46    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0E49    8B 84 EA 21               MOV         AX,word ptr 0x21ea[SI] 
+0E4D    8B 94 EC 21               MOV         DX,word ptr 0x21ec[SI] 
+0E51    85 D2                     TEST        DX,DX 
+0E53    75 2A                     JNE         L$119 
+0E55    85 C0                     TEST        AX,AX 
+0E57    75 26                     JNE         L$119 
+0E59    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
+0E5D    8C DA                     MOV         DX,DS 
+0E5F    0E                        PUSH        CS 
+0E60    E8 00 00                  CALL        bool far LoadTask::IsDownloadComplete() 
+0E63    84 C0                     TEST        AL,AL 
+0E65    74 18                     JE          L$119 
+0E67    31 C0                     XOR         AX,AX 
+0E69    50                        PUSH        AX 
+0E6A    8D 84 22 1D               LEA         AX,0x1d22[SI] 
+0E6E    BB C1 05                  MOV         BX,offset L$394 
+0E71    B9 00 00                  MOV         CX,App_DATA2 
+0E74                          L$118:
+0E74    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+0E77    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
+0E7C    E9 78 01                  JMP         L$140 
+0E7F                          L$119:
+0E7F    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0E82    8B 94 EA 21               MOV         DX,word ptr 0x21ea[SI] 
+0E86    8B 84 EC 21               MOV         AX,word ptr 0x21ec[SI] 
+0E8A    85 C0                     TEST        AX,AX 
+0E8C    75 04                     JNE         L$120 
+0E8E    85 D2                     TEST        DX,DX 
+0E90    74 3A                     JE          L$123 
+0E92                          L$120:
+0E92    8B 84 24 26               MOV         AX,word ptr 0x2624[SI] 
+0E96    0B 84 22 26               OR          AX,word ptr 0x2622[SI] 
+0E9A    74 0A                     JE          L$121 
+0E9C    8B BC 22 26               MOV         DI,word ptr 0x2622[SI] 
+0EA0    8B 9C 24 26               MOV         BX,word ptr 0x2624[SI] 
+0EA4    EB 08                     JMP         L$122 
+0EA6                          L$121:
+0EA6    8B BC 1E 26               MOV         DI,word ptr 0x261e[SI] 
+0EAA    8B 9C 20 26               MOV         BX,word ptr 0x2620[SI] 
+0EAE                          L$122:
+0EAE    9A 00 00 00 00            CALL        clock_ 
+0EB3    52                        PUSH        DX 
+0EB4    50                        PUSH        AX 
+0EB5    53                        PUSH        BX 
+0EB6    57                        PUSH        DI 
+0EB7    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
+0EBB    FF 76 78                  PUSH        word ptr 0x78[BP] 
+0EBE    50                        PUSH        AX 
+0EBF    BB 60 00                  MOV         BX,0x0060 
+0EC2    8C D2                     MOV         DX,SS 
+0EC4    8D 46 AE                  LEA         AX,-0x52[BP] 
+0EC7    E8 00 00                  CALL        void far FormatDownloadProgress( char far *, int, LoadTask far &, long unsigned, long unsigned ) 
+0ECA    EB 19                     JMP         L$124 
+0ECC                          L$123:
+0ECC    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
+0ED0    1E                        PUSH        DS 
+0ED1    50                        PUSH        AX 
+0ED2    B8 00 00                  MOV         AX,App_DATA2 
+0ED5    50                        PUSH        AX 
+0ED6    B8 D2 05                  MOV         AX,offset L$395 
+0ED9    50                        PUSH        AX 
+0EDA    BB 60 00                  MOV         BX,0x0060 
+0EDD    8C D2                     MOV         DX,SS 
+0EDF    8D 46 AE                  LEA         AX,-0x52[BP] 
+0EE2    E8 00 00                  CALL        void far FormatLoadProgress( char far *, int, char const far *, LoadTask far & ) 
+0EE5                          L$124:
+0EE5    31 C0                     XOR         AX,AX 
+0EE7    50                        PUSH        AX 
+0EE8    8D 84 22 1D               LEA         AX,0x1d22[SI] 
+0EEC    8C D1                     MOV         CX,SS 
+0EEE    8D 5E AE                  LEA         BX,-0x52[BP] 
+0EF1    EB 81                     JMP         L$118 
+0EF3                          L$125:
+0EF3    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
+0EF7    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0EFA    80 BC 10 24 00            CMP         byte ptr 0x2410[SI],0x00 
+0EFF    74 63                     JE          L$131 
+0F01    80 BC E0 21 01            CMP         byte ptr 0x21e0[SI],0x01 
+0F06    75 5E                     JNE         L$132 
+0F08    8B 94 E2 21               MOV         DX,word ptr 0x21e2[SI] 
+0F0C    8B 84 E4 21               MOV         AX,word ptr 0x21e4[SI] 
+0F10    85 C0                     TEST        AX,AX 
+0F12    75 37                     JNE         L$130 
+0F14    85 D2                     TEST        DX,DX 
+0F16    75 33                     JNE         L$130 
+0F18    36 C5 1E 00 00            LDS         BX,dword ptr SS:NetworkDriver far * far Platform::network 
+0F1D    C4 3F                     LES         DI,dword ptr [BX] 
+0F1F    89 D8                     MOV         AX,BX 
+0F21    8C DA                     MOV         DX,DS 
+0F23    26 FF 5D 14               CALL        dword ptr ES:0x14[DI] 
+0F27    84 C0                     TEST        AL,AL 
+0F29    74 05                     JE          L$126 
+0F2B    BB 27 06                  MOV         BX,offset L$396 
+0F2E    EB 03                     JMP         L$127 
+0F30                          L$126:
+0F30    BB 46 06                  MOV         BX,offset L$397 
+0F33                          L$127:
+0F33    B9 00 00                  MOV         CX,App_DATA2 
+0F36                          L$128:
+0F36    89 F0                     MOV         AX,SI 
+0F38    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+0F3B    0E                        PUSH        CS 
+0F3C    E8 00 00                  CALL        void far App::ShowErrorPage( char const far * ) 
+0F3F                          L$129:
+0F3F    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0F42    C7 84 10 24 00 00         MOV         word ptr 0x2410[SI],0x0000 
+0F48    E9 AC 00                  JMP         L$140 
+0F4B                          L$130:
+0F4B    89 D3                     MOV         BX,DX 
+0F4D    8E D8                     MOV         DS,AX 
+0F4F    8A 07                     MOV         AL,byte ptr [BX] 
+0F51    3C 04                     CMP         AL,0x04 
+0F53    75 13                     JNE         L$133 
+0F55    89 D0                     MOV         AX,DX 
+0F57    8C DA                     MOV         DX,DS 
+0F59    9A 00 00 00 00            CALL        char const far * far HTTPRequest::GetStatusString() 
+0F5E    89 C3                     MOV         BX,AX 
+0F60    89 D1                     MOV         CX,DX 
+0F62    EB D2                     JMP         L$128 
+0F64                          L$131:
+0F64    EB 5D                     JMP         L$136 
+0F66                          L$132:
+0F66    EB 27                     JMP         L$135 
+0F68                          L$133:
+0F68    3C 05                     CMP         AL,0x05 
+0F6A    75 0B                     JNE         L$134 
+0F6C    89 F0                     MOV         AX,SI 
+0F6E    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+0F71    0E                        PUSH        CS 
+0F72    E8 00 00                  CALL        void far App::ShowNoHTTPSPage() 
+0F75    EB C8                     JMP         L$129 
+0F77                          L$134:
+0F77    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0F7A    80 BC 11 24 00            CMP         byte ptr 0x2411[SI],0x00 
+0F7F    74 5F                     JE          L$138 
+0F81    3C 03                     CMP         AL,0x03 
+0F83    75 5B                     JNE         L$138 
+0F85    89 F0                     MOV         AX,SI 
+0F87    8C DA                     MOV         DX,DS 
+0F89    0E                        PUSH        CS 
+0F8A    E8 00 00                  CALL        void far App::ShowRequestedDownloadDialogPage() 
+0F8D    EB B0                     JMP         L$129 
+0F8F                          L$135:
+0F8F    80 BC E0 21 00            CMP         byte ptr 0x21e0[SI],0x00 
+0F94    75 61                     JNE         L$140 
+0F96    8C DA                     MOV         DX,DS 
+0F98    0E                        PUSH        CS 
+0F99    E8 00 00                  CALL        char const far * far LoadTask::GetURL() 
+0F9C    89 C3                     MOV         BX,AX 
+0F9E    89 D1                     MOV         CX,DX 
+0FA0    8C D2                     MOV         DX,SS 
+0FA2    8D 86 AE FD               LEA         AX,-0x252[BP] 
+0FA6    9A 00 00 00 00            CALL        strcpy_ 
+0FAB    8D 84 22 1D               LEA         AX,0x1d22[SI] 
+0FAF    8C D1                     MOV         CX,SS 
+0FB1    8D 9E AE FD               LEA         BX,-0x252[BP] 
+0FB5    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+0FB8    9A 00 00 00 00            CALL        void far AppInterface::UpdateAddressBar( URL const far & ) 
+0FBD    BB 65 06                  MOV         BX,offset L$398 
+0FC0    E9 70 FF                  JMP         L$127 
+0FC3                          L$136:
+0FC3    8B 9C EA 21               MOV         BX,word ptr 0x21ea[SI] 
+0FC7    8B 94 EC 21               MOV         DX,word ptr 0x21ec[SI] 
+0FCB    85 D2                     TEST        DX,DX 
+0FCD    75 04                     JNE         L$137 
+0FCF    85 DB                     TEST        BX,BX 
+0FD1    74 0F                     JE          L$139 
+0FD3                          L$137:
+0FD3    8C DA                     MOV         DX,DS 
+0FD5    0E                        PUSH        CS 
+0FD6    E8 00 00                  CALL        bool far LoadTask::IsBusy() 
+0FD9    84 C0                     TEST        AL,AL 
+0FDB    75 1A                     JNE         L$140 
+0FDD    E9 0A FE                  JMP         L$112 
+0FE0                          L$138:
+0FE0    EB 15                     JMP         L$140 
+0FE2                          L$139:
+0FE2    8D 9C F0 12               LEA         BX,0x12f0[SI] 
+0FE6    80 7F 04 05               CMP         byte ptr 0x4[BX],0x05 
+0FEA    74 0B                     JE          L$140 
+0FEC    8D 84 F0 12               LEA         AX,0x12f0[SI] 
+0FF0    8C DA                     MOV         DX,DS 
+0FF2    9A 00 00 00 00            CALL        void far HTMLParser::Finish() 
+0FF7                          L$140:
+0FF7    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+0FFA    80 BC 12 24 00            CMP         byte ptr 0x2412[SI],0x00 
+0FFF    74 1A                     JE          L$141 
+1001    8B 94 EA 21               MOV         DX,word ptr 0x21ea[SI] 
+1005    8B 84 EC 21               MOV         AX,word ptr 0x21ec[SI] 
+1009    85 C0                     TEST        AX,AX 
+100B    75 0E                     JNE         L$141 
+100D    85 D2                     TEST        DX,DX 
+100F    75 0A                     JNE         L$141 
+1011    31 DB                     XOR         BX,BX 
+1013    89 F0                     MOV         AX,SI 
+1015    8C DA                     MOV         DX,DS 
+1017    0E                        PUSH        CS 
+1018    E8 00 00                  CALL        void far App::SetBulkTransferActive( bool ) 
+101B                          L$141:
+101B    8D 84 F8 21               LEA         AX,0x21f8[SI] 
+101F    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+1022    0E                        PUSH        CS 
+1023    E8 00 00                  CALL        bool far LoadTask::HasContent() 
+1026    84 C0                     TEST        AL,AL 
+1028    75 03                     JNE         L$142 
+102A    E9 6B 01                  JMP         L$155 
+102D                          L$142:
+102D    9A 00 00 00 00            CALL        clock_ 
+1032    05 C8 00                  ADD         AX,0x00c8 
+1035    89 46 54                  MOV         word ptr 0x54[BP],AX 
+1038    83 D2 00                  ADC         DX,0x0000 
+103B    89 56 60                  MOV         word ptr 0x60[BP],DX 
+103E    C7 46 6C 00 00            MOV         word ptr 0x6c[BP],0x0000 
+1043                          L$143:
+1043    B8 00 02                  MOV         AX,0x0200 
+1046    50                        PUSH        AX 
+1047    8D 84 32 26               LEA         AX,0x2632[SI] 
+104B    89 46 52                  MOV         word ptr 0x52[BP],AX 
+104E    8D BC F8 21               LEA         DI,0x21f8[SI] 
+1052    89 C3                     MOV         BX,AX 
+1054    8B 4E 78                  MOV         CX,word ptr 0x78[BP] 
+1057    89 F8                     MOV         AX,DI 
+1059    89 CA                     MOV         DX,CX 
+105B    0E                        PUSH        CS 
+105C    E8 00 00                  CALL        int unsigned far LoadTask::GetContent( char far *, int unsigned ) 
+105F    89 C2                     MOV         DX,AX 
+1061    85 C0                     TEST        AX,AX 
+1063    74 56                     JE          L$144 
+1065    01 46 6C                  ADD         word ptr 0x6c[BP],AX 
+1068    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+106B    C4 8C 14 24               LES         CX,dword ptr 0x2414[SI] 
+106F    89 CB                     MOV         BX,CX 
+1071    26 8A 47 02               MOV         AL,byte ptr ES:0x2[BX] 
+1075    24 7F                     AND         AL,0x7f 
+1077    34 C0                     XOR         AL,0xc0 
+1079    04 40                     ADD         AL,0x40 
+107B    98                        CBW         
+107C    89 C3                     MOV         BX,AX 
+107E    D1 E3                     SHL         BX,0x01 
+1080    D1 E3                     SHL         BX,0x01 
+1082    36 C5 BF 00 00            LDS         DI,dword ptr SS:NodeHandler far * far Node::nodeHandlers[][BX] 
+1087    8B 1D                     MOV         BX,word ptr [DI] 
+1089    89 5E 58                  MOV         word ptr 0x58[BP],BX 
+108C    8B 45 02                  MOV         AX,word ptr 0x2[DI] 
+108F    89 46 56                  MOV         word ptr 0x56[BP],AX 
+1092    52                        PUSH        DX 
+1093    FF 76 78                  PUSH        word ptr 0x78[BP] 
+1096    FF 76 52                  PUSH        word ptr 0x52[BP] 
+1099    89 CB                     MOV         BX,CX 
+109B    8C C1                     MOV         CX,ES 
+109D    89 F8                     MOV         AX,DI 
+109F    8C DA                     MOV         DX,DS 
+10A1    8E 5E 56                  MOV         DS,word ptr 0x56[BP] 
+10A4    8B 7E 58                  MOV         DI,word ptr 0x58[BP] 
+10A7    FF 5D 24                  CALL        dword ptr 0x24[DI] 
+10AA    84 C0                     TEST        AL,AL 
+10AC    75 2E                     JNE         L$145 
+10AE    8D 84 F8 21               LEA         AX,0x21f8[SI] 
+10B2    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+10B5    0E                        PUSH        CS 
+10B6    E8 00 00                  CALL        void far LoadTask::Stop() 
+10B9    EB 21                     JMP         L$145 
+10BB                          L$144:
+10BB    B8 01 00                  MOV         AX,0x0001 
+10BE    50                        PUSH        AX 
+10BF    8D 84 2E 26               LEA         AX,0x262e[SI] 
+10C3    FF 76 78                  PUSH        word ptr 0x78[BP] 
+10C6    50                        PUSH        AX 
+10C7    FF 76 78                  PUSH        word ptr 0x78[BP] 
+10CA    57                        PUSH        DI 
+10CB    BB 45 07                  MOV         BX,offset L$399 
+10CE    B9 00 00                  MOV         CX,App_DATA2 
+10D1    89 F0                     MOV         AX,SI 
+10D3    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+10D6    0E                        PUSH        CS 
+10D7    E8 00 00                  CALL        void far App::HandleEmptyRead( char const far *, LoadTask far &, long unsigned far &, bool ) 
+10DA    EB 39                     JMP         L$147 
+10DC                          L$145:
+10DC    E8 00 00                  CALL        void far PumpNetwork() 
+10DF    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
+10E4    C4 3F                     LES         DI,dword ptr [BX] 
+10E6    89 D8                     MOV         AX,BX 
+10E8    8C DA                     MOV         DX,DS 
+10EA    26 FF 5D 28               CALL        dword ptr ES:0x28[DI] 
+10EE    9A 00 00 00 00            CALL        clock_ 
+10F3    3B 56 60                  CMP         DX,word ptr 0x60[BP] 
+10F6    72 07                     JB          L$146 
+10F8    75 1B                     JNE         L$147 
+10FA    3B 46 54                  CMP         AX,word ptr 0x54[BP] 
+10FD    73 16                     JAE         L$147 
+10FF                          L$146:
+10FF    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
+1104    C4 3F                     LES         DI,dword ptr [BX] 
+1106    89 D8                     MOV         AX,BX 
+1108    8C DA                     MOV         DX,DS 
+110A    26 FF 5D 30               CALL        dword ptr ES:0x30[DI] 
+110E    84 C0                     TEST        AL,AL 
+1110    75 03                     JNE         L$147 
+1112    E9 2E FF                  JMP         L$143 
+1115                          L$147:
+1115    83 7E 6C 00               CMP         word ptr 0x6c[BP],0x0000 
+1119    74 59                     JE          L$153 
+111B    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+111E    80 BC F8 23 01            CMP         byte ptr 0x23f8[SI],0x01 
+1123    75 4F                     JNE         L$153 
+1125    9A 00 00 00 00            CALL        ImageDecoder far * far ImageDecoder::Get() 
+112A    89 C3                     MOV         BX,AX 
+112C    85 D2                     TEST        DX,DX 
+112E    75 04                     JNE         L$148 
+1130    85 C0                     TEST        AX,AX 
+1132    74 18                     JE          L$149 
+1134                          L$148:
+1134    8E DA                     MOV         DS,DX 
+1136    8A 47 08                  MOV         AL,byte ptr 0x8[BX] 
+1139    3C 04                     CMP         AL,0x04 
+113B    75 0F                     JNE         L$149 
+113D    31 C0                     XOR         AX,AX 
+113F    50                        PUSH        AX 
+1140    8D 84 22 1D               LEA         AX,0x1d22[SI] 
+1144    BB 4D 07                  MOV         BX,offset L$400 
+1147    B9 00 00                  MOV         CX,App_DATA2 
+114A    EB 20                     JMP         L$151 
+114C                          L$149:
+114C    8D 9C F8 21               LEA         BX,0x21f8[SI] 
+1150    89 D8                     MOV         AX,BX 
+1152    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+1155    0E                        PUSH        CS 
+1156    E8 00 00                  CALL        bool far LoadTask::IsDownloadComplete() 
+1159    8D BC 22 1D               LEA         DI,0x1d22[SI] 
+115D    84 C0                     TEST        AL,AL 
+115F    74 16                     JE          L$154 
+1161    31 C0                     XOR         AX,AX 
+1163    50                        PUSH        AX 
+1164    BB 63 07                  MOV         BX,offset L$401 
+1167    B9 00 00                  MOV         CX,App_DATA2 
+116A                          L$150:
+116A    89 F8                     MOV         AX,DI 
+116C                          L$151:
+116C    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+116F                          L$152:
+116F    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
+1174                          L$153:
+1174    E9 3D 01                  JMP         L$159 
+1177                          L$154:
+1177    FF 76 78                  PUSH        word ptr 0x78[BP] 
+117A    53                        PUSH        BX 
+117B    B8 00 00                  MOV         AX,App_DATA2 
+117E    50                        PUSH        AX 
+117F    B8 70 07                  MOV         AX,offset L$402 
+1182    50                        PUSH        AX 
+1183    BB 40 00                  MOV         BX,0x0040 
+1186    8C D2                     MOV         DX,SS 
+1188    8D 46 0E                  LEA         AX,0xe[BP] 
+118B    E8 00 00                  CALL        void far FormatLoadProgress( char far *, int, char const far *, LoadTask far & ) 
+118E    31 C0                     XOR         AX,AX 
+1190    50                        PUSH        AX 
+1191    8C D1                     MOV         CX,SS 
+1193    8D 5E 0E                  LEA         BX,0xe[BP] 
+1196    EB D2                     JMP         L$150 
+1198                          L$155:
+1198    8D 84 F8 21               LEA         AX,0x21f8[SI] 
+119C    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+119F    0E                        PUSH        CS 
+11A0    E8 00 00                  CALL        bool far LoadTask::IsBusy() 
+11A3    84 C0                     TEST        AL,AL 
+11A5    75 CD                     JNE         L$153 
+11A7    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+11AA    8B 84 14 24               MOV         AX,word ptr 0x2414[SI] 
+11AE    8B 94 16 24               MOV         DX,word ptr 0x2416[SI] 
+11B2    85 D2                     TEST        DX,DX 
+11B4    75 04                     JNE         L$156 
+11B6    85 C0                     TEST        AX,AX 
+11B8    74 BA                     JE          L$153 
+11BA                          L$156:
+11BA    80 BC 13 24 00            CMP         byte ptr 0x2413[SI],0x00 
+11BF    74 08                     JE          L$157 
+11C1    8B 84 5A 02               MOV         AX,word ptr 0x25a[SI] 
+11C5    8B 94 5C 02               MOV         DX,word ptr 0x25c[SI] 
+11C9                          L$157:
+11C9    89 46 62                  MOV         word ptr 0x62[BP],AX 
+11CC    89 56 5C                  MOV         word ptr 0x5c[BP],DX 
+11CF    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+11D2    C6 84 13 24 00            MOV         byte ptr 0x2413[SI],0x00 
+11D7    C4 94 14 24               LES         DX,dword ptr 0x2414[SI] 
+11DB    89 D3                     MOV         BX,DX 
+11DD    26 8A 47 02               MOV         AL,byte ptr ES:0x2[BX] 
+11E1    24 7F                     AND         AL,0x7f 
+11E3    34 C0                     XOR         AL,0xc0 
+11E5    04 40                     ADD         AL,0x40 
+11E7    98                        CBW         
+11E8    89 C3                     MOV         BX,AX 
+11EA    D1 E3                     SHL         BX,0x01 
+11EC    D1 E3                     SHL         BX,0x01 
+11EE    36 C5 BF 00 00            LDS         DI,dword ptr SS:NodeHandler far * far Node::nodeHandlers[][BX] 
+11F3    8B 1D                     MOV         BX,word ptr [DI] 
+11F5    89 5E 56                  MOV         word ptr 0x56[BP],BX 
+11F8    8B 45 02                  MOV         AX,word ptr 0x2[DI] 
+11FB    89 46 58                  MOV         word ptr 0x58[BP],AX 
+11FE    8D 84 F8 21               LEA         AX,0x21f8[SI] 
+1202    89 46 5A                  MOV         word ptr 0x5a[BP],AX 
+1205    FF 76 78                  PUSH        word ptr 0x78[BP] 
+1208    50                        PUSH        AX 
+1209    89 D3                     MOV         BX,DX 
+120B    8C C1                     MOV         CX,ES 
+120D    89 F8                     MOV         AX,DI 
+120F    8C DA                     MOV         DX,DS 
+1211    C5 7E 56                  LDS         DI,dword ptr 0x56[BP] 
+1214    FF 5D 28                  CALL        dword ptr 0x28[DI] 
+1217    8B 46 5A                  MOV         AX,word ptr 0x5a[BP] 
+121A    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+121D    E8 00 00                  CALL        long far GetNetworkStatusTaskBytes( LoadTask far & ) 
+1220    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+1223    01 84 26 26               ADD         word ptr 0x2626[SI],AX 
+1227    11 94 28 26               ADC         word ptr 0x2628[SI],DX 
+122B    8B 46 5A                  MOV         AX,word ptr 0x5a[BP] 
+122E    8C DA                     MOV         DX,DS 
+1230    0E                        PUSH        CS 
+1231    E8 00 00                  CALL        void far LoadTask::Stop() 
+1234    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+1237    C7 84 06 24 00 00         MOV         word ptr 0x2406[SI],0x0000 
+123D    C7 84 08 24 00 00         MOV         word ptr 0x2408[SI],0x0000 
+1243    C7 84 0A 24 00 00         MOV         word ptr 0x240a[SI],0x0000 
+1249    C7 84 0C 24 00 00         MOV         word ptr 0x240c[SI],0x0000 
+124F    1E                        PUSH        DS 
+1250    FF 76 5A                  PUSH        word ptr 0x5a[BP] 
+1253    8B 5E 62                  MOV         BX,word ptr 0x62[BP] 
+1256    8B 4E 5C                  MOV         CX,word ptr 0x5c[BP] 
+1259    89 F0                     MOV         AX,SI 
+125B    8C DA                     MOV         DX,DS 
+125D    9A 00 00 00 00            CALL        Node far * far Page::ProcessNextLoadTask( Node far *, LoadTask far & ) 
+1262    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
+1265    89 84 14 24               MOV         word ptr 0x2414[SI],AX 
+1269    89 94 16 24               MOV         word ptr 0x2416[SI],DX 
+126D    8B 94 14 24               MOV         DX,word ptr 0x2414[SI] 
+1271    8B 84 16 24               MOV         AX,word ptr 0x2416[SI] 
+1275    85 C0                     TEST        AX,AX 
+1277    75 3B                     JNE         L$159 
+1279    85 D2                     TEST        DX,DX 
+127B    75 37                     JNE         L$159 
+127D    80 7C 40 00               CMP         byte ptr 0x40[SI],0x00 
+1281    74 31                     JE          L$159 
+1283    36 A0 1C 00               MOV         AL,byte ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x1c 
+1287    84 C0                     TEST        AL,AL 
+1289    74 17                     JE          L$158 
+128B    31 C0                     XOR         AX,AX 
+128D    50                        PUSH        AX 
+128E    8B 84 46 02               MOV         AX,word ptr 0x246[SI] 
+1292    8B 94 48 02               MOV         DX,word ptr 0x248[SI] 
+1296    05 22 1D                  ADD         AX,0x1d22 
+1299    BB B0 07                  MOV         BX,offset L$403 
+129C    B9 00 00                  MOV         CX,App_DATA2 
+129F    E9 CD FE                  JMP         L$152 
+12A2                          L$158:
+12A2    8B 84 46 02               MOV         AX,word ptr 0x246[SI] 
+12A6    8B 94 48 02               MOV         DX,word ptr 0x248[SI] 
+12AA    05 22 1D                  ADD         AX,0x1d22 
+12AD    31 DB                     XOR         BX,BX 
+12AF    9A 00 00 00 00            CALL        void far AppInterface::ClearStatusMessage( StatusBarNode::StatusType ) 
+12B4                          L$159:
+12B4    E8 00 00                  CALL        void far PumpNetwork() 
+12B7    89 F0                     MOV         AX,SI 
+12B9    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+12BC    9A 00 00 00 00            CALL        void far Layout::Update() 
+12C1    E8 00 00                  CALL        void far PumpNetwork() 
+12C4    8D 84 E0 02               LEA         AX,0x2e0[SI] 
+12C8    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+12CB    9A 00 00 00 00            CALL        void far PageRenderer::Update() 
+12D0    E8 00 00                  CALL        void far PumpNetwork() 
+12D3    8D 9C 22 1D               LEA         BX,0x1d22[SI] 
+12D7    89 D8                     MOV         AX,BX 
+12D9    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+12DC    9A 00 00 00 00            CALL        void far AppInterface::Update() 
+12E1    89 F0                     MOV         AX,SI 
+12E3    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+12E6    0E                        PUSH        CS 
+12E7    E8 00 00                  CALL        void far App::UpdateIdleNetwork() 
+12EA    89 D8                     MOV         AX,BX 
+12EC    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
+12EF    9A 00 00 00 00            CALL        void far AppInterface::UpdateStatusBarNetwork() 
+12F4    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
+12F8    75 03                     JNE         L$161 
+12FA                          L$160:
+12FA    E9 E8 F7                  JMP         L$84 
+12FD                          L$161:
+12FD    C6 46 7A 00               MOV         byte ptr 0x7a[BP],0x00 
+1301    EB F7                     JMP         L$160 
+1303                          L$162:
+1303    8D 66 7C                  LEA         SP,0x7c[BP] 
+1306    5D                        POP         BP 
+1307    5F                        POP         DI 
+1308    5E                        POP         SI 
+1309    59                        POP         CX 
+130A    CA 04 00                  RETF        0x0004 
+
+Routine Size: 3152 bytes,    Routine Base: App_TEXT + 06BD
+
+130D                          void far LoadTask::Load( HTTPRequest::RequestType, char const far *, HTTPOptions far *, int ):
+130D    51                        PUSH        CX 
+130E    56                        PUSH        SI 
+130F    57                        PUSH        DI 
+1310    55                        PUSH        BP 
+1311    89 E5                     MOV         BP,SP 
+1313    83 EC 16                  SUB         SP,0x0016 
 1316    50                        PUSH        AX 
-1317    57                        PUSH        DI 
-1318    FF 76 52                  PUSH        word ptr 0x52[BP] 
-131B    B8 00 00                  MOV         AX,App_DATA2 
-131E    50                        PUSH        AX 
-131F    B8 A2 06                  MOV         AX,offset L$542 
-1322    50                        PUSH        AX 
-1323    E8 00 00                  CALL        void far NetworkStatsLog( char const far *, ... ) 
-1326    83 C4 0C                  ADD         SP,0x000c 
-1329                          L$130:
-1329    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-132C    FF B4 EC 21               PUSH        word ptr 0x21ec[SI] 
-1330    FF B4 EA 21               PUSH        word ptr 0x21ea[SI] 
-1334    8D 84 B6 26               LEA         AX,0x26b6[SI] 
-1338    8B 4E 66                  MOV         CX,word ptr 0x66[BP] 
-133B    BB 01 00                  MOV         BX,0x0001 
-133E    8C DA                     MOV         DX,DS 
-1340    9A 00 00 00 00            CALL        fwrite_ 
-1345    31 C0                     XOR         AX,AX 
-1347    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-134A    83 84 32 26 01            ADD         word ptr 0x2632[SI],0x0001 
-134F    11 84 34 26               ADC         word ptr 0x2634[SI],AX 
-1353    8B 56 66                  MOV         DX,word ptr 0x66[BP] 
-1356    01 56 6A                  ADD         word ptr 0x6a[BP],DX 
-1359    11 46 70                  ADC         word ptr 0x70[BP],AX 
-135C    36 A1 06 00               MOV         AX,word ptr SS:AppConfig far App::config+0x6 
-1360    36 0B 06 04 00            OR          AX,word ptr SS:AppConfig far App::config+0x4 
-1365    74 5E                     JE          L$135 
-1367    8B 46 70                  MOV         AX,word ptr 0x70[BP] 
-136A    36 3B 06 06 00            CMP         AX,word ptr SS:AppConfig far App::config+0x6 
-136F    77 0C                     JA          L$131 
-1371    75 52                     JNE         L$135 
-1373    8B 46 6A                  MOV         AX,word ptr 0x6a[BP] 
-1376    36 3B 06 04 00            CMP         AX,word ptr SS:AppConfig far App::config+0x4 
-137B    72 48                     JB          L$135 
-137D                          L$131:
-137D    89 F0                     MOV         AX,SI 
-137F    8C DA                     MOV         DX,DS 
-1381    0E                        PUSH        CS 
-1382    E8 00 00                  CALL        void far App::PumpBulkTransfer() 
-1385    31 C0                     XOR         AX,AX 
-1387    89 46 6A                  MOV         word ptr 0x6a[BP],AX 
-138A    89 46 70                  MOV         word ptr 0x70[BP],AX 
-138D    EB 36                     JMP         L$135 
-138F                          L$132:
-138F    8B 9C E6 21               MOV         BX,word ptr 0x21e6[SI] 
-1393    8B 94 E8 21               MOV         DX,word ptr 0x21e8[SI] 
-1397    85 D2                     TEST        DX,DX 
-1399    75 04                     JNE         L$133 
-139B    85 DB                     TEST        BX,BX 
-139D    74 11                     JE          L$134 
-139F                          L$133:
-139F    52                        PUSH        DX 
-13A0    53                        PUSH        BX 
-13A1    89 C1                     MOV         CX,AX 
-13A3    BB 01 00                  MOV         BX,0x0001 
-13A6    8B 46 4A                  MOV         AX,word ptr 0x4a[BP] 
-13A9    8C DA                     MOV         DX,DS 
-13AB    9A 00 00 00 00            CALL        fwrite_ 
-13B0                          L$134:
-13B0    FF 76 66                  PUSH        word ptr 0x66[BP] 
-13B3    8D 9C B6 26               LEA         BX,0x26b6[SI] 
-13B7    8D 84 F0 12               LEA         AX,0x12f0[SI] 
-13BB    8B 4E 78                  MOV         CX,word ptr 0x78[BP] 
-13BE    89 CA                     MOV         DX,CX 
-13C0    9A 00 00 00 00            CALL        void far HTMLParser::Parse( char far *, int unsigned ) 
-13C5                          L$135:
-13C5    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-13C8    8B 94 EA 21               MOV         DX,word ptr 0x21ea[SI] 
-13CC    8B 84 EC 21               MOV         AX,word ptr 0x21ec[SI] 
-13D0    85 C0                     TEST        AX,AX 
-13D2    75 07                     JNE         L$136 
-13D4    85 D2                     TEST        DX,DX 
-13D6    75 03                     JNE         L$136 
-13D8    E8 00 00                  CALL        void far PumpNetwork() 
-13DB                          L$136:
-13DB    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
-13E0    C4 3F                     LES         DI,dword ptr [BX] 
-13E2    89 D8                     MOV         AX,BX 
-13E4    8C DA                     MOV         DX,DS 
-13E6    26 FF 5D 28               CALL        dword ptr ES:0x28[DI] 
-13EA    9A 00 00 00 00            CALL        clock_ 
-13EF    3B 56 62                  CMP         DX,word ptr 0x62[BP] 
-13F2    72 07                     JB          L$137 
-13F4    75 1B                     JNE         L$138 
-13F6    3B 46 56                  CMP         AX,word ptr 0x56[BP] 
-13F9    73 16                     JAE         L$138 
-13FB                          L$137:
-13FB    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
-1400    C4 3F                     LES         DI,dword ptr [BX] 
-1402    89 D8                     MOV         AX,BX 
-1404    8C DA                     MOV         DX,DS 
-1406    26 FF 5D 30               CALL        dword ptr ES:0x30[DI] 
-140A    84 C0                     TEST        AL,AL 
-140C    75 03                     JNE         L$138 
-140E    E9 72 FE                  JMP         L$127 
-1411                          L$138:
-1411    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-1415    74 13                     JE          L$139 
-1417    FF 76 68                  PUSH        word ptr 0x68[BP] 
-141A    B8 00 00                  MOV         AX,App_DATA2 
-141D    50                        PUSH        AX 
-141E    B8 C7 06                  MOV         AX,offset L$544 
-1421    50                        PUSH        AX 
-1422    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-1427    83 C4 06                  ADD         SP,0x0006 
-142A                          L$139:
-142A    83 7E 68 00               CMP         word ptr 0x68[BP],0x0000 
-142E    74 5E                     JE          L$143 
-1430    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1433    80 BC E0 21 01            CMP         byte ptr 0x21e0[SI],0x01 
-1438    75 54                     JNE         L$143 
-143A    8B 94 EA 21               MOV         DX,word ptr 0x21ea[SI] 
-143E    8B 84 EC 21               MOV         AX,word ptr 0x21ec[SI] 
-1442    85 C0                     TEST        AX,AX 
-1444    75 04                     JNE         L$140 
-1446    85 D2                     TEST        DX,DX 
-1448    74 6C                     JE          L$145 
-144A                          L$140:
-144A    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
-144E    8C DA                     MOV         DX,DS 
-1450    0E                        PUSH        CS 
-1451    E8 00 00                  CALL        bool far LoadTask::IsDownloadComplete() 
-1454    84 C0                     TEST        AL,AL 
-1456    74 5E                     JE          L$145 
-1458    89 F0                     MOV         AX,SI 
-145A    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-145D    0E                        PUSH        CS 
-145E    E8 00 00                  CALL        void far App::FinishFileDownload() 
-1461    E9 FC 00                  JMP         L$153 
-1464                          L$141:
-1464    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1467    8B 94 EA 21               MOV         DX,word ptr 0x21ea[SI] 
-146B    8B 84 EC 21               MOV         AX,word ptr 0x21ec[SI] 
-146F    85 C0                     TEST        AX,AX 
-1471    75 04                     JNE         L$142 
-1473    85 D2                     TEST        DX,DX 
-1475    74 1A                     JE          L$144 
-1477                          L$142:
-1477    89 F8                     MOV         AX,DI 
-1479    8C DA                     MOV         DX,DS 
-147B    0E                        PUSH        CS 
-147C    E8 00 00                  CALL        bool far LoadTask::IsDownloadComplete() 
-147F    84 C0                     TEST        AL,AL 
-1481    74 0E                     JE          L$144 
-1483    89 F0                     MOV         AX,SI 
-1485    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-1488    0E                        PUSH        CS 
-1489    E8 00 00                  CALL        void far App::FinishFileDownload() 
-148C    EB 83                     JMP         L$138 
-148E                          L$143:
-148E    E9 7E 02                  JMP         L$176 
-1491                          L$144:
-1491    31 C0                     XOR         AX,AX 
-1493    50                        PUSH        AX 
-1494    8D 84 AA 26               LEA         AX,0x26aa[SI] 
-1498    FF 76 78                  PUSH        word ptr 0x78[BP] 
-149B    50                        PUSH        AX 
-149C    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
-14A0    FF 76 78                  PUSH        word ptr 0x78[BP] 
-14A3    50                        PUSH        AX 
-14A4    BB C2 06                  MOV         BX,offset L$543 
-14A7    B9 00 00                  MOV         CX,App_DATA2 
-14AA    89 F0                     MOV         AX,SI 
-14AC    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-14AF    0E                        PUSH        CS 
-14B0    E8 00 00                  CALL        void far App::HandleEmptyRead( char const far *, LoadTask far &, long unsigned far &, bool ) 
-14B3    E9 5B FF                  JMP         L$138 
-14B6                          L$145:
-14B6    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-14B9    8B 94 EA 21               MOV         DX,word ptr 0x21ea[SI] 
-14BD    8B 84 EC 21               MOV         AX,word ptr 0x21ec[SI] 
-14C1    85 C0                     TEST        AX,AX 
-14C3    75 21                     JNE         L$146 
-14C5    85 D2                     TEST        DX,DX 
-14C7    75 1D                     JNE         L$146 
-14C9    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
-14CD    8C DA                     MOV         DX,DS 
-14CF    0E                        PUSH        CS 
-14D0    E8 00 00                  CALL        bool far LoadTask::IsDownloadComplete() 
-14D3    84 C0                     TEST        AL,AL 
-14D5    74 0F                     JE          L$146 
-14D7    31 C0                     XOR         AX,AX 
-14D9    50                        PUSH        AX 
-14DA    8D 84 22 1D               LEA         AX,0x1d22[SI] 
-14DE    BB F4 06                  MOV         BX,offset L$545 
-14E1    B9 00 00                  MOV         CX,App_DATA2 
-14E4    EB 72                     JMP         L$152 
-14E6                          L$146:
-14E6    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-14E9    8B 94 EA 21               MOV         DX,word ptr 0x21ea[SI] 
-14ED    8B 84 EC 21               MOV         AX,word ptr 0x21ec[SI] 
-14F1    85 C0                     TEST        AX,AX 
-14F3    75 04                     JNE         L$147 
-14F5    85 D2                     TEST        DX,DX 
-14F7    74 3A                     JE          L$150 
-14F9                          L$147:
-14F9    8B 84 24 26               MOV         AX,word ptr 0x2624[SI] 
-14FD    0B 84 22 26               OR          AX,word ptr 0x2622[SI] 
-1501    74 0A                     JE          L$148 
-1503    8B BC 22 26               MOV         DI,word ptr 0x2622[SI] 
-1507    8B 9C 24 26               MOV         BX,word ptr 0x2624[SI] 
-150B    EB 08                     JMP         L$149 
-150D                          L$148:
-150D    8B BC 1E 26               MOV         DI,word ptr 0x261e[SI] 
-1511    8B 9C 20 26               MOV         BX,word ptr 0x2620[SI] 
-1515                          L$149:
-1515    9A 00 00 00 00            CALL        clock_ 
-151A    52                        PUSH        DX 
-151B    50                        PUSH        AX 
-151C    53                        PUSH        BX 
-151D    57                        PUSH        DI 
-151E    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
-1522    FF 76 78                  PUSH        word ptr 0x78[BP] 
-1525    50                        PUSH        AX 
-1526    BB 60 00                  MOV         BX,0x0060 
-1529    8C D2                     MOV         DX,SS 
-152B    8D 46 AA                  LEA         AX,-0x56[BP] 
-152E    E8 00 00                  CALL        void far FormatDownloadProgress( char far *, int, LoadTask far &, long unsigned, long unsigned ) 
-1531    EB 19                     JMP         L$151 
-1533                          L$150:
-1533    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
-1537    1E                        PUSH        DS 
-1538    50                        PUSH        AX 
-1539    B8 00 00                  MOV         AX,App_DATA2 
-153C    50                        PUSH        AX 
-153D    B8 05 07                  MOV         AX,offset L$546 
-1540    50                        PUSH        AX 
-1541    BB 60 00                  MOV         BX,0x0060 
-1544    8C D2                     MOV         DX,SS 
-1546    8D 46 AA                  LEA         AX,-0x56[BP] 
-1549    E8 00 00                  CALL        void far FormatLoadProgress( char far *, int, char const far *, LoadTask far & ) 
-154C                          L$151:
-154C    31 C0                     XOR         AX,AX 
-154E    50                        PUSH        AX 
-154F    8D 84 22 1D               LEA         AX,0x1d22[SI] 
-1553    8C D1                     MOV         CX,SS 
-1555    8D 5E AA                  LEA         BX,-0x56[BP] 
-1558                          L$152:
-1558    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-155B    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
-1560                          L$153:
-1560    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1563    8B 94 EA 21               MOV         DX,word ptr 0x21ea[SI] 
-1567    8B 84 EC 21               MOV         AX,word ptr 0x21ec[SI] 
-156B    85 C0                     TEST        AX,AX 
-156D    75 04                     JNE         L$154 
-156F    85 D2                     TEST        DX,DX 
-1571    74 0A                     JE          L$155 
-1573                          L$154:
-1573    31 DB                     XOR         BX,BX 
-1575    89 F0                     MOV         AX,SI 
-1577    8C DA                     MOV         DX,DS 
-1579    0E                        PUSH        CS 
-157A    E8 00 00                  CALL        void far App::MaybeLogBulkTransferStats( bool ) 
-157D                          L$155:
-157D    E9 8F 01                  JMP         L$176 
-1580                          L$156:
-1580    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-1584    74 3C                     JE          L$159 
-1586    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1589    8D 9C F0 12               LEA         BX,0x12f0[SI] 
-158D    80 7F 04 05               CMP         byte ptr 0x4[BX],0x05 
-1591    75 04                     JNE         L$157 
-1593    B0 01                     MOV         AL,0x01 
-1595    EB 02                     JMP         L$158 
-1597                          L$157:
-1597    30 C0                     XOR         AL,AL 
-1599                          L$158:
-1599    30 E4                     XOR         AH,AH 
-159B    50                        PUSH        AX 
-159C    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
-15A0    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-15A3    0E                        PUSH        CS 
-15A4    E8 00 00                  CALL        bool far LoadTask::IsBusy() 
-15A7    30 E4                     XOR         AH,AH 
-15A9    50                        PUSH        AX 
-15AA    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-15AD    8A 84 10 24               MOV         AL,byte ptr 0x2410[SI] 
-15B1    50                        PUSH        AX 
-15B2    B8 00 00                  MOV         AX,App_DATA2 
-15B5    50                        PUSH        AX 
-15B6    B8 0D 07                  MOV         AX,offset L$547 
-15B9    50                        PUSH        AX 
-15BA    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-15BF    83 C4 0A                  ADD         SP,0x000a 
-15C2                          L$159:
-15C2    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
-15C6    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-15C9    80 BC 10 24 00            CMP         byte ptr 0x2410[SI],0x00 
-15CE    74 63                     JE          L$165 
-15D0    80 BC E0 21 01            CMP         byte ptr 0x21e0[SI],0x01 
-15D5    75 5E                     JNE         L$166 
-15D7    8B 94 E2 21               MOV         DX,word ptr 0x21e2[SI] 
-15DB    8B 84 E4 21               MOV         AX,word ptr 0x21e4[SI] 
-15DF    85 C0                     TEST        AX,AX 
-15E1    75 37                     JNE         L$164 
-15E3    85 D2                     TEST        DX,DX 
-15E5    75 33                     JNE         L$164 
-15E7    36 C5 1E 00 00            LDS         BX,dword ptr SS:NetworkDriver far * far Platform::network 
-15EC    C4 3F                     LES         DI,dword ptr [BX] 
-15EE    89 D8                     MOV         AX,BX 
-15F0    8C DA                     MOV         DX,DS 
-15F2    26 FF 5D 14               CALL        dword ptr ES:0x14[DI] 
-15F6    84 C0                     TEST        AL,AL 
-15F8    74 05                     JE          L$160 
-15FA    BB 5A 07                  MOV         BX,offset L$548 
-15FD    EB 03                     JMP         L$161 
-15FF                          L$160:
-15FF    BB 79 07                  MOV         BX,offset L$549 
-1602                          L$161:
-1602    B9 00 00                  MOV         CX,App_DATA2 
-1605                          L$162:
-1605    89 F0                     MOV         AX,SI 
-1607    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-160A    0E                        PUSH        CS 
-160B    E8 00 00                  CALL        void far App::ShowErrorPage( char const far * ) 
-160E                          L$163:
-160E    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1611    C7 84 10 24 00 00         MOV         word ptr 0x2410[SI],0x0000 
-1617    E9 DF 00                  JMP         L$175 
-161A                          L$164:
-161A    89 D3                     MOV         BX,DX 
-161C    8E D8                     MOV         DS,AX 
-161E    8A 07                     MOV         AL,byte ptr [BX] 
-1620    3C 04                     CMP         AL,0x04 
-1622    75 13                     JNE         L$167 
-1624    89 D0                     MOV         AX,DX 
-1626    8C DA                     MOV         DX,DS 
-1628    9A 00 00 00 00            CALL        char const far * far HTTPRequest::GetStatusString() 
-162D    89 C3                     MOV         BX,AX 
-162F    89 D1                     MOV         CX,DX 
-1631    EB D2                     JMP         L$162 
-1633                          L$165:
-1633    EB 5D                     JMP         L$170 
-1635                          L$166:
-1635    EB 27                     JMP         L$169 
-1637                          L$167:
-1637    3C 05                     CMP         AL,0x05 
-1639    75 0B                     JNE         L$168 
-163B    89 F0                     MOV         AX,SI 
-163D    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-1640    0E                        PUSH        CS 
-1641    E8 00 00                  CALL        void far App::ShowNoHTTPSPage() 
-1644    EB C8                     JMP         L$163 
-1646                          L$168:
-1646    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1649    80 BC 11 24 00            CMP         byte ptr 0x2411[SI],0x00 
-164E    74 65                     JE          L$172 
-1650    3C 03                     CMP         AL,0x03 
-1652    75 61                     JNE         L$172 
-1654    89 F0                     MOV         AX,SI 
-1656    8C DA                     MOV         DX,DS 
-1658    0E                        PUSH        CS 
-1659    E8 00 00                  CALL        void far App::ShowRequestedDownloadDialogPage() 
-165C    EB B0                     JMP         L$163 
-165E                          L$169:
-165E    80 BC E0 21 00            CMP         byte ptr 0x21e0[SI],0x00 
-1663    75 50                     JNE         L$172 
-1665    8C DA                     MOV         DX,DS 
-1667    0E                        PUSH        CS 
-1668    E8 00 00                  CALL        char const far * far LoadTask::GetURL() 
-166B    89 C3                     MOV         BX,AX 
-166D    89 D1                     MOV         CX,DX 
-166F    8C D2                     MOV         DX,SS 
-1671    8D 86 AA FD               LEA         AX,-0x256[BP] 
-1675    9A 00 00 00 00            CALL        strcpy_ 
-167A    8D 84 22 1D               LEA         AX,0x1d22[SI] 
-167E    8C D1                     MOV         CX,SS 
-1680    8D 9E AA FD               LEA         BX,-0x256[BP] 
-1684    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-1687    9A 00 00 00 00            CALL        void far AppInterface::UpdateAddressBar( URL const far & ) 
-168C    BB 98 07                  MOV         BX,offset L$550 
-168F    E9 70 FF                  JMP         L$161 
-1692                          L$170:
-1692    8B 94 EA 21               MOV         DX,word ptr 0x21ea[SI] 
-1696    8B 9C EC 21               MOV         BX,word ptr 0x21ec[SI] 
-169A    85 DB                     TEST        BX,BX 
-169C    75 04                     JNE         L$171 
-169E    85 D2                     TEST        DX,DX 
-16A0    74 15                     JE          L$173 
-16A2                          L$171:
-16A2    8C DA                     MOV         DX,DS 
-16A4    0E                        PUSH        CS 
-16A5    E8 00 00                  CALL        bool far LoadTask::IsBusy() 
-16A8    84 C0                     TEST        AL,AL 
-16AA    75 4D                     JNE         L$175 
-16AC    89 F0                     MOV         AX,SI 
-16AE    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-16B1    0E                        PUSH        CS 
-16B2    E8 00 00                  CALL        void far App::FinishFileDownload() 
-16B5                          L$172:
-16B5    EB 42                     JMP         L$175 
-16B7                          L$173:
-16B7    8D 9C F0 12               LEA         BX,0x12f0[SI] 
-16BB    80 7F 04 05               CMP         byte ptr 0x4[BX],0x05 
-16BF    74 38                     JE          L$175 
-16C1    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-16C5    74 10                     JE          L$174 
-16C7    B8 00 00                  MOV         AX,App_DATA2 
-16CA    50                        PUSH        AX 
-16CB    B8 A7 07                  MOV         AX,offset L$551 
-16CE    50                        PUSH        AX 
-16CF    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-16D4    83 C4 04                  ADD         SP,0x0004 
-16D7                          L$174:
-16D7    8D 84 F0 12               LEA         AX,0x12f0[SI] 
-16DB    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-16DE    9A 00 00 00 00            CALL        void far HTMLParser::Finish() 
-16E3    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-16E7    74 10                     JE          L$175 
-16E9    B8 00 00                  MOV         AX,App_DATA2 
-16EC    50                        PUSH        AX 
-16ED    B8 D0 07                  MOV         AX,offset L$552 
-16F0    50                        PUSH        AX 
-16F1    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-16F6    83 C4 04                  ADD         SP,0x0004 
-16F9                          L$175:
-16F9    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-16FD    74 10                     JE          L$176 
-16FF    B8 00 00                  MOV         AX,App_DATA2 
-1702    50                        PUSH        AX 
-1703    B8 F8 07                  MOV         AX,offset L$553 
-1706    50                        PUSH        AX 
-1707    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-170C    83 C4 04                  ADD         SP,0x0004 
-170F                          L$176:
-170F    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-1713    74 10                     JE          L$177 
-1715    B8 00 00                  MOV         AX,App_DATA2 
-1718    50                        PUSH        AX 
-1719    B8 1D 08                  MOV         AX,offset L$554 
-171C    50                        PUSH        AX 
-171D    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-1722    83 C4 04                  ADD         SP,0x0004 
-1725                          L$177:
-1725    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1728    80 BC 12 24 00            CMP         byte ptr 0x2412[SI],0x00 
-172D    74 1A                     JE          L$178 
-172F    8B 94 EA 21               MOV         DX,word ptr 0x21ea[SI] 
-1733    8B 84 EC 21               MOV         AX,word ptr 0x21ec[SI] 
-1737    85 C0                     TEST        AX,AX 
-1739    75 0E                     JNE         L$178 
-173B    85 D2                     TEST        DX,DX 
-173D    75 0A                     JNE         L$178 
-173F    31 DB                     XOR         BX,BX 
-1741    89 F0                     MOV         AX,SI 
-1743    8C DA                     MOV         DX,DS 
-1745    0E                        PUSH        CS 
-1746    E8 00 00                  CALL        void far App::SetBulkTransferActive( bool ) 
-1749                          L$178:
-1749    8D 84 F8 21               LEA         AX,0x21f8[SI] 
-174D    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-1750    0E                        PUSH        CS 
-1751    E8 00 00                  CALL        bool far LoadTask::HasContent() 
-1754    84 C0                     TEST        AL,AL 
-1756    74 04                     JE          L$179 
-1758    B3 01                     MOV         BL,0x01 
-175A    EB 02                     JMP         L$180 
-175C                          L$179:
-175C    30 DB                     XOR         BL,BL 
-175E                          L$180:
-175E    88 D9                     MOV         CL,BL 
-1760    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-1764    74 2B                     JE          L$181 
-1766    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1769    FF B4 16 24               PUSH        word ptr 0x2416[SI] 
-176D    FF B4 14 24               PUSH        word ptr 0x2414[SI] 
-1771    8D 84 F8 21               LEA         AX,0x21f8[SI] 
-1775    8C DA                     MOV         DX,DS 
-1777    0E                        PUSH        CS 
-1778    E8 00 00                  CALL        bool far LoadTask::IsBusy() 
-177B    30 E4                     XOR         AH,AH 
-177D    50                        PUSH        AX 
-177E    30 FF                     XOR         BH,BH 
-1780    53                        PUSH        BX 
-1781    B8 00 00                  MOV         AX,App_DATA2 
-1784    50                        PUSH        AX 
-1785    B8 3C 08                  MOV         AX,offset L$555 
-1788    50                        PUSH        AX 
-1789    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-178E    83 C4 0C                  ADD         SP,0x000c 
-1791                          L$181:
-1791    84 C9                     TEST        CL,CL 
-1793    75 03                     JNE         L$182 
-1795    E9 B1 01                  JMP         L$194 
-1798                          L$182:
-1798    9A 00 00 00 00            CALL        clock_ 
-179D    05 C8 00                  ADD         AX,0x00c8 
-17A0    89 46 58                  MOV         word ptr 0x58[BP],AX 
-17A3    83 D2 00                  ADC         DX,0x0000 
-17A6    89 56 54                  MOV         word ptr 0x54[BP],DX 
-17A9    C7 46 4C 00 00            MOV         word ptr 0x4c[BP],0x0000 
-17AE                          L$183:
-17AE    B8 00 02                  MOV         AX,0x0200 
-17B1    50                        PUSH        AX 
-17B2    8D 84 B6 26               LEA         AX,0x26b6[SI] 
-17B6    89 46 60                  MOV         word ptr 0x60[BP],AX 
-17B9    8D BC F8 21               LEA         DI,0x21f8[SI] 
-17BD    89 C3                     MOV         BX,AX 
-17BF    8B 4E 78                  MOV         CX,word ptr 0x78[BP] 
-17C2    89 F8                     MOV         AX,DI 
-17C4    89 CA                     MOV         DX,CX 
-17C6    0E                        PUSH        CS 
-17C7    E8 00 00                  CALL        int unsigned far LoadTask::GetContent( char far *, int unsigned ) 
-17CA    89 C2                     MOV         DX,AX 
-17CC    85 C0                     TEST        AX,AX 
-17CE    74 56                     JE          L$184 
-17D0    01 46 4C                  ADD         word ptr 0x4c[BP],AX 
-17D3    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-17D6    C4 8C 14 24               LES         CX,dword ptr 0x2414[SI] 
-17DA    89 CB                     MOV         BX,CX 
-17DC    26 8A 47 02               MOV         AL,byte ptr ES:0x2[BX] 
-17E0    24 7F                     AND         AL,0x7f 
-17E2    34 C0                     XOR         AL,0xc0 
-17E4    04 40                     ADD         AL,0x40 
-17E6    98                        CBW         
-17E7    89 C3                     MOV         BX,AX 
-17E9    D1 E3                     SHL         BX,0x01 
-17EB    D1 E3                     SHL         BX,0x01 
-17ED    36 C5 BF 00 00            LDS         DI,dword ptr SS:NodeHandler far * far Node::nodeHandlers[][BX] 
-17F2    8B 1D                     MOV         BX,word ptr [DI] 
-17F4    89 5E 4E                  MOV         word ptr 0x4e[BP],BX 
-17F7    8B 45 02                  MOV         AX,word ptr 0x2[DI] 
-17FA    89 46 52                  MOV         word ptr 0x52[BP],AX 
-17FD    52                        PUSH        DX 
-17FE    FF 76 78                  PUSH        word ptr 0x78[BP] 
-1801    FF 76 60                  PUSH        word ptr 0x60[BP] 
-1804    89 CB                     MOV         BX,CX 
-1806    8C C1                     MOV         CX,ES 
-1808    89 F8                     MOV         AX,DI 
-180A    8C DA                     MOV         DX,DS 
-180C    8E 5E 52                  MOV         DS,word ptr 0x52[BP] 
-180F    8B 7E 4E                  MOV         DI,word ptr 0x4e[BP] 
-1812    FF 5D 24                  CALL        dword ptr 0x24[DI] 
-1815    84 C0                     TEST        AL,AL 
-1817    75 2E                     JNE         L$185 
-1819    8D 84 F8 21               LEA         AX,0x21f8[SI] 
-181D    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-1820    0E                        PUSH        CS 
-1821    E8 00 00                  CALL        void far LoadTask::Stop() 
-1824    EB 21                     JMP         L$185 
-1826                          L$184:
-1826    B8 01 00                  MOV         AX,0x0001 
-1829    50                        PUSH        AX 
-182A    8D 84 AE 26               LEA         AX,0x26ae[SI] 
-182E    FF 76 78                  PUSH        word ptr 0x78[BP] 
-1831    50                        PUSH        AX 
-1832    FF 76 78                  PUSH        word ptr 0x78[BP] 
-1835    57                        PUSH        DI 
-1836    BB 78 08                  MOV         BX,offset L$556 
-1839    B9 00 00                  MOV         CX,App_DATA2 
-183C    89 F0                     MOV         AX,SI 
-183E    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-1841    0E                        PUSH        CS 
-1842    E8 00 00                  CALL        void far App::HandleEmptyRead( char const far *, LoadTask far &, long unsigned far &, bool ) 
-1845    EB 39                     JMP         L$187 
-1847                          L$185:
-1847    E8 00 00                  CALL        void far PumpNetwork() 
-184A    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
-184F    C4 3F                     LES         DI,dword ptr [BX] 
-1851    89 D8                     MOV         AX,BX 
-1853    8C DA                     MOV         DX,DS 
-1855    26 FF 5D 28               CALL        dword ptr ES:0x28[DI] 
-1859    9A 00 00 00 00            CALL        clock_ 
-185E    3B 56 54                  CMP         DX,word ptr 0x54[BP] 
-1861    72 07                     JB          L$186 
-1863    75 1B                     JNE         L$187 
-1865    3B 46 58                  CMP         AX,word ptr 0x58[BP] 
-1868    73 16                     JAE         L$187 
-186A                          L$186:
-186A    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
-186F    C4 3F                     LES         DI,dword ptr [BX] 
-1871    89 D8                     MOV         AX,BX 
-1873    8C DA                     MOV         DX,DS 
-1875    26 FF 5D 30               CALL        dword ptr ES:0x30[DI] 
-1879    84 C0                     TEST        AL,AL 
-187B    75 03                     JNE         L$187 
-187D    E9 2E FF                  JMP         L$183 
-1880                          L$187:
-1880    83 7E 4C 00               CMP         word ptr 0x4c[BP],0x0000 
-1884    74 37                     JE          L$190 
-1886    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1889    80 BC F8 23 01            CMP         byte ptr 0x23f8[SI],0x01 
-188E    75 2D                     JNE         L$190 
-1890    9A 00 00 00 00            CALL        ImageDecoder far * far ImageDecoder::Get() 
-1895    89 C3                     MOV         BX,AX 
-1897    85 D2                     TEST        DX,DX 
-1899    75 04                     JNE         L$188 
-189B    85 C0                     TEST        AX,AX 
-189D    74 21                     JE          L$191 
-189F                          L$188:
-189F    8E DA                     MOV         DS,DX 
-18A1    8A 47 08                  MOV         AL,byte ptr 0x8[BX] 
-18A4    3C 04                     CMP         AL,0x04 
-18A6    75 18                     JNE         L$191 
-18A8    31 C0                     XOR         AX,AX 
-18AA    50                        PUSH        AX 
-18AB    8D 84 22 1D               LEA         AX,0x1d22[SI] 
-18AF    BB 80 08                  MOV         BX,offset L$557 
-18B2    B9 00 00                  MOV         CX,App_DATA2 
-18B5                          L$189:
-18B5    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-18B8    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
-18BD                          L$190:
-18BD    E9 6C 02                  JMP         L$206 
-18C0                          L$191:
-18C0    8D BC F8 21               LEA         DI,0x21f8[SI] 
-18C4    89 F8                     MOV         AX,DI 
-18C6    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-18C9    0E                        PUSH        CS 
-18CA    E8 00 00                  CALL        bool far LoadTask::IsDownloadComplete() 
-18CD    8D 94 22 1D               LEA         DX,0x1d22[SI] 
-18D1    89 56 5A                  MOV         word ptr 0x5a[BP],DX 
-18D4    84 C0                     TEST        AL,AL 
-18D6    74 4C                     JE          L$193 
-18D8    31 C0                     XOR         AX,AX 
-18DA    50                        PUSH        AX 
-18DB    BB 96 08                  MOV         BX,offset L$558 
-18DE    B9 00 00                  MOV         CX,App_DATA2 
-18E1    89 D0                     MOV         AX,DX 
-18E3    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-18E6    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
-18EB    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-18EF    D0 E8                     SHR         AL,0x01 
-18F1    D0 E8                     SHR         AL,0x01 
-18F3    24 01                     AND         AL,0x01 
-18F5    74 2A                     JE          L$192 
-18F7    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-18FA    FF B4 16 24               PUSH        word ptr 0x2416[SI] 
-18FE    FF B4 14 24               PUSH        word ptr 0x2414[SI] 
-1902    89 F8                     MOV         AX,DI 
-1904    8C DA                     MOV         DX,DS 
-1906    0E                        PUSH        CS 
-1907    E8 00 00                  CALL        long far LoadTask::GetBytesDownloaded() 
-190A    52                        PUSH        DX 
-190B    50                        PUSH        AX 
-190C    9A 00 00 00 00            CALL        clock_ 
-1911    52                        PUSH        DX 
-1912    50                        PUSH        AX 
-1913    B8 00 00                  MOV         AX,App_DATA2 
-1916    50                        PUSH        AX 
-1917    B8 A3 08                  MOV         AX,offset L$559 
-191A    50                        PUSH        AX 
-191B    E8 00 00                  CALL        void far NetworkStatsLog( char const far *, ... ) 
-191E    83 C4 10                  ADD         SP,0x0010 
-1921                          L$192:
-1921    E9 08 02                  JMP         L$206 
-1924                          L$193:
-1924    FF 76 78                  PUSH        word ptr 0x78[BP] 
-1927    57                        PUSH        DI 
-1928    B8 00 00                  MOV         AX,App_DATA2 
-192B    50                        PUSH        AX 
-192C    B8 D6 08                  MOV         AX,offset L$560 
-192F    50                        PUSH        AX 
-1930    BB 40 00                  MOV         BX,0x0040 
-1933    8C D2                     MOV         DX,SS 
-1935    8D 46 0A                  LEA         AX,0xa[BP] 
-1938    E8 00 00                  CALL        void far FormatLoadProgress( char far *, int, char const far *, LoadTask far & ) 
-193B    31 C0                     XOR         AX,AX 
-193D    50                        PUSH        AX 
-193E    8C D1                     MOV         CX,SS 
-1940    8D 5E 0A                  LEA         BX,0xa[BP] 
-1943    8B 46 5A                  MOV         AX,word ptr 0x5a[BP] 
-1946    E9 6C FF                  JMP         L$189 
-1949                          L$194:
-1949    8D 84 F8 21               LEA         AX,0x21f8[SI] 
-194D    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-1950    0E                        PUSH        CS 
-1951    E8 00 00                  CALL        bool far LoadTask::IsBusy() 
-1954    84 C0                     TEST        AL,AL 
-1956    75 C9                     JNE         L$192 
-1958    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-195C    74 1B                     JE          L$195 
-195E    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1961    FF B4 16 24               PUSH        word ptr 0x2416[SI] 
-1965    FF B4 14 24               PUSH        word ptr 0x2414[SI] 
-1969    B8 00 00                  MOV         AX,App_DATA2 
-196C    50                        PUSH        AX 
-196D    B8 E4 08                  MOV         AX,offset L$561 
-1970    50                        PUSH        AX 
-1971    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-1976    83 C4 08                  ADD         SP,0x0008 
-1979                          L$195:
-1979    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-197C    8B 94 14 24               MOV         DX,word ptr 0x2414[SI] 
-1980    8B 84 16 24               MOV         AX,word ptr 0x2416[SI] 
-1984    85 C0                     TEST        AX,AX 
-1986    75 04                     JNE         L$196 
-1988    85 D2                     TEST        DX,DX 
-198A    74 4F                     JE          L$199 
-198C                          L$196:
-198C    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-1990    D0 E8                     SHR         AL,0x01 
-1992    D0 E8                     SHR         AL,0x01 
-1994    24 01                     AND         AL,0x01 
-1996    74 2C                     JE          L$198 
-1998    8A 44 40                  MOV         AL,byte ptr 0x40[SI] 
-199B    84 C0                     TEST        AL,AL 
-199D    74 02                     JE          L$197 
-199F    B0 01                     MOV         AL,0x01 
-19A1                          L$197:
-19A1    30 E4                     XOR         AH,AH 
-19A3    50                        PUSH        AX 
-19A4    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-19A7    FF B4 16 24               PUSH        word ptr 0x2416[SI] 
-19AB    FF B4 14 24               PUSH        word ptr 0x2414[SI] 
-19AF    9A 00 00 00 00            CALL        clock_ 
-19B4    52                        PUSH        DX 
-19B5    50                        PUSH        AX 
-19B6    B8 00 00                  MOV         AX,App_DATA2 
-19B9    50                        PUSH        AX 
-19BA    B8 16 09                  MOV         AX,offset L$562 
-19BD    50                        PUSH        AX 
-19BE    E8 00 00                  CALL        void far NetworkStatsLog( char const far *, ... ) 
-19C1    83 C4 0E                  ADD         SP,0x000e 
-19C4                          L$198:
-19C4    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-19C7    80 BC 13 24 00            CMP         byte ptr 0x2413[SI],0x00 
-19CC    74 10                     JE          L$200 
-19CE    8B 94 5A 02               MOV         DX,word ptr 0x25a[SI] 
-19D2    8B 84 5C 02               MOV         AX,word ptr 0x25c[SI] 
-19D6    89 56 5C                  MOV         word ptr 0x5c[BP],DX 
-19D9    EB 0E                     JMP         L$201 
-19DB                          L$199:
-19DB    E9 38 01                  JMP         L$205 
-19DE                          L$200:
-19DE    8B 84 14 24               MOV         AX,word ptr 0x2414[SI] 
-19E2    89 46 5C                  MOV         word ptr 0x5c[BP],AX 
-19E5    8B 84 16 24               MOV         AX,word ptr 0x2416[SI] 
-19E9                          L$201:
-19E9    89 46 5E                  MOV         word ptr 0x5e[BP],AX 
-19EC    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-19EF    C6 84 13 24 00            MOV         byte ptr 0x2413[SI],0x00 
-19F4    C4 94 14 24               LES         DX,dword ptr 0x2414[SI] 
-19F8    89 D3                     MOV         BX,DX 
-19FA    26 8A 47 02               MOV         AL,byte ptr ES:0x2[BX] 
-19FE    24 7F                     AND         AL,0x7f 
-1A00    34 C0                     XOR         AL,0xc0 
-1A02    04 40                     ADD         AL,0x40 
-1A04    98                        CBW         
-1A05    89 C3                     MOV         BX,AX 
-1A07    D1 E3                     SHL         BX,0x01 
-1A09    D1 E3                     SHL         BX,0x01 
-1A0B    36 C5 BF 00 00            LDS         DI,dword ptr SS:NodeHandler far * far Node::nodeHandlers[][BX] 
-1A10    8B 1D                     MOV         BX,word ptr [DI] 
-1A12    89 5E 4E                  MOV         word ptr 0x4e[BP],BX 
-1A15    8B 45 02                  MOV         AX,word ptr 0x2[DI] 
-1A18    89 46 50                  MOV         word ptr 0x50[BP],AX 
-1A1B    8D 84 F8 21               LEA         AX,0x21f8[SI] 
-1A1F    89 46 52                  MOV         word ptr 0x52[BP],AX 
-1A22    FF 76 78                  PUSH        word ptr 0x78[BP] 
-1A25    50                        PUSH        AX 
-1A26    89 D3                     MOV         BX,DX 
-1A28    8C C1                     MOV         CX,ES 
-1A2A    89 F8                     MOV         AX,DI 
-1A2C    8C DA                     MOV         DX,DS 
-1A2E    C5 7E 4E                  LDS         DI,dword ptr 0x4e[BP] 
-1A31    FF 5D 28                  CALL        dword ptr 0x28[DI] 
-1A34    8B 46 52                  MOV         AX,word ptr 0x52[BP] 
-1A37    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-1A3A    E8 00 00                  CALL        long far GetNetworkStatusTaskBytes( LoadTask far & ) 
-1A3D    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1A40    01 84 2E 26               ADD         word ptr 0x262e[SI],AX 
-1A44    11 94 30 26               ADC         word ptr 0x2630[SI],DX 
-1A48    8B 46 52                  MOV         AX,word ptr 0x52[BP] 
-1A4B    8C DA                     MOV         DX,DS 
-1A4D    0E                        PUSH        CS 
-1A4E    E8 00 00                  CALL        void far LoadTask::Stop() 
-1A51    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1A54    C7 84 06 24 00 00         MOV         word ptr 0x2406[SI],0x0000 
-1A5A    C7 84 08 24 00 00         MOV         word ptr 0x2408[SI],0x0000 
-1A60    C7 84 0A 24 00 00         MOV         word ptr 0x240a[SI],0x0000 
-1A66    C7 84 0C 24 00 00         MOV         word ptr 0x240c[SI],0x0000 
-1A6C    1E                        PUSH        DS 
-1A6D    FF 76 52                  PUSH        word ptr 0x52[BP] 
-1A70    8B 5E 5C                  MOV         BX,word ptr 0x5c[BP] 
-1A73    8B 4E 5E                  MOV         CX,word ptr 0x5e[BP] 
-1A76    89 F0                     MOV         AX,SI 
-1A78    8C DA                     MOV         DX,DS 
-1A7A    9A 00 00 00 00            CALL        Node far * far Page::ProcessNextLoadTask( Node far *, LoadTask far & ) 
-1A7F    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1A82    89 84 14 24               MOV         word ptr 0x2414[SI],AX 
-1A86    89 94 16 24               MOV         word ptr 0x2416[SI],DX 
-1A8A    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-1A8E    D0 E8                     SHR         AL,0x01 
-1A90    D0 E8                     SHR         AL,0x01 
-1A92    24 01                     AND         AL,0x01 
-1A94    74 32                     JE          L$203 
-1A96    36 A0 1C 00               MOV         AL,byte ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x1c 
-1A9A    98                        CBW         
-1A9B    50                        PUSH        AX 
-1A9C    8A 44 40                  MOV         AL,byte ptr 0x40[SI] 
-1A9F    84 C0                     TEST        AL,AL 
-1AA1    74 02                     JE          L$202 
-1AA3    B0 01                     MOV         AL,0x01 
-1AA5                          L$202:
-1AA5    30 E4                     XOR         AH,AH 
-1AA7    50                        PUSH        AX 
-1AA8    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1AAB    FF B4 16 24               PUSH        word ptr 0x2416[SI] 
-1AAF    FF B4 14 24               PUSH        word ptr 0x2414[SI] 
-1AB3    9A 00 00 00 00            CALL        clock_ 
-1AB8    52                        PUSH        DX 
-1AB9    50                        PUSH        AX 
-1ABA    B8 00 00                  MOV         AX,App_DATA2 
-1ABD    50                        PUSH        AX 
-1ABE    B8 51 09                  MOV         AX,offset L$563 
-1AC1    50                        PUSH        AX 
-1AC2    E8 00 00                  CALL        void far NetworkStatsLog( char const far *, ... ) 
-1AC5    83 C4 10                  ADD         SP,0x0010 
-1AC8                          L$203:
-1AC8    8E 5E 78                  MOV         DS,word ptr 0x78[BP] 
-1ACB    8B 94 14 24               MOV         DX,word ptr 0x2414[SI] 
-1ACF    8B 84 16 24               MOV         AX,word ptr 0x2416[SI] 
-1AD3    85 C0                     TEST        AX,AX 
-1AD5    75 3F                     JNE         L$205 
-1AD7    85 D2                     TEST        DX,DX 
-1AD9    75 3B                     JNE         L$205 
-1ADB    80 7C 40 00               CMP         byte ptr 0x40[SI],0x00 
-1ADF    74 35                     JE          L$205 
-1AE1    36 A0 1C 00               MOV         AL,byte ptr SS:LinearAllocator far MemoryManager::pageAllocator+0x1c 
-1AE5    84 C0                     TEST        AL,AL 
-1AE7    74 1B                     JE          L$204 
-1AE9    31 C0                     XOR         AX,AX 
-1AEB    50                        PUSH        AX 
-1AEC    8B 84 46 02               MOV         AX,word ptr 0x246[SI] 
-1AF0    8B 94 48 02               MOV         DX,word ptr 0x248[SI] 
-1AF4    05 22 1D                  ADD         AX,0x1d22 
-1AF7    BB 97 09                  MOV         BX,offset L$564 
-1AFA    B9 00 00                  MOV         CX,App_DATA2 
-1AFD    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
-1B02    EB 12                     JMP         L$205 
-1B04                          L$204:
-1B04    8B 84 46 02               MOV         AX,word ptr 0x246[SI] 
-1B08    8B 94 48 02               MOV         DX,word ptr 0x248[SI] 
-1B0C    05 22 1D                  ADD         AX,0x1d22 
-1B0F    31 DB                     XOR         BX,BX 
-1B11    9A 00 00 00 00            CALL        void far AppInterface::ClearStatusMessage( StatusBarNode::StatusType ) 
-1B16                          L$205:
-1B16    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-1B1A    74 10                     JE          L$206 
-1B1C    B8 00 00                  MOV         AX,App_DATA2 
-1B1F    50                        PUSH        AX 
-1B20    B8 B7 09                  MOV         AX,offset L$565 
-1B23    50                        PUSH        AX 
-1B24    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-1B29    83 C4 04                  ADD         SP,0x0004 
-1B2C                          L$206:
-1B2C    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-1B30    74 10                     JE          L$207 
-1B32    B8 00 00                  MOV         AX,App_DATA2 
-1B35    50                        PUSH        AX 
-1B36    B8 DE 09                  MOV         AX,offset L$566 
-1B39    50                        PUSH        AX 
-1B3A    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-1B3F    83 C4 04                  ADD         SP,0x0004 
-1B42                          L$207:
-1B42    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-1B46    74 10                     JE          L$208 
-1B48    B8 00 00                  MOV         AX,App_DATA2 
-1B4B    50                        PUSH        AX 
-1B4C    B8 00 0A                  MOV         AX,offset L$567 
-1B4F    50                        PUSH        AX 
-1B50    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-1B55    83 C4 04                  ADD         SP,0x0004 
-1B58                          L$208:
-1B58    E8 00 00                  CALL        void far PumpNetwork() 
-1B5B    89 F0                     MOV         AX,SI 
-1B5D    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-1B60    9A 00 00 00 00            CALL        void far Layout::Update() 
-1B65    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-1B69    74 20                     JE          L$209 
-1B6B    B8 00 00                  MOV         AX,App_DATA2 
-1B6E    50                        PUSH        AX 
-1B6F    B8 24 0A                  MOV         AX,offset L$568 
-1B72    50                        PUSH        AX 
-1B73    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-1B78    83 C4 04                  ADD         SP,0x0004 
-1B7B    B8 00 00                  MOV         AX,App_DATA2 
-1B7E    50                        PUSH        AX 
-1B7F    B8 47 0A                  MOV         AX,offset L$569 
-1B82    50                        PUSH        AX 
-1B83    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-1B88    83 C4 04                  ADD         SP,0x0004 
-1B8B                          L$209:
-1B8B    E8 00 00                  CALL        void far PumpNetwork() 
-1B8E    8D 84 E0 02               LEA         AX,0x2e0[SI] 
-1B92    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-1B95    9A 00 00 00 00            CALL        void far PageRenderer::Update() 
-1B9A    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-1B9E    74 20                     JE          L$210 
-1BA0    B8 00 00                  MOV         AX,App_DATA2 
-1BA3    50                        PUSH        AX 
-1BA4    B8 6D 0A                  MOV         AX,offset L$570 
-1BA7    50                        PUSH        AX 
-1BA8    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-1BAD    83 C4 04                  ADD         SP,0x0004 
-1BB0    B8 00 00                  MOV         AX,App_DATA2 
-1BB3    50                        PUSH        AX 
-1BB4    B8 92 0A                  MOV         AX,offset L$571 
-1BB7    50                        PUSH        AX 
-1BB8    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-1BBD    83 C4 04                  ADD         SP,0x0004 
-1BC0                          L$210:
-1BC0    E8 00 00                  CALL        void far PumpNetwork() 
-1BC3    8D BC 22 1D               LEA         DI,0x1d22[SI] 
-1BC7    89 F8                     MOV         AX,DI 
-1BC9    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-1BCC    9A 00 00 00 00            CALL        void far AppInterface::Update() 
-1BD1    89 F0                     MOV         AX,SI 
-1BD3    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-1BD6    0E                        PUSH        CS 
-1BD7    E8 00 00                  CALL        void far App::UpdateIdleNetwork() 
-1BDA    31 DB                     XOR         BX,BX 
-1BDC    89 F0                     MOV         AX,SI 
-1BDE    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-1BE1    0E                        PUSH        CS 
-1BE2    E8 00 00                  CALL        void far App::MaybeLogLoopNetStats( bool ) 
-1BE5    89 F8                     MOV         AX,DI 
-1BE7    8B 56 78                  MOV         DX,word ptr 0x78[BP] 
-1BEA    9A 00 00 00 00            CALL        void far AppInterface::UpdateStatusBarNetwork() 
-1BEF    80 7E 7A 00               CMP         byte ptr 0x7a[BP],0x00 
-1BF3    75 03                     JNE         L$212 
-1BF5                          L$211:
-1BF5    E9 B0 F3                  JMP         L$99 
-1BF8                          L$212:
-1BF8    B8 00 00                  MOV         AX,App_DATA2 
-1BFB    50                        PUSH        AX 
-1BFC    B8 B2 0A                  MOV         AX,offset L$572 
-1BFF    50                        PUSH        AX 
-1C00    9A 00 00 00 00            CALL        void far MemoryDebugLog( char const far *, ... ) 
-1C05    83 C4 04                  ADD         SP,0x0004 
-1C08    C6 46 7A 00               MOV         byte ptr 0x7a[BP],0x00 
-1C0C    EB E7                     JMP         L$211 
-1C0E                          L$213:
-1C0E    8D 66 7C                  LEA         SP,0x7c[BP] 
-1C11    5D                        POP         BP 
-1C12    5F                        POP         DI 
-1C13    5E                        POP         SI 
-1C14    59                        POP         CX 
-1C15    CA 04 00                  RETF        0x0004 
+1317    52                        PUSH        DX 
+1318    88 5E FE                  MOV         byte ptr -0x2[BP],BL 
+131B    8B 76 0C                  MOV         SI,word ptr 0xc[BP] 
+131E    0E                        PUSH        CS 
+131F    E8 00 00                  CALL        void far LoadTask::Stop() 
+1322    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
+1325    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
+1328    C7 87 0E 02 00 00         MOV         word ptr 0x20e[BX],0x0000 
+132E    C7 87 10 02 00 00         MOV         word ptr 0x210[BX],0x0000 
+1334    C7 87 12 02 00 00         MOV         word ptr 0x212[BX],0x0000 
+133A    C7 87 14 02 00 00         MOV         word ptr 0x214[BX],0x0000 
+1340    C6 87 16 02 00            MOV         byte ptr 0x216[BX],0x00 
+1345    89 F3                     MOV         BX,SI 
+1347    8B 4E 0E                  MOV         CX,word ptr 0xe[BP] 
+134A    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
+134D    8C DA                     MOV         DX,DS 
+134F    9A 00 00 00 00            CALL        strcpy_ 
+1354    BB EA 08                  MOV         BX,offset L$404 
+1357    B9 00 00                  MOV         CX,App_DATA2 
+135A    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
+135D    8B 56 E6                  MOV         DX,word ptr -0x1a[BP] 
+1360    9A 00 00 00 00            CALL        strstr_ 
+1365    3B 56 E6                  CMP         DX,word ptr -0x1a[BP] 
+1368    75 13                     JNE         L$164 
+136A    3B 46 E8                  CMP         AX,word ptr -0x18[BP] 
+136D    75 0E                     JNE         L$164 
+136F                          L$163:
+136F    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
+1372    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
+1375    C6 87 00 02 01            MOV         byte ptr 0x200[BX],0x01 
+137A    E9 50 01                  JMP         L$173 
+137D                          L$164:
+137D    BB F2 08                  MOV         BX,offset L$405 
+1380    B9 00 00                  MOV         CX,App_DATA2 
+1383    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
+1386    8B 56 E6                  MOV         DX,word ptr -0x1a[BP] 
+1389    9A 00 00 00 00            CALL        strstr_ 
+138E    8B 7E E8                  MOV         DI,word ptr -0x18[BP] 
+1391    83 C7 07                  ADD         DI,0x0007 
+1394    3B 56 E6                  CMP         DX,word ptr -0x1a[BP] 
+1397    75 30                     JNE         L$165 
+1399    3B 46 E8                  CMP         AX,word ptr -0x18[BP] 
+139C    75 2B                     JNE         L$165 
+139E    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
+13A1    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
+13A4    C6 87 00 02 00            MOV         byte ptr 0x200[BX],0x00 
+13A9    BB FA 08                  MOV         BX,offset L$406 
+13AC    B9 00 00                  MOV         CX,App_DATA2 
+13AF    89 F8                     MOV         AX,DI 
+13B1    8C DA                     MOV         DX,DS 
+13B3    9A 00 00 00 00            CALL        fopen_ 
+13B8    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
+13BB    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
+13BE    89 87 02 02               MOV         word ptr 0x202[BX],AX 
+13C2    89 97 04 02               MOV         word ptr 0x204[BX],DX 
+13C6    E9 04 01                  JMP         L$173 
+13C9                          L$165:
+13C9    BB FD 08                  MOV         BX,offset L$407 
+13CC    B9 00 00                  MOV         CX,App_DATA2 
+13CF    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
+13D2    8B 56 E6                  MOV         DX,word ptr -0x1a[BP] 
+13D5    9A 00 00 00 00            CALL        strstr_ 
+13DA    3B 56 E6                  CMP         DX,word ptr -0x1a[BP] 
+13DD    75 20                     JNE         L$166 
+13DF    3B 46 E8                  CMP         AX,word ptr -0x18[BP] 
+13E2    75 1B                     JNE         L$166 
+13E4    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
+13E7    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
+13EA    C6 87 00 02 01            MOV         byte ptr 0x200[BX],0x01 
+13EF    83 C3 05                  ADD         BX,0x0005 
+13F2    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
+13F5    05 04 00                  ADD         AX,0x0004 
+13F8    8C D9                     MOV         CX,DS 
+13FA    8C DA                     MOV         DX,DS 
+13FC    E9 C9 00                  JMP         L$172 
+13FF                          L$166:
+13FF    BB 06 09                  MOV         BX,offset L$408 
+1402    B9 00 00                  MOV         CX,App_DATA2 
+1405    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
+1408    8B 56 E6                  MOV         DX,word ptr -0x1a[BP] 
+140B    9A 00 00 00 00            CALL        strstr_ 
+1410    85 D2                     TEST        DX,DX 
+1412    74 03                     JE          L$168 
+1414                          L$167:
+1414    E9 58 FF                  JMP         L$163 
+1417                          L$168:
+1417    85 C0                     TEST        AX,AX 
+1419    75 F9                     JNE         L$167 
+141B    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
+141E    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
+1421    C6 87 00 02 00            MOV         byte ptr 0x200[BX],0x00 
+1426    BB 0A 09                  MOV         BX,offset L$409 
+1429    B9 00 00                  MOV         CX,App_DATA2 
+142C    89 F0                     MOV         AX,SI 
+142E    8B 56 0E                  MOV         DX,word ptr 0xe[BP] 
+1431    9A 00 00 00 00            CALL        fopen_ 
+1436    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
+1439    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
+143C    89 87 02 02               MOV         word ptr 0x202[BX],AX 
+1440    89 97 04 02               MOV         word ptr 0x204[BX],DX 
+1444    8B 97 02 02               MOV         DX,word ptr 0x202[BX] 
+1448    8B 87 04 02               MOV         AX,word ptr 0x204[BX] 
+144C    85 C0                     TEST        AX,AX 
+144E    75 04                     JNE         L$169 
+1450    85 D2                     TEST        DX,DX 
+1452    74 1C                     JE          L$170 
+1454                          L$169:
+1454    BB 0D 09                  MOV         BX,offset L$410 
+1457    B9 00 00                  MOV         CX,App_DATA2 
+145A    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
+145D    8C DA                     MOV         DX,DS 
+145F    9A 00 00 00 00            CALL        strcpy_ 
+1464    89 F3                     MOV         BX,SI 
+1466    8B 4E 0E                  MOV         CX,word ptr 0xe[BP] 
+1469    89 F8                     MOV         AX,DI 
+146B    8B 56 E6                  MOV         DX,word ptr -0x1a[BP] 
+146E    EB 58                     JMP         L$172 
+1470                          L$170:
+1470    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
+1473    8A 04                     MOV         AL,byte ptr [SI] 
+1475    3C 41                     CMP         AL,0x41 
+1477    72 26                     JB          L$171 
+1479    3C 7A                     CMP         AL,0x7a 
+147B    77 22                     JA          L$171 
+147D    80 7C 01 3A               CMP         byte ptr 0x1[SI],0x3a 
+1481    75 1C                     JNE         L$171 
+1483    80 7C 02 5C               CMP         byte ptr 0x2[SI],0x5c 
+1487    75 16                     JNE         L$171 
+1489    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
+148C    C6 87 00 02 00            MOV         byte ptr 0x200[BX],0x00 
+1491    C7 87 02 02 00 00         MOV         word ptr 0x202[BX],0x0000 
+1497    C7 87 04 02 00 00         MOV         word ptr 0x204[BX],0x0000 
+149D    EB 2E                     JMP         L$173 
+149F                          L$171:
+149F    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
+14A2    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
+14A5    C6 87 00 02 01            MOV         byte ptr 0x200[BX],0x01 
+14AA    BB 15 09                  MOV         BX,offset L$411 
+14AD    B9 00 00                  MOV         CX,App_DATA2 
+14B0    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
+14B3    8C DA                     MOV         DX,DS 
+14B5    9A 00 00 00 00            CALL        strcpy_ 
+14BA    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
+14BD    05 07 00                  ADD         AX,0x0007 
+14C0    89 F3                     MOV         BX,SI 
+14C2    8B 4E 0E                  MOV         CX,word ptr 0xe[BP] 
+14C5    8B 56 E6                  MOV         DX,word ptr -0x1a[BP] 
+14C8                          L$172:
+14C8    9A 00 00 00 00            CALL        strcpy_ 
+14CD                          L$173:
+14CD    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
+14D0    89 5E F6                  MOV         word ptr -0xa[BP],BX 
+14D3    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
+14D6    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+14D9    8E D8                     MOV         DS,AX 
+14DB    EB 01                     JMP         L$175 
+14DD                          L$174:
+14DD    43                        INC         BX 
+14DE                          L$175:
+14DE    8A 07                     MOV         AL,byte ptr [BX] 
+14E0    84 C0                     TEST        AL,AL 
+14E2    74 09                     JE          L$176 
+14E4    3C 5C                     CMP         AL,0x5c 
+14E6    75 F5                     JNE         L$174 
+14E8    C6 07 2F                  MOV         byte ptr [BX],0x2f 
+14EB    EB F0                     JMP         L$174 
+14ED                          L$176:
+14ED    BB 1D 09                  MOV         BX,offset L$412 
+14F0    B9 00 00                  MOV         CX,App_DATA2 
+14F3    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
+14F6    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
+14F9    9A 00 00 00 00            CALL        strstr_ 
+14FE    85 D2                     TEST        DX,DX 
+1500    75 04                     JNE         L$177 
+1502    85 C0                     TEST        AX,AX 
+1504    74 0D                     JE          L$178 
+1506                          L$177:
+1506    89 C3                     MOV         BX,AX 
+1508    43                        INC         BX 
+1509    43                        INC         BX 
+150A    89 D1                     MOV         CX,DX 
+150C    9A 00 00 00 00            CALL        strcpy_ 
+1511    EB DA                     JMP         L$176 
+1513                          L$178:
+1513    BB 21 09                  MOV         BX,offset L$413 
+1516    B9 00 00                  MOV         CX,App_DATA2 
+1519    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
+151C    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
+151F    9A 00 00 00 00            CALL        strstr_ 
+1524    89 46 FC                  MOV         word ptr -0x4[BP],AX 
+1527    89 D7                     MOV         DI,DX 
+1529    BB 26 09                  MOV         BX,offset L$414 
+152C    B9 00 00                  MOV         CX,App_DATA2 
+152F    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
+1532    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
+1535    9A 00 00 00 00            CALL        strstr_ 
+153A    89 46 F2                  MOV         word ptr -0xe[BP],AX 
+153D    85 D2                     TEST        DX,DX 
+153F    75 04                     JNE         L$179 
+1541    85 C0                     TEST        AX,AX 
+1543    74 06                     JE          L$180 
+1545                          L$179:
+1545    05 03 00                  ADD         AX,0x0003 
+1548    89 46 F2                  MOV         word ptr -0xe[BP],AX 
+154B                          L$180:
+154B    85 FF                     TEST        DI,DI 
+154D    75 06                     JNE         L$181 
+154F    83 7E FC 00               CMP         word ptr -0x4[BP],0x0000 
+1553    74 23                     JE          L$183 
+1555                          L$181:
+1555    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
+1558    3B 46 F6                  CMP         AX,word ptr -0xa[BP] 
+155B    76 1B                     JBE         L$183 
+155D    89 7E F4                  MOV         word ptr -0xc[BP],DI 
+1560    89 C6                     MOV         SI,AX 
+1562    4E                        DEC         SI 
+1563    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
+1566                          L$182:
+1566    3B 76 F6                  CMP         SI,word ptr -0xa[BP] 
+1569    76 0F                     JBE         L$184 
+156B    80 3C 2F                  CMP         byte ptr [SI],0x2f 
+156E    74 0A                     JE          L$184 
+1570    3B 76 F2                  CMP         SI,word ptr -0xe[BP] 
+1573    76 05                     JBE         L$184 
+1575    4E                        DEC         SI 
+1576    EB EE                     JMP         L$182 
+1578                          L$183:
+1578    EB 6A                     JMP         L$188 
+157A                          L$184:
+157A    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
+157D    80 3C 2F                  CMP         byte ptr [SI],0x2f 
+1580    75 05                     JNE         L$185 
+1582    3B 76 F6                  CMP         SI,word ptr -0xa[BP] 
+1585    77 34                     JA          L$187 
+1587                          L$185:
+1587    85 FF                     TEST        DI,DI 
+1589    75 06                     JNE         L$186 
+158B    83 7E FC 00               CMP         word ptr -0x4[BP],0x0000 
+158F    74 53                     JE          L$188 
+1591                          L$186:
+1591    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
+1594    83 C3 03                  ADD         BX,0x0003 
+1597    89 F9                     MOV         CX,DI 
+1599    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
+159C    89 FA                     MOV         DX,DI 
+159E    9A 00 00 00 00            CALL        strcpy_ 
+15A3    BB 2F 09                  MOV         BX,offset L$416 
+15A6    B9 00 00                  MOV         CX,App_DATA2 
+15A9    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
+15AC    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
+15AF    9A 00 00 00 00            CALL        strstr_ 
+15B4    89 46 FC                  MOV         word ptr -0x4[BP],AX 
+15B7    89 D7                     MOV         DI,DX 
+15B9    EB CC                     JMP         L$185 
+15BB                          L$187:
+15BB    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
+15BE    83 C3 03                  ADD         BX,0x0003 
+15C1    89 F9                     MOV         CX,DI 
+15C3    89 F0                     MOV         AX,SI 
+15C5    8C DA                     MOV         DX,DS 
+15C7    9A 00 00 00 00            CALL        strcpy_ 
+15CC    BB 2A 09                  MOV         BX,offset L$415 
+15CF    B9 00 00                  MOV         CX,App_DATA2 
+15D2    89 F0                     MOV         AX,SI 
+15D4    8B 56 F4                  MOV         DX,word ptr -0xc[BP] 
+15D7    9A 00 00 00 00            CALL        strstr_ 
+15DC    89 46 FC                  MOV         word ptr -0x4[BP],AX 
+15DF    89 D7                     MOV         DI,DX 
+15E1    E9 67 FF                  JMP         L$180 
+15E4                          L$188:
+15E4    8B 5E F6                  MOV         BX,word ptr -0xa[BP] 
+15E7    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+15EA    89 46 F8                  MOV         word ptr -0x8[BP],AX 
+15ED    16                        PUSH        SS 
+15EE    07                        POP         ES 
+15EF    EB 01                     JMP         L$190 
+15F1                          L$189:
+15F1    43                        INC         BX 
+15F2                          L$190:
+15F2    8E 5E F8                  MOV         DS,word ptr -0x8[BP] 
+15F5    80 3F 00                  CMP         byte ptr [BX],0x00 
+15F8    74 49                     JE          L$194 
+15FA    89 5E F0                  MOV         word ptr -0x10[BP],BX 
+15FD    8C D9                     MOV         CX,DS 
+15FF    8D 7E EA                  LEA         DI,-0x16[BP] 
+1602    16                        PUSH        SS 
+1603    1F                        POP         DS 
+1604    BE 00 00                  MOV         SI,offset char const const far URL::bool far IsAmpEscape( char const far * )::.0::__staticinit[] 
+1607    A5                        MOVSW       
+1608    A5                        MOVSW       
+1609    A4                        MOVSB       
+160A    8E D9                     MOV         DS,CX 
+160C    80 3F 26                  CMP         byte ptr [BX],0x26 
+160F    75 E0                     JNE         L$189 
+1611    31 F6                     XOR         SI,SI 
+1613    8E D9                     MOV         DS,CX 
+1615    EB 0F                     JMP         L$193 
+1617                          L$191:
+1617    30 E4                     XOR         AH,AH 
+1619    89 C2                     MOV         DX,AX 
+161B                          L$192:
+161B    3A 52 EA                  CMP         DL,byte ptr -0x16[BP+SI] 
+161E    75 D1                     JNE         L$189 
+1620    46                        INC         SI 
+1621    83 FE 04                  CMP         SI,0x0004 
+1624    7D 1F                     JGE         L$195 
+1626                          L$193:
+1626    8B 7E F0                  MOV         DI,word ptr -0x10[BP] 
+1629    01 F7                     ADD         DI,SI 
+162B    8A 45 01                  MOV         AL,byte ptr 0x1[DI] 
+162E    84 C0                     TEST        AL,AL 
+1630    74 BF                     JE          L$189 
+1632    3C 41                     CMP         AL,0x41 
+1634    72 E1                     JB          L$191 
+1636    3C 5A                     CMP         AL,0x5a 
+1638    77 DD                     JA          L$191 
+163A    30 E4                     XOR         AH,AH 
+163C    89 C2                     MOV         DX,AX 
+163E    83 C2 20                  ADD         DX,0x0020 
+1641    EB D8                     JMP         L$192 
+1643                          L$194:
+1643    EB 21                     JMP         L$196 
+1645                          L$195:
+1645    8D 77 05                  LEA         SI,0x5[BX] 
+1648    89 F0                     MOV         AX,SI 
+164A    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
+164D    9A 00 00 00 00            CALL        strlen_ 
+1652    40                        INC         AX 
+1653    50                        PUSH        AX 
+1654    8D 47 01                  LEA         AX,0x1[BX] 
+1657    89 F3                     MOV         BX,SI 
+1659    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
+165C    89 CA                     MOV         DX,CX 
+165E    9A 00 00 00 00            CALL        memmove_ 
+1663    E9 7E FF                  JMP         L$188 
+1666                          L$196:
+1666    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
+1669    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
+166C    80 BF 00 02 01            CMP         byte ptr 0x200[BX],0x01 
+1671    75 42                     JNE         L$198 
+1673    36 C5 1E 00 00            LDS         BX,dword ptr SS:NetworkDriver far * far Platform::network 
+1678    C4 37                     LES         SI,dword ptr [BX] 
+167A    89 D8                     MOV         AX,BX 
+167C    8C DA                     MOV         DX,DS 
+167E    26 FF 5C 24               CALL        dword ptr ES:0x24[SI] 
+1682    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
+1685    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
+1688    89 87 02 02               MOV         word ptr 0x202[BX],AX 
+168C    89 97 04 02               MOV         word ptr 0x204[BX],DX 
+1690    8B 87 02 02               MOV         AX,word ptr 0x202[BX] 
+1694    85 D2                     TEST        DX,DX 
+1696    75 04                     JNE         L$197 
+1698    85 C0                     TEST        AX,AX 
+169A    74 19                     JE          L$198 
+169C                          L$197:
+169C    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
+16A0    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
+16A5    05 F8 21                  ADD         AX,0x21f8 
+16A8    3B 56 E6                  CMP         DX,word ptr -0x1a[BP] 
+16AB    75 0B                     JNE         L$199 
+16AD    39 D8                     CMP         AX,BX 
+16AF    75 07                     JNE         L$199 
+16B1    B3 01                     MOV         BL,0x01 
+16B3    EB 05                     JMP         L$200 
+16B5                          L$198:
+16B5    E9 BB 00                  JMP         L$204 
+16B8                          L$199:
+16B8    30 DB                     XOR         BL,BL 
+16BA                          L$200:
+16BA    30 FF                     XOR         BH,BH 
+16BC    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
+16BF    8B 76 E8                  MOV         SI,word ptr -0x18[BP] 
+16C2    8B 84 02 02               MOV         AX,word ptr 0x202[SI] 
+16C6    8B 94 04 02               MOV         DX,word ptr 0x204[SI] 
+16CA    9A 00 00 00 00            CALL        void far HTTPRequest::SetRejectHTTPSRedirects( bool ) 
+16CF    83 7E 14 00               CMP         word ptr 0x14[BP],0x0000 
+16D3    7F 20                     JG          L$203 
+16D5    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
+16D9    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
+16DE    05 F8 21                  ADD         AX,0x21f8 
+16E1    3B 56 E6                  CMP         DX,word ptr -0x1a[BP] 
+16E4    75 09                     JNE         L$201 
+16E6    39 F0                     CMP         AX,SI 
+16E8    75 05                     JNE         L$201 
+16EA    B9 08 00                  MOV         CX,0x0008 
+16ED    EB 03                     JMP         L$202 
+16EF                          L$201:
+16EF    B9 14 00                  MOV         CX,0x0014 
+16F2                          L$202:
+16F2    89 4E 14                  MOV         word ptr 0x14[BP],CX 
+16F5                          L$203:
+16F5    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
+16F8    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
+16FB    8B 87 02 02               MOV         AX,word ptr 0x202[BX] 
+16FF    8B 97 04 02               MOV         DX,word ptr 0x204[BX] 
+1703    8B 5E 14                  MOV         BX,word ptr 0x14[BP] 
+1706    9A 00 00 00 00            CALL        void far HTTPRequest::SetResponseTimeoutSeconds( int ) 
+170B    FF 76 12                  PUSH        word ptr 0x12[BP] 
+170E    FF 76 10                  PUSH        word ptr 0x10[BP] 
+1711    FF 76 E6                  PUSH        word ptr -0x1a[BP] 
+1714    FF 76 E8                  PUSH        word ptr -0x18[BP] 
+1717    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
+171A    98                        CBW         
+171B    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
+171E    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
+1721    8B 97 02 02               MOV         DX,word ptr 0x202[BX] 
+1725    8B B7 04 02               MOV         SI,word ptr 0x204[BX] 
+1729    89 C3                     MOV         BX,AX 
+172B    89 D0                     MOV         AX,DX 
+172D    89 F2                     MOV         DX,SI 
+172F    9A 00 00 00 00            CALL        void far HTTPRequest::Open( HTTPRequest::RequestType, char far *, HTTPOptions far * ) 
+1734    36 A0 00 00               MOV         AL,byte ptr SS:AppConfig far App::config 
+1738    D0 E8                     SHR         AL,0x01 
+173A    24 01                     AND         AL,0x01 
+173C    74 35                     JE          L$204 
+173E    36 8B 16 00 00            MOV         DX,word ptr SS:App far * far App::app 
+1743    36 A1 02 00               MOV         AX,word ptr SS:App far * far App::app+0x2 
+1747    81 C2 E0 1F               ADD         DX,0x1fe0 
+174B    3B 46 E6                  CMP         AX,word ptr -0x1a[BP] 
+174E    75 23                     JNE         L$204 
+1750    3B 56 E8                  CMP         DX,word ptr -0x18[BP] 
+1753    75 1E                     JNE         L$204 
+1755    BB 34 09                  MOV         BX,offset L$417 
+1758    B9 00 00                  MOV         CX,App_DATA2 
+175B    B8 37 09                  MOV         AX,offset L$418 
+175E    89 CA                     MOV         DX,CX 
+1760    9A 00 00 00 00            CALL        fopen_ 
+1765    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
+1768    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
+176B    89 87 06 02               MOV         word ptr 0x206[BX],AX 
+176F    89 97 08 02               MOV         word ptr 0x208[BX],DX 
+1773                          L$204:
+1773    89 EC                     MOV         SP,BP 
+1775    5D                        POP         BP 
+1776    5F                        POP         DI 
+1777    5E                        POP         SI 
+1778    59                        POP         CX 
+1779    CA 0A 00                  RETF        0x000a 
 
-Routine Size: 4923 bytes,    Routine Base: App_TEXT + 08DD
+Routine Size: 1135 bytes,    Routine Base: App_TEXT + 130D
 
-1C18                          void far LoadTask::Load( HTTPRequest::RequestType, char const far *, HTTPOptions far *, int ):
-1C18    51                        PUSH        CX 
-1C19    56                        PUSH        SI 
-1C1A    57                        PUSH        DI 
-1C1B    55                        PUSH        BP 
-1C1C    89 E5                     MOV         BP,SP 
-1C1E    83 EC 16                  SUB         SP,0x0016 
-1C21    50                        PUSH        AX 
-1C22    52                        PUSH        DX 
-1C23    88 5E FE                  MOV         byte ptr -0x2[BP],BL 
-1C26    8B 76 0C                  MOV         SI,word ptr 0xc[BP] 
-1C29    0E                        PUSH        CS 
-1C2A    E8 00 00                  CALL        void far LoadTask::Stop() 
-1C2D    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-1C30    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
-1C33    C7 87 0E 02 00 00         MOV         word ptr 0x20e[BX],0x0000 
-1C39    C7 87 10 02 00 00         MOV         word ptr 0x210[BX],0x0000 
-1C3F    C7 87 12 02 00 00         MOV         word ptr 0x212[BX],0x0000 
-1C45    C7 87 14 02 00 00         MOV         word ptr 0x214[BX],0x0000 
-1C4B    C6 87 16 02 00            MOV         byte ptr 0x216[BX],0x00 
-1C50    89 F3                     MOV         BX,SI 
-1C52    8B 4E 0E                  MOV         CX,word ptr 0xe[BP] 
-1C55    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
-1C58    8C DA                     MOV         DX,DS 
-1C5A    9A 00 00 00 00            CALL        strcpy_ 
-1C5F    BB D1 0A                  MOV         BX,offset L$573 
-1C62    B9 00 00                  MOV         CX,App_DATA2 
-1C65    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
-1C68    8B 56 E6                  MOV         DX,word ptr -0x1a[BP] 
-1C6B    9A 00 00 00 00            CALL        strstr_ 
-1C70    3B 56 E6                  CMP         DX,word ptr -0x1a[BP] 
-1C73    75 13                     JNE         L$215 
-1C75    3B 46 E8                  CMP         AX,word ptr -0x18[BP] 
-1C78    75 0E                     JNE         L$215 
-1C7A                          L$214:
-1C7A    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-1C7D    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
-1C80    C6 87 00 02 01            MOV         byte ptr 0x200[BX],0x01 
-1C85    E9 4C 01                  JMP         L$224 
-1C88                          L$215:
-1C88    BB D9 0A                  MOV         BX,offset L$574 
-1C8B    B9 00 00                  MOV         CX,App_DATA2 
-1C8E    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
-1C91    8B 56 E6                  MOV         DX,word ptr -0x1a[BP] 
-1C94    9A 00 00 00 00            CALL        strstr_ 
-1C99    8B 7E E8                  MOV         DI,word ptr -0x18[BP] 
-1C9C    83 C7 07                  ADD         DI,0x0007 
-1C9F    3B 56 E6                  CMP         DX,word ptr -0x1a[BP] 
-1CA2    75 30                     JNE         L$216 
-1CA4    3B 46 E8                  CMP         AX,word ptr -0x18[BP] 
-1CA7    75 2B                     JNE         L$216 
-1CA9    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-1CAC    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
-1CAF    C6 87 00 02 00            MOV         byte ptr 0x200[BX],0x00 
-1CB4    BB E1 0A                  MOV         BX,offset L$575 
-1CB7    B9 00 00                  MOV         CX,App_DATA2 
-1CBA    89 F8                     MOV         AX,DI 
-1CBC    8C DA                     MOV         DX,DS 
-1CBE    9A 00 00 00 00            CALL        fopen_ 
-1CC3    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-1CC6    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
-1CC9    89 87 02 02               MOV         word ptr 0x202[BX],AX 
-1CCD    89 97 04 02               MOV         word ptr 0x204[BX],DX 
-1CD1    E9 00 01                  JMP         L$224 
-1CD4                          L$216:
-1CD4    BB E4 0A                  MOV         BX,offset L$576 
-1CD7    B9 00 00                  MOV         CX,App_DATA2 
-1CDA    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
-1CDD    8B 56 E6                  MOV         DX,word ptr -0x1a[BP] 
-1CE0    9A 00 00 00 00            CALL        strstr_ 
-1CE5    3B 56 E6                  CMP         DX,word ptr -0x1a[BP] 
-1CE8    75 20                     JNE         L$217 
-1CEA    3B 46 E8                  CMP         AX,word ptr -0x18[BP] 
-1CED    75 1B                     JNE         L$217 
-1CEF    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-1CF2    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
-1CF5    C6 87 00 02 01            MOV         byte ptr 0x200[BX],0x01 
-1CFA    83 C3 05                  ADD         BX,0x0005 
-1CFD    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
-1D00    05 04 00                  ADD         AX,0x0004 
-1D03    8C D9                     MOV         CX,DS 
-1D05    8C DA                     MOV         DX,DS 
-1D07    E9 C5 00                  JMP         L$223 
-1D0A                          L$217:
-1D0A    BB ED 0A                  MOV         BX,offset L$577 
-1D0D    B9 00 00                  MOV         CX,App_DATA2 
-1D10    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
-1D13    8B 56 E6                  MOV         DX,word ptr -0x1a[BP] 
-1D16    9A 00 00 00 00            CALL        strstr_ 
-1D1B    85 D2                     TEST        DX,DX 
-1D1D    74 03                     JE          L$219 
-1D1F                          L$218:
-1D1F    E9 58 FF                  JMP         L$214 
-1D22                          L$219:
-1D22    85 C0                     TEST        AX,AX 
-1D24    75 F9                     JNE         L$218 
-1D26    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-1D29    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
-1D2C    C6 87 00 02 00            MOV         byte ptr 0x200[BX],0x00 
-1D31    BB F1 0A                  MOV         BX,offset L$578 
-1D34    B9 00 00                  MOV         CX,App_DATA2 
-1D37    89 F0                     MOV         AX,SI 
-1D39    8B 56 0E                  MOV         DX,word ptr 0xe[BP] 
-1D3C    9A 00 00 00 00            CALL        fopen_ 
-1D41    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-1D44    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
-1D47    89 87 02 02               MOV         word ptr 0x202[BX],AX 
-1D4B    89 97 04 02               MOV         word ptr 0x204[BX],DX 
-1D4F    8B 87 02 02               MOV         AX,word ptr 0x202[BX] 
-1D53    85 D2                     TEST        DX,DX 
-1D55    75 04                     JNE         L$220 
-1D57    85 C0                     TEST        AX,AX 
-1D59    74 1C                     JE          L$221 
-1D5B                          L$220:
-1D5B    BB F4 0A                  MOV         BX,offset L$579 
-1D5E    B9 00 00                  MOV         CX,App_DATA2 
-1D61    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
-1D64    8C DA                     MOV         DX,DS 
-1D66    9A 00 00 00 00            CALL        strcpy_ 
-1D6B    89 F3                     MOV         BX,SI 
-1D6D    8B 4E 0E                  MOV         CX,word ptr 0xe[BP] 
-1D70    89 F8                     MOV         AX,DI 
-1D72    8B 56 E6                  MOV         DX,word ptr -0x1a[BP] 
-1D75    EB 58                     JMP         L$223 
-1D77                          L$221:
-1D77    8E 5E 0E                  MOV         DS,word ptr 0xe[BP] 
-1D7A    8A 04                     MOV         AL,byte ptr [SI] 
-1D7C    3C 41                     CMP         AL,0x41 
-1D7E    72 26                     JB          L$222 
-1D80    3C 7A                     CMP         AL,0x7a 
-1D82    77 22                     JA          L$222 
-1D84    80 7C 01 3A               CMP         byte ptr 0x1[SI],0x3a 
-1D88    75 1C                     JNE         L$222 
-1D8A    80 7C 02 5C               CMP         byte ptr 0x2[SI],0x5c 
-1D8E    75 16                     JNE         L$222 
-1D90    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-1D93    C6 87 00 02 00            MOV         byte ptr 0x200[BX],0x00 
-1D98    C7 87 02 02 00 00         MOV         word ptr 0x202[BX],0x0000 
-1D9E    C7 87 04 02 00 00         MOV         word ptr 0x204[BX],0x0000 
-1DA4    EB 2E                     JMP         L$224 
-1DA6                          L$222:
-1DA6    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-1DA9    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
-1DAC    C6 87 00 02 01            MOV         byte ptr 0x200[BX],0x01 
-1DB1    BB FC 0A                  MOV         BX,offset L$580 
-1DB4    B9 00 00                  MOV         CX,App_DATA2 
-1DB7    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
-1DBA    8C DA                     MOV         DX,DS 
-1DBC    9A 00 00 00 00            CALL        strcpy_ 
-1DC1    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
-1DC4    05 07 00                  ADD         AX,0x0007 
-1DC7    89 F3                     MOV         BX,SI 
-1DC9    8B 4E 0E                  MOV         CX,word ptr 0xe[BP] 
-1DCC    8B 56 E6                  MOV         DX,word ptr -0x1a[BP] 
-1DCF                          L$223:
-1DCF    9A 00 00 00 00            CALL        strcpy_ 
-1DD4                          L$224:
-1DD4    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
-1DD7    89 5E FC                  MOV         word ptr -0x4[BP],BX 
-1DDA    8B 46 E6                  MOV         AX,word ptr -0x1a[BP] 
-1DDD    89 46 F8                  MOV         word ptr -0x8[BP],AX 
-1DE0    8E D8                     MOV         DS,AX 
-1DE2    EB 01                     JMP         L$226 
-1DE4                          L$225:
-1DE4    43                        INC         BX 
-1DE5                          L$226:
-1DE5    8A 07                     MOV         AL,byte ptr [BX] 
-1DE7    84 C0                     TEST        AL,AL 
-1DE9    74 09                     JE          L$227 
-1DEB    3C 5C                     CMP         AL,0x5c 
-1DED    75 F5                     JNE         L$225 
-1DEF    C6 07 2F                  MOV         byte ptr [BX],0x2f 
-1DF2    EB F0                     JMP         L$225 
-1DF4                          L$227:
-1DF4    BB 04 0B                  MOV         BX,offset L$581 
-1DF7    B9 00 00                  MOV         CX,App_DATA2 
-1DFA    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-1DFD    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
-1E00    9A 00 00 00 00            CALL        strstr_ 
-1E05    85 D2                     TEST        DX,DX 
-1E07    75 04                     JNE         L$228 
-1E09    85 C0                     TEST        AX,AX 
-1E0B    74 0D                     JE          L$229 
-1E0D                          L$228:
-1E0D    89 C3                     MOV         BX,AX 
-1E0F    43                        INC         BX 
-1E10    43                        INC         BX 
-1E11    89 D1                     MOV         CX,DX 
-1E13    9A 00 00 00 00            CALL        strcpy_ 
-1E18    EB DA                     JMP         L$227 
-1E1A                          L$229:
-1E1A    BB 08 0B                  MOV         BX,offset L$582 
-1E1D    B9 00 00                  MOV         CX,App_DATA2 
-1E20    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-1E23    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
-1E26    9A 00 00 00 00            CALL        strstr_ 
-1E2B    89 46 F0                  MOV         word ptr -0x10[BP],AX 
-1E2E    89 D7                     MOV         DI,DX 
-1E30    BB 0D 0B                  MOV         BX,offset L$583 
-1E33    B9 00 00                  MOV         CX,App_DATA2 
-1E36    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-1E39    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
-1E3C    9A 00 00 00 00            CALL        strstr_ 
-1E41    89 46 F6                  MOV         word ptr -0xa[BP],AX 
-1E44    85 D2                     TEST        DX,DX 
-1E46    75 04                     JNE         L$230 
-1E48    85 C0                     TEST        AX,AX 
-1E4A    74 06                     JE          L$231 
-1E4C                          L$230:
-1E4C    05 03 00                  ADD         AX,0x0003 
-1E4F    89 46 F6                  MOV         word ptr -0xa[BP],AX 
-1E52                          L$231:
-1E52    85 FF                     TEST        DI,DI 
-1E54    75 06                     JNE         L$232 
-1E56    83 7E F0 00               CMP         word ptr -0x10[BP],0x0000 
-1E5A    74 23                     JE          L$234 
-1E5C                          L$232:
-1E5C    8B 46 F0                  MOV         AX,word ptr -0x10[BP] 
-1E5F    3B 46 FC                  CMP         AX,word ptr -0x4[BP] 
-1E62    76 1B                     JBE         L$234 
-1E64    89 7E F2                  MOV         word ptr -0xe[BP],DI 
-1E67    89 C6                     MOV         SI,AX 
-1E69    4E                        DEC         SI 
-1E6A    8E 5E F2                  MOV         DS,word ptr -0xe[BP] 
-1E6D                          L$233:
-1E6D    3B 76 FC                  CMP         SI,word ptr -0x4[BP] 
-1E70    76 0F                     JBE         L$235 
-1E72    80 3C 2F                  CMP         byte ptr [SI],0x2f 
-1E75    74 0A                     JE          L$235 
-1E77    3B 76 F6                  CMP         SI,word ptr -0xa[BP] 
-1E7A    76 05                     JBE         L$235 
-1E7C    4E                        DEC         SI 
-1E7D    EB EE                     JMP         L$233 
-1E7F                          L$234:
-1E7F    EB 6A                     JMP         L$239 
-1E81                          L$235:
-1E81    8E 5E F2                  MOV         DS,word ptr -0xe[BP] 
-1E84    80 3C 2F                  CMP         byte ptr [SI],0x2f 
-1E87    75 05                     JNE         L$236 
-1E89    3B 76 FC                  CMP         SI,word ptr -0x4[BP] 
-1E8C    77 34                     JA          L$238 
-1E8E                          L$236:
-1E8E    85 FF                     TEST        DI,DI 
-1E90    75 06                     JNE         L$237 
-1E92    83 7E F0 00               CMP         word ptr -0x10[BP],0x0000 
-1E96    74 53                     JE          L$239 
-1E98                          L$237:
-1E98    8B 5E F0                  MOV         BX,word ptr -0x10[BP] 
-1E9B    83 C3 03                  ADD         BX,0x0003 
-1E9E    89 F9                     MOV         CX,DI 
-1EA0    8B 46 F0                  MOV         AX,word ptr -0x10[BP] 
-1EA3    89 FA                     MOV         DX,DI 
-1EA5    9A 00 00 00 00            CALL        strcpy_ 
-1EAA    BB 16 0B                  MOV         BX,offset L$585 
-1EAD    B9 00 00                  MOV         CX,App_DATA2 
-1EB0    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-1EB3    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
-1EB6    9A 00 00 00 00            CALL        strstr_ 
-1EBB    89 46 F0                  MOV         word ptr -0x10[BP],AX 
-1EBE    89 D7                     MOV         DI,DX 
-1EC0    EB CC                     JMP         L$236 
-1EC2                          L$238:
-1EC2    8B 5E F0                  MOV         BX,word ptr -0x10[BP] 
-1EC5    83 C3 03                  ADD         BX,0x0003 
-1EC8    89 F9                     MOV         CX,DI 
-1ECA    89 F0                     MOV         AX,SI 
-1ECC    8C DA                     MOV         DX,DS 
-1ECE    9A 00 00 00 00            CALL        strcpy_ 
-1ED3    BB 11 0B                  MOV         BX,offset L$584 
-1ED6    B9 00 00                  MOV         CX,App_DATA2 
-1ED9    89 F0                     MOV         AX,SI 
-1EDB    8B 56 F2                  MOV         DX,word ptr -0xe[BP] 
-1EDE    9A 00 00 00 00            CALL        strstr_ 
-1EE3    89 46 F0                  MOV         word ptr -0x10[BP],AX 
-1EE6    89 D7                     MOV         DI,DX 
-1EE8    E9 67 FF                  JMP         L$231 
-1EEB                          L$239:
-1EEB    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
-1EEE    8B 46 F8                  MOV         AX,word ptr -0x8[BP] 
-1EF1    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-1EF4    16                        PUSH        SS 
-1EF5    07                        POP         ES 
-1EF6    EB 01                     JMP         L$241 
-1EF8                          L$240:
-1EF8    43                        INC         BX 
-1EF9                          L$241:
-1EF9    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-1EFC    80 3F 00                  CMP         byte ptr [BX],0x00 
-1EFF    74 4B                     JE          L$245 
-1F01    89 D9                     MOV         CX,BX 
-1F03    8C D8                     MOV         AX,DS 
-1F05    8C 5E F4                  MOV         word ptr -0xc[BP],DS 
-1F08    8D 7E EA                  LEA         DI,-0x16[BP] 
-1F0B    16                        PUSH        SS 
-1F0C    1F                        POP         DS 
-1F0D    BE 00 00                  MOV         SI,offset char const const far URL::bool far IsAmpEscape( char const far * )::.0::__staticinit[] 
-1F10    A5                        MOVSW       
-1F11    A5                        MOVSW       
-1F12    A4                        MOVSB       
-1F13    8E D8                     MOV         DS,AX 
-1F15    80 3F 26                  CMP         byte ptr [BX],0x26 
-1F18    75 DE                     JNE         L$240 
-1F1A    31 F6                     XOR         SI,SI 
-1F1C    8E 5E F4                  MOV         DS,word ptr -0xc[BP] 
-1F1F    EB 0F                     JMP         L$244 
-1F21                          L$242:
-1F21    30 E4                     XOR         AH,AH 
-1F23    89 C2                     MOV         DX,AX 
-1F25                          L$243:
-1F25    3A 52 EA                  CMP         DL,byte ptr -0x16[BP+SI] 
-1F28    75 CE                     JNE         L$240 
-1F2A    46                        INC         SI 
-1F2B    83 FE 04                  CMP         SI,0x0004 
-1F2E    7D 1E                     JGE         L$246 
-1F30                          L$244:
-1F30    89 CF                     MOV         DI,CX 
-1F32    01 F7                     ADD         DI,SI 
-1F34    8A 45 01                  MOV         AL,byte ptr 0x1[DI] 
-1F37    84 C0                     TEST        AL,AL 
-1F39    74 BD                     JE          L$240 
-1F3B    3C 41                     CMP         AL,0x41 
-1F3D    72 E2                     JB          L$242 
-1F3F    3C 5A                     CMP         AL,0x5a 
-1F41    77 DE                     JA          L$242 
-1F43    30 E4                     XOR         AH,AH 
-1F45    89 C2                     MOV         DX,AX 
-1F47    83 C2 20                  ADD         DX,0x0020 
-1F4A    EB D9                     JMP         L$243 
-1F4C                          L$245:
-1F4C    EB 21                     JMP         L$247 
-1F4E                          L$246:
-1F4E    8D 77 05                  LEA         SI,0x5[BX] 
-1F51    89 F0                     MOV         AX,SI 
-1F53    8B 56 FA                  MOV         DX,word ptr -0x6[BP] 
-1F56    9A 00 00 00 00            CALL        strlen_ 
-1F5B    40                        INC         AX 
-1F5C    50                        PUSH        AX 
-1F5D    8D 47 01                  LEA         AX,0x1[BX] 
-1F60    89 F3                     MOV         BX,SI 
-1F62    8B 4E FA                  MOV         CX,word ptr -0x6[BP] 
-1F65    89 CA                     MOV         DX,CX 
-1F67    9A 00 00 00 00            CALL        memmove_ 
-1F6C    E9 7C FF                  JMP         L$239 
-1F6F                          L$247:
-1F6F    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-1F73    D0 E8                     SHR         AL,0x01 
-1F75    D0 E8                     SHR         AL,0x01 
-1F77    24 01                     AND         AL,0x01 
-1F79    74 31                     JE          L$248 
-1F7B    FF 76 E6                  PUSH        word ptr -0x1a[BP] 
-1F7E    FF 76 E8                  PUSH        word ptr -0x18[BP] 
-1F81    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-1F84    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
-1F87    8A 87 00 02               MOV         AL,byte ptr 0x200[BX] 
-1F8B    98                        CBW         
-1F8C    50                        PUSH        AX 
-1F8D    9A 00 00 00 00            CALL        clock_ 
-1F92    52                        PUSH        DX 
-1F93    50                        PUSH        AX 
-1F94    89 D8                     MOV         AX,BX 
-1F96    8B 56 E6                  MOV         DX,word ptr -0x1a[BP] 
-1F99    E8 00 00                  CALL        char const far * far NetworkStatsTaskName( LoadTask far * ) 
-1F9C    52                        PUSH        DX 
-1F9D    50                        PUSH        AX 
-1F9E    B8 00 00                  MOV         AX,App_DATA2 
-1FA1    50                        PUSH        AX 
-1FA2    B8 1B 0B                  MOV         AX,offset L$586 
-1FA5    50                        PUSH        AX 
-1FA6    E8 00 00                  CALL        void far NetworkStatsLog( char const far *, ... ) 
-1FA9    83 C4 12                  ADD         SP,0x0012 
-1FAC                          L$248:
-1FAC    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-1FAF    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
-1FB2    80 BF 00 02 01            CMP         byte ptr 0x200[BX],0x01 
-1FB7    75 46                     JNE         L$250 
-1FB9    36 C5 1E 00 00            LDS         BX,dword ptr SS:NetworkDriver far * far Platform::network 
-1FBE    C4 37                     LES         SI,dword ptr [BX] 
-1FC0    89 D8                     MOV         AX,BX 
-1FC2    8C DA                     MOV         DX,DS 
-1FC4    26 FF 5C 24               CALL        dword ptr ES:0x24[SI] 
-1FC8    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-1FCB    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
-1FCE    89 87 02 02               MOV         word ptr 0x202[BX],AX 
-1FD2    89 97 04 02               MOV         word ptr 0x204[BX],DX 
-1FD6    8B 97 02 02               MOV         DX,word ptr 0x202[BX] 
-1FDA    8B 87 04 02               MOV         AX,word ptr 0x204[BX] 
-1FDE    85 C0                     TEST        AX,AX 
-1FE0    75 04                     JNE         L$249 
-1FE2    85 D2                     TEST        DX,DX 
-1FE4    74 19                     JE          L$250 
-1FE6                          L$249:
-1FE6    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
-1FEA    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
-1FEF    05 F8 21                  ADD         AX,0x21f8 
-1FF2    3B 56 E6                  CMP         DX,word ptr -0x1a[BP] 
-1FF5    75 0B                     JNE         L$251 
-1FF7    39 D8                     CMP         AX,BX 
-1FF9    75 07                     JNE         L$251 
-1FFB    B3 01                     MOV         BL,0x01 
-1FFD    EB 05                     JMP         L$252 
-1FFF                          L$250:
-1FFF    E9 B8 00                  JMP         L$256 
-2002                          L$251:
-2002    30 DB                     XOR         BL,BL 
-2004                          L$252:
-2004    30 FF                     XOR         BH,BH 
-2006    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-2009    8B 76 E8                  MOV         SI,word ptr -0x18[BP] 
-200C    8B 84 02 02               MOV         AX,word ptr 0x202[SI] 
-2010    8B 94 04 02               MOV         DX,word ptr 0x204[SI] 
-2014    9A 00 00 00 00            CALL        void far HTTPRequest::SetRejectHTTPSRedirects( bool ) 
-2019    83 7E 14 00               CMP         word ptr 0x14[BP],0x0000 
-201D    7F 20                     JG          L$255 
-201F    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
-2023    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
-2028    05 F8 21                  ADD         AX,0x21f8 
-202B    3B 56 E6                  CMP         DX,word ptr -0x1a[BP] 
-202E    75 09                     JNE         L$253 
-2030    39 F0                     CMP         AX,SI 
-2032    75 05                     JNE         L$253 
-2034    B9 08 00                  MOV         CX,0x0008 
-2037    EB 03                     JMP         L$254 
-2039                          L$253:
-2039    B9 14 00                  MOV         CX,0x0014 
-203C                          L$254:
-203C    89 4E 14                  MOV         word ptr 0x14[BP],CX 
-203F                          L$255:
-203F    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-2042    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
-2045    8B 87 02 02               MOV         AX,word ptr 0x202[BX] 
-2049    8B 97 04 02               MOV         DX,word ptr 0x204[BX] 
-204D    8B 5E 14                  MOV         BX,word ptr 0x14[BP] 
-2050    9A 00 00 00 00            CALL        void far HTTPRequest::SetResponseTimeoutSeconds( int ) 
-2055    FF 76 12                  PUSH        word ptr 0x12[BP] 
-2058    FF 76 10                  PUSH        word ptr 0x10[BP] 
-205B    FF 76 E6                  PUSH        word ptr -0x1a[BP] 
-205E    FF 76 E8                  PUSH        word ptr -0x18[BP] 
-2061    8A 46 FE                  MOV         AL,byte ptr -0x2[BP] 
-2064    98                        CBW         
-2065    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-2068    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
-206B    8B 8F 02 02               MOV         CX,word ptr 0x202[BX] 
-206F    8B 97 04 02               MOV         DX,word ptr 0x204[BX] 
-2073    89 C3                     MOV         BX,AX 
-2075    89 C8                     MOV         AX,CX 
-2077    9A 00 00 00 00            CALL        void far HTTPRequest::Open( HTTPRequest::RequestType, char far *, HTTPOptions far * ) 
-207C    36 A0 00 00               MOV         AL,byte ptr SS:AppConfig far App::config 
-2080    D0 E8                     SHR         AL,0x01 
-2082    24 01                     AND         AL,0x01 
-2084    74 34                     JE          L$256 
-2086    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
-208A    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
-208F    05 E0 1F                  ADD         AX,0x1fe0 
-2092    3B 56 E6                  CMP         DX,word ptr -0x1a[BP] 
-2095    75 23                     JNE         L$256 
-2097    3B 46 E8                  CMP         AX,word ptr -0x18[BP] 
-209A    75 1E                     JNE         L$256 
-209C    BB 47 0B                  MOV         BX,offset L$587 
-209F    B9 00 00                  MOV         CX,App_DATA2 
-20A2    B8 4A 0B                  MOV         AX,offset L$588 
-20A5    89 CA                     MOV         DX,CX 
-20A7    9A 00 00 00 00            CALL        fopen_ 
-20AC    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-20AF    8B 5E E8                  MOV         BX,word ptr -0x18[BP] 
-20B2    89 87 06 02               MOV         word ptr 0x206[BX],AX 
-20B6    89 97 08 02               MOV         word ptr 0x208[BX],DX 
-20BA                          L$256:
-20BA    89 EC                     MOV         SP,BP 
-20BC    5D                        POP         BP 
-20BD    5F                        POP         DI 
-20BE    5E                        POP         SI 
-20BF    59                        POP         CX 
-20C0    CA 0A 00                  RETF        0x000a 
+177C                          void far LoadTask::Stop():
+177C    53                        PUSH        BX 
+177D    51                        PUSH        CX 
+177E    56                        PUSH        SI 
+177F    57                        PUSH        DI 
+1780    55                        PUSH        BP 
+1781    89 E5                     MOV         BP,SP 
+1783    83 EC 06                  SUB         SP,0x0006 
+1786    89 C6                     MOV         SI,AX 
+1788    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+178B    8E DA                     MOV         DS,DX 
+178D    80 BC 00 02 01            CMP         byte ptr 0x200[SI],0x01 
+1792    74 03                     JE          L$206 
+1794                          L$205:
+1794    E9 7F 00                  JMP         L$212 
+1797                          L$206:
+1797    8B 94 02 02               MOV         DX,word ptr 0x202[SI] 
+179B    8B 84 04 02               MOV         AX,word ptr 0x204[SI] 
+179F    85 C0                     TEST        AX,AX 
+17A1    75 04                     JNE         L$207 
+17A3    85 D2                     TEST        DX,DX 
+17A5    74 ED                     JE          L$205 
+17A7                          L$207:
+17A7    89 D7                     MOV         DI,DX 
+17A9    8E D8                     MOV         DS,AX 
+17AB    8B 85 9A 08               MOV         AX,word ptr 0x89a[DI] 
+17AF    8B 95 9C 08               MOV         DX,word ptr 0x89c[DI] 
+17B3    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+17B6    89 84 0E 02               MOV         word ptr 0x20e[SI],AX 
+17BA    89 94 10 02               MOV         word ptr 0x210[SI],DX 
+17BE    C5 BC 02 02               LDS         DI,dword ptr 0x202[SI] 
+17C2    8B 85 96 08               MOV         AX,word ptr 0x896[DI] 
+17C6    8B 95 98 08               MOV         DX,word ptr 0x898[DI] 
+17CA    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+17CD    89 84 12 02               MOV         word ptr 0x212[SI],AX 
+17D1    89 94 14 02               MOV         word ptr 0x214[SI],DX 
+17D5    C5 BC 02 02               LDS         DI,dword ptr 0x202[SI] 
+17D9    8A 05                     MOV         AL,byte ptr [DI] 
+17DB    3C 03                     CMP         AL,0x03 
+17DD    74 2A                     JE          L$209 
+17DF    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+17E2    8B 84 14 02               MOV         AX,word ptr 0x214[SI] 
+17E6    85 C0                     TEST        AX,AX 
+17E8    7F 09                     JG          L$208 
+17EA    75 21                     JNE         L$210 
+17EC    83 BC 12 02 00            CMP         word ptr 0x212[SI],0x0000 
+17F1    76 1A                     JBE         L$210 
+17F3                          L$208:
+17F3    8B 94 0E 02               MOV         DX,word ptr 0x20e[SI] 
+17F7    8B 84 10 02               MOV         AX,word ptr 0x210[SI] 
+17FB    3B 84 14 02               CMP         AX,word ptr 0x214[SI] 
+17FF    7F 08                     JG          L$209 
+1801    75 0A                     JNE         L$210 
+1803    3B 94 12 02               CMP         DX,word ptr 0x212[SI] 
+1807    72 04                     JB          L$210 
+1809                          L$209:
+1809    B2 01                     MOV         DL,0x01 
+180B    EB 02                     JMP         L$211 
+180D                          L$210:
+180D    30 D2                     XOR         DL,DL 
+180F                          L$211:
+180F    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1812    88 94 16 02               MOV         byte ptr 0x216[SI],DL 
+1816                          L$212:
+1816    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1819    8B 84 06 02               MOV         AX,word ptr 0x206[SI] 
+181D    8B 94 08 02               MOV         DX,word ptr 0x208[SI] 
+1821    85 D2                     TEST        DX,DX 
+1823    75 04                     JNE         L$213 
+1825    85 C0                     TEST        AX,AX 
+1827    74 14                     JE          L$214 
+1829                          L$213:
+1829    9A 00 00 00 00            CALL        fclose_ 
+182E    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1831    C7 84 06 02 00 00         MOV         word ptr 0x206[SI],0x0000 
+1837    C7 84 08 02 00 00         MOV         word ptr 0x208[SI],0x0000 
+183D                          L$214:
+183D    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1840    8B 94 0A 02               MOV         DX,word ptr 0x20a[SI] 
+1844    8B 84 0C 02               MOV         AX,word ptr 0x20c[SI] 
+1848    85 C0                     TEST        AX,AX 
+184A    75 04                     JNE         L$215 
+184C    85 D2                     TEST        DX,DX 
+184E    74 1A                     JE          L$216 
+1850                          L$215:
+1850    89 D0                     MOV         AX,DX 
+1852    8B 94 0C 02               MOV         DX,word ptr 0x20c[SI] 
+1856    9A 00 00 00 00            CALL        fclose_ 
+185B    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+185E    C7 84 0A 02 00 00         MOV         word ptr 0x20a[SI],0x0000 
+1864    C7 84 0C 02 00 00         MOV         word ptr 0x20c[SI],0x0000 
+186A                          L$216:
+186A    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+186D    8A 84 00 02               MOV         AL,byte ptr 0x200[SI] 
+1871    3C 01                     CMP         AL,0x01 
+1873    74 33                     JE          L$221 
+1875    84 C0                     TEST        AL,AL 
+1877    74 03                     JE          L$218 
+1879                          L$217:
+1879    E9 CA ED                  JMP         L$44 
+187C                          L$218:
+187C    8B 94 02 02               MOV         DX,word ptr 0x202[SI] 
+1880    8B 84 04 02               MOV         AX,word ptr 0x204[SI] 
+1884    85 C0                     TEST        AX,AX 
+1886    75 04                     JNE         L$219 
+1888    85 D2                     TEST        DX,DX 
+188A    74 ED                     JE          L$217 
+188C                          L$219:
+188C    89 D0                     MOV         AX,DX 
+188E    8B 94 04 02               MOV         DX,word ptr 0x204[SI] 
+1892    9A 00 00 00 00            CALL        fclose_ 
+1897                          L$220:
+1897    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+189A    C7 84 02 02 00 00         MOV         word ptr 0x202[SI],0x0000 
+18A0    C7 84 04 02 00 00         MOV         word ptr 0x204[SI],0x0000 
+18A6    EB D1                     JMP         L$217 
+18A8                          L$221:
+18A8    8B 84 02 02               MOV         AX,word ptr 0x202[SI] 
+18AC    8B 94 04 02               MOV         DX,word ptr 0x204[SI] 
+18B0    85 D2                     TEST        DX,DX 
+18B2    75 04                     JNE         L$222 
+18B4    85 C0                     TEST        AX,AX 
+18B6    74 C1                     JE          L$217 
+18B8                          L$222:
+18B8    9A 00 00 00 00            CALL        void far HTTPRequest::Stop() 
+18BD    36 C5 3E 00 00            LDS         DI,dword ptr SS:NetworkDriver far * far Platform::network 
+18C2    8B 05                     MOV         AX,word ptr [DI] 
+18C4    89 46 FC                  MOV         word ptr -0x4[BP],AX 
+18C7    8B 45 02                  MOV         AX,word ptr 0x2[DI] 
+18CA    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+18CD    8E 46 FE                  MOV         ES,word ptr -0x2[BP] 
+18D0    26 8B 9C 02 02            MOV         BX,word ptr ES:0x202[SI] 
+18D5    26 8B 8C 04 02            MOV         CX,word ptr ES:0x204[SI] 
+18DA    89 F8                     MOV         AX,DI 
+18DC    8C DA                     MOV         DX,DS 
+18DE    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
+18E1    8B 7E FC                  MOV         DI,word ptr -0x4[BP] 
+18E4    FF 5D 28                  CALL        dword ptr 0x28[DI] 
+18E7    EB AE                     JMP         L$220 
 
-Routine Size: 1195 bytes,    Routine Base: App_TEXT + 1C18
+Routine Size: 365 bytes,    Routine Base: App_TEXT + 177C
 
-20C3                          void far LoadTask::Stop():
-20C3    53                        PUSH        BX 
-20C4    51                        PUSH        CX 
-20C5    56                        PUSH        SI 
-20C6    57                        PUSH        DI 
-20C7    55                        PUSH        BP 
-20C8    89 E5                     MOV         BP,SP 
-20CA    83 EC 06                  SUB         SP,0x0006 
-20CD    89 C6                     MOV         SI,AX 
-20CF    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-20D2    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-20D6    D0 E8                     SHR         AL,0x01 
-20D8    D0 E8                     SHR         AL,0x01 
-20DA    24 01                     AND         AL,0x01 
-20DC    74 72                     JE          L$260 
-20DE    8E DA                     MOV         DS,DX 
-20E0    80 BC 00 02 01            CMP         byte ptr 0x200[SI],0x01 
-20E5    75 23                     JNE         L$258 
-20E7    8B 94 02 02               MOV         DX,word ptr 0x202[SI] 
-20EB    8B 84 04 02               MOV         AX,word ptr 0x204[SI] 
-20EF    85 C0                     TEST        AX,AX 
-20F1    75 04                     JNE         L$257 
-20F3    85 D2                     TEST        DX,DX 
-20F5    74 13                     JE          L$258 
-20F7                          L$257:
-20F7    89 D0                     MOV         AX,DX 
-20F9    8B 94 04 02               MOV         DX,word ptr 0x204[SI] 
-20FD    9A 00 00 00 00            CALL        char const far * far HTTPRequest::GetStatusString() 
-2102    89 D7                     MOV         DI,DX 
-2104    89 C2                     MOV         DX,AX 
-2106    89 F8                     MOV         AX,DI 
-2108    EB 06                     JMP         L$259 
-210A                          L$258:
-210A    BA 53 0B                  MOV         DX,offset L$589 
-210D    B8 00 00                  MOV         AX,App_DATA2 
-2110                          L$259:
-2110    50                        PUSH        AX 
-2111    52                        PUSH        DX 
-2112    89 F0                     MOV         AX,SI 
-2114    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-2117    0E                        PUSH        CS 
-2118    E8 00 00                  CALL        long far LoadTask::GetContentSize() 
-211B    52                        PUSH        DX 
-211C    50                        PUSH        AX 
-211D    89 F0                     MOV         AX,SI 
-211F    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-2122    0E                        PUSH        CS 
-2123    E8 00 00                  CALL        long far LoadTask::GetBytesDownloaded() 
-2126    52                        PUSH        DX 
-2127    50                        PUSH        AX 
-2128    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-212B    8A 84 00 02               MOV         AL,byte ptr 0x200[SI] 
-212F    98                        CBW         
-2130    50                        PUSH        AX 
-2131    9A 00 00 00 00            CALL        clock_ 
-2136    52                        PUSH        DX 
-2137    50                        PUSH        AX 
-2138    89 F0                     MOV         AX,SI 
-213A    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-213D    E8 00 00                  CALL        char const far * far NetworkStatsTaskName( LoadTask far * ) 
-2140    52                        PUSH        DX 
-2141    50                        PUSH        AX 
-2142    B8 00 00                  MOV         AX,App_DATA2 
-2145    50                        PUSH        AX 
-2146    B8 59 0B                  MOV         AX,offset L$590 
-2149    50                        PUSH        AX 
-214A    E8 00 00                  CALL        void far NetworkStatsLog( char const far *, ... ) 
-214D    83 C4 1A                  ADD         SP,0x001a 
-2150                          L$260:
-2150    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2153    80 BC 00 02 01            CMP         byte ptr 0x200[SI],0x01 
-2158    74 03                     JE          L$262 
-215A                          L$261:
-215A    E9 7F 00                  JMP         L$268 
-215D                          L$262:
-215D    8B 84 02 02               MOV         AX,word ptr 0x202[SI] 
-2161    8B 94 04 02               MOV         DX,word ptr 0x204[SI] 
-2165    85 D2                     TEST        DX,DX 
-2167    75 04                     JNE         L$263 
-2169    85 C0                     TEST        AX,AX 
-216B    74 ED                     JE          L$261 
-216D                          L$263:
-216D    89 C7                     MOV         DI,AX 
-216F    8E DA                     MOV         DS,DX 
-2171    8B 85 9A 08               MOV         AX,word ptr 0x89a[DI] 
-2175    8B 95 9C 08               MOV         DX,word ptr 0x89c[DI] 
-2179    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-217C    89 84 0E 02               MOV         word ptr 0x20e[SI],AX 
-2180    89 94 10 02               MOV         word ptr 0x210[SI],DX 
-2184    C5 BC 02 02               LDS         DI,dword ptr 0x202[SI] 
-2188    8B 95 96 08               MOV         DX,word ptr 0x896[DI] 
-218C    8B 85 98 08               MOV         AX,word ptr 0x898[DI] 
-2190    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2193    89 94 12 02               MOV         word ptr 0x212[SI],DX 
-2197    89 84 14 02               MOV         word ptr 0x214[SI],AX 
-219B    C5 BC 02 02               LDS         DI,dword ptr 0x202[SI] 
-219F    8A 05                     MOV         AL,byte ptr [DI] 
-21A1    3C 03                     CMP         AL,0x03 
-21A3    74 2A                     JE          L$265 
-21A5    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-21A8    8B 84 14 02               MOV         AX,word ptr 0x214[SI] 
-21AC    85 C0                     TEST        AX,AX 
-21AE    7F 09                     JG          L$264 
-21B0    75 21                     JNE         L$266 
-21B2    83 BC 12 02 00            CMP         word ptr 0x212[SI],0x0000 
-21B7    76 1A                     JBE         L$266 
-21B9                          L$264:
-21B9    8B 94 0E 02               MOV         DX,word ptr 0x20e[SI] 
-21BD    8B 84 10 02               MOV         AX,word ptr 0x210[SI] 
-21C1    3B 84 14 02               CMP         AX,word ptr 0x214[SI] 
-21C5    7F 08                     JG          L$265 
-21C7    75 0A                     JNE         L$266 
-21C9    3B 94 12 02               CMP         DX,word ptr 0x212[SI] 
-21CD    72 04                     JB          L$266 
-21CF                          L$265:
-21CF    B0 01                     MOV         AL,0x01 
-21D1    EB 02                     JMP         L$267 
-21D3                          L$266:
-21D3    30 C0                     XOR         AL,AL 
-21D5                          L$267:
-21D5    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-21D8    88 84 16 02               MOV         byte ptr 0x216[SI],AL 
-21DC                          L$268:
-21DC    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-21DF    8B 94 06 02               MOV         DX,word ptr 0x206[SI] 
-21E3    8B 84 08 02               MOV         AX,word ptr 0x208[SI] 
-21E7    85 C0                     TEST        AX,AX 
-21E9    75 04                     JNE         L$269 
-21EB    85 D2                     TEST        DX,DX 
-21ED    74 1A                     JE          L$270 
-21EF                          L$269:
-21EF    89 D0                     MOV         AX,DX 
-21F1    8B 94 08 02               MOV         DX,word ptr 0x208[SI] 
-21F5    9A 00 00 00 00            CALL        fclose_ 
-21FA    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-21FD    C7 84 06 02 00 00         MOV         word ptr 0x206[SI],0x0000 
-2203    C7 84 08 02 00 00         MOV         word ptr 0x208[SI],0x0000 
-2209                          L$270:
-2209    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-220C    8B 94 0A 02               MOV         DX,word ptr 0x20a[SI] 
-2210    8B 84 0C 02               MOV         AX,word ptr 0x20c[SI] 
-2214    85 C0                     TEST        AX,AX 
-2216    75 04                     JNE         L$271 
-2218    85 D2                     TEST        DX,DX 
-221A    74 1A                     JE          L$272 
-221C                          L$271:
-221C    89 D0                     MOV         AX,DX 
-221E    8B 94 0C 02               MOV         DX,word ptr 0x20c[SI] 
-2222    9A 00 00 00 00            CALL        fclose_ 
-2227    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-222A    C7 84 0A 02 00 00         MOV         word ptr 0x20a[SI],0x0000 
-2230    C7 84 0C 02 00 00         MOV         word ptr 0x20c[SI],0x0000 
-2236                          L$272:
-2236    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2239    8A 84 00 02               MOV         AL,byte ptr 0x200[SI] 
-223D    3C 01                     CMP         AL,0x01 
-223F    74 2D                     JE          L$277 
-2241    84 C0                     TEST        AL,AL 
-2243    74 03                     JE          L$274 
-2245                          L$273:
-2245    E9 1E E6                  JMP         L$55 
-2248                          L$274:
-2248    8B 84 02 02               MOV         AX,word ptr 0x202[SI] 
-224C    8B 94 04 02               MOV         DX,word ptr 0x204[SI] 
-2250    85 D2                     TEST        DX,DX 
-2252    75 04                     JNE         L$275 
-2254    85 C0                     TEST        AX,AX 
-2256    74 ED                     JE          L$273 
-2258                          L$275:
-2258    9A 00 00 00 00            CALL        fclose_ 
-225D                          L$276:
-225D    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2260    C7 84 02 02 00 00         MOV         word ptr 0x202[SI],0x0000 
-2266    C7 84 04 02 00 00         MOV         word ptr 0x204[SI],0x0000 
-226C    EB D7                     JMP         L$273 
-226E                          L$277:
-226E    8B 94 02 02               MOV         DX,word ptr 0x202[SI] 
-2272    8B 84 04 02               MOV         AX,word ptr 0x204[SI] 
-2276    85 C0                     TEST        AX,AX 
-2278    75 04                     JNE         L$278 
-227A    85 D2                     TEST        DX,DX 
-227C    74 C7                     JE          L$273 
-227E                          L$278:
-227E    89 D0                     MOV         AX,DX 
-2280    8B 94 04 02               MOV         DX,word ptr 0x204[SI] 
-2284    9A 00 00 00 00            CALL        void far HTTPRequest::Stop() 
-2289    36 C5 3E 00 00            LDS         DI,dword ptr SS:NetworkDriver far * far Platform::network 
-228E    8B 05                     MOV         AX,word ptr [DI] 
-2290    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-2293    8B 45 02                  MOV         AX,word ptr 0x2[DI] 
-2296    89 46 FC                  MOV         word ptr -0x4[BP],AX 
-2299    8E 46 FE                  MOV         ES,word ptr -0x2[BP] 
-229C    26 8B 9C 02 02            MOV         BX,word ptr ES:0x202[SI] 
-22A1    26 8B 8C 04 02            MOV         CX,word ptr ES:0x204[SI] 
-22A6    89 F8                     MOV         AX,DI 
-22A8    8C DA                     MOV         DX,DS 
-22AA    C5 7E FA                  LDS         DI,dword ptr -0x6[BP] 
-22AD    FF 5D 28                  CALL        dword ptr 0x28[DI] 
-22B0    EB AB                     JMP         L$276 
+18E9                          char const far * far LoadTask::GetURL():
+18E9    53                        PUSH        BX 
+18EA    89 C3                     MOV         BX,AX 
+18EC    8E DA                     MOV         DS,DX 
+18EE    80 BF 00 02 01            CMP         byte ptr 0x200[BX],0x01 
+18F3    75 1A                     JNE         L$224 
+18F5    8B 97 02 02               MOV         DX,word ptr 0x202[BX] 
+18F9    8B 87 04 02               MOV         AX,word ptr 0x204[BX] 
+18FD    85 C0                     TEST        AX,AX 
+18FF    75 04                     JNE         L$223 
+1901    85 D2                     TEST        DX,DX 
+1903    74 0A                     JE          L$224 
+1905                          L$223:
+1905    89 D0                     MOV         AX,DX 
+1907    8B 97 04 02               MOV         DX,word ptr 0x204[BX] 
+190B    40                        INC         AX 
+190C    40                        INC         AX 
+190D    5B                        POP         BX 
+190E    CB                        RETF        
+190F                          L$224:
+190F    89 D8                     MOV         AX,BX 
+1911    8C DA                     MOV         DX,DS 
+1913    5B                        POP         BX 
+1914    CB                        RETF        
 
-Routine Size: 495 bytes,    Routine Base: App_TEXT + 20C3
+Routine Size: 44 bytes,    Routine Base: App_TEXT + 18E9
 
-22B2                          char const far * far LoadTask::GetURL():
-22B2    53                        PUSH        BX 
-22B3    89 C3                     MOV         BX,AX 
-22B5    8E DA                     MOV         DS,DX 
-22B7    80 BF 00 02 01            CMP         byte ptr 0x200[BX],0x01 
-22BC    75 1A                     JNE         L$280 
-22BE    8B 97 02 02               MOV         DX,word ptr 0x202[BX] 
-22C2    8B 87 04 02               MOV         AX,word ptr 0x204[BX] 
-22C6    85 C0                     TEST        AX,AX 
-22C8    75 04                     JNE         L$279 
-22CA    85 D2                     TEST        DX,DX 
-22CC    74 0A                     JE          L$280 
-22CE                          L$279:
-22CE    89 D0                     MOV         AX,DX 
-22D0    8B 97 04 02               MOV         DX,word ptr 0x204[BX] 
-22D4    40                        INC         AX 
-22D5    40                        INC         AX 
-22D6    5B                        POP         BX 
-22D7    CB                        RETF        
-22D8                          L$280:
-22D8    89 D8                     MOV         AX,BX 
-22DA    8C DA                     MOV         DX,DS 
-22DC    5B                        POP         BX 
-22DD    CB                        RETF        
+1915                          bool far LoadTask::IsBusy():
+1915    53                        PUSH        BX 
+1916    51                        PUSH        CX 
+1917    89 C1                     MOV         CX,AX 
+1919    89 D3                     MOV         BX,DX 
+191B    0E                        PUSH        CS 
+191C    E8 00 00                  CALL        bool far LoadTask::NeedsNetworkIdle() 
+191F    84 C0                     TEST        AL,AL 
+1921    75 0C                     JNE         L$225 
+1923    89 C8                     MOV         AX,CX 
+1925    89 DA                     MOV         DX,BX 
+1927    0E                        PUSH        CS 
+1928    E8 00 00                  CALL        bool far LoadTask::HasContent() 
+192B    84 C0                     TEST        AL,AL 
+192D    74 02                     JE          L$226 
+192F                          L$225:
+192F    B0 01                     MOV         AL,0x01 
+1931                          L$226:
+1931    59                        POP         CX 
+1932    5B                        POP         BX 
+1933    CB                        RETF        
 
-Routine Size: 44 bytes,    Routine Base: App_TEXT + 22B2
+Routine Size: 31 bytes,    Routine Base: App_TEXT + 1915
 
-22DE                          bool far LoadTask::IsBusy():
-22DE    53                        PUSH        BX 
-22DF    51                        PUSH        CX 
-22E0    89 C1                     MOV         CX,AX 
-22E2    89 D3                     MOV         BX,DX 
-22E4    0E                        PUSH        CS 
-22E5    E8 00 00                  CALL        bool far LoadTask::NeedsNetworkIdle() 
-22E8    84 C0                     TEST        AL,AL 
-22EA    75 0C                     JNE         L$281 
-22EC    89 C8                     MOV         AX,CX 
-22EE    89 DA                     MOV         DX,BX 
-22F0    0E                        PUSH        CS 
-22F1    E8 00 00                  CALL        bool far LoadTask::HasContent() 
-22F4    84 C0                     TEST        AL,AL 
-22F6    74 02                     JE          L$282 
-22F8                          L$281:
-22F8    B0 01                     MOV         AL,0x01 
-22FA                          L$282:
-22FA    59                        POP         CX 
-22FB    5B                        POP         BX 
-22FC    CB                        RETF        
+1934                          bool far LoadTask::NeedsNetworkIdle():
+1934    53                        PUSH        BX 
+1935    56                        PUSH        SI 
+1936    89 C3                     MOV         BX,AX 
+1938    8E DA                     MOV         DS,DX 
+193A    80 BF 00 02 01            CMP         byte ptr 0x200[BX],0x01 
+193F    75 1A                     JNE         L$228 
+1941    8B 87 02 02               MOV         AX,word ptr 0x202[BX] 
+1945    8B 97 04 02               MOV         DX,word ptr 0x204[BX] 
+1949    85 D2                     TEST        DX,DX 
+194B    75 04                     JNE         L$227 
+194D    85 C0                     TEST        AX,AX 
+194F    74 0A                     JE          L$228 
+1951                          L$227:
+1951    89 C6                     MOV         SI,AX 
+1953    8E DA                     MOV         DS,DX 
+1955    8A 04                     MOV         AL,byte ptr [SI] 
+1957    3C 01                     CMP         AL,0x01 
+1959    74 02                     JE          L$229 
+195B                          L$228:
+195B    30 C0                     XOR         AL,AL 
+195D                          L$229:
+195D    5E                        POP         SI 
+195E    5B                        POP         BX 
+195F    CB                        RETF        
 
-Routine Size: 31 bytes,    Routine Base: App_TEXT + 22DE
+Routine Size: 44 bytes,    Routine Base: App_TEXT + 1934
 
-22FD                          bool far LoadTask::NeedsNetworkIdle():
-22FD    53                        PUSH        BX 
-22FE    56                        PUSH        SI 
-22FF    89 C3                     MOV         BX,AX 
-2301    8E DA                     MOV         DS,DX 
-2303    80 BF 00 02 01            CMP         byte ptr 0x200[BX],0x01 
-2308    75 1A                     JNE         L$284 
-230A    8B 87 02 02               MOV         AX,word ptr 0x202[BX] 
-230E    8B 97 04 02               MOV         DX,word ptr 0x204[BX] 
-2312    85 D2                     TEST        DX,DX 
-2314    75 04                     JNE         L$283 
-2316    85 C0                     TEST        AX,AX 
-2318    74 0A                     JE          L$284 
-231A                          L$283:
-231A    89 C6                     MOV         SI,AX 
-231C    8E DA                     MOV         DS,DX 
-231E    8A 04                     MOV         AL,byte ptr [SI] 
-2320    3C 01                     CMP         AL,0x01 
-2322    74 02                     JE          L$285 
-2324                          L$284:
-2324    30 C0                     XOR         AL,AL 
-2326                          L$285:
-2326    5E                        POP         SI 
-2327    5B                        POP         BX 
-2328    CB                        RETF        
+1960                          bool far LoadTask::HasContent():
+1960    53                        PUSH        BX 
+1961    56                        PUSH        SI 
+1962    89 C3                     MOV         BX,AX 
+1964    8E DA                     MOV         DS,DX 
+1966    8A 87 00 02               MOV         AL,byte ptr 0x200[BX] 
+196A    84 C0                     TEST        AL,AL 
+196C    75 29                     JNE         L$233 
+196E    8B 97 02 02               MOV         DX,word ptr 0x202[BX] 
+1972    8B 87 04 02               MOV         AX,word ptr 0x204[BX] 
+1976    85 C0                     TEST        AX,AX 
+1978    75 04                     JNE         L$230 
+197A    85 D2                     TEST        DX,DX 
+197C    74 14                     JE          L$232 
+197E                          L$230:
+197E    89 D0                     MOV         AX,DX 
+1980    8B 97 04 02               MOV         DX,word ptr 0x204[BX] 
+1984    9A 00 00 00 00            CALL        feof_ 
+1989    85 C0                     TEST        AX,AX 
+198B    75 05                     JNE         L$232 
+198D                          L$231:
+198D    B0 01                     MOV         AL,0x01 
+198F    5E                        POP         SI 
+1990    5B                        POP         BX 
+1991    CB                        RETF        
+1992                          L$232:
+1992    30 C0                     XOR         AL,AL 
+1994    5E                        POP         SI 
+1995    5B                        POP         BX 
+1996    CB                        RETF        
+1997                          L$233:
+1997    3C 01                     CMP         AL,0x01 
+1999    75 1F                     JNE         L$236 
+199B    8B 97 02 02               MOV         DX,word ptr 0x202[BX] 
+199F    8B 87 04 02               MOV         AX,word ptr 0x204[BX] 
+19A3    85 C0                     TEST        AX,AX 
+19A5    75 04                     JNE         L$234 
+19A7    85 D2                     TEST        DX,DX 
+19A9    74 0A                     JE          L$235 
+19AB                          L$234:
+19AB    89 D6                     MOV         SI,DX 
+19AD    8E D8                     MOV         DS,AX 
+19AF    8A 04                     MOV         AL,byte ptr [SI] 
+19B1    3C 02                     CMP         AL,0x02 
+19B3    74 D8                     JE          L$231 
+19B5                          L$235:
+19B5    30 C0                     XOR         AL,AL 
+19B7    5E                        POP         SI 
+19B8    5B                        POP         BX 
+19B9    CB                        RETF        
+19BA                          L$236:
+19BA    30 C0                     XOR         AL,AL 
+19BC    5E                        POP         SI 
+19BD    5B                        POP         BX 
+19BE    CB                        RETF        
 
-Routine Size: 44 bytes,    Routine Base: App_TEXT + 22FD
+Routine Size: 95 bytes,    Routine Base: App_TEXT + 1960
 
-2329                          bool far LoadTask::HasContent():
-2329    53                        PUSH        BX 
-232A    56                        PUSH        SI 
-232B    89 C3                     MOV         BX,AX 
-232D    8E DA                     MOV         DS,DX 
-232F    8A 87 00 02               MOV         AL,byte ptr 0x200[BX] 
-2333    84 C0                     TEST        AL,AL 
-2335    75 29                     JNE         L$289 
-2337    8B 97 02 02               MOV         DX,word ptr 0x202[BX] 
-233B    8B 87 04 02               MOV         AX,word ptr 0x204[BX] 
-233F    85 C0                     TEST        AX,AX 
-2341    75 04                     JNE         L$286 
-2343    85 D2                     TEST        DX,DX 
-2345    74 14                     JE          L$288 
-2347                          L$286:
-2347    89 D0                     MOV         AX,DX 
-2349    8B 97 04 02               MOV         DX,word ptr 0x204[BX] 
-234D    9A 00 00 00 00            CALL        feof_ 
-2352    85 C0                     TEST        AX,AX 
-2354    75 05                     JNE         L$288 
-2356                          L$287:
-2356    B0 01                     MOV         AL,0x01 
-2358    5E                        POP         SI 
-2359    5B                        POP         BX 
-235A    CB                        RETF        
-235B                          L$288:
-235B    30 C0                     XOR         AL,AL 
-235D    5E                        POP         SI 
-235E    5B                        POP         BX 
-235F    CB                        RETF        
-2360                          L$289:
-2360    3C 01                     CMP         AL,0x01 
-2362    75 1F                     JNE         L$292 
-2364    8B 97 02 02               MOV         DX,word ptr 0x202[BX] 
-2368    8B 87 04 02               MOV         AX,word ptr 0x204[BX] 
-236C    85 C0                     TEST        AX,AX 
-236E    75 04                     JNE         L$290 
-2370    85 D2                     TEST        DX,DX 
-2372    74 0A                     JE          L$291 
-2374                          L$290:
-2374    89 D6                     MOV         SI,DX 
-2376    8E D8                     MOV         DS,AX 
-2378    8A 04                     MOV         AL,byte ptr [SI] 
-237A    3C 02                     CMP         AL,0x02 
-237C    74 D8                     JE          L$287 
-237E                          L$291:
-237E    30 C0                     XOR         AL,AL 
-2380    5E                        POP         SI 
-2381    5B                        POP         BX 
-2382    CB                        RETF        
-2383                          L$292:
-2383    30 C0                     XOR         AL,AL 
-2385    5E                        POP         SI 
-2386    5B                        POP         BX 
-2387    CB                        RETF        
+19BF                          int unsigned far LoadTask::GetContent( char far *, int unsigned ):
+19BF    56                        PUSH        SI 
+19C0    57                        PUSH        DI 
+19C1    55                        PUSH        BP 
+19C2    89 E5                     MOV         BP,SP 
+19C4    83 EC 06                  SUB         SP,0x0006 
+19C7    89 C6                     MOV         SI,AX 
+19C9    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+19CC    89 5E FA                  MOV         word ptr -0x6[BP],BX 
+19CF    89 4E FC                  MOV         word ptr -0x4[BP],CX 
+19D2    8E DA                     MOV         DS,DX 
+19D4    8A 84 00 02               MOV         AL,byte ptr 0x200[SI] 
+19D8    84 C0                     TEST        AL,AL 
+19DA    75 50                     JNE         L$239 
+19DC    8B 94 02 02               MOV         DX,word ptr 0x202[SI] 
+19E0    8B 84 04 02               MOV         AX,word ptr 0x204[SI] 
+19E4    85 C0                     TEST        AX,AX 
+19E6    75 04                     JNE         L$237 
+19E8    85 D2                     TEST        DX,DX 
+19EA    74 54                     JE          L$240 
+19EC                          L$237:
+19EC    89 D0                     MOV         AX,DX 
+19EE    8B 94 04 02               MOV         DX,word ptr 0x204[SI] 
+19F2    9A 00 00 00 00            CALL        feof_ 
+19F7    85 C0                     TEST        AX,AX 
+19F9    75 1F                     JNE         L$238 
+19FB    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+19FE    FF B4 04 02               PUSH        word ptr 0x204[SI] 
+1A02    FF B4 02 02               PUSH        word ptr 0x202[SI] 
+1A06    8B 4E 0A                  MOV         CX,word ptr 0xa[BP] 
+1A09    BB 01 00                  MOV         BX,0x0001 
+1A0C    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+1A0F    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
+1A12    9A 00 00 00 00            CALL        fread_ 
+1A17    E9 6B 01                  JMP         L$258 
+1A1A                          L$238:
+1A1A    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1A1D    8B 84 02 02               MOV         AX,word ptr 0x202[SI] 
+1A21    8B 94 04 02               MOV         DX,word ptr 0x204[SI] 
+1A25    9A 00 00 00 00            CALL        fclose_ 
+1A2A    EB 14                     JMP         L$240 
+1A2C                          L$239:
+1A2C    3C 01                     CMP         AL,0x01 
+1A2E    75 10                     JNE         L$240 
+1A30    8B 94 02 02               MOV         DX,word ptr 0x202[SI] 
+1A34    8B 84 04 02               MOV         AX,word ptr 0x204[SI] 
+1A38    85 C0                     TEST        AX,AX 
+1A3A    75 07                     JNE         L$241 
+1A3C    85 D2                     TEST        DX,DX 
+1A3E    75 03                     JNE         L$241 
+1A40                          L$240:
+1A40    E9 40 01                  JMP         L$257 
+1A43                          L$241:
+1A43    89 D7                     MOV         DI,DX 
+1A45    8E D8                     MOV         DS,AX 
+1A47    8A 1D                     MOV         BL,byte ptr [DI] 
+1A49    80 FB 02                  CMP         BL,0x02 
+1A4C    72 0E                     JB          L$242 
+1A4E    76 15                     JBE         L$245 
+1A50    80 FB 04                  CMP         BL,0x04 
+1A53    74 0A                     JE          L$243 
+1A55    80 FB 03                  CMP         BL,0x03 
+1A58    74 08                     JE          L$244 
+1A5A    EB E4                     JMP         L$240 
+1A5C                          L$242:
+1A5C    E9 20 01                  JMP         L$256 
+1A5F                          L$243:
+1A5F    E9 8B 00                  JMP         L$250 
+1A62                          L$244:
+1A62    E9 94 00                  JMP         L$252 
+1A65                          L$245:
+1A65    FF 76 0A                  PUSH        word ptr 0xa[BP] 
+1A68    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
+1A6B    89 D0                     MOV         AX,DX 
+1A6D    8C DA                     MOV         DX,DS 
+1A6F    9A 00 00 00 00            CALL        int unsigned far HTTPRequest::ReadData( char far *, int unsigned ) 
+1A74    89 C1                     MOV         CX,AX 
+1A76    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1A79    C5 9C 02 02               LDS         BX,dword ptr 0x202[SI] 
+1A7D    8B 87 9A 08               MOV         AX,word ptr 0x89a[BX] 
+1A81    8B 97 9C 08               MOV         DX,word ptr 0x89c[BX] 
+1A85    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1A88    89 84 0E 02               MOV         word ptr 0x20e[SI],AX 
+1A8C    89 94 10 02               MOV         word ptr 0x210[SI],DX 
+1A90    C5 9C 02 02               LDS         BX,dword ptr 0x202[SI] 
+1A94    8B 97 96 08               MOV         DX,word ptr 0x896[BX] 
+1A98    8B 87 98 08               MOV         AX,word ptr 0x898[BX] 
+1A9C    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1A9F    89 94 12 02               MOV         word ptr 0x212[SI],DX 
+1AA3    89 84 14 02               MOV         word ptr 0x214[SI],AX 
+1AA7    C5 9C 02 02               LDS         BX,dword ptr 0x202[SI] 
+1AAB    8A 07                     MOV         AL,byte ptr [BX] 
+1AAD    3C 03                     CMP         AL,0x03 
+1AAF    74 2A                     JE          L$247 
+1AB1    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1AB4    8B 84 14 02               MOV         AX,word ptr 0x214[SI] 
+1AB8    85 C0                     TEST        AX,AX 
+1ABA    7F 09                     JG          L$246 
+1ABC    75 21                     JNE         L$248 
+1ABE    83 BC 12 02 00            CMP         word ptr 0x212[SI],0x0000 
+1AC3    76 1A                     JBE         L$248 
+1AC5                          L$246:
+1AC5    8B 94 0E 02               MOV         DX,word ptr 0x20e[SI] 
+1AC9    8B 84 10 02               MOV         AX,word ptr 0x210[SI] 
+1ACD    3B 84 14 02               CMP         AX,word ptr 0x214[SI] 
+1AD1    7F 08                     JG          L$247 
+1AD3    75 0A                     JNE         L$248 
+1AD5    3B 94 12 02               CMP         DX,word ptr 0x212[SI] 
+1AD9    72 04                     JB          L$248 
+1ADB                          L$247:
+1ADB    B0 01                     MOV         AL,0x01 
+1ADD    EB 02                     JMP         L$249 
+1ADF                          L$248:
+1ADF    30 C0                     XOR         AL,AL 
+1AE1                          L$249:
+1AE1    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1AE4    88 84 16 02               MOV         byte ptr 0x216[SI],AL 
+1AE8    89 C8                     MOV         AX,CX 
+1AEA    E9 98 00                  JMP         L$258 
+1AED                          L$250:
+1AED    89 F0                     MOV         AX,SI 
+1AEF    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+1AF2                          L$251:
+1AF2    0E                        PUSH        CS 
+1AF3    E8 00 00                  CALL        void far LoadTask::Stop() 
+1AF6    E9 8A 00                  JMP         L$257 
+1AF9                          L$252:
+1AF9    8B 85 9A 08               MOV         AX,word ptr 0x89a[DI] 
+1AFD    8B 95 9C 08               MOV         DX,word ptr 0x89c[DI] 
+1B01    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1B04    89 84 0E 02               MOV         word ptr 0x20e[SI],AX 
+1B08    89 94 10 02               MOV         word ptr 0x210[SI],DX 
+1B0C    C5 9C 02 02               LDS         BX,dword ptr 0x202[SI] 
+1B10    8B 87 96 08               MOV         AX,word ptr 0x896[BX] 
+1B14    8B 97 98 08               MOV         DX,word ptr 0x898[BX] 
+1B18    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1B1B    89 84 12 02               MOV         word ptr 0x212[SI],AX 
+1B1F    89 94 14 02               MOV         word ptr 0x214[SI],DX 
+1B23    C6 84 16 02 01            MOV         byte ptr 0x216[SI],0x01 
+1B28    8B 84 0A 02               MOV         AX,word ptr 0x20a[SI] 
+1B2C    8B 94 0C 02               MOV         DX,word ptr 0x20c[SI] 
+1B30    85 D2                     TEST        DX,DX 
+1B32    75 4F                     JNE         L$257 
+1B34    85 C0                     TEST        AX,AX 
+1B36    75 4B                     JNE         L$257 
+1B38                          L$253:
+1B38    89 F0                     MOV         AX,SI 
+1B3A    8C DA                     MOV         DX,DS 
+1B3C    EB B4                     JMP         L$251 
+1B3E                          L$254:
+1B3E    8B 85 9A 08               MOV         AX,word ptr 0x89a[DI] 
+1B42    8B 95 9C 08               MOV         DX,word ptr 0x89c[DI] 
+1B46    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1B49    89 84 0E 02               MOV         word ptr 0x20e[SI],AX 
+1B4D    89 94 10 02               MOV         word ptr 0x210[SI],DX 
+1B51    C5 9C 02 02               LDS         BX,dword ptr 0x202[SI] 
+1B55    8B 97 96 08               MOV         DX,word ptr 0x896[BX] 
+1B59    8B 87 98 08               MOV         AX,word ptr 0x898[BX] 
+1B5D    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1B60    89 94 12 02               MOV         word ptr 0x212[SI],DX 
+1B64    89 84 14 02               MOV         word ptr 0x214[SI],AX 
+1B68    8B 94 0A 02               MOV         DX,word ptr 0x20a[SI] 
+1B6C    8B 84 0C 02               MOV         AX,word ptr 0x20c[SI] 
+1B70    85 C0                     TEST        AX,AX 
+1B72    75 04                     JNE         L$255 
+1B74    85 D2                     TEST        DX,DX 
+1B76    74 C0                     JE          L$253 
+1B78                          L$255:
+1B78    C6 84 16 02 01            MOV         byte ptr 0x216[SI],0x01 
+1B7D    EB 04                     JMP         L$257 
+1B7F                          L$256:
+1B7F    84 DB                     TEST        BL,BL 
+1B81    74 BB                     JE          L$254 
+1B83                          L$257:
+1B83    31 C0                     XOR         AX,AX 
+1B85                          L$258:
+1B85    89 EC                     MOV         SP,BP 
+1B87    5D                        POP         BP 
+1B88    5F                        POP         DI 
+1B89    5E                        POP         SI 
+1B8A    CA 02 00                  RETF        0x0002 
 
-Routine Size: 95 bytes,    Routine Base: App_TEXT + 2329
+Routine Size: 462 bytes,    Routine Base: App_TEXT + 19BF
 
-2388                          int unsigned far LoadTask::GetContent( char far *, int unsigned ):
-2388    56                        PUSH        SI 
-2389    57                        PUSH        DI 
-238A    55                        PUSH        BP 
-238B    89 E5                     MOV         BP,SP 
-238D    83 EC 06                  SUB         SP,0x0006 
-2390    89 C6                     MOV         SI,AX 
-2392    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-2395    89 5E FA                  MOV         word ptr -0x6[BP],BX 
-2398    89 4E FC                  MOV         word ptr -0x4[BP],CX 
-239B    8E DA                     MOV         DS,DX 
-239D    8A 84 00 02               MOV         AL,byte ptr 0x200[SI] 
-23A1    84 C0                     TEST        AL,AL 
-23A3    75 50                     JNE         L$295 
-23A5    8B 94 02 02               MOV         DX,word ptr 0x202[SI] 
-23A9    8B 84 04 02               MOV         AX,word ptr 0x204[SI] 
-23AD    85 C0                     TEST        AX,AX 
-23AF    75 04                     JNE         L$293 
-23B1    85 D2                     TEST        DX,DX 
-23B3    74 54                     JE          L$296 
-23B5                          L$293:
-23B5    89 D0                     MOV         AX,DX 
-23B7    8B 94 04 02               MOV         DX,word ptr 0x204[SI] 
-23BB    9A 00 00 00 00            CALL        feof_ 
-23C0    85 C0                     TEST        AX,AX 
-23C2    75 1F                     JNE         L$294 
-23C4    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-23C7    FF B4 04 02               PUSH        word ptr 0x204[SI] 
-23CB    FF B4 02 02               PUSH        word ptr 0x202[SI] 
-23CF    8B 4E 0A                  MOV         CX,word ptr 0xa[BP] 
-23D2    BB 01 00                  MOV         BX,0x0001 
-23D5    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-23D8    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
-23DB    9A 00 00 00 00            CALL        fread_ 
-23E0    E9 6B 01                  JMP         L$314 
-23E3                          L$294:
-23E3    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-23E6    8B 84 02 02               MOV         AX,word ptr 0x202[SI] 
-23EA    8B 94 04 02               MOV         DX,word ptr 0x204[SI] 
-23EE    9A 00 00 00 00            CALL        fclose_ 
-23F3    EB 14                     JMP         L$296 
-23F5                          L$295:
-23F5    3C 01                     CMP         AL,0x01 
-23F7    75 10                     JNE         L$296 
-23F9    8B 94 02 02               MOV         DX,word ptr 0x202[SI] 
-23FD    8B 84 04 02               MOV         AX,word ptr 0x204[SI] 
-2401    85 C0                     TEST        AX,AX 
-2403    75 07                     JNE         L$297 
-2405    85 D2                     TEST        DX,DX 
-2407    75 03                     JNE         L$297 
-2409                          L$296:
-2409    E9 40 01                  JMP         L$313 
-240C                          L$297:
-240C    89 D7                     MOV         DI,DX 
-240E    8E D8                     MOV         DS,AX 
-2410    8A 1D                     MOV         BL,byte ptr [DI] 
-2412    80 FB 02                  CMP         BL,0x02 
-2415    72 0E                     JB          L$298 
-2417    76 15                     JBE         L$301 
-2419    80 FB 04                  CMP         BL,0x04 
-241C    74 0A                     JE          L$299 
-241E    80 FB 03                  CMP         BL,0x03 
-2421    74 08                     JE          L$300 
-2423    EB E4                     JMP         L$296 
-2425                          L$298:
-2425    E9 20 01                  JMP         L$312 
-2428                          L$299:
-2428    E9 8B 00                  JMP         L$306 
-242B                          L$300:
-242B    E9 94 00                  JMP         L$308 
-242E                          L$301:
-242E    FF 76 0A                  PUSH        word ptr 0xa[BP] 
-2431    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
-2434    89 D0                     MOV         AX,DX 
-2436    8C DA                     MOV         DX,DS 
-2438    9A 00 00 00 00            CALL        int unsigned far HTTPRequest::ReadData( char far *, int unsigned ) 
-243D    89 C1                     MOV         CX,AX 
-243F    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2442    C5 9C 02 02               LDS         BX,dword ptr 0x202[SI] 
-2446    8B 87 9A 08               MOV         AX,word ptr 0x89a[BX] 
-244A    8B 97 9C 08               MOV         DX,word ptr 0x89c[BX] 
-244E    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2451    89 84 0E 02               MOV         word ptr 0x20e[SI],AX 
-2455    89 94 10 02               MOV         word ptr 0x210[SI],DX 
-2459    C5 9C 02 02               LDS         BX,dword ptr 0x202[SI] 
-245D    8B 97 96 08               MOV         DX,word ptr 0x896[BX] 
-2461    8B 87 98 08               MOV         AX,word ptr 0x898[BX] 
-2465    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2468    89 94 12 02               MOV         word ptr 0x212[SI],DX 
-246C    89 84 14 02               MOV         word ptr 0x214[SI],AX 
-2470    C5 9C 02 02               LDS         BX,dword ptr 0x202[SI] 
-2474    8A 07                     MOV         AL,byte ptr [BX] 
-2476    3C 03                     CMP         AL,0x03 
-2478    74 2A                     JE          L$303 
-247A    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-247D    8B 84 14 02               MOV         AX,word ptr 0x214[SI] 
-2481    85 C0                     TEST        AX,AX 
-2483    7F 09                     JG          L$302 
-2485    75 21                     JNE         L$304 
-2487    83 BC 12 02 00            CMP         word ptr 0x212[SI],0x0000 
-248C    76 1A                     JBE         L$304 
-248E                          L$302:
-248E    8B 94 0E 02               MOV         DX,word ptr 0x20e[SI] 
-2492    8B 84 10 02               MOV         AX,word ptr 0x210[SI] 
-2496    3B 84 14 02               CMP         AX,word ptr 0x214[SI] 
-249A    7F 08                     JG          L$303 
-249C    75 0A                     JNE         L$304 
-249E    3B 94 12 02               CMP         DX,word ptr 0x212[SI] 
-24A2    72 04                     JB          L$304 
-24A4                          L$303:
-24A4    B0 01                     MOV         AL,0x01 
-24A6    EB 02                     JMP         L$305 
-24A8                          L$304:
-24A8    30 C0                     XOR         AL,AL 
-24AA                          L$305:
-24AA    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-24AD    88 84 16 02               MOV         byte ptr 0x216[SI],AL 
-24B1    89 C8                     MOV         AX,CX 
-24B3    E9 98 00                  JMP         L$314 
-24B6                          L$306:
-24B6    89 F0                     MOV         AX,SI 
-24B8    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-24BB                          L$307:
-24BB    0E                        PUSH        CS 
-24BC    E8 00 00                  CALL        void far LoadTask::Stop() 
-24BF    E9 8A 00                  JMP         L$313 
-24C2                          L$308:
-24C2    8B 85 9A 08               MOV         AX,word ptr 0x89a[DI] 
-24C6    8B 95 9C 08               MOV         DX,word ptr 0x89c[DI] 
-24CA    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-24CD    89 84 0E 02               MOV         word ptr 0x20e[SI],AX 
-24D1    89 94 10 02               MOV         word ptr 0x210[SI],DX 
-24D5    C5 9C 02 02               LDS         BX,dword ptr 0x202[SI] 
-24D9    8B 87 96 08               MOV         AX,word ptr 0x896[BX] 
-24DD    8B 97 98 08               MOV         DX,word ptr 0x898[BX] 
-24E1    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-24E4    89 84 12 02               MOV         word ptr 0x212[SI],AX 
-24E8    89 94 14 02               MOV         word ptr 0x214[SI],DX 
-24EC    C6 84 16 02 01            MOV         byte ptr 0x216[SI],0x01 
-24F1    8B 84 0A 02               MOV         AX,word ptr 0x20a[SI] 
-24F5    8B 94 0C 02               MOV         DX,word ptr 0x20c[SI] 
-24F9    85 D2                     TEST        DX,DX 
-24FB    75 4F                     JNE         L$313 
-24FD    85 C0                     TEST        AX,AX 
-24FF    75 4B                     JNE         L$313 
-2501                          L$309:
-2501    89 F0                     MOV         AX,SI 
-2503    8C DA                     MOV         DX,DS 
-2505    EB B4                     JMP         L$307 
-2507                          L$310:
-2507    8B 85 9A 08               MOV         AX,word ptr 0x89a[DI] 
-250B    8B 95 9C 08               MOV         DX,word ptr 0x89c[DI] 
-250F    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2512    89 84 0E 02               MOV         word ptr 0x20e[SI],AX 
-2516    89 94 10 02               MOV         word ptr 0x210[SI],DX 
-251A    C5 9C 02 02               LDS         BX,dword ptr 0x202[SI] 
-251E    8B 97 96 08               MOV         DX,word ptr 0x896[BX] 
-2522    8B 87 98 08               MOV         AX,word ptr 0x898[BX] 
-2526    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2529    89 94 12 02               MOV         word ptr 0x212[SI],DX 
-252D    89 84 14 02               MOV         word ptr 0x214[SI],AX 
-2531    8B 94 0A 02               MOV         DX,word ptr 0x20a[SI] 
-2535    8B 84 0C 02               MOV         AX,word ptr 0x20c[SI] 
-2539    85 C0                     TEST        AX,AX 
-253B    75 04                     JNE         L$311 
-253D    85 D2                     TEST        DX,DX 
-253F    74 C0                     JE          L$309 
-2541                          L$311:
-2541    C6 84 16 02 01            MOV         byte ptr 0x216[SI],0x01 
-2546    EB 04                     JMP         L$313 
-2548                          L$312:
-2548    84 DB                     TEST        BL,BL 
-254A    74 BB                     JE          L$310 
-254C                          L$313:
-254C    31 C0                     XOR         AX,AX 
-254E                          L$314:
-254E    89 EC                     MOV         SP,BP 
-2550    5D                        POP         BP 
-2551    5F                        POP         DI 
-2552    5E                        POP         SI 
-2553    CA 02 00                  RETF        0x0002 
+1B8D                          void far LoadTask::RefreshReceiveWindow():
+1B8D    53                        PUSH        BX 
+1B8E    89 C3                     MOV         BX,AX 
+1B90    8E DA                     MOV         DS,DX 
+1B92    80 BF 00 02 01            CMP         byte ptr 0x200[BX],0x01 
+1B97    75 15                     JNE         L$260 
+1B99    8B 87 02 02               MOV         AX,word ptr 0x202[BX] 
+1B9D    8B 97 04 02               MOV         DX,word ptr 0x204[BX] 
+1BA1    85 D2                     TEST        DX,DX 
+1BA3    75 04                     JNE         L$259 
+1BA5    85 C0                     TEST        AX,AX 
+1BA7    74 05                     JE          L$260 
+1BA9                          L$259:
+1BA9    9A 00 00 00 00            CALL        void far HTTPRequest::RefreshReceiveWindow() 
+1BAE                          L$260:
+1BAE    5B                        POP         BX 
+1BAF    CB                        RETF        
 
-Routine Size: 462 bytes,    Routine Base: App_TEXT + 2388
+Routine Size: 35 bytes,    Routine Base: App_TEXT + 1B8D
 
-2556                          void far LoadTask::RefreshReceiveWindow():
-2556    53                        PUSH        BX 
-2557    89 C3                     MOV         BX,AX 
-2559    8E DA                     MOV         DS,DX 
-255B    80 BF 00 02 01            CMP         byte ptr 0x200[BX],0x01 
-2560    75 15                     JNE         L$316 
-2562    8B 87 02 02               MOV         AX,word ptr 0x202[BX] 
-2566    8B 97 04 02               MOV         DX,word ptr 0x204[BX] 
-256A    85 D2                     TEST        DX,DX 
-256C    75 04                     JNE         L$315 
-256E    85 C0                     TEST        AX,AX 
-2570    74 05                     JE          L$316 
-2572                          L$315:
-2572    9A 00 00 00 00            CALL        void far HTTPRequest::RefreshReceiveWindow() 
-2577                          L$316:
-2577    5B                        POP         BX 
-2578    CB                        RETF        
+1BB0                          char const far * far LoadTask::GetContentType():
+1BB0    53                        PUSH        BX 
+1BB1    51                        PUSH        CX 
+1BB2    56                        PUSH        SI 
+1BB3    57                        PUSH        DI 
+1BB4    89 C3                     MOV         BX,AX 
+1BB6    89 D7                     MOV         DI,DX 
+1BB8    8E DA                     MOV         DS,DX 
+1BBA    80 BF 00 02 01            CMP         byte ptr 0x200[BX],0x01 
+1BBF    75 0E                     JNE         L$261 
+1BC1    8B 87 02 02               MOV         AX,word ptr 0x202[BX] 
+1BC5    8B 97 04 02               MOV         DX,word ptr 0x204[BX] 
+1BC9    05 5F 06                  ADD         AX,0x065f 
+1BCC    E9 7A EA                  JMP         L$46 
+1BCF                          L$261:
+1BCF    9A 00 00 00 00            CALL        strlen_ 
+1BD4    89 DE                     MOV         SI,BX 
+1BD6    01 C6                     ADD         SI,AX 
+1BD8    8E DF                     MOV         DS,DI 
+1BDA                          L$262:
+1BDA    39 DE                     CMP         SI,BX 
+1BDC    76 63                     JBE         L$266 
+1BDE    4E                        DEC         SI 
+1BDF    80 3C 2E                  CMP         byte ptr [SI],0x2e 
+1BE2    75 F6                     JNE         L$262 
+1BE4    46                        INC         SI 
+1BE5    BB 40 09                  MOV         BX,offset L$419 
+1BE8    B9 00 00                  MOV         CX,App_DATA2 
+1BEB    89 F0                     MOV         AX,SI 
+1BED    89 FA                     MOV         DX,DI 
+1BEF    9A 00 00 00 00            CALL        stricmp_ 
+1BF4    85 C0                     TEST        AX,AX 
+1BF6    75 06                     JNE         L$263 
+1BF8    B8 44 09                  MOV         AX,offset L$420 
+1BFB    E9 78 00                  JMP         L$271 
+1BFE                          L$263:
+1BFE    BB 4E 09                  MOV         BX,offset L$421 
+1C01    B9 00 00                  MOV         CX,App_DATA2 
+1C04    89 F0                     MOV         AX,SI 
+1C06    89 FA                     MOV         DX,DI 
+1C08    9A 00 00 00 00            CALL        stricmp_ 
+1C0D    85 C0                     TEST        AX,AX 
+1C0F    75 05                     JNE         L$264 
+1C11    B8 52 09                  MOV         AX,offset L$422 
+1C14    EB 60                     JMP         L$271 
+1C16                          L$264:
+1C16    BB 5C 09                  MOV         BX,offset L$423 
+1C19    B9 00 00                  MOV         CX,App_DATA2 
+1C1C    89 F0                     MOV         AX,SI 
+1C1E    89 FA                     MOV         DX,DI 
+1C20    9A 00 00 00 00            CALL        stricmp_ 
+1C25    85 C0                     TEST        AX,AX 
+1C27    74 13                     JE          L$265 
+1C29    BB 61 09                  MOV         BX,offset L$424 
+1C2C    B9 00 00                  MOV         CX,App_DATA2 
+1C2F    89 F0                     MOV         AX,SI 
+1C31    89 FA                     MOV         DX,DI 
+1C33    9A 00 00 00 00            CALL        stricmp_ 
+1C38    85 C0                     TEST        AX,AX 
+1C3A    75 07                     JNE         L$267 
+1C3C                          L$265:
+1C3C    B8 65 09                  MOV         AX,offset L$425 
+1C3F    EB 35                     JMP         L$271 
+1C41                          L$266:
+1C41    EB 30                     JMP         L$270 
+1C43                          L$267:
+1C43    BB 70 09                  MOV         BX,offset L$426 
+1C46    B9 00 00                  MOV         CX,App_DATA2 
+1C49    89 F0                     MOV         AX,SI 
+1C4B    89 FA                     MOV         DX,DI 
+1C4D    9A 00 00 00 00            CALL        stricmp_ 
+1C52    85 C0                     TEST        AX,AX 
+1C54    74 13                     JE          L$268 
+1C56    BB 74 09                  MOV         BX,offset L$427 
+1C59    B9 00 00                  MOV         CX,App_DATA2 
+1C5C    89 F0                     MOV         AX,SI 
+1C5E    89 FA                     MOV         DX,DI 
+1C60    9A 00 00 00 00            CALL        stricmp_ 
+1C65    85 C0                     TEST        AX,AX 
+1C67    75 05                     JNE         L$269 
+1C69                          L$268:
+1C69    B8 79 09                  MOV         AX,offset L$428 
+1C6C    EB 08                     JMP         L$271 
+1C6E                          L$269:
+1C6E    B8 83 09                  MOV         AX,offset L$429 
+1C71    EB 03                     JMP         L$271 
+1C73                          L$270:
+1C73    B8 8E 09                  MOV         AX,offset L$430 
+1C76                          L$271:
+1C76    BA 00 00                  MOV         DX,App_DATA2 
+1C79    E9 CD E9                  JMP         L$46 
 
-Routine Size: 35 bytes,    Routine Base: App_TEXT + 2556
+Routine Size: 204 bytes,    Routine Base: App_TEXT + 1BB0
 
-2579                          char const far * far LoadTask::GetContentType():
-2579    53                        PUSH        BX 
-257A    51                        PUSH        CX 
-257B    56                        PUSH        SI 
-257C    57                        PUSH        DI 
-257D    89 C3                     MOV         BX,AX 
-257F    89 D7                     MOV         DI,DX 
-2581    8E DA                     MOV         DS,DX 
-2583    80 BF 00 02 01            CMP         byte ptr 0x200[BX],0x01 
-2588    75 0E                     JNE         L$317 
-258A    8B 87 02 02               MOV         AX,word ptr 0x202[BX] 
-258E    8B 97 04 02               MOV         DX,word ptr 0x204[BX] 
-2592    05 5F 06                  ADD         AX,0x065f 
-2595    E9 D1 E2                  JMP         L$57 
-2598                          L$317:
-2598    9A 00 00 00 00            CALL        strlen_ 
-259D    89 DE                     MOV         SI,BX 
-259F    01 C6                     ADD         SI,AX 
-25A1    8E DF                     MOV         DS,DI 
-25A3                          L$318:
-25A3    39 DE                     CMP         SI,BX 
-25A5    76 63                     JBE         L$322 
-25A7    4E                        DEC         SI 
-25A8    80 3C 2E                  CMP         byte ptr [SI],0x2e 
-25AB    75 F6                     JNE         L$318 
-25AD    46                        INC         SI 
-25AE    BB 97 0B                  MOV         BX,offset L$591 
-25B1    B9 00 00                  MOV         CX,App_DATA2 
-25B4    89 F0                     MOV         AX,SI 
-25B6    89 FA                     MOV         DX,DI 
-25B8    9A 00 00 00 00            CALL        stricmp_ 
-25BD    85 C0                     TEST        AX,AX 
-25BF    75 06                     JNE         L$319 
-25C1    B8 9B 0B                  MOV         AX,offset L$592 
-25C4    E9 78 00                  JMP         L$327 
-25C7                          L$319:
-25C7    BB A5 0B                  MOV         BX,offset L$593 
-25CA    B9 00 00                  MOV         CX,App_DATA2 
-25CD    89 F0                     MOV         AX,SI 
-25CF    89 FA                     MOV         DX,DI 
-25D1    9A 00 00 00 00            CALL        stricmp_ 
-25D6    85 C0                     TEST        AX,AX 
-25D8    75 05                     JNE         L$320 
-25DA    B8 A9 0B                  MOV         AX,offset L$594 
-25DD    EB 60                     JMP         L$327 
-25DF                          L$320:
-25DF    BB B3 0B                  MOV         BX,offset L$595 
-25E2    B9 00 00                  MOV         CX,App_DATA2 
-25E5    89 F0                     MOV         AX,SI 
-25E7    89 FA                     MOV         DX,DI 
-25E9    9A 00 00 00 00            CALL        stricmp_ 
-25EE    85 C0                     TEST        AX,AX 
-25F0    74 13                     JE          L$321 
-25F2    BB B8 0B                  MOV         BX,offset L$596 
-25F5    B9 00 00                  MOV         CX,App_DATA2 
-25F8    89 F0                     MOV         AX,SI 
-25FA    89 FA                     MOV         DX,DI 
-25FC    9A 00 00 00 00            CALL        stricmp_ 
-2601    85 C0                     TEST        AX,AX 
-2603    75 07                     JNE         L$323 
-2605                          L$321:
-2605    B8 BC 0B                  MOV         AX,offset L$597 
-2608    EB 35                     JMP         L$327 
-260A                          L$322:
-260A    EB 30                     JMP         L$326 
-260C                          L$323:
-260C    BB C7 0B                  MOV         BX,offset L$598 
-260F    B9 00 00                  MOV         CX,App_DATA2 
-2612    89 F0                     MOV         AX,SI 
-2614    89 FA                     MOV         DX,DI 
-2616    9A 00 00 00 00            CALL        stricmp_ 
-261B    85 C0                     TEST        AX,AX 
-261D    74 13                     JE          L$324 
-261F    BB CB 0B                  MOV         BX,offset L$599 
-2622    B9 00 00                  MOV         CX,App_DATA2 
-2625    89 F0                     MOV         AX,SI 
-2627    89 FA                     MOV         DX,DI 
-2629    9A 00 00 00 00            CALL        stricmp_ 
-262E    85 C0                     TEST        AX,AX 
-2630    75 05                     JNE         L$325 
-2632                          L$324:
-2632    B8 D0 0B                  MOV         AX,offset L$600 
-2635    EB 08                     JMP         L$327 
-2637                          L$325:
-2637    B8 DA 0B                  MOV         AX,offset L$601 
-263A    EB 03                     JMP         L$327 
-263C                          L$326:
-263C    B8 E5 0B                  MOV         AX,offset L$602 
-263F                          L$327:
-263F    BA 00 00                  MOV         DX,App_DATA2 
-2642    E9 24 E2                  JMP         L$57 
+1C7C                          long far LoadTask::GetContentSize():
+1C7C    53                        PUSH        BX 
+1C7D    56                        PUSH        SI 
+1C7E    89 C3                     MOV         BX,AX 
+1C80    8E DA                     MOV         DS,DX 
+1C82    80 BF 00 02 01            CMP         byte ptr 0x200[BX],0x01 
+1C87    75 1F                     JNE         L$273 
+1C89    8B 87 02 02               MOV         AX,word ptr 0x202[BX] 
+1C8D    8B 97 04 02               MOV         DX,word ptr 0x204[BX] 
+1C91    85 D2                     TEST        DX,DX 
+1C93    75 04                     JNE         L$272 
+1C95    85 C0                     TEST        AX,AX 
+1C97    74 0F                     JE          L$273 
+1C99                          L$272:
+1C99    89 C6                     MOV         SI,AX 
+1C9B    8E DA                     MOV         DS,DX 
+1C9D    8B 84 96 08               MOV         AX,word ptr 0x896[SI] 
+1CA1    8B 94 98 08               MOV         DX,word ptr 0x898[SI] 
+1CA5    5E                        POP         SI 
+1CA6    5B                        POP         BX 
+1CA7    CB                        RETF        
+1CA8                          L$273:
+1CA8    8B 87 12 02               MOV         AX,word ptr 0x212[BX] 
+1CAC    8B 97 14 02               MOV         DX,word ptr 0x214[BX] 
+1CB0    5E                        POP         SI 
+1CB1    5B                        POP         BX 
+1CB2    CB                        RETF        
 
-Routine Size: 204 bytes,    Routine Base: App_TEXT + 2579
+Routine Size: 55 bytes,    Routine Base: App_TEXT + 1C7C
 
-2645                          long far LoadTask::GetContentSize():
-2645    53                        PUSH        BX 
-2646    56                        PUSH        SI 
-2647    89 C3                     MOV         BX,AX 
-2649    8E DA                     MOV         DS,DX 
-264B    80 BF 00 02 01            CMP         byte ptr 0x200[BX],0x01 
-2650    75 1F                     JNE         L$329 
-2652    8B 87 02 02               MOV         AX,word ptr 0x202[BX] 
-2656    8B 97 04 02               MOV         DX,word ptr 0x204[BX] 
-265A    85 D2                     TEST        DX,DX 
-265C    75 04                     JNE         L$328 
-265E    85 C0                     TEST        AX,AX 
-2660    74 0F                     JE          L$329 
-2662                          L$328:
-2662    89 C6                     MOV         SI,AX 
-2664    8E DA                     MOV         DS,DX 
-2666    8B 84 96 08               MOV         AX,word ptr 0x896[SI] 
-266A    8B 94 98 08               MOV         DX,word ptr 0x898[SI] 
-266E    5E                        POP         SI 
-266F    5B                        POP         BX 
-2670    CB                        RETF        
-2671                          L$329:
-2671    8B 87 12 02               MOV         AX,word ptr 0x212[BX] 
-2675    8B 97 14 02               MOV         DX,word ptr 0x214[BX] 
-2679    5E                        POP         SI 
-267A    5B                        POP         BX 
-267B    CB                        RETF        
+1CB3                          long far LoadTask::GetBytesDownloaded():
+1CB3    53                        PUSH        BX 
+1CB4    56                        PUSH        SI 
+1CB5    89 C3                     MOV         BX,AX 
+1CB7    8E DA                     MOV         DS,DX 
+1CB9    80 BF 00 02 01            CMP         byte ptr 0x200[BX],0x01 
+1CBE    75 1F                     JNE         L$275 
+1CC0    8B 87 02 02               MOV         AX,word ptr 0x202[BX] 
+1CC4    8B 97 04 02               MOV         DX,word ptr 0x204[BX] 
+1CC8    85 D2                     TEST        DX,DX 
+1CCA    75 04                     JNE         L$274 
+1CCC    85 C0                     TEST        AX,AX 
+1CCE    74 0F                     JE          L$275 
+1CD0                          L$274:
+1CD0    89 C6                     MOV         SI,AX 
+1CD2    8E DA                     MOV         DS,DX 
+1CD4    8B 84 9A 08               MOV         AX,word ptr 0x89a[SI] 
+1CD8    8B 94 9C 08               MOV         DX,word ptr 0x89c[SI] 
+1CDC    5E                        POP         SI 
+1CDD    5B                        POP         BX 
+1CDE    CB                        RETF        
+1CDF                          L$275:
+1CDF    8B 87 0E 02               MOV         AX,word ptr 0x20e[BX] 
+1CE3    8B 97 10 02               MOV         DX,word ptr 0x210[BX] 
+1CE7    5E                        POP         SI 
+1CE8    5B                        POP         BX 
+1CE9    CB                        RETF        
 
-Routine Size: 55 bytes,    Routine Base: App_TEXT + 2645
+Routine Size: 55 bytes,    Routine Base: App_TEXT + 1CB3
 
-267C                          long far LoadTask::GetBytesDownloaded():
-267C    53                        PUSH        BX 
+1CEA                          bool far LoadTask::IsDownloadComplete():
+1CEA    53                        PUSH        BX 
+1CEB    51                        PUSH        CX 
+1CEC    56                        PUSH        SI 
+1CED    57                        PUSH        DI 
+1CEE    89 C3                     MOV         BX,AX 
+1CF0    8E DA                     MOV         DS,DX 
+1CF2    80 BF 00 02 01            CMP         byte ptr 0x200[BX],0x01 
+1CF7    75 50                     JNE         L$279 
+1CF9    8B 97 02 02               MOV         DX,word ptr 0x202[BX] 
+1CFD    8B 87 04 02               MOV         AX,word ptr 0x204[BX] 
+1D01    85 C0                     TEST        AX,AX 
+1D03    75 04                     JNE         L$276 
+1D05    85 D2                     TEST        DX,DX 
+1D07    74 40                     JE          L$279 
+1D09                          L$276:
+1D09    89 D6                     MOV         SI,DX 
+1D0B    8E C0                     MOV         ES,AX 
+1D0D    26 8B 8C 96 08            MOV         CX,word ptr ES:0x896[SI] 
+1D12    26 8B 84 98 08            MOV         AX,word ptr ES:0x898[SI] 
+1D17    26 8B BC 9A 08            MOV         DI,word ptr ES:0x89a[SI] 
+1D1C    26 8B 94 9C 08            MOV         DX,word ptr ES:0x89c[SI] 
+1D21    80 BF 16 02 00            CMP         byte ptr 0x216[BX],0x00 
+1D26    75 2C                     JNE         L$281 
+1D28    26 8A 1C                  MOV         BL,byte ptr ES:[SI] 
+1D2B    80 FB 03                  CMP         BL,0x03 
+1D2E    74 24                     JE          L$281 
+1D30    85 C0                     TEST        AX,AX 
+1D32    7F 06                     JG          L$277 
+1D34    75 0E                     JNE         L$278 
+1D36    85 C9                     TEST        CX,CX 
+1D38    76 0A                     JBE         L$278 
+1D3A                          L$277:
+1D3A    39 C2                     CMP         DX,AX 
+1D3C    7F 16                     JG          L$281 
+1D3E    75 04                     JNE         L$278 
+1D40    39 CF                     CMP         DI,CX 
+1D42    73 10                     JAE         L$281 
+1D44                          L$278:
+1D44    30 C0                     XOR         AL,AL 
+1D46    E9 00 E9                  JMP         L$46 
+1D49                          L$279:
+1D49    8A 87 16 02               MOV         AL,byte ptr 0x216[BX] 
+1D4D    84 C0                     TEST        AL,AL 
+1D4F    75 03                     JNE         L$281 
+1D51                          L$280:
+1D51    E9 F5 E8                  JMP         L$46 
+1D54                          L$281:
+1D54    B0 01                     MOV         AL,0x01 
+1D56    EB F9                     JMP         L$280 
+
+Routine Size: 110 bytes,    Routine Base: App_TEXT + 1CEA
+
+1D58                          void far App::RequestNewPage( HTTPRequest::RequestType, char const far *, HTTPOptions far * ):
+1D58    51                        PUSH        CX 
+1D59    56                        PUSH        SI 
+1D5A    57                        PUSH        DI 
+1D5B    55                        PUSH        BP 
+1D5C    89 E5                     MOV         BP,SP 
+1D5E    50                        PUSH        AX 
+1D5F    89 C6                     MOV         SI,AX 
+1D61    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+1D64    8B 7E 0C                  MOV         DI,word ptr 0xc[BP] 
+1D67    8B 46 0E                  MOV         AX,word ptr 0xe[BP] 
+1D6A    85 C0                     TEST        AX,AX 
+1D6C    75 07                     JNE         L$283 
+1D6E    85 FF                     TEST        DI,DI 
+1D70    75 03                     JNE         L$283 
+1D72                          L$282:
+1D72    E9 7E 00                  JMP         L$285 
+1D75                          L$283:
+1D75    8E D8                     MOV         DS,AX 
+1D77    80 3D 00                  CMP         byte ptr [DI],0x00 
+1D7A    74 F6                     JE          L$282 
+1D7C    89 F0                     MOV         AX,SI 
+1D7E    0E                        PUSH        CS 
+1D7F    E8 00 00                  CALL        void far App::StopLoad() 
+1D82    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1D85    C7 84 26 26 00 00         MOV         word ptr 0x2626[SI],0x0000 
+1D8B    C7 84 28 26 00 00         MOV         word ptr 0x2628[SI],0x0000 
+1D91    C6 84 11 24 00            MOV         byte ptr 0x2411[SI],0x00 
+1D96    31 C0                     XOR         AX,AX 
+1D98    50                        PUSH        AX 
+1D99    FF 76 12                  PUSH        word ptr 0x12[BP] 
+1D9C    FF 76 10                  PUSH        word ptr 0x10[BP] 
+1D9F    FF 76 0E                  PUSH        word ptr 0xe[BP] 
+1DA2    57                        PUSH        DI 
+1DA3    88 D8                     MOV         AL,BL 
+1DA5    98                        CBW         
+1DA6    8D 94 E0 1F               LEA         DX,0x1fe0[SI] 
+1DAA    89 C3                     MOV         BX,AX 
+1DAC    89 D0                     MOV         AX,DX 
+1DAE    8C DA                     MOV         DX,DS 
+1DB0    0E                        PUSH        CS 
+1DB1    E8 00 00                  CALL        void far LoadTask::Load( HTTPRequest::RequestType, char const far *, HTTPOptions far *, int ) 
+1DB4    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1DB7    C6 84 10 24 01            MOV         byte ptr 0x2410[SI],0x01 
+1DBC    C7 84 14 24 00 00         MOV         word ptr 0x2414[SI],0x0000 
+1DC2    C7 84 16 24 00 00         MOV         word ptr 0x2416[SI],0x0000 
+1DC8    80 BC E0 21 01            CMP         byte ptr 0x21e0[SI],0x01 
+1DCD    75 24                     JNE         L$285 
+1DCF    8B 94 E2 21               MOV         DX,word ptr 0x21e2[SI] 
+1DD3    8B 84 E4 21               MOV         AX,word ptr 0x21e4[SI] 
+1DD7    85 C0                     TEST        AX,AX 
+1DD9    75 04                     JNE         L$284 
+1DDB    85 D2                     TEST        DX,DX 
+1DDD    74 14                     JE          L$285 
+1DDF                          L$284:
+1DDF    31 C0                     XOR         AX,AX 
+1DE1    50                        PUSH        AX 
+1DE2    8D 84 22 1D               LEA         AX,0x1d22[SI] 
+1DE6    BB 98 09                  MOV         BX,offset L$431 
+1DE9    B9 00 00                  MOV         CX,App_DATA2 
+1DEC    8C DA                     MOV         DX,DS 
+1DEE    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
+1DF3                          L$285:
+1DF3    89 EC                     MOV         SP,BP 
+1DF5                          L$286:
+1DF5    5D                        POP         BP 
+1DF6    5F                        POP         DI 
+1DF7    5E                        POP         SI 
+1DF8    59                        POP         CX 
+1DF9    CA 08 00                  RETF        0x0008 
+
+Routine Size: 164 bytes,    Routine Base: App_TEXT + 1D58
+
+1DFC                          void far App::OpenURL( HTTPRequest::RequestType, char const far *, HTTPOptions far * ):
+1DFC    51                        PUSH        CX 
+1DFD    56                        PUSH        SI 
+1DFE    57                        PUSH        DI 
+1DFF    55                        PUSH        BP 
+1E00    89 E5                     MOV         BP,SP 
+1E02    89 C7                     MOV         DI,AX 
+1E04    89 D6                     MOV         SI,DX 
+1E06    88 D8                     MOV         AL,BL 
+1E08    FF 76 12                  PUSH        word ptr 0x12[BP] 
+1E0B    FF 76 10                  PUSH        word ptr 0x10[BP] 
+1E0E    FF 76 0E                  PUSH        word ptr 0xe[BP] 
+1E11    FF 76 0C                  PUSH        word ptr 0xc[BP] 
+1E14    98                        CBW         
+1E15    89 C3                     MOV         BX,AX 
+1E17    89 F8                     MOV         AX,DI 
+1E19    0E                        PUSH        CS 
+1E1A    E8 00 00                  CALL        void far App::RequestNewPage( HTTPRequest::RequestType, char const far *, HTTPOptions far * ) 
+1E1D    8B 5E 0C                  MOV         BX,word ptr 0xc[BP] 
+1E20    8B 4E 0E                  MOV         CX,word ptr 0xe[BP] 
+1E23    89 F8                     MOV         AX,DI 
+1E25    89 F2                     MOV         DX,SI 
+1E27    0E                        PUSH        CS 
+1E28    E8 00 00                  CALL        void far App::AddPageHistoryEntry( char const far * ) 
+1E2B    EB C8                     JMP         L$286 
+
+Routine Size: 49 bytes,    Routine Base: App_TEXT + 1DFC
+
+1E2D                          void far App::AddPageHistoryEntry( char const far * ):
+1E2D    56                        PUSH        SI 
+1E2E    57                        PUSH        DI 
+1E2F    55                        PUSH        BP 
+1E30    89 E5                     MOV         BP,SP 
+1E32    83 EC 0A                  SUB         SP,0x000a 
+1E35    89 C6                     MOV         SI,AX 
+1E37    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+1E3A    89 DF                     MOV         DI,BX 
+1E3C    89 4E FC                  MOV         word ptr -0x4[BP],CX 
+1E3F    85 C9                     TEST        CX,CX 
+1E41    75 04                     JNE         L$287 
+1E43    85 DB                     TEST        BX,BX 
+1E45    74 68                     JE          L$289 
+1E47                          L$287:
+1E47    8E D9                     MOV         DS,CX 
+1E49    80 3D 00                  CMP         byte ptr [DI],0x00 
+1E4C    74 61                     JE          L$289 
+1E4E    89 D8                     MOV         AX,BX 
+1E50    89 CA                     MOV         DX,CX 
+1E52    9A 00 00 00 00            CALL        strlen_ 
+1E57    40                        INC         AX 
+1E58    89 46 F6                  MOV         word ptr -0xa[BP],AX 
+1E5B    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1E5E    C5 9C 1A 26               LDS         BX,dword ptr 0x261a[SI] 
+1E62    80 3F 00                  CMP         byte ptr [BX],0x00 
+1E65    74 11                     JE          L$288 
+1E67    89 D8                     MOV         AX,BX 
+1E69    8C DA                     MOV         DX,DS 
+1E6B    9A 00 00 00 00            CALL        strlen_ 
+1E70    40                        INC         AX 
+1E71    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1E74    01 84 1A 26               ADD         word ptr 0x261a[SI],AX 
+1E78                          L$288:
+1E78    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1E7B    8B 94 1A 26               MOV         DX,word ptr 0x261a[SI] 
+1E7F    03 56 F6                  ADD         DX,word ptr -0xa[BP] 
+1E82    8D 84 19 26               LEA         AX,0x2619[SI] 
+1E86    39 C2                     CMP         DX,AX 
+1E88    76 51                     JBE         L$291 
+1E8A    8D 84 19 24               LEA         AX,0x2419[SI] 
+1E8E    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+1E91    8C DA                     MOV         DX,DS 
+1E93    9A 00 00 00 00            CALL        strlen_ 
+1E98    89 46 F8                  MOV         word ptr -0x8[BP],AX 
+1E9B    85 C0                     TEST        AX,AX 
+1E9D    75 13                     JNE         L$290 
+1E9F    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+1EA2    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1EA5    89 84 1A 26               MOV         word ptr 0x261a[SI],AX 
+1EA9    8C 9C 1C 26               MOV         word ptr 0x261c[SI],DS 
+1EAD    EB 2C                     JMP         L$291 
+1EAF                          L$289:
+1EAF    E9 08 04                  JMP         L$320 
+1EB2                          L$290:
+1EB2    B8 00 02                  MOV         AX,0x0200 
+1EB5    2B 46 F8                  SUB         AX,word ptr -0x8[BP] 
+1EB8    48                        DEC         AX 
+1EB9    50                        PUSH        AX 
+1EBA    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
+1EBD    03 5E F8                  ADD         BX,word ptr -0x8[BP] 
+1EC0    43                        INC         BX 
+1EC1    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
+1EC4    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+1EC7    89 CA                     MOV         DX,CX 
+1EC9    9A 00 00 00 00            CALL        memmove_ 
+1ECE    8B 46 F8                  MOV         AX,word ptr -0x8[BP] 
+1ED1    40                        INC         AX 
+1ED2    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1ED5    29 84 1A 26               SUB         word ptr 0x261a[SI],AX 
+1ED9    EB 9D                     JMP         L$288 
+1EDB                          L$291:
+1EDB    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1EDE    8B 84 1A 26               MOV         AX,word ptr 0x261a[SI] 
+1EE2    8B 94 1C 26               MOV         DX,word ptr 0x261c[SI] 
+1EE6    89 FB                     MOV         BX,DI 
+1EE8    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
+1EEB    9A 00 00 00 00            CALL        strcpy_ 
+1EF0    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1EF3    8B 84 1A 26               MOV         AX,word ptr 0x261a[SI] 
+1EF7    8B 94 1C 26               MOV         DX,word ptr 0x261c[SI] 
+1EFB    03 46 F6                  ADD         AX,word ptr -0xa[BP] 
+1EFE    8D 9C 19 24               LEA         BX,0x2419[SI] 
+1F02    89 C1                     MOV         CX,AX 
+1F04    29 D9                     SUB         CX,BX 
+1F06    BB 00 02                  MOV         BX,0x0200 
+1F09    29 CB                     SUB         BX,CX 
+1F0B    89 D9                     MOV         CX,BX 
+1F0D    31 DB                     XOR         BX,BX 
+1F0F    9A 00 00 00 00            CALL        memset_ 
+1F14    EB 99                     JMP         L$289 
+
+Routine Size: 233 bytes,    Routine Base: App_TEXT + 1E2D
+
+1F16                          void far App::DownloadURL( char const far * ):
+1F16    56                        PUSH        SI 
+1F17    57                        PUSH        DI 
+1F18    89 C6                     MOV         SI,AX 
+1F1A    89 D7                     MOV         DI,DX 
+1F1C    85 C9                     TEST        CX,CX 
+1F1E    75 04                     JNE         L$292 
+1F20    85 DB                     TEST        BX,BX 
+1F22    74 07                     JE          L$293 
+1F24                          L$292:
+1F24    8E D9                     MOV         DS,CX 
+1F26    80 3F 00                  CMP         byte ptr [BX],0x00 
+1F29    75 17                     JNE         L$294 
+1F2B                          L$293:
+1F2B    31 C0                     XOR         AX,AX 
+1F2D    50                        PUSH        AX 
+1F2E    8D 84 22 1D               LEA         AX,0x1d22[SI] 
+1F32    BB B0 09                  MOV         BX,offset L$432 
+1F35    B9 00 00                  MOV         CX,App_DATA2 
+1F38    89 FA                     MOV         DX,DI 
+1F3A    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
+1F3F    5F                        POP         DI 
+1F40    5E                        POP         SI 
+1F41    CB                        RETF        
+1F42                          L$294:
+1F42    31 C0                     XOR         AX,AX 
+1F44    50                        PUSH        AX 
+1F45    50                        PUSH        AX 
+1F46    51                        PUSH        CX 
+1F47    53                        PUSH        BX 
+1F48    31 DB                     XOR         BX,BX 
+1F4A    89 F0                     MOV         AX,SI 
+1F4C    0E                        PUSH        CS 
+1F4D    E8 00 00                  CALL        void far App::RequestNewPage( HTTPRequest::RequestType, char const far *, HTTPOptions far * ) 
+1F50    8E DF                     MOV         DS,DI 
+1F52    C6 84 11 24 01            MOV         byte ptr 0x2411[SI],0x01 
+1F57    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
+1F5B    89 FA                     MOV         DX,DI 
+1F5D    0E                        PUSH        CS 
+1F5E    E8 00 00                  CALL        char const far * far LoadTask::GetURL() 
+1F61    89 C3                     MOV         BX,AX 
+1F63    89 D1                     MOV         CX,DX 
+1F65    89 F0                     MOV         AX,SI 
+1F67    89 FA                     MOV         DX,DI 
+1F69    0E                        PUSH        CS 
+1F6A    E8 00 00                  CALL        void far App::AddPageHistoryEntry( char const far * ) 
+1F6D    5F                        POP         DI 
+1F6E    5E                        POP         SI 
+1F6F    CB                        RETF        
+
+Routine Size: 90 bytes,    Routine Base: App_TEXT + 1F16
+
+1F70                          void far App::StopLoad():
+1F70    53                        PUSH        BX 
+1F71    51                        PUSH        CX 
+1F72    56                        PUSH        SI 
+1F73    89 C6                     MOV         SI,AX 
+1F75    89 D1                     MOV         CX,DX 
+1F77    31 DB                     XOR         BX,BX 
+1F79    0E                        PUSH        CS 
+1F7A    E8 00 00                  CALL        void far App::SetBulkTransferActive( bool ) 
+1F7D    8E D9                     MOV         DS,CX 
+1F7F    C6 84 11 24 00            MOV         byte ptr 0x2411[SI],0x00 
+1F84    C6 84 13 24 00            MOV         byte ptr 0x2413[SI],0x00 
+1F89    C7 84 14 24 00 00         MOV         word ptr 0x2414[SI],0x0000 
+1F8F    C7 84 16 24 00 00         MOV         word ptr 0x2416[SI],0x0000 
+1F95    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
+1F99    89 CA                     MOV         DX,CX 
+1F9B    0E                        PUSH        CS 
+1F9C    E8 00 00                  CALL        void far LoadTask::Stop() 
+1F9F    8D 84 F8 21               LEA         AX,0x21f8[SI] 
+1FA3    89 CA                     MOV         DX,CX 
+1FA5    0E                        PUSH        CS 
+1FA6    E8 00 00                  CALL        void far LoadTask::Stop() 
+1FA9    E9 9E E6                  JMP         L$47 
+
+Routine Size: 60 bytes,    Routine Base: App_TEXT + 1F70
+
+1FAC                          void far App::FinishFileDownload():
+1FAC    53                        PUSH        BX 
+1FAD    51                        PUSH        CX 
+1FAE    56                        PUSH        SI 
+1FAF    57                        PUSH        DI 
+1FB0    55                        PUSH        BP 
+1FB1    89 E5                     MOV         BP,SP 
+1FB3    83 EC 66                  SUB         SP,0x0066 
+1FB6    89 C6                     MOV         SI,AX 
+1FB8    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+1FBB    8E DA                     MOV         DS,DX 
+1FBD    8B 94 EA 21               MOV         DX,word ptr 0x21ea[SI] 
+1FC1    8B 84 EC 21               MOV         AX,word ptr 0x21ec[SI] 
+1FC5    85 C0                     TEST        AX,AX 
+1FC7    75 07                     JNE         L$295 
+1FC9    85 D2                     TEST        DX,DX 
+1FCB    75 03                     JNE         L$295 
+1FCD    E9 76 E6                  JMP         L$44 
+1FD0                          L$295:
+1FD0    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
+1FD4    8C DA                     MOV         DX,DS 
+1FD6    0E                        PUSH        CS 
+1FD7    E8 00 00                  CALL        long far LoadTask::GetBytesDownloaded() 
+1FDA    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+1FDD    89 56 FC                  MOV         word ptr -0x4[BP],DX 
+1FE0    9A 00 00 00 00            CALL        clock_ 
+1FE5    89 C3                     MOV         BX,AX 
+1FE7    89 D1                     MOV         CX,DX 
+1FE9    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+1FEC    8B 94 24 26               MOV         DX,word ptr 0x2624[SI] 
+1FF0    0B 94 22 26               OR          DX,word ptr 0x2622[SI] 
+1FF4    74 0A                     JE          L$296 
+1FF6    8B 84 22 26               MOV         AX,word ptr 0x2622[SI] 
+1FFA    8B 94 24 26               MOV         DX,word ptr 0x2624[SI] 
+1FFE    EB 08                     JMP         L$297 
+2000                          L$296:
+2000    8B 84 1E 26               MOV         AX,word ptr 0x261e[SI] 
+2004    8B 94 20 26               MOV         DX,word ptr 0x2620[SI] 
+2008                          L$297:
+2008    89 D7                     MOV         DI,DX 
+200A    09 C7                     OR          DI,AX 
+200C    74 0A                     JE          L$298 
+200E    29 C3                     SUB         BX,AX 
+2010    89 D8                     MOV         AX,BX 
+2012    19 D1                     SBB         CX,DX 
+2014    89 CA                     MOV         DX,CX 
+2016    EB 04                     JMP         L$299 
+2018                          L$298:
+2018    31 C0                     XOR         AX,AX 
+201A    31 D2                     XOR         DX,DX 
+201C                          L$299:
+201C    52                        PUSH        DX 
+201D    50                        PUSH        AX 
+201E    FF 76 FC                  PUSH        word ptr -0x4[BP] 
+2021    FF 76 FA                  PUSH        word ptr -0x6[BP] 
+2024    BB 60 00                  MOV         BX,0x0060 
+2027    8C D2                     MOV         DX,SS 
+2029    8D 46 9A                  LEA         AX,-0x66[BP] 
+202C    E8 00 00                  CALL        void far FormatDownloadResult( char far *, int, long, long unsigned ) 
+202F    31 DB                     XOR         BX,BX 
+2031    89 F0                     MOV         AX,SI 
+2033    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+2036    0E                        PUSH        CS 
+2037    E8 00 00                  CALL        void far App::SetBulkTransferActive( bool ) 
+203A    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+203D    8B 84 EA 21               MOV         AX,word ptr 0x21ea[SI] 
+2041    8B 94 EC 21               MOV         DX,word ptr 0x21ec[SI] 
+2045    C7 84 EA 21 00 00         MOV         word ptr 0x21ea[SI],0x0000 
+204B    C7 84 EC 21 00 00         MOV         word ptr 0x21ec[SI],0x0000 
+2051    9A 00 00 00 00            CALL        fclose_ 
+2056    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
+205A    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+205D    0E                        PUSH        CS 
+205E    E8 00 00                  CALL        void far LoadTask::Stop() 
+2061    31 C0                     XOR         AX,AX 
+2063    50                        PUSH        AX 
+2064    8D 84 22 1D               LEA         AX,0x1d22[SI] 
+2068    8C D1                     MOV         CX,SS 
+206A    8D 5E 9A                  LEA         BX,-0x66[BP] 
+206D    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+2070    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
+2075    E9 CE E5                  JMP         L$44 
+
+Routine Size: 204 bytes,    Routine Base: App_TEXT + 1FAC
+
+2078                          void far App::SetBulkTransferActive( bool ):
+2078    51                        PUSH        CX 
+2079    56                        PUSH        SI 
+207A    57                        PUSH        DI 
+207B    89 C6                     MOV         SI,AX 
+207D    89 D7                     MOV         DI,DX 
+207F    88 D9                     MOV         CL,BL 
+2081    8E DA                     MOV         DS,DX 
+2083    3A 9C 12 24               CMP         BL,byte ptr 0x2412[SI] 
+2087    74 5D                     JE          L$306 
+2089    84 DB                     TEST        BL,BL 
+208B    74 04                     JE          L$300 
+208D    B0 01                     MOV         AL,0x01 
+208F    EB 02                     JMP         L$301 
+2091                          L$300:
+2091    30 C0                     XOR         AL,AL 
+2093                          L$301:
+2093    8E DF                     MOV         DS,DI 
+2095    88 84 12 24               MOV         byte ptr 0x2412[SI],AL 
+2099    84 C9                     TEST        CL,CL 
+209B    74 1B                     JE          L$302 
+209D    9A 00 00 00 00            CALL        clock_ 
+20A2    8E DF                     MOV         DS,DI 
+20A4    89 84 1E 26               MOV         word ptr 0x261e[SI],AX 
+20A8    89 94 20 26               MOV         word ptr 0x2620[SI],DX 
+20AC    C7 84 22 26 00 00         MOV         word ptr 0x2622[SI],0x0000 
+20B2    C7 84 24 26 00 00         MOV         word ptr 0x2624[SI],0x0000 
+20B8                          L$302:
+20B8    36 8B 1E 00 00            MOV         BX,word ptr SS:NetworkDriver far * far Platform::network 
+20BD    36 8B 16 02 00            MOV         DX,word ptr SS:NetworkDriver far * far Platform::network+0x2 
+20C2    85 D2                     TEST        DX,DX 
+20C4    75 04                     JNE         L$303 
+20C6    85 DB                     TEST        BX,BX 
+20C8    74 1C                     JE          L$306 
+20CA                          L$303:
+20CA    8E DA                     MOV         DS,DX 
+20CC    C5 37                     LDS         SI,dword ptr [BX] 
+20CE    84 C9                     TEST        CL,CL 
+20D0    74 04                     JE          L$304 
+20D2    B3 01                     MOV         BL,0x01 
+20D4    EB 02                     JMP         L$305 
+20D6                          L$304:
+20D6    30 DB                     XOR         BL,BL 
+20D8                          L$305:
+20D8    30 FF                     XOR         BH,BH 
+20DA    36 A1 00 00               MOV         AX,word ptr SS:NetworkDriver far * far Platform::network 
+20DE    36 8B 16 02 00            MOV         DX,word ptr SS:NetworkDriver far * far Platform::network+0x2 
+20E3    FF 5C 10                  CALL        dword ptr 0x10[SI] 
+20E6                          L$306:
+20E6    5F                        POP         DI 
+20E7    5E                        POP         SI 
+20E8    59                        POP         CX 
+20E9    CB                        RETF        
+
+Routine Size: 114 bytes,    Routine Base: App_TEXT + 2078
+
+20EA                          void far App::PumpBulkTransfer():
+20EA    53                        PUSH        BX 
+20EB    56                        PUSH        SI 
+20EC    36 8B 1E 00 00            MOV         BX,word ptr SS:NetworkDriver far * far Platform::network 
+20F1    36 8B 16 02 00            MOV         DX,word ptr SS:NetworkDriver far * far Platform::network+0x2 
+20F6    85 D2                     TEST        DX,DX 
+20F8    75 04                     JNE         L$307 
+20FA    85 DB                     TEST        BX,BX 
+20FC    74 09                     JE          L$308 
+20FE                          L$307:
+20FE    8E DA                     MOV         DS,DX 
+2100    C5 37                     LDS         SI,dword ptr [BX] 
+2102    89 D8                     MOV         AX,BX 
+2104    FF 5C 08                  CALL        dword ptr 0x8[SI] 
+2107                          L$308:
+2107    5E                        POP         SI 
+2108    5B                        POP         BX 
+2109    CB                        RETF        
+
+Routine Size: 32 bytes,    Routine Base: App_TEXT + 20EA
+
+210A                          void far App::HandleEmptyRead( char const far *, LoadTask far &, long unsigned far &, bool ):
+210A    56                        PUSH        SI 
+210B    57                        PUSH        DI 
+210C    55                        PUSH        BP 
+210D    89 E5                     MOV         BP,SP 
+210F    8B 76 0A                  MOV         SI,word ptr 0xa[BP] 
+2112    8B 4E 0C                  MOV         CX,word ptr 0xc[BP] 
+2115    89 F0                     MOV         AX,SI 
+2117    89 CA                     MOV         DX,CX 
+2119    0E                        PUSH        CS 
+211A    E8 00 00                  CALL        bool far LoadTask::HasContent() 
+211D    84 C0                     TEST        AL,AL 
+211F    74 41                     JE          L$311 
+2121    89 F0                     MOV         AX,SI 
+2123    89 CA                     MOV         DX,CX 
+2125    0E                        PUSH        CS 
+2126    E8 00 00                  CALL        bool far LoadTask::IsDownloadComplete() 
+2129    84 C0                     TEST        AL,AL 
+212B    75 35                     JNE         L$311 
+212D    8E D9                     MOV         DS,CX 
+212F    8B 9C 0A 02               MOV         BX,word ptr 0x20a[SI] 
+2133    8B 94 0C 02               MOV         DX,word ptr 0x20c[SI] 
+2137    85 D2                     TEST        DX,DX 
+2139    75 27                     JNE         L$311 
+213B    85 DB                     TEST        BX,BX 
+213D    75 23                     JNE         L$311 
+213F    36 8B 1E 00 00            MOV         BX,word ptr SS:NetworkDriver far * far Platform::network 
+2144    36 8B 16 02 00            MOV         DX,word ptr SS:NetworkDriver far * far Platform::network+0x2 
+2149    85 D2                     TEST        DX,DX 
+214B    75 04                     JNE         L$309 
+214D    85 DB                     TEST        BX,BX 
+214F    74 09                     JE          L$310 
+2151                          L$309:
+2151    8E DA                     MOV         DS,DX 
+2153    C5 3F                     LDS         DI,dword ptr [BX] 
+2155    89 D8                     MOV         AX,BX 
+2157    FF 5D 0C                  CALL        dword ptr 0xc[DI] 
+215A                          L$310:
+215A    89 F0                     MOV         AX,SI 
+215C    89 CA                     MOV         DX,CX 
+215E    0E                        PUSH        CS 
+215F    E8 00 00                  CALL        void far LoadTask::RefreshReceiveWindow() 
+2162                          L$311:
+2162    5D                        POP         BP 
+2163    5F                        POP         DI 
+2164    5E                        POP         SI 
+2165    CA 0A 00                  RETF        0x000a 
+
+Routine Size: 94 bytes,    Routine Base: App_TEXT + 210A
+
+2168                          void far App::UpdateIdleNetwork():
+2168    53                        PUSH        BX 
+2169    51                        PUSH        CX 
+216A    56                        PUSH        SI 
+216B    55                        PUSH        BP 
+216C    31 ED                     XOR         BP,BP 
+216E    89 C3                     MOV         BX,AX 
+2170    89 D1                     MOV         CX,DX 
+2172    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
+2176    24 01                     AND         AL,0x01 
+2178    74 03                     JE          L$313 
+217A                          L$312:
+217A    E9 84 00                  JMP         L$318 
+217D                          L$313:
+217D    8B 96 00 00               MOV         DX,word ptr NetworkDriver far * far Platform::network[BP] 
+2181    36 A1 02 00               MOV         AX,word ptr SS:NetworkDriver far * far Platform::network+0x2 
+2185    85 C0                     TEST        AX,AX 
+2187    75 04                     JNE         L$314 
+2189    85 D2                     TEST        DX,DX 
+218B    74 ED                     JE          L$312 
+218D                          L$314:
+218D    8D 87 E0 1F               LEA         AX,0x1fe0[BX] 
+2191    89 CA                     MOV         DX,CX 
+2193    0E                        PUSH        CS 
+2194    E8 00 00                  CALL        bool far LoadTask::NeedsNetworkIdle() 
+2197    84 C0                     TEST        AL,AL 
+2199    75 0E                     JNE         L$315 
+219B    8D 87 F8 21               LEA         AX,0x21f8[BX] 
+219F    89 CA                     MOV         DX,CX 
+21A1    0E                        PUSH        CS 
+21A2    E8 00 00                  CALL        bool far LoadTask::NeedsNetworkIdle() 
+21A5    84 C0                     TEST        AL,AL 
+21A7    74 0F                     JE          L$316 
+21A9                          L$315:
+21A9    8E D9                     MOV         DS,CX 
+21AB    8D B7 E4 02               LEA         SI,0x2e4[BX] 
+21AF    8B 44 02                  MOV         AX,word ptr 0x2[SI] 
+21B2    2B 04                     SUB         AX,word ptr [SI] 
+21B4    85 C0                     TEST        AX,AX 
+21B6    7E 3B                     JLE         L$317 
+21B8                          L$316:
+21B8    8D 87 E0 1F               LEA         AX,0x1fe0[BX] 
+21BC    89 CA                     MOV         DX,CX 
+21BE    0E                        PUSH        CS 
+21BF    E8 00 00                  CALL        bool far LoadTask::IsBusy() 
+21C2    84 C0                     TEST        AL,AL 
+21C4    75 3B                     JNE         L$318 
+21C6    8D 87 F8 21               LEA         AX,0x21f8[BX] 
+21CA    89 CA                     MOV         DX,CX 
+21CC    0E                        PUSH        CS 
+21CD    E8 00 00                  CALL        bool far LoadTask::IsBusy() 
+21D0    84 C0                     TEST        AL,AL 
+21D2    75 2D                     JNE         L$318 
+21D4    8E D9                     MOV         DS,CX 
+21D6    8D B7 F0 12               LEA         SI,0x12f0[BX] 
+21DA    80 7C 04 05               CMP         byte ptr 0x4[SI],0x05 
+21DE    75 21                     JNE         L$318 
+21E0    80 7F 40 00               CMP         byte ptr 0x40[BX],0x00 
+21E4    74 1B                     JE          L$318 
+21E6    81 C3 E4 02               ADD         BX,0x02e4 
+21EA    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
+21ED    2B 07                     SUB         AX,word ptr [BX] 
+21EF    85 C0                     TEST        AX,AX 
+21F1    7F 0E                     JG          L$318 
+21F3                          L$317:
+21F3    C5 9E 00 00               LDS         BX,dword ptr NetworkDriver far * far Platform::network[BP] 
+21F7    C4 37                     LES         SI,dword ptr [BX] 
+21F9    89 D8                     MOV         AX,BX 
+21FB    8C DA                     MOV         DX,DS 
+21FD    26 FF 5C 0C               CALL        dword ptr ES:0xc[SI] 
+2201                          L$318:
+2201    5D                        POP         BP 
+2202    E9 45 E4                  JMP         L$47 
+
+Routine Size: 157 bytes,    Routine Base: App_TEXT + 2168
+
+2205                          void far App::ShowErrorPage( char const far * ):
+2205    56                        PUSH        SI 
+2206    57                        PUSH        DI 
+2207    55                        PUSH        BP 
+2208    89 E5                     MOV         BP,SP 
+220A    83 EC 06                  SUB         SP,0x0006 
+220D    89 C7                     MOV         DI,AX 
+220F    89 D6                     MOV         SI,DX 
+2211    89 5E FC                  MOV         word ptr -0x4[BP],BX 
+2214    89 4E FE                  MOV         word ptr -0x2[BP],CX 
+2217    0E                        PUSH        CS 
+2218    E8 00 00                  CALL        void far App::StopLoad() 
+221B    89 F8                     MOV         AX,DI 
+221D    89 F2                     MOV         DX,SI 
+221F    0E                        PUSH        CS 
+2220    E8 00 00                  CALL        void far App::ResetPage() 
+2223    BB C3 09                  MOV         BX,offset L$433 
+2226    B9 00 00                  MOV         CX,App_DATA2 
+2229    89 F8                     MOV         AX,DI 
+222B    89 F2                     MOV         DX,SI 
+222D    9A 00 00 00 00            CALL        void far Page::SetTitle( char const far * ) 
+2232    8D 85 E0 1F               LEA         AX,0x1fe0[DI] 
+2236    89 F2                     MOV         DX,SI 
+2238    0E                        PUSH        CS 
+2239    E8 00 00                  CALL        char const far * far LoadTask::GetURL() 
+223C    89 FB                     MOV         BX,DI 
+223E    83 C3 42                  ADD         BX,0x0042 
+2241    89 5E FA                  MOV         word ptr -0x6[BP],BX 
+2244    89 C3                     MOV         BX,AX 
+2246    89 D1                     MOV         CX,DX 
+2248    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+224B    89 F2                     MOV         DX,SI 
+224D    9A 00 00 00 00            CALL        strcpy_ 
+2252    8D 85 22 1D               LEA         AX,0x1d22[DI] 
+2256    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
+2259    89 F1                     MOV         CX,SI 
+225B    89 F2                     MOV         DX,SI 
+225D    9A 00 00 00 00            CALL        void far AppInterface::UpdateAddressBar( URL const far & ) 
+2262    81 C7 F0 12               ADD         DI,0x12f0 
+2266    BB C9 09                  MOV         BX,offset L$434 
+2269    B9 00 00                  MOV         CX,App_DATA2 
+226C    89 F8                     MOV         AX,DI 
+226E    89 F2                     MOV         DX,SI 
+2270    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+2275    BB D0 09                  MOV         BX,offset L$435 
+2278    B9 00 00                  MOV         CX,App_DATA2 
+227B    89 F8                     MOV         AX,DI 
+227D    89 F2                     MOV         DX,SI 
+227F    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+2284    BB EC 09                  MOV         BX,offset L$436 
+2287    B9 00 00                  MOV         CX,App_DATA2 
+228A    89 F8                     MOV         AX,DI 
+228C    89 F2                     MOV         DX,SI 
+228E    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+2293    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
+2296    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
+2299    89 F8                     MOV         AX,DI 
+229B    89 F2                     MOV         DX,SI 
+229D    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+22A2    BB F1 09                  MOV         BX,offset L$437 
+22A5                          L$319:
+22A5    B9 00 00                  MOV         CX,App_DATA2 
+22A8    89 F8                     MOV         AX,DI 
+22AA    89 F2                     MOV         DX,SI 
+22AC    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+22B1    89 F8                     MOV         AX,DI 
+22B3    89 F2                     MOV         DX,SI 
+22B5    9A 00 00 00 00            CALL        void far HTMLParser::Finish() 
+22BA                          L$320:
+22BA    89 EC                     MOV         SP,BP 
+22BC    5D                        POP         BP 
+22BD    5F                        POP         DI 
+22BE    5E                        POP         SI 
+22BF    CB                        RETF        
+
+Routine Size: 187 bytes,    Routine Base: App_TEXT + 2205
+
+22C0                          void far App::ShowNoHTTPSPage():
+22C0    53                        PUSH        BX 
+22C1    51                        PUSH        CX 
+22C2    56                        PUSH        SI 
+22C3    57                        PUSH        DI 
+22C4    55                        PUSH        BP 
+22C5    89 E5                     MOV         BP,SP 
+22C7    83 EC 06                  SUB         SP,0x0006 
+22CA    89 C7                     MOV         DI,AX 
+22CC    89 D6                     MOV         SI,DX 
+22CE    0E                        PUSH        CS 
+22CF    E8 00 00                  CALL        void far App::ResetPage() 
+22D2    BB F9 09                  MOV         BX,offset L$438 
+22D5    B9 00 00                  MOV         CX,App_DATA2 
+22D8    89 F8                     MOV         AX,DI 
+22DA    89 F2                     MOV         DX,SI 
+22DC    9A 00 00 00 00            CALL        void far Page::SetTitle( char const far * ) 
+22E1    89 F8                     MOV         AX,DI 
+22E3    05 E0 1F                  ADD         AX,0x1fe0 
+22E6    89 46 FE                  MOV         word ptr -0x2[BP],AX 
+22E9    89 F2                     MOV         DX,SI 
+22EB    0E                        PUSH        CS 
+22EC    E8 00 00                  CALL        char const far * far LoadTask::GetURL() 
+22EF    89 FB                     MOV         BX,DI 
+22F1    83 C3 42                  ADD         BX,0x0042 
+22F4    89 5E FC                  MOV         word ptr -0x4[BP],BX 
+22F7    89 C3                     MOV         BX,AX 
+22F9    89 D1                     MOV         CX,DX 
+22FB    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
+22FE    89 F2                     MOV         DX,SI 
+2300    9A 00 00 00 00            CALL        strcpy_ 
+2305    8D 85 22 1D               LEA         AX,0x1d22[DI] 
+2309    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
+230C    89 F1                     MOV         CX,SI 
+230E    89 F2                     MOV         DX,SI 
+2310    9A 00 00 00 00            CALL        void far AppInterface::UpdateAddressBar( URL const far & ) 
+2315    89 F8                     MOV         AX,DI 
+2317    89 F2                     MOV         DX,SI 
+2319    0E                        PUSH        CS 
+231A    E8 00 00                  CALL        void far App::StopLoad() 
+231D    36 8B 1E 00 00            MOV         BX,word ptr SS:char const far * far frogFindURL 
+2322    36 8B 0E 02 00            MOV         CX,word ptr SS:char const far * far frogFindURL+0x2 
+2327    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
+232A    89 F2                     MOV         DX,SI 
+232C    9A 00 00 00 00            CALL        strcpy_ 
+2331    B8 E1 01                  MOV         AX,0x01e1 
+2334    50                        PUSH        AX 
+2335    8B 46 FE                  MOV         AX,word ptr -0x2[BP] 
+2338    89 F2                     MOV         DX,SI 
+233A    0E                        PUSH        CS 
+233B    E8 00 00                  CALL        char const far * far LoadTask::GetURL() 
+233E    89 FB                     MOV         BX,DI 
+2340    83 C3 61                  ADD         BX,0x0061 
+2343    89 5E FA                  MOV         word ptr -0x6[BP],BX 
+2346    89 C3                     MOV         BX,AX 
+2348    89 D1                     MOV         CX,DX 
+234A    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+234D    89 F2                     MOV         DX,SI 
+234F    9A 00 00 00 00            CALL        strncpy_ 
+2354    81 C7 F0 12               ADD         DI,0x12f0 
+2358    BB 0B 0A                  MOV         BX,offset L$439 
+235B    B9 00 00                  MOV         CX,App_DATA2 
+235E    89 F8                     MOV         AX,DI 
+2360    89 F2                     MOV         DX,SI 
+2362    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+2367    BB 12 0A                  MOV         BX,offset L$440 
+236A    B9 00 00                  MOV         CX,App_DATA2 
+236D    89 F8                     MOV         AX,DI 
+236F    89 F2                     MOV         DX,SI 
+2371    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+2376    BB 2D 0A                  MOV         BX,offset L$441 
+2379    B9 00 00                  MOV         CX,App_DATA2 
+237C    89 F8                     MOV         AX,DI 
+237E    89 F2                     MOV         DX,SI 
+2380    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+2385    BB 32 0A                  MOV         BX,offset L$442 
+2388    B9 00 00                  MOV         CX,App_DATA2 
+238B    89 F8                     MOV         AX,DI 
+238D    89 F2                     MOV         DX,SI 
+238F    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+2394    BB 61 0A                  MOV         BX,offset L$443 
+2397    B9 00 00                  MOV         CX,App_DATA2 
+239A    89 F8                     MOV         AX,DI 
+239C    89 F2                     MOV         DX,SI 
+239E    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+23A3    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
+23A6    89 F1                     MOV         CX,SI 
+23A8    89 F8                     MOV         AX,DI 
+23AA    89 F2                     MOV         DX,SI 
+23AC    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+23B1    BB 6B 0A                  MOV         BX,offset L$444 
+23B4    B9 00 00                  MOV         CX,App_DATA2 
+23B7    89 F8                     MOV         AX,DI 
+23B9    89 F2                     MOV         DX,SI 
+23BB    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+23C0    BB 8E 0A                  MOV         BX,offset L$445 
+23C3    B9 00 00                  MOV         CX,App_DATA2 
+23C6    89 F8                     MOV         AX,DI 
+23C8    89 F2                     MOV         DX,SI 
+23CA    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+23CF    89 F8                     MOV         AX,DI 
+23D1    89 F2                     MOV         DX,SI 
+23D3    9A 00 00 00 00            CALL        void far HTMLParser::Finish() 
+23D8    E9 6B E2                  JMP         L$44 
+
+Routine Size: 283 bytes,    Routine Base: App_TEXT + 22C0
+
+23DB                          void far App::PreviousPage():
+23DB    53                        PUSH        BX 
+23DC    56                        PUSH        SI 
+23DD    89 C6                     MOV         SI,AX 
+23DF    8E DA                     MOV         DS,DX 
+23E1    05 19 24                  ADD         AX,0x2419 
+23E4    3B 84 1A 26               CMP         AX,word ptr 0x261a[SI] 
+23E8    73 2F                     JAE         L$323 
+23EA    8D 84 19 24               LEA         AX,0x2419[SI] 
+23EE                          L$321:
+23EE    FF 8C 1A 26               DEC         word ptr 0x261a[SI] 
+23F2    3B 84 1A 26               CMP         AX,word ptr 0x261a[SI] 
+23F6    73 0B                     JAE         L$322 
+23F8    C4 9C 1A 26               LES         BX,dword ptr 0x261a[SI] 
+23FC    26 80 7F FF 00            CMP         byte ptr ES:-0x1[BX],0x00 
+2401    75 EB                     JNE         L$321 
+2403                          L$322:
+2403    31 C0                     XOR         AX,AX 
+2405    50                        PUSH        AX 
+2406    50                        PUSH        AX 
+2407    FF B4 1C 26               PUSH        word ptr 0x261c[SI] 
+240B    FF B4 1A 26               PUSH        word ptr 0x261a[SI] 
+240F    31 DB                     XOR         BX,BX 
+2411    89 F0                     MOV         AX,SI 
+2413    8C DA                     MOV         DX,DS 
+2415    0E                        PUSH        CS 
+2416    E8 00 00                  CALL        void far App::RequestNewPage( HTTPRequest::RequestType, char const far *, HTTPOptions far * ) 
+2419                          L$323:
+2419    5E                        POP         SI 
+241A    5B                        POP         BX 
+241B    CB                        RETF        
+
+Routine Size: 65 bytes,    Routine Base: App_TEXT + 23DB
+
+241C                          void far App::NextPage():
+241C    53                        PUSH        BX 
+241D    51                        PUSH        CX 
+241E    56                        PUSH        SI 
+241F    89 C6                     MOV         SI,AX 
+2421    89 D1                     MOV         CX,DX 
+2423    8E DA                     MOV         DS,DX 
+2425    C5 9C 1A 26               LDS         BX,dword ptr 0x261a[SI] 
+2429    80 3F 00                  CMP         byte ptr [BX],0x00 
+242C    75 03                     JNE         L$325 
+242E                          L$324:
+242E    E9 19 E2                  JMP         L$47 
+2431                          L$325:
+2431    89 D8                     MOV         AX,BX 
+2433    8C DA                     MOV         DX,DS 
+2435    9A 00 00 00 00            CALL        strlen_ 
+243A    8E D9                     MOV         DS,CX 
+243C    C5 94 1A 26               LDS         DX,dword ptr 0x261a[SI] 
+2440    89 C3                     MOV         BX,AX 
+2442    01 D3                     ADD         BX,DX 
+2444    1E                        PUSH        DS 
+2445    07                        POP         ES 
+2446    43                        INC         BX 
+2447    8D 84 19 26               LEA         AX,0x2619[SI] 
+244B    39 C3                     CMP         BX,AX 
+244D    73 DF                     JAE         L$324 
+244F    80 3F 00                  CMP         byte ptr [BX],0x00 
+2452    74 DA                     JE          L$324 
+2454    8E C1                     MOV         ES,CX 
+2456    26 89 9C 1A 26            MOV         word ptr ES:0x261a[SI],BX 
+245B    26 8C 9C 1C 26            MOV         word ptr ES:0x261c[SI],DS 
+2460    31 C0                     XOR         AX,AX 
+2462    50                        PUSH        AX 
+2463    50                        PUSH        AX 
+2464    8E D9                     MOV         DS,CX 
+2466    FF B4 1C 26               PUSH        word ptr 0x261c[SI] 
+246A    FF B4 1A 26               PUSH        word ptr 0x261a[SI] 
+246E    31 DB                     XOR         BX,BX 
+2470    89 F0                     MOV         AX,SI 
+2472    89 CA                     MOV         DX,CX 
+2474    0E                        PUSH        CS 
+2475    E8 00 00                  CALL        void far App::RequestNewPage( HTTPRequest::RequestType, char const far *, HTTPOptions far * ) 
+2478    EB B4                     JMP         L$324 
+
+Routine Size: 94 bytes,    Routine Base: App_TEXT + 241C
+
+247A                          void far App::ReloadPage():
+247A    53                        PUSH        BX 
+247B    56                        PUSH        SI 
+247C    89 C6                     MOV         SI,AX 
+247E    8E DA                     MOV         DS,DX 
+2480    C4 9C 1A 26               LES         BX,dword ptr 0x261a[SI] 
+2484    26 80 3F 00               CMP         byte ptr ES:[BX],0x00 
+2488    74 0E                     JE          L$326 
+248A    31 C0                     XOR         AX,AX 
+248C    50                        PUSH        AX 
+248D    50                        PUSH        AX 
+248E    06                        PUSH        ES 
+248F    53                        PUSH        BX 
+2490    31 DB                     XOR         BX,BX 
+2492    89 F0                     MOV         AX,SI 
+2494    0E                        PUSH        CS 
+2495    E8 00 00                  CALL        void far App::RequestNewPage( HTTPRequest::RequestType, char const far *, HTTPOptions far * ) 
+2498                          L$326:
+2498    5E                        POP         SI 
+2499    5B                        POP         BX 
+249A    CB                        RETF        
+
+Routine Size: 33 bytes,    Routine Base: App_TEXT + 247A
+
+249B                          void far App::LoadImageNodeContent( Node far * ):
+249B    56                        PUSH        SI 
+249C    57                        PUSH        DI 
+249D    55                        PUSH        BP 
+249E    89 E5                     MOV         BP,SP 
+24A0    50                        PUSH        AX 
+24A1    50                        PUSH        AX 
+24A2    89 C6                     MOV         SI,AX 
+24A4    8E DA                     MOV         DS,DX 
+24A6    89 DA                     MOV         DX,BX 
+24A8    8B 9C 14 24               MOV         BX,word ptr 0x2414[SI] 
+24AC    8B 84 16 24               MOV         AX,word ptr 0x2416[SI] 
+24B0    85 C0                     TEST        AX,AX 
+24B2    75 04                     JNE         L$327 
+24B4    85 DB                     TEST        BX,BX 
+24B6    74 1A                     JE          L$330 
+24B8                          L$327:
+24B8    8B 84 5A 02               MOV         AX,word ptr 0x25a[SI] 
+24BC    8B 9C 5C 02               MOV         BX,word ptr 0x25c[SI] 
+24C0    39 D9                     CMP         CX,BX 
+24C2    74 03                     JE          L$329 
+24C4                          L$328:
+24C4    E9 F3 FD                  JMP         L$320 
+24C7                          L$329:
+24C7    39 C2                     CMP         DX,AX 
+24C9    75 F9                     JNE         L$328 
+24CB    C6 84 13 24 01            MOV         byte ptr 0x2413[SI],0x01 
+24D0    EB F2                     JMP         L$328 
+24D2                          L$330:
+24D2    89 94 14 24               MOV         word ptr 0x2414[SI],DX 
+24D6    89 8C 16 24               MOV         word ptr 0x2416[SI],CX 
+24DA    8E C1                     MOV         ES,CX 
+24DC    89 D3                     MOV         BX,DX 
+24DE    26 8A 47 02               MOV         AL,byte ptr ES:0x2[BX] 
+24E2    24 7F                     AND         AL,0x7f 
+24E4    34 C0                     XOR         AL,0xc0 
+24E6    04 40                     ADD         AL,0x40 
+24E8    98                        CBW         
+24E9    89 C3                     MOV         BX,AX 
+24EB    D1 E3                     SHL         BX,0x01 
+24ED    D1 E3                     SHL         BX,0x01 
+24EF    36 C4 BF 00 00            LES         DI,dword ptr SS:NodeHandler far * far Node::nodeHandlers[][BX] 
+24F4    26 8B 1D                  MOV         BX,word ptr ES:[DI] 
+24F7    89 5E FC                  MOV         word ptr -0x4[BP],BX 
+24FA    26 8B 45 02               MOV         AX,word ptr ES:0x2[DI] 
+24FE    89 46 FE                  MOV         word ptr -0x2[BP],AX 
+2501    8D 84 F8 21               LEA         AX,0x21f8[SI] 
+2505    1E                        PUSH        DS 
+2506    50                        PUSH        AX 
+2507    89 D3                     MOV         BX,DX 
+2509    89 F8                     MOV         AX,DI 
+250B    8C C2                     MOV         DX,ES 
+250D    C5 76 FC                  LDS         SI,dword ptr -0x4[BP] 
+2510    FF 5C 20                  CALL        dword ptr 0x20[SI] 
+2513    EB AF                     JMP         L$328 
+
+Routine Size: 122 bytes,    Routine Base: App_TEXT + 249B
+
+2515                          void far VideoDriver::InvertVideoOutput():
+2515    53                        PUSH        BX 
+2516    51                        PUSH        CX 
+2517    56                        PUSH        SI 
+2518    57                        PUSH        DI 
+2519    55                        PUSH        BP 
+251A    89 E5                     MOV         BP,SP 
+251C    83 EC 10                  SUB         SP,0x0010 
+251F    89 C3                     MOV         BX,AX 
+2521    89 D1                     MOV         CX,DX 
+2523    8E DA                     MOV         DS,DX 
+2525    C5 77 04                  LDS         SI,dword ptr 0x4[BX] 
+2528    80 7C 08 00               CMP         byte ptr 0x8[SI],0x00 
+252C    74 03                     JE          L$331 
+252E    E9 15 E1                  JMP         L$44 
+2531                          L$331:
+2531    36 A0 00 00               MOV         AL,byte ptr SS:AppConfig far App::config 
+2535    D0 E8                     SHR         AL,0x01 
+2537    D0 E8                     SHR         AL,0x01 
+2539    24 01                     AND         AL,0x01 
+253B    75 04                     JNE         L$332 
+253D    B0 01                     MOV         AL,0x01 
+253F    EB 02                     JMP         L$333 
+2541                          L$332:
+2541    30 C0                     XOR         AL,AL 
+2543                          L$333:
+2543    24 01                     AND         AL,0x01 
+2545    36 80 26 00 00 FB         AND         byte ptr SS:AppConfig far App::config,0xfb 
+254B    D0 E0                     SHL         AL,0x01 
+254D    D0 E0                     SHL         AL,0x01 
+254F    36 08 06 00 00            OR          byte ptr SS:AppConfig far App::config,AL 
+2554    8E D9                     MOV         DS,CX 
+2556    8B 77 04                  MOV         SI,word ptr 0x4[BX] 
+2559    8B 47 06                  MOV         AX,word ptr 0x6[BX] 
+255C    8B 3F                     MOV         DI,word ptr [BX] 
+255E    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
+2561    89 76 F0                  MOV         word ptr -0x10[BP],SI 
+2564    89 46 F2                  MOV         word ptr -0xe[BP],AX 
+2567    31 C0                     XOR         AX,AX 
+2569    89 46 F4                  MOV         word ptr -0xc[BP],AX 
+256C    89 46 F6                  MOV         word ptr -0xa[BP],AX 
+256F    89 7E F8                  MOV         word ptr -0x8[BP],DI 
+2572    89 56 FA                  MOV         word ptr -0x6[BP],DX 
+2575    89 46 FC                  MOV         word ptr -0x4[BP],AX 
+2578    89 46 FE                  MOV         word ptr -0x2[BP],AX 
+257B    36 C5 36 00 00            LDS         SI,dword ptr SS:InputDriver far * far Platform::input 
+2580    C4 3C                     LES         DI,dword ptr [SI] 
+2582    89 F0                     MOV         AX,SI 
+2584    8C DA                     MOV         DX,DS 
+2586    26 FF 5D 0C               CALL        dword ptr ES:0xc[DI] 
+258A    C5 76 F0                  LDS         SI,dword ptr -0x10[BP] 
+258D    8B 74 0A                  MOV         SI,word ptr 0xa[SI] 
+2590    8B 7E F0                  MOV         DI,word ptr -0x10[BP] 
+2593    8E 5D 0C                  MOV         DS,word ptr 0xc[DI] 
+2596    8E C1                     MOV         ES,CX 
+2598    26 FF 77 02               PUSH        word ptr ES:0x2[BX] 
+259C    26 FF 37                  PUSH        word ptr ES:[BX] 
+259F    31 C0                     XOR         AX,AX 
+25A1    50                        PUSH        AX 
+25A2    50                        PUSH        AX 
+25A3    8C D1                     MOV         CX,SS 
+25A5    8D 5E F0                  LEA         BX,-0x10[BP] 
+25A8    89 F8                     MOV         AX,DI 
+25AA    8B 56 F2                  MOV         DX,word ptr -0xe[BP] 
+25AD    FF 5C 10                  CALL        dword ptr 0x10[SI] 
+25B0    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
+25B5    C4 37                     LES         SI,dword ptr [BX] 
+25B7    89 D8                     MOV         AX,BX 
+25B9    8C DA                     MOV         DX,DS 
+25BB    26 FF 5C 10               CALL        dword ptr ES:0x10[SI] 
+25BF    E9 84 E0                  JMP         L$44 
+
+Routine Size: 173 bytes,    Routine Base: App_TEXT + 2515
+
+25C2                          void far App::ShowDownloadProgressPage( char const far * ):
+25C2    56                        PUSH        SI 
+25C3    57                        PUSH        DI 
+25C4    55                        PUSH        BP 
+25C5    89 E5                     MOV         BP,SP 
+25C7    50                        PUSH        AX 
+25C8    50                        PUSH        AX 
+25C9    50                        PUSH        AX 
+25CA    89 D6                     MOV         SI,DX 
+25CC    89 5E FC                  MOV         word ptr -0x4[BP],BX 
+25CF    89 4E FE                  MOV         word ptr -0x2[BP],CX 
+25D2    0E                        PUSH        CS 
+25D3    E8 00 00                  CALL        void far App::ResetPage() 
+25D6    8B 7E FA                  MOV         DI,word ptr -0x6[BP] 
+25D9    81 C7 F0 12               ADD         DI,0x12f0 
+25DD    BB 96 0A                  MOV         BX,offset L$446 
+25E0    B9 00 00                  MOV         CX,App_DATA2 
+25E3    89 F8                     MOV         AX,DI 
+25E5    89 F2                     MOV         DX,SI 
+25E7    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+25EC    BB AB 0A                  MOV         BX,offset L$447 
+25EF    B9 00 00                  MOV         CX,App_DATA2 
+25F2    89 F8                     MOV         AX,DI 
+25F4    89 F2                     MOV         DX,SI 
+25F6    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+25FB    BB C0 0A                  MOV         BX,offset L$448 
+25FE    B9 00 00                  MOV         CX,App_DATA2 
+2601    89 F8                     MOV         AX,DI 
+2603    89 F2                     MOV         DX,SI 
+2605    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+260A    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
+260D    83 C3 42                  ADD         BX,0x0042 
+2610    89 F1                     MOV         CX,SI 
+2612    89 F8                     MOV         AX,DI 
+2614    89 F2                     MOV         DX,SI 
+2616    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+261B    BB C5 0A                  MOV         BX,offset L$449 
+261E    B9 00 00                  MOV         CX,App_DATA2 
+2621    89 F8                     MOV         AX,DI 
+2623    89 F2                     MOV         DX,SI 
+2625    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+262A    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
+262D    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
+2630    89 F8                     MOV         AX,DI 
+2632    89 F2                     MOV         DX,SI 
+2634    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+2639    BB CE 0A                  MOV         BX,offset L$450 
+263C    B9 00 00                  MOV         CX,App_DATA2 
+263F    89 F8                     MOV         AX,DI 
+2641    89 F2                     MOV         DX,SI 
+2643    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+2648    BB D3 0A                  MOV         BX,offset L$451 
+264B    B9 00 00                  MOV         CX,App_DATA2 
+264E    89 F8                     MOV         AX,DI 
+2650    89 F2                     MOV         DX,SI 
+2652    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+2657    BB ED 0A                  MOV         BX,offset L$452 
+265A    B9 00 00                  MOV         CX,App_DATA2 
+265D    89 F8                     MOV         AX,DI 
+265F    89 F2                     MOV         DX,SI 
+2661    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+2666    BB 13 0B                  MOV         BX,offset L$453 
+2669    B9 00 00                  MOV         CX,App_DATA2 
+266C    89 F8                     MOV         AX,DI 
+266E    89 F2                     MOV         DX,SI 
+2670    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+2675    BB 1B 0B                  MOV         BX,offset L$454 
+2678    E9 2A FC                  JMP         L$319 
+
+Routine Size: 185 bytes,    Routine Base: App_TEXT + 25C2
+
+267B                          void far App::ShowDownloadDialogPage():
+267B    53                        PUSH        BX 
+267C    51                        PUSH        CX 
 267D    56                        PUSH        SI 
-267E    89 C3                     MOV         BX,AX 
-2680    8E DA                     MOV         DS,DX 
-2682    80 BF 00 02 01            CMP         byte ptr 0x200[BX],0x01 
-2687    75 1F                     JNE         L$331 
-2689    8B 87 02 02               MOV         AX,word ptr 0x202[BX] 
-268D    8B 97 04 02               MOV         DX,word ptr 0x204[BX] 
-2691    85 D2                     TEST        DX,DX 
-2693    75 04                     JNE         L$330 
-2695    85 C0                     TEST        AX,AX 
-2697    74 0F                     JE          L$331 
-2699                          L$330:
-2699    89 C6                     MOV         SI,AX 
-269B    8E DA                     MOV         DS,DX 
-269D    8B 84 9A 08               MOV         AX,word ptr 0x89a[SI] 
-26A1    8B 94 9C 08               MOV         DX,word ptr 0x89c[SI] 
-26A5    5E                        POP         SI 
-26A6    5B                        POP         BX 
-26A7    CB                        RETF        
-26A8                          L$331:
-26A8    8B 87 0E 02               MOV         AX,word ptr 0x20e[BX] 
-26AC    8B 97 10 02               MOV         DX,word ptr 0x210[BX] 
-26B0    5E                        POP         SI 
-26B1    5B                        POP         BX 
-26B2    CB                        RETF        
+267E    57                        PUSH        DI 
+267F    55                        PUSH        BP 
+2680    89 E5                     MOV         BP,SP 
+2682    81 EC C2 00               SUB         SP,0x00c2 
+2686    50                        PUSH        AX 
+2687    52                        PUSH        DX 
+2688    81 ED 80 00               SUB         BP,0x0080 
+268C    89 C6                     MOV         SI,AX 
+268E    81 C6 F0 12               ADD         SI,0x12f0 
+2692    BB 33 0B                  MOV         BX,offset L$455 
+2695    B9 00 00                  MOV         CX,App_DATA2 
+2698    89 F0                     MOV         AX,SI 
+269A    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+269F    BB 48 0B                  MOV         BX,offset L$456 
+26A2    B9 00 00                  MOV         CX,App_DATA2 
+26A5    89 F0                     MOV         AX,SI 
+26A7    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+26AA    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+26AF    BB 74 0B                  MOV         BX,offset L$457 
+26B2    B9 00 00                  MOV         CX,App_DATA2 
+26B5    89 F0                     MOV         AX,SI 
+26B7    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+26BA    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+26BF    8B 7E BC                  MOV         DI,word ptr -0x44[BP] 
+26C2    81 C7 E0 1F               ADD         DI,0x1fe0 
+26C6    89 FB                     MOV         BX,DI 
+26C8    8B 4E BA                  MOV         CX,word ptr -0x46[BP] 
+26CB    89 F0                     MOV         AX,SI 
+26CD    89 CA                     MOV         DX,CX 
+26CF    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+26D4    BB 79 0B                  MOV         BX,offset L$458 
+26D7    B9 00 00                  MOV         CX,App_DATA2 
+26DA    89 F0                     MOV         AX,SI 
+26DC    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+26DF    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+26E4    89 F8                     MOV         AX,DI 
+26E6    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+26E9    0E                        PUSH        CS 
+26EA    E8 00 00                  CALL        char const far * far LoadTask::GetContentType() 
+26ED    89 C3                     MOV         BX,AX 
+26EF    89 D1                     MOV         CX,DX 
+26F1    89 F0                     MOV         AX,SI 
+26F3    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+26F6    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+26FB    8E 5E BA                  MOV         DS,word ptr -0x46[BP] 
+26FE    8B 7E BC                  MOV         DI,word ptr -0x44[BP] 
+2701    8B BD E2 21               MOV         DI,word ptr 0x21e2[DI] 
+2705    8B 5E BC                  MOV         BX,word ptr -0x44[BP] 
+2708    8E 9F E4 21               MOV         DS,word ptr 0x21e4[BX] 
+270C    8B 85 96 08               MOV         AX,word ptr 0x896[DI] 
+2710    89 46 7E                  MOV         word ptr 0x7e[BP],AX 
+2713    8B BD 98 08               MOV         DI,word ptr 0x898[DI] 
+2717    09 F8                     OR          AX,DI 
+2719    74 52                     JE          L$337 
+271B    BB 8F 0B                  MOV         BX,offset L$459 
+271E    B9 00 00                  MOV         CX,App_DATA2 
+2721    89 F0                     MOV         AX,SI 
+2723    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+2726    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+272B    85 FF                     TEST        DI,DI 
+272D    7C 09                     JL          L$334 
+272F    75 14                     JNE         L$335 
+2731    81 7E 7E E8 03            CMP         word ptr 0x7e[BP],0x03e8 
+2736    73 0D                     JAE         L$335 
+2738                          L$334:
+2738    57                        PUSH        DI 
+2739    FF 76 7E                  PUSH        word ptr 0x7e[BP] 
+273C    B8 00 00                  MOV         AX,App_DATA2 
+273F    50                        PUSH        AX 
+2740    B8 9A 0B                  MOV         AX,offset L$460 
+2743    EB 43                     JMP         L$339 
+2745                          L$335:
+2745    83 FF 0F                  CMP         DI,0x000f 
+2748    7C 09                     JL          L$336 
+274A    75 23                     JNE         L$338 
+274C    81 7E 7E 40 42            CMP         word ptr 0x7e[BP],0x4240 
+2751    73 1C                     JAE         L$338 
+2753                          L$336:
+2753    8B 46 7E                  MOV         AX,word ptr 0x7e[BP] 
+2756    89 FA                     MOV         DX,DI 
+2758    BB E8 03                  MOV         BX,0x03e8 
+275B    31 C9                     XOR         CX,CX 
+275D    9A 00 00 00 00            CALL        __I4D 
+2762    52                        PUSH        DX 
+2763    50                        PUSH        AX 
+2764    B8 00 00                  MOV         AX,App_DATA2 
+2767    50                        PUSH        AX 
+2768    B8 A3 0B                  MOV         AX,offset L$461 
+276B    EB 1B                     JMP         L$339 
+276D                          L$337:
+276D    EB 3E                     JMP         L$340 
+276F                          L$338:
+276F    8B 46 7E                  MOV         AX,word ptr 0x7e[BP] 
+2772    89 FA                     MOV         DX,DI 
+2774    BB 40 42                  MOV         BX,0x4240 
+2777    B9 0F 00                  MOV         CX,0x000f 
+277A    9A 00 00 00 00            CALL        __I4D 
+277F    52                        PUSH        DX 
+2780    50                        PUSH        AX 
+2781    B8 00 00                  MOV         AX,App_DATA2 
+2784    50                        PUSH        AX 
+2785    B8 A9 0B                  MOV         AX,offset L$462 
+2788                          L$339:
+2788    50                        PUSH        AX 
+2789    B8 20 00                  MOV         AX,0x0020 
+278C    50                        PUSH        AX 
+278D    8D 56 4E                  LEA         DX,0x4e[BP] 
+2790    16                        PUSH        SS 
+2791    52                        PUSH        DX 
+2792    9A 00 00 00 00            CALL        snprintf_ 
+2797    83 C4 0E                  ADD         SP,0x000e 
+279A    8B 46 BC                  MOV         AX,word ptr -0x44[BP] 
+279D    05 F0 12                  ADD         AX,0x12f0 
+27A0    8C D1                     MOV         CX,SS 
+27A2    8D 5E 4E                  LEA         BX,0x4e[BP] 
+27A5    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+27A8    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+27AD                          L$340:
+27AD    8B 4E BA                  MOV         CX,word ptr -0x46[BP] 
+27B0    8B 46 BC                  MOV         AX,word ptr -0x44[BP] 
+27B3    05 E0 1F                  ADD         AX,0x1fe0 
+27B6                          L$341:
+27B6    89 46 7C                  MOV         word ptr 0x7c[BP],AX 
+27B9    BB 2F 00                  MOV         BX,0x002f 
+27BC    8B 46 7C                  MOV         AX,word ptr 0x7c[BP] 
+27BF    89 CA                     MOV         DX,CX 
+27C1    9A 00 00 00 00            CALL        strchr_ 
+27C6    85 D2                     TEST        DX,DX 
+27C8    75 04                     JNE         L$342 
+27CA    85 C0                     TEST        AX,AX 
+27CC    74 05                     JE          L$343 
+27CE                          L$342:
+27CE    89 D1                     MOV         CX,DX 
+27D0    40                        INC         AX 
+27D1    EB E3                     JMP         L$341 
+27D3                          L$343:
+27D3    31 F6                     XOR         SI,SI 
+27D5    31 D2                     XOR         DX,DX 
+27D7    8E D9                     MOV         DS,CX 
+27D9    EB 0C                     JMP         L$345 
+27DB                          L$344:
+27DB    89 D7                     MOV         DI,DX 
+27DD    88 43 6E                  MOV         byte ptr 0x6e[BP+DI],AL 
+27E0    46                        INC         SI 
+27E1    42                        INC         DX 
+27E2    83 FA 08                  CMP         DX,0x0008 
+27E5    7D 0F                     JGE         L$346 
+27E7                          L$345:
+27E7    8B 7E 7C                  MOV         DI,word ptr 0x7c[BP] 
+27EA    01 D7                     ADD         DI,DX 
+27EC    8A 05                     MOV         AL,byte ptr [DI] 
+27EE    84 C0                     TEST        AL,AL 
+27F0    74 04                     JE          L$346 
+27F2    3C 2E                     CMP         AL,0x2e 
+27F4    75 E5                     JNE         L$344 
+27F6                          L$346:
+27F6    BB 2E 00                  MOV         BX,0x002e 
+27F9    8B 46 7C                  MOV         AX,word ptr 0x7c[BP] 
+27FC    89 CA                     MOV         DX,CX 
+27FE    9A 00 00 00 00            CALL        strchr_ 
+2803    89 C3                     MOV         BX,AX 
+2805    8E C2                     MOV         ES,DX 
+2807    85 D2                     TEST        DX,DX 
+2809    75 04                     JNE         L$347 
+280B    85 C0                     TEST        AX,AX 
+280D    74 14                     JE          L$349 
+280F                          L$347:
+280F    31 C0                     XOR         AX,AX 
+2811    06                        PUSH        ES 
+2812    1F                        POP         DS 
+2813                          L$348:
+2813    89 DF                     MOV         DI,BX 
+2815    01 C7                     ADD         DI,AX 
+2817    8A 15                     MOV         DL,byte ptr [DI] 
+2819    88 52 6E                  MOV         byte ptr 0x6e[BP+SI],DL 
+281C    46                        INC         SI 
+281D    40                        INC         AX 
+281E    3D 04 00                  CMP         AX,0x0004 
+2821    7C F0                     JL          L$348 
+2823                          L$349:
+2823    C6 42 6E 00               MOV         byte ptr 0x6e[BP+SI],0x00 
+2827    8B 76 BC                  MOV         SI,word ptr -0x44[BP] 
+282A    81 C6 F0 12               ADD         SI,0x12f0 
+282E    BB AF 0B                  MOV         BX,offset L$463 
+2831    B9 00 00                  MOV         CX,App_DATA2 
+2834    89 F0                     MOV         AX,SI 
+2836    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+2839    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+283E    BB B8 0B                  MOV         BX,offset L$464 
+2841    B9 00 00                  MOV         CX,App_DATA2 
+2844    89 F0                     MOV         AX,SI 
+2846    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+2849    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+284E    BB D4 0B                  MOV         BX,offset L$465 
+2851    B9 00 00                  MOV         CX,App_DATA2 
+2854    89 F0                     MOV         AX,SI 
+2856    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+2859    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+285E    BB 90 00                  MOV         BX,0x0090 
+2861    8C D2                     MOV         DX,SS 
+2863    8D 46 BE                  LEA         AX,-0x42[BP] 
+2866    9A 00 00 00 00            CALL        getcwd_ 
+286B    85 D2                     TEST        DX,DX 
+286D    75 2C                     JNE         L$350 
+286F    85 C0                     TEST        AX,AX 
+2871    75 28                     JNE         L$350 
+2873    BB 07 0C                  MOV         BX,offset L$466 
+2876    B9 00 00                  MOV         CX,App_DATA2 
+2879    89 F0                     MOV         AX,SI 
+287B    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+287E    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+2883    9A 00 00 00 00            CALL        __get_errno_ptr_ 
+2888    89 C7                     MOV         DI,AX 
+288A    8E DA                     MOV         DS,DX 
+288C    8B 05                     MOV         AX,word ptr [DI] 
+288E    9A 00 00 00 00            CALL        strerror_ 
+2893    89 C3                     MOV         BX,AX 
+2895    89 D1                     MOV         CX,DX 
+2897    89 F0                     MOV         AX,SI 
+2899    EB 3C                     JMP         L$352 
+289B                          L$350:
+289B    8C D1                     MOV         CX,SS 
+289D    8D 5E BE                  LEA         BX,-0x42[BP] 
+28A0    89 F0                     MOV         AX,SI 
+28A2    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+28A5    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+28AA    8C D2                     MOV         DX,SS 
+28AC    8D 46 BE                  LEA         AX,-0x42[BP] 
+28AF    9A 00 00 00 00            CALL        strlen_ 
+28B4    89 C7                     MOV         DI,AX 
+28B6    80 7B BD 5C               CMP         byte ptr -0x43[BP+DI],0x5c 
+28BA    74 10                     JE          L$351 
+28BC    BB 20 0C                  MOV         BX,offset L$467 
+28BF    B9 00 00                  MOV         CX,App_DATA2 
+28C2    89 F0                     MOV         AX,SI 
+28C4    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+28C7    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+28CC                          L$351:
+28CC    8B 46 BC                  MOV         AX,word ptr -0x44[BP] 
+28CF    05 F0 12                  ADD         AX,0x12f0 
+28D2    8C D1                     MOV         CX,SS 
+28D4    8D 5E 6E                  LEA         BX,0x6e[BP] 
+28D7                          L$352:
+28D7    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+28DA    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+28DF    8B 76 BC                  MOV         SI,word ptr -0x44[BP] 
+28E2    81 C6 F0 12               ADD         SI,0x12f0 
+28E6    BB 22 0C                  MOV         BX,offset L$468 
+28E9    B9 00 00                  MOV         CX,App_DATA2 
+28EC    89 F0                     MOV         AX,SI 
+28EE    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+28F1    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+28F6    BB 2A 0C                  MOV         BX,offset L$469 
+28F9    B9 00 00                  MOV         CX,App_DATA2 
+28FC    89 F0                     MOV         AX,SI 
+28FE    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+2901    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+2906    BB 2F 0C                  MOV         BX,offset L$470 
+2909    B9 00 00                  MOV         CX,App_DATA2 
+290C    89 F0                     MOV         AX,SI 
+290E    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+2911    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+2916    BB 57 0C                  MOV         BX,offset L$471 
+2919    B9 00 00                  MOV         CX,App_DATA2 
+291C    89 F0                     MOV         AX,SI 
+291E    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+2921    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+2926    BB 5F 0C                  MOV         BX,offset L$472 
+2929    B9 00 00                  MOV         CX,App_DATA2 
+292C    89 F0                     MOV         AX,SI 
+292E    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+2931    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
+2936    89 F0                     MOV         AX,SI 
+2938    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
+293B    9A 00 00 00 00            CALL        void far HTMLParser::Finish() 
+2940    8D A6 80 00               LEA         SP,0x80[BP] 
+2944    E9 01 DD                  JMP         L$45 
 
-Routine Size: 55 bytes,    Routine Base: App_TEXT + 267C
+Routine Size: 716 bytes,    Routine Base: App_TEXT + 267B
 
-26B3                          bool far LoadTask::IsDownloadComplete():
-26B3    53                        PUSH        BX 
-26B4    51                        PUSH        CX 
-26B5    56                        PUSH        SI 
-26B6    57                        PUSH        DI 
-26B7    89 C3                     MOV         BX,AX 
-26B9    8E DA                     MOV         DS,DX 
-26BB    80 BF 00 02 01            CMP         byte ptr 0x200[BX],0x01 
-26C0    75 50                     JNE         L$335 
-26C2    8B 97 02 02               MOV         DX,word ptr 0x202[BX] 
-26C6    8B 87 04 02               MOV         AX,word ptr 0x204[BX] 
-26CA    85 C0                     TEST        AX,AX 
-26CC    75 04                     JNE         L$332 
-26CE    85 D2                     TEST        DX,DX 
-26D0    74 40                     JE          L$335 
-26D2                          L$332:
-26D2    89 D6                     MOV         SI,DX 
-26D4    8E C0                     MOV         ES,AX 
-26D6    26 8B 8C 96 08            MOV         CX,word ptr ES:0x896[SI] 
-26DB    26 8B 84 98 08            MOV         AX,word ptr ES:0x898[SI] 
-26E0    26 8B BC 9A 08            MOV         DI,word ptr ES:0x89a[SI] 
-26E5    26 8B 94 9C 08            MOV         DX,word ptr ES:0x89c[SI] 
-26EA    80 BF 16 02 00            CMP         byte ptr 0x216[BX],0x00 
-26EF    75 2C                     JNE         L$337 
-26F1    26 8A 1C                  MOV         BL,byte ptr ES:[SI] 
-26F4    80 FB 03                  CMP         BL,0x03 
-26F7    74 24                     JE          L$337 
-26F9    85 C0                     TEST        AX,AX 
-26FB    7F 06                     JG          L$333 
-26FD    75 0E                     JNE         L$334 
-26FF    85 C9                     TEST        CX,CX 
-2701    76 0A                     JBE         L$334 
-2703                          L$333:
-2703    39 C2                     CMP         DX,AX 
-2705    7F 16                     JG          L$337 
-2707    75 04                     JNE         L$334 
-2709    39 CF                     CMP         DI,CX 
-270B    73 10                     JAE         L$337 
-270D                          L$334:
-270D    30 C0                     XOR         AL,AL 
-270F    E9 57 E1                  JMP         L$57 
-2712                          L$335:
-2712    8A 87 16 02               MOV         AL,byte ptr 0x216[BX] 
-2716    84 C0                     TEST        AL,AL 
-2718    75 03                     JNE         L$337 
-271A                          L$336:
-271A    E9 4C E1                  JMP         L$57 
-271D                          L$337:
-271D    B0 01                     MOV         AL,0x01 
-271F    EB F9                     JMP         L$336 
+2947                          void far App::ShowRequestedDownloadDialogPage():
+2947    53                        PUSH        BX 
+2948    51                        PUSH        CX 
+2949    56                        PUSH        SI 
+294A    57                        PUSH        DI 
+294B    55                        PUSH        BP 
+294C    89 E5                     MOV         BP,SP 
+294E    83 EC 06                  SUB         SP,0x0006 
+2951    89 C6                     MOV         SI,AX 
+2953    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+2956    0E                        PUSH        CS 
+2957    E8 00 00                  CALL        void far App::ResetPage() 
+295A    8D BC E0 1F               LEA         DI,0x1fe0[SI] 
+295E    89 F8                     MOV         AX,DI 
+2960    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+2963    0E                        PUSH        CS 
+2964    E8 00 00                  CALL        char const far * far LoadTask::GetURL() 
+2967    89 F3                     MOV         BX,SI 
+2969    83 C3 42                  ADD         BX,0x0042 
+296C    89 5E FA                  MOV         word ptr -0x6[BP],BX 
+296F    89 C3                     MOV         BX,AX 
+2971    89 D1                     MOV         CX,DX 
+2973    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+2976    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+2979    9A 00 00 00 00            CALL        strcpy_ 
+297E    89 F0                     MOV         AX,SI 
+2980    05 22 1D                  ADD         AX,0x1d22 
+2983    89 46 FC                  MOV         word ptr -0x4[BP],AX 
+2986    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
+2989    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
+298C    89 CA                     MOV         DX,CX 
+298E    9A 00 00 00 00            CALL        void far AppInterface::UpdateAddressBar( URL const far & ) 
+2993    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+2996    C7 84 14 24 00 00         MOV         word ptr 0x2414[SI],0x0000 
+299C    C7 84 16 24 00 00         MOV         word ptr 0x2416[SI],0x0000 
+29A2    31 C0                     XOR         AX,AX 
+29A4    50                        PUSH        AX 
+29A5    BB 77 0C                  MOV         BX,offset L$473 
+29A8    B9 00 00                  MOV         CX,App_DATA2 
+29AB    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
+29AE    8C DA                     MOV         DX,DS 
+29B0    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
+29B5    89 F0                     MOV         AX,SI 
+29B7    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+29BA    0E                        PUSH        CS 
+29BB    E8 00 00                  CALL        void far App::ShowDownloadDialogPage() 
+29BE    89 F8                     MOV         AX,DI 
+29C0    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+29C3    0E                        PUSH        CS 
+29C4    E8 00 00                  CALL        void far LoadTask::Stop() 
+29C7    E9 7C DC                  JMP         L$44 
 
-Routine Size: 110 bytes,    Routine Base: App_TEXT + 26B3
+Routine Size: 131 bytes,    Routine Base: App_TEXT + 2947
 
-2721                          void far App::RequestNewPage( HTTPRequest::RequestType, char const far *, HTTPOptions far * ):
-2721    51                        PUSH        CX 
-2722    56                        PUSH        SI 
-2723    57                        PUSH        DI 
-2724    55                        PUSH        BP 
-2725    89 E5                     MOV         BP,SP 
-2727    50                        PUSH        AX 
-2728    89 C6                     MOV         SI,AX 
-272A    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-272D    8B 7E 0C                  MOV         DI,word ptr 0xc[BP] 
-2730    8B 46 0E                  MOV         AX,word ptr 0xe[BP] 
-2733    85 C0                     TEST        AX,AX 
-2735    75 07                     JNE         L$339 
-2737    85 FF                     TEST        DI,DI 
-2739    75 03                     JNE         L$339 
-273B                          L$338:
-273B    E9 7E 00                  JMP         L$341 
-273E                          L$339:
-273E    8E D8                     MOV         DS,AX 
-2740    80 3D 00                  CMP         byte ptr [DI],0x00 
-2743    74 F6                     JE          L$338 
-2745    89 F0                     MOV         AX,SI 
-2747    0E                        PUSH        CS 
-2748    E8 00 00                  CALL        void far App::StopLoad() 
-274B    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-274E    C7 84 2E 26 00 00         MOV         word ptr 0x262e[SI],0x0000 
-2754    C7 84 30 26 00 00         MOV         word ptr 0x2630[SI],0x0000 
-275A    C6 84 11 24 00            MOV         byte ptr 0x2411[SI],0x00 
-275F    31 C0                     XOR         AX,AX 
-2761    50                        PUSH        AX 
-2762    FF 76 12                  PUSH        word ptr 0x12[BP] 
-2765    FF 76 10                  PUSH        word ptr 0x10[BP] 
-2768    FF 76 0E                  PUSH        word ptr 0xe[BP] 
-276B    57                        PUSH        DI 
-276C    88 D8                     MOV         AL,BL 
-276E    98                        CBW         
-276F    8D 94 E0 1F               LEA         DX,0x1fe0[SI] 
-2773    89 C3                     MOV         BX,AX 
-2775    89 D0                     MOV         AX,DX 
-2777    8C DA                     MOV         DX,DS 
-2779    0E                        PUSH        CS 
-277A    E8 00 00                  CALL        void far LoadTask::Load( HTTPRequest::RequestType, char const far *, HTTPOptions far *, int ) 
-277D    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2780    C6 84 10 24 01            MOV         byte ptr 0x2410[SI],0x01 
-2785    C7 84 14 24 00 00         MOV         word ptr 0x2414[SI],0x0000 
-278B    C7 84 16 24 00 00         MOV         word ptr 0x2416[SI],0x0000 
-2791    80 BC E0 21 01            CMP         byte ptr 0x21e0[SI],0x01 
-2796    75 24                     JNE         L$341 
-2798    8B 94 E2 21               MOV         DX,word ptr 0x21e2[SI] 
-279C    8B 84 E4 21               MOV         AX,word ptr 0x21e4[SI] 
-27A0    85 C0                     TEST        AX,AX 
-27A2    75 04                     JNE         L$340 
-27A4    85 D2                     TEST        DX,DX 
-27A6    74 14                     JE          L$341 
-27A8                          L$340:
-27A8    31 C0                     XOR         AX,AX 
-27AA    50                        PUSH        AX 
-27AB    8D 84 22 1D               LEA         AX,0x1d22[SI] 
-27AF    BB EF 0B                  MOV         BX,offset L$603 
-27B2    B9 00 00                  MOV         CX,App_DATA2 
-27B5    8C DA                     MOV         DX,DS 
-27B7    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
-27BC                          L$341:
-27BC    89 EC                     MOV         SP,BP 
-27BE                          L$342:
-27BE    5D                        POP         BP 
-27BF    5F                        POP         DI 
-27C0    5E                        POP         SI 
-27C1    59                        POP         CX 
-27C2    CA 08 00                  RETF        0x0008 
+29CA                          void far App::BeginFileDownload( char const far * ):
+29CA    56                        PUSH        SI 
+29CB    57                        PUSH        DI 
+29CC    55                        PUSH        BP 
+29CD    89 E5                     MOV         BP,SP 
+29CF    83 EC 08                  SUB         SP,0x0008 
+29D2    89 C6                     MOV         SI,AX 
+29D4    89 56 FE                  MOV         word ptr -0x2[BP],DX 
+29D7    89 DF                     MOV         DI,BX 
+29D9    89 4E F8                  MOV         word ptr -0x8[BP],CX 
+29DC    BB 8C 0C                  MOV         BX,offset L$474 
+29DF    B9 00 00                  MOV         CX,App_DATA2 
+29E2    89 F8                     MOV         AX,DI 
+29E4    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
+29E7    9A 00 00 00 00            CALL        fopen_ 
+29EC    89 46 FA                  MOV         word ptr -0x6[BP],AX 
+29EF    89 56 FC                  MOV         word ptr -0x4[BP],DX 
+29F2    85 D2                     TEST        DX,DX 
+29F4    75 07                     JNE         L$354 
+29F6    85 C0                     TEST        AX,AX 
+29F8    75 03                     JNE         L$354 
+29FA                          L$353:
+29FA    E9 BD F8                  JMP         L$320 
+29FD                          L$354:
+29FD    89 FB                     MOV         BX,DI 
+29FF    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
+2A02    89 F0                     MOV         AX,SI 
+2A04    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+2A07    0E                        PUSH        CS 
+2A08    E8 00 00                  CALL        void far App::ShowDownloadProgressPage( char const far * ) 
+2A0B    31 C0                     XOR         AX,AX 
+2A0D    50                        PUSH        AX 
+2A0E    50                        PUSH        AX 
+2A0F    50                        PUSH        AX 
+2A10    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
+2A14    FF 76 FE                  PUSH        word ptr -0x2[BP] 
+2A17    50                        PUSH        AX 
+2A18    31 DB                     XOR         BX,BX 
+2A1A    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+2A1D    0E                        PUSH        CS 
+2A1E    E8 00 00                  CALL        void far LoadTask::Load( HTTPRequest::RequestType, char const far *, HTTPOptions far *, int ) 
+2A21    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
+2A24    C6 84 10 24 01            MOV         byte ptr 0x2410[SI],0x01 
+2A29    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
+2A2C    89 84 EA 21               MOV         word ptr 0x21ea[SI],AX 
+2A30    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
+2A33    89 84 EC 21               MOV         word ptr 0x21ec[SI],AX 
+2A37    BB 01 00                  MOV         BX,0x0001 
+2A3A    89 F0                     MOV         AX,SI 
+2A3C    8C DA                     MOV         DX,DS 
+2A3E    0E                        PUSH        CS 
+2A3F    E8 00 00                  CALL        void far App::SetBulkTransferActive( bool ) 
+2A42    31 C0                     XOR         AX,AX 
+2A44    50                        PUSH        AX 
+2A45    8D 84 22 1D               LEA         AX,0x1d22[SI] 
+2A49    BB 8F 0C                  MOV         BX,offset L$475 
+2A4C    B9 00 00                  MOV         CX,App_DATA2 
+2A4F    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
+2A52    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
+2A57    EB A1                     JMP         L$353 
 
-Routine Size: 164 bytes,    Routine Base: App_TEXT + 2721
+Routine Size: 143 bytes,    Routine Base: App_TEXT + 29CA
 
-27C5                          void far App::OpenURL( HTTPRequest::RequestType, char const far *, HTTPOptions far * ):
-27C5    51                        PUSH        CX 
-27C6    56                        PUSH        SI 
-27C7    57                        PUSH        DI 
-27C8    55                        PUSH        BP 
-27C9    89 E5                     MOV         BP,SP 
-27CB    89 C7                     MOV         DI,AX 
-27CD    89 D6                     MOV         SI,DX 
-27CF    88 D8                     MOV         AL,BL 
-27D1    FF 76 12                  PUSH        word ptr 0x12[BP] 
-27D4    FF 76 10                  PUSH        word ptr 0x10[BP] 
-27D7    FF 76 0E                  PUSH        word ptr 0xe[BP] 
-27DA    FF 76 0C                  PUSH        word ptr 0xc[BP] 
-27DD    98                        CBW         
-27DE    89 C3                     MOV         BX,AX 
-27E0    89 F8                     MOV         AX,DI 
-27E2    0E                        PUSH        CS 
-27E3    E8 00 00                  CALL        void far App::RequestNewPage( HTTPRequest::RequestType, char const far *, HTTPOptions far * ) 
-27E6    8B 5E 0C                  MOV         BX,word ptr 0xc[BP] 
-27E9    8B 4E 0E                  MOV         CX,word ptr 0xe[BP] 
-27EC    89 F8                     MOV         AX,DI 
-27EE    89 F2                     MOV         DX,SI 
-27F0    0E                        PUSH        CS 
-27F1    E8 00 00                  CALL        void far App::AddPageHistoryEntry( char const far * ) 
-27F4    EB C8                     JMP         L$342 
+2A59                          void far App::CancelFileDownload():
+2A59    53                        PUSH        BX 
+2A5A    51                        PUSH        CX 
+2A5B    56                        PUSH        SI 
+2A5C    89 C3                     MOV         BX,AX 
+2A5E    89 D6                     MOV         SI,DX 
+2A60    8E DA                     MOV         DS,DX 
+2A62    8B 87 EA 21               MOV         AX,word ptr 0x21ea[BX] 
+2A66    8B 97 EC 21               MOV         DX,word ptr 0x21ec[BX] 
+2A6A    85 D2                     TEST        DX,DX 
+2A6C    75 07                     JNE         L$356 
+2A6E    85 C0                     TEST        AX,AX 
+2A70    75 03                     JNE         L$356 
+2A72                          L$355:
+2A72    E9 D5 DB                  JMP         L$47 
+2A75                          L$356:
+2A75    89 D8                     MOV         AX,BX 
+2A77    89 F2                     MOV         DX,SI 
+2A79    0E                        PUSH        CS 
+2A7A    E8 00 00                  CALL        void far App::StopLoad() 
+2A7D    31 C0                     XOR         AX,AX 
+2A7F    50                        PUSH        AX 
+2A80    8D 87 22 1D               LEA         AX,0x1d22[BX] 
+2A84    BB A7 0C                  MOV         BX,offset L$476 
+2A87    B9 00 00                  MOV         CX,App_DATA2 
+2A8A    89 F2                     MOV         DX,SI 
+2A8C    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
+2A91    EB DF                     JMP         L$355 
 
-Routine Size: 49 bytes,    Routine Base: App_TEXT + 27C5
-
-27F6                          void far App::AddPageHistoryEntry( char const far * ):
-27F6    56                        PUSH        SI 
-27F7    57                        PUSH        DI 
-27F8    55                        PUSH        BP 
-27F9    89 E5                     MOV         BP,SP 
-27FB    83 EC 0A                  SUB         SP,0x000a 
-27FE    89 C6                     MOV         SI,AX 
-2800    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-2803    89 DF                     MOV         DI,BX 
-2805    89 4E FC                  MOV         word ptr -0x4[BP],CX 
-2808    85 C9                     TEST        CX,CX 
-280A    75 04                     JNE         L$343 
-280C    85 DB                     TEST        BX,BX 
-280E    74 68                     JE          L$345 
-2810                          L$343:
-2810    8E D9                     MOV         DS,CX 
-2812    80 3D 00                  CMP         byte ptr [DI],0x00 
-2815    74 61                     JE          L$345 
-2817    89 D8                     MOV         AX,BX 
-2819    89 CA                     MOV         DX,CX 
-281B    9A 00 00 00 00            CALL        strlen_ 
-2820    40                        INC         AX 
-2821    89 46 F6                  MOV         word ptr -0xa[BP],AX 
-2824    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2827    C5 9C 1A 26               LDS         BX,dword ptr 0x261a[SI] 
-282B    80 3F 00                  CMP         byte ptr [BX],0x00 
-282E    74 11                     JE          L$344 
-2830    89 D8                     MOV         AX,BX 
-2832    8C DA                     MOV         DX,DS 
-2834    9A 00 00 00 00            CALL        strlen_ 
-2839    40                        INC         AX 
-283A    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-283D    01 84 1A 26               ADD         word ptr 0x261a[SI],AX 
-2841                          L$344:
-2841    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2844    8B 94 1A 26               MOV         DX,word ptr 0x261a[SI] 
-2848    03 56 F6                  ADD         DX,word ptr -0xa[BP] 
-284B    8D 84 19 26               LEA         AX,0x2619[SI] 
-284F    39 C2                     CMP         DX,AX 
-2851    76 51                     JBE         L$347 
-2853    8D 84 19 24               LEA         AX,0x2419[SI] 
-2857    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-285A    8C DA                     MOV         DX,DS 
-285C    9A 00 00 00 00            CALL        strlen_ 
-2861    89 46 F8                  MOV         word ptr -0x8[BP],AX 
-2864    85 C0                     TEST        AX,AX 
-2866    75 13                     JNE         L$346 
-2868    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-286B    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-286E    89 84 1A 26               MOV         word ptr 0x261a[SI],AX 
-2872    8C 9C 1C 26               MOV         word ptr 0x261c[SI],DS 
-2876    EB 2C                     JMP         L$347 
-2878                          L$345:
-2878    E9 10 0B                  JMP         L$421 
-287B                          L$346:
-287B    B8 00 02                  MOV         AX,0x0200 
-287E    2B 46 F8                  SUB         AX,word ptr -0x8[BP] 
-2881    48                        DEC         AX 
-2882    50                        PUSH        AX 
-2883    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
-2886    03 5E F8                  ADD         BX,word ptr -0x8[BP] 
-2889    43                        INC         BX 
-288A    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
-288D    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-2890    89 CA                     MOV         DX,CX 
-2892    9A 00 00 00 00            CALL        memmove_ 
-2897    8B 46 F8                  MOV         AX,word ptr -0x8[BP] 
-289A    40                        INC         AX 
-289B    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-289E    29 84 1A 26               SUB         word ptr 0x261a[SI],AX 
-28A2    EB 9D                     JMP         L$344 
-28A4                          L$347:
-28A4    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-28A7    8B 84 1A 26               MOV         AX,word ptr 0x261a[SI] 
-28AB    8B 94 1C 26               MOV         DX,word ptr 0x261c[SI] 
-28AF    89 FB                     MOV         BX,DI 
-28B1    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-28B4    9A 00 00 00 00            CALL        strcpy_ 
-28B9    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-28BC    8B 84 1A 26               MOV         AX,word ptr 0x261a[SI] 
-28C0    8B 94 1C 26               MOV         DX,word ptr 0x261c[SI] 
-28C4    03 46 F6                  ADD         AX,word ptr -0xa[BP] 
-28C7    8D 9C 19 24               LEA         BX,0x2419[SI] 
-28CB    89 C1                     MOV         CX,AX 
-28CD    29 D9                     SUB         CX,BX 
-28CF    BB 00 02                  MOV         BX,0x0200 
-28D2    29 CB                     SUB         BX,CX 
-28D4    89 D9                     MOV         CX,BX 
-28D6    31 DB                     XOR         BX,BX 
-28D8    9A 00 00 00 00            CALL        memset_ 
-28DD    EB 99                     JMP         L$345 
-
-Routine Size: 233 bytes,    Routine Base: App_TEXT + 27F6
-
-28DF                          void far App::DownloadURL( char const far * ):
-28DF    56                        PUSH        SI 
-28E0    57                        PUSH        DI 
-28E1    89 C6                     MOV         SI,AX 
-28E3    89 D7                     MOV         DI,DX 
-28E5    85 C9                     TEST        CX,CX 
-28E7    75 04                     JNE         L$348 
-28E9    85 DB                     TEST        BX,BX 
-28EB    74 07                     JE          L$349 
-28ED                          L$348:
-28ED    8E D9                     MOV         DS,CX 
-28EF    80 3F 00                  CMP         byte ptr [BX],0x00 
-28F2    75 17                     JNE         L$350 
-28F4                          L$349:
-28F4    31 C0                     XOR         AX,AX 
-28F6    50                        PUSH        AX 
-28F7    8D 84 22 1D               LEA         AX,0x1d22[SI] 
-28FB    BB 07 0C                  MOV         BX,offset L$604 
-28FE    B9 00 00                  MOV         CX,App_DATA2 
-2901    89 FA                     MOV         DX,DI 
-2903    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
-2908    5F                        POP         DI 
-2909    5E                        POP         SI 
-290A    CB                        RETF        
-290B                          L$350:
-290B    31 C0                     XOR         AX,AX 
-290D    50                        PUSH        AX 
-290E    50                        PUSH        AX 
-290F    51                        PUSH        CX 
-2910    53                        PUSH        BX 
-2911    31 DB                     XOR         BX,BX 
-2913    89 F0                     MOV         AX,SI 
-2915    0E                        PUSH        CS 
-2916    E8 00 00                  CALL        void far App::RequestNewPage( HTTPRequest::RequestType, char const far *, HTTPOptions far * ) 
-2919    8E DF                     MOV         DS,DI 
-291B    C6 84 11 24 01            MOV         byte ptr 0x2411[SI],0x01 
-2920    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
-2924    89 FA                     MOV         DX,DI 
-2926    0E                        PUSH        CS 
-2927    E8 00 00                  CALL        char const far * far LoadTask::GetURL() 
-292A    89 C3                     MOV         BX,AX 
-292C    89 D1                     MOV         CX,DX 
-292E    89 F0                     MOV         AX,SI 
-2930    89 FA                     MOV         DX,DI 
-2932    0E                        PUSH        CS 
-2933    E8 00 00                  CALL        void far App::AddPageHistoryEntry( char const far * ) 
-2936    5F                        POP         DI 
-2937    5E                        POP         SI 
-2938    CB                        RETF        
-
-Routine Size: 90 bytes,    Routine Base: App_TEXT + 28DF
-
-2939                          void far App::StopLoad():
-2939    53                        PUSH        BX 
-293A    51                        PUSH        CX 
-293B    56                        PUSH        SI 
-293C    89 C6                     MOV         SI,AX 
-293E    89 D1                     MOV         CX,DX 
-2940    31 DB                     XOR         BX,BX 
-2942    0E                        PUSH        CS 
-2943    E8 00 00                  CALL        void far App::SetBulkTransferActive( bool ) 
-2946    8E D9                     MOV         DS,CX 
-2948    C6 84 11 24 00            MOV         byte ptr 0x2411[SI],0x00 
-294D    C6 84 13 24 00            MOV         byte ptr 0x2413[SI],0x00 
-2952    C7 84 14 24 00 00         MOV         word ptr 0x2414[SI],0x0000 
-2958    C7 84 16 24 00 00         MOV         word ptr 0x2416[SI],0x0000 
-295E    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
-2962    89 CA                     MOV         DX,CX 
-2964    0E                        PUSH        CS 
-2965    E8 00 00                  CALL        void far LoadTask::Stop() 
-2968    8D 84 F8 21               LEA         AX,0x21f8[SI] 
-296C    89 CA                     MOV         DX,CX 
-296E    0E                        PUSH        CS 
-296F    E8 00 00                  CALL        void far LoadTask::Stop() 
-2972    E9 F5 DE                  JMP         L$58 
-
-Routine Size: 60 bytes,    Routine Base: App_TEXT + 2939
-
-2975                          void far App::FinishFileDownload():
-2975    53                        PUSH        BX 
-2976    51                        PUSH        CX 
-2977    56                        PUSH        SI 
-2978    57                        PUSH        DI 
-2979    55                        PUSH        BP 
-297A    89 E5                     MOV         BP,SP 
-297C    83 EC 68                  SUB         SP,0x0068 
-297F    89 C6                     MOV         SI,AX 
-2981    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-2984    8E DA                     MOV         DS,DX 
-2986    8B 84 EA 21               MOV         AX,word ptr 0x21ea[SI] 
-298A    8B 94 EC 21               MOV         DX,word ptr 0x21ec[SI] 
-298E    85 D2                     TEST        DX,DX 
-2990    75 07                     JNE         L$351 
-2992    85 C0                     TEST        AX,AX 
-2994    75 03                     JNE         L$351 
-2996    E9 CD DE                  JMP         L$55 
-2999                          L$351:
-2999    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
-299D    8C DA                     MOV         DX,DS 
-299F    0E                        PUSH        CS 
-29A0    E8 00 00                  CALL        long far LoadTask::GetBytesDownloaded() 
-29A3    89 46 F8                  MOV         word ptr -0x8[BP],AX 
-29A6    89 56 FA                  MOV         word ptr -0x6[BP],DX 
-29A9    9A 00 00 00 00            CALL        clock_ 
-29AE    89 C7                     MOV         DI,AX 
-29B0    89 D3                     MOV         BX,DX 
-29B2    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-29B5    8B 84 24 26               MOV         AX,word ptr 0x2624[SI] 
-29B9    0B 84 22 26               OR          AX,word ptr 0x2622[SI] 
-29BD    74 0A                     JE          L$352 
-29BF    8B 84 22 26               MOV         AX,word ptr 0x2622[SI] 
-29C3    8B 94 24 26               MOV         DX,word ptr 0x2624[SI] 
-29C7    EB 08                     JMP         L$353 
-29C9                          L$352:
-29C9    8B 84 1E 26               MOV         AX,word ptr 0x261e[SI] 
-29CD    8B 94 20 26               MOV         DX,word ptr 0x2620[SI] 
-29D1                          L$353:
-29D1    89 D1                     MOV         CX,DX 
-29D3    09 C1                     OR          CX,AX 
-29D5    74 0B                     JE          L$354 
-29D7    29 C7                     SUB         DI,AX 
-29D9    89 7E FC                  MOV         word ptr -0x4[BP],DI 
-29DC    89 DF                     MOV         DI,BX 
-29DE    19 D7                     SBB         DI,DX 
-29E0    EB 05                     JMP         L$355 
-29E2                          L$354:
-29E2    89 4E FC                  MOV         word ptr -0x4[BP],CX 
-29E5    31 FF                     XOR         DI,DI 
-29E7                          L$355:
-29E7    57                        PUSH        DI 
-29E8    FF 76 FC                  PUSH        word ptr -0x4[BP] 
-29EB    FF 76 FA                  PUSH        word ptr -0x6[BP] 
-29EE    FF 76 F8                  PUSH        word ptr -0x8[BP] 
-29F1    BB 60 00                  MOV         BX,0x0060 
-29F4    8C D2                     MOV         DX,SS 
-29F6    8D 46 98                  LEA         AX,-0x68[BP] 
-29F9    E8 00 00                  CALL        void far FormatDownloadResult( char far *, int, long, long unsigned ) 
-29FC    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-2A00    D0 E8                     SHR         AL,0x01 
-2A02    D0 E8                     SHR         AL,0x01 
-2A04    24 01                     AND         AL,0x01 
-2A06    74 33                     JE          L$356 
-2A08    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-2A0B    89 FA                     MOV         DX,DI 
-2A0D    BB E8 03                  MOV         BX,0x03e8 
-2A10    31 C9                     XOR         CX,CX 
-2A12    9A 00 00 00 00            CALL        __I4M 
-2A17    BB E8 03                  MOV         BX,0x03e8 
-2A1A    31 C9                     XOR         CX,CX 
-2A1C    9A 00 00 00 00            CALL        __I4D 
-2A21    52                        PUSH        DX 
-2A22    50                        PUSH        AX 
-2A23    57                        PUSH        DI 
-2A24    FF 76 FC                  PUSH        word ptr -0x4[BP] 
-2A27    FF 76 FA                  PUSH        word ptr -0x6[BP] 
-2A2A    FF 76 F8                  PUSH        word ptr -0x8[BP] 
-2A2D    B8 00 00                  MOV         AX,App_DATA2 
-2A30    50                        PUSH        AX 
-2A31    B8 1A 0C                  MOV         AX,offset L$605 
-2A34    50                        PUSH        AX 
-2A35    E8 00 00                  CALL        void far NetworkStatsLog( char const far *, ... ) 
-2A38    83 C4 10                  ADD         SP,0x0010 
-2A3B                          L$356:
-2A3B    31 DB                     XOR         BX,BX 
-2A3D    89 F0                     MOV         AX,SI 
-2A3F    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-2A42    0E                        PUSH        CS 
-2A43    E8 00 00                  CALL        void far App::SetBulkTransferActive( bool ) 
-2A46    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2A49    8B 84 EA 21               MOV         AX,word ptr 0x21ea[SI] 
-2A4D    8B 94 EC 21               MOV         DX,word ptr 0x21ec[SI] 
-2A51    C7 84 EA 21 00 00         MOV         word ptr 0x21ea[SI],0x0000 
-2A57    C7 84 EC 21 00 00         MOV         word ptr 0x21ec[SI],0x0000 
-2A5D    9A 00 00 00 00            CALL        fclose_ 
-2A62    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
-2A66    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-2A69    0E                        PUSH        CS 
-2A6A    E8 00 00                  CALL        void far LoadTask::Stop() 
-2A6D    31 C0                     XOR         AX,AX 
-2A6F    50                        PUSH        AX 
-2A70    8D 84 22 1D               LEA         AX,0x1d22[SI] 
-2A74    8C D1                     MOV         CX,SS 
-2A76    8D 5E 98                  LEA         BX,-0x68[BP] 
-2A79    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-2A7C    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
-2A81    E9 E2 DD                  JMP         L$55 
-
-Routine Size: 271 bytes,    Routine Base: App_TEXT + 2975
-
-2A84                          void far App::SetBulkTransferActive( bool ):
-2A84    51                        PUSH        CX 
-2A85    56                        PUSH        SI 
-2A86    57                        PUSH        DI 
-2A87    55                        PUSH        BP 
-2A88    89 E5                     MOV         BP,SP 
-2A8A    50                        PUSH        AX 
-2A8B    89 C6                     MOV         SI,AX 
-2A8D    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-2A90    88 D9                     MOV         CL,BL 
-2A92    8E DA                     MOV         DS,DX 
-2A94    3A 9C 12 24               CMP         BL,byte ptr 0x2412[SI] 
-2A98    74 08                     JE          L$357 
-2A9A    84 DB                     TEST        BL,BL 
-2A9C    74 07                     JE          L$358 
-2A9E    B0 01                     MOV         AL,0x01 
-2AA0    EB 05                     JMP         L$359 
-2AA2                          L$357:
-2AA2    E9 02 01                  JMP         L$366 
-2AA5                          L$358:
-2AA5    30 C0                     XOR         AL,AL 
-2AA7                          L$359:
-2AA7    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2AAA    88 84 12 24               MOV         byte ptr 0x2412[SI],AL 
-2AAE    8D BC E0 1F               LEA         DI,0x1fe0[SI] 
-2AB2    84 C9                     TEST        CL,CL 
-2AB4    75 03                     JNE         L$360 
-2AB6    E9 91 00                  JMP         L$361 
-2AB9                          L$360:
-2AB9    9A 00 00 00 00            CALL        clock_ 
-2ABE    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2AC1    89 84 1E 26               MOV         word ptr 0x261e[SI],AX 
-2AC5    89 94 20 26               MOV         word ptr 0x2620[SI],DX 
-2AC9    C7 84 22 26 00 00         MOV         word ptr 0x2622[SI],0x0000 
-2ACF    C7 84 24 26 00 00         MOV         word ptr 0x2624[SI],0x0000 
-2AD5    8B 84 1E 26               MOV         AX,word ptr 0x261e[SI] 
-2AD9    8B 94 20 26               MOV         DX,word ptr 0x2620[SI] 
-2ADD    89 84 26 26               MOV         word ptr 0x2626[SI],AX 
-2AE1    89 94 28 26               MOV         word ptr 0x2628[SI],DX 
-2AE5    89 F8                     MOV         AX,DI 
-2AE7    8C DA                     MOV         DX,DS 
-2AE9    0E                        PUSH        CS 
-2AEA    E8 00 00                  CALL        long far LoadTask::GetBytesDownloaded() 
-2AED    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2AF0    89 84 2A 26               MOV         word ptr 0x262a[SI],AX 
-2AF4    89 94 2C 26               MOV         word ptr 0x262c[SI],DX 
-2AF8    C7 84 32 26 00 00         MOV         word ptr 0x2632[SI],0x0000 
-2AFE    C7 84 34 26 00 00         MOV         word ptr 0x2634[SI],0x0000 
-2B04    C7 84 36 26 00 00         MOV         word ptr 0x2636[SI],0x0000 
-2B0A    C7 84 38 26 00 00         MOV         word ptr 0x2638[SI],0x0000 
-2B10    C7 84 3A 26 00 00         MOV         word ptr 0x263a[SI],0x0000 
-2B16    C7 84 3C 26 00 00         MOV         word ptr 0x263c[SI],0x0000 
-2B1C    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-2B20    D0 E8                     SHR         AL,0x01 
-2B22    D0 E8                     SHR         AL,0x01 
-2B24    24 01                     AND         AL,0x01 
-2B26    74 52                     JE          L$362 
-2B28    36 FF 36 06 00            PUSH        word ptr SS:AppConfig far App::config+0x6 
-2B2D    36 FF 36 04 00            PUSH        word ptr SS:AppConfig far App::config+0x4 
-2B32    FF B4 2C 26               PUSH        word ptr 0x262c[SI] 
-2B36    FF B4 2A 26               PUSH        word ptr 0x262a[SI] 
-2B3A    B8 00 00                  MOV         AX,App_DATA2 
-2B3D    50                        PUSH        AX 
-2B3E    B8 3E 0C                  MOV         AX,offset L$606 
-2B41    50                        PUSH        AX 
-2B42    E8 00 00                  CALL        void far NetworkStatsLog( char const far *, ... ) 
-2B45    83 C4 0C                  ADD         SP,0x000c 
-2B48    EB 30                     JMP         L$362 
-2B4A                          L$361:
-2B4A    BB 01 00                  MOV         BX,0x0001 
-2B4D    89 F0                     MOV         AX,SI 
-2B4F    8C DA                     MOV         DX,DS 
-2B51    0E                        PUSH        CS 
-2B52    E8 00 00                  CALL        void far App::MaybeLogBulkTransferStats( bool ) 
-2B55    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-2B59    D0 E8                     SHR         AL,0x01 
-2B5B    D0 E8                     SHR         AL,0x01 
-2B5D    24 01                     AND         AL,0x01 
-2B5F    74 19                     JE          L$362 
-2B61    89 F8                     MOV         AX,DI 
-2B63    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-2B66    0E                        PUSH        CS 
-2B67    E8 00 00                  CALL        long far LoadTask::GetBytesDownloaded() 
-2B6A    52                        PUSH        DX 
-2B6B    50                        PUSH        AX 
-2B6C    B8 00 00                  MOV         AX,App_DATA2 
-2B6F    50                        PUSH        AX 
-2B70    B8 5B 0C                  MOV         AX,offset L$607 
-2B73    50                        PUSH        AX 
-2B74    E8 00 00                  CALL        void far NetworkStatsLog( char const far *, ... ) 
-2B77    83 C4 08                  ADD         SP,0x0008 
-2B7A                          L$362:
-2B7A    36 8B 1E 00 00            MOV         BX,word ptr SS:NetworkDriver far * far Platform::network 
-2B7F    36 A1 02 00               MOV         AX,word ptr SS:NetworkDriver far * far Platform::network+0x2 
-2B83    85 C0                     TEST        AX,AX 
-2B85    75 04                     JNE         L$363 
-2B87    85 DB                     TEST        BX,BX 
-2B89    74 1C                     JE          L$366 
-2B8B                          L$363:
-2B8B    8E D8                     MOV         DS,AX 
-2B8D    C5 37                     LDS         SI,dword ptr [BX] 
-2B8F    84 C9                     TEST        CL,CL 
-2B91    74 04                     JE          L$364 
-2B93    B3 01                     MOV         BL,0x01 
-2B95    EB 02                     JMP         L$365 
-2B97                          L$364:
-2B97    30 DB                     XOR         BL,BL 
-2B99                          L$365:
-2B99    30 FF                     XOR         BH,BH 
-2B9B    36 A1 00 00               MOV         AX,word ptr SS:NetworkDriver far * far Platform::network 
-2B9F    36 8B 16 02 00            MOV         DX,word ptr SS:NetworkDriver far * far Platform::network+0x2 
-2BA4    FF 5C 10                  CALL        dword ptr 0x10[SI] 
-2BA7                          L$366:
-2BA7    89 EC                     MOV         SP,BP 
-2BA9    5D                        POP         BP 
-2BAA    5F                        POP         DI 
-2BAB    5E                        POP         SI 
-2BAC    59                        POP         CX 
-2BAD    CB                        RETF        
-
-Routine Size: 298 bytes,    Routine Base: App_TEXT + 2A84
-
-2BAE                          void far App::PumpBulkTransfer():
-2BAE    53                        PUSH        BX 
-2BAF    51                        PUSH        CX 
-2BB0    56                        PUSH        SI 
-2BB1    57                        PUSH        DI 
-2BB2    89 C3                     MOV         BX,AX 
-2BB4    89 D1                     MOV         CX,DX 
-2BB6    36 8B 36 00 00            MOV         SI,word ptr SS:NetworkDriver far * far Platform::network 
-2BBB    36 8B 16 02 00            MOV         DX,word ptr SS:NetworkDriver far * far Platform::network+0x2 
-2BC0    85 D2                     TEST        DX,DX 
-2BC2    75 07                     JNE         L$368 
-2BC4    85 F6                     TEST        SI,SI 
-2BC6    75 03                     JNE         L$368 
-2BC8                          L$367:
-2BC8    E9 9E DC                  JMP         L$57 
-2BCB                          L$368:
-2BCB    8E DA                     MOV         DS,DX 
-2BCD    C5 3C                     LDS         DI,dword ptr [SI] 
-2BCF    89 F0                     MOV         AX,SI 
-2BD1    FF 5D 08                  CALL        dword ptr 0x8[DI] 
-2BD4    8E D9                     MOV         DS,CX 
-2BD6    83 87 3A 26 01            ADD         word ptr 0x263a[BX],0x0001 
-2BDB    83 97 3C 26 00            ADC         word ptr 0x263c[BX],0x0000 
-2BE0    EB E6                     JMP         L$367 
-
-Routine Size: 52 bytes,    Routine Base: App_TEXT + 2BAE
-
-2BE2                          bool far App::LogZeroReadNetStats( char const far *, LoadTask far &, long unsigned far &, bool ):
-2BE2    56                        PUSH        SI 
-2BE3    57                        PUSH        DI 
-2BE4    55                        PUSH        BP 
-2BE5    89 E5                     MOV         BP,SP 
-2BE7    83 EC 0C                  SUB         SP,0x000c 
-2BEA    89 C7                     MOV         DI,AX 
-2BEC    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-2BEF    89 5E F8                  MOV         word ptr -0x8[BP],BX 
-2BF2    89 4E FA                  MOV         word ptr -0x6[BP],CX 
-2BF5    8B 5E 0A                  MOV         BX,word ptr 0xa[BP] 
-2BF8    8B 76 0E                  MOV         SI,word ptr 0xe[BP] 
-2BFB    9A 00 00 00 00            CALL        clock_ 
-2C00    89 46 F6                  MOV         word ptr -0xa[BP],AX 
-2C03    89 56 FC                  MOV         word ptr -0x4[BP],DX 
-2C06    89 C1                     MOV         CX,AX 
-2C08    8E 5E 10                  MOV         DS,word ptr 0x10[BP] 
-2C0B    2B 0C                     SUB         CX,word ptr [SI] 
-2C0D    89 4E F4                  MOV         word ptr -0xc[BP],CX 
-2C10    89 D1                     MOV         CX,DX 
-2C12    1B 4C 02                  SBB         CX,word ptr 0x2[SI] 
-2C15    75 0C                     JNE         L$369 
-2C17    81 7E F4 F4 01            CMP         word ptr -0xc[BP],0x01f4 
-2C1C    73 05                     JAE         L$369 
-2C1E    30 C0                     XOR         AL,AL 
-2C20    E9 9D 00                  JMP         L$375 
-2C23                          L$369:
-2C23    89 04                     MOV         word ptr [SI],AX 
-2C25    89 54 02                  MOV         word ptr 0x2[SI],DX 
-2C28    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-2C2C    D0 E8                     SHR         AL,0x01 
-2C2E    D0 E8                     SHR         AL,0x01 
-2C30    24 01                     AND         AL,0x01 
-2C32    74 61                     JE          L$372 
-2C34    B8 69 0C                  MOV         AX,offset L$608 
-2C37    BA 00 00                  MOV         DX,App_DATA2 
-2C3A    8E 5E 0C                  MOV         DS,word ptr 0xc[BP] 
-2C3D    80 BF 00 02 01            CMP         byte ptr 0x200[BX],0x01 
-2C42    75 19                     JNE         L$371 
-2C44    8B 8F 02 02               MOV         CX,word ptr 0x202[BX] 
-2C48    8B B7 04 02               MOV         SI,word ptr 0x204[BX] 
-2C4C    85 F6                     TEST        SI,SI 
-2C4E    75 04                     JNE         L$370 
-2C50    85 C9                     TEST        CX,CX 
-2C52    74 09                     JE          L$371 
-2C54                          L$370:
-2C54    89 C8                     MOV         AX,CX 
-2C56    89 F2                     MOV         DX,SI 
-2C58    9A 00 00 00 00            CALL        char const far * far HTTPRequest::GetStatusString() 
-2C5D                          L$371:
-2C5D    80 7E 12 00               CMP         byte ptr 0x12[BP],0x00 
-2C61    74 34                     JE          L$373 
-2C63    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2C66    FF B5 16 24               PUSH        word ptr 0x2416[DI] 
-2C6A    FF B5 14 24               PUSH        word ptr 0x2414[DI] 
-2C6E    52                        PUSH        DX 
-2C6F    50                        PUSH        AX 
-2C70    89 D8                     MOV         AX,BX 
-2C72    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-2C75    0E                        PUSH        CS 
-2C76    E8 00 00                  CALL        long far LoadTask::GetBytesDownloaded() 
-2C79    52                        PUSH        DX 
-2C7A    50                        PUSH        AX 
-2C7B    FF 76 FC                  PUSH        word ptr -0x4[BP] 
-2C7E    FF 76 F6                  PUSH        word ptr -0xa[BP] 
-2C81    FF 76 FA                  PUSH        word ptr -0x6[BP] 
-2C84    FF 76 F8                  PUSH        word ptr -0x8[BP] 
-2C87    B8 00 00                  MOV         AX,App_DATA2 
-2C8A    50                        PUSH        AX 
-2C8B    B8 6F 0C                  MOV         AX,offset L$609 
-2C8E    50                        PUSH        AX 
-2C8F    E8 00 00                  CALL        void far NetworkStatsLog( char const far *, ... ) 
-2C92    83 C4 18                  ADD         SP,0x0018 
-2C95                          L$372:
-2C95    EB 27                     JMP         L$374 
-2C97                          L$373:
-2C97    52                        PUSH        DX 
-2C98    50                        PUSH        AX 
-2C99    89 D8                     MOV         AX,BX 
-2C9B    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-2C9E    0E                        PUSH        CS 
-2C9F    E8 00 00                  CALL        long far LoadTask::GetBytesDownloaded() 
-2CA2    52                        PUSH        DX 
-2CA3    50                        PUSH        AX 
-2CA4    FF 76 FC                  PUSH        word ptr -0x4[BP] 
-2CA7    FF 76 F6                  PUSH        word ptr -0xa[BP] 
-2CAA    FF 76 FA                  PUSH        word ptr -0x6[BP] 
-2CAD    FF 76 F8                  PUSH        word ptr -0x8[BP] 
-2CB0    B8 00 00                  MOV         AX,App_DATA2 
-2CB3    50                        PUSH        AX 
-2CB4    B8 AB 0C                  MOV         AX,offset L$610 
-2CB7    50                        PUSH        AX 
-2CB8    E8 00 00                  CALL        void far NetworkStatsLog( char const far *, ... ) 
-2CBB    83 C4 14                  ADD         SP,0x0014 
-2CBE                          L$374:
-2CBE    B0 01                     MOV         AL,0x01 
-2CC0                          L$375:
-2CC0    89 EC                     MOV         SP,BP 
-2CC2    5D                        POP         BP 
-2CC3    5F                        POP         DI 
-2CC4    5E                        POP         SI 
-2CC5    CA 0A 00                  RETF        0x000a 
-
-Routine Size: 230 bytes,    Routine Base: App_TEXT + 2BE2
-
-2CC8                          void far App::HandleEmptyRead( char const far *, LoadTask far &, long unsigned far &, bool ):
-2CC8    56                        PUSH        SI 
-2CC9    57                        PUSH        DI 
-2CCA    55                        PUSH        BP 
-2CCB    89 E5                     MOV         BP,SP 
-2CCD    83 EC 06                  SUB         SP,0x0006 
-2CD0    89 C6                     MOV         SI,AX 
-2CD2    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-2CD5    89 5E FA                  MOV         word ptr -0x6[BP],BX 
-2CD8    89 4E FC                  MOV         word ptr -0x4[BP],CX 
-2CDB    8B 7E 0A                  MOV         DI,word ptr 0xa[BP] 
-2CDE    89 F8                     MOV         AX,DI 
-2CE0    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-2CE3    0E                        PUSH        CS 
-2CE4    E8 00 00                  CALL        bool far LoadTask::HasContent() 
-2CE7    84 C0                     TEST        AL,AL 
-2CE9    74 D5                     JE          L$375 
-2CEB    89 F8                     MOV         AX,DI 
-2CED    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-2CF0    0E                        PUSH        CS 
-2CF1    E8 00 00                  CALL        bool far LoadTask::IsDownloadComplete() 
-2CF4    84 C0                     TEST        AL,AL 
-2CF6    75 C8                     JNE         L$375 
-2CF8    8E 5E 0C                  MOV         DS,word ptr 0xc[BP] 
-2CFB    8B 95 0A 02               MOV         DX,word ptr 0x20a[DI] 
-2CFF    8B 85 0C 02               MOV         AX,word ptr 0x20c[DI] 
-2D03    85 C0                     TEST        AX,AX 
-2D05    75 04                     JNE         L$376 
-2D07    85 D2                     TEST        DX,DX 
-2D09    74 0F                     JE          L$377 
-2D0B                          L$376:
-2D0B    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2D0E    83 84 36 26 01            ADD         word ptr 0x2636[SI],0x0001 
-2D13    83 94 38 26 00            ADC         word ptr 0x2638[SI],0x0000 
-2D18    EB A6                     JMP         L$375 
-2D1A                          L$377:
-2D1A    36 8B 1E 00 00            MOV         BX,word ptr SS:NetworkDriver far * far Platform::network 
-2D1F    36 8B 16 02 00            MOV         DX,word ptr SS:NetworkDriver far * far Platform::network+0x2 
-2D24    85 D2                     TEST        DX,DX 
-2D26    75 04                     JNE         L$378 
-2D28    85 DB                     TEST        BX,BX 
-2D2A    74 0B                     JE          L$379 
-2D2C                          L$378:
-2D2C    8E DA                     MOV         DS,DX 
-2D2E    C5 0F                     LDS         CX,dword ptr [BX] 
-2D30    89 D8                     MOV         AX,BX 
-2D32    89 CB                     MOV         BX,CX 
-2D34    FF 5F 0C                  CALL        dword ptr 0xc[BX] 
-2D37                          L$379:
-2D37    8A 46 12                  MOV         AL,byte ptr 0x12[BP] 
-2D3A    84 C0                     TEST        AL,AL 
-2D3C    74 02                     JE          L$380 
-2D3E    B0 01                     MOV         AL,0x01 
-2D40                          L$380:
-2D40    30 E4                     XOR         AH,AH 
-2D42    50                        PUSH        AX 
-2D43    FF 76 10                  PUSH        word ptr 0x10[BP] 
-2D46    FF 76 0E                  PUSH        word ptr 0xe[BP] 
-2D49    FF 76 0C                  PUSH        word ptr 0xc[BP] 
-2D4C    57                        PUSH        DI 
-2D4D    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
-2D50    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-2D53    89 F0                     MOV         AX,SI 
-2D55    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-2D58    0E                        PUSH        CS 
-2D59    E8 00 00                  CALL        bool far App::LogZeroReadNetStats( char const far *, LoadTask far &, long unsigned far &, bool ) 
-2D5C    84 C0                     TEST        AL,AL 
-2D5E    75 03                     JNE         L$382 
-2D60                          L$381:
-2D60    E9 5D FF                  JMP         L$375 
-2D63                          L$382:
-2D63    89 F8                     MOV         AX,DI 
-2D65    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-2D68    0E                        PUSH        CS 
-2D69    E8 00 00                  CALL        void far LoadTask::RefreshReceiveWindow() 
-2D6C    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-2D70    D0 E8                     SHR         AL,0x01 
-2D72    D0 E8                     SHR         AL,0x01 
-2D74    24 01                     AND         AL,0x01 
-2D76    74 E8                     JE          L$381 
-2D78    36 8B 36 00 00            MOV         SI,word ptr SS:NetworkDriver far * far Platform::network 
-2D7D    36 8B 16 02 00            MOV         DX,word ptr SS:NetworkDriver far * far Platform::network+0x2 
-2D82    85 D2                     TEST        DX,DX 
-2D84    75 04                     JNE         L$383 
-2D86    85 F6                     TEST        SI,SI 
-2D88    74 D6                     JE          L$381 
-2D8A                          L$383:
-2D8A    8E DA                     MOV         DS,DX 
-2D8C    C5 3C                     LDS         DI,dword ptr [SI] 
-2D8E    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
-2D91    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-2D94    89 F0                     MOV         AX,SI 
-2D96    FF 5D 2C                  CALL        dword ptr 0x2c[DI] 
-2D99    EB C5                     JMP         L$381 
-
-Routine Size: 211 bytes,    Routine Base: App_TEXT + 2CC8
-
-2D9B                          void far App::UpdateIdleNetwork():
-2D9B    53                        PUSH        BX 
-2D9C    51                        PUSH        CX 
-2D9D    56                        PUSH        SI 
-2D9E    55                        PUSH        BP 
-2D9F    31 ED                     XOR         BP,BP 
-2DA1    89 C3                     MOV         BX,AX 
-2DA3    89 D1                     MOV         CX,DX 
-2DA5    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-2DA9    24 01                     AND         AL,0x01 
-2DAB    74 03                     JE          L$385 
-2DAD                          L$384:
-2DAD    E9 84 00                  JMP         L$390 
-2DB0                          L$385:
-2DB0    8B 96 00 00               MOV         DX,word ptr NetworkDriver far * far Platform::network[BP] 
-2DB4    36 A1 02 00               MOV         AX,word ptr SS:NetworkDriver far * far Platform::network+0x2 
-2DB8    85 C0                     TEST        AX,AX 
-2DBA    75 04                     JNE         L$386 
-2DBC    85 D2                     TEST        DX,DX 
-2DBE    74 ED                     JE          L$384 
-2DC0                          L$386:
-2DC0    8D 87 E0 1F               LEA         AX,0x1fe0[BX] 
-2DC4    89 CA                     MOV         DX,CX 
-2DC6    0E                        PUSH        CS 
-2DC7    E8 00 00                  CALL        bool far LoadTask::NeedsNetworkIdle() 
-2DCA    84 C0                     TEST        AL,AL 
-2DCC    75 0E                     JNE         L$387 
-2DCE    8D 87 F8 21               LEA         AX,0x21f8[BX] 
-2DD2    89 CA                     MOV         DX,CX 
-2DD4    0E                        PUSH        CS 
-2DD5    E8 00 00                  CALL        bool far LoadTask::NeedsNetworkIdle() 
-2DD8    84 C0                     TEST        AL,AL 
-2DDA    74 0F                     JE          L$388 
-2DDC                          L$387:
-2DDC    8E D9                     MOV         DS,CX 
-2DDE    8D B7 E4 02               LEA         SI,0x2e4[BX] 
-2DE2    8B 44 02                  MOV         AX,word ptr 0x2[SI] 
-2DE5    2B 04                     SUB         AX,word ptr [SI] 
-2DE7    85 C0                     TEST        AX,AX 
-2DE9    7E 3B                     JLE         L$389 
-2DEB                          L$388:
-2DEB    8D 87 E0 1F               LEA         AX,0x1fe0[BX] 
-2DEF    89 CA                     MOV         DX,CX 
-2DF1    0E                        PUSH        CS 
-2DF2    E8 00 00                  CALL        bool far LoadTask::IsBusy() 
-2DF5    84 C0                     TEST        AL,AL 
-2DF7    75 3B                     JNE         L$390 
-2DF9    8D 87 F8 21               LEA         AX,0x21f8[BX] 
-2DFD    89 CA                     MOV         DX,CX 
-2DFF    0E                        PUSH        CS 
-2E00    E8 00 00                  CALL        bool far LoadTask::IsBusy() 
-2E03    84 C0                     TEST        AL,AL 
-2E05    75 2D                     JNE         L$390 
-2E07    8E D9                     MOV         DS,CX 
-2E09    8D B7 F0 12               LEA         SI,0x12f0[BX] 
-2E0D    80 7C 04 05               CMP         byte ptr 0x4[SI],0x05 
-2E11    75 21                     JNE         L$390 
-2E13    80 7F 40 00               CMP         byte ptr 0x40[BX],0x00 
-2E17    74 1B                     JE          L$390 
-2E19    81 C3 E4 02               ADD         BX,0x02e4 
-2E1D    8B 47 02                  MOV         AX,word ptr 0x2[BX] 
-2E20    2B 07                     SUB         AX,word ptr [BX] 
-2E22    85 C0                     TEST        AX,AX 
-2E24    7F 0E                     JG          L$390 
-2E26                          L$389:
-2E26    C5 9E 00 00               LDS         BX,dword ptr NetworkDriver far * far Platform::network[BP] 
-2E2A    C4 37                     LES         SI,dword ptr [BX] 
-2E2C    89 D8                     MOV         AX,BX 
-2E2E    8C DA                     MOV         DX,DS 
-2E30    26 FF 5C 0C               CALL        dword ptr ES:0xc[SI] 
-2E34                          L$390:
-2E34    5D                        POP         BP 
-2E35    E9 32 DA                  JMP         L$58 
-
-Routine Size: 157 bytes,    Routine Base: App_TEXT + 2D9B
-
-2E38                          void far App::MaybeLogBulkTransferStats( bool ):
-2E38    51                        PUSH        CX 
-2E39    56                        PUSH        SI 
-2E3A    57                        PUSH        DI 
-2E3B    55                        PUSH        BP 
-2E3C    89 E5                     MOV         BP,SP 
-2E3E    83 EC 18                  SUB         SP,0x0018 
-2E41    89 C6                     MOV         SI,AX 
-2E43    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-2E46    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-2E4A    D0 E8                     SHR         AL,0x01 
-2E4C    D0 E8                     SHR         AL,0x01 
-2E4E    24 01                     AND         AL,0x01 
-2E50    75 03                     JNE         L$392 
-2E52                          L$391:
-2E52    E9 52 FD                  JMP         L$366 
-2E55                          L$392:
-2E55    9A 00 00 00 00            CALL        clock_ 
-2E5A    89 46 F6                  MOV         word ptr -0xa[BP],AX 
-2E5D    89 56 F8                  MOV         word ptr -0x8[BP],DX 
-2E60    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2E63    2B 84 26 26               SUB         AX,word ptr 0x2626[SI] 
-2E67    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-2E6A    1B 94 28 26               SBB         DX,word ptr 0x2628[SI] 
-2E6E    89 56 FC                  MOV         word ptr -0x4[BP],DX 
-2E71    84 DB                     TEST        BL,BL 
-2E73    75 09                     JNE         L$393 
-2E75    85 D2                     TEST        DX,DX 
-2E77    75 05                     JNE         L$393 
-2E79    3D F4 01                  CMP         AX,0x01f4 
-2E7C    72 D4                     JB          L$391 
-2E7E                          L$393:
-2E7E    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
-2E82    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-2E85    0E                        PUSH        CS 
-2E86    E8 00 00                  CALL        long far LoadTask::GetBytesDownloaded() 
-2E89    89 46 EE                  MOV         word ptr -0x12[BP],AX 
-2E8C    89 D7                     MOV         DI,DX 
-2E8E    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2E91    2B 84 2A 26               SUB         AX,word ptr 0x262a[SI] 
-2E95    89 46 EA                  MOV         word ptr -0x16[BP],AX 
-2E98    89 D0                     MOV         AX,DX 
-2E9A    1B 84 2C 26               SBB         AX,word ptr 0x262c[SI] 
-2E9E    89 46 EC                  MOV         word ptr -0x14[BP],AX 
-2EA1    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
-2EA4    2B 84 1E 26               SUB         AX,word ptr 0x261e[SI] 
-2EA8    89 46 F0                  MOV         word ptr -0x10[BP],AX 
-2EAB    8B 46 F8                  MOV         AX,word ptr -0x8[BP] 
-2EAE    1B 84 20 26               SBB         AX,word ptr 0x2620[SI] 
-2EB2    89 46 F2                  MOV         word ptr -0xe[BP],AX 
-2EB5    8B 46 F0                  MOV         AX,word ptr -0x10[BP] 
-2EB8    8B 56 F2                  MOV         DX,word ptr -0xe[BP] 
-2EBB    BB E8 03                  MOV         BX,0x03e8 
-2EBE    31 C9                     XOR         CX,CX 
-2EC0    9A 00 00 00 00            CALL        __I4M 
-2EC5    BB E8 03                  MOV         BX,0x03e8 
-2EC8    31 C9                     XOR         CX,CX 
-2ECA    9A 00 00 00 00            CALL        __I4D 
-2ECF    89 46 F4                  MOV         word ptr -0xc[BP],AX 
-2ED2    89 56 E8                  MOV         word ptr -0x18[BP],DX 
-2ED5    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-2ED8    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
-2EDB    BB E8 03                  MOV         BX,0x03e8 
-2EDE    31 C9                     XOR         CX,CX 
-2EE0    9A 00 00 00 00            CALL        __I4M 
-2EE5    BB E8 03                  MOV         BX,0x03e8 
-2EE8    31 C9                     XOR         CX,CX 
-2EEA    9A 00 00 00 00            CALL        __I4D 
-2EEF    36 FF 36 06 00            PUSH        word ptr SS:AppConfig far App::config+0x6 
-2EF4    36 FF 36 04 00            PUSH        word ptr SS:AppConfig far App::config+0x4 
-2EF9    FF B4 3C 26               PUSH        word ptr 0x263c[SI] 
-2EFD    FF B4 3A 26               PUSH        word ptr 0x263a[SI] 
-2F01    FF B4 38 26               PUSH        word ptr 0x2638[SI] 
-2F05    FF B4 36 26               PUSH        word ptr 0x2636[SI] 
-2F09    FF B4 34 26               PUSH        word ptr 0x2634[SI] 
-2F0D    FF B4 32 26               PUSH        word ptr 0x2632[SI] 
-2F11    FF 76 EC                  PUSH        word ptr -0x14[BP] 
-2F14    FF 76 EA                  PUSH        word ptr -0x16[BP] 
-2F17    57                        PUSH        DI 
-2F18    FF 76 EE                  PUSH        word ptr -0x12[BP] 
-2F1B    52                        PUSH        DX 
-2F1C    50                        PUSH        AX 
-2F1D    FF 76 FC                  PUSH        word ptr -0x4[BP] 
-2F20    FF 76 FA                  PUSH        word ptr -0x6[BP] 
-2F23    FF 76 E8                  PUSH        word ptr -0x18[BP] 
-2F26    FF 76 F4                  PUSH        word ptr -0xc[BP] 
-2F29    FF 76 F2                  PUSH        word ptr -0xe[BP] 
-2F2C    FF 76 F0                  PUSH        word ptr -0x10[BP] 
-2F2F    B8 00 00                  MOV         AX,App_DATA2 
-2F32    50                        PUSH        AX 
-2F33    B8 DD 0C                  MOV         AX,offset L$611 
-2F36    50                        PUSH        AX 
-2F37    E8 00 00                  CALL        void far NetworkStatsLog( char const far *, ... ) 
-2F3A    83 C4 2C                  ADD         SP,0x002c 
-2F3D    8B 46 F6                  MOV         AX,word ptr -0xa[BP] 
-2F40    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-2F43    89 84 26 26               MOV         word ptr 0x2626[SI],AX 
-2F47    8B 46 F8                  MOV         AX,word ptr -0x8[BP] 
-2F4A    89 84 28 26               MOV         word ptr 0x2628[SI],AX 
-2F4E    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
-2F51    89 84 2A 26               MOV         word ptr 0x262a[SI],AX 
-2F55    89 BC 2C 26               MOV         word ptr 0x262c[SI],DI 
-2F59    C7 84 32 26 00 00         MOV         word ptr 0x2632[SI],0x0000 
-2F5F    C7 84 34 26 00 00         MOV         word ptr 0x2634[SI],0x0000 
-2F65    C7 84 36 26 00 00         MOV         word ptr 0x2636[SI],0x0000 
-2F6B    C7 84 38 26 00 00         MOV         word ptr 0x2638[SI],0x0000 
-2F71    C7 84 3A 26 00 00         MOV         word ptr 0x263a[SI],0x0000 
-2F77    C7 84 3C 26 00 00         MOV         word ptr 0x263c[SI],0x0000 
-2F7D    E9 27 FC                  JMP         L$366 
-
-Routine Size: 328 bytes,    Routine Base: App_TEXT + 2E38
-
-2F80                          void far App::LogLoadTaskNetStats( char const far *, LoadTask far &, bool ):
-2F80    56                        PUSH        SI 
-2F81    57                        PUSH        DI 
-2F82    55                        PUSH        BP 
-2F83    89 E5                     MOV         BP,SP 
-2F85    83 EC 28                  SUB         SP,0x0028 
-2F88    89 C7                     MOV         DI,AX 
-2F8A    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-2F8D    89 5E DE                  MOV         word ptr -0x22[BP],BX 
-2F90    89 4E E0                  MOV         word ptr -0x20[BP],CX 
-2F93    8B 76 0A                  MOV         SI,word ptr 0xa[BP] 
-2F96    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-2F9A    D0 E8                     SHR         AL,0x01 
-2F9C    D0 E8                     SHR         AL,0x01 
-2F9E    24 01                     AND         AL,0x01 
-2FA0    75 03                     JNE         L$394 
-2FA2    E9 48 02                  JMP         L$411 
-2FA5                          L$394:
-2FA5    89 56 E6                  MOV         word ptr -0x1a[BP],DX 
-2FA8    89 FB                     MOV         BX,DI 
-2FAA    81 C3 3E 26               ADD         BX,0x263e 
-2FAE    89 5E EC                  MOV         word ptr -0x14[BP],BX 
-2FB1    89 56 F2                  MOV         word ptr -0xe[BP],DX 
-2FB4    89 FB                     MOV         BX,DI 
-2FB6    81 C3 42 26               ADD         BX,0x2642 
-2FBA    89 5E F0                  MOV         word ptr -0x10[BP],BX 
-2FBD    89 56 F8                  MOV         word ptr -0x8[BP],DX 
-2FC0    89 FB                     MOV         BX,DI 
-2FC2    81 C3 A2 26               ADD         BX,0x26a2 
-2FC6    89 5E F6                  MOV         word ptr -0xa[BP],BX 
-2FC9    89 56 FA                  MOV         word ptr -0x6[BP],DX 
-2FCC    89 FB                     MOV         BX,DI 
-2FCE    81 C3 AA 26               ADD         BX,0x26aa 
-2FD2    89 5E F4                  MOV         word ptr -0xc[BP],BX 
-2FD5    8D 85 F8 21               LEA         AX,0x21f8[DI] 
-2FD9    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-2FDC    3B 56 FE                  CMP         DX,word ptr -0x2[BP] 
-2FDF    75 37                     JNE         L$395 
-2FE1    39 C6                     CMP         SI,AX 
-2FE3    75 33                     JNE         L$395 
-2FE5    8B 46 FE                  MOV         AX,word ptr -0x2[BP] 
-2FE8    89 46 E6                  MOV         word ptr -0x1a[BP],AX 
-2FEB    89 FB                     MOV         BX,DI 
-2FED    81 C3 40 26               ADD         BX,0x2640 
-2FF1    89 5E EC                  MOV         word ptr -0x14[BP],BX 
-2FF4    89 46 F2                  MOV         word ptr -0xe[BP],AX 
-2FF7    89 FB                     MOV         BX,DI 
-2FF9    81 C3 72 26               ADD         BX,0x2672 
-2FFD    89 5E F0                  MOV         word ptr -0x10[BP],BX 
-3000    89 46 F8                  MOV         word ptr -0x8[BP],AX 
-3003    89 FB                     MOV         BX,DI 
-3005    81 C3 A6 26               ADD         BX,0x26a6 
-3009    89 5E F6                  MOV         word ptr -0xa[BP],BX 
-300C    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-300F    89 FB                     MOV         BX,DI 
-3011    81 C3 AE 26               ADD         BX,0x26ae 
-3015    89 5E F4                  MOV         word ptr -0xc[BP],BX 
-3018                          L$395:
-3018    C7 46 EE FF FF            MOV         word ptr -0x12[BP],0xffff 
-301D    C7 46 DC 53 0D            MOV         word ptr -0x24[BP],offset L$612 
-3022    C7 46 FC 00 00            MOV         word ptr -0x4[BP],App_DATA2 
-3027    89 F0                     MOV         AX,SI 
-3029    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-302C    0E                        PUSH        CS 
-302D    E8 00 00                  CALL        char const far * far LoadTask::GetURL() 
-3030    89 46 DA                  MOV         word ptr -0x26[BP],AX 
-3033    89 56 D8                  MOV         word ptr -0x28[BP],DX 
-3036    8E 5E 0C                  MOV         DS,word ptr 0xc[BP] 
-3039    80 BC 00 02 01            CMP         byte ptr 0x200[SI],0x01 
-303E    75 45                     JNE         L$398 
-3040    8B 94 02 02               MOV         DX,word ptr 0x202[SI] 
-3044    8B 84 04 02               MOV         AX,word ptr 0x204[SI] 
-3048    85 C0                     TEST        AX,AX 
-304A    75 04                     JNE         L$396 
-304C    85 D2                     TEST        DX,DX 
-304E    74 2E                     JE          L$397 
-3050                          L$396:
-3050    89 D3                     MOV         BX,DX 
-3052    8E D8                     MOV         DS,AX 
-3054    8A 07                     MOV         AL,byte ptr [BX] 
-3056    98                        CBW         
-3057    89 46 EE                  MOV         word ptr -0x12[BP],AX 
-305A    89 D0                     MOV         AX,DX 
-305C    8C DA                     MOV         DX,DS 
-305E    9A 00 00 00 00            CALL        char const far * far HTTPRequest::GetStatusString() 
-3063    89 46 DC                  MOV         word ptr -0x24[BP],AX 
-3066    89 56 FC                  MOV         word ptr -0x4[BP],DX 
-3069    8E 5E 0C                  MOV         DS,word ptr 0xc[BP] 
-306C    8B 84 02 02               MOV         AX,word ptr 0x202[SI] 
-3070    8B 94 04 02               MOV         DX,word ptr 0x204[SI] 
-3074    40                        INC         AX 
-3075    40                        INC         AX 
-3076    89 46 DA                  MOV         word ptr -0x26[BP],AX 
-3079    89 56 D8                  MOV         word ptr -0x28[BP],DX 
-307C    EB 21                     JMP         L$400 
-307E                          L$397:
-307E    C7 46 DC 59 0D            MOV         word ptr -0x24[BP],offset L$613 
-3083    EB 15                     JMP         L$399 
-3085                          L$398:
-3085    8B 94 02 02               MOV         DX,word ptr 0x202[SI] 
-3089    8B 84 04 02               MOV         AX,word ptr 0x204[SI] 
-308D    85 C0                     TEST        AX,AX 
-308F    75 0E                     JNE         L$400 
-3091    85 D2                     TEST        DX,DX 
-3093    75 0A                     JNE         L$400 
-3095    C7 46 DC 64 0D            MOV         word ptr -0x24[BP],offset L$614 
-309A                          L$399:
-309A    C7 46 FC 00 00            MOV         word ptr -0x4[BP],App_DATA2 
-309F                          L$400:
-309F    89 F0                     MOV         AX,SI 
-30A1    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-30A4    0E                        PUSH        CS 
-30A5    E8 00 00                  CALL        long far LoadTask::GetBytesDownloaded() 
-30A8    89 46 E2                  MOV         word ptr -0x1e[BP],AX 
-30AB    89 56 EA                  MOV         word ptr -0x16[BP],DX 
-30AE    9A 00 00 00 00            CALL        clock_ 
-30B3    89 46 E4                  MOV         word ptr -0x1c[BP],AX 
-30B6    89 56 E8                  MOV         word ptr -0x18[BP],DX 
-30B9    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
-30BC    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-30BF    8B 5E EC                  MOV         BX,word ptr -0x14[BP] 
-30C2    3B 07                     CMP         AX,word ptr [BX] 
-30C4    75 15                     JNE         L$401 
-30C6    8B 5E F0                  MOV         BX,word ptr -0x10[BP] 
-30C9    8B 4E F2                  MOV         CX,word ptr -0xe[BP] 
-30CC    8B 46 DC                  MOV         AX,word ptr -0x24[BP] 
-30CF    8B 56 FC                  MOV         DX,word ptr -0x4[BP] 
-30D2    9A 00 00 00 00            CALL        strcmp_ 
-30D7    85 C0                     TEST        AX,AX 
-30D9    74 02                     JE          L$402 
-30DB                          L$401:
-30DB    B0 01                     MOV         AL,0x01 
-30DD                          L$402:
-30DD    88 C4                     MOV         AH,AL 
-30DF    8B 56 EA                  MOV         DX,word ptr -0x16[BP] 
-30E2    C5 5E F6                  LDS         BX,dword ptr -0xa[BP] 
-30E5    3B 57 02                  CMP         DX,word ptr 0x2[BX] 
-30E8    75 07                     JNE         L$403 
-30EA    8B 56 E2                  MOV         DX,word ptr -0x1e[BP] 
-30ED    3B 17                     CMP         DX,word ptr [BX] 
-30EF    74 04                     JE          L$404 
-30F1                          L$403:
-30F1    B0 01                     MOV         AL,0x01 
-30F3    EB 02                     JMP         L$405 
-30F5                          L$404:
-30F5    30 C0                     XOR         AL,AL 
-30F7                          L$405:
-30F7    80 7E 0E 00               CMP         byte ptr 0xe[BP],0x00 
-30FB    75 21                     JNE         L$406 
-30FD    84 E4                     TEST        AH,AH 
-30FF    75 1D                     JNE         L$406 
-3101    84 C0                     TEST        AL,AL 
-3103    74 2D                     JE          L$408 
-3105    8B 56 E4                  MOV         DX,word ptr -0x1c[BP] 
-3108    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-310B    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
-310E    2B 17                     SUB         DX,word ptr [BX] 
-3110    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
-3113    1B 47 02                  SBB         AX,word ptr 0x2[BX] 
-3116    75 06                     JNE         L$406 
-3118    81 FA F4 01               CMP         DX,0x01f4 
-311C    72 14                     JB          L$408 
-311E                          L$406:
-311E    83 7E D8 00               CMP         word ptr -0x28[BP],0x0000 
-3122    75 06                     JNE         L$407 
-3124    83 7E DA 00               CMP         word ptr -0x26[BP],0x0000 
-3128    74 0B                     JE          L$409 
-312A                          L$407:
-312A    8B 46 DA                  MOV         AX,word ptr -0x26[BP] 
-312D    8B 56 D8                  MOV         DX,word ptr -0x28[BP] 
-3130    EB 09                     JMP         L$410 
-3132                          L$408:
-3132    E9 B8 00                  JMP         L$411 
-3135                          L$409:
-3135    B8 69 0D                  MOV         AX,offset L$615 
-3138    BA 00 00                  MOV         DX,App_DATA2 
-313B                          L$410:
-313B    52                        PUSH        DX 
-313C    50                        PUSH        AX 
-313D    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-3140    FF B5 16 24               PUSH        word ptr 0x2416[DI] 
-3144    FF B5 14 24               PUSH        word ptr 0x2414[DI] 
-3148    8A 9D 10 24               MOV         BL,byte ptr 0x2410[DI] 
-314C    30 FF                     XOR         BH,BH 
-314E    53                        PUSH        BX 
-314F    89 F0                     MOV         AX,SI 
-3151    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-3154    0E                        PUSH        CS 
-3155    E8 00 00                  CALL        bool far LoadTask::IsDownloadComplete() 
-3158    30 E4                     XOR         AH,AH 
-315A    50                        PUSH        AX 
-315B    89 F0                     MOV         AX,SI 
-315D    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-3160    0E                        PUSH        CS 
-3161    E8 00 00                  CALL        bool far LoadTask::IsBusy() 
-3164    88 C3                     MOV         BL,AL 
-3166    53                        PUSH        BX 
-3167    89 F0                     MOV         AX,SI 
-3169    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-316C    0E                        PUSH        CS 
-316D    E8 00 00                  CALL        bool far LoadTask::HasContent() 
-3170    30 E4                     XOR         AH,AH 
-3172    50                        PUSH        AX 
-3173    89 F0                     MOV         AX,SI 
-3175    8B 56 0C                  MOV         DX,word ptr 0xc[BP] 
-3178    0E                        PUSH        CS 
-3179    E8 00 00                  CALL        long far LoadTask::GetContentSize() 
-317C    52                        PUSH        DX 
-317D    50                        PUSH        AX 
-317E    FF 76 EA                  PUSH        word ptr -0x16[BP] 
-3181    FF 76 E2                  PUSH        word ptr -0x1e[BP] 
-3184    FF 76 FC                  PUSH        word ptr -0x4[BP] 
-3187    FF 76 DC                  PUSH        word ptr -0x24[BP] 
-318A    FF 76 EE                  PUSH        word ptr -0x12[BP] 
-318D    FF 76 E8                  PUSH        word ptr -0x18[BP] 
-3190    FF 76 E4                  PUSH        word ptr -0x1c[BP] 
-3193    FF 76 E0                  PUSH        word ptr -0x20[BP] 
-3196    FF 76 DE                  PUSH        word ptr -0x22[BP] 
-3199    B8 00 00                  MOV         AX,App_DATA2 
-319C    50                        PUSH        AX 
-319D    B8 6A 0D                  MOV         AX,offset L$616 
-31A0    50                        PUSH        AX 
-31A1    E8 00 00                  CALL        void far NetworkStatsLog( char const far *, ... ) 
-31A4    83 C4 2A                  ADD         SP,0x002a 
-31A7    8B 46 EE                  MOV         AX,word ptr -0x12[BP] 
-31AA    8E 5E E6                  MOV         DS,word ptr -0x1a[BP] 
-31AD    8B 5E EC                  MOV         BX,word ptr -0x14[BP] 
-31B0    89 07                     MOV         word ptr [BX],AX 
-31B2    B8 2F 00                  MOV         AX,0x002f 
-31B5    50                        PUSH        AX 
-31B6    8B 5E DC                  MOV         BX,word ptr -0x24[BP] 
-31B9    8B 4E FC                  MOV         CX,word ptr -0x4[BP] 
-31BC    8B 46 F0                  MOV         AX,word ptr -0x10[BP] 
-31BF    8B 56 F2                  MOV         DX,word ptr -0xe[BP] 
-31C2    9A 00 00 00 00            CALL        strncpy_ 
-31C7    C5 5E F0                  LDS         BX,dword ptr -0x10[BP] 
-31CA    C6 47 2F 00               MOV         byte ptr 0x2f[BX],0x00 
-31CE    8B 46 E2                  MOV         AX,word ptr -0x1e[BP] 
-31D1    C5 5E F6                  LDS         BX,dword ptr -0xa[BP] 
-31D4    89 07                     MOV         word ptr [BX],AX 
-31D6    8B 46 EA                  MOV         AX,word ptr -0x16[BP] 
-31D9    89 47 02                  MOV         word ptr 0x2[BX],AX 
-31DC    8B 46 E4                  MOV         AX,word ptr -0x1c[BP] 
-31DF    8E 5E FA                  MOV         DS,word ptr -0x6[BP] 
-31E2    8B 5E F4                  MOV         BX,word ptr -0xc[BP] 
-31E5    89 07                     MOV         word ptr [BX],AX 
-31E7    8B 46 E8                  MOV         AX,word ptr -0x18[BP] 
-31EA    89 47 02                  MOV         word ptr 0x2[BX],AX 
-31ED                          L$411:
-31ED    89 EC                     MOV         SP,BP 
-31EF    5D                        POP         BP 
-31F0    5F                        POP         DI 
-31F1    5E                        POP         SI 
-31F2    CA 06 00                  RETF        0x0006 
-
-Routine Size: 629 bytes,    Routine Base: App_TEXT + 2F80
-
-31F5                          void far App::MaybeLogLoopNetStats( bool ):
-31F5    51                        PUSH        CX 
-31F6    56                        PUSH        SI 
-31F7    57                        PUSH        DI 
-31F8    55                        PUSH        BP 
-31F9    89 E5                     MOV         BP,SP 
-31FB    50                        PUSH        AX 
-31FC    89 C6                     MOV         SI,AX 
-31FE    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-3201    36 A0 01 00               MOV         AL,byte ptr SS:AppConfig far App::config+0x1 
-3205    D0 E8                     SHR         AL,0x01 
-3207    D0 E8                     SHR         AL,0x01 
-3209    24 01                     AND         AL,0x01 
-320B    75 03                     JNE         L$413 
-320D                          L$412:
-320D    E9 97 F9                  JMP         L$366 
-3210                          L$413:
-3210    9A 00 00 00 00            CALL        clock_ 
-3215    89 C7                     MOV         DI,AX 
-3217    89 D1                     MOV         CX,DX 
-3219    84 DB                     TEST        BL,BL 
-321B    75 12                     JNE         L$414 
-321D    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-3220    2B 84 B2 26               SUB         AX,word ptr 0x26b2[SI] 
-3224    1B 94 B4 26               SBB         DX,word ptr 0x26b4[SI] 
-3228    75 05                     JNE         L$414 
-322A    3D F4 01                  CMP         AX,0x01f4 
-322D    72 DE                     JB          L$412 
-322F                          L$414:
-322F    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-3232    89 BC B2 26               MOV         word ptr 0x26b2[SI],DI 
-3236    89 8C B4 26               MOV         word ptr 0x26b4[SI],CX 
-323A    8A 84 12 24               MOV         AL,byte ptr 0x2412[SI] 
-323E    30 E4                     XOR         AH,AH 
-3240    50                        PUSH        AX 
-3241    FF B4 16 24               PUSH        word ptr 0x2416[SI] 
-3245    FF B4 14 24               PUSH        word ptr 0x2414[SI] 
-3249    8D 9C E4 02               LEA         BX,0x2e4[SI] 
-324D    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
-3250    2B 17                     SUB         DX,word ptr [BX] 
-3252    85 D2                     TEST        DX,DX 
-3254    7E 04                     JLE         L$415 
-3256    B0 01                     MOV         AL,0x01 
-3258    EB 02                     JMP         L$416 
-325A                          L$415:
-325A    30 C0                     XOR         AL,AL 
-325C                          L$416:
-325C    30 E4                     XOR         AH,AH 
-325E    50                        PUSH        AX 
-325F    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-3262    8A 44 40                  MOV         AL,byte ptr 0x40[SI] 
-3265    84 C0                     TEST        AL,AL 
-3267    74 02                     JE          L$417 
-3269    B0 01                     MOV         AL,0x01 
-326B                          L$417:
-326B    30 E4                     XOR         AH,AH 
-326D    50                        PUSH        AX 
-326E    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-3271    8D 9C F0 12               LEA         BX,0x12f0[SI] 
-3275    80 7F 04 05               CMP         byte ptr 0x4[BX],0x05 
-3279    75 04                     JNE         L$418 
-327B    B0 01                     MOV         AL,0x01 
-327D    EB 02                     JMP         L$419 
-327F                          L$418:
-327F    30 C0                     XOR         AL,AL 
-3281                          L$419:
-3281    30 E4                     XOR         AH,AH 
-3283    50                        PUSH        AX 
-3284    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-3287    8A 84 10 24               MOV         AL,byte ptr 0x2410[SI] 
-328B    50                        PUSH        AX 
-328C    8D 9C F8 21               LEA         BX,0x21f8[SI] 
-3290    89 D8                     MOV         AX,BX 
-3292    8C DA                     MOV         DX,DS 
-3294    0E                        PUSH        CS 
-3295    E8 00 00                  CALL        bool far LoadTask::HasContent() 
-3298    30 E4                     XOR         AH,AH 
-329A    50                        PUSH        AX 
-329B    89 D8                     MOV         AX,BX 
-329D    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-32A0    0E                        PUSH        CS 
-32A1    E8 00 00                  CALL        bool far LoadTask::IsBusy() 
-32A4    30 E4                     XOR         AH,AH 
-32A6    50                        PUSH        AX 
-32A7    8D 9C E0 1F               LEA         BX,0x1fe0[SI] 
-32AB    89 D8                     MOV         AX,BX 
-32AD    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-32B0    0E                        PUSH        CS 
-32B1    E8 00 00                  CALL        bool far LoadTask::HasContent() 
-32B4    30 E4                     XOR         AH,AH 
-32B6    50                        PUSH        AX 
-32B7    89 D8                     MOV         AX,BX 
-32B9    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-32BC    0E                        PUSH        CS 
-32BD    E8 00 00                  CALL        bool far LoadTask::IsBusy() 
-32C0    30 E4                     XOR         AH,AH 
-32C2    50                        PUSH        AX 
-32C3    51                        PUSH        CX 
-32C4    57                        PUSH        DI 
-32C5    B8 00 00                  MOV         AX,App_DATA2 
-32C8    50                        PUSH        AX 
-32C9    B8 DD 0D                  MOV         AX,offset L$617 
-32CC    50                        PUSH        AX 
-32CD    E8 00 00                  CALL        void far NetworkStatsLog( char const far *, ... ) 
-32D0    83 C4 1E                  ADD         SP,0x001e 
-32D3    E9 D1 F8                  JMP         L$366 
-
-Routine Size: 225 bytes,    Routine Base: App_TEXT + 31F5
-
-32D6                          void far App::ShowErrorPage( char const far * ):
-32D6    56                        PUSH        SI 
-32D7    57                        PUSH        DI 
-32D8    55                        PUSH        BP 
-32D9    89 E5                     MOV         BP,SP 
-32DB    83 EC 06                  SUB         SP,0x0006 
-32DE    89 C7                     MOV         DI,AX 
-32E0    89 D6                     MOV         SI,DX 
-32E2    89 5E FC                  MOV         word ptr -0x4[BP],BX 
-32E5    89 4E FE                  MOV         word ptr -0x2[BP],CX 
-32E8    0E                        PUSH        CS 
-32E9    E8 00 00                  CALL        void far App::StopLoad() 
-32EC    89 F8                     MOV         AX,DI 
-32EE    89 F2                     MOV         DX,SI 
-32F0    0E                        PUSH        CS 
-32F1    E8 00 00                  CALL        void far App::ResetPage() 
-32F4    BB 70 0E                  MOV         BX,offset L$618 
-32F7    B9 00 00                  MOV         CX,App_DATA2 
-32FA    89 F8                     MOV         AX,DI 
-32FC    89 F2                     MOV         DX,SI 
-32FE    9A 00 00 00 00            CALL        void far Page::SetTitle( char const far * ) 
-3303    8D 85 E0 1F               LEA         AX,0x1fe0[DI] 
-3307    89 F2                     MOV         DX,SI 
-3309    0E                        PUSH        CS 
-330A    E8 00 00                  CALL        char const far * far LoadTask::GetURL() 
-330D    89 FB                     MOV         BX,DI 
-330F    83 C3 42                  ADD         BX,0x0042 
-3312    89 5E FA                  MOV         word ptr -0x6[BP],BX 
-3315    89 C3                     MOV         BX,AX 
-3317    89 D1                     MOV         CX,DX 
-3319    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-331C    89 F2                     MOV         DX,SI 
-331E    9A 00 00 00 00            CALL        strcpy_ 
-3323    8D 85 22 1D               LEA         AX,0x1d22[DI] 
-3327    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
-332A    89 F1                     MOV         CX,SI 
-332C    89 F2                     MOV         DX,SI 
-332E    9A 00 00 00 00            CALL        void far AppInterface::UpdateAddressBar( URL const far & ) 
-3333    81 C7 F0 12               ADD         DI,0x12f0 
-3337    BB 76 0E                  MOV         BX,offset L$619 
-333A    B9 00 00                  MOV         CX,App_DATA2 
-333D    89 F8                     MOV         AX,DI 
-333F    89 F2                     MOV         DX,SI 
-3341    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3346    BB 7D 0E                  MOV         BX,offset L$620 
-3349    B9 00 00                  MOV         CX,App_DATA2 
-334C    89 F8                     MOV         AX,DI 
-334E    89 F2                     MOV         DX,SI 
-3350    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3355    BB 99 0E                  MOV         BX,offset L$621 
-3358    B9 00 00                  MOV         CX,App_DATA2 
-335B    89 F8                     MOV         AX,DI 
-335D    89 F2                     MOV         DX,SI 
-335F    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3364    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
-3367    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
-336A    89 F8                     MOV         AX,DI 
-336C    89 F2                     MOV         DX,SI 
-336E    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3373    BB 9E 0E                  MOV         BX,offset L$622 
-3376                          L$420:
-3376    B9 00 00                  MOV         CX,App_DATA2 
-3379    89 F8                     MOV         AX,DI 
-337B    89 F2                     MOV         DX,SI 
-337D    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3382    89 F8                     MOV         AX,DI 
-3384    89 F2                     MOV         DX,SI 
-3386    9A 00 00 00 00            CALL        void far HTMLParser::Finish() 
-338B                          L$421:
-338B    89 EC                     MOV         SP,BP 
-338D    5D                        POP         BP 
-338E    5F                        POP         DI 
-338F    5E                        POP         SI 
-3390    CB                        RETF        
-
-Routine Size: 187 bytes,    Routine Base: App_TEXT + 32D6
-
-3391                          void far App::ShowNoHTTPSPage():
-3391    53                        PUSH        BX 
-3392    51                        PUSH        CX 
-3393    56                        PUSH        SI 
-3394    57                        PUSH        DI 
-3395    55                        PUSH        BP 
-3396    89 E5                     MOV         BP,SP 
-3398    83 EC 06                  SUB         SP,0x0006 
-339B    89 C7                     MOV         DI,AX 
-339D    89 D6                     MOV         SI,DX 
-339F    0E                        PUSH        CS 
-33A0    E8 00 00                  CALL        void far App::ResetPage() 
-33A3    BB A6 0E                  MOV         BX,offset L$623 
-33A6    B9 00 00                  MOV         CX,App_DATA2 
-33A9    89 F8                     MOV         AX,DI 
-33AB    89 F2                     MOV         DX,SI 
-33AD    9A 00 00 00 00            CALL        void far Page::SetTitle( char const far * ) 
-33B2    89 F8                     MOV         AX,DI 
-33B4    05 E0 1F                  ADD         AX,0x1fe0 
-33B7    89 46 FE                  MOV         word ptr -0x2[BP],AX 
-33BA    89 F2                     MOV         DX,SI 
-33BC    0E                        PUSH        CS 
-33BD    E8 00 00                  CALL        char const far * far LoadTask::GetURL() 
-33C0    89 FB                     MOV         BX,DI 
-33C2    83 C3 42                  ADD         BX,0x0042 
-33C5    89 5E FC                  MOV         word ptr -0x4[BP],BX 
-33C8    89 C3                     MOV         BX,AX 
-33CA    89 D1                     MOV         CX,DX 
-33CC    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-33CF    89 F2                     MOV         DX,SI 
-33D1    9A 00 00 00 00            CALL        strcpy_ 
-33D6    8D 85 22 1D               LEA         AX,0x1d22[DI] 
-33DA    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
-33DD    89 F1                     MOV         CX,SI 
-33DF    89 F2                     MOV         DX,SI 
-33E1    9A 00 00 00 00            CALL        void far AppInterface::UpdateAddressBar( URL const far & ) 
-33E6    89 F8                     MOV         AX,DI 
-33E8    89 F2                     MOV         DX,SI 
-33EA    0E                        PUSH        CS 
-33EB    E8 00 00                  CALL        void far App::StopLoad() 
-33EE    36 8B 1E 00 00            MOV         BX,word ptr SS:char const far * far frogFindURL 
-33F3    36 8B 0E 02 00            MOV         CX,word ptr SS:char const far * far frogFindURL+0x2 
-33F8    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-33FB    89 F2                     MOV         DX,SI 
-33FD    9A 00 00 00 00            CALL        strcpy_ 
-3402    B8 E1 01                  MOV         AX,0x01e1 
-3405    50                        PUSH        AX 
-3406    8B 46 FE                  MOV         AX,word ptr -0x2[BP] 
-3409    89 F2                     MOV         DX,SI 
-340B    0E                        PUSH        CS 
-340C    E8 00 00                  CALL        char const far * far LoadTask::GetURL() 
-340F    89 FB                     MOV         BX,DI 
-3411    83 C3 61                  ADD         BX,0x0061 
-3414    89 5E FA                  MOV         word ptr -0x6[BP],BX 
-3417    89 C3                     MOV         BX,AX 
-3419    89 D1                     MOV         CX,DX 
-341B    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-341E    89 F2                     MOV         DX,SI 
-3420    9A 00 00 00 00            CALL        strncpy_ 
-3425    81 C7 F0 12               ADD         DI,0x12f0 
-3429    BB B8 0E                  MOV         BX,offset L$624 
-342C    B9 00 00                  MOV         CX,App_DATA2 
-342F    89 F8                     MOV         AX,DI 
-3431    89 F2                     MOV         DX,SI 
-3433    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3438    BB BF 0E                  MOV         BX,offset L$625 
-343B    B9 00 00                  MOV         CX,App_DATA2 
-343E    89 F8                     MOV         AX,DI 
-3440    89 F2                     MOV         DX,SI 
-3442    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3447    BB DA 0E                  MOV         BX,offset L$626 
-344A    B9 00 00                  MOV         CX,App_DATA2 
-344D    89 F8                     MOV         AX,DI 
-344F    89 F2                     MOV         DX,SI 
-3451    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3456    BB DF 0E                  MOV         BX,offset L$627 
-3459    B9 00 00                  MOV         CX,App_DATA2 
-345C    89 F8                     MOV         AX,DI 
-345E    89 F2                     MOV         DX,SI 
-3460    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3465    BB 0E 0F                  MOV         BX,offset L$628 
-3468    B9 00 00                  MOV         CX,App_DATA2 
-346B    89 F8                     MOV         AX,DI 
-346D    89 F2                     MOV         DX,SI 
-346F    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3474    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
-3477    89 F1                     MOV         CX,SI 
-3479    89 F8                     MOV         AX,DI 
-347B    89 F2                     MOV         DX,SI 
-347D    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3482    BB 18 0F                  MOV         BX,offset L$629 
-3485    B9 00 00                  MOV         CX,App_DATA2 
-3488    89 F8                     MOV         AX,DI 
-348A    89 F2                     MOV         DX,SI 
-348C    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3491    BB 3B 0F                  MOV         BX,offset L$630 
-3494    B9 00 00                  MOV         CX,App_DATA2 
-3497    89 F8                     MOV         AX,DI 
-3499    89 F2                     MOV         DX,SI 
-349B    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-34A0    89 F8                     MOV         AX,DI 
-34A2    89 F2                     MOV         DX,SI 
-34A4    9A 00 00 00 00            CALL        void far HTMLParser::Finish() 
-34A9    E9 BA D3                  JMP         L$55 
-
-Routine Size: 283 bytes,    Routine Base: App_TEXT + 3391
-
-34AC                          void far App::PreviousPage():
-34AC    53                        PUSH        BX 
-34AD    56                        PUSH        SI 
-34AE    89 C6                     MOV         SI,AX 
-34B0    8E DA                     MOV         DS,DX 
-34B2    05 19 24                  ADD         AX,0x2419 
-34B5    3B 84 1A 26               CMP         AX,word ptr 0x261a[SI] 
-34B9    73 2F                     JAE         L$424 
-34BB    8D 84 19 24               LEA         AX,0x2419[SI] 
-34BF                          L$422:
-34BF    FF 8C 1A 26               DEC         word ptr 0x261a[SI] 
-34C3    3B 84 1A 26               CMP         AX,word ptr 0x261a[SI] 
-34C7    73 0B                     JAE         L$423 
-34C9    C4 9C 1A 26               LES         BX,dword ptr 0x261a[SI] 
-34CD    26 80 7F FF 00            CMP         byte ptr ES:-0x1[BX],0x00 
-34D2    75 EB                     JNE         L$422 
-34D4                          L$423:
-34D4    31 C0                     XOR         AX,AX 
-34D6    50                        PUSH        AX 
-34D7    50                        PUSH        AX 
-34D8    FF B4 1C 26               PUSH        word ptr 0x261c[SI] 
-34DC    FF B4 1A 26               PUSH        word ptr 0x261a[SI] 
-34E0    31 DB                     XOR         BX,BX 
-34E2    89 F0                     MOV         AX,SI 
-34E4    8C DA                     MOV         DX,DS 
-34E6    0E                        PUSH        CS 
-34E7    E8 00 00                  CALL        void far App::RequestNewPage( HTTPRequest::RequestType, char const far *, HTTPOptions far * ) 
-34EA                          L$424:
-34EA    5E                        POP         SI 
-34EB    5B                        POP         BX 
-34EC    CB                        RETF        
-
-Routine Size: 65 bytes,    Routine Base: App_TEXT + 34AC
-
-34ED                          void far App::NextPage():
-34ED    53                        PUSH        BX 
-34EE    51                        PUSH        CX 
-34EF    56                        PUSH        SI 
-34F0    89 C6                     MOV         SI,AX 
-34F2    89 D1                     MOV         CX,DX 
-34F4    8E DA                     MOV         DS,DX 
-34F6    C5 9C 1A 26               LDS         BX,dword ptr 0x261a[SI] 
-34FA    80 3F 00                  CMP         byte ptr [BX],0x00 
-34FD    75 03                     JNE         L$426 
-34FF                          L$425:
-34FF    E9 68 D3                  JMP         L$58 
-3502                          L$426:
-3502    89 D8                     MOV         AX,BX 
-3504    8C DA                     MOV         DX,DS 
-3506    9A 00 00 00 00            CALL        strlen_ 
-350B    8E D9                     MOV         DS,CX 
-350D    C5 94 1A 26               LDS         DX,dword ptr 0x261a[SI] 
-3511    89 C3                     MOV         BX,AX 
-3513    01 D3                     ADD         BX,DX 
-3515    1E                        PUSH        DS 
-3516    07                        POP         ES 
-3517    43                        INC         BX 
-3518    8D 84 19 26               LEA         AX,0x2619[SI] 
-351C    39 C3                     CMP         BX,AX 
-351E    73 DF                     JAE         L$425 
-3520    80 3F 00                  CMP         byte ptr [BX],0x00 
-3523    74 DA                     JE          L$425 
-3525    8E C1                     MOV         ES,CX 
-3527    26 89 9C 1A 26            MOV         word ptr ES:0x261a[SI],BX 
-352C    26 8C 9C 1C 26            MOV         word ptr ES:0x261c[SI],DS 
-3531    31 C0                     XOR         AX,AX 
-3533    50                        PUSH        AX 
-3534    50                        PUSH        AX 
-3535    8E D9                     MOV         DS,CX 
-3537    FF B4 1C 26               PUSH        word ptr 0x261c[SI] 
-353B    FF B4 1A 26               PUSH        word ptr 0x261a[SI] 
-353F    31 DB                     XOR         BX,BX 
-3541    89 F0                     MOV         AX,SI 
-3543    89 CA                     MOV         DX,CX 
-3545    0E                        PUSH        CS 
-3546    E8 00 00                  CALL        void far App::RequestNewPage( HTTPRequest::RequestType, char const far *, HTTPOptions far * ) 
-3549    EB B4                     JMP         L$425 
-
-Routine Size: 94 bytes,    Routine Base: App_TEXT + 34ED
-
-354B                          void far App::ReloadPage():
-354B    53                        PUSH        BX 
-354C    56                        PUSH        SI 
-354D    89 C6                     MOV         SI,AX 
-354F    8E DA                     MOV         DS,DX 
-3551    C4 9C 1A 26               LES         BX,dword ptr 0x261a[SI] 
-3555    26 80 3F 00               CMP         byte ptr ES:[BX],0x00 
-3559    74 0E                     JE          L$427 
-355B    31 C0                     XOR         AX,AX 
-355D    50                        PUSH        AX 
-355E    50                        PUSH        AX 
-355F    06                        PUSH        ES 
-3560    53                        PUSH        BX 
-3561    31 DB                     XOR         BX,BX 
-3563    89 F0                     MOV         AX,SI 
-3565    0E                        PUSH        CS 
-3566    E8 00 00                  CALL        void far App::RequestNewPage( HTTPRequest::RequestType, char const far *, HTTPOptions far * ) 
-3569                          L$427:
-3569    5E                        POP         SI 
-356A    5B                        POP         BX 
-356B    CB                        RETF        
-
-Routine Size: 33 bytes,    Routine Base: App_TEXT + 354B
-
-356C                          void far App::LoadImageNodeContent( Node far * ):
-356C    56                        PUSH        SI 
-356D    57                        PUSH        DI 
-356E    55                        PUSH        BP 
-356F    89 E5                     MOV         BP,SP 
-3571    50                        PUSH        AX 
-3572    50                        PUSH        AX 
-3573    89 C6                     MOV         SI,AX 
-3575    8E DA                     MOV         DS,DX 
-3577    89 DA                     MOV         DX,BX 
-3579    8B 9C 14 24               MOV         BX,word ptr 0x2414[SI] 
-357D    8B 84 16 24               MOV         AX,word ptr 0x2416[SI] 
-3581    85 C0                     TEST        AX,AX 
-3583    75 04                     JNE         L$428 
-3585    85 DB                     TEST        BX,BX 
-3587    74 1A                     JE          L$431 
-3589                          L$428:
-3589    8B 84 5A 02               MOV         AX,word ptr 0x25a[SI] 
-358D    8B 9C 5C 02               MOV         BX,word ptr 0x25c[SI] 
-3591    39 D9                     CMP         CX,BX 
-3593    74 03                     JE          L$430 
-3595                          L$429:
-3595    E9 F3 FD                  JMP         L$421 
-3598                          L$430:
-3598    39 C2                     CMP         DX,AX 
-359A    75 F9                     JNE         L$429 
-359C    C6 84 13 24 01            MOV         byte ptr 0x2413[SI],0x01 
-35A1    EB F2                     JMP         L$429 
-35A3                          L$431:
-35A3    89 94 14 24               MOV         word ptr 0x2414[SI],DX 
-35A7    89 8C 16 24               MOV         word ptr 0x2416[SI],CX 
-35AB    8E C1                     MOV         ES,CX 
-35AD    89 D3                     MOV         BX,DX 
-35AF    26 8A 47 02               MOV         AL,byte ptr ES:0x2[BX] 
-35B3    24 7F                     AND         AL,0x7f 
-35B5    34 C0                     XOR         AL,0xc0 
-35B7    04 40                     ADD         AL,0x40 
-35B9    98                        CBW         
-35BA    89 C3                     MOV         BX,AX 
-35BC    D1 E3                     SHL         BX,0x01 
-35BE    D1 E3                     SHL         BX,0x01 
-35C0    36 C4 BF 00 00            LES         DI,dword ptr SS:NodeHandler far * far Node::nodeHandlers[][BX] 
-35C5    26 8B 1D                  MOV         BX,word ptr ES:[DI] 
-35C8    89 5E FC                  MOV         word ptr -0x4[BP],BX 
-35CB    26 8B 45 02               MOV         AX,word ptr ES:0x2[DI] 
-35CF    89 46 FE                  MOV         word ptr -0x2[BP],AX 
-35D2    8D 84 F8 21               LEA         AX,0x21f8[SI] 
-35D6    1E                        PUSH        DS 
-35D7    50                        PUSH        AX 
-35D8    89 D3                     MOV         BX,DX 
-35DA    89 F8                     MOV         AX,DI 
-35DC    8C C2                     MOV         DX,ES 
-35DE    C5 76 FC                  LDS         SI,dword ptr -0x4[BP] 
-35E1    FF 5C 20                  CALL        dword ptr 0x20[SI] 
-35E4    EB AF                     JMP         L$429 
-
-Routine Size: 122 bytes,    Routine Base: App_TEXT + 356C
-
-35E6                          void far VideoDriver::InvertVideoOutput():
-35E6    53                        PUSH        BX 
-35E7    51                        PUSH        CX 
-35E8    56                        PUSH        SI 
-35E9    57                        PUSH        DI 
-35EA    55                        PUSH        BP 
-35EB    89 E5                     MOV         BP,SP 
-35ED    83 EC 10                  SUB         SP,0x0010 
-35F0    89 C3                     MOV         BX,AX 
-35F2    89 D1                     MOV         CX,DX 
-35F4    8E DA                     MOV         DS,DX 
-35F6    C5 77 04                  LDS         SI,dword ptr 0x4[BX] 
-35F9    80 7C 08 00               CMP         byte ptr 0x8[SI],0x00 
-35FD    74 03                     JE          L$432 
-35FF    E9 64 D2                  JMP         L$55 
-3602                          L$432:
-3602    36 A0 00 00               MOV         AL,byte ptr SS:AppConfig far App::config 
-3606    D0 E8                     SHR         AL,0x01 
-3608    D0 E8                     SHR         AL,0x01 
-360A    24 01                     AND         AL,0x01 
-360C    75 04                     JNE         L$433 
-360E    B0 01                     MOV         AL,0x01 
-3610    EB 02                     JMP         L$434 
-3612                          L$433:
-3612    30 C0                     XOR         AL,AL 
-3614                          L$434:
-3614    24 01                     AND         AL,0x01 
-3616    36 80 26 00 00 FB         AND         byte ptr SS:AppConfig far App::config,0xfb 
-361C    D0 E0                     SHL         AL,0x01 
-361E    D0 E0                     SHL         AL,0x01 
-3620    36 08 06 00 00            OR          byte ptr SS:AppConfig far App::config,AL 
-3625    8E D9                     MOV         DS,CX 
-3627    8B 77 04                  MOV         SI,word ptr 0x4[BX] 
-362A    8B 47 06                  MOV         AX,word ptr 0x6[BX] 
-362D    8B 3F                     MOV         DI,word ptr [BX] 
-362F    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
-3632    89 76 F0                  MOV         word ptr -0x10[BP],SI 
-3635    89 46 F2                  MOV         word ptr -0xe[BP],AX 
-3638    31 C0                     XOR         AX,AX 
-363A    89 46 F4                  MOV         word ptr -0xc[BP],AX 
-363D    89 46 F6                  MOV         word ptr -0xa[BP],AX 
-3640    89 7E F8                  MOV         word ptr -0x8[BP],DI 
-3643    89 56 FA                  MOV         word ptr -0x6[BP],DX 
-3646    89 46 FC                  MOV         word ptr -0x4[BP],AX 
-3649    89 46 FE                  MOV         word ptr -0x2[BP],AX 
-364C    36 C5 36 00 00            LDS         SI,dword ptr SS:InputDriver far * far Platform::input 
-3651    C4 3C                     LES         DI,dword ptr [SI] 
-3653    89 F0                     MOV         AX,SI 
-3655    8C DA                     MOV         DX,DS 
-3657    26 FF 5D 0C               CALL        dword ptr ES:0xc[DI] 
-365B    C5 76 F0                  LDS         SI,dword ptr -0x10[BP] 
-365E    8B 74 0A                  MOV         SI,word ptr 0xa[SI] 
-3661    8B 7E F0                  MOV         DI,word ptr -0x10[BP] 
-3664    8E 5D 0C                  MOV         DS,word ptr 0xc[DI] 
-3667    8E C1                     MOV         ES,CX 
-3669    26 FF 77 02               PUSH        word ptr ES:0x2[BX] 
-366D    26 FF 37                  PUSH        word ptr ES:[BX] 
-3670    31 C0                     XOR         AX,AX 
-3672    50                        PUSH        AX 
-3673    50                        PUSH        AX 
-3674    8C D1                     MOV         CX,SS 
-3676    8D 5E F0                  LEA         BX,-0x10[BP] 
-3679    89 F8                     MOV         AX,DI 
-367B    8B 56 F2                  MOV         DX,word ptr -0xe[BP] 
-367E    FF 5C 10                  CALL        dword ptr 0x10[SI] 
-3681    36 C5 1E 00 00            LDS         BX,dword ptr SS:InputDriver far * far Platform::input 
-3686    C4 37                     LES         SI,dword ptr [BX] 
-3688    89 D8                     MOV         AX,BX 
-368A    8C DA                     MOV         DX,DS 
-368C    26 FF 5C 10               CALL        dword ptr ES:0x10[SI] 
-3690    E9 D3 D1                  JMP         L$55 
-
-Routine Size: 173 bytes,    Routine Base: App_TEXT + 35E6
-
-3693                          void far App::ShowDownloadProgressPage( char const far * ):
-3693    56                        PUSH        SI 
-3694    57                        PUSH        DI 
-3695    55                        PUSH        BP 
-3696    89 E5                     MOV         BP,SP 
-3698    50                        PUSH        AX 
-3699    50                        PUSH        AX 
-369A    50                        PUSH        AX 
-369B    89 D6                     MOV         SI,DX 
-369D    89 5E FC                  MOV         word ptr -0x4[BP],BX 
-36A0    89 4E FE                  MOV         word ptr -0x2[BP],CX 
-36A3    0E                        PUSH        CS 
-36A4    E8 00 00                  CALL        void far App::ResetPage() 
-36A7    8B 7E FA                  MOV         DI,word ptr -0x6[BP] 
-36AA    81 C7 F0 12               ADD         DI,0x12f0 
-36AE    BB 43 0F                  MOV         BX,offset L$631 
-36B1    B9 00 00                  MOV         CX,App_DATA2 
-36B4    89 F8                     MOV         AX,DI 
-36B6    89 F2                     MOV         DX,SI 
-36B8    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-36BD    BB 58 0F                  MOV         BX,offset L$632 
-36C0    B9 00 00                  MOV         CX,App_DATA2 
-36C3    89 F8                     MOV         AX,DI 
-36C5    89 F2                     MOV         DX,SI 
-36C7    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-36CC    BB 6D 0F                  MOV         BX,offset L$633 
-36CF    B9 00 00                  MOV         CX,App_DATA2 
-36D2    89 F8                     MOV         AX,DI 
-36D4    89 F2                     MOV         DX,SI 
-36D6    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-36DB    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
-36DE    83 C3 42                  ADD         BX,0x0042 
-36E1    89 F1                     MOV         CX,SI 
-36E3    89 F8                     MOV         AX,DI 
-36E5    89 F2                     MOV         DX,SI 
-36E7    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-36EC    BB 72 0F                  MOV         BX,offset L$634 
-36EF    B9 00 00                  MOV         CX,App_DATA2 
-36F2    89 F8                     MOV         AX,DI 
-36F4    89 F2                     MOV         DX,SI 
-36F6    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-36FB    8B 5E FC                  MOV         BX,word ptr -0x4[BP] 
-36FE    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
-3701    89 F8                     MOV         AX,DI 
-3703    89 F2                     MOV         DX,SI 
-3705    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-370A    BB 7B 0F                  MOV         BX,offset L$635 
-370D    B9 00 00                  MOV         CX,App_DATA2 
-3710    89 F8                     MOV         AX,DI 
-3712    89 F2                     MOV         DX,SI 
-3714    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3719    BB 80 0F                  MOV         BX,offset L$636 
-371C    B9 00 00                  MOV         CX,App_DATA2 
-371F    89 F8                     MOV         AX,DI 
-3721    89 F2                     MOV         DX,SI 
-3723    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3728    BB 9A 0F                  MOV         BX,offset L$637 
-372B    B9 00 00                  MOV         CX,App_DATA2 
-372E    89 F8                     MOV         AX,DI 
-3730    89 F2                     MOV         DX,SI 
-3732    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3737    BB C0 0F                  MOV         BX,offset L$638 
-373A    B9 00 00                  MOV         CX,App_DATA2 
-373D    89 F8                     MOV         AX,DI 
-373F    89 F2                     MOV         DX,SI 
-3741    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3746    BB C8 0F                  MOV         BX,offset L$639 
-3749    E9 2A FC                  JMP         L$420 
-
-Routine Size: 185 bytes,    Routine Base: App_TEXT + 3693
-
-374C                          void far App::ShowDownloadDialogPage():
-374C    53                        PUSH        BX 
-374D    51                        PUSH        CX 
-374E    56                        PUSH        SI 
-374F    57                        PUSH        DI 
-3750    55                        PUSH        BP 
-3751    89 E5                     MOV         BP,SP 
-3753    81 EC C2 00               SUB         SP,0x00c2 
-3757    50                        PUSH        AX 
-3758    52                        PUSH        DX 
-3759    81 ED 80 00               SUB         BP,0x0080 
-375D    89 C6                     MOV         SI,AX 
-375F    81 C6 F0 12               ADD         SI,0x12f0 
-3763    BB E0 0F                  MOV         BX,offset L$640 
-3766    B9 00 00                  MOV         CX,App_DATA2 
-3769    89 F0                     MOV         AX,SI 
-376B    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3770    BB F5 0F                  MOV         BX,offset L$641 
-3773    B9 00 00                  MOV         CX,App_DATA2 
-3776    89 F0                     MOV         AX,SI 
-3778    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-377B    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3780    BB 21 10                  MOV         BX,offset L$642 
-3783    B9 00 00                  MOV         CX,App_DATA2 
-3786    89 F0                     MOV         AX,SI 
-3788    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-378B    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3790    8B 7E BC                  MOV         DI,word ptr -0x44[BP] 
-3793    81 C7 E0 1F               ADD         DI,0x1fe0 
-3797    89 FB                     MOV         BX,DI 
-3799    8B 4E BA                  MOV         CX,word ptr -0x46[BP] 
-379C    89 F0                     MOV         AX,SI 
-379E    89 CA                     MOV         DX,CX 
-37A0    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-37A5    BB 26 10                  MOV         BX,offset L$643 
-37A8    B9 00 00                  MOV         CX,App_DATA2 
-37AB    89 F0                     MOV         AX,SI 
-37AD    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-37B0    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-37B5    89 F8                     MOV         AX,DI 
-37B7    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-37BA    0E                        PUSH        CS 
-37BB    E8 00 00                  CALL        char const far * far LoadTask::GetContentType() 
-37BE    89 C3                     MOV         BX,AX 
-37C0    89 D1                     MOV         CX,DX 
-37C2    89 F0                     MOV         AX,SI 
-37C4    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-37C7    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-37CC    8E 5E BA                  MOV         DS,word ptr -0x46[BP] 
-37CF    8B 7E BC                  MOV         DI,word ptr -0x44[BP] 
-37D2    8B BD E2 21               MOV         DI,word ptr 0x21e2[DI] 
-37D6    8B 5E BC                  MOV         BX,word ptr -0x44[BP] 
-37D9    8E 9F E4 21               MOV         DS,word ptr 0x21e4[BX] 
-37DD    8B 85 96 08               MOV         AX,word ptr 0x896[DI] 
-37E1    89 46 7E                  MOV         word ptr 0x7e[BP],AX 
-37E4    8B BD 98 08               MOV         DI,word ptr 0x898[DI] 
-37E8    09 F8                     OR          AX,DI 
-37EA    74 52                     JE          L$438 
-37EC    BB 3C 10                  MOV         BX,offset L$644 
-37EF    B9 00 00                  MOV         CX,App_DATA2 
-37F2    89 F0                     MOV         AX,SI 
-37F4    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-37F7    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-37FC    85 FF                     TEST        DI,DI 
-37FE    7C 09                     JL          L$435 
-3800    75 14                     JNE         L$436 
-3802    81 7E 7E E8 03            CMP         word ptr 0x7e[BP],0x03e8 
-3807    73 0D                     JAE         L$436 
-3809                          L$435:
-3809    57                        PUSH        DI 
-380A    FF 76 7E                  PUSH        word ptr 0x7e[BP] 
-380D    B8 00 00                  MOV         AX,App_DATA2 
-3810    50                        PUSH        AX 
-3811    B8 47 10                  MOV         AX,offset L$645 
-3814    EB 43                     JMP         L$440 
-3816                          L$436:
-3816    83 FF 0F                  CMP         DI,0x000f 
-3819    7C 09                     JL          L$437 
-381B    75 23                     JNE         L$439 
-381D    81 7E 7E 40 42            CMP         word ptr 0x7e[BP],0x4240 
-3822    73 1C                     JAE         L$439 
-3824                          L$437:
-3824    8B 46 7E                  MOV         AX,word ptr 0x7e[BP] 
-3827    89 FA                     MOV         DX,DI 
-3829    BB E8 03                  MOV         BX,0x03e8 
-382C    31 C9                     XOR         CX,CX 
-382E    9A 00 00 00 00            CALL        __I4D 
-3833    52                        PUSH        DX 
-3834    50                        PUSH        AX 
-3835    B8 00 00                  MOV         AX,App_DATA2 
-3838    50                        PUSH        AX 
-3839    B8 50 10                  MOV         AX,offset L$646 
-383C    EB 1B                     JMP         L$440 
-383E                          L$438:
-383E    EB 3E                     JMP         L$441 
-3840                          L$439:
-3840    8B 46 7E                  MOV         AX,word ptr 0x7e[BP] 
-3843    89 FA                     MOV         DX,DI 
-3845    BB 40 42                  MOV         BX,0x4240 
-3848    B9 0F 00                  MOV         CX,0x000f 
-384B    9A 00 00 00 00            CALL        __I4D 
-3850    52                        PUSH        DX 
-3851    50                        PUSH        AX 
-3852    B8 00 00                  MOV         AX,App_DATA2 
-3855    50                        PUSH        AX 
-3856    B8 56 10                  MOV         AX,offset L$647 
-3859                          L$440:
-3859    50                        PUSH        AX 
-385A    B8 20 00                  MOV         AX,0x0020 
-385D    50                        PUSH        AX 
-385E    8D 56 4E                  LEA         DX,0x4e[BP] 
-3861    16                        PUSH        SS 
-3862    52                        PUSH        DX 
-3863    9A 00 00 00 00            CALL        snprintf_ 
-3868    83 C4 0E                  ADD         SP,0x000e 
-386B    8B 46 BC                  MOV         AX,word ptr -0x44[BP] 
-386E    05 F0 12                  ADD         AX,0x12f0 
-3871    8C D1                     MOV         CX,SS 
-3873    8D 5E 4E                  LEA         BX,0x4e[BP] 
-3876    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-3879    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-387E                          L$441:
-387E    8B 4E BA                  MOV         CX,word ptr -0x46[BP] 
-3881    8B 46 BC                  MOV         AX,word ptr -0x44[BP] 
-3884    05 E0 1F                  ADD         AX,0x1fe0 
-3887                          L$442:
-3887    89 46 7C                  MOV         word ptr 0x7c[BP],AX 
-388A    BB 2F 00                  MOV         BX,0x002f 
-388D    8B 46 7C                  MOV         AX,word ptr 0x7c[BP] 
-3890    89 CA                     MOV         DX,CX 
-3892    9A 00 00 00 00            CALL        strchr_ 
-3897    85 D2                     TEST        DX,DX 
-3899    75 04                     JNE         L$443 
-389B    85 C0                     TEST        AX,AX 
-389D    74 05                     JE          L$444 
-389F                          L$443:
-389F    89 D1                     MOV         CX,DX 
-38A1    40                        INC         AX 
-38A2    EB E3                     JMP         L$442 
-38A4                          L$444:
-38A4    31 F6                     XOR         SI,SI 
-38A6    31 D2                     XOR         DX,DX 
-38A8    8E D9                     MOV         DS,CX 
-38AA    EB 0C                     JMP         L$446 
-38AC                          L$445:
-38AC    89 D7                     MOV         DI,DX 
-38AE    88 43 6E                  MOV         byte ptr 0x6e[BP+DI],AL 
-38B1    46                        INC         SI 
-38B2    42                        INC         DX 
-38B3    83 FA 08                  CMP         DX,0x0008 
-38B6    7D 0F                     JGE         L$447 
-38B8                          L$446:
-38B8    8B 7E 7C                  MOV         DI,word ptr 0x7c[BP] 
-38BB    01 D7                     ADD         DI,DX 
-38BD    8A 05                     MOV         AL,byte ptr [DI] 
-38BF    84 C0                     TEST        AL,AL 
-38C1    74 04                     JE          L$447 
-38C3    3C 2E                     CMP         AL,0x2e 
-38C5    75 E5                     JNE         L$445 
-38C7                          L$447:
-38C7    BB 2E 00                  MOV         BX,0x002e 
-38CA    8B 46 7C                  MOV         AX,word ptr 0x7c[BP] 
-38CD    89 CA                     MOV         DX,CX 
-38CF    9A 00 00 00 00            CALL        strchr_ 
-38D4    89 C3                     MOV         BX,AX 
-38D6    8E C2                     MOV         ES,DX 
-38D8    85 D2                     TEST        DX,DX 
-38DA    75 04                     JNE         L$448 
-38DC    85 C0                     TEST        AX,AX 
-38DE    74 14                     JE          L$450 
-38E0                          L$448:
-38E0    31 C0                     XOR         AX,AX 
-38E2    06                        PUSH        ES 
-38E3    1F                        POP         DS 
-38E4                          L$449:
-38E4    89 DF                     MOV         DI,BX 
-38E6    01 C7                     ADD         DI,AX 
-38E8    8A 15                     MOV         DL,byte ptr [DI] 
-38EA    88 52 6E                  MOV         byte ptr 0x6e[BP+SI],DL 
-38ED    46                        INC         SI 
-38EE    40                        INC         AX 
-38EF    3D 04 00                  CMP         AX,0x0004 
-38F2    7C F0                     JL          L$449 
-38F4                          L$450:
-38F4    C6 42 6E 00               MOV         byte ptr 0x6e[BP+SI],0x00 
-38F8    8B 76 BC                  MOV         SI,word ptr -0x44[BP] 
-38FB    81 C6 F0 12               ADD         SI,0x12f0 
-38FF    BB 5C 10                  MOV         BX,offset L$648 
-3902    B9 00 00                  MOV         CX,App_DATA2 
-3905    89 F0                     MOV         AX,SI 
-3907    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-390A    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-390F    BB 65 10                  MOV         BX,offset L$649 
-3912    B9 00 00                  MOV         CX,App_DATA2 
-3915    89 F0                     MOV         AX,SI 
-3917    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-391A    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-391F    BB 81 10                  MOV         BX,offset L$650 
-3922    B9 00 00                  MOV         CX,App_DATA2 
-3925    89 F0                     MOV         AX,SI 
-3927    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-392A    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-392F    BB 90 00                  MOV         BX,0x0090 
-3932    8C D2                     MOV         DX,SS 
-3934    8D 46 BE                  LEA         AX,-0x42[BP] 
-3937    9A 00 00 00 00            CALL        getcwd_ 
-393C    85 D2                     TEST        DX,DX 
-393E    75 2C                     JNE         L$451 
-3940    85 C0                     TEST        AX,AX 
-3942    75 28                     JNE         L$451 
-3944    BB B4 10                  MOV         BX,offset L$651 
-3947    B9 00 00                  MOV         CX,App_DATA2 
-394A    89 F0                     MOV         AX,SI 
-394C    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-394F    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3954    9A 00 00 00 00            CALL        __get_errno_ptr_ 
-3959    89 C7                     MOV         DI,AX 
-395B    8E DA                     MOV         DS,DX 
-395D    8B 05                     MOV         AX,word ptr [DI] 
-395F    9A 00 00 00 00            CALL        strerror_ 
-3964    89 C3                     MOV         BX,AX 
-3966    89 D1                     MOV         CX,DX 
-3968    89 F0                     MOV         AX,SI 
-396A    EB 3C                     JMP         L$453 
-396C                          L$451:
-396C    8C D1                     MOV         CX,SS 
-396E    8D 5E BE                  LEA         BX,-0x42[BP] 
-3971    89 F0                     MOV         AX,SI 
-3973    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-3976    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-397B    8C D2                     MOV         DX,SS 
-397D    8D 46 BE                  LEA         AX,-0x42[BP] 
-3980    9A 00 00 00 00            CALL        strlen_ 
-3985    89 C7                     MOV         DI,AX 
-3987    80 7B BD 5C               CMP         byte ptr -0x43[BP+DI],0x5c 
-398B    74 10                     JE          L$452 
-398D    BB CD 10                  MOV         BX,offset L$652 
-3990    B9 00 00                  MOV         CX,App_DATA2 
-3993    89 F0                     MOV         AX,SI 
-3995    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-3998    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-399D                          L$452:
-399D    8B 46 BC                  MOV         AX,word ptr -0x44[BP] 
-39A0    05 F0 12                  ADD         AX,0x12f0 
-39A3    8C D1                     MOV         CX,SS 
-39A5    8D 5E 6E                  LEA         BX,0x6e[BP] 
-39A8                          L$453:
-39A8    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-39AB    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-39B0    8B 76 BC                  MOV         SI,word ptr -0x44[BP] 
-39B3    81 C6 F0 12               ADD         SI,0x12f0 
-39B7    BB CF 10                  MOV         BX,offset L$653 
-39BA    B9 00 00                  MOV         CX,App_DATA2 
-39BD    89 F0                     MOV         AX,SI 
-39BF    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-39C2    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-39C7    BB D7 10                  MOV         BX,offset L$654 
-39CA    B9 00 00                  MOV         CX,App_DATA2 
-39CD    89 F0                     MOV         AX,SI 
-39CF    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-39D2    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-39D7    BB DC 10                  MOV         BX,offset L$655 
-39DA    B9 00 00                  MOV         CX,App_DATA2 
-39DD    89 F0                     MOV         AX,SI 
-39DF    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-39E2    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-39E7    BB 04 11                  MOV         BX,offset L$656 
-39EA    B9 00 00                  MOV         CX,App_DATA2 
-39ED    89 F0                     MOV         AX,SI 
-39EF    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-39F2    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-39F7    BB 0C 11                  MOV         BX,offset L$657 
-39FA    B9 00 00                  MOV         CX,App_DATA2 
-39FD    89 F0                     MOV         AX,SI 
-39FF    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-3A02    9A 00 00 00 00            CALL        void far HTMLParser::Write( char const far * ) 
-3A07    89 F0                     MOV         AX,SI 
-3A09    8B 56 BA                  MOV         DX,word ptr -0x46[BP] 
-3A0C    9A 00 00 00 00            CALL        void far HTMLParser::Finish() 
-3A11    8D A6 80 00               LEA         SP,0x80[BP] 
-3A15    E9 50 CE                  JMP         L$56 
-
-Routine Size: 716 bytes,    Routine Base: App_TEXT + 374C
-
-3A18                          void far App::ShowRequestedDownloadDialogPage():
-3A18    53                        PUSH        BX 
-3A19    51                        PUSH        CX 
-3A1A    56                        PUSH        SI 
-3A1B    57                        PUSH        DI 
-3A1C    55                        PUSH        BP 
-3A1D    89 E5                     MOV         BP,SP 
-3A1F    83 EC 06                  SUB         SP,0x0006 
-3A22    89 C6                     MOV         SI,AX 
-3A24    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-3A27    0E                        PUSH        CS 
-3A28    E8 00 00                  CALL        void far App::ResetPage() 
-3A2B    8D BC E0 1F               LEA         DI,0x1fe0[SI] 
-3A2F    89 F8                     MOV         AX,DI 
-3A31    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-3A34    0E                        PUSH        CS 
-3A35    E8 00 00                  CALL        char const far * far LoadTask::GetURL() 
-3A38    89 F3                     MOV         BX,SI 
-3A3A    83 C3 42                  ADD         BX,0x0042 
-3A3D    89 5E FA                  MOV         word ptr -0x6[BP],BX 
-3A40    89 C3                     MOV         BX,AX 
-3A42    89 D1                     MOV         CX,DX 
-3A44    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-3A47    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-3A4A    9A 00 00 00 00            CALL        strcpy_ 
-3A4F    89 F0                     MOV         AX,SI 
-3A51    05 22 1D                  ADD         AX,0x1d22 
-3A54    89 46 FC                  MOV         word ptr -0x4[BP],AX 
-3A57    8B 5E FA                  MOV         BX,word ptr -0x6[BP] 
-3A5A    8B 4E FE                  MOV         CX,word ptr -0x2[BP] 
-3A5D    89 CA                     MOV         DX,CX 
-3A5F    9A 00 00 00 00            CALL        void far AppInterface::UpdateAddressBar( URL const far & ) 
-3A64    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-3A67    C7 84 14 24 00 00         MOV         word ptr 0x2414[SI],0x0000 
-3A6D    C7 84 16 24 00 00         MOV         word ptr 0x2416[SI],0x0000 
-3A73    31 C0                     XOR         AX,AX 
-3A75    50                        PUSH        AX 
-3A76    BB 24 11                  MOV         BX,offset L$658 
-3A79    B9 00 00                  MOV         CX,App_DATA2 
-3A7C    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-3A7F    8C DA                     MOV         DX,DS 
-3A81    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
-3A86    89 F0                     MOV         AX,SI 
-3A88    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-3A8B    0E                        PUSH        CS 
-3A8C    E8 00 00                  CALL        void far App::ShowDownloadDialogPage() 
-3A8F    89 F8                     MOV         AX,DI 
-3A91    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-3A94    0E                        PUSH        CS 
-3A95    E8 00 00                  CALL        void far LoadTask::Stop() 
-3A98    E9 CB CD                  JMP         L$55 
-
-Routine Size: 131 bytes,    Routine Base: App_TEXT + 3A18
-
-3A9B                          void far App::BeginFileDownload( char const far * ):
-3A9B    56                        PUSH        SI 
-3A9C    57                        PUSH        DI 
-3A9D    55                        PUSH        BP 
-3A9E    89 E5                     MOV         BP,SP 
-3AA0    83 EC 08                  SUB         SP,0x0008 
-3AA3    89 C6                     MOV         SI,AX 
-3AA5    89 56 FE                  MOV         word ptr -0x2[BP],DX 
-3AA8    89 DF                     MOV         DI,BX 
-3AAA    89 4E F8                  MOV         word ptr -0x8[BP],CX 
-3AAD    BB 39 11                  MOV         BX,offset L$659 
-3AB0    B9 00 00                  MOV         CX,App_DATA2 
-3AB3    89 F8                     MOV         AX,DI 
-3AB5    8B 56 F8                  MOV         DX,word ptr -0x8[BP] 
-3AB8    9A 00 00 00 00            CALL        fopen_ 
-3ABD    89 46 FA                  MOV         word ptr -0x6[BP],AX 
-3AC0    89 56 FC                  MOV         word ptr -0x4[BP],DX 
-3AC3    85 D2                     TEST        DX,DX 
-3AC5    75 07                     JNE         L$455 
-3AC7    85 C0                     TEST        AX,AX 
-3AC9    75 03                     JNE         L$455 
-3ACB                          L$454:
-3ACB    E9 BD F8                  JMP         L$421 
-3ACE                          L$455:
-3ACE    89 FB                     MOV         BX,DI 
-3AD0    8B 4E F8                  MOV         CX,word ptr -0x8[BP] 
-3AD3    89 F0                     MOV         AX,SI 
-3AD5    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-3AD8    0E                        PUSH        CS 
-3AD9    E8 00 00                  CALL        void far App::ShowDownloadProgressPage( char const far * ) 
-3ADC    31 C0                     XOR         AX,AX 
-3ADE    50                        PUSH        AX 
-3ADF    50                        PUSH        AX 
-3AE0    50                        PUSH        AX 
-3AE1    8D 84 E0 1F               LEA         AX,0x1fe0[SI] 
-3AE5    FF 76 FE                  PUSH        word ptr -0x2[BP] 
-3AE8    50                        PUSH        AX 
-3AE9    31 DB                     XOR         BX,BX 
-3AEB    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-3AEE    0E                        PUSH        CS 
-3AEF    E8 00 00                  CALL        void far LoadTask::Load( HTTPRequest::RequestType, char const far *, HTTPOptions far *, int ) 
-3AF2    8E 5E FE                  MOV         DS,word ptr -0x2[BP] 
-3AF5    C6 84 10 24 01            MOV         byte ptr 0x2410[SI],0x01 
-3AFA    8B 46 FA                  MOV         AX,word ptr -0x6[BP] 
-3AFD    89 84 EA 21               MOV         word ptr 0x21ea[SI],AX 
-3B01    8B 46 FC                  MOV         AX,word ptr -0x4[BP] 
-3B04    89 84 EC 21               MOV         word ptr 0x21ec[SI],AX 
-3B08    BB 01 00                  MOV         BX,0x0001 
-3B0B    89 F0                     MOV         AX,SI 
-3B0D    8C DA                     MOV         DX,DS 
-3B0F    0E                        PUSH        CS 
-3B10    E8 00 00                  CALL        void far App::SetBulkTransferActive( bool ) 
-3B13    31 C0                     XOR         AX,AX 
-3B15    50                        PUSH        AX 
-3B16    8D 84 22 1D               LEA         AX,0x1d22[SI] 
-3B1A    BB 3C 11                  MOV         BX,offset L$660 
-3B1D    B9 00 00                  MOV         CX,App_DATA2 
-3B20    8B 56 FE                  MOV         DX,word ptr -0x2[BP] 
-3B23    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
-3B28    EB A1                     JMP         L$454 
-
-Routine Size: 143 bytes,    Routine Base: App_TEXT + 3A9B
-
-3B2A                          void far App::CancelFileDownload():
-3B2A    53                        PUSH        BX 
-3B2B    51                        PUSH        CX 
-3B2C    56                        PUSH        SI 
-3B2D    89 C3                     MOV         BX,AX 
-3B2F    89 D6                     MOV         SI,DX 
-3B31    8E DA                     MOV         DS,DX 
-3B33    8B 87 EA 21               MOV         AX,word ptr 0x21ea[BX] 
-3B37    8B 97 EC 21               MOV         DX,word ptr 0x21ec[BX] 
-3B3B    85 D2                     TEST        DX,DX 
-3B3D    75 07                     JNE         L$457 
-3B3F    85 C0                     TEST        AX,AX 
-3B41    75 03                     JNE         L$457 
-3B43                          L$456:
-3B43    E9 24 CD                  JMP         L$58 
-3B46                          L$457:
-3B46    89 D8                     MOV         AX,BX 
-3B48    89 F2                     MOV         DX,SI 
-3B4A    0E                        PUSH        CS 
-3B4B    E8 00 00                  CALL        void far App::StopLoad() 
-3B4E    31 C0                     XOR         AX,AX 
-3B50    50                        PUSH        AX 
-3B51    8D 87 22 1D               LEA         AX,0x1d22[BX] 
-3B55    BB 54 11                  MOV         BX,offset L$661 
-3B58    B9 00 00                  MOV         CX,App_DATA2 
-3B5B    89 F2                     MOV         DX,SI 
-3B5D    9A 00 00 00 00            CALL        void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType ) 
-3B62    EB DF                     JMP         L$456 
-
-Routine Size: 58 bytes,    Routine Base: App_TEXT + 3B2A
+Routine Size: 58 bytes,    Routine Base: App_TEXT + 2A59
 
 No disassembly errors
 
@@ -6405,216 +4654,193 @@ List of external references
 
 SYMBOL
 -------
-__get_errno_ptr_	3955 
-__I4D			003B 0053 0134 0147 0231 0252 0266 0274 1311 2A1D 2ECB 2EEB 382F 384C 
-__I4M			013E 0227 1307 2A13 2EC1 2EE1 
-App far * far App::app	05CB 05D0 060D 076E 0773 0871 0878 1FE8 1FED 2021 2026 2088 208D 
+__get_errno_ptr_	2884 
+__I4D			003B 0053 0134 0147 0231 0252 0266 0274 275E 277B 
+__I4M			013E 0227 
+App far * far App::app	04A6 05C4 05C9 0651 0658 169E 16A3 16D7 16DC 1741 1745 
 AppConfig far App::config
-			0604 0640 0904 090A 0910 0916 091B 091F 0924 0939 094C 0966 096B 0971 097E 0987 0990 0A03 0A08 0A0E 0A1B 0A24 0A2F 0A38 0A3F 0A4A 0A55 0A5E 0A76 0AD4 0AF4 0B12 0B2F 0B4C 0B69 0BC5 0BF8 0C16 0C34 0C67 0C9A 0CFE 0D03 0D66 0D96 0DFE 0E4D 1237 12DE 135E 1363 136D 1379 18ED 198E 1A8C 1F71 207E 20D4 29FE 2B1E 2B2B 2B30 2B57 2C2A 2D6E 2DA7 2E48 2EF2 2EF7 2F98 3203 3604 3619 3623 
-bool far App::LogZeroReadNetStats( char const far *, LoadTask far &, long unsigned far &, bool )
-			2D5A 
+			049D 06E4 06EA 06F0 06F6 06FB 06FF 0704 0717 0751 076F 078D 07AE 07CC 07EA 0847 087A 0898 08B6 08E9 091C 0980 0985 09E8 0A18 0A71 0C39 0D07 0D0C 0D12 0D20 1736 2174 2533 2548 2552 
 bool far AppInterface::FocusNode( Node far * )
-			0F80 
+			0ADD 
 bool far HTMLParser::SetContentType( char const far * )
-			11D7 
+			0C05 
 bool far HTTPRequest::IsReceiving() const
 			02FA 
 bool far HTTPRequest::IsSending() const
 			02E2 
 bool far IsCommandLineArg( char const far *, char const far * )
-			0ACB 0AEB 0B09 0B26 0B43 0B60 0B7D 0B92 0BA7 0BBC 0BDA 0BEF 0C0D 0C2B 0C49 0C5E 0C7C 0C91 0D75 0DC8 0DDD 0DF2 
+			0748 0766 0784 07A5 07C3 07E1 07FF 0814 0829 083E 085C 0871 088F 08AD 08CB 08E0 08FE 0913 09F7 
 bool far LoadTask::HasContent()
-			1056 1752 22F2 2CE5 316E 3296 32B2 
+			0B0C 1024 1929 211B 
 bool far LoadTask::IsBusy()
-			0651 065F 15A5 16A6 1779 1952 2DF3 2E01 3162 32A2 32BE 
+			0FD7 11A1 21C0 21CE 
 bool far LoadTask::IsDownloadComplete()
-			1452 147D 14D1 18CB 2CF2 3156 
+			0DE4 0E10 0E61 1157 2127 
 bool far LoadTask::NeedsNetworkIdle()
-			22E6 2DC8 2DD6 
+			191D 2195 21A3 
 char const const far URL::bool far IsAmpEscape( char const far * )::.0::__staticinit[]
-			1F0E 
+			1605 
 char const far * far frogFindURL
-			33F1 33F6 
+			2320 2325 
 char const far * far HTTPRequest::GetStatusString()
-			1629 20FE 2C59 305F 
+			0F5A 
 char const far * far LoadTask::GetContentType()
-			11C7 37BC 
+			0BF5 26EB 
 char const far * far LoadTask::GetURL()
-			1174 1669 2928 302E 330B 33BE 340D 3A36 
-char const far * far NetworkStatsTaskName( LoadTask far * )
-			1F9A 213E 
-clock_			0665 09D5 1261 12CD 13EB 1516 1799 185A 190D 19B0 1AB4 1F8E 2132 29AA 2ABA 2BFC 2E56 30AF 3211 
+			0BA2 0F9A 1F5F 223A 22ED 233C 2965 
+clock_			0C63 0CD0 0D94 0EAF 102E 10EF 1FE1 209E 
 far AppInterface::AppInterface( App far & )
-			06C0 
+			0516 
 far HTMLParser::HTMLParser( Page far & )
-			06B0 
+			0506 
 far Page::Page( App far & )
-			068F 
+			04E5 
 far PageRenderer::PageRenderer( App far & )
-			06A0 
-fclose_			04EB 0560 21F6 2223 2259 23EF 2A5E 
-feof_			234E 23BC 
-fopen_			04A2 04C0 0508 0524 1CBF 1D3D 20A8 3AB9 
-fprintf_		04DF 0554 
-fread_			23DC 
-fwrite_			1341 13AC 
-getcwd_			3938 
+			04F6 
+fclose_			182A 1857 1893 1A26 2052 
+feof_			1985 19F3 
+fopen_			13B4 1432 1761 29E8 
+fread_			1A13 
+fwrite_			0CF7 0D53 
+getcwd_			2867 
 ImageDecoder far * far ImageDecoder::Get()
-			1891 
+			1126 
 InputDriver far * far Platform::input
-			0FF9 13DE 13FE 184D 186D 364F 3684 
+			0AF7 0D85 0DA7 10E2 1102 257E 25B3 
 int unsigned far HTTPRequest::ReadData( char far *, int unsigned )
-			2439 
+			1A70 
 int unsigned far LoadTask::GetContent( char far *, int unsigned )
-			129D 17C8 
+			0CA0 105D 
 LinearAllocator far MemoryManager::pageAllocator
-			0E0E 1A98 1AE3 
+			0A63 1285 
 long far CalculateTransferSpeedKbps( long, long unsigned )
 			019C 0289 
 long far GetNetworkStatusTaskBytes( LoadTask far & )
-			0367 037B 1A3B 
+			0367 037B 121E 
 long far LoadTask::GetBytesDownloaded()
-			009F 0199 0344 1908 2124 29A1 2AEB 2B68 2C77 2CA0 2E87 30A6 
+			009F 0199 0344 1FD8 
 long far LoadTask::GetContentSize()
-			0091 2119 317A 
+			0091 
 long unsigned far ParseByteSize( char const far * )
-			0CFA 0D5E 0D8E 
+			097C 09E0 0A10 
 MemBlockAllocator far MemoryManager::pageBlockAllocator
-			0E32 
-memmove_		1F68 2893 
-memset_			0851 28D9 
+			0A66 
+memmove_		165F 1ECA 
+memset_			0631 1F10 
 NetworkDriver far * far Platform::network
-			0619 061E 15EA 1FBC 228C 2B7D 2B81 2B9D 2BA2 2BB9 2BBE 2D1D 2D22 2D7B 2D80 2DB2 2DB6 2E28 
+			04B2 04B7 0F1B 1676 18C0 20BB 20C0 20DC 20E1 20EF 20F4 2142 2147 217F 2183 21F5 
 Node far * far Page::ProcessNextLoadTask( Node far *, LoadTask far & )
-			1A7B 
+			125E 
 NodeHandler far * far Node::nodeHandlers[]
-			17F0 1A0E 35C3 
-snprintf_		0067 00E7 0109 01BD 01D9 02AC 3864 
-strchr_			3893 38D0 
-strcmp_			30D3 
-strcpy_			1187 1676 1C5B 1D67 1DBD 1DD0 1E14 1EA6 1ECF 28B5 331F 33D2 33FE 3A4B 
-strerror_		3960 
-stricmp_		0483 25B9 25D2 25EA 25FD 2617 262A 
-strlen_			1F57 2599 281C 2835 285D 3507 3981 
-strncpy_		31C3 3421 
-strstr_			0CAF 0CCE 0D13 0D32 1C6C 1C95 1CE1 1D17 1E01 1E27 1E3D 1EB7 1EDF 
+			1085 11F1 24F2 
+snprintf_		0067 00E7 0109 01BD 01D9 02AC 2793 
+strchr_			27C2 27FF 
+strcpy_			0BB5 0FA7 1350 1460 14B6 14C9 150D 159F 15C8 1EEC 224E 2301 232D 297A 
+strerror_		288F 
+stricmp_		0483 1BF0 1C09 1C21 1C34 1C4E 1C61 
+strlen_			164E 1BD0 1E53 1E6C 1E94 2436 28B0 
+strncpy_		2350 
+strstr_			0931 0950 0995 09B4 1361 138A 13D6 140C 14FA 1520 1536 15B0 15D8 
 strtoul_		0416 
 StylePool far & far StylePool::Get()
-			0898 0E89 
-vfprintf_		0545 
+			0678 0A7D 
 void far App::AddPageHistoryEntry( char const far * )
-			27F2 2934 
+			1E29 1F6B 
 void far App::FinishFileDownload()
-			145F 148A 16B3 
+			0DF1 0E1D 
 void far App::HandleEmptyRead( char const far *, LoadTask far &, long unsigned far &, bool )
-			14B1 1843 
-void far App::LogLoadTaskNetStats( char const far *, LoadTask far &, bool )
-			1033 104D 
-void far App::MaybeLogBulkTransferStats( bool )
-			157B 2B53 
-void far App::MaybeLogLoopNetStats( bool )
-			1BE3 
+			0E41 10D8 
 void far App::OpenURL( HTTPRequest::RequestType, char const far *, HTTPOptions far * )
-			0F55 
+			0AC9 
 void far App::PumpBulkTransfer()
-			1383 
+			0D2B 
 void far App::RequestNewPage( HTTPRequest::RequestType, char const far *, HTTPOptions far * )
-			27E4 2917 34E8 3547 3567 
+			1E1B 1F4E 2417 2476 2496 
 void far App::ResetPage()
-			1166 32F2 33A1 36A5 3A29 
+			0B94 2221 22D0 25D4 2958 
 void far App::SetBulkTransferActive( bool )
-			1747 2944 2A44 3B11 
+			1019 1F7B 2038 2A40 
 void far App::ShowDownloadDialogPage()
-			11EF 3A8D 
+			0C1D 29BC 
 void far App::ShowDownloadProgressPage( char const far * )
-			3ADA 
+			2A09 
 void far App::ShowErrorPage( char const far * )
-			1153 11FF 160C 
+			0B83 0C2D 0F3D 
 void far App::ShowNoHTTPSPage()
-			1642 
+			0F73 
 void far App::ShowRequestedDownloadDialogPage()
-			1142 165A 
-void far App::StopLoad()2749 32EA 33EC 3B4C 
+			0B6C 0F8B 
+void far App::StopLoad()1D80 2219 231B 2A7B 
 void far App::UpdateIdleNetwork()
-			1BD8 
+			12E8 
 void far AppInterface::ClearStatusMessage( StatusBarNode::StatusType )
-			1B12 
+			12B0 
 void far AppInterface::Init()
-			0EBC 
+			0A90 
 void far AppInterface::Reset()
-			08CE 
+			06AE 
 void far AppInterface::SetStatusMessage( char const far *, StatusBarNode::StatusType )
-			1111 11BB 155C 18B9 18E7 1AFE 27B8 2904 2A7D 3A82 3B24 3B5E 
+			0B3E 0BE9 0E78 1170 1DEF 1F3B 2071 29B1 2A53 2A8D 
 void far AppInterface::Update()
-			1BCD 
+			12DD 
 void far AppInterface::UpdateAddressBar( URL const far & )
-			1196 1688 332F 33E2 3A60 
+			0BC4 0FB9 225E 2311 298F 
 void far AppInterface::UpdateStatusBarNetwork()
-			1BEB 
+			12F0 
 void far FormatByteCount( char far *, int, long )
 			00AC 00C7 0204 
 void far FormatDownloadProgress( char far *, int, LoadTask far &, long unsigned, long unsigned )
-			152F 
+			0EC8 
 void far FormatDownloadResult( char far *, int, long, long unsigned )
-			29FA 
+			202D 
 void far FormatLoadProgress( char far *, int, char const far *, LoadTask far & )
-			0175 154A 1939 
+			0175 0EE3 118C 
 void far HTMLParser::Finish()
-			16DF 3387 34A5 3A0D 
+			0FF3 22B6 23D4 293C 
 void far HTMLParser::Parse( char far *, int unsigned )
-			13C1 
+			0D68 
 void far HTMLParser::Reset()
-			08B6 
+			0696 
 void far HTMLParser::Write( char const far * )
-			3342 3351 3360 336F 337E 3434 3443 3452 3461 3470 347E 348D 349C 36B9 36C8 36D7 36E8 36F7 3706 3715 3724 3733 3742 376C 377C 378C 37A1 37B1 37C8 37F8 387A 390B 391B 392B 3950 3977 3999 39AC 39C3 39D3 39E3 39F3 3A03 
+			2271 2280 228F 229E 22AD 2363 2372 2381 2390 239F 23AD 23BC 23CB 25E8 25F7 2606 2617 2626 2635 2644 2653 2662 2671 269B 26AB 26BB 26D0 26E0 26F7 2727 27A9 283A 284A 285A 287F 28A6 28C8 28DB 28F2 2902 2912 2922 2932 
 void far HTTPRequest::Open( HTTPRequest::RequestType, char far *, HTTPOptions far * )
-			2078 
+			1730 
 void far HTTPRequest::RefreshReceiveWindow()
-			2573 
+			1BAA 
 void far HTTPRequest::SetRejectHTTPSRedirects( bool )
-			2015 
+			16CB 
 void far HTTPRequest::SetResponseTimeoutSeconds( int )
-			2051 
+			1707 
 void far HTTPRequest::Stop()
-			2285 
+			18B9 
 void far ImageDecoder::Allocate()
-			0E64 
+			0A78 
 void far Layout::Update()
-			1B61 
+			12BD 
 void far LoadTask::Load( HTTPRequest::RequestType, char const far *, HTTPOptions far *, int )
-			277B 3AF0 
+			1DB2 2A1F 
 void far LoadTask::RefreshReceiveWindow()
-			2D6A 
+			2160 
 void far LoadTask::Stop()
-			1822 1A4F 1C2B 24BD 2966 2970 2A6B 3A96 
+			10B7 1232 1320 1AF4 1F9D 1FA7 205F 29C5 
 void far MemBlockAllocator::Init()
-			0E37 
-void far MemoryDebugLog( char const far *, ... )
-			0A6C 0E1A 0E2A 0E44 0E5C 0E71 0E81 0E9B 0EAB 0EC9 0ED9 0EF3 0F03 0F1F 0F3B 0F69 0F8D 0FA1 0FC4 0FDF 0FEF 1014 10AB 10C5 10E5 1218 122E 1423 15BB 16D0 16F2 1708 171E 178A 1972 1B25 1B3B 1B51 1B74 1B84 1BA9 1BB9 1C01 
-void far MemoryDebugLogSetEnabled( bool )
-			0946 
-void far NetworkStatsLog( char const far *, ... )
-			0674 099E 1324 191C 19BF 1AC3 1FA7 214B 2A36 2B43 2B75 2C90 2CB9 2F38 31A2 32CE 
-void far NetworkStatsReset()
-			095A 
-void far NetworkStatsVLog( char const far *, char far * far * )
-			0587 05B5 
-void far Page::Reset()	08AB 0EE6 
+			0A6B 
+void far Page::Reset()	068B 0A9A 
 void far Page::SetTitle( char const far * )
-			32FF 33AE 
+			222E 22DD 
 void far PageRenderer::Init()
-			0F12 
+			0AA6 
 void far PageRenderer::RefreshAll()
-			08D7 
+			06B7 
 void far PageRenderer::Reset()
-			08C3 
+			06A3 
 void far PageRenderer::Update()
-			1B96 
+			12CC 
 void far Platform::Update()
-			0FCC 
-void far PumpNetwork()	063C 1281 13D9 1848 1B59 1B8C 1BC1 
+			0AF0 
+void far PumpNetwork()	04CF 0C82 0D80 10DD 12B5 12C2 12D1 
 void far StylePool::Init()
-			0E8E 
+			0A82 
 void far UpdateNetworkStatusTaskActivity( LoadTask far &, bool far &, bool far & )
 			039E 03B3 
 
@@ -6624,7 +4850,7 @@ Segment: CONST2 BYTE USE16 00000000 bytes
 
 Segment: _DATA PARA USE16 00000004 bytes
 0000                          char const far * far frogFindURL:
-0000    67 11 00 00                                     DD	L$662
+0000    BA 0C 00 00                                     DD	L$477
 
 Segment: _BSS PARA USE16 0000000C bytes
 0000                          App far * far App::app:
@@ -6634,599 +4860,396 @@ BSS Size: 12 bytes
 
 Segment: App_DATA1 PARA USE16 00000000 bytes
 
-Segment: App_DATA2 BYTE USE16 00001187 bytes
-0000                          L$458:
+Segment: App_DATA2 BYTE USE16 00000CDA bytes
+0000                          L$357:
 0000    25 6C 64 20 42 00                               %ld B.
-0006                          L$459:
+0006                          L$358:
 0006    25 6C 64 20 4B 42 00                            %ld KB.
-000D                          L$460:
+000D                          L$359:
 000D    25 6C 64 20 4D 42 00                            %ld MB.
-0014                          L$461:
+0014                          L$360:
 0014    25 73 20 25 73 2F 25 73 00                      %s %s/%s.
-001D                          L$462:
+001D                          L$361:
 001D    25 73 20 25 73 00                               %s %s.
-0023                          L$463:
+0023                          L$362:
 0023    44 6F 77 6E 6C 6F 61 64 69 6E 67 00             Downloading.
-002F                          L$464:
+002F                          L$363:
 002F    25 73 20 5B 25 6C 64 20 4B 42 2F 73 5D 00       %s [%ld KB/s].
-003D                          L$465:
+003D                          L$364:
 003D    25 73 00                                        %s.
-0040                          L$466:
+0040                          L$365:
 0040    44 6F 77 6E 6C 6F 61 64 20 63 6F 6D 70 6C 65 74 Download complet
 0050    65 3A 20 25 73 20 69 6E 20 25 6C 64 2E 25 6C 64 e: %s in %ld.%ld
 0060    20 73 65 63 20 28 25 6C 64 20 4B 42 2F 73 29 00  sec (%ld KB/s).
-0070                          L$467:
-0070    77 00                                           w.
-0072                          L$468:
-0072    4E 45 54 53 54 41 54 2E 54 58 54 00             NETSTAT.TXT.
-007E                          L$469:
-007E    77 00                                           w.
-0080                          L$470:
-0080    43 3A 5C 4E 45 54 53 54 41 54 2E 54 58 54 00    C:\NETSTAT.TXT.
-008F                          L$471:
-008F    4E 45 54 53 54 41 54 20 65 6E 61 62 6C 65 64 0A NETSTAT enabled.
-009F    00                                              .
-00A0                          L$472:
-00A0    61 00                                           a.
-00A2                          L$473:
-00A2    4E 45 54 53 54 41 54 2E 54 58 54 00             NETSTAT.TXT.
-00AE                          L$474:
-00AE    61 00                                           a.
-00B0                          L$475:
-00B0    43 3A 5C 4E 45 54 53 54 41 54 2E 54 58 54 00    C:\NETSTAT.TXT.
-00BF                          L$476:
-00BF    0A 00                                           ..
-00C1                          L$477:
-00C1    70 61 67 65 00                                  page.
-00C6                          L$478:
-00C6    63 6F 6E 74 65 6E 74 00                         content.
-00CE                          L$479:
-00CE    74 61 73 6B 00                                  task.
-00D3                          L$480:
-00D3    6D 61 6E 75 61 6C 2D 70 75 6D 70 20 74 69 63 6B manual-pump tick
-00E3    73 3D 25 6C 64 20 70 61 67 65 42 75 73 79 3D 25 s=%ld pageBusy=%
-00F3    64 20 63 6F 6E 74 65 6E 74 42 75 73 79 3D 25 64 d contentBusy=%d
-0103    00                                              .
-0104                          L$481:
-0104    6E 65 74 73 74 61 74 73 00                      netstats.
-010D                          L$482:
-010D    6E 65 74 73 74 61 74 00                         netstat.
-0115                          L$483:
-0115    64 6F 77 6E 6C 6F 61 64 73 74 61 74 73 00       downloadstats.
-0123                          L$484:
-0123    6E 6F 69 6D 61 67 65 73 00                      noimages.
-012C                          L$485:
-012C    64 75 6D 70 70 61 67 65 00                      dumppage.
-0135                          L$486:
-0135    69 6E 76 65 72 74 00                            invert.
-013C                          L$487:
-013C    75 73 65 73 77 61 70 00                         useswap.
-0144                          L$488:
-0144    6E 6F 65 6D 73 00                               noems.
-014A                          L$489:
-014A    6E 6F 78 6D 73 00                               noxms.
-0150                          L$490:
-0150    64 65 62 75 67 00                               debug.
-0156                          L$491:
-0156    64 65 62 75 67 6D 65 6D 00                      debugmem.
-015F                          L$492:
-015F    6D 65 6D 6C 6F 67 00                            memlog.
-0166                          L$493:
-0166    62 6F 6F 74 6C 6F 67 00                         bootlog.
-016E                          L$494:
-016E    74 72 61 6E 73 6C 69 74 00                      translit.
-0177                          L$495:
-0177    74 72 61 6E 73 6C 69 74 65 72 61 74 65 00       transliterate.
-0185                          L$496:
-0185    6E 65 74 6C 65 67 61 63 79 00                   netlegacy.
-018F                          L$497:
-018F    70 61 67 65 64 72 61 69 6E 00                   pagedrain.
-0199                          L$498:
-0199    6A 70 65 67 66 61 73 74 00                      jpegfast.
-01A2                          L$499:
-01A2    6A 70 67 66 61 73 74 00                         jpgfast.
-01AA                          L$500:
-01AA    6A 70 65 67 62 65 73 74 00                      jpegbest.
-01B3                          L$501:
-01B3    6A 70 67 62 65 73 74 00                         jpgbest.
-01BB                          L$502:
-01BB    2D 62 75 6C 6B 70 75 6D 70 3D 00                -bulkpump=.
-01C6                          L$503:
-01C6    2F 62 75 6C 6B 70 75 6D 70 3D 00                /bulkpump=.
-01D1                          L$504:
-01D1    2D 6C 69 6E 61 6C 6C 6F 63 3D 00                -linalloc=.
-01DC                          L$505:
-01DC    2F 6C 69 6E 61 6C 6C 6F 63 3D 00                /linalloc=.
-01E7                          L$506:
-01E7    6C 69 6E 61 6C 6C 6F 63 00                      linalloc.
-01F0                          L$507:
-01F0    63 6F 6E 66 69 67 20 6E 65 74 6C 65 67 61 63 79 config netlegacy
-0200    3D 25 64 20 70 61 67 65 64 72 61 69 6E 3D 25 64 =%d pagedrain=%d
-0210    20 6A 70 65 67 3D 25 64 20 6A 70 65 67 66 61 73  jpeg=%d jpegfas
-0220    74 3D 25 64 20 62 75 6C 6B 70 75 6D 70 3D 25 6C t=%d bulkpump=%l
-0230    75 20 63 6C 6F 63 6B 73 50 65 72 53 65 63 3D 25 u clocksPerSec=%
-0240    6C 64 00                                        ld.
-0243                          L$508:
-0243    42 4F 4F 54 20 61 70 70 20 63 6F 6E 66 69 67 20 BOOT app config 
-0253    70 61 72 73 65 64 20 69 6D 61 67 65 73 3D 25 64 parsed images=%d
-0263    20 65 6D 73 3D 25 64 20 78 6D 73 3D 25 64 20 73  ems=%d xms=%d s
-0273    77 61 70 3D 25 64 20 6E 65 74 6C 65 67 61 63 79 wap=%d netlegacy
-0283    3D 25 64 20 70 61 67 65 64 72 61 69 6E 3D 25 64 =%d pagedrain=%d
-0293    20 6E 65 74 73 74 61 74 73 3D 25 64 20 6A 70 65  netstats=%d jpe
-02A3    67 3D 25 64 20 6A 70 65 67 66 61 73 74 3D 25 64 g=%d jpegfast=%d
-02B3    20 62 75 6C 6B 70 75 6D 70 3D 25 6C 75 00        bulkpump=%lu.
-02C1                          L$509:
-02C1    4C 49 4E 41 4C 4C 4F 43 20 63 6F 6E 66 69 67 20 LINALLOC config 
-02D1    63 68 75 6E 6B 3D 25 75 00                      chunk=%u.
-02DA                          L$510:
-02DA    42 4F 4F 54 20 6D 65 6D 62 6C 6F 63 6B 20 69 6E BOOT memblock in
-02EA    69 74 20 62 65 67 69 6E 00                      it begin.
-02F3                          L$511:
-02F3    42 4F 4F 54 20 6D 65 6D 62 6C 6F 63 6B 20 69 6E BOOT memblock in
-0303    69 74 20 64 6F 6E 65 00                         it done.
-030B                          L$512:
-030B    42 4F 4F 54 20 69 6D 61 67 65 20 64 65 63 6F 64 BOOT image decod
-031B    65 72 20 61 6C 6C 6F 63 61 74 65 20 62 65 67 69 er allocate begi
-032B    6E 00                                           n.
-032D                          L$513:
-032D    42 4F 4F 54 20 69 6D 61 67 65 20 64 65 63 6F 64 BOOT image decod
-033D    65 72 20 61 6C 6C 6F 63 61 74 65 20 64 6F 6E 65 er allocate done
-034D    00                                              .
-034E                          L$514:
-034E    42 4F 4F 54 20 73 74 79 6C 65 20 70 6F 6F 6C 20 BOOT style pool 
-035E    69 6E 69 74 20 62 65 67 69 6E 00                init begin.
-0369                          L$515:
-0369    42 4F 4F 54 20 73 74 79 6C 65 20 70 6F 6F 6C 20 BOOT style pool 
-0379    69 6E 69 74 20 64 6F 6E 65 00                   init done.
-0383                          L$516:
-0383    42 4F 4F 54 20 75 69 20 69 6E 69 74 20 62 65 67 BOOT ui init beg
-0393    69 6E 00                                        in.
-0396                          L$517:
-0396    42 4F 4F 54 20 75 69 20 69 6E 69 74 20 64 6F 6E BOOT ui init don
-03A6    65 00                                           e.
-03A8                          L$518:
-03A8    42 4F 4F 54 20 70 61 67 65 20 72 65 73 65 74 20 BOOT page reset 
-03B8    62 65 67 69 6E 00                               begin.
-03BE                          L$519:
-03BE    42 4F 4F 54 20 70 61 67 65 20 72 65 73 65 74 20 BOOT page reset 
-03CE    64 6F 6E 65 00                                  done.
-03D3                          L$520:
-03D3    42 4F 4F 54 20 70 61 67 65 20 72 65 6E 64 65 72 BOOT page render
-03E3    65 72 20 69 6E 69 74 20 62 65 67 69 6E 00       er init begin.
-03F1                          L$521:
-03F1    42 4F 4F 54 20 70 61 67 65 20 72 65 6E 64 65 72 BOOT page render
-0401    65 72 20 69 6E 69 74 20 64 6F 6E 65 00          er init done.
-040E                          L$522:
-040E    42 4F 4F 54 20 69 6E 69 74 69 61 6C 20 6F 70 65 BOOT initial ope
-041E    6E 20 75 72 6C 20 62 65 67 69 6E 00             n url begin.
-042A                          L$523:
-042A    42 4F 4F 54 20 69 6E 69 74 69 61 6C 20 6F 70 65 BOOT initial ope
-043A    6E 20 75 72 6C 20 64 6F 6E 65 00                n url done.
-0445                          L$524:
-0445    42 4F 4F 54 20 69 6E 69 74 69 61 6C 20 66 6F 63 BOOT initial foc
-0455    75 73 20 61 64 64 72 65 73 73 20 62 65 67 69 6E us address begin
-0465    00                                              .
-0466                          L$525:
-0466    42 4F 4F 54 20 69 6E 69 74 69 61 6C 20 66 6F 63 BOOT initial foc
-0476    75 73 20 61 64 64 72 65 73 73 20 64 6F 6E 65 00 us address done.
-0486                          L$526:
-0486    42 4F 4F 54 20 61 70 70 20 6D 61 69 6E 20 6C 6F BOOT app main lo
-0496    6F 70 20 62 65 67 69 6E 00                      op begin.
-049F                          L$527:
-049F    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-04AF    70 6C 61 74 66 6F 72 6D 20 75 70 64 61 74 65 20 platform update 
-04BF    62 65 67 69 6E 00                               begin.
-04C5                          L$528:
-04C5    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-04D5    70 6C 61 74 66 6F 72 6D 20 75 70 64 61 74 65 20 platform update 
-04E5    64 6F 6E 65 00                                  done.
-04EA                          L$529:
-04EA    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-04FA    6D 6F 75 73 65 20 72 65 66 72 65 73 68 20 62 65 mouse refresh be
-050A    67 69 6E 00                                     gin.
-050E                          L$530:
-050E    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-051E    6D 6F 75 73 65 20 72 65 66 72 65 73 68 20 64 6F mouse refresh do
-052E    6E 65 00                                        ne.
-0531                          L$531:
-0531    70 61 67 65 00                                  page.
-0536                          L$532:
-0536    63 6F 6E 74 65 6E 74 00                         content.
-053E                          L$533:
-053E    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-054E    70 61 67 65 20 6C 6F 61 64 20 62 65 67 69 6E 20 page load begin 
-055E    68 61 73 3D 25 64 20 72 65 71 75 65 73 74 65 64 has=%d requested
-056E    3D 25 64 20 70 61 72 73 65 72 46 69 6E 69 73 68 =%d parserFinish
-057E    65 64 3D 25 64 20 64 6F 77 6E 6C 6F 61 64 3D 25 ed=%d download=%
-058E    64 00                                           d.
-0590                          L$534:
-0590    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-05A0    70 61 67 65 20 6C 6F 61 64 20 63 6F 6E 74 65 6E page load conten
-05B0    74 20 62 65 67 69 6E 00                         t begin.
-05B8                          L$535:
-05B8    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-05C8    70 61 67 65 20 6C 6F 61 64 20 72 65 71 75 65 73 page load reques
-05D8    74 65 64 20 62 65 67 69 6E 00                   ted begin.
-05E2                          L$536:
-05E2    44 6F 77 6E 6C 6F 61 64 69 6E 67 20 63 6F 6E 74 Downloading cont
-05F2    65 6E 74 2E 2E 2E 00                            ent....
-05F9                          L$537:
-05F9    44 6F 77 6E 6C 6F 61 64 20 69 73 20 6F 6E 6C 79 Download is only
-0609    20 61 76 61 69 6C 61 62 6C 65 20 66 6F 72 20 72  available for r
-0619    65 6D 6F 74 65 20 55 52 4C 73 00                emote URLs.
-0624                          L$538:
-0624    50 61 72 73 69 6E 67 20 70 61 67 65 20 63 6F 6E Parsing page con
-0634    74 65 6E 74 2E 2E 2E 00                         tent....
-063C                          L$539:
-063C    55 6E 73 75 70 70 6F 72 74 65 64 20 66 69 6C 65 Unsupported file
-064C    20 66 6F 72 6D 61 74 00                          format.
-0654                          L$540:
-0654    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-0664    70 61 67 65 20 6C 6F 61 64 20 72 65 71 75 65 73 page load reques
-0674    74 65 64 20 64 6F 6E 65 00                      ted done.
-067D                          L$541:
-067D    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-068D    70 61 67 65 20 6C 6F 61 64 20 72 65 61 64 20 62 page load read b
-069D    65 67 69 6E 00                                  egin.
-06A2                          L$542:
-06A2    66 69 72 73 74 42 79 74 65 20 74 69 63 6B 73 3D firstByte ticks=
-06B2    25 6C 64 20 73 65 74 75 70 4D 73 3D 25 6C 64 00 %ld setupMs=%ld.
-06C2                          L$543:
-06C2    70 61 67 65 00                                  page.
-06C7                          L$544:
-06C7    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-06D7    70 61 67 65 20 6C 6F 61 64 20 72 65 61 64 20 64 page load read d
-06E7    6F 6E 65 20 62 79 74 65 73 3D 25 75 00          one bytes=%u.
-06F4                          L$545:
-06F4    4C 6F 61 64 69 6E 67 20 63 6F 6D 70 6C 65 74 65 Loading complete
-0704    00                                              .
-0705                          L$546:
-0705    4C 6F 61 64 69 6E 67 00                         Loading.
-070D                          L$547:
-070D    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-071D    70 61 67 65 20 6C 6F 61 64 20 65 6D 70 74 79 20 page load empty 
-072D    62 65 67 69 6E 20 72 65 71 75 65 73 74 65 64 3D begin requested=
-073D    25 64 20 62 75 73 79 3D 25 64 20 70 61 72 73 65 %d busy=%d parse
-074D    72 46 69 6E 69 73 68 65 64 3D 25 64 00          rFinished=%d.
-075A                          L$548:
-075A    46 61 69 6C 65 64 20 74 6F 20 6D 61 6B 65 20 6E Failed to make n
-076A    65 74 77 6F 72 6B 20 72 65 71 75 65 73 74 00    etwork request.
-0779                          L$549:
-0779    4E 6F 20 6E 65 74 77 6F 72 6B 20 69 6E 74 65 72 No network inter
-0789    66 61 63 65 20 61 76 61 69 6C 61 62 6C 65 00    face available.
-0798                          L$550:
-0798    46 69 6C 65 20 6E 6F 74 20 66 6F 75 6E 64 00    File not found.
-07A7                          L$551:
-07A7    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-07B7    70 61 72 73 65 72 20 66 69 6E 69 73 68 20 63 61 parser finish ca
-07C7    6C 6C 20 62 65 67 69 6E 00                      ll begin.
-07D0                          L$552:
+0070                          L$366:
+0070    6E 6F 69 6D 61 67 65 73 00                      noimages.
+0079                          L$367:
+0079    64 75 6D 70 70 61 67 65 00                      dumppage.
+0082                          L$368:
+0082    69 6E 76 65 72 74 00                            invert.
+0089                          L$369:
+0089    75 73 65 73 77 61 70 00                         useswap.
+0091                          L$370:
+0091    6E 6F 65 6D 73 00                               noems.
+0097                          L$371:
+0097    6E 6F 78 6D 73 00                               noxms.
+009D                          L$372:
+009D    64 65 62 75 67 00                               debug.
+00A3                          L$373:
+00A3    64 65 62 75 67 6D 65 6D 00                      debugmem.
+00AC                          L$374:
+00AC    6D 65 6D 6C 6F 67 00                            memlog.
+00B3                          L$375:
+00B3    62 6F 6F 74 6C 6F 67 00                         bootlog.
+00BB                          L$376:
+00BB    74 72 61 6E 73 6C 69 74 00                      translit.
+00C4                          L$377:
+00C4    74 72 61 6E 73 6C 69 74 65 72 61 74 65 00       transliterate.
+00D2                          L$378:
+00D2    6E 65 74 6C 65 67 61 63 79 00                   netlegacy.
+00DC                          L$379:
+00DC    70 61 67 65 64 72 61 69 6E 00                   pagedrain.
+00E6                          L$380:
+00E6    6A 70 65 67 66 61 73 74 00                      jpegfast.
+00EF                          L$381:
+00EF    6A 70 67 66 61 73 74 00                         jpgfast.
+00F7                          L$382:
+00F7    6A 70 65 67 62 65 73 74 00                      jpegbest.
+0100                          L$383:
+0100    6A 70 67 62 65 73 74 00                         jpgbest.
+0108                          L$384:
+0108    2D 62 75 6C 6B 70 75 6D 70 3D 00                -bulkpump=.
+0113                          L$385:
+0113    2F 62 75 6C 6B 70 75 6D 70 3D 00                /bulkpump=.
+011E                          L$386:
+011E    2D 6C 69 6E 61 6C 6C 6F 63 3D 00                -linalloc=.
+0129                          L$387:
+0129    2F 6C 69 6E 61 6C 6C 6F 63 3D 00                /linalloc=.
+0134                          L$388:
+0134    6C 69 6E 61 6C 6C 6F 63 00 42 4F 4F 54 20 61 70 linalloc.BOOT ap
+0144    70 20 63 6F 6E 66 69 67 20 70 61 72 73 65 64 20 p config parsed 
+0154    69 6D 61 67 65 73 3D 25 64 20 65 6D 73 3D 25 64 images=%d ems=%d
+0164    20 78 6D 73 3D 25 64 20 73 77 61 70 3D 25 64 20  xms=%d swap=%d 
+0174    6E 65 74 6C 65 67 61 63 79 3D 25 64 20 70 61 67 netlegacy=%d pag
+0184    65 64 72 61 69 6E 3D 25 64 20 6E 65 74 73 74 61 edrain=%d netsta
+0194    74 73 3D 25 64 20 6A 70 65 67 3D 25 64 20 6A 70 ts=%d jpeg=%d jp
+01A4    65 67 66 61 73 74 3D 25 64 20 62 75 6C 6B 70 75 egfast=%d bulkpu
+01B4    6D 70 3D 25 6C 75 00 4C 49 4E 41 4C 4C 4F 43 20 mp=%lu.LINALLOC 
+01C4    63 6F 6E 66 69 67 20 63 68 75 6E 6B 3D 25 75 00 config chunk=%u.
+01D4    42 4F 4F 54 20 6D 65 6D 62 6C 6F 63 6B 20 69 6E BOOT memblock in
+01E4    69 74 20 62 65 67 69 6E 00 42 4F 4F 54 20 6D 65 it begin.BOOT me
+01F4    6D 62 6C 6F 63 6B 20 69 6E 69 74 20 64 6F 6E 65 mblock init done
+0204    00 42 4F 4F 54 20 69 6D 61 67 65 20 64 65 63 6F .BOOT image deco
+0214    64 65 72 20 61 6C 6C 6F 63 61 74 65 20 62 65 67 der allocate beg
+0224    69 6E 00 42 4F 4F 54 20 69 6D 61 67 65 20 64 65 in.BOOT image de
+0234    63 6F 64 65 72 20 61 6C 6C 6F 63 61 74 65 20 64 coder allocate d
+0244    6F 6E 65 00 42 4F 4F 54 20 73 74 79 6C 65 20 70 one.BOOT style p
+0254    6F 6F 6C 20 69 6E 69 74 20 62 65 67 69 6E 00 42 ool init begin.B
+0264    4F 4F 54 20 73 74 79 6C 65 20 70 6F 6F 6C 20 69 OOT style pool i
+0274    6E 69 74 20 64 6F 6E 65 00 42 4F 4F 54 20 75 69 nit done.BOOT ui
+0284    20 69 6E 69 74 20 62 65 67 69 6E 00 42 4F 4F 54  init begin.BOOT
+0294    20 75 69 20 69 6E 69 74 20 64 6F 6E 65 00 42 4F  ui init done.BO
+02A4    4F 54 20 70 61 67 65 20 72 65 73 65 74 20 62 65 OT page reset be
+02B4    67 69 6E 00 42 4F 4F 54 20 70 61 67 65 20 72 65 gin.BOOT page re
+02C4    73 65 74 20 64 6F 6E 65 00 42 4F 4F 54 20 70 61 set done.BOOT pa
+02D4    67 65 20 72 65 6E 64 65 72 65 72 20 69 6E 69 74 ge renderer init
+02E4    20 62 65 67 69 6E 00 42 4F 4F 54 20 70 61 67 65  begin.BOOT page
+02F4    20 72 65 6E 64 65 72 65 72 20 69 6E 69 74 20 64  renderer init d
+0304    6F 6E 65 00 42 4F 4F 54 20 69 6E 69 74 69 61 6C one.BOOT initial
+0314    20 6F 70 65 6E 20 75 72 6C 20 62 65 67 69 6E 00  open url begin.
+0324    42 4F 4F 54 20 69 6E 69 74 69 61 6C 20 6F 70 65 BOOT initial ope
+0334    6E 20 75 72 6C 20 64 6F 6E 65 00 42 4F 4F 54 20 n url done.BOOT 
+0344    69 6E 69 74 69 61 6C 20 66 6F 63 75 73 20 61 64 initial focus ad
+0354    64 72 65 73 73 20 62 65 67 69 6E 00 42 4F 4F 54 dress begin.BOOT
+0364    20 69 6E 69 74 69 61 6C 20 66 6F 63 75 73 20 61  initial focus a
+0374    64 64 72 65 73 73 20 64 6F 6E 65 00 42 4F 4F 54 ddress done.BOOT
+0384    20 61 70 70 20 6D 61 69 6E 20 6C 6F 6F 70 20 62  app main loop b
+0394    65 67 69 6E 00 42 4F 4F 54 20 66 69 72 73 74 20 egin.BOOT first 
+03A4    6C 6F 6F 70 20 70 6C 61 74 66 6F 72 6D 20 75 70 loop platform up
+03B4    64 61 74 65 20 62 65 67 69 6E 00 42 4F 4F 54 20 date begin.BOOT 
+03C4    66 69 72 73 74 20 6C 6F 6F 70 20 70 6C 61 74 66 first loop platf
+03D4    6F 72 6D 20 75 70 64 61 74 65 20 64 6F 6E 65 00 orm update done.
+03E4    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
+03F4    6D 6F 75 73 65 20 72 65 66 72 65 73 68 20 62 65 mouse refresh be
+0404    67 69 6E 00 42 4F 4F 54 20 66 69 72 73 74 20 6C gin.BOOT first l
+0414    6F 6F 70 20 6D 6F 75 73 65 20 72 65 66 72 65 73 oop mouse refres
+0424    68 20 64 6F 6E 65 00 42 4F 4F 54 20 66 69 72 73 h done.BOOT firs
+0434    74 20 6C 6F 6F 70 20 70 61 67 65 20 6C 6F 61 64 t loop page load
+0444    20 62 65 67 69 6E 20 68 61 73 3D 25 64 20 72 65  begin has=%d re
+0454    71 75 65 73 74 65 64 3D 25 64 20 70 61 72 73 65 quested=%d parse
+0464    72 46 69 6E 69 73 68 65 64 3D 25 64 20 64 6F 77 rFinished=%d dow
+0474    6E 6C 6F 61 64 3D 25 64 00 42 4F 4F 54 20 66 69 nload=%d.BOOT fi
+0484    72 73 74 20 6C 6F 6F 70 20 70 61 67 65 20 6C 6F rst loop page lo
+0494    61 64 20 63 6F 6E 74 65 6E 74 20 62 65 67 69 6E ad content begin
+04A4    00 42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 .BOOT first loop
+04B4    20 70 61 67 65 20 6C 6F 61 64 20 72 65 71 75 65  page load reque
+04C4    73 74 65 64 20 62 65 67 69 6E 00                sted begin.
+04CF                          L$389:
+04CF    44 6F 77 6E 6C 6F 61 64 69 6E 67 20 63 6F 6E 74 Downloading cont
+04DF    65 6E 74 2E 2E 2E 00                            ent....
+04E6                          L$390:
+04E6    44 6F 77 6E 6C 6F 61 64 20 69 73 20 6F 6E 6C 79 Download is only
+04F6    20 61 76 61 69 6C 61 62 6C 65 20 66 6F 72 20 72  available for r
+0506    65 6D 6F 74 65 20 55 52 4C 73 00                emote URLs.
+0511                          L$391:
+0511    50 61 72 73 69 6E 67 20 70 61 67 65 20 63 6F 6E Parsing page con
+0521    74 65 6E 74 2E 2E 2E 00                         tent....
+0529                          L$392:
+0529    55 6E 73 75 70 70 6F 72 74 65 64 20 66 69 6C 65 Unsupported file
+0539    20 66 6F 72 6D 61 74 00 42 4F 4F 54 20 66 69 72  format.BOOT fir
+0549    73 74 20 6C 6F 6F 70 20 70 61 67 65 20 6C 6F 61 st loop page loa
+0559    64 20 72 65 71 75 65 73 74 65 64 20 64 6F 6E 65 d requested done
+0569    00 42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 .BOOT first loop
+0579    20 70 61 67 65 20 6C 6F 61 64 20 72 65 61 64 20  page load read 
+0589    62 65 67 69 6E 00                               begin.
+058F                          L$393:
+058F    70 61 67 65 00 42 4F 4F 54 20 66 69 72 73 74 20 page.BOOT first 
+059F    6C 6F 6F 70 20 70 61 67 65 20 6C 6F 61 64 20 72 loop page load r
+05AF    65 61 64 20 64 6F 6E 65 20 62 79 74 65 73 3D 25 ead done bytes=%
+05BF    75 00                                           u.
+05C1                          L$394:
+05C1    4C 6F 61 64 69 6E 67 20 63 6F 6D 70 6C 65 74 65 Loading complete
+05D1    00                                              .
+05D2                          L$395:
+05D2    4C 6F 61 64 69 6E 67 00 42 4F 4F 54 20 66 69 72 Loading.BOOT fir
+05E2    73 74 20 6C 6F 6F 70 20 70 61 67 65 20 6C 6F 61 st loop page loa
+05F2    64 20 65 6D 70 74 79 20 62 65 67 69 6E 20 72 65 d empty begin re
+0602    71 75 65 73 74 65 64 3D 25 64 20 62 75 73 79 3D quested=%d busy=
+0612    25 64 20 70 61 72 73 65 72 46 69 6E 69 73 68 65 %d parserFinishe
+0622    64 3D 25 64 00                                  d=%d.
+0627                          L$396:
+0627    46 61 69 6C 65 64 20 74 6F 20 6D 61 6B 65 20 6E Failed to make n
+0637    65 74 77 6F 72 6B 20 72 65 71 75 65 73 74 00    etwork request.
+0646                          L$397:
+0646    4E 6F 20 6E 65 74 77 6F 72 6B 20 69 6E 74 65 72 No network inter
+0656    66 61 63 65 20 61 76 61 69 6C 61 62 6C 65 00    face available.
+0665                          L$398:
+0665    46 69 6C 65 20 6E 6F 74 20 66 6F 75 6E 64 00 42 File not found.B
+0675    4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 70 OOT first loop p
+0685    61 72 73 65 72 20 66 69 6E 69 73 68 20 63 61 6C arser finish cal
+0695    6C 20 62 65 67 69 6E 00 42 4F 4F 54 20 66 69 72 l begin.BOOT fir
+06A5    73 74 20 6C 6F 6F 70 20 70 61 72 73 65 72 20 66 st loop parser f
+06B5    69 6E 69 73 68 20 63 61 6C 6C 20 64 6F 6E 65 00 inish call done.
+06C5    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
+06D5    70 61 67 65 20 6C 6F 61 64 20 65 6D 70 74 79 20 page load empty 
+06E5    64 6F 6E 65 00 42 4F 4F 54 20 66 69 72 73 74 20 done.BOOT first 
+06F5    6C 6F 6F 70 20 70 61 67 65 20 6C 6F 61 64 20 64 loop page load d
+0705    6F 6E 65 00 42 4F 4F 54 20 66 69 72 73 74 20 6C one.BOOT first l
+0715    6F 6F 70 20 63 6F 6E 74 65 6E 74 20 6C 6F 61 64 oop content load
+0725    20 62 65 67 69 6E 20 68 61 73 3D 25 64 20 62 75  begin has=%d bu
+0735    73 79 3D 25 64 20 74 61 72 67 65 74 3D 25 70 00 sy=%d target=%p.
+0745                          L$399:
+0745    63 6F 6E 74 65 6E 74 00                         content.
+074D                          L$400:
+074D    4A 50 45 47 20 64 65 63 6F 64 65 20 63 61 6E 63 JPEG decode canc
+075D    65 6C 6C 65 64 00                               elled.
+0763                          L$401:
+0763    49 6D 61 67 65 20 6C 6F 61 64 65 64 00          Image loaded.
+0770                          L$402:
+0770    4C 6F 61 64 69 6E 67 20 69 6D 61 67 65 00 42 4F Loading image.BO
+0780    4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 63 6F OT first loop co
+0790    6E 74 65 6E 74 20 6C 6F 61 64 20 69 64 6C 65 20 ntent load idle 
+07A0    62 65 67 69 6E 20 74 61 72 67 65 74 3D 25 70 00 begin target=%p.
+07B0                          L$403:
+07B0    4F 75 74 20 6F 66 20 6D 65 6D 6F 72 79 20 77 68 Out of memory wh
+07C0    65 6E 20 6C 6F 61 64 69 6E 67 20 70 61 67 65 00 en loading page.
 07D0    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-07E0    70 61 72 73 65 72 20 66 69 6E 69 73 68 20 63 61 parser finish ca
-07F0    6C 6C 20 64 6F 6E 65 00                         ll done.
-07F8                          L$553:
-07F8    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-0808    70 61 67 65 20 6C 6F 61 64 20 65 6D 70 74 79 20 page load empty 
-0818    64 6F 6E 65 00                                  done.
-081D                          L$554:
-081D    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-082D    70 61 67 65 20 6C 6F 61 64 20 64 6F 6E 65 00    page load done.
-083C                          L$555:
-083C    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-084C    63 6F 6E 74 65 6E 74 20 6C 6F 61 64 20 62 65 67 content load beg
-085C    69 6E 20 68 61 73 3D 25 64 20 62 75 73 79 3D 25 in has=%d busy=%
-086C    64 20 74 61 72 67 65 74 3D 25 70 00             d target=%p.
-0878                          L$556:
-0878    63 6F 6E 74 65 6E 74 00                         content.
-0880                          L$557:
-0880    4A 50 45 47 20 64 65 63 6F 64 65 20 63 61 6E 63 JPEG decode canc
-0890    65 6C 6C 65 64 00                               elled.
-0896                          L$558:
-0896    49 6D 61 67 65 20 6C 6F 61 64 65 64 00          Image loaded.
-08A3                          L$559:
-08A3    63 6F 6E 74 65 6E 74 20 69 6D 61 67 65 2D 6C 6F content image-lo
-08B3    61 64 65 64 20 74 69 63 6B 73 3D 25 6C 64 20 62 aded ticks=%ld b
-08C3    79 74 65 73 3D 25 6C 64 20 74 61 72 67 65 74 3D ytes=%ld target=
-08D3    25 70 00                                        %p.
-08D6                          L$560:
-08D6    4C 6F 61 64 69 6E 67 20 69 6D 61 67 65 00       Loading image.
-08E4                          L$561:
-08E4    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-08F4    63 6F 6E 74 65 6E 74 20 6C 6F 61 64 20 69 64 6C content load idl
-0904    65 20 62 65 67 69 6E 20 74 61 72 67 65 74 3D 25 e begin target=%
-0914    70 00                                           p.
-0916                          L$562:
-0916    63 6F 6E 74 65 6E 74 20 66 69 6E 69 73 68 20 62 content finish b
-0926    65 67 69 6E 20 74 69 63 6B 73 3D 25 6C 64 20 74 egin ticks=%ld t
-0936    61 72 67 65 74 3D 25 70 20 6C 61 79 6F 75 74 46 arget=%p layoutF
-0946    69 6E 69 73 68 65 64 3D 25 64 00                inished=%d.
-0951                          L$563:
-0951    63 6F 6E 74 65 6E 74 20 66 69 6E 69 73 68 20 64 content finish d
-0961    6F 6E 65 20 74 69 63 6B 73 3D 25 6C 64 20 6E 65 one ticks=%ld ne
-0971    78 74 3D 25 70 20 6C 61 79 6F 75 74 46 69 6E 69 xt=%p layoutFini
-0981    73 68 65 64 3D 25 64 20 70 61 67 65 4D 65 6D 45 shed=%d pageMemE
-0991    72 72 3D 25 64 00                               rr=%d.
-0997                          L$564:
-0997    4F 75 74 20 6F 66 20 6D 65 6D 6F 72 79 20 77 68 Out of memory wh
-09A7    65 6E 20 6C 6F 61 64 69 6E 67 20 70 61 67 65 00 en loading page.
-09B7                          L$565:
-09B7    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-09C7    63 6F 6E 74 65 6E 74 20 6C 6F 61 64 20 69 64 6C content load idl
-09D7    65 20 64 6F 6E 65 00                            e done.
-09DE                          L$566:
-09DE    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-09EE    63 6F 6E 74 65 6E 74 20 6C 6F 61 64 20 64 6F 6E content load don
-09FE    65 00                                           e.
-0A00                          L$567:
-0A00    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-0A10    6C 61 79 6F 75 74 20 75 70 64 61 74 65 20 62 65 layout update be
-0A20    67 69 6E 00                                     gin.
-0A24                          L$568:
-0A24    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-0A34    6C 61 79 6F 75 74 20 75 70 64 61 74 65 20 64 6F layout update do
-0A44    6E 65 00                                        ne.
-0A47                          L$569:
-0A47    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-0A57    72 65 6E 64 65 72 65 72 20 75 70 64 61 74 65 20 renderer update 
-0A67    62 65 67 69 6E 00                               begin.
-0A6D                          L$570:
-0A6D    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-0A7D    72 65 6E 64 65 72 65 72 20 75 70 64 61 74 65 20 renderer update 
-0A8D    64 6F 6E 65 00                                  done.
-0A92                          L$571:
-0A92    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-0AA2    75 69 20 75 70 64 61 74 65 20 62 65 67 69 6E 00 ui update begin.
-0AB2                          L$572:
-0AB2    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
-0AC2    75 69 20 75 70 64 61 74 65 20 64 6F 6E 65 00    ui update done.
-0AD1                          L$573:
-0AD1    68 74 74 70 3A 2F 2F 00                         http://.
-0AD9                          L$574:
-0AD9    66 69 6C 65 3A 2F 2F 00                         file://.
-0AE1                          L$575:
-0AE1    72 62 00                                        rb.
-0AE4                          L$576:
-0AE4    68 74 74 70 73 3A 2F 2F 00                      https://.
-0AED                          L$577:
-0AED    3A 2F 2F 00                                     ://.
-0AF1                          L$578:
-0AF1    72 62 00                                        rb.
-0AF4                          L$579:
-0AF4    66 69 6C 65 3A 2F 2F 00                         file://.
-0AFC                          L$580:
-0AFC    68 74 74 70 3A 2F 2F 00                         http://.
-0B04                          L$581:
-0B04    2F 2E 2F 00                                     /./.
-0B08                          L$582:
-0B08    2F 2E 2E 2F 00                                  /../.
-0B0D                          L$583:
-0B0D    3A 2F 2F 00                                     ://.
-0B11                          L$584:
-0B11    2F 2E 2E 2F 00                                  /../.
-0B16                          L$585:
-0B16    2F 2E 2E 2F 00                                  /../.
-0B1B                          L$586:
-0B1B    74 61 73 6B 2D 6F 70 65 6E 20 25 73 20 74 69 63 task-open %s tic
-0B2B    6B 73 3D 25 6C 64 20 74 79 70 65 3D 25 64 20 75 ks=%ld type=%d u
-0B3B    72 6C 3D 22 25 2E 31 32 30 73 22 00             rl="%.120s".
-0B47                          L$587:
-0B47    77 62 00                                        wb.
-0B4A                          L$588:
-0B4A    64 75 6D 70 2E 68 74 6D 00                      dump.htm.
-0B53                          L$589:
-0B53    6C 6F 63 61 6C 00                               local.
-0B59                          L$590:
-0B59    74 61 73 6B 2D 73 74 6F 70 20 25 73 20 74 69 63 task-stop %s tic
-0B69    6B 73 3D 25 6C 64 20 74 79 70 65 3D 25 64 20 62 ks=%ld type=%d b
-0B79    79 74 65 73 3D 25 6C 64 20 73 69 7A 65 3D 25 6C ytes=%ld size=%l
-0B89    64 20 73 74 61 74 75 73 3D 22 25 73 22 00       d status="%s".
-0B97                          L$591:
-0B97    67 69 66 00                                     gif.
-0B9B                          L$592:
-0B9B    69 6D 61 67 65 2F 67 69 66 00                   image/gif.
-0BA5                          L$593:
-0BA5    70 6E 67 00                                     png.
-0BA9                          L$594:
-0BA9    69 6D 61 67 65 2F 70 6E 67 00                   image/png.
-0BB3                          L$595:
-0BB3    6A 70 65 67 00                                  jpeg.
-0BB8                          L$596:
-0BB8    6A 70 67 00                                     jpg.
-0BBC                          L$597:
-0BBC    69 6D 61 67 65 2F 6A 70 65 67 00                image/jpeg.
-0BC7                          L$598:
-0BC7    68 74 6D 00                                     htm.
-0BCB                          L$599:
-0BCB    68 74 6D 6C 00                                  html.
-0BD0                          L$600:
-0BD0    74 65 78 74 2F 68 74 6D 6C 00                   text/html.
-0BDA                          L$601:
-0BDA    74 65 78 74 2F 70 6C 61 69 6E 00                text/plain.
-0BE5                          L$602:
-0BE5    74 65 78 74 2F 68 74 6D 6C 00                   text/html.
-0BEF                          L$603:
-0BEF    43 6F 6E 6E 65 63 74 69 6E 67 20 74 6F 20 73 65 Connecting to se
-0BFF    72 76 65 72 2E 2E 2E 00                         rver....
-0C07                          L$604:
-0C07    4E 6F 20 55 52 4C 20 74 6F 20 64 6F 77 6E 6C 6F No URL to downlo
-0C17    61 64 00                                        ad.
-0C1A                          L$605:
-0C1A    63 6F 6D 70 6C 65 74 65 20 62 79 74 65 73 3D 25 complete bytes=%
-0C2A    6C 64 20 74 69 63 6B 73 3D 25 6C 64 20 6D 73 3D ld ticks=%ld ms=
-0C3A    25 6C 64 00                                     %ld.
-0C3E                          L$606:
-0C3E    62 65 67 69 6E 20 62 79 74 65 73 3D 25 6C 64 20 begin bytes=%ld 
-0C4E    62 75 6C 6B 70 75 6D 70 3D 25 6C 75 00          bulkpump=%lu.
-0C5B                          L$607:
-0C5B    65 6E 64 20 62 79 74 65 73 3D 25 6C 64 00       end bytes=%ld.
-0C69                          L$608:
-0C69    6C 6F 63 61 6C 00                               local.
-0C6F                          L$609:
-0C6F    72 65 61 64 2D 7A 65 72 6F 20 74 61 73 6B 3D 25 read-zero task=%
-0C7F    73 20 74 69 63 6B 73 3D 25 6C 64 20 62 79 74 65 s ticks=%ld byte
-0C8F    73 3D 25 6C 64 20 73 74 61 74 75 73 3D 22 25 73 s=%ld status="%s
-0C9F    22 20 74 61 72 67 65 74 3D 25 70 00             " target=%p.
-0CAB                          L$610:
-0CAB    72 65 61 64 2D 7A 65 72 6F 20 74 61 73 6B 3D 25 read-zero task=%
-0CBB    73 20 74 69 63 6B 73 3D 25 6C 64 20 62 79 74 65 s ticks=%ld byte
-0CCB    73 3D 25 6C 64 20 73 74 61 74 75 73 3D 22 25 73 s=%ld status="%s
-0CDB    22 00                                           ".
-0CDD                          L$611:
-0CDD    64 6F 77 6E 6C 6F 61 64 20 74 69 63 6B 73 3D 25 download ticks=%
-0CED    6C 64 20 6D 73 3D 25 6C 64 20 73 61 6D 70 6C 65 ld ms=%ld sample
-0CFD    54 69 63 6B 73 3D 25 6C 64 20 73 61 6D 70 6C 65 Ticks=%ld sample
-0D0D    4D 73 3D 25 6C 64 20 62 79 74 65 73 3D 25 6C 64 Ms=%ld bytes=%ld
-0D1D    20 73 61 6D 70 6C 65 3D 25 6C 64 20 72 65 61 64  sample=%ld read
-0D2D    73 3D 25 6C 75 20 7A 65 72 6F 3D 25 6C 75 20 70 s=%lu zero=%lu p
-0D3D    75 6D 70 73 3D 25 6C 75 20 62 75 6C 6B 70 75 6D umps=%lu bulkpum
-0D4D    70 3D 25 6C 75 00                               p=%lu.
-0D53                          L$612:
-0D53    6C 6F 63 61 6C 00                               local.
-0D59                          L$613:
-0D59    6E 6F 2D 72 65 71 75 65 73 74 00                no-request.
-0D64                          L$614:
-0D64    69 64 6C 65 00                                  idle.
-0D69                          L$615:
-0D69    00                                              .
-0D6A                          L$616:
-0D6A    74 61 73 6B 20 25 73 20 74 69 63 6B 73 3D 25 6C task %s ticks=%l
-0D7A    64 20 73 74 61 74 75 73 3D 25 64 20 74 65 78 74 d status=%d text
-0D8A    3D 22 25 73 22 20 62 79 74 65 73 3D 25 6C 64 20 ="%s" bytes=%ld 
-0D9A    73 69 7A 65 3D 25 6C 64 20 68 61 73 3D 25 64 20 size=%ld has=%d 
-0DAA    62 75 73 79 3D 25 64 20 64 6F 6E 65 3D 25 64 20 busy=%d done=%d 
-0DBA    72 65 71 75 65 73 74 65 64 3D 25 64 20 74 61 72 requested=%d tar
-0DCA    67 65 74 3D 25 70 20 75 72 6C 3D 22 25 2E 39 36 get=%p url="%.96
-0DDA    73 22 00                                        s".
-0DDD                          L$617:
-0DDD    6C 6F 6F 70 20 74 69 63 6B 73 3D 25 6C 64 20 70 loop ticks=%ld p
-0DED    61 67 65 42 75 73 79 3D 25 64 20 70 61 67 65 48 ageBusy=%d pageH
-0DFD    61 73 3D 25 64 20 63 6F 6E 74 65 6E 74 42 75 73 as=%d contentBus
-0E0D    79 3D 25 64 20 63 6F 6E 74 65 6E 74 48 61 73 3D y=%d contentHas=
-0E1D    25 64 20 72 65 71 75 65 73 74 65 64 3D 25 64 20 %d requested=%d 
-0E2D    70 61 72 73 65 72 46 69 6E 69 73 68 65 64 3D 25 parserFinished=%
-0E3D    64 20 6C 61 79 6F 75 74 46 69 6E 69 73 68 65 64 d layoutFinished
-0E4D    3D 25 64 20 72 65 6E 64 65 72 69 6E 67 3D 25 64 =%d rendering=%d
-0E5D    20 74 61 72 67 65 74 3D 25 70 20 62 75 6C 6B 3D  target=%p bulk=
-0E6D    25 64 00                                        %d.
-0E70                          L$618:
-0E70    45 72 72 6F 72 00                               Error.
-0E76                          L$619:
-0E76    3C 68 74 6D 6C 3E 00                            <html>.
-0E7D                          L$620:
-0E7D    3C 68 31 3E 45 72 72 6F 72 20 6C 6F 61 64 69 6E <h1>Error loadin
-0E8D    67 20 70 61 67 65 3C 2F 68 31 3E 00             g page</h1>.
-0E99                          L$621:
-0E99    3C 68 72 3E 00                                  <hr>.
-0E9E                          L$622:
-0E9E    3C 2F 68 74 6D 6C 3E 00                         </html>.
-0EA6                          L$623:
-0EA6    48 54 54 50 53 20 75 6E 73 75 70 70 6F 72 74 65 HTTPS unsupporte
-0EB6    64 00                                           d.
-0EB8                          L$624:
-0EB8    3C 68 74 6D 6C 3E 00                            <html>.
-0EBF                          L$625:
-0EBF    3C 68 31 3E 48 54 54 50 53 20 75 6E 73 75 70 70 <h1>HTTPS unsupp
-0ECF    6F 72 74 65 64 3C 2F 68 31 3E 00                orted</h1>.
-0EDA                          L$626:
-0EDA    3C 68 72 3E 00                                  <hr>.
-0EDF                          L$627:
-0EDF    53 6F 72 72 79 20 74 68 69 73 20 62 72 6F 77 73 Sorry this brows
-0EEF    65 72 20 64 6F 65 73 20 6E 6F 74 20 73 75 70 70 er does not supp
-0EFF    6F 72 74 20 48 54 54 50 53 21 3C 62 72 3E 00    ort HTTPS!<br>.
-0F0E                          L$628:
-0F0E    3C 61 20 68 72 65 66 3D 22 00                   <a href=".
-0F18                          L$629:
-0F18    22 3E 56 69 73 69 74 20 74 68 69 73 20 73 69 74 ">Visit this sit
-0F28    65 20 76 69 61 20 46 72 6F 67 46 69 6E 64 3C 2F e via FrogFind</
-0F38    61 3E 00                                        a>.
-0F3B                          L$630:
-0F3B    3C 2F 68 74 6D 6C 3E 00                         </html>.
-0F43                          L$631:
-0F43    3C 68 74 6D 6C 3E 3C 62 6F 64 79 3E 3C 63 65 6E <html><body><cen
-0F53    74 65 72 3E 00                                  ter>.
-0F58                          L$632:
-0F58    3C 68 31 3E 44 6F 77 6E 6C 6F 61 64 69 6E 67 3C <h1>Downloading<
-0F68    2F 68 31 3E 00                                  /h1>.
-0F6D                          L$633:
-0F6D    3C 68 72 3E 00                                  <hr>.
-0F72                          L$634:
-0F72    3C 62 72 3E 20 74 6F 20 00                      <br> to .
-0F7B                          L$635:
-0F7B    3C 68 72 3E 00                                  <hr>.
-0F80                          L$636:
-0F80    3C 66 6F 72 6D 20 61 63 74 69 6F 6E 3D 22 63 61 <form action="ca
-0F90    6E 63 65 6C 3A 2F 2F 22 3E 00                   ncel://">.
-0F9A                          L$637:
-0F9A    3C 69 6E 70 75 74 20 74 79 70 65 3D 22 62 75 74 <input type="but
-0FAA    74 6F 6E 22 20 76 61 6C 75 65 3D 22 43 61 6E 63 ton" value="Canc
-0FBA    65 6C 22 2F 3E 00                               el"/>.
-0FC0                          L$638:
-0FC0    3C 2F 66 6F 72 6D 3E 00                         </form>.
-0FC8                          L$639:
-0FC8    3C 2F 63 65 6E 74 65 72 3E 3C 2F 62 6F 64 79 3E </center></body>
-0FD8    3C 2F 68 74 6D 6C 3E 00                         </html>.
-0FE0                          L$640:
-0FE0    3C 68 74 6D 6C 3E 3C 62 6F 64 79 3E 3C 63 65 6E <html><body><cen
-0FF0    74 65 72 3E 00                                  ter>.
-0FF5                          L$641:
-0FF5    3C 68 31 3E 44 6F 20 79 6F 75 20 77 61 6E 74 20 <h1>Do you want 
-1005    74 6F 20 64 6F 77 6E 6C 6F 61 64 20 74 68 69 73 to download this
-1015    20 66 69 6C 65 3F 3C 2F 68 31 3E 00              file?</h1>.
-1021                          L$642:
-1021    3C 68 72 3E 00                                  <hr>.
-1026                          L$643:
-1026    3C 62 72 3E 3C 62 3E 43 6F 6E 74 65 6E 74 20 74 <br><b>Content t
-1036    79 70 65 3A 20 00                               ype: .
-103C                          L$644:
-103C    3C 62 72 3E 53 69 7A 65 3A 20 00                <br>Size: .
-1047                          L$645:
-1047    25 64 20 62 79 74 65 73 00                      %d bytes.
-1050                          L$646:
-1050    25 64 20 4B 42 00                               %d KB.
-1056                          L$647:
-1056    25 64 20 4D 42 00                               %d MB.
-105C                          L$648:
-105C    3C 2F 62 3E 3C 68 72 3E 00                      </b><hr>.
-1065                          L$649:
-1065    3C 66 6F 72 6D 20 61 63 74 69 6F 6E 3D 22 64 6F <form action="do
-1075    77 6E 6C 6F 61 64 3A 2F 2F 22 3E 00             wnload://">.
-1081                          L$650:
-1081    3C 69 6E 70 75 74 20 6E 61 6D 65 3D 22 70 61 74 <input name="pat
-1091    68 22 20 74 79 70 65 3D 22 74 65 78 74 22 20 77 h" type="text" w
-10A1    69 64 74 68 3D 22 37 35 25 22 20 76 61 6C 75 65 idth="75%" value
-10B1    3D 22 00                                        =".
-10B4                          L$651:
-10B4    43 61 6E 27 74 20 67 65 74 20 63 75 72 72 65 6E Can't get curren
-10C4    74 20 70 61 74 68 3A 20 00                      t path: .
-10CD                          L$652:
-10CD    5C 00                                           \.
-10CF                          L$653:
-10CF    22 2F 3E 3C 62 72 3E 00                         "/><br>.
-10D7                          L$654:
-10D7    3C 62 72 3E 00                                  <br>.
-10DC                          L$655:
-10DC    3C 69 6E 70 75 74 20 74 79 70 65 3D 22 62 75 74 <input type="but
-10EC    74 6F 6E 22 20 76 61 6C 75 65 3D 22 44 6F 77 6E ton" value="Down
-10FC    6C 6F 61 64 22 2F 3E 00                         load"/>.
-1104                          L$656:
-1104    3C 2F 66 6F 72 6D 3E 00                         </form>.
-110C                          L$657:
-110C    3C 2F 63 65 6E 74 65 72 3E 3C 2F 62 6F 64 79 3E </center></body>
-111C    3C 2F 68 74 6D 6C 3E 00                         </html>.
-1124                          L$658:
-1124    43 68 6F 6F 73 65 20 64 6F 77 6E 6C 6F 61 64 20 Choose download 
-1134    70 61 74 68 00                                  path.
-1139                          L$659:
-1139    77 62 00                                        wb.
-113C                          L$660:
-113C    43 6F 6E 6E 65 63 74 69 6E 67 20 74 6F 20 73 65 Connecting to se
-114C    72 76 65 72 2E 2E 2E 00                         rver....
-1154                          L$661:
-1154    44 6F 77 6E 6C 6F 61 64 20 63 61 6E 63 65 6C 6C Download cancell
-1164    65 64 00                                        ed.
-1167                          L$662:
-1167    68 74 74 70 3A 2F 2F 66 72 6F 67 66 69 6E 64 2E http://frogfind.
-1177    63 6F 6D 2F 72 65 61 64 2E 70 68 70 3F 61 3D 00 com/read.php?a=.
+07E0    63 6F 6E 74 65 6E 74 20 6C 6F 61 64 20 69 64 6C content load idl
+07F0    65 20 64 6F 6E 65 00 42 4F 4F 54 20 66 69 72 73 e done.BOOT firs
+0800    74 20 6C 6F 6F 70 20 63 6F 6E 74 65 6E 74 20 6C t loop content l
+0810    6F 61 64 20 64 6F 6E 65 00 42 4F 4F 54 20 66 69 oad done.BOOT fi
+0820    72 73 74 20 6C 6F 6F 70 20 6C 61 79 6F 75 74 20 rst loop layout 
+0830    75 70 64 61 74 65 20 62 65 67 69 6E 00 42 4F 4F update begin.BOO
+0840    54 20 66 69 72 73 74 20 6C 6F 6F 70 20 6C 61 79 T first loop lay
+0850    6F 75 74 20 75 70 64 61 74 65 20 64 6F 6E 65 00 out update done.
+0860    42 4F 4F 54 20 66 69 72 73 74 20 6C 6F 6F 70 20 BOOT first loop 
+0870    72 65 6E 64 65 72 65 72 20 75 70 64 61 74 65 20 renderer update 
+0880    62 65 67 69 6E 00 42 4F 4F 54 20 66 69 72 73 74 begin.BOOT first
+0890    20 6C 6F 6F 70 20 72 65 6E 64 65 72 65 72 20 75  loop renderer u
+08A0    70 64 61 74 65 20 64 6F 6E 65 00 42 4F 4F 54 20 pdate done.BOOT 
+08B0    66 69 72 73 74 20 6C 6F 6F 70 20 75 69 20 75 70 first loop ui up
+08C0    64 61 74 65 20 62 65 67 69 6E 00 42 4F 4F 54 20 date begin.BOOT 
+08D0    66 69 72 73 74 20 6C 6F 6F 70 20 75 69 20 75 70 first loop ui up
+08E0    64 61 74 65 20 64 6F 6E 65 00                   date done.
+08EA                          L$404:
+08EA    68 74 74 70 3A 2F 2F 00                         http://.
+08F2                          L$405:
+08F2    66 69 6C 65 3A 2F 2F 00                         file://.
+08FA                          L$406:
+08FA    72 62 00                                        rb.
+08FD                          L$407:
+08FD    68 74 74 70 73 3A 2F 2F 00                      https://.
+0906                          L$408:
+0906    3A 2F 2F 00                                     ://.
+090A                          L$409:
+090A    72 62 00                                        rb.
+090D                          L$410:
+090D    66 69 6C 65 3A 2F 2F 00                         file://.
+0915                          L$411:
+0915    68 74 74 70 3A 2F 2F 00                         http://.
+091D                          L$412:
+091D    2F 2E 2F 00                                     /./.
+0921                          L$413:
+0921    2F 2E 2E 2F 00                                  /../.
+0926                          L$414:
+0926    3A 2F 2F 00                                     ://.
+092A                          L$415:
+092A    2F 2E 2E 2F 00                                  /../.
+092F                          L$416:
+092F    2F 2E 2E 2F 00                                  /../.
+0934                          L$417:
+0934    77 62 00                                        wb.
+0937                          L$418:
+0937    64 75 6D 70 2E 68 74 6D 00                      dump.htm.
+0940                          L$419:
+0940    67 69 66 00                                     gif.
+0944                          L$420:
+0944    69 6D 61 67 65 2F 67 69 66 00                   image/gif.
+094E                          L$421:
+094E    70 6E 67 00                                     png.
+0952                          L$422:
+0952    69 6D 61 67 65 2F 70 6E 67 00                   image/png.
+095C                          L$423:
+095C    6A 70 65 67 00                                  jpeg.
+0961                          L$424:
+0961    6A 70 67 00                                     jpg.
+0965                          L$425:
+0965    69 6D 61 67 65 2F 6A 70 65 67 00                image/jpeg.
+0970                          L$426:
+0970    68 74 6D 00                                     htm.
+0974                          L$427:
+0974    68 74 6D 6C 00                                  html.
+0979                          L$428:
+0979    74 65 78 74 2F 68 74 6D 6C 00                   text/html.
+0983                          L$429:
+0983    74 65 78 74 2F 70 6C 61 69 6E 00                text/plain.
+098E                          L$430:
+098E    74 65 78 74 2F 68 74 6D 6C 00                   text/html.
+0998                          L$431:
+0998    43 6F 6E 6E 65 63 74 69 6E 67 20 74 6F 20 73 65 Connecting to se
+09A8    72 76 65 72 2E 2E 2E 00                         rver....
+09B0                          L$432:
+09B0    4E 6F 20 55 52 4C 20 74 6F 20 64 6F 77 6E 6C 6F No URL to downlo
+09C0    61 64 00                                        ad.
+09C3                          L$433:
+09C3    45 72 72 6F 72 00                               Error.
+09C9                          L$434:
+09C9    3C 68 74 6D 6C 3E 00                            <html>.
+09D0                          L$435:
+09D0    3C 68 31 3E 45 72 72 6F 72 20 6C 6F 61 64 69 6E <h1>Error loadin
+09E0    67 20 70 61 67 65 3C 2F 68 31 3E 00             g page</h1>.
+09EC                          L$436:
+09EC    3C 68 72 3E 00                                  <hr>.
+09F1                          L$437:
+09F1    3C 2F 68 74 6D 6C 3E 00                         </html>.
+09F9                          L$438:
+09F9    48 54 54 50 53 20 75 6E 73 75 70 70 6F 72 74 65 HTTPS unsupporte
+0A09    64 00                                           d.
+0A0B                          L$439:
+0A0B    3C 68 74 6D 6C 3E 00                            <html>.
+0A12                          L$440:
+0A12    3C 68 31 3E 48 54 54 50 53 20 75 6E 73 75 70 70 <h1>HTTPS unsupp
+0A22    6F 72 74 65 64 3C 2F 68 31 3E 00                orted</h1>.
+0A2D                          L$441:
+0A2D    3C 68 72 3E 00                                  <hr>.
+0A32                          L$442:
+0A32    53 6F 72 72 79 20 74 68 69 73 20 62 72 6F 77 73 Sorry this brows
+0A42    65 72 20 64 6F 65 73 20 6E 6F 74 20 73 75 70 70 er does not supp
+0A52    6F 72 74 20 48 54 54 50 53 21 3C 62 72 3E 00    ort HTTPS!<br>.
+0A61                          L$443:
+0A61    3C 61 20 68 72 65 66 3D 22 00                   <a href=".
+0A6B                          L$444:
+0A6B    22 3E 56 69 73 69 74 20 74 68 69 73 20 73 69 74 ">Visit this sit
+0A7B    65 20 76 69 61 20 46 72 6F 67 46 69 6E 64 3C 2F e via FrogFind</
+0A8B    61 3E 00                                        a>.
+0A8E                          L$445:
+0A8E    3C 2F 68 74 6D 6C 3E 00                         </html>.
+0A96                          L$446:
+0A96    3C 68 74 6D 6C 3E 3C 62 6F 64 79 3E 3C 63 65 6E <html><body><cen
+0AA6    74 65 72 3E 00                                  ter>.
+0AAB                          L$447:
+0AAB    3C 68 31 3E 44 6F 77 6E 6C 6F 61 64 69 6E 67 3C <h1>Downloading<
+0ABB    2F 68 31 3E 00                                  /h1>.
+0AC0                          L$448:
+0AC0    3C 68 72 3E 00                                  <hr>.
+0AC5                          L$449:
+0AC5    3C 62 72 3E 20 74 6F 20 00                      <br> to .
+0ACE                          L$450:
+0ACE    3C 68 72 3E 00                                  <hr>.
+0AD3                          L$451:
+0AD3    3C 66 6F 72 6D 20 61 63 74 69 6F 6E 3D 22 63 61 <form action="ca
+0AE3    6E 63 65 6C 3A 2F 2F 22 3E 00                   ncel://">.
+0AED                          L$452:
+0AED    3C 69 6E 70 75 74 20 74 79 70 65 3D 22 62 75 74 <input type="but
+0AFD    74 6F 6E 22 20 76 61 6C 75 65 3D 22 43 61 6E 63 ton" value="Canc
+0B0D    65 6C 22 2F 3E 00                               el"/>.
+0B13                          L$453:
+0B13    3C 2F 66 6F 72 6D 3E 00                         </form>.
+0B1B                          L$454:
+0B1B    3C 2F 63 65 6E 74 65 72 3E 3C 2F 62 6F 64 79 3E </center></body>
+0B2B    3C 2F 68 74 6D 6C 3E 00                         </html>.
+0B33                          L$455:
+0B33    3C 68 74 6D 6C 3E 3C 62 6F 64 79 3E 3C 63 65 6E <html><body><cen
+0B43    74 65 72 3E 00                                  ter>.
+0B48                          L$456:
+0B48    3C 68 31 3E 44 6F 20 79 6F 75 20 77 61 6E 74 20 <h1>Do you want 
+0B58    74 6F 20 64 6F 77 6E 6C 6F 61 64 20 74 68 69 73 to download this
+0B68    20 66 69 6C 65 3F 3C 2F 68 31 3E 00              file?</h1>.
+0B74                          L$457:
+0B74    3C 68 72 3E 00                                  <hr>.
+0B79                          L$458:
+0B79    3C 62 72 3E 3C 62 3E 43 6F 6E 74 65 6E 74 20 74 <br><b>Content t
+0B89    79 70 65 3A 20 00                               ype: .
+0B8F                          L$459:
+0B8F    3C 62 72 3E 53 69 7A 65 3A 20 00                <br>Size: .
+0B9A                          L$460:
+0B9A    25 64 20 62 79 74 65 73 00                      %d bytes.
+0BA3                          L$461:
+0BA3    25 64 20 4B 42 00                               %d KB.
+0BA9                          L$462:
+0BA9    25 64 20 4D 42 00                               %d MB.
+0BAF                          L$463:
+0BAF    3C 2F 62 3E 3C 68 72 3E 00                      </b><hr>.
+0BB8                          L$464:
+0BB8    3C 66 6F 72 6D 20 61 63 74 69 6F 6E 3D 22 64 6F <form action="do
+0BC8    77 6E 6C 6F 61 64 3A 2F 2F 22 3E 00             wnload://">.
+0BD4                          L$465:
+0BD4    3C 69 6E 70 75 74 20 6E 61 6D 65 3D 22 70 61 74 <input name="pat
+0BE4    68 22 20 74 79 70 65 3D 22 74 65 78 74 22 20 77 h" type="text" w
+0BF4    69 64 74 68 3D 22 37 35 25 22 20 76 61 6C 75 65 idth="75%" value
+0C04    3D 22 00                                        =".
+0C07                          L$466:
+0C07    43 61 6E 27 74 20 67 65 74 20 63 75 72 72 65 6E Can't get curren
+0C17    74 20 70 61 74 68 3A 20 00                      t path: .
+0C20                          L$467:
+0C20    5C 00                                           \.
+0C22                          L$468:
+0C22    22 2F 3E 3C 62 72 3E 00                         "/><br>.
+0C2A                          L$469:
+0C2A    3C 62 72 3E 00                                  <br>.
+0C2F                          L$470:
+0C2F    3C 69 6E 70 75 74 20 74 79 70 65 3D 22 62 75 74 <input type="but
+0C3F    74 6F 6E 22 20 76 61 6C 75 65 3D 22 44 6F 77 6E ton" value="Down
+0C4F    6C 6F 61 64 22 2F 3E 00                         load"/>.
+0C57                          L$471:
+0C57    3C 2F 66 6F 72 6D 3E 00                         </form>.
+0C5F                          L$472:
+0C5F    3C 2F 63 65 6E 74 65 72 3E 3C 2F 62 6F 64 79 3E </center></body>
+0C6F    3C 2F 68 74 6D 6C 3E 00                         </html>.
+0C77                          L$473:
+0C77    43 68 6F 6F 73 65 20 64 6F 77 6E 6C 6F 61 64 20 Choose download 
+0C87    70 61 74 68 00                                  path.
+0C8C                          L$474:
+0C8C    77 62 00                                        wb.
+0C8F                          L$475:
+0C8F    43 6F 6E 6E 65 63 74 69 6E 67 20 74 6F 20 73 65 Connecting to se
+0C9F    72 76 65 72 2E 2E 2E 00                         rver....
+0CA7                          L$476:
+0CA7    44 6F 77 6E 6C 6F 61 64 20 63 61 6E 63 65 6C 6C Download cancell
+0CB7    65 64 00                                        ed.
+0CBA                          L$477:
+0CBA    68 74 74 70 3A 2F 2F 66 72 6F 67 66 69 6E 64 2E http://frogfind.
+0CCA    63 6F 6D 2F 72 65 61 64 2E 70 68 70 3F 61 3D 00 com/read.php?a=.
 
 Comdat: char const const far URL::bool far IsAmpEscape( char const far * )::.0::__staticinit[] SEGMENT ANY 'DGROUP:_DATA' 00000006 bytes
 0000                          char const const far URL::bool far IsAmpEscape( char const far * )::.0::__staticinit[]:
@@ -7245,19 +5268,19 @@ Comdat: Stack<Coord far >::Entry far * far Allocator::Alloc<Stack<Coord far >::E
 000A    BB 0C 00                  MOV         BX,0x000c 
 000D    26 FF 1D                  CALL        dword ptr ES:[DI] 
 0010    85 D2                     TEST        DX,DX 
-0012    75 04                     JNE         L$663 
+0012    75 04                     JNE         L$478 
 0014    85 C0                     TEST        AX,AX 
-0016    74 0E                     JE          L$664 
-0018                          L$663:
+0016    74 0E                     JE          L$479 
+0018                          L$478:
 0018    89 C3                     MOV         BX,AX 
 001A    89 D1                     MOV         CX,DX 
 001C    B8 0C 00                  MOV         AX,0x000c 
 001F    9A 00 00 00 00            CALL        void far * far operator new( int unsigned, void far * ) 
-0024    EB 04                     JMP         L$665 
-0026                          L$664:
+0024    EB 04                     JMP         L$480 
+0026                          L$479:
 0026    31 C0                     XOR         AX,AX 
 0028    31 D2                     XOR         DX,DX 
-002A                          L$665:
+002A                          L$480:
 002A    5F                        POP         DI 
 002B    5E                        POP         SI 
 002C    59                        POP         CX 
@@ -7288,19 +5311,19 @@ Comdat: Stack<LayoutParams far >::Entry far * far Allocator::Alloc<Stack<LayoutP
 000A    BB 0C 00                  MOV         BX,0x000c 
 000D    26 FF 1D                  CALL        dword ptr ES:[DI] 
 0010    85 D2                     TEST        DX,DX 
-0012    75 04                     JNE         L$666 
+0012    75 04                     JNE         L$481 
 0014    85 C0                     TEST        AX,AX 
-0016    74 0E                     JE          L$667 
-0018                          L$666:
+0016    74 0E                     JE          L$482 
+0018                          L$481:
 0018    89 C3                     MOV         BX,AX 
 001A    89 D1                     MOV         CX,DX 
 001C    B8 0C 00                  MOV         AX,0x000c 
 001F    9A 00 00 00 00            CALL        void far * far operator new( int unsigned, void far * ) 
-0024    EB 04                     JMP         L$668 
-0026                          L$667:
+0024    EB 04                     JMP         L$483 
+0026                          L$482:
 0026    31 C0                     XOR         AX,AX 
 0028    31 D2                     XOR         DX,DX 
-002A                          L$668:
+002A                          L$483:
 002A    5F                        POP         DI 
 002B    5E                        POP         SI 
 002C    59                        POP         CX 
@@ -7325,89 +5348,81 @@ SYMBOL			SECTION			OFFSET
 App far * far App::app	_BSS			00000000
 AppConfig far App::config
 			_BSS			00000004
-bool far App::LogZeroReadNetStats( char const far *, LoadTask far &, long unsigned far &, bool )
-			App_TEXT		00002BE2
 bool far LoadTask::HasContent()
-			App_TEXT		00002329
+			App_TEXT		00001960
 bool far LoadTask::IsBusy()
-			App_TEXT		000022DE
+			App_TEXT		00001915
 bool far LoadTask::IsDownloadComplete()
-			App_TEXT		000026B3
+			App_TEXT		00001CEA
 bool far LoadTask::NeedsNetworkIdle()
-			App_TEXT		000022FD
+			App_TEXT		00001934
 char const far * far LoadTask::GetContentType()
-			App_TEXT		00002579
+			App_TEXT		00001BB0
 char const far * far LoadTask::GetURL()
-			App_TEXT		000022B2
-far App::App()		App_TEXT		0000067C
-far App::~App()		App_TEXT		0000086E
+			App_TEXT		000018E9
+far App::App()		App_TEXT		000004D2
+far App::~App()		App_TEXT		0000064E
 int unsigned far LoadTask::GetContent( char far *, int unsigned )
-			App_TEXT		00002388
+			App_TEXT		000019BF
 long far LoadTask::GetBytesDownloaded()
-			App_TEXT		0000267C
+			App_TEXT		00001CB3
 long far LoadTask::GetContentSize()
-			App_TEXT		00002645
+			App_TEXT		00001C7C
 void far App::AddPageHistoryEntry( char const far * )
-			App_TEXT		000027F6
+			App_TEXT		00001E2D
 void far App::BeginFileDownload( char const far * )
-			App_TEXT		00003A9B
+			App_TEXT		000029CA
 void far App::CancelFileDownload()
-			App_TEXT		00003B2A
+			App_TEXT		00002A59
 void far App::DebugPumpNetwork()
-			App_TEXT		00000635
+			App_TEXT		000004CE
 void far App::DownloadURL( char const far * )
-			App_TEXT		000028DF
+			App_TEXT		00001F16
 void far App::FinishFileDownload()
-			App_TEXT		00002975
+			App_TEXT		00001FAC
 void far App::GetNetworkStatusBarInfo( long far &, bool far &, bool far & )
 			App_TEXT		0000034E
 void far App::HandleEmptyRead( char const far *, LoadTask far &, long unsigned far &, bool )
-			App_TEXT		00002CC8
+			App_TEXT		0000210A
 void far App::LoadImageNodeContent( Node far * )
-			App_TEXT		0000356C
-void far App::LogLoadTaskNetStats( char const far *, LoadTask far &, bool )
-			App_TEXT		00002F80
+			App_TEXT		0000249B
 void far App::LogNetworkStats( char const far *, ... )
-			App_TEXT		0000056A
-void far App::MaybeLogBulkTransferStats( bool )
-			App_TEXT		00002E38
-void far App::MaybeLogLoopNetStats( bool )
-			App_TEXT		000031F5
-void far App::NextPage()App_TEXT		000034ED
+			App_TEXT		00000493
+void far App::NextPage()App_TEXT		0000241C
 void far App::OpenURL( HTTPRequest::RequestType, char const far *, HTTPOptions far * )
-			App_TEXT		000027C5
+			App_TEXT		00001DFC
 void far App::PreviousPage()
-			App_TEXT		000034AC
+			App_TEXT		000023DB
 void far App::PumpBulkTransfer()
-			App_TEXT		00002BAE
+			App_TEXT		000020EA
 void far App::ReloadPage()
-			App_TEXT		0000354B
+			App_TEXT		0000247A
 void far App::RequestNewPage( HTTPRequest::RequestType, char const far *, HTTPOptions far * )
-			App_TEXT		00002721
+			App_TEXT		00001D58
 void far App::ResetPage()
-			App_TEXT		0000087D
+			App_TEXT		0000065D
 void far App::Run( int, char far * far * )
-			App_TEXT		000008DD
+			App_TEXT		000006BD
 void far App::SetBulkTransferActive( bool )
-			App_TEXT		00002A84
+			App_TEXT		00002078
 void far App::ShowDownloadDialogPage()
-			App_TEXT		0000374C
+			App_TEXT		0000267B
 void far App::ShowDownloadProgressPage( char const far * )
-			App_TEXT		00003693
+			App_TEXT		000025C2
 void far App::ShowErrorPage( char const far * )
-			App_TEXT		000032D6
+			App_TEXT		00002205
 void far App::ShowNoHTTPSPage()
-			App_TEXT		00003391
+			App_TEXT		000022C0
 void far App::ShowRequestedDownloadDialogPage()
-			App_TEXT		00003A18
-void far App::StopLoad()App_TEXT		00002939
+			App_TEXT		00002947
+void far App::StopLoad()App_TEXT		00001F70
 void far App::UpdateIdleNetwork()
-			App_TEXT		00002D9B
+			App_TEXT		00002168
 void far LoadTask::Load( HTTPRequest::RequestType, char const far *, HTTPOptions far *, int )
-			App_TEXT		00001C18
+			App_TEXT		0000130D
 void far LoadTask::RefreshReceiveWindow()
-			App_TEXT		00002556
+			App_TEXT		00001B8D
 void far LoadTask::Stop()
-			App_TEXT		000020C3
+			App_TEXT		0000177C
 void far VideoDriver::InvertVideoOutput()
-			App_TEXT		000035E6
+			App_TEXT		00002515
