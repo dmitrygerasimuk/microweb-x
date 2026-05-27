@@ -78,6 +78,7 @@ private:
 	void HandleClick(int mouseX, int mouseY);
 	void HandleRelease(int mouseX, int mouseY);
 	void HandleDrag(int mouseX, int mouseY);
+	bool HandleMiddleScroll(int mouseX, int mouseY, int buttons);
 
 	void OpenContextMenu(int mouseX, int mouseY, Node* node, bool pageArea);
 	void OpenContextMenuForKeyboard();
@@ -109,6 +110,8 @@ private:
 	Node* hoverNode;
 	int oldButtons;
 	int oldMouseX, oldMouseY;
+	bool middleScrollActive;
+    int middleScrollLastY;
 	int oldPageHeight;
 	bool contextMenuActive;
 	bool quitConfirmPending;

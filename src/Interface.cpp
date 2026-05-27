@@ -39,6 +39,8 @@ AppInterface::AppInterface(App& inApp) : app(inApp)
 	oldMouseX = -1;
 	oldMouseY = -1;
 	oldButtons = 0;
+	middleScrollActive = false;
+	middleScrollLastY = 0;	
 	oldPageHeight = 0;
 	contextMenuActive = false;
 	quitConfirmPending = false;
@@ -87,7 +89,10 @@ void AppInterface::Reset()
 	quitConfirmPending = false;
 	scrollPositionX = 0;
 	scrollPositionY = 0;
+	middleScrollActive = false;
+	middleScrollLastY = 0;
 	oldPageHeight = 0;
+
 
 	if (focusedNode && !IsInterfaceNode(focusedNode))
 	{
@@ -116,6 +121,15 @@ void AppInterface::Update()
 	if (contextMenuActive)
 	{
 		UpdateContextMenu(mouseX, mouseY, buttons);
+		oldMouseX = mouseX;
+		oldMouseY = mouseY;
+		oldButtons = buttons;
+		return;
+	}
+	
+	if (HandleMiddleScroll(mouseX, mouseY, buttons))
+
+	{
 		oldMouseX = mouseX;
 		oldMouseY = mouseY;
 		oldButtons = buttons;
@@ -1017,6 +1031,50 @@ void AppInterface::TransformScreenToPage(int& x, int& y)
 {
 	x -= windowRect.x - scrollPositionX;
 	y -= windowRect.y - scrollPositionY;
+}
+
+bool AppInterface::HandleMiddleScroll(int mouseX, int mouseY, int buttons)
+{
+	if (!(buttons & 4))
+	{
+		middleScrollActive = false;
+		return false;
+	}
+
+	/*
+		Do not start page middle-scroll from interface controls.
+		This avoids weird behavior when pressing the middle button
+		over address bar, buttons, scrollbar, etc.
+	*/
+	if (!middleScrollActive)
+	{
+		if (mouseX < windowRect.x || mouseY < windowRect.y
+			|| mouseX >= windowRect.x + windowRect.width
+			|| mouseY >= windowRect.y + windowRect.height)
+		{
+			return true;
+		}
+
+		middleScrollActive = true;
+		middleScrollLastY = mouseY;
+		return true;
+	}
+
+	if (mouseY != middleScrollLastY)
+	{
+		int dy = mouseY - middleScrollLastY;
+
+		/*
+			Drag-scroll direction:
+			mouse down -> page scrolls down.
+			If it feels inverted on real hardware, change to ScrollRelative(-dy).
+		*/
+		ScrollRelative(dy);
+
+		middleScrollLastY = mouseY;
+	}
+
+	return true;
 }
 
 
