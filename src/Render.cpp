@@ -98,41 +98,48 @@ void PageRenderer::OnPageScroll(int scrollDelta)
 	int minWinX = windowRect.x;
 	int maxWinX = windowRect.x + windowRect.width;
 
+	int out = renderQueue.head;
+
 	for (int i = renderQueue.head; i < renderQueue.tail; i++)
 	{
-		RenderQueue::Item* item = &renderQueue.items[i];
-		item->lowerClip -= scrollDelta;
-		item->upperClip -= scrollDelta;
+		RenderQueue::Item item = renderQueue.items[i];
 
-		if (item->upperClip < minWinY)
-			item->upperClip = minWinY;
-		if (item->lowerClip > maxWinY)
-			item->lowerClip = maxWinY;
+		item.lowerClip -= scrollDelta;
+		item.upperClip -= scrollDelta;
 
-		if (item->lowerClip <= item->upperClip)
+		if (item.upperClip < minWinY)
 		{
-			// Scrolled off screen, can remove from queue
-			renderQueue.tail--;
-			for (int n = i; n < renderQueue.tail; n++)
-			{
-				renderQueue.items[n] = renderQueue.items[n + 1];
-			}
-			i--;
+			item.upperClip = minWinY;
+		}
+		if (item.lowerClip > maxWinY)
+		{
+			item.lowerClip = maxWinY;
+		}
+
+		if (item.lowerClip > item.upperClip)
+		{
+			renderQueue.items[out++] = item;
 		}
 	}
+
+	renderQueue.tail = out;
 
 	if (scrollDelta > 0)
 	{
 		int top = maxWinY - scrollDelta;
 		if (top < minWinY)
+		{
 			top = minWinY;
+		}
 		FindOverlappingNodesInScreenRegion(top, maxWinY);
 	}
-	else if (scrollDelta < 0)
+	else
 	{
 		int bottom = minWinY - scrollDelta;
 		if (bottom > maxWinY)
+		{
 			bottom = maxWinY;
+		}
 		FindOverlappingNodesInScreenRegion(minWinY, bottom);
 	}
 
@@ -140,32 +147,37 @@ void PageRenderer::OnPageScroll(int scrollDelta)
 
 	DrawContext clearContext;
 	InitContext(clearContext);
-	
+
 	if (scrollDelta > 0)
 	{
 		Platform::video->drawSurface->ScrollScreen(minWinY, maxWinY - scrollDelta, windowRect.width, scrollDelta);
+
 		clearContext.clipTop = maxWinY - scrollDelta;
 		if (clearContext.clipTop < minWinY)
 		{
 			clearContext.clipTop = minWinY;
 		}
 		clearContext.clipBottom = maxWinY;
+
 		clearContext.surface->FillRect(clearContext, 0, 0, Platform::video->screenWidth, Platform::video->screenHeight, app.page.colourScheme.pageColour);
 	}
 	else
 	{
 		Platform::video->drawSurface->ScrollScreen(minWinY - scrollDelta, maxWinY, windowRect.width, scrollDelta);
+
 		clearContext.clipTop = minWinY;
 		clearContext.clipBottom = minWinY - scrollDelta;
 		if (clearContext.clipBottom > maxWinY)
 		{
 			clearContext.clipBottom = maxWinY;
 		}
+
 		clearContext.surface->FillRect(clearContext, 0, 0, Platform::video->screenWidth, Platform::video->screenHeight, app.page.colourScheme.pageColour);
 	}
 
 	Platform::input->ShowMouse();
 }
+
 
 bool PageRenderer::IsRenderableNode(Node* node)
 {
