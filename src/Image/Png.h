@@ -70,7 +70,6 @@ private:
 	void EmitRow(uint8_t* sourceRow, int outputY);
 	void GetSourcePixel(uint8_t* sourceRow, uint16_t x, uint8_t& red, uint8_t& green, uint8_t& blue, uint8_t& alpha);
 	uint8_t GetPackedSample(uint8_t* sourceRow, uint16_t x, uint8_t depth);
-	uint8_t ScaleSample(uint8_t sample, uint8_t depth);
 	uint8_t MapColour(uint8_t red, uint8_t green, uint8_t blue, int dither);
 
 	InternalState internalState;

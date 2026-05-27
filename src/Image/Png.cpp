@@ -1518,27 +1518,46 @@ void PngDecoder::GetSourcePixel(uint8_t* sourceRow, uint16_t x, uint8_t& red, ui
 	switch (colourType)
 	{
 	case 0:
-		{
-			uint16_t sample;
+	{
+		uint16_t sample;
 
-			if (bitDepth == 16)
+		if (bitDepth == 8)
+		{
+			sample = sourceRow[x];
+			red = green = blue = (uint8_t)sample;
+		}
+		else if (bitDepth == 16)
+		{
+			uint16_t offset = (uint16_t)(x << 1);
+			sample = (uint16_t)(((uint16_t)sourceRow[offset] << 8) | sourceRow[offset + 1]);
+			red = green = blue = sourceRow[offset];
+		}
+		else
+		{
+			sample = GetPackedSample(sourceRow, x, bitDepth);
+
+			if (bitDepth == 4)
 			{
-				uint16_t offset = (uint16_t)((uint32_t)x * 2);
-				sample = (uint16_t)(((uint16_t)sourceRow[offset] << 8) | sourceRow[offset + 1]);
-				red = green = blue = sourceRow[offset];
+				uint8_t s = (uint8_t)sample;
+				red = green = blue = (uint8_t)((s << 4) | s);
+			}
+			else if (bitDepth == 2)
+			{
+				uint8_t s = (uint8_t)sample;
+				red = green = blue = (uint8_t)((s << 6) | (s << 4) | (s << 2) | s);
 			}
 			else
 			{
-				sample = bitDepth == 8 ? sourceRow[x] : GetPackedSample(sourceRow, x, bitDepth);
-				red = green = blue = ScaleSample((uint8_t)sample, bitDepth);
-			}
-
-			if (hasTransparentColour && sample == transparentGrey)
-			{
-				alpha = 0;
+				red = green = blue = sample ? 255 : 0;
 			}
 		}
-		break;
+
+		if (hasTransparentColour && sample == transparentGrey)
+		{
+			alpha = 0;
+		}
+	}
+	break;
 
 	case 2:
 		{
@@ -1659,28 +1678,7 @@ uint8_t PngDecoder::GetPackedSample(uint8_t* sourceRow, uint16_t x, uint8_t dept
 	return (uint8_t)((byteValue >> shift) & mask);
 }
 
-uint8_t PngDecoder::ScaleSample(uint8_t sample, uint8_t depth)
-{
-	static const uint8_t scale2[4] = { 0, 85, 170, 255 };
-
-	switch (depth)
-	{
-	case 8:
-		return sample;
-
-	case 4:
-		return (uint8_t)((sample << 4) | sample);
-
-	case 2:
-		return scale2[sample & 3];
-
-	case 1:
-		return sample ? 255 : 0;
-
-	default:
-		return 0;
-	}
-}
+ 
 
 
 
