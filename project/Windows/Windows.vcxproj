@@ -139,7 +139,17 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\lib\inflate\inflate.c" />
+   <ClCompile Include="..\..\lib\inflate\inflate.c">
+
+  <CompileAs>CompileAsC</CompileAs>
+
+</ClCompile>
+
+<ClCompile Include="..\..\lib\tjpgdec\src\tjpgd.c">
+
+  <CompileAs>CompileAsC</CompileAs>
+
+</ClCompile>
     <ClCompile Include="..\..\src\App.cpp" />
     <ClCompile Include="..\..\src\Colour.cpp" />
     <ClCompile Include="..\..\src\DataPack.cpp" />
@@ -186,6 +196,10 @@
     <ClCompile Include="..\..\src\Windows\WinVid.cpp" />
   </ItemGroup>
   <ItemGroup>
+  <ClInclude Include="..\..\lib\inflate\inflate.h" />
+<ClInclude Include="..\..\lib\tjpgdec\src\tjpgd.h" />
+<ClInclude Include="..\..\lib\tjpgdec\src\tjpgdcnf.h" />
+<ClInclude Include="..\..\src\Memory\MemoryLog.h" />
     <ClInclude Include="..\..\src\App.h" />
     <ClInclude Include="..\..\src\Colour.h" />
     <ClInclude Include="..\..\src\Cursor.h" />
