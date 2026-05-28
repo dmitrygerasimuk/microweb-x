@@ -18,10 +18,15 @@
 
 static long TicksToMs(clock_t ticks)
 {
-#if CLOCKS_PER_SEC == 1000
+#ifdef _DOS
 	return (long)ticks;
 #else
-	return ((long)ticks * 1000L) / CLOCKS_PER_SEC;
+	if (CLOCKS_PER_SEC == 1000)
+	{
+		return (long)ticks;
+	}
+
+	return (long)(((long)ticks * 1000L) / CLOCKS_PER_SEC);
 #endif
 }
 
