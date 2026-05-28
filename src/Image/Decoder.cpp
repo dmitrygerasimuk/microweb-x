@@ -8,6 +8,7 @@
 #include "../Platform.h"
 #include "../VidModes.h"
 #include "Image.h"
+#include "../Memory/MemoryLog.h"
 #include "../Draw/Surface.h"
 #pragma warning(disable:4996)
 
@@ -22,7 +23,10 @@ typedef union
 	char buffer[1];
 } ImageDecoderUnion;
 
+ 
 static ImageDecoderUnion* imageDecoderUnion = nullptr;
+static ImageDecoder::DecoderType currentDecoderType;
+static bool currentDecoderValid = false;
 
 #define COLDITH(x) ((x * 4) - 32)
 
@@ -85,23 +89,78 @@ ImageDecoder* ImageDecoder::Get()
 
 ImageDecoder* ImageDecoder::Create(DecoderType type)
 {
-    if (!imageDecoderUnion)
+	if (!imageDecoderUnion)
+	{
+		return nullptr;
+	}
+
+	Destroy();
+
+	ImageDecoder* decoder = nullptr;
+
+	switch (type)
+	{
+	case ImageDecoder::Jpeg:
+		decoder = new (imageDecoderUnion->buffer) JpegDecoder();
+		break;
+
+	case ImageDecoder::Gif:
+		decoder = new (imageDecoderUnion->buffer) GifDecoder();
+		break;
+
+	case ImageDecoder::Png:
+		decoder = new (imageDecoderUnion->buffer) PngDecoder();
+		break;
+
+	default:
+		return nullptr;
+	}
+
+	currentDecoderType = type;
+	currentDecoderValid = true;
+	return decoder;
+}
+
+void ImageDecoder::Destroy()
+{
+    if (!imageDecoderUnion || !currentDecoderValid)
     {
-        return nullptr;
+        return;
     }
 
-    switch (type)
+    ImageDecoder* decoder = Get();
+    if (!decoder)
+    {
+        currentDecoderValid = false;
+        return;
+    }
+
+    MemoryDebugLog("IMGDEC destroy begin type=%u state=%u lines=%d decoder=%p",
+        (unsigned)currentDecoderType,
+        (unsigned)decoder->GetState(),
+        decoder->GetLinesDecoded(),
+        decoder);
+
+    switch (currentDecoderType)
     {
     case ImageDecoder::Jpeg:
-        return new (imageDecoderUnion->buffer) JpegDecoder();
+        ((JpegDecoder*)decoder)->~JpegDecoder();
+        break;
+
     case ImageDecoder::Gif:
-        return new (imageDecoderUnion->buffer) GifDecoder();
+        ((GifDecoder*)decoder)->~GifDecoder();
+        break;
+
     case ImageDecoder::Png:
-        return new (imageDecoderUnion->buffer) PngDecoder();
-    default:
-        return nullptr;
+        ((PngDecoder*)decoder)->~PngDecoder();
+        break;
     }
+
+    currentDecoderValid = false;
+
+    MemoryDebugLog("IMGDEC destroy done type=%u", (unsigned)currentDecoderType);
 }
+
 
 ImageDecoder* ImageDecoder::CreateFromMIME(const char* type)
 {

@@ -23,10 +23,15 @@ static uint8_t pngSignature[PNG_SIGNATURE_LENGTH] =
 
 static long PngTicksToMs(clock_t ticks)
 {
-#if CLOCKS_PER_SEC == 1000
+#ifdef _DOS
 	return (long)ticks;
 #else
-	return ((long)ticks * 1000L) / CLOCKS_PER_SEC;
+	if (CLOCKS_PER_SEC == 1000)
+	{
+		return (long)ticks;
+	}
+
+	return (long)(((long)ticks * 1000L) / CLOCKS_PER_SEC);
 #endif
 }
 
@@ -109,6 +114,22 @@ PngDecoder::PngDecoder()
 	memset(paletteAlpha, 255, sizeof(paletteAlpha));
 }
 
+PngDecoder::~PngDecoder()
+{
+	if (compressedData || rowBuffer || prevRowBuffer)
+{
+    MemoryDebugLog("PNG dtor LEAK? dimsOnly=%d state=%u compressed=%p size=%u cap=%u row=%p prev=%p",
+        (int)onlyDownloadDimensions,
+        (unsigned)state,
+        compressedData,
+        (unsigned)compressedSize,
+        (unsigned)compressedCapacity,
+        rowBuffer,
+        prevRowBuffer);
+}
+
+	Cleanup();
+}
 void PngDecoder::SetError()
 {
 	MemoryDebugLog("PNG error state=%u chunk=%u chunkRemaining=%lu chunkPosition=%lu crcRemaining=%u header=%d seenIDAT=%d decoded=%d src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u colour=%u depth=%u interlace=%u palette=%u alpha=%u trns=%d",
@@ -168,16 +189,31 @@ void PngDecoder::FinishSuccess()
 
 void PngDecoder::Cleanup()
 {
+	if (compressedData || rowBuffer || prevRowBuffer)
+	{
+		MemoryDebugLog("PNG cleanup compressed=%p size=%u cap=%u row=%p prev=%p",
+			compressedData,
+			(unsigned)compressedSize,
+			(unsigned)compressedCapacity,
+			rowBuffer,
+			prevRowBuffer);
+	}
+
 	if (compressedData)
 	{
 		free(compressedData);
 		compressedData = NULL;
 	}
+
+	compressedSize = 0;
+	compressedCapacity = 0;
+
 	if (rowBuffer)
 	{
 		free(rowBuffer);
 		rowBuffer = NULL;
 	}
+
 	if (prevRowBuffer)
 	{
 		free(prevRowBuffer);
@@ -516,7 +552,9 @@ bool PngDecoder::AllocateOutputImage()
 		uint8_t* pixels = line.GetDebug<uint8_t*>(__FILE__, __LINE__);
 		if (pixels)
 		{
-			memset(pixels, outputImage->bpp == 1 ? 0xff : TRANSPARENT_COLOUR_VALUE, outputImage->pitch);
+			 
+			/* Transparent/empty pixel value is 0xff for all indexed output formats. */
+			memset(pixels, 0xff, outputImage->pitch);
 			line.Commit();
 		}
 	}
@@ -951,11 +989,21 @@ bool PngDecoder::UnfilterScanlines(uint8_t* inflatedData)
 	uint8_t* source = inflatedData;
 
 	rowBuffer = (uint8_t*)malloc(rowBytes);
-	prevRowBuffer = (uint8_t*)malloc(rowBytes);
-	if (!rowBuffer || !prevRowBuffer)
-	{
-		return false;
-	}
+prevRowBuffer = (uint8_t*)malloc(rowBytes);
+if (!rowBuffer || !prevRowBuffer)
+{
+    if (rowBuffer)
+    {
+        free(rowBuffer);
+        rowBuffer = NULL;
+    }
+    if (prevRowBuffer)
+    {
+        free(prevRowBuffer);
+        prevRowBuffer = NULL;
+    }
+    return false;
+}
 
 	memset(prevRowBuffer, 0, rowBytes);
 

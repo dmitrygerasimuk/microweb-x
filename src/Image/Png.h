@@ -12,6 +12,7 @@ class PngDecoder : public ImageDecoder
 {
 public:
 	PngDecoder();
+	virtual ~PngDecoder();
 	virtual void Process(uint8_t* data, size_t dataLength) override;
 
 private:

@@ -65,6 +65,7 @@ public:
 	};
 
 	ImageDecoder() : outputImage(NULL), state(Stopped), structFillPosition(0), linesDecoded(0) {}
+	virtual ~ImageDecoder() {}
 	
 	void Begin(Image* image, bool dimensionsOnly);
 	virtual void Process(uint8_t* data, size_t dataLength) = 0;
@@ -74,6 +75,7 @@ public:
 	static void Allocate();
 	static ImageDecoder* Get();
 	static ImageDecoder* Create(DecoderType type);
+	static void Destroy();
 	static ImageDecoder* CreateFromExtension(const char* path);
 	static ImageDecoder* CreateFromMIME(const char* type);
 	static void CalculateImageDimensions(Image* image, int sourceWidth, int sourceHeight);
