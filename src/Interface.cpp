@@ -283,6 +283,10 @@ void AppInterface::Update()
 
 		switch (keyPress)
 		{
+
+			case KEYCODE_ESCAPE:
+	SetStatusMessage("Press Ctrl+Q or F10 to exit", StatusBarNode::GeneralStatus);
+	break;
 //		case KEYCODE_MOUSE_LEFT:
 //			HandleClick();
 //			break;
@@ -293,6 +297,7 @@ case KEYCODE_ALT_F4:
 case KEYCODE_F10:
 	app.Close();
 	break;
+
 		case KEYCODE_ARROW_UP:
 			scrollDelta -= 8;
 			break;
