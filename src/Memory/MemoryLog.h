@@ -11,19 +11,20 @@ bool MemoryDebugLogIsEnabled();
 #else
 
 /*
-    Open Watcom 1.9 friendly release mode.
+    Disabled memory log.
 
-    MemoryDebugLog("x=%d", x);
+    For MSVC use a real variadic no-op macro, because Debug /Od may keep
+    unresolved references from the old "if (1) {} else ..." trick.
 
-    becomes:
-
-    if (1) {} else MemoryDebugLog("x=%d", x);
-
-    Optimizer should remove the unreachable else branch.
+    For old Open Watcom, keep the old pattern if variadic macros are risky.
 */
-void MemoryDebugLog(const char* fmt, ...);
 
-#define MemoryDebugLog if (1) {} else MemoryDebugLog
+#if defined(_MSC_VER)
+    #define MemoryDebugLog(...)                  ((void)0)
+#else
+    void MemoryDebugLog(const char* fmt, ...);
+    #define MemoryDebugLog if (1) {} else MemoryDebugLog
+#endif
 
 #define MemoryDebugLogSetEnabled(enabled)        ((void)0)
 #define MemoryDebugLogEnableFromArgs(argc, argv) ((void)0)
