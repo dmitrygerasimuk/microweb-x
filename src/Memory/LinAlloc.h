@@ -21,10 +21,27 @@
 #include <new>
 #include "Alloc.h"
 #include "MemoryLog.h"
-#pragma warning(disable:4996)
 
-#define LINEAR_ALLOC_DEFAULT_CHUNK_SIZE (16 * 1024)
+#ifdef _MSC_VER
+#pragma warning(disable:4996)
+#endif
+
+/*
+	8K chunks are friendlier to fragmented DOS conventional heap than 16K.
+	The allocator may need more chunks, but each individual new[] request is
+	easier to satisfy.
+*/
+#define LINEAR_ALLOC_DEFAULT_CHUNK_SIZE (8 * 1024)
 #define LINEAR_ALLOC_MIN_CHUNK_SIZE (1024)
+
+/*
+	2-byte alignment is the best DOS compromise here.
+
+	It removes odd addresses for structs containing words/far pointers, while
+	wasting much less memory than 4-byte alignment on pages with thousands of
+	small DOM/layout allocations.
+*/
+#define LINEAR_ALLOC_ALIGNMENT 2
 
 class LinearAllocator : public Allocator
 {
@@ -32,6 +49,7 @@ class LinearAllocator : public Allocator
 	{
 		Chunk* next;
 		unsigned long dataSize;
+		unsigned short dataOffset;
 	};
 
 public:
@@ -43,24 +61,45 @@ public:
 	};
 
 	LinearAllocator()
-		: firstChunk(NULL), currentChunk(NULL), allocOffset(0), chunkAllocationSize(LINEAR_ALLOC_DEFAULT_CHUNK_SIZE), numAllocatedChunks(0), totalBytesAllocated(0), totalBytesUsed(0), errorFlag(Error_None)
+		: firstChunk(NULL),
+		  currentChunk(NULL),
+		  allocOffset(0),
+		  chunkAllocationSize(LINEAR_ALLOC_DEFAULT_CHUNK_SIZE),
+		  numAllocatedChunks(0),
+		  totalBytesAllocated(0),
+		  totalBytesUsed(0),
+		  errorFlag(Error_None)
 	{
 	}
 
 	~LinearAllocator()
 	{
+		MemoryDebugLog("LINALLOC shutdown chunks=%ld allocated=%ld used=%ld waste=%ld offset=%u chunkSize=%u",
+			numAllocatedChunks,
+			totalBytesAllocated,
+			totalBytesUsed,
+			totalBytesAllocated - totalBytesUsed,
+			(unsigned)allocOffset,
+			(unsigned)chunkAllocationSize);
+
 		for (Chunk* ptr = firstChunk; ptr;)
 		{
 			Chunk* next = ptr->next;
 			FreeChunk(ptr);
 			ptr = next;
 		}
-		MemoryDebugLog("LINALLOC shutdown chunks=%ld used=%ld", numAllocatedChunks, totalBytesUsed);
 	}
 
 	void Reset()
 	{
-		MemoryDebugLog("LINALLOC reset chunks=%ld used=%ld offset=%u", numAllocatedChunks, totalBytesUsed, (unsigned)allocOffset);
+		MemoryDebugLog("LINALLOC reset chunks=%ld allocated=%ld used=%ld waste=%ld offset=%u chunkSize=%u",
+			numAllocatedChunks,
+			totalBytesAllocated,
+			totalBytesUsed,
+			totalBytesAllocated - totalBytesUsed,
+			(unsigned)allocOffset,
+			(unsigned)chunkAllocationSize);
+
 		currentChunk = firstChunk;
 		allocOffset = 0;
 		totalBytesUsed = 0;
@@ -69,26 +108,36 @@ public:
 
 	virtual void* Allocate(size_t numBytes)
 	{
+		if (numBytes == 0)
+		{
+			numBytes = 1;
+		}
+
+		numBytes = AlignSize(numBytes);
+
 		if (numBytes > ChunkDataSize(chunkAllocationSize))
 		{
 			errorFlag = Error_AllocationTooLarge;
-			MemoryDebugLog("LINALLOC fail-too-large size=%lu chunkData=%u", (unsigned long)numBytes, (unsigned)ChunkDataSize(chunkAllocationSize));
+			MemoryDebugLog("LINALLOC fail-too-large size=%lu chunkData=%u chunkSize=%u",
+				(unsigned long)numBytes,
+				(unsigned)ChunkDataSize(chunkAllocationSize),
+				(unsigned)chunkAllocationSize);
 			return NULL;
 		}
 
 		if (!currentChunk && !AllocateFirstChunk())
 		{
 			errorFlag = Error_OutOfMemory;
-			MemoryDebugLog("LINALLOC fail-no-current size=%lu chunks=%ld used=%ld", (unsigned long)numBytes, numAllocatedChunks, totalBytesUsed);
-			return nullptr;
+			MemoryDebugLog("LINALLOC fail-no-current size=%lu chunks=%ld allocated=%ld used=%ld",
+				(unsigned long)numBytes,
+				numAllocatedChunks,
+				totalBytesAllocated,
+				totalBytesUsed);
+			return NULL;
 		}
 
-		uint8_t* result = ChunkData(currentChunk) + allocOffset;
-
-		if (allocOffset + numBytes > currentChunk->dataSize)
+		if (allocOffset > currentChunk->dataSize || numBytes > currentChunk->dataSize - allocOffset)
 		{
-			// Need to allocate from the next chunk
-
 			if (!currentChunk->next)
 			{
 				currentChunk->next = AllocateChunk(chunkAllocationSize);
@@ -96,26 +145,66 @@ public:
 				if (!currentChunk->next)
 				{
 					errorFlag = Error_OutOfMemory;
-					MemoryDebugLog("LINALLOC fail-new-chunk size=%lu chunks=%ld used=%ld chunk=%u", (unsigned long)numBytes, numAllocatedChunks, totalBytesUsed, (unsigned)chunkAllocationSize);
+					MemoryDebugLog("LINALLOC fail-new-chunk size=%lu chunks=%ld allocated=%ld used=%ld chunkSize=%u",
+						(unsigned long)numBytes,
+						numAllocatedChunks,
+						totalBytesAllocated,
+						totalBytesUsed,
+						(unsigned)chunkAllocationSize);
 					return NULL;
 				}
+
 				numAllocatedChunks++;
 				totalBytesAllocated += ChunkAllocationSize(currentChunk->next);
-				MemoryDebugLog("LINALLOC new-chunk chunks=%ld used=%ld request=%lu chunk=%u", numAllocatedChunks, totalBytesUsed, (unsigned long)numBytes, (unsigned)chunkAllocationSize);
+
+				MemoryDebugLog("LINALLOC new-chunk chunks=%ld allocated=%ld used=%ld request=%lu chunkSize=%u data=%u offset=%u",
+					numAllocatedChunks,
+					totalBytesAllocated,
+					totalBytesUsed,
+					(unsigned long)numBytes,
+					(unsigned)chunkAllocationSize,
+					(unsigned)currentChunk->next->dataSize,
+					(unsigned)currentChunk->next->dataOffset);
 			}
 
 			currentChunk = currentChunk->next;
 			allocOffset = 0;
-			result = ChunkData(currentChunk);
 		}
 
-		totalBytesUsed += (long) numBytes;
+		uint8_t* result = ChunkData(currentChunk) + allocOffset;
+
+#ifdef MW_DEBUG_MEMORY_LOG
+		if (((uintptr_t)result) & (LINEAR_ALLOC_ALIGNMENT - 1))
+		{
+			MemoryDebugLog("LINALLOC unaligned-after-align ptr=%p mod=%u size=%lu offset=%u chunk=%p chunks=%ld used=%ld dataOffset=%u",
+				result,
+				(unsigned)(((uintptr_t)result) & (LINEAR_ALLOC_ALIGNMENT - 1)),
+				(unsigned long)numBytes,
+				(unsigned)allocOffset,
+				currentChunk,
+				numAllocatedChunks,
+				totalBytesUsed,
+				(unsigned)currentChunk->dataOffset);
+		}
+#endif
+
+		totalBytesUsed += (long)numBytes;
 		allocOffset += numBytes;
+		errorFlag = Error_None;
+
 		return NormalizeFarPointer(result);
 	}
 
 	void SetChunkSize(size_t numBytes)
 	{
+		if (firstChunk)
+		{
+			MemoryDebugLog("LINALLOC set-chunk-size ignored after allocation old=%u new=%u",
+				(unsigned)chunkAllocationSize,
+				(unsigned)numBytes);
+			return;
+		}
+
 		chunkAllocationSize = NormalizeChunkSize(numBytes);
 	}
 
@@ -124,9 +213,30 @@ public:
 
 	long TotalAllocated() { return totalBytesAllocated; }
 	long TotalUsed() { return totalBytesUsed; }
+	long TotalWaste() { return totalBytesAllocated - totalBytesUsed; }
+	long ChunkCount() { return numAllocatedChunks; }
+
 	AllocationError GetError() { return errorFlag; }
+	bool HasError() { return errorFlag != Error_None; }
 
 private:
+	static size_t AlignSize(size_t size)
+	{
+		return (size + (LINEAR_ALLOC_ALIGNMENT - 1)) & ~(LINEAR_ALLOC_ALIGNMENT - 1);
+	}
+
+	static uintptr_t PointerValue(void* ptr)
+	{
+		return (uintptr_t)ptr;
+	}
+
+	static uint8_t* AlignPointer(uint8_t* ptr)
+	{
+		uintptr_t value = PointerValue(ptr);
+		uintptr_t aligned = (value + (LINEAR_ALLOC_ALIGNMENT - 1)) & ~(uintptr_t)(LINEAR_ALLOC_ALIGNMENT - 1);
+		return ptr + (aligned - value);
+	}
+
 	static size_t NormalizeChunkSize(size_t numBytes)
 	{
 		if (numBytes < LINEAR_ALLOC_MIN_CHUNK_SIZE)
@@ -142,22 +252,28 @@ private:
 
 	static long ChunkAllocationSize(Chunk* chunk)
 	{
-		return sizeof(Chunk) + (long)chunk->dataSize;
+		return (long)chunk->dataOffset + (long)chunk->dataSize;
 	}
 
 	static size_t ChunkDataSize(size_t allocationSize)
 	{
-		return NormalizeChunkSize(allocationSize) - sizeof(Chunk);
+		/*
+			Worst case: after the Chunk header we may need up to
+			LINEAR_ALLOC_ALIGNMENT - 1 bytes of padding.
+		*/
+		allocationSize = NormalizeChunkSize(allocationSize);
+		return allocationSize - sizeof(Chunk) - (LINEAR_ALLOC_ALIGNMENT - 1);
 	}
 
 	static uint8_t* ChunkData(Chunk* chunk)
 	{
-		return (uint8_t*)(chunk + 1);
+		return ((uint8_t*)chunk) + chunk->dataOffset;
 	}
 
 	static Chunk* AllocateChunk(size_t allocationSize)
 	{
 		allocationSize = NormalizeChunkSize(allocationSize);
+
 		uint8_t* memory = new uint8_t[allocationSize];
 		if (!memory)
 		{
@@ -166,7 +282,23 @@ private:
 
 		Chunk* chunk = (Chunk*)memory;
 		chunk->next = NULL;
-		chunk->dataSize = ChunkDataSize(allocationSize);
+
+		uint8_t* data = AlignPointer((uint8_t*)(chunk + 1));
+		chunk->dataOffset = (unsigned short)(data - memory);
+		chunk->dataSize = allocationSize - chunk->dataOffset;
+
+#ifdef MW_DEBUG_MEMORY_LOG
+		if (((uintptr_t)data) & (LINEAR_ALLOC_ALIGNMENT - 1))
+		{
+			MemoryDebugLog("LINALLOC chunk-data-unaligned chunk=%p data=%p mod=%u dataOffset=%u allocation=%u",
+				chunk,
+				data,
+				(unsigned)(((uintptr_t)data) & (LINEAR_ALLOC_ALIGNMENT - 1)),
+				(unsigned)chunk->dataOffset,
+				(unsigned)allocationSize);
+		}
+#endif
+
 		return chunk;
 	}
 
@@ -185,7 +317,13 @@ private:
 
 		numAllocatedChunks = 1;
 		totalBytesAllocated = ChunkAllocationSize(firstChunk);
-		MemoryDebugLog("LINALLOC init first=%p chunk=%u", firstChunk, (unsigned)chunkAllocationSize);
+
+		MemoryDebugLog("LINALLOC init first=%p chunkSize=%u data=%u dataOffset=%u",
+			firstChunk,
+			(unsigned)chunkAllocationSize,
+			(unsigned)firstChunk->dataSize,
+			(unsigned)firstChunk->dataOffset);
+
 		return true;
 	}
 
@@ -196,7 +334,7 @@ private:
 
 	long numAllocatedChunks;
 	long totalBytesAllocated;
-	long totalBytesUsed;		// Bytes actually used for data
+	long totalBytesUsed;		// Bytes actually used for data, including alignment padding.
 	AllocationError errorFlag;
 };
 
