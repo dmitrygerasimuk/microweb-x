@@ -4,6 +4,8 @@ old_source_hp95lx/
 *.user
 project/AssetGen/x64/
 *.obj
+.PVS-Studio/
+project/Release
 *.err
 project/DOS/x64/
 project/DOS/*.exe
