@@ -43,6 +43,15 @@
 #define KEYCODE_SHIFT_TAB 0x0f00
 
 #define KEYCODE_CTRL_L 12
+#define KEYCODE_CTRL_Q 17
+
+#define KEYCODE_CTRL_X 24
+
+#define KEYCODE_ALT_X 0x2d00
+
+#define KEYCODE_ALT_F4 0x6b00
+
+#define KEYCODE_F10 0x4400
 
 #define KEYCODE_F1 0x3b00
 #define KEYCODE_F2 0x3c00

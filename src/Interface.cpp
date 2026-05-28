@@ -261,30 +261,11 @@ void AppInterface::Update()
 	InputButtonCode keyPress;
 	int scrollDelta = 0;
 
-	if (quitConfirmPending)
-	{
-		SetStatusMessage("Really Quit [Y/N?]", StatusBarNode::GeneralStatus);
-	}
+	 
 
 	while (keyPress = Platform::input->GetKeyPress())
 	{
-		if (quitConfirmPending)
-		{
-			if (keyPress == 'y' || keyPress == 'Y')
-			{
-				app.Close();
-			}
-			else if (keyPress == 'n' || keyPress == 'N')
-			{
-				quitConfirmPending = false;
-				ClearStatusMessage(StatusBarNode::GeneralStatus);
-			}
-			else
-			{
-				SetStatusMessage("Really Quit [Y/N?]", StatusBarNode::GeneralStatus);
-			}
-			continue;
-		}
+		 
 
 		if (keyPress == KEYCODE_CTRL_SPACE)
 		{
@@ -305,10 +286,13 @@ void AppInterface::Update()
 //		case KEYCODE_MOUSE_LEFT:
 //			HandleClick();
 //			break;
-		case KEYCODE_ESCAPE:
-			quitConfirmPending = true;
-			SetStatusMessage("Really Quit [Y/N?]", StatusBarNode::GeneralStatus);
-			break;
+		case KEYCODE_CTRL_Q:
+case KEYCODE_CTRL_X:
+case KEYCODE_ALT_X:
+case KEYCODE_ALT_F4:
+case KEYCODE_F10:
+	app.Close();
+	break;
 		case KEYCODE_ARROW_UP:
 			scrollDelta -= 8;
 			break;
