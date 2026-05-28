@@ -11,16 +11,15 @@ uint16_t CurrentVESABank = 0xffff;
 
 static inline uint16_t VESAContiguousBytes(VESAPtr p, uint16_t count)
 {
-	uint32_t left = 65536UL - p.offset;
+	uint16_t end = (uint16_t)(p.offset + count);
 
-	if (left >= count)
+	if (end < p.offset)
 	{
-		return count;
+		return (uint16_t)(0 - p.offset);
 	}
 
-	return (uint16_t)left;
+	return count;
 }
-
  
 
 static void VESACopyToWindowWords(void* dest, const void* src, uint16_t count);
@@ -71,6 +70,35 @@ static void VESASetWindowWords(void* dest, uint8_t value, uint16_t count);
 	parm [es di] [al] [cx] \
 	modify [ax bx cx di];
 
+
+	static void VESACopyFromWindowWords(void far* dest, const void far* src, uint16_t count);
+
+#pragma aux VESACopyFromWindowWords = \
+	"test cx, cx"        \
+	"jz short copy_done" \
+	"push ds"            \
+	"push es"            \
+	"push es"            \
+	"pop ds"             \
+	"mov es, dx"         \
+	"test si, 1"         \
+	"jz short copy_words"\
+	"movsb"              \
+	"dec cx"             \
+	"jz short copy_done2"\
+"copy_words:"            \
+	"mov bx, cx"         \
+	"shr cx, 1"          \
+	"rep movsw"          \
+	"test bl, 1"         \
+	"jz short copy_done2"\
+	"movsb"              \
+"copy_done2:"            \
+	"pop es"             \
+	"pop ds"             \
+"copy_done:"             \
+	parm [dx di] [es si] [cx] \
+	modify [ax bx cx si di];
 
 
 	static void VESAMemsetFast(VESAPtr p, uint8_t value, uint16_t count)
@@ -133,7 +161,7 @@ static void VESAMemcpyFromFast(uint8_t* dest, VESAPtr src, uint16_t count)
 			continue;
 		}
 
-		memcpy(dest, src.Get(), n);
+		VESACopyFromWindowWords(dest, src.Get(), n);
 
 		src += n;
 		dest += n;
@@ -200,6 +228,7 @@ DrawSurface_8BPP_VESA::DrawSurface_8BPP_VESA(int inWidth, int inHeight)
 	format = DrawSurface::Format_8BPP_VESA;
 	VESAlines = new VESAPtr[height];
 	copyBuffer = new uint8_t[width];
+	
 	cursorBufferX = -1;
 
 	uint32_t linearAddress = 0;
