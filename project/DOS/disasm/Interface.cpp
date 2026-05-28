@@ -34,11 +34,19 @@
 
 #define CONTEXT_MENU_MAX_ROW_COUNT 6
 
+#define MOUSE_BUTTON_LEFT   1
+#define MOUSE_BUTTON_RIGHT  2
+#define MOUSE_BUTTON_MIDDLE 4
+#define MOUSE_BUTTON_CHORD  (MOUSE_BUTTON_LEFT | MOUSE_BUTTON_RIGHT)
+
+
 AppInterface::AppInterface(App& inApp) : app(inApp)
 {
 	oldMouseX = -1;
 	oldMouseY = -1;
 	oldButtons = 0;
+	middleScrollActive = false;
+	middleScrollLastY = 0;	
 	oldPageHeight = 0;
 	contextMenuActive = false;
 	quitConfirmPending = false;
@@ -87,7 +95,10 @@ void AppInterface::Reset()
 	quitConfirmPending = false;
 	scrollPositionX = 0;
 	scrollPositionY = 0;
+	middleScrollActive = false;
+	middleScrollLastY = 0;
 	oldPageHeight = 0;
+
 
 	if (focusedNode && !IsInterfaceNode(focusedNode))
 	{
@@ -113,6 +124,15 @@ void AppInterface::Update()
 	Platform::input->GetMouseStatus(buttons, mouseX, mouseY);
 	bool allowContextMenu = !app.IsBulkTransferActive();
 
+	if (HandleMiddleScroll(mouseX, mouseY, buttons))
+
+	{
+		oldMouseX = mouseX;
+		oldMouseY = mouseY;
+		oldButtons = buttons;
+		return;
+	}
+	
 	if (contextMenuActive)
 	{
 		UpdateContextMenu(mouseX, mouseY, buttons);
@@ -121,6 +141,8 @@ void AppInterface::Update()
 		oldButtons = buttons;
 		return;
 	}
+	
+	
 
 	Node* oldHoverNode = hoverNode;
 
@@ -1017,6 +1039,42 @@ void AppInterface::TransformScreenToPage(int& x, int& y)
 {
 	x -= windowRect.x - scrollPositionX;
 	y -= windowRect.y - scrollPositionY;
+}
+
+bool AppInterface::HandleMiddleScroll(int mouseX, int mouseY, int buttons)
+{
+	bool middleLikePressed =
+		(buttons & MOUSE_BUTTON_MIDDLE)
+		|| ((buttons & MOUSE_BUTTON_CHORD) == MOUSE_BUTTON_CHORD);
+
+	if (!middleLikePressed)
+	{
+		middleScrollActive = false;
+		return false;
+	}
+
+	if (!middleScrollActive)
+	{
+		if (mouseX < windowRect.x || mouseY < windowRect.y
+			|| mouseX >= windowRect.x + windowRect.width
+			|| mouseY >= windowRect.y + windowRect.height)
+		{
+			return true;
+		}
+
+		middleScrollActive = true;
+		middleScrollLastY = mouseY;
+		return true;
+	}
+
+	if (mouseY != middleScrollLastY)
+	{
+		int dy = mouseY - middleScrollLastY;
+		ScrollRelative(dy);
+		middleScrollLastY = mouseY;
+	}
+
+	return true;
 }
 
 

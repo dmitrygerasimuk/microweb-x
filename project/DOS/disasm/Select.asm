@@ -1524,7 +1524,7 @@ Routine Size: 602 bytes,    Routine Base: Select_TEXT + 0ABA
 0DC0    89 44 0C                  MOV         word ptr 0xc[SI],AX 
 0DC3    8E D9                     MOV         DS,CX 
 0DC5    8B 7E F6                  MOV         DI,word ptr -0xa[BP] 
-0DC8    8B 85 6A 02               MOV         AX,word ptr 0x26a[DI] 
+0DC8    8B 85 6E 02               MOV         AX,word ptr 0x26e[DI] 
 0DCC    8B 57 02                  MOV         DX,word ptr 0x2[BX] 
 0DCF    29 C2                     SUB         DX,AX 
 0DD1    89 56 F8                  MOV         word ptr -0x8[BP],DX 
@@ -1586,7 +1586,7 @@ Routine Size: 281 bytes,    Routine Base: Select_TEXT + 0D14
 0E4D                          L$93:
 0E4D    36 C5 1E 00 00            LDS         BX,dword ptr SS:App far * far App::app 
 0E52    8D BF 22 1D               LEA         DI,0x1d22[BX] 
-0E56    8B 95 6A 02               MOV         DX,word ptr 0x26a[DI] 
+0E56    8B 95 6E 02               MOV         DX,word ptr 0x26e[DI] 
 0E5A    8B 87 28 1F               MOV         AX,word ptr 0x1f28[BX] 
 0E5E    29 D0                     SUB         AX,DX 
 0E60    89 C2                     MOV         DX,AX 

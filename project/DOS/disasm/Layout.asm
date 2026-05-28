@@ -335,7 +335,7 @@ Routine Size: 232 bytes,    Routine Base: Layout_TEXT + 0089
 0336                          L$17:
 0336    36 A1 00 00               MOV         AX,word ptr SS:App far * far App::app 
 033A    36 8B 16 02 00            MOV         DX,word ptr SS:App far * far App::app+0x2 
-033F    05 F8 21                  ADD         AX,0x21f8 
+033F    05 FC 21                  ADD         AX,0x21fc 
 0342    9A 00 00 00 00            CALL        bool far LoadTask::IsBusy() 
 0347    84 C0                     TEST        AL,AL 
 0349    74 03                     JE          L$19 
@@ -1074,7 +1074,7 @@ Routine Size: 118 bytes,    Routine Base: Layout_TEXT + 08EF
 0971    7D 35                     JGE         L$63 
 0973    36 C5 36 00 00            LDS         SI,dword ptr SS:App far * far App::app 
 0978    81 C6 22 1D               ADD         SI,0x1d22 
-097C    8B 84 6C 02               MOV         AX,word ptr 0x26c[SI] 
+097C    8B 84 70 02               MOV         AX,word ptr 0x270[SI] 
 0980    99                        CWD         
 0981    89 C6                     MOV         SI,AX 
 0983    89 D7                     MOV         DI,DX 
