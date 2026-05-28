@@ -35,6 +35,14 @@
 #define LINEAR_ALLOC_MIN_CHUNK_SIZE (1024)
 
 /*
+	If a page grows the arena beyond this amount, release the extra chunks
+	on Reset(). This is important on DOS: otherwise a single huge/OOM page can
+	keep 80-100K of conventional heap reserved until program exit, causing
+	later PNG/JPEG temporary malloc() calls to fail.
+*/
+#define LINEAR_ALLOC_TRIM_THRESHOLD (48UL * 1024UL)
+
+/*
 	2-byte alignment is the best DOS compromise here.
 
 	It removes odd addresses for structs containing words/far pointers, while
@@ -68,19 +76,22 @@ public:
 		  numAllocatedChunks(0),
 		  totalBytesAllocated(0),
 		  totalBytesUsed(0),
-		  errorFlag(Error_None)
+		  errorFlag(Error_None),
+		  stickyErrorFlag(Error_None)
 	{
 	}
 
 	~LinearAllocator()
 	{
-		MemoryDebugLog("LINALLOC shutdown chunks=%ld allocated=%ld used=%ld waste=%ld offset=%u chunkSize=%u",
+		MemoryDebugLog("LINALLOC shutdown chunks=%ld allocated=%ld used=%ld waste=%ld offset=%u chunkSize=%u lastErr=%u stickyErr=%u",
 			numAllocatedChunks,
 			totalBytesAllocated,
 			totalBytesUsed,
 			totalBytesAllocated - totalBytesUsed,
 			(unsigned)allocOffset,
-			(unsigned)chunkAllocationSize);
+			(unsigned)chunkAllocationSize,
+			(unsigned)errorFlag,
+			(unsigned)stickyErrorFlag);
 
 		for (Chunk* ptr = firstChunk; ptr;)
 		{
@@ -92,18 +103,36 @@ public:
 
 	void Reset()
 	{
-		MemoryDebugLog("LINALLOC reset chunks=%ld allocated=%ld used=%ld waste=%ld offset=%u chunkSize=%u",
+		AllocationError oldStickyError = stickyErrorFlag;
+		long oldAllocated = totalBytesAllocated;
+
+		MemoryDebugLog("LINALLOC reset chunks=%ld allocated=%ld used=%ld waste=%ld offset=%u chunkSize=%u lastErr=%u stickyErr=%u",
 			numAllocatedChunks,
 			totalBytesAllocated,
 			totalBytesUsed,
 			totalBytesAllocated - totalBytesUsed,
 			(unsigned)allocOffset,
-			(unsigned)chunkAllocationSize);
+			(unsigned)chunkAllocationSize,
+			(unsigned)errorFlag,
+			(unsigned)stickyErrorFlag);
+
+		/*
+			Normal reset reuses chunks for speed. But after OOM, or after a
+			very large page, holding all chunks hurts DOS conventional heap.
+			PNG/JPEG decoders still need temporary malloc() buffers.
+		*/
+		if (firstChunk && firstChunk->next &&
+			(oldStickyError != Error_None || oldAllocated > LINEAR_ALLOC_TRIM_THRESHOLD))
+		{
+			TrimToFirstChunk(oldStickyError, oldAllocated);
+			return;
+		}
 
 		currentChunk = firstChunk;
 		allocOffset = 0;
 		totalBytesUsed = 0;
 		errorFlag = Error_None;
+		stickyErrorFlag = Error_None;
 	}
 
 	virtual void* Allocate(size_t numBytes)
@@ -118,16 +147,23 @@ public:
 		if (numBytes > ChunkDataSize(chunkAllocationSize))
 		{
 			errorFlag = Error_AllocationTooLarge;
-			MemoryDebugLog("LINALLOC fail-too-large size=%lu chunkData=%u chunkSize=%u",
+			stickyErrorFlag = Error_AllocationTooLarge;
+
+			MemoryDebugLog("LINALLOC fail-too-large size=%lu chunkData=%u chunkSize=%u chunks=%ld allocated=%ld used=%ld",
 				(unsigned long)numBytes,
 				(unsigned)ChunkDataSize(chunkAllocationSize),
-				(unsigned)chunkAllocationSize);
+				(unsigned)chunkAllocationSize,
+				numAllocatedChunks,
+				totalBytesAllocated,
+				totalBytesUsed);
 			return NULL;
 		}
 
 		if (!currentChunk && !AllocateFirstChunk())
 		{
 			errorFlag = Error_OutOfMemory;
+			stickyErrorFlag = Error_OutOfMemory;
+
 			MemoryDebugLog("LINALLOC fail-no-current size=%lu chunks=%ld allocated=%ld used=%ld",
 				(unsigned long)numBytes,
 				numAllocatedChunks,
@@ -145,11 +181,14 @@ public:
 				if (!currentChunk->next)
 				{
 					errorFlag = Error_OutOfMemory;
-					MemoryDebugLog("LINALLOC fail-new-chunk size=%lu chunks=%ld allocated=%ld used=%ld chunkSize=%u",
+					stickyErrorFlag = Error_OutOfMemory;
+
+					MemoryDebugLog("LINALLOC fail-new-chunk size=%lu chunks=%ld allocated=%ld used=%ld waste=%ld chunkSize=%u",
 						(unsigned long)numBytes,
 						numAllocatedChunks,
 						totalBytesAllocated,
 						totalBytesUsed,
+						totalBytesAllocated - totalBytesUsed,
 						(unsigned)chunkAllocationSize);
 					return NULL;
 				}
@@ -190,6 +229,12 @@ public:
 
 		totalBytesUsed += (long)numBytes;
 		allocOffset += numBytes;
+
+		/*
+			This is only the last allocation result.
+			Do NOT clear stickyErrorFlag here: page-level OOM must stay visible
+			until Reset(), otherwise Parser/Layout can miss a previous failure.
+		*/
 		errorFlag = Error_None;
 
 		return NormalizeFarPointer(result);
@@ -216,8 +261,14 @@ public:
 	long TotalWaste() { return totalBytesAllocated - totalBytesUsed; }
 	long ChunkCount() { return numAllocatedChunks; }
 
-	AllocationError GetError() { return errorFlag; }
-	bool HasError() { return errorFlag != Error_None; }
+	/*
+		GetError()/HasError() are page-level sticky errors.
+		Use GetLastError() only if you specifically want the result of the
+		most recent allocation attempt.
+	*/
+	AllocationError GetError() { return stickyErrorFlag; }
+	AllocationError GetLastError() { return errorFlag; }
+	bool HasError() { return stickyErrorFlag != Error_None; }
 
 private:
 	static size_t AlignSize(size_t size)
@@ -327,6 +378,56 @@ private:
 		return true;
 	}
 
+	void TrimToFirstChunk(AllocationError oldStickyError, long oldAllocated)
+	{
+		if (!firstChunk)
+		{
+			currentChunk = NULL;
+			allocOffset = 0;
+			totalBytesAllocated = 0;
+			totalBytesUsed = 0;
+			numAllocatedChunks = 0;
+			errorFlag = Error_None;
+			stickyErrorFlag = Error_None;
+
+			MemoryDebugLog("LINALLOC trim empty oldErr=%u oldAllocated=%ld",
+				(unsigned)oldStickyError,
+				oldAllocated);
+			return;
+		}
+
+		Chunk* ptr = firstChunk->next;
+		long freedChunks = 0;
+		long freedBytes = 0;
+
+		while (ptr)
+		{
+			Chunk* next = ptr->next;
+			freedBytes += ChunkAllocationSize(ptr);
+			FreeChunk(ptr);
+			ptr = next;
+			freedChunks++;
+		}
+
+		firstChunk->next = NULL;
+		currentChunk = firstChunk;
+		allocOffset = 0;
+		totalBytesUsed = 0;
+		numAllocatedChunks = 1;
+		totalBytesAllocated = ChunkAllocationSize(firstChunk);
+		errorFlag = Error_None;
+		stickyErrorFlag = Error_None;
+
+		MemoryDebugLog("LINALLOC trim oldErr=%u oldAllocated=%ld chunksFreed=%ld bytesFreed=%ld remainChunks=%ld remainAllocated=%ld chunkSize=%u",
+			(unsigned)oldStickyError,
+			oldAllocated,
+			freedChunks,
+			freedBytes,
+			numAllocatedChunks,
+			totalBytesAllocated,
+			(unsigned)chunkAllocationSize);
+	}
+
 	Chunk* firstChunk;
 	Chunk* currentChunk;
 	size_t allocOffset;
@@ -335,7 +436,13 @@ private:
 	long numAllocatedChunks;
 	long totalBytesAllocated;
 	long totalBytesUsed;		// Bytes actually used for data, including alignment padding.
+
+	/*
+		errorFlag: result of the most recent allocation attempt.
+		stickyErrorFlag: page-level error, kept until Reset().
+	*/
 	AllocationError errorFlag;
+	AllocationError stickyErrorFlag;
 };
 
 #endif

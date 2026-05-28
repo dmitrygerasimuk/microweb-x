@@ -18,6 +18,7 @@ void Layout::Reset()
 	currentLineHeight = 0;
 	lineStartNode = nullptr;
 	lastNodeContext = nullptr;
+	lastNodeToProcess = nullptr;
 	currentNodeToProcess = nullptr;
 	Cursor().Clear();
 	tableDepth = 0;
@@ -112,18 +113,31 @@ void Layout::Update()
 	}
 
 	if (MemoryManager::pageAllocator.GetError())
+{
+	MemoryDebugLog("LAYOUT OOM abort finished=%d current=%p last=%p root=%p err=%u",
+		(int)isFinished,
+		currentNodeToProcess,
+		lastNodeToProcess,
+		page.GetRootNode(),
+		(unsigned)MemoryManager::pageAllocator.GetError());
+
+	currentNodeToProcess = nullptr;
+	lastNodeToProcess = nullptr;
+
+	if (!isFinished)
 	{
-		currentNodeToProcess = nullptr;
-		lastNodeToProcess = nullptr;
-		if (!isFinished)
-		{
-			page.GetApp().pageRenderer.MarkPageLayoutComplete();
-			App::Get().LoadImageNodeContent(page.GetRootNode());
-			page.GetApp().ui.SetStatusMessage("Out of memory loading page", StatusBarNode::GeneralStatus);
-			isFinished = true;
-		}
-		return;
+		page.GetApp().pageRenderer.MarkPageLayoutComplete();
+
+		// Не стартуем картинки после pageAllocator OOM.
+		// DOM/layout уже могут быть неполными.
+		// App::Get().LoadImageNodeContent(page.GetRootNode());
+
+		page.GetApp().ui.SetStatusMessage("Out of memory loading page", StatusBarNode::GeneralStatus);
+		isFinished = true;
 	}
+
+	return;
+}
 
 	if (!isFinished && App::Get().parser.IsFinished() && !currentNodeToProcess)
 	{
