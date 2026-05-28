@@ -152,10 +152,16 @@ static void init_ycc_tables (void)
 
 	for (i = 0; i < 256; i++) {
 		c = i - 128;
-		CrToR[i] = (int16_t)((JD_CVR * c) >> 7);
-		CbToB[i] = (int16_t)((JD_CVB * c) >> 7);
-		CbToG[i] = (int8_t)((JD_CVG_CB * c) >> 7);
-		CrToG[i] = (int8_t)((JD_CVG_CR * c) >> 7);
+
+		/*
+		 * Do not use signed right shift here.
+		 * Right shift of a negative signed integer is implementation-defined.
+		 * This table is initialized only once, so division cost is irrelevant.
+		 */
+		CrToR[i] = (int16_t)((JD_CVR * c) / 128);
+		CbToB[i] = (int16_t)((JD_CVB * c) / 128);
+		CbToG[i] = (int8_t)((JD_CVG_CB * c) / 128);
+		CrToG[i] = (int8_t)((JD_CVG_CR * c) / 128);
 	}
 
 	YccTablesReady = 1;
