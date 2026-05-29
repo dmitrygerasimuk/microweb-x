@@ -1,12 +1,72 @@
-# MicroWeb DOS web browser
-MicroWeb is a web browser for DOS that runs as a 16-bit real mode application and is designed to run on minimal hardware.
+# MicroWeb-X DOS web browser
 
-![Screenshot](screenshot.gif)
+
+This is an experimental fork of MicroWeb 2.1 originally written by James Howard, and its main goal is exactly that: experimentation!
+ 
+![Screenshot](oldavista800.png)
+
+It started with my attempt to make GIF rendering faster. Then I found myself adding JPEG support, tuning image decoders, optimizing hot paths, and trying to make the browser behave better on real DOS hardware.
+
+MicroWeb is an amazing project, with a clean code style and a very thoughtful structure. This fork is not meant to replace it. It is more of a fast, messy, practical playground for trying things out. Still, I hope that some of the ideas and fixes may eventually prove useful upstream.
+
+So, let’s have fun.
+
+## Current release
+
+The current release candidate is **0.1.0-rc1**.
+
+This version adds practical PNG and JPEG support, improves image rendering performance, reduces DOS conventional-memory pressure, expands VGA/VESA video mode support, improves networking and downloads, adds Cyrillic text support, and includes stronger diagnostics for testing on real hardware.
+
+Because of the added features, it is best to run MicroWeb-X in a clean DOS environment with as much free conventional memory as possible.
+
+Although the browser can use XMS and EMS, some important data still has to live in conventional memory. The page tree is currently stored there, and PNG decoding also needs a temporary conventional-memory buffer. For this reason, PNG images are currently limited to 64 KB after decompression.
+
+See [CHANGELOG.md](CHANGELOG.md) for the full changelog.
+
+## Debug and Release builds
+
+MicroWeb-X is provided in two builds: Release and Debug.
+
+For normal use, the Release build is recommended. It is smaller, uses less memory, and avoids the overhead of additional diagnostics.
+
+If you encounter crashes, rendering glitches, networking problems, or other unexpected behaviour, please try reproducing the issue with the Debug build. When reporting a problem, debug logs are extremely helpful.
+
+A useful diagnostic command line is:
+
+```bat
+MICROWEB.EXE -debug -netstats -bootlog -memlog
+```
+## mTCP MTU Setting
+
+If page loading, image loading, or downloads are unusually slow or unreliable, try adjusting the `MTU` value in `MTCP.CFG`.
+
+The best value depends on your packet driver, emulator, bridge, SLIRP/NAT setup, and real network hardware. A wrong or overly large MTU can cause fragmentation or packet loss, which is especially noticeable when loading images or larger pages.
+
+For normal Ethernet-like setups, `1500` is usually a good starting point:
+
+```ini
+MTU 1500
+```
+
+For emulators, SLIRP/NAT, VPNs, bridges, Wi-Fi adapters, or problematic packet-driver setups, smaller values may be more reliable:
+
+```ini
+MTU 1400
+```
+
+or:
+
+```ini
+MTU 576
+```
+
+After changing `MTCP.CFG`, restart MicroWeb-X and test the same page again. If downloads or image loading become more stable, keep the lower MTU for that environment.
+
 
 ## Minimum requirements
 To run you will need:
 * Intel 8088 or compatible CPU
-* CGA, EGA, VGA or Hercules compatible graphics card
+* CGA, EGA, VGA, MCGA, SVGA or Hercules compatible graphics card
 * A network interface (it is possible to use your machine's serial port with the EtherSLIP driver)
 * A mouse is desirable but not 100% required
 * 640K RAM is desirable but can run with less
@@ -14,7 +74,6 @@ To run you will need:
 
 ## Limitations
 * HTTP only (See HTTPS limitations below)
-* Only GIF images are rendered, although PNG and JPEG dimensions are loaded for layout purposes
 * No CSS or Javascript
 * Large or complex pages may be truncated if there is not enough RAM available
 * Mouse cursor is currently not visible in Hercules mode
@@ -22,11 +81,17 @@ To run you will need:
 ## Keyboard shortcuts
 | Key				           | Shortcut                                                                    |
 |-------------------|-----------------------------------------------------------------------------|
-| Escape            | Exit                                                                        |
+| Escape            | Abort JPEG decoding (can be freezy on 8086)                                 |
+| Ctrl+Q / F10      | Exit                                                                        |
+| Space             | Scroll down                                                                 |
+| Shift+Space       | Scroll up                                                                   |
+| Ctrl+Space        | Show context menu (also right click )                                       |
 | F2                | Invert screen colours in monochrome modes (useful for old LCD displays)     |
 | F3                | Toggle title bar / status bar visibility                                    |
 | F5                | Reload page                                                                 |
 | F6 / Ctrl+L       | Focus address bar                                                           |
+| F7                | Pump the net (debug)                                                        |
+| F10               | Exit                                                                        |
 | Tab / Shift+Tab   | Cycle through selectable page elements                                      |
 | Enter             | Follow link / press button                                                  |
 | Cursor up/down    | Scroll page                                                                 |
@@ -35,35 +100,68 @@ To run you will need:
 | End               | Jump to end of page                                                         |
 
 ## Supported video modes
-MicroWeb supports a wide range of different video modes. You will be asked on startup to select a mode and one will be suggested based on your detected hardware.
-* 640x200 monochrome (CGA)				
+
+MicroWeb-X supports a wide range of different video modes. You will be asked on startup to select a mode, and one will be suggested based on your detected hardware.
+
+* 640x200 monochrome (CGA)
 * 640x200 inverse monochrome (Palmtop CGA)
 * 320x200 4 colours (CGA)
 * 320x200 16 colours (Composite CGA)
-* 640x200 16 colours (EGA)		
-* 640x350 monochrome (EGA)				
-* 640x350 16 colours (EGA)				
-* 640x480 monochrome (VGA)				
-* 640x480 16 colours (VGA)				
-* 320x200 256 colours (VGA)				
-* 720x348 monochrome (Hercules)		
+* 640x200 16 colours (EGA)
+* 640x350 monochrome (EGA)
+* 640x350 16 colours (EGA)
+* 640x480 monochrome (VGA)
+* 640x480 16 colours (VGA)
+* 320x200 256 colours (VGA)
+* 720x348 monochrome (Hercules)
 * 640x400 monochrome (Olivetti M24)
 * 640x400 monochrome (Toshiba T3100)
 * 240x128 monochrome (HP 95LX)
 * 640x200 16 colours (Amstrad PC1512)
+* 640x400 256 colours (VESA SVGA)
+* 640x480 256 colours (VESA SVGA)
+* 800x600 256 colours (VESA SVGA)
+* 1024x768 256 colours (VESA SVGA)
 
 ## Command line options
-You can use a URL as an argument to load a specific page on startup. This can also be a path to a local html file. 
 
-| Option    | Effect
-|-----------|-------
-| -invert   | Start monochrome modes with inverted screen colours (useful for some LCD monitors)
-| -noems    | Disable EMS memory usage
-| -noxms    | Disable XMS memory usage
-| -noimages | Disables image decoders - useful for very low memory setups
-| -useswap  | Experimental disk swapping mode to increase available memory
-| -jpegbest | Use higher quality JPEG colour dithering instead of the faster default palette path
-| -video=#  | Skip the video mode selection menu and choose a mode ahead of time, e.g. -video=a
+You can use a URL as an argument to load a specific page on startup. This can also be a path to a local HTML file.
+
+| Option       | Effect |
+|--------------|--------|
+| -invert      | Start monochrome modes with inverted screen colours, useful for some LCD monitors |
+| -noems       | Disable EMS memory usage |
+| -noxms       | Disable XMS memory usage |
+| -noimages    | Disable image decoders, useful for very low memory setups |
+| -useswap     | Experimental disk swapping mode to increase available memory |
+| -translit    | Render Cyrillic text using transliteration fallback |
+| -linalloc=#  | Set linear page allocator chunk size, e.g. `-linalloc=8k`, `-linalloc=4k`, or `-linalloc 8` |
+| -jpegbest    | Use higher quality JPEG colour dithering instead of the faster default palette path |
+| -jpegfast    | Use the faster JPEG palette path; this is the default |
+| -jpgbest     | Alias for `-jpegbest` |
+| -jpgfast     | Alias for `-jpegfast` |
+
+| -video=#     | Skip the video mode selection menu and choose a mode ahead of time, e.g. `-video=a` |
+
+## Debug command line options
+
+These options are mainly intended for testing, benchmarking, memory diagnostics, and hardware troubleshooting.
+
+| Option          | Effect |
+|-----------------|--------|
+| -memlog         | Enable memory debug log output |
+| -debugmem       | Enable memory debug diagnostics |
+| -debug          | Enable general debug diagnostics |
+| -bootlog        | Enable early startup / boot diagnostics |
+| -dumppage       | Dump parsed page/debug page information |
+| -netstats       | Enable network and image loading statistics |
+| -downloadstats  | Enable download transfer statistics |
+| -netlegacy      | Use legacy network pumping behaviour |
+| -pagedrain      | Use page-drain network/debug mode |
+| -bulkpump=#     | Enable bulk network pump mode with a specified chunk size, e.g. `-bulkpump=8k` |
+| -dnssafe        | Use conservative DNS request mode for unstable packet driver or ARP/DNS setups |
+| -nomouse        | Disable mouse initialization, useful for startup diagnostics |
+| -nonet          | Disable network initialization, useful for startup diagnostics |
  
 For example `MICROWEB -noems http://68k.news` will load the 68k.news website on startup but disable the EMS routines
 
