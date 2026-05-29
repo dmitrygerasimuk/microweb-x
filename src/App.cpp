@@ -1050,22 +1050,30 @@ void LoadTask::Load(HTTPRequest::RequestType requestType, const char* targetURL,
 
 	if (type == LoadTask::RemoteFile)
 	{
-		request = Platform::network->CreateRequest();
-		if (request)
+	request = Platform::network->CreateRequest();
+	if (request)
+	{
+		request->SetRejectHTTPSRedirects(this == &App::Get().pageContentLoadTask);
+
+		// Allow idle-finish only for the main page load, not for images/files.
+		// This prevents hanging on HTML pages without Content-Length,
+		// while avoiding truncated image/download data.
+		request->SetAllowIdleFinish(this == &App::Get().pageLoadTask && !downloadFile);
+
+		if (responseTimeoutSeconds <= 0)
 		{
-			request->SetRejectHTTPSRedirects(this == &App::Get().pageContentLoadTask);
-			if (responseTimeoutSeconds <= 0)
-			{
-				responseTimeoutSeconds = this == &App::Get().pageContentLoadTask ? HTTP_CONTENT_RESPONSE_TIMEOUT_SECONDS : HTTP_RESPONSE_TIMEOUT_SECONDS;
-			}
-			request->SetResponseTimeoutSeconds(responseTimeoutSeconds);
-			request->Open(requestType, url.url, options);
-			if (App::config.dumpPage && this == &App::Get().pageLoadTask)
-			{
-				debugDumpFile = fopen("dump.htm", "wb");
-			}
+			responseTimeoutSeconds = this == &App::Get().pageContentLoadTask ? HTTP_CONTENT_RESPONSE_TIMEOUT_SECONDS : HTTP_RESPONSE_TIMEOUT_SECONDS;
+		}
+
+		request->SetResponseTimeoutSeconds(responseTimeoutSeconds);
+		request->Open(requestType, url.url, options);
+
+		if (App::config.dumpPage && this == &App::Get().pageLoadTask)
+		{
+			debugDumpFile = fopen("dump.htm", "wb");
 		}
 	}
+}
 }
 
 void LoadTask::Stop()

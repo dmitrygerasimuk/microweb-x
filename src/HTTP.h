@@ -64,13 +64,14 @@ public:
 	const char* GetStatusString();
 	const char* GetURL() { return url.url; }
 	const char* GetContentType() { return contentType; }
-	long GetContentSize() { return contentSize;  }
+	long GetContentSize() { return contentSize; }
 	long GetBytesDownloaded() { return bytesDownloaded; }
 	void RefreshReceiveWindow();
 	bool IsSending() const;
 	bool IsReceiving() const;
 	void SetResponseTimeoutSeconds(int seconds);
 	void SetRejectHTTPSRedirects(bool reject);
+	void SetAllowIdleFinish(bool allow);
 
 private:
 	enum InternalStatus
@@ -160,6 +161,7 @@ private:
 	long bytesDownloaded;
 	clock_t responseTimeoutTicks;
 	bool rejectHTTPSRedirects;
+	bool allowIdleFinish;
 
 	long chunkSizeRemaining;
 	bool usingChunkedTransfer;

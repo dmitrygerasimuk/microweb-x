@@ -134,7 +134,15 @@ static bool CopyHostPort(char* outHost, int outHostLength, uint16_t& outPort, co
 	return outHost[0] != '\0';
 }
 
-HTTPRequest::HTTPRequest() : status(HTTPRequest::Stopped), internalStatus(HTTPRequest::InvalidState), sock(NULL), requestOptions(NULL), requestType(HTTPRequest::Get), responseTimeoutTicks(HTTP_RESPONSE_TIMEOUT), rejectHTTPSRedirects(false)
+HTTPRequest::HTTPRequest()
+	: status(HTTPRequest::Stopped),
+	  internalStatus(HTTPRequest::InvalidState),
+	  sock(NULL),
+	  requestOptions(NULL),
+	  requestType(HTTPRequest::Get),
+	  responseTimeoutTicks(HTTP_RESPONSE_TIMEOUT),
+	  rejectHTTPSRedirects(false),
+	  allowIdleFinish(false)
 {
 	contentType[0] = '\0';
 }
@@ -161,6 +169,7 @@ void HTTPRequest::Reset()
 	urlIsHTTPS = false;
 	usingProxyRequest = false;
 	usingCryptoProxy = false;
+	 
 }
 
 void HTTPRequest::WriteLine(const char* fmt, ...)
@@ -277,6 +286,12 @@ void HTTPRequest::SetRejectHTTPSRedirects(bool reject)
 {
 	rejectHTTPSRedirects = reject;
 }
+
+void HTTPRequest::SetAllowIdleFinish(bool allow)
+{
+	allowIdleFinish = allow;
+}
+
 
 void HTTPRequest::LogCookieRejected(const char* reason, const char* headerValue)
 {
@@ -708,16 +723,74 @@ void HTTPRequest::Update()
 		return;
 	}
 
+	// Some HTTP/1.0-ish servers and proxies do not send Content-Length and
+// do not reliably close the TCP socket in a way that mTCP notices quickly.
+//
+// This is deliberately conservative:
+// - only if explicitly allowed;
+// - only for unknown-length non-chunked body;
+// - only after at least 1024 bytes were received;
+// - longer idle limits to avoid treating a temporary network pause as EOF.
+if (allowIdleFinish &&
+	status == HTTPRequest::Downloading &&
+	internalStatus == ReceiveContent &&
+	contentRemaining < 0 &&
+	!usingChunkedTransfer &&
+	bytesDownloaded >= 1024 &&
+	lastReceiveActivityTime)
+{
+	clock_t idleLimit;
+
+	if (usingCryptoProxy)
+	{
+		idleLimit = 8 * CLOCKS_PER_SEC;
+	}
+	else if (usingProxyRequest)
+	{
+		idleLimit = 6 * CLOCKS_PER_SEC;
+	}
+	else
+	{
+		idleLimit = 10 * CLOCKS_PER_SEC;
+	}
+
+	clock_t idleTicks = clock() - lastReceiveActivityTime;
+
+	if (idleTicks > idleLimit)
+	{
+		if (App::config.networkStats)
+		{
+			App::LogNetworkStats("content-idle-finish url=\"%.120s\" bytes=%ld proxy=%d crypto=%d idleTicks=%ld idleLimit=%ld",
+				url.url,
+				bytesDownloaded,
+				usingProxyRequest ? 1 : 0,
+				usingCryptoProxy ? 1 : 0,
+				(long)idleTicks,
+				(long)idleLimit);
+		}
+
+		if (sock)
+		{
+			sock->Close();
+		}
+
+		status = HTTPRequest::Finished;
+		return;
+	}
+}
+
 	if (SendPendingWrites())
 	{
 		return;
 	}
+
 	if (internalStatus == SendContent)
 	{
 		if (SendRequestContent())
 		{
 			return;
 		}
+
 		if (status != HTTPRequest::Error)
 		{
 			internalStatus = ReceiveHeaderResponse;
@@ -749,6 +822,7 @@ void HTTPRequest::Update()
 					}
 				}
 				break;
+
 				case WaitingDNSResolve:
 				{
 					int8_t rc = Platform::network->ResolveAddress(connectHostname, hostAddr, false);
@@ -762,12 +836,14 @@ void HTTPRequest::Update()
 					}
 				}
 				break;
+
 				case OpeningSocket:
 				{
 					sock = Platform::network->CreateSocket();
 					if (!sock)
 					{
 						MarkError(SocketCreationError);
+						break;
 					}
 
 					if (sock->Connect(hostAddr, connectPort))
@@ -775,10 +851,12 @@ void HTTPRequest::Update()
 						MarkError(SocketCreationError);
 						break;
 					}
+
 					internalStatus = ConnectingSocket;
 					ResetTimeOutTimer();
 				}
 				break;
+
 				case ConnectingSocket:
 				{
 					if (sock->IsConnectComplete())
@@ -794,23 +872,37 @@ void HTTPRequest::Update()
 					}
 				}
 				break;
-			case SendHeaders:
-	{
-	const char* httpVersion = "HTTP/1.1";
 
-	switch (requestType)
-	{
-	case HTTPRequest::Post:
-		WriteLine("POST %s %s", path, httpVersion);
-		break;
-	case HTTPRequest::Get:
-		WriteLine("GET %s %s", path, httpVersion);
-		break;
-	}
+				case SendHeaders:
+				{
+					const char* httpVersion = "HTTP/1.1";
 
-		WriteLine("User-Agent: MicroWeb-X");
-					
-					
+					if (App::config.networkStats)
+					{
+						App::LogNetworkStats("http-request method=%s target=\"%.180s\" version=%s host=\"%.80s\" connect=\"%.80s:%u\" proxy=%d crypto=%d",
+							requestType == HTTPRequest::Post ? "POST" : "GET",
+							path,
+							httpVersion,
+							hostname,
+							connectHostname,
+							(unsigned)connectPort,
+							usingProxyRequest ? 1 : 0,
+							usingCryptoProxy ? 1 : 0);
+					}
+
+					switch (requestType)
+					{
+					case HTTPRequest::Post:
+						WriteLine("POST %s %s", path, httpVersion);
+						break;
+
+					case HTTPRequest::Get:
+						WriteLine("GET %s %s", path, httpVersion);
+						break;
+					}
+
+					WriteLine("User-Agent: MicroWeb-X");
+
 					if ((urlIsHTTPS && serverPort != 443) || (!urlIsHTTPS && serverPort != 80))
 					{
 						WriteLine("Host: %s:%u", hostname, (unsigned)serverPort);
@@ -824,51 +916,46 @@ void HTTPRequest::Update()
 
 					static char cookieHeader[MAX_COOKIE_HEADER_LENGTH];
 					bool cookieHeaderTruncated = AppendMatchingCookies(cookieHeader, sizeof(cookieHeader));
+
 					if (cookieHeader[0])
 					{
 						if (App::config.networkStats)
 						{
 							App::LogNetworkStats("cookie-send host=\"%.80s\" path=\"%.80s\" truncated=%d header=\"%.180s\"",
-								hostname, requestPath, cookieHeaderTruncated ? 1 : 0, cookieHeader);
+								hostname,
+								requestPath,
+								cookieHeaderTruncated ? 1 : 0,
+								cookieHeader);
 						}
 						WriteLine("Cookie: %s", cookieHeader);
 					}
 					else if (App::config.networkStats && cookieHeaderTruncated)
 					{
 						App::LogNetworkStats("cookie-send host=\"%.80s\" path=\"%.80s\" truncated=1 header=\"\"",
-							hostname, requestPath);
+							hostname,
+							requestPath);
 					}
-			
+
 					if (requestOptions && requestOptions->keepAlive && !usingProxyRequest)
+					{
+						WriteLine("Connection: keep-alive");
+					}
+					else
+					{
+						WriteLine("Connection: close");
+					}
 
-{
+					if (usingProxyRequest)
+					{
+						WriteLine("Proxy-Connection: close");
+					}
 
-	WriteLine("Connection: keep-alive");
-
-}
-
-else
-
-{
-
-	WriteLine("Connection: close");
-
-}
-
-if (usingProxyRequest)
-
-{
-
-	WriteLine("Proxy-Connection: close");
-
-}
-			
-					if(requestOptions && requestOptions->headerParams)
+					if (requestOptions && requestOptions->headerParams)
 					{
 						WriteLine("%s", requestOptions->headerParams);
 					}
-			
-					if(requestOptions && requestOptions->postContentType && requestOptions->contentData)
+
+					if (requestOptions && requestOptions->postContentType && requestOptions->contentData)
 					{
 						WriteLine("Content-Type: %s", requestOptions->postContentType);
 						WriteLine("Content-Length: %d", strlen(requestOptions->contentData));
@@ -878,10 +965,11 @@ if (usingProxyRequest)
 					{
 						WriteLine("");
 					}
-			
-					if(status != HTTPRequest::Error)
+
+					if (status != HTTPRequest::Error)
 					{
 						contentSendPos = 0;
+
 						if (requestOptions && requestOptions->contentData && requestOptions->contentData[0])
 						{
 							internalStatus = SendContent;
@@ -893,11 +981,21 @@ if (usingProxyRequest)
 					}
 				}
 				break;
+
 				case ReceiveHeaderResponse:
 				{
 					if (ReadLine())
 					{
-						if ((strncmp(lineBuffer, "HTTP/1.0", 8) != 0) && (strncmp(lineBuffer, "HTTP/1.1", 8) != 0)) {
+						if (App::config.networkStats)
+						{
+							App::LogNetworkStats("http-status line=\"%.180s\" url=\"%.120s\"",
+								lineBuffer,
+								url.url);
+						}
+
+						if ((strncmp(lineBuffer, "HTTP/1.0", 8) != 0) &&
+							(strncmp(lineBuffer, "HTTP/1.1", 8) != 0))
+						{
 							MarkError(UnsupportedHTTPError);
 							return;
 						}
@@ -905,12 +1003,17 @@ if (usingProxyRequest)
 						char* s = lineBuffer + 8;
 						char* s2 = s;
 
-						while (*s) {
-							if (*s != ' ' && *s != '\t') break;
+						while (*s)
+						{
+							if (*s != ' ' && *s != '\t')
+							{
+								break;
+							}
 							s++;
 						}
 
-						if ((s == s2) || (*s == 0) || !ParseHTTPStatusCode(s, responseCode)) {
+						if ((s == s2) || (*s == 0) || !ParseHTTPStatusCode(s, responseCode))
+						{
 							MarkError(MalformedHTTPVersionLineError);
 							return;
 						}
@@ -923,6 +1026,7 @@ if (usingProxyRequest)
 					}
 				}
 				break;
+
 				case ReceiveHeaderContent:
 				{
 					if (ReadLine())
@@ -934,6 +1038,7 @@ if (usingProxyRequest)
 								URL redirectedURL(redirectLocation);
 								RequestType redirectedRequestType = redirectRequestType;
 								HTTPOptions* redirectedOptions = redirectedRequestType == requestType ? requestOptions : NULL;
+
 								Stop();
 								Open(redirectedRequestType, redirectedURL.url, redirectedOptions);
 							}
@@ -980,9 +1085,13 @@ if (usingProxyRequest)
 								URL redirectedURL(URL::GenerateFromRelative(url.url, redirectedAddress));
 								strncpy(redirectLocation, redirectedURL.url, MAX_URL_LENGTH);
 								redirectLocation[MAX_URL_LENGTH - 1] = '\0';
+
 								redirectRequestType = requestType;
+
 								if (responseCode == RESPONSE_SEE_OTHER ||
-									((responseCode == RESPONSE_MOVED_PERMANENTLY || responseCode == RESPONSE_MOVED_TEMPORARILY) && requestType == HTTPRequest::Post))
+									((responseCode == RESPONSE_MOVED_PERMANENTLY ||
+									  responseCode == RESPONSE_MOVED_TEMPORARILY) &&
+									 requestType == HTTPRequest::Post))
 								{
 									redirectRequestType = HTTPRequest::Get;
 								}
@@ -1008,6 +1117,9 @@ if (usingProxyRequest)
 					}
 				}
 				break;
+
+				default:
+					break;
 			}
 		}
 		break;
@@ -1016,6 +1128,9 @@ if (usingProxyRequest)
 		{
 		}
 		break;
+
+		default:
+			break;
 	}
 
 	if (internalStatus == ParseChunkHeaderLineBreak)
@@ -1025,6 +1140,7 @@ if (usingProxyRequest)
 			internalStatus = ParseChunkHeader;
 		}
 	}
+
 	if (internalStatus == ParseChunkHeader)
 	{
 		if (ReadLine())
@@ -1043,6 +1159,7 @@ if (usingProxyRequest)
 		}
 	}
 }
+
 
 bool HTTPRequest::ReadLine()
 {
