@@ -1036,10 +1036,27 @@ bool AppInterface::HandleMiddleScroll(int mouseX, int mouseY, int buttons)
 		(buttons & MOUSE_BUTTON_MIDDLE)
 		|| ((buttons & MOUSE_BUTTON_CHORD) == MOUSE_BUTTON_CHORD);
 
+	bool oldMiddleLikePressed =
+		(oldButtons & MOUSE_BUTTON_MIDDLE)
+		|| ((oldButtons & MOUSE_BUTTON_CHORD) == MOUSE_BUTTON_CHORD);
+
 	if (!middleLikePressed)
 	{
 		middleScrollActive = false;
 		return false;
+	}
+
+	if (contextMenuActive && !oldMiddleLikePressed)
+	{
+		CloseContextMenu(true);
+		middleScrollActive = false;
+		middleScrollLastY = mouseY;
+		return true;
+	}
+
+	if (contextMenuActive)
+	{
+		return true;
 	}
 
 	if (!middleScrollActive)
@@ -1065,7 +1082,6 @@ bool AppInterface::HandleMiddleScroll(int mouseX, int mouseY, int buttons)
 
 	return true;
 }
-
 
 void AppInterface::HandleClick(int mouseX, int mouseY)
 {
