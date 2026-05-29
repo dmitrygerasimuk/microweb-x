@@ -45,6 +45,7 @@ HTMLParser::HTMLParser(Page& inPage)
 , textBufferSize(0)
 , parsingUnicode(false)
 , preformatted(0)
+, preLine(0)
 {
 }
 
@@ -53,6 +54,7 @@ void HTMLParser::Reset()
 	parseState = ParseText;
 	textBufferSize = 0;
 	preformatted = 0;
+	preLine = 0;
 	SetTextEncoding(TextEncoding::UTF8);
 
 	contextStack.Reset();
@@ -75,6 +77,39 @@ HTMLParseContext* HTMLParser::FindContextInStack(Node::Type nodeType)
 static bool IsTagName(const HTMLTagHandler* tag, const char* name)
 {
 	return tag && tag->name && !stricmp(tag->name, name);
+}
+
+static bool HasClassName(const char* classValue, const char* className)
+{
+    if (!classValue || !className)
+    {
+        return false;
+    }
+
+    int classNameLen = (int)strlen(className);
+    const char* p = classValue;
+
+    while (*p)
+    {
+        while (*p == ' ' || *p == '\t' || *p == '\r' || *p == '\n')
+        {
+            p++;
+        }
+
+        const char* start = p;
+
+        while (*p && *p != ' ' && *p != '\t' && *p != '\r' && *p != '\n')
+        {
+            p++;
+        }
+
+        if ((p - start) == classNameLen && !strnicmp(start, className, classNameLen))
+        {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 void HTMLParser::AutoCloseDefinitionItemBeforeOpen(const char* tagName)
@@ -239,14 +274,15 @@ void HTMLParser::PushContext(Node* node, const HTMLTagHandler* tag)
 	contextStackSize++;
 
 	contextStack.Top().node = node;
-	contextStack.Top().tag = tag;
+contextStack.Top().tag = tag;
+contextStack.Top().pushedPreLine = false;
+contextStack.Top().parseSection = contextStackSize > 0 ? CurrentSection() : SectionElement::Document;
 
-	if (node->type == Node::Section)
-	{
-		SectionElement::Data* data = static_cast<SectionElement::Data*>(node);
-		contextStack.Top().parseSection = data->type;
-	}
-
+if (node->type == Node::Section)
+{
+	SectionElement::Data* data = static_cast<SectionElement::Data*>(node);
+	contextStack.Top().parseSection = data->type;
+}
 	//node->Handler().BeginLayoutContext(page.layout, node);
 }
 
@@ -273,22 +309,33 @@ void HTMLParser::PopContext(const HTMLTagHandler* tag)
 	}
 
 	// Keep popping contexts until we get to the matching tag
+// Keep popping contexts until we get to the matching tag
 	while(contextStackSize >= 0)
 	{
 		HTMLParseContext& parseContext = contextStack.Top();
+
+		bool poppedPreLine = parseContext.pushedPreLine;
+		const HTMLTagHandler* poppedTag = parseContext.tag;
+		SectionElement::Type poppedSection = parseContext.parseSection;
+
 		contextStack.Pop();
 		contextStackSize--;
 
+		if (poppedPreLine && preLine > 0)
+		{
+			preLine--;
+		}
+
 		//parseContext.node->Handler().EndLayoutContext(page.layout, parseContext.node);
 
-		if (parseContext.tag == tag)
+		if (poppedTag == tag)
 		{
 			// If the stack is emptied then we have finished parsing the document
-			if (contextStackSize == 0 && parseContext.parseSection == SectionElement::HTML)
+			if (contextStackSize == 0 && poppedSection == SectionElement::HTML)
 			{
-#ifdef WIN32
+	#ifdef WIN32
 				page.DebugDumpNodeGraph();
-#endif
+	#endif
 				//Finish();
 				//page.GetApp().pageRenderer.RefreshAll();
 				//page.GetApp().pageRenderer.MarkPageLayoutComplete();
@@ -297,9 +344,8 @@ void HTMLParser::PopContext(const HTMLTagHandler* tag)
 			return;
 		}
 	}
-
-	Platform::FatalError("Error popping context in HTML parser");
-}
+		Platform::FatalError("Error popping context in HTML parser");
+	}
 
 void HTMLParser::Finish()
 {
@@ -630,6 +676,16 @@ else
 								{
 									App::Get().ui.jumpNode = CurrentContext().node;
 								}
+							}
+							if (!stricmp(attributes.Key(), "class"))
+							{
+							    if (HasClassName(attributes.Value(), "qt") ||      // god forgive me 
+							        HasClassName(attributes.Value(), "pre") ||	   // give me more memory
+							        HasClassName(attributes.Value(), "code"))	   // for sane and tiny css parser 
+							    {
+							        preLine++;
+							        CurrentContext().pushedPreLine = true;
+							    }
 							}
 						}
 					}
@@ -1153,8 +1209,38 @@ void HTMLParser::ParseChar(char c)
 		}
 		else
 		{
-			if (!preformatted)
+		if (preformatted)
 			{
+				if (c == '\n')
+				{
+					FlushTextBuffer();
+				
+					EmitNode(BreakNode::Construct(MemoryManager::pageAllocator));
+					// TODO-refactor
+					//page.BreakTextLine();
+					break;
+				}
+				else if (c == '\r')
+				{
+					break;
+				}
+			}
+			else
+			{
+				if (preLine && c == '\n')
+				{
+					FlushTextBuffer();
+				
+					EmitNode(BreakNode::Construct(MemoryManager::pageAllocator));
+					// TODO-refactor
+					//page.BreakTextLine();
+					break;
+				}
+				else if (preLine && c == '\r')
+				{
+					break;
+				}
+			
 				if (IsWhiteSpace(c))
 				{
 					c = ' ';
@@ -1171,22 +1257,6 @@ void HTMLParser::ParseChar(char c)
 							break;
 						}
 					}
-				}
-			}
-			else 
-			{
-				if (c == '\n')
-				{
-					FlushTextBuffer();
-					
-					EmitNode(BreakNode::Construct(MemoryManager::pageAllocator));
-					// TODO-refactor
-					//page.BreakTextLine();
-					break;
-				}
-				else if (c == '\r')
-				{
-					break;
 				}
 			}
 
