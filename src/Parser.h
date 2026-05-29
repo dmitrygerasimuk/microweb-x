@@ -41,6 +41,7 @@ struct HTMLParseContext
 	Node* node;
 	const HTMLTagHandler* tag;
 	SectionElement::Type parseSection;
+	bool pushedPreLine;
 };
 
 #define MAX_ATTRIBUTE_STRING_LENGTH 1024
@@ -144,6 +145,7 @@ private:
 	TextEncoding::Type textEncoding;
 
 	unsigned int preformatted;
+	unsigned int preLine;
 };
 
 #endif
