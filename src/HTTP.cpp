@@ -1,6 +1,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <ctype.h>
 #include "HTTP.h"
 #include "App.h"
@@ -98,6 +99,41 @@ static bool IsRecentHTTPActivity(clock_t activityTime)
 	return activityTime && clock() - activityTime <= HTTP_ACTIVITY_DISPLAY_TICKS;
 }
 
+static void StripFragment(char* text)
+{
+	char* hashPathPtr = strchr(text, '#');
+	if (hashPathPtr)
+	{
+		*hashPathPtr = '\0';
+	}
+}
+
+static bool CopyHostPort(char* outHost, int outHostLength, uint16_t& outPort, const char* source, uint16_t defaultPort)
+{
+	if (!source || !*source)
+	{
+		return false;
+	}
+
+	strncpy(outHost, source, outHostLength);
+	outHost[outHostLength - 1] = '\0';
+
+	outPort = defaultPort;
+
+	char* portStart = strchr(outHost, ':');
+	if (portStart)
+	{
+		outPort = (uint16_t)atoi(portStart + 1);
+		if (outPort == 0)
+		{
+			return false;
+		}
+		*portStart = '\0';
+	}
+
+	return outHost[0] != '\0';
+}
+
 HTTPRequest::HTTPRequest() : status(HTTPRequest::Stopped), internalStatus(HTTPRequest::InvalidState), sock(NULL), requestOptions(NULL), requestType(HTTPRequest::Get), responseTimeoutTicks(HTTP_RESPONSE_TIMEOUT), rejectHTTPSRedirects(false)
 {
 	contentType[0] = '\0';
@@ -115,6 +151,16 @@ void HTTPRequest::Reset()
 	contentType[0] = '\0';
 	contentSize = 0;
 	bytesDownloaded = 0;
+
+	hostname[0] = '\0';
+	path[0] = '\0';
+	requestPath[0] = '\0';
+	connectHostname[0] = '\0';
+	serverPort = 0;
+	connectPort = 0;
+	urlIsHTTPS = false;
+	usingProxyRequest = false;
+	usingCryptoProxy = false;
 }
 
 void HTTPRequest::WriteLine(const char* fmt, ...)
@@ -237,7 +283,7 @@ void HTTPRequest::LogCookieRejected(const char* reason, const char* headerValue)
 	if (App::config.networkStats)
 	{
 		App::LogNetworkStats("cookie-reject reason=%s host=\"%.80s\" path=\"%.80s\" header=\"%.120s\"",
-			reason, hostname, path, headerValue);
+			reason, hostname, requestPath, headerValue);
 	}
 }
 
@@ -366,7 +412,7 @@ bool HTTPRequest::AppendMatchingCookies(char* buffer, int bufferLength)
 		{
 			continue;
 		}
-		if (!CookiePathMatches(path, cookie->path))
+		if (!CookiePathMatches(requestPath, cookie->path))
 		{
 			continue;
 		}
@@ -415,82 +461,139 @@ void HTTPRequest::Open(RequestType type, char* inURL, HTTPOptions* options)
 	requestOptions = options;
 	Reset();
 
-	if (strnicmp(url.url, "http://", 7) == 0) {
+	char* hostnameStart = NULL;
+	uint16_t defaultPort = 80;
 
-		char* hostnameStart = url.url + 7;
+	if (strnicmp(url.url, "http://", 7) == 0)
+	{
+		hostnameStart = url.url + 7;
+		defaultPort = 80;
+		urlIsHTTPS = false;
+	}
+	else if (strnicmp(url.url, "https://", 8) == 0)
+	{
+		hostnameStart = url.url + 8;
+		defaultPort = 443;
+		urlIsHTTPS = true;
+	}
+	else
+	{
+		MarkError(InvalidProtocol);
+		return;
+	}
 
-		// Scan ahead for another slash; if there is none then we
-		// only have a server name and we should fetch the top
-		// level directory.
+	char* pathStart = strchr(hostnameStart, '/');
+	if (pathStart == NULL)
+	{
+		strncpy(hostname, hostnameStart, HOSTNAME_LEN);
+		hostname[HOSTNAME_LEN - 1] = '\0';
 
-		char* proxy = getenv("HTTP_PROXY");
-		//const char* proxy = "127.0.0.1:8080";
-		if (proxy == NULL) {
-
-			char* pathStart = strchr(hostnameStart, '/');
-			if (pathStart == NULL) {
-
-				strncpy(hostname, hostnameStart, HOSTNAME_LEN);
-				hostname[HOSTNAME_LEN - 1] = 0;
-
-				path[0] = '/';
-				path[1] = 0;
-
-			}
-			else {
-
-				strncpy(hostname, hostnameStart, pathStart - hostnameStart);
-				hostname[pathStart - hostnameStart] = '\0';
-				hostname[HOSTNAME_LEN - 1] = 0;
-
-				strncpy(path, pathStart, PATH_LEN);
-				path[PATH_LEN - 1] = 0;
-
-			}
-
-		}
-		else {
-
-			strncpy(hostname, proxy, HOSTNAME_LEN);
-			hostname[HOSTNAME_LEN - 1] = 0;
-
-			strncpy(path, url.url, PATH_LEN);
-			path[PATH_LEN - 1] = 0;
-
-		}
-		
-		// If there is a # in the URL, remove from the path
-		char* hashPathPtr = strstr(path, "#");
-		if (hashPathPtr)
+		requestPath[0] = '/';
+		requestPath[1] = '\0';
+	}
+	else
+	{
+		int hostLength = (int)(pathStart - hostnameStart);
+		if (hostLength >= HOSTNAME_LEN)
 		{
-			*hashPathPtr = '\0';
+			hostLength = HOSTNAME_LEN - 1;
 		}
 
-		serverPort = 80;
-		char* portStart = strchr(hostname, ':');
+		strncpy(hostname, hostnameStart, hostLength);
+		hostname[hostLength] = '\0';
 
-		if (portStart != NULL) {
-			serverPort = atoi(portStart + 1);
-			if (serverPort == 0) {
+		strncpy(requestPath, pathStart, PATH_LEN);
+		requestPath[PATH_LEN - 1] = '\0';
+	}
+
+	StripFragment(requestPath);
+
+	serverPort = defaultPort;
+	char* portStart = strchr(hostname, ':');
+	if (portStart != NULL)
+	{
+		serverPort = (uint16_t)atoi(portStart + 1);
+		if (serverPort == 0)
+		{
+			MarkError(InvalidPort);
+			return;
+		}
+
+		*portStart = '\0';
+	}
+
+	connectPort = serverPort;
+	strncpy(connectHostname, hostname, HOSTNAME_LEN);
+	connectHostname[HOSTNAME_LEN - 1] = '\0';
+
+	usingProxyRequest = false;
+	usingCryptoProxy = false;
+
+	if (urlIsHTTPS)
+	{
+		const char* cryptoProxy = getenv("CRYPTO_PROXY");
+
+		if (!cryptoProxy || !*cryptoProxy)
+		{
+			status = HTTPRequest::UnsupportedHTTPS;
+			return;
+		}
+
+		if (!CopyHostPort(connectHostname, HOSTNAME_LEN, connectPort, cryptoProxy, 8765))
+		{
+			MarkError(InvalidPort);
+			return;
+		}
+
+		usingProxyRequest = true;
+		usingCryptoProxy = true;
+
+		strncpy(path, url.url, PATH_LEN);
+		path[PATH_LEN - 1] = '\0';
+		StripFragment(path);
+	}
+	else
+	{
+		const char* httpProxy = getenv("HTTP_PROXY");
+
+		if (httpProxy && *httpProxy)
+		{
+			if (!CopyHostPort(connectHostname, HOSTNAME_LEN, connectPort, httpProxy, 8080))
+			{
 				MarkError(InvalidPort);
 				return;
 			}
 
-			// Truncate hostname early
-			*portStart = 0;
+			usingProxyRequest = true;
+
+			strncpy(path, url.url, PATH_LEN);
+			path[PATH_LEN - 1] = '\0';
+			StripFragment(path);
 		}
-
-		status = HTTPRequest::Connecting;
-		internalStatus = QueuedDNSRequest;
-
-		ResetTimeOutTimer();
+		else
+		{
+			strncpy(path, requestPath, PATH_LEN);
+			path[PATH_LEN - 1] = '\0';
+		}
 	}
-	else if (strnicmp(url.url, "https://", 8) == 0) {
-		status = HTTPRequest::UnsupportedHTTPS;
-	}
-	else {
-		// Need to specify a URL starting with http://
-		MarkError(InvalidProtocol);
+
+	status = HTTPRequest::Connecting;
+	internalStatus = QueuedDNSRequest;
+
+	ResetTimeOutTimer();
+
+	if (App::config.networkStats)
+	{
+		App::LogNetworkStats("http-open url=\"%.120s\" host=\"%.80s\" port=%u connect=\"%.80s\" connectPort=%u proxy=%d crypto=%d path=\"%.120s\" requestPath=\"%.120s\"",
+			url.url,
+			hostname,
+			(unsigned)serverPort,
+			connectHostname,
+			(unsigned)connectPort,
+			usingProxyRequest ? 1 : 0,
+			usingCryptoProxy ? 1 : 0,
+			path,
+			requestPath);
 	}
 }
 
@@ -631,7 +734,7 @@ void HTTPRequest::Update()
 			{
 				case QueuedDNSRequest:
 				{
-					int rc = Platform::network->ResolveAddress(hostname, hostAddr, true);
+					int rc = Platform::network->ResolveAddress(connectHostname, hostAddr, true);
 					if (rc > 0)
 					{
 						internalStatus = WaitingDNSResolve;
@@ -648,7 +751,7 @@ void HTTPRequest::Update()
 				break;
 				case WaitingDNSResolve:
 				{
-					int8_t rc = Platform::network->ResolveAddress(hostname, hostAddr, false);
+					int8_t rc = Platform::network->ResolveAddress(connectHostname, hostAddr, false);
 					if (rc == 0)
 					{
 						internalStatus = OpeningSocket;
@@ -667,7 +770,7 @@ void HTTPRequest::Update()
 						MarkError(SocketCreationError);
 					}
 
-					if (sock->Connect(hostAddr, serverPort))
+					if (sock->Connect(hostAddr, connectPort))
 					{
 						MarkError(SocketCreationError);
 						break;
@@ -691,19 +794,24 @@ void HTTPRequest::Update()
 					}
 				}
 				break;
-				case SendHeaders:
-				{
-					switch (requestType)
-					{
-					case HTTPRequest::Post:
-						WriteLine("POST %s HTTP/1.1", path);
-						break;
-					case HTTPRequest::Get:
-						WriteLine("GET %s HTTP/1.1", path);
-						break;
-					}
-					WriteLine("User-Agent: MicroWeb 2.1");
-					if (serverPort != 80)
+			case SendHeaders:
+	{
+	const char* httpVersion = "HTTP/1.1";
+
+	switch (requestType)
+	{
+	case HTTPRequest::Post:
+		WriteLine("POST %s %s", path, httpVersion);
+		break;
+	case HTTPRequest::Get:
+		WriteLine("GET %s %s", path, httpVersion);
+		break;
+	}
+
+		WriteLine("User-Agent: MicroWeb-X");
+					
+					
+					if ((urlIsHTTPS && serverPort != 443) || (!urlIsHTTPS && serverPort != 80))
 					{
 						WriteLine("Host: %s:%u", hostname, (unsigned)serverPort);
 					}
@@ -711,6 +819,7 @@ void HTTPRequest::Update()
 					{
 						WriteLine("Host: %s", hostname);
 					}
+
 					WriteLine("Accept-Encoding: identity");
 
 					static char cookieHeader[MAX_COOKIE_HEADER_LENGTH];
@@ -720,24 +829,39 @@ void HTTPRequest::Update()
 						if (App::config.networkStats)
 						{
 							App::LogNetworkStats("cookie-send host=\"%.80s\" path=\"%.80s\" truncated=%d header=\"%.180s\"",
-								hostname, path, cookieHeaderTruncated ? 1 : 0, cookieHeader);
+								hostname, requestPath, cookieHeaderTruncated ? 1 : 0, cookieHeader);
 						}
 						WriteLine("Cookie: %s", cookieHeader);
 					}
 					else if (App::config.networkStats && cookieHeaderTruncated)
 					{
 						App::LogNetworkStats("cookie-send host=\"%.80s\" path=\"%.80s\" truncated=1 header=\"\"",
-							hostname, path);
+							hostname, requestPath);
 					}
 			
-					if(requestOptions && requestOptions->keepAlive)
-					{
-						WriteLine("Connection: keep-alive");
-					}
-					else
-					{
-						WriteLine("Connection: close");
-					}
+					if (requestOptions && requestOptions->keepAlive && !usingProxyRequest)
+
+{
+
+	WriteLine("Connection: keep-alive");
+
+}
+
+else
+
+{
+
+	WriteLine("Connection: close");
+
+}
+
+if (usingProxyRequest)
+
+{
+
+	WriteLine("Proxy-Connection: close");
+
+}
 			
 					if(requestOptions && requestOptions->headerParams)
 					{
@@ -778,11 +902,9 @@ void HTTPRequest::Update()
 							return;
 						}
 
-						// Skip past HTTP version number
 						char* s = lineBuffer + 8;
 						char* s2 = s;
 
-						// Skip past whitespace
 						while (*s) {
 							if (*s != ' ' && *s != '\t') break;
 							s++;
@@ -793,8 +915,6 @@ void HTTPRequest::Update()
 							return;
 						}
 
-						//printf("Response code: %d", responseCode);
-						//getchar();
 						internalStatus = ReceiveHeaderContent;
 
 						contentRemaining = -1;
@@ -819,12 +939,10 @@ void HTTPRequest::Update()
 							}
 							else if (contentRemaining == 0)
 							{
-								// Received header with zero content
 								MarkError(ContentReceiveError);
 							}
 							else
 							{
-								// Header has finished
 								if (usingChunkedTransfer)
 								{
 									internalStatus = ParseChunkHeader;
@@ -846,19 +964,16 @@ void HTTPRequest::Update()
 								{
 									break;
 								}
-								if (!strnicmp(redirectedAddress, "https://", 8) && !strnicmp(url.url, "http://", 7))
+
+								if (!strnicmp(redirectedAddress, "https://", 8))
 								{
-									// Check if the redirected address is http -> https
-									if (rejectHTTPSRedirects || !strcmp(url.url + 7, redirectedAddress + 8))
+									const char* cryptoProxy = getenv("CRYPTO_PROXY");
+									if ((!cryptoProxy || !*cryptoProxy) &&
+										(rejectHTTPSRedirects || !strnicmp(url.url, "http://", 7)))
 									{
 										url = redirectedAddress;
 										status = HTTPRequest::UnsupportedHTTPS;
 										break;
-									}
-									else
-									{
-										// Attempt to change this to http:// instead
-										strcpy(redirectedAddress + 4, redirectedAddress + 5);
 									}
 								}
 
@@ -884,14 +999,12 @@ void HTTPRequest::Update()
 						else if (!strnicmp(lineBuffer, "Content-Type:", 13))
 						{
 							strncpy(contentType, lineBuffer + 14, MAX_CONTENT_TYPE_LENGTH);
+							contentType[MAX_CONTENT_TYPE_LENGTH - 1] = '\0';
 						}
 						else if (!strnicmp(lineBuffer, "Set-Cookie:", 11))
 						{
 							StoreCookie(lineBuffer + 11);
 						}
-
-						//printf("Header: %s  -- \n", lineBuffer);
-						//getchar();
 					}
 				}
 				break;
@@ -947,7 +1060,6 @@ bool HTTPRequest::ReadLine()
 			{
 				MarkError(ContentReceiveError);
 			}
-			// Need to wait for new packets to be received, defer
 			return false;
 		}
 		else if (rc < 0)
@@ -961,7 +1073,6 @@ bool HTTPRequest::ReadLine()
 
 		if (lineBufferSize >= LINE_BUFFER_SIZE)
 		{
-			// Line was too long
 			lineBuffer[LINE_BUFFER_SIZE - 1] = '\0';
 			MarkError(ContentReceiveError);
 			return false;
@@ -984,7 +1095,6 @@ bool HTTPRequest::ReadLine()
 
 		if (lineBuffer[lineBufferSize] == '\0')
 		{
-			// Found terminated string
 			lineBufferSize = 0;
 			return true;
 		}

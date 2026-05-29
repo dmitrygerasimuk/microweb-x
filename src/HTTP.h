@@ -123,10 +123,23 @@ private:
 	InternalStatus internalStatus;
 
 	URL url;
+
+	// Original target. Used for Host header and cookie matching.
 	char hostname[HOSTNAME_LEN];
 	char path[PATH_LEN];
+	char requestPath[PATH_LEN];
+
+	// Actual TCP endpoint. May be hostname, HTTP_PROXY, or CRYPTO_PROXY.
+	char connectHostname[HOSTNAME_LEN];
+
 	NetworkAddress hostAddr;
 	uint16_t serverPort;
+	uint16_t connectPort;
+
+	bool urlIsHTTPS;
+	bool usingProxyRequest;
+	bool usingCryptoProxy;
+
 	NetworkTCPSocket* sock;
 	int responseCode;
 	char redirectLocation[MAX_URL_LENGTH];
@@ -155,6 +168,4 @@ private:
 	RequestType requestType;
 };
 
-
 #endif
-

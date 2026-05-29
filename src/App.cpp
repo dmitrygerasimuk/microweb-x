@@ -1009,11 +1009,6 @@ void LoadTask::Load(HTTPRequest::RequestType requestType, const char* targetURL,
 		type = LoadTask::LocalFile;
 		fs = fopen(url.url + 7, "rb");
 	}
-	else if (strstr(url.url, "https://") == url.url)
-	{
-		type = LoadTask::RemoteFile;
-		strcpy(url.url + 4, url.url + 5);
-	}
 	else if (strstr(url.url, "://"))
 	{
 		type = LoadTask::RemoteFile;
