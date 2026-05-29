@@ -31,6 +31,8 @@
 #include "Image/Decoder.h"
 #include "Memory/Memory.h"
 #include "Memory/MemoryLog.h"
+#include "Screenshot.h"
+
 
 #define CONTEXT_MENU_MAX_ROW_COUNT 6
 
@@ -275,6 +277,23 @@ void AppInterface::Update()
 			}
 			continue;
 		}
+
+		if (keyPress == KEYCODE_F8)
+
+	{
+		 
+		if (SaveNextScreenshotBMP(Platform::video->drawSurface))
+		{
+			 
+			SetStatusMessage("Screenshot saved", StatusBarNode::GeneralStatus);
+		}
+		else
+		{
+			 
+			SetStatusMessage("Screenshot failed", StatusBarNode::GeneralStatus);
+		}
+		continue;
+	}
 
 		if (focusedNode && focusedNode->Handler().HandleEvent(focusedNode, Event(app, Event::KeyPress, keyPress)))
 		{
@@ -819,6 +838,23 @@ bool AppInterface::HandleContextMenuKey(InputButtonCode keyPress)
 	case KEYCODE_ESCAPE:
 		CloseContextMenu(true);
 		return true;
+	
+	case KEYCODE_F8:
+
+	{
+		 
+		if (SaveNextScreenshotBMP(Platform::video->drawSurface))
+		{
+			 
+			SetStatusMessage("Screenshot saved", StatusBarNode::GeneralStatus);
+		}
+		else
+		{
+			 
+			SetStatusMessage("Screenshot failed", StatusBarNode::GeneralStatus);
+		}
+		 
+	} return true;
 	case KEYCODE_ARROW_UP:
 	case KEYCODE_ARROW_LEFT:
 		{

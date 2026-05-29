@@ -18,6 +18,9 @@ public:
 	virtual void InvertRect(DrawContext& context, int x, int y, int width, int height);
 	virtual void VerticalScrollBar(DrawContext& context, int x, int y, int height, int position, int size);
 	virtual void ScrollScreen(int top, int bottom, int width, int amount);
+	virtual bool ReadLine(int y, uint8_t* out);
+
+	virtual bool ReadPalette(uint8_t* outRGB, int maxColours);
 };
 
 #endif

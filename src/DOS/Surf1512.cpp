@@ -837,6 +837,126 @@ void DrawSurface_4BPP_PC1512::ScrollScreen(int top, int bottom, int width, int a
 	}
 }
 
+
+bool DrawSurface_4BPP_PC1512::ReadLine(int y, uint8_t* out)
+{
+	if (!out)
+	{
+		return false;
+	}
+
+	if (y < 0 || y >= height)
+	{
+		return false;
+	}
+
+	int byteWidth = (width + 7) >> 3;
+	int outX = 0;
+	int byteIndex;
+	int bit;
+
+	uint8_t* srcLine = lines[y];
+
+	for (byteIndex = 0; byteIndex < byteWidth; byteIndex++)
+	{
+		uint8_t p0;
+		uint8_t p1;
+		uint8_t p2;
+		uint8_t p3;
+
+		SetPlaneRead(0);
+		p0 = srcLine[byteIndex];
+
+		SetPlaneRead(1);
+		p1 = srcLine[byteIndex];
+
+		SetPlaneRead(2);
+		p2 = srcLine[byteIndex];
+
+		SetPlaneRead(3);
+		p3 = srcLine[byteIndex];
+
+		for (bit = 0; bit < 8 && outX < width; bit++)
+		{
+			uint8_t mask = (uint8_t)(0x80 >> bit);
+			uint8_t colour = 0;
+
+			if (p0 & mask)
+			{
+				colour |= 1;
+			}
+			if (p1 & mask)
+			{
+				colour |= 2;
+			}
+			if (p2 & mask)
+			{
+				colour |= 4;
+			}
+			if (p3 & mask)
+			{
+				colour |= 8;
+			}
+
+			out[outX++] = colour;
+		}
+	}
+
+	SetPlaneRead(0);
+	SetPlaneWriteMask(0xf);
+
+	return true;
+}
+
+
+bool DrawSurface_4BPP_PC1512::ReadPalette(uint8_t* outRGB, int maxColours)
+{
+	static const uint8_t ega16[16][3] =
+	{
+		{   0,   0,   0 }, /* 0  black */
+		{   0,   0, 170 }, /* 1  blue */
+		{   0, 170,   0 }, /* 2  green */
+		{   0, 170, 170 }, /* 3  cyan */
+		{ 170,   0,   0 }, /* 4  red */
+		{ 170,   0, 170 }, /* 5  magenta */
+		{ 170,  85,   0 }, /* 6  brown */
+		{ 170, 170, 170 }, /* 7  light gray */
+		{  85,  85,  85 }, /* 8  dark gray */
+		{  85,  85, 255 }, /* 9  bright blue */
+		{  85, 255,  85 }, /* 10 bright green */
+		{  85, 255, 255 }, /* 11 bright cyan */
+		{ 255,  85,  85 }, /* 12 bright red */
+		{ 255,  85, 255 }, /* 13 bright magenta */
+		{ 255, 255,  85 }, /* 14 yellow */
+		{ 255, 255, 255 }  /* 15 white */
+	};
+
+	int i;
+
+	if (!outRGB || maxColours <= 0)
+	{
+		return false;
+	}
+
+	for (i = 0; i < maxColours; i++)
+	{
+		if (i < 16)
+		{
+			outRGB[i * 3 + 0] = ega16[i][0];
+			outRGB[i * 3 + 1] = ega16[i][1];
+			outRGB[i * 3 + 2] = ega16[i][2];
+		}
+		else
+		{
+			outRGB[i * 3 + 0] = 0;
+			outRGB[i * 3 + 1] = 0;
+			outRGB[i * 3 + 2] = 0;
+		}
+	}
+
+	return true;
+}
+
 void DrawSurface_4BPP_PC1512::DrawCursor(struct MouseCursorData* cursor, int x, int y)
 {
 	HideCursor();

@@ -1,4 +1,5 @@
 #include <memory.h>
+#include <conio.h>
 #include "Surf8bpp.h"
 #include "../Font.h"
 #include "../Image/Image.h"
@@ -574,6 +575,52 @@ void DrawSurface_8BPP::Clear()
 	{
 		memset(lines[y], Platform::video->colourScheme.pageColour, widthBytes);
 	}
+}
+
+bool DrawSurface_8BPP::ReadLine(int y, uint8_t* out)
+{
+	if (!out)
+	{
+		return false;
+	}
+
+	if (y < 0 || y >= height)
+	{
+		return false;
+	}
+
+	memcpy(out, lines[y], width);
+	return true;
+}
+
+bool DrawSurface_8BPP::ReadPalette(uint8_t* outRGB, int maxColours)
+{
+	int i;
+
+	if (!outRGB || maxColours <= 0)
+	{
+		return false;
+	}
+
+	if (maxColours > 256)
+	{
+		maxColours = 256;
+	}
+
+	outp(0x3C7, 0);
+
+	for (i = 0; i < maxColours; i++)
+	{
+		uint8_t r6 = (uint8_t)inp(0x3C9);
+		uint8_t g6 = (uint8_t)inp(0x3C9);
+		uint8_t b6 = (uint8_t)inp(0x3C9);
+
+		outRGB[i * 3 + 0] = (uint8_t)((r6 << 2) | (r6 >> 4));
+		outRGB[i * 3 + 1] = (uint8_t)((g6 << 2) | (g6 >> 4));
+		outRGB[i * 3 + 2] = (uint8_t)((b6 << 2) | (b6 >> 4));
+	}
+
+	return true;
 }
 
 void DrawSurface_8BPP::ScrollScreen(int top, int bottom, int width, int amount)

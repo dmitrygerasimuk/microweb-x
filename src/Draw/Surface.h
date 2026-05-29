@@ -62,6 +62,56 @@ public:
 
 	virtual void DrawCursor(struct MouseCursorData* cursor, int x, int y) {}
 	virtual void HideCursor() {}
+	virtual bool ReadLine(int, uint8_t*)
+{
+	return false;
+}
+
+virtual bool ReadPalette(uint8_t* outRGB, int maxColours)
+{
+	static const uint8_t ega16[16][3] =
+	{
+		{   0,   0,   0 },
+		{   0,   0, 170 },
+		{   0, 170,   0 },
+		{   0, 170, 170 },
+		{ 170,   0,   0 },
+		{ 170,   0, 170 },
+		{ 170,  85,   0 },
+		{ 170, 170, 170 },
+		{  85,  85,  85 },
+		{  85,  85, 255 },
+		{  85, 255,  85 },
+		{  85, 255, 255 },
+		{ 255,  85,  85 },
+		{ 255,  85, 255 },
+		{ 255, 255,  85 },
+		{ 255, 255, 255 }
+	};
+
+	if (!outRGB || maxColours <= 0)
+	{
+		return false;
+	}
+
+	for (int i = 0; i < maxColours; i++)
+	{
+		if (i < 16)
+		{
+			outRGB[i * 3 + 0] = ega16[i][0];
+			outRGB[i * 3 + 1] = ega16[i][1];
+			outRGB[i * 3 + 2] = ega16[i][2];
+		}
+		else
+		{
+			outRGB[i * 3 + 0] = 0;
+			outRGB[i * 3 + 1] = 0;
+			outRGB[i * 3 + 2] = 0;
+		}
+	}
+
+	return true;
+}
 
 	uint8_t** lines;
 	int width, height;

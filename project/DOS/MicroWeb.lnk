@@ -82,3 +82,9 @@ begin
 	file Surf1512.obj 
 	file SurfVESA.obj 
 end
+
+# Overlay section for screenshot support
+begin
+	autosection
+	file Screenshot.obj
+end

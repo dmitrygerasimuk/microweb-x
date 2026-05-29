@@ -22,6 +22,8 @@
 
 #define GC_XOR 0x18
 
+#define GC_READ_MAP_SELECT 4
+
 static uint8_t pixelBitmasks[8] =
 {
 	0x80, 0x40, 0x20, 0x10, 0x08, 0x04, 0x02, 0x01
@@ -860,4 +862,133 @@ void DrawSurface_4BPP::ScrollScreen(int top, int bottom, int width, int amount)
 	// Restore write mode 0
 	outp(GC_INDEX, GC_MODE);
 	outp(GC_DATA, 0x0);
+}
+
+bool DrawSurface_4BPP::ReadLine(int y, uint8_t* out)
+{
+	if (!out)
+	{
+		return false;
+	}
+
+	if (y < 0 || y >= height)
+	{
+		return false;
+	}
+
+	/*
+		EGA/VGA planar 4bpp:
+		each byte contains 8 pixels from one selected plane.
+		Colour index = bit0 from plane 0
+		             | bit1 from plane 1
+		             | bit2 from plane 2
+		             | bit3 from plane 3
+	*/
+
+	outp(GC_INDEX, GC_MODE);
+	outp(GC_DATA, 0x0);
+
+	int byteWidth = (width + 7) >> 3;
+	uint8_t* srcLine = lines[y];
+	int outX = 0;
+
+	for (int byteIndex = 0; byteIndex < byteWidth; byteIndex++)
+	{
+		uint8_t p0;
+		uint8_t p1;
+		uint8_t p2;
+		uint8_t p3;
+
+		outp(GC_INDEX, GC_READ_MAP_SELECT);
+		outp(GC_DATA, 0);
+		p0 = srcLine[byteIndex];
+
+		outp(GC_DATA, 1);
+		p1 = srcLine[byteIndex];
+
+		outp(GC_DATA, 2);
+		p2 = srcLine[byteIndex];
+
+		outp(GC_DATA, 3);
+		p3 = srcLine[byteIndex];
+
+		for (int bit = 0; bit < 8 && outX < width; bit++)
+		{
+			uint8_t mask = pixelBitmasks[bit];
+			uint8_t colour = 0;
+
+			if (p0 & mask)
+			{
+				colour |= 1;
+			}
+			if (p1 & mask)
+			{
+				colour |= 2;
+			}
+			if (p2 & mask)
+			{
+				colour |= 4;
+			}
+			if (p3 & mask)
+			{
+				colour |= 8;
+			}
+
+			out[outX++] = colour;
+		}
+	}
+
+	/* Leave read map in a predictable state. */
+	outp(GC_INDEX, GC_READ_MAP_SELECT);
+	outp(GC_DATA, 0);
+
+	return true;
+}
+
+bool DrawSurface_4BPP::ReadPalette(uint8_t* outRGB, int maxColours)
+{
+	static const uint8_t ega16[16][3] =
+	{
+		{   0,   0,   0 },
+		{   0,   0, 170 },
+		{   0, 170,   0 },
+		{   0, 170, 170 },
+		{ 170,   0,   0 },
+		{ 170,   0, 170 },
+		{ 170,  85,   0 },
+		{ 170, 170, 170 },
+		{  85,  85,  85 },
+		{  85,  85, 255 },
+		{  85, 255,  85 },
+		{  85, 255, 255 },
+		{ 255,  85,  85 },
+		{ 255,  85, 255 },
+		{ 255, 255,  85 },
+		{ 255, 255, 255 }
+	};
+
+	int i;
+
+	if (!outRGB || maxColours <= 0)
+	{
+		return false;
+	}
+
+	for (i = 0; i < maxColours; i++)
+	{
+		if (i < 16)
+		{
+			outRGB[i * 3 + 0] = ega16[i][0];
+			outRGB[i * 3 + 1] = ega16[i][1];
+			outRGB[i * 3 + 2] = ega16[i][2];
+		}
+		else
+		{
+			outRGB[i * 3 + 0] = 0;
+			outRGB[i * 3 + 1] = 0;
+			outRGB[i * 3 + 2] = 0;
+		}
+	}
+
+	return true;
 }

@@ -92,6 +92,8 @@ public:
 	virtual void ScrollScreen(int top, int bottom, int width, int amount);
 	virtual void DrawCursor(struct MouseCursorData* cursor, int x, int y);
 	virtual void HideCursor();
+	virtual bool ReadLine(int y, uint8_t* out);
+	virtual bool ReadPalette(uint8_t* outRGB, int maxColours);
 
 private:
 	void DrawScrollWidgetPart(uint8_t* pixels, int x, int y);

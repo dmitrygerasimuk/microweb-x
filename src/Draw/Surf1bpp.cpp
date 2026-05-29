@@ -933,3 +933,96 @@ void DrawSurface_1BPP::HideCursor()
 
 	cursorBufferX = -1;
 }
+
+
+bool DrawSurface_1BPP::ReadLine(int y, uint8_t* out)
+{
+	if (!out)
+	{
+		return false;
+	}
+
+	if (y < 0 || y >= height)
+	{
+		return false;
+	}
+
+	uint8_t* src = lines[y];
+	int byteWidth = (width + 7) >> 3;
+	int outX = 0;
+	int i;
+
+	for (i = 0; i < byteWidth; i++)
+	{
+		uint8_t b = src[i];
+
+		if (outX < width)
+		{
+			out[outX++] = (b & 0x80) ? 1 : 0;
+		}
+		if (outX < width)
+		{
+			out[outX++] = (b & 0x40) ? 1 : 0;
+		}
+		if (outX < width)
+		{
+			out[outX++] = (b & 0x20) ? 1 : 0;
+		}
+		if (outX < width)
+		{
+			out[outX++] = (b & 0x10) ? 1 : 0;
+		}
+		if (outX < width)
+		{
+			out[outX++] = (b & 0x08) ? 1 : 0;
+		}
+		if (outX < width)
+		{
+			out[outX++] = (b & 0x04) ? 1 : 0;
+		}
+		if (outX < width)
+		{
+			out[outX++] = (b & 0x02) ? 1 : 0;
+		}
+		if (outX < width)
+		{
+			out[outX++] = (b & 0x01) ? 1 : 0;
+		}
+	}
+
+	return true;
+}
+
+bool DrawSurface_1BPP::ReadPalette(uint8_t* outRGB, int maxColours)
+{
+	int i;
+
+	if (!outRGB || maxColours <= 0)
+	{
+		return false;
+	}
+
+	for (i = 0; i < maxColours; i++)
+	{
+		if (i == 0)
+		{
+			outRGB[i * 3 + 0] = 0;
+			outRGB[i * 3 + 1] = 0;
+			outRGB[i * 3 + 2] = 0;
+		}
+		else if (i == 1)
+		{
+			outRGB[i * 3 + 0] = 255;
+			outRGB[i * 3 + 1] = 255;
+			outRGB[i * 3 + 2] = 255;
+		}
+		else
+		{
+			outRGB[i * 3 + 0] = 0;
+			outRGB[i * 3 + 1] = 0;
+			outRGB[i * 3 + 2] = 0;
+		}
+	}
+
+	return true;
+}

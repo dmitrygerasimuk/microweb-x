@@ -861,3 +861,81 @@ void DrawSurface_2BPP::HideCursor()
 
 	cursorBufferX = -1;
 }
+
+bool DrawSurface_2BPP::ReadLine(int y, uint8_t* out)
+{
+	if (!out)
+	{
+		return false;
+	}
+
+	if (y < 0 || y >= height)
+	{
+		return false;
+	}
+
+	uint8_t* src = lines[y];
+	int byteWidth = (width + 3) >> 2;
+	int outX = 0;
+	int i;
+
+	for (i = 0; i < byteWidth; i++)
+	{
+		uint8_t b = src[i];
+
+		if (outX < width)
+		{
+			out[outX++] = (uint8_t)((b >> 6) & 3);
+		}
+		if (outX < width)
+		{
+			out[outX++] = (uint8_t)((b >> 4) & 3);
+		}
+		if (outX < width)
+		{
+			out[outX++] = (uint8_t)((b >> 2) & 3);
+		}
+		if (outX < width)
+		{
+			out[outX++] = (uint8_t)(b & 3);
+		}
+	}
+
+	return true;
+}
+
+bool DrawSurface_2BPP::ReadPalette(uint8_t* outRGB, int maxColours)
+{
+	static const uint8_t cga4[4][3] =
+	{
+		{   0,   0,   0 }, /* 0 black */
+		{   0, 170, 170 }, /* 1 cyan */
+		{ 170,   0, 170 }, /* 2 magenta */
+		{ 250, 250, 250 }  /* 3 light gray */
+	};
+
+	int i;
+
+	if (!outRGB || maxColours <= 0)
+	{
+		return false;
+	}
+
+	for (i = 0; i < maxColours; i++)
+	{
+		if (i < 4)
+		{
+			outRGB[i * 3 + 0] = cga4[i][0];
+			outRGB[i * 3 + 1] = cga4[i][1];
+			outRGB[i * 3 + 2] = cga4[i][2];
+		}
+		else
+		{
+			outRGB[i * 3 + 0] = 0;
+			outRGB[i * 3 + 1] = 0;
+			outRGB[i * 3 + 2] = 0;
+		}
+	}
+
+	return true;
+}

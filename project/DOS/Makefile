@@ -1,7 +1,7 @@
 bin = MicroWeb.exe
 SRC_PATH = ..\..\src
 OBJDIR=obj
-objects = MicroWeb.obj App.obj Parser.obj Tags.obj Platform.obj Colour.obj Hercules.obj BIOSVid.obj VidModes.obj Font.obj Style.obj Interface.obj DOSInput.obj DOSNet.obj Page.obj Layout.obj Node.obj Text.obj Table.obj ListItem.obj Section.obj ImgNode.obj Block.obj StyNode.obj LinkNode.obj Break.obj Render.obj Button.obj CheckBox.obj Select.obj Field.obj DataPack.obj Surf1bpp.obj Surf2bpp.obj Surf4bpp.obj Surf8bpp.obj Surf1512.obj SurfVESA.obj Form.obj Status.obj Scroll.obj HTTP.obj Decoder.obj Gif.obj Jpeg.obj Tjpgd.obj Png.obj Inflate.obj MemBlock.obj Memory.obj EMS.obj XMS.obj
+objects = MicroWeb.obj App.obj Parser.obj Tags.obj Platform.obj Colour.obj Hercules.obj BIOSVid.obj VidModes.obj Font.obj Style.obj Interface.obj DOSInput.obj DOSNet.obj Page.obj Layout.obj Node.obj Text.obj Table.obj ListItem.obj Section.obj ImgNode.obj Block.obj StyNode.obj LinkNode.obj Break.obj Render.obj Button.obj CheckBox.obj Select.obj Field.obj DataPack.obj Surf1bpp.obj Surf2bpp.obj Surf4bpp.obj Surf8bpp.obj Surf1512.obj SurfVESA.obj Form.obj Status.obj Scroll.obj HTTP.obj Decoder.obj Gif.obj Jpeg.obj Tjpgd.obj Png.obj Inflate.obj MemBlock.obj Memory.obj EMS.obj XMS.obj Screenshot.obj
 memory_model = -ml
 CC = wpp
 CFLAGS = -zq -0 -os -oh -ok -ol+ -oi+ -ob -s -fpc -D__NO_87  -bt=DOS -w2 $(memory_model) -fi=$(SRC_PATH)\Defines.h
@@ -197,6 +197,10 @@ Surf1512.obj: $(SRC_PATH)\DOS\Surf1512.cpp
 SurfVESA.obj: $(SRC_PATH)\DOS\SurfVESA.cpp
 	 $(CC) -fo=$@ $(CFLAGS) $<
 
+Screenshot.obj: $(SRC_PATH)\Screenshot.cpp
+	 $(CC) -fo=$@ $(CFLAGS) $<
+
+
 clean: .symbolic
     del *.obj
     del $(bin)
@@ -244,6 +248,7 @@ disasm: $(objects) $(tcpobjs) .symbolic
     $(WDIS) /l=$(DISASM_DIR)\Surf8bpp.asm $(WDISFLAGS) /s=$(SRC_PATH)\Draw\Surf8bpp.cpp Surf8bpp.obj
     $(WDIS) /l=$(DISASM_DIR)\Surf1512.asm $(WDISFLAGS) /s=$(SRC_PATH)\DOS\Surf1512.cpp Surf1512.obj
     $(WDIS) /l=$(DISASM_DIR)\SurfVESA.asm $(WDISFLAGS) /s=$(SRC_PATH)\DOS\SurfVESA.cpp SurfVESA.obj
+    $(WDIS) /l=$(DISASM_DIR)\Screenshot.asm $(WDISFLAGS) /s=$(SRC_PATH)\DOS\Screenshot.cpp Screenshot.obj
     $(WDIS) /l=$(DISASM_DIR)\Form.asm $(WDISFLAGS) /s=$(SRC_PATH)\Nodes\Form.cpp Form.obj
     $(WDIS) /l=$(DISASM_DIR)\Status.asm $(WDISFLAGS) /s=$(SRC_PATH)\Nodes\Status.cpp Status.obj
     $(WDIS) /l=$(DISASM_DIR)\Scroll.asm $(WDISFLAGS) /s=$(SRC_PATH)\Nodes\Scroll.cpp Scroll.obj
@@ -308,6 +313,7 @@ disasm: $(objects) $(tcpobjs) .symbolic
     $(COPY) $(SRC_PATH)\Draw\Surf8bpp.cpp $(DISASM_DIR)\Surf8bpp.cpp >nul
     $(COPY) $(SRC_PATH)\DOS\Surf1512.cpp $(DISASM_DIR)\Surf1512.cpp >nul
     $(COPY) $(SRC_PATH)\DOS\SurfVESA.cpp $(DISASM_DIR)\SurfVESA.cpp >nul
+    $(COPY) $(SRC_PATH)\Screenshot.cpp $(DISASM_DIR)\Screenshot.cpp >nul
     $(COPY) $(SRC_PATH)\Nodes\Form.cpp $(DISASM_DIR)\Form.cpp >nul
     $(COPY) $(SRC_PATH)\Nodes\Status.cpp $(DISASM_DIR)\Status.cpp >nul
     $(COPY) $(SRC_PATH)\Nodes\Scroll.cpp $(DISASM_DIR)\Scroll.cpp >nul

@@ -1,5 +1,6 @@
 #include <memory.h>
 #include <string.h>
+#include <conio.h>
 #include "SurfVESA.h"
 #include "../Font.h"
 #include "../Image/Image.h"
@@ -812,6 +813,59 @@ void DrawSurface_8BPP_VESA::Clear()
 		VESAMemsetFast(VESAlines[y], colour, (uint16_t)width);
 	}
 }
+
+
+bool DrawSurface_8BPP_VESA::ReadLine(int y, uint8_t* out)
+{
+	if (!out)
+	{
+		return false;
+	}
+
+	if (y < 0 || y >= height)
+	{
+		return false;
+	}
+
+	VESAMemcpyFromFast(out, VESAlines[y], (uint16_t)width);
+	return true;
+}
+
+bool DrawSurface_8BPP_VESA::ReadPalette(uint8_t* outRGB, int maxColours)
+{
+	if (!outRGB || maxColours <= 0)
+	{
+		return false;
+	}
+
+	if (maxColours > 256)
+	{
+		maxColours = 256;
+	}
+
+	outp(0x3C7, 0);
+
+	for (int i = 0; i < maxColours; i++)
+	{
+		uint8_t r6 = (uint8_t)inp(0x3C9);
+		uint8_t g6 = (uint8_t)inp(0x3C9);
+		uint8_t b6 = (uint8_t)inp(0x3C9);
+
+		outRGB[i * 3 + 0] = (uint8_t)((r6 << 2) | (r6 >> 4));
+		outRGB[i * 3 + 1] = (uint8_t)((g6 << 2) | (g6 >> 4));
+		outRGB[i * 3 + 2] = (uint8_t)((b6 << 2) | (b6 >> 4));
+	}
+
+	for (int i = maxColours; i < 256; i++)
+	{
+		outRGB[i * 3 + 0] = 0;
+		outRGB[i * 3 + 1] = 0;
+		outRGB[i * 3 + 2] = 0;
+	}
+
+	return true;
+}
+
 
 void DrawSurface_8BPP_VESA::ScrollScreen(int top, int bottom, int width, int amount)
 {
