@@ -40,7 +40,7 @@
 	keep 80-100K of conventional heap reserved until program exit, causing
 	later PNG/JPEG temporary malloc() calls to fail.
 */
-#define LINEAR_ALLOC_TRIM_THRESHOLD (48UL * 1024UL)
+#define LINEAR_ALLOC_TRIM_THRESHOLD (32UL * 1024UL)
 
 /*
 	2-byte alignment is the best DOS compromise here.
