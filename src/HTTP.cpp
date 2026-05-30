@@ -108,6 +108,18 @@ static void StripFragment(char* text)
 	}
 }
 
+static bool DowngradeHttpsURLToHttp(URL& url)
+{
+	if (strnicmp(url.url, "https://", 8))
+	{
+		return false;
+	}
+
+	// https://foo -> http://foo
+	// Move the string one byte left after "http".
+	strcpy(url.url + 4, url.url + 5);
+	return true;
+}
 
 static bool CopyHostPort(char* outHost, int outHostLength, uint16_t& outPort, const char* source, uint16_t defaultPort)
 {
@@ -729,15 +741,11 @@ void HTTPRequest::Open(RequestType type, char* inURL, HTTPOptions* options)
 	}
 
 	if (urlIsHTTPS)
+{
+	const char* cryptoProxy = getenv("CRYPTO_PROXY");
+
+	if (cryptoProxy && *cryptoProxy)
 	{
-		const char* cryptoProxy = getenv("CRYPTO_PROXY");
-
-		if (!cryptoProxy || !*cryptoProxy)
-		{
-			status = HTTPRequest::UnsupportedHTTPS;
-			return;
-		}
-
 		if (!CopyHostPort(connectHostname, HOSTNAME_LEN, connectPort, cryptoProxy, 8765))
 		{
 			MarkError(InvalidPort);
@@ -753,7 +761,48 @@ void HTTPRequest::Open(RequestType type, char* inURL, HTTPOptions* options)
 	}
 	else
 	{
-		const char* httpProxy = bypassProxy ? NULL : getenv("HTTP_PROXY");
+			const char* httpProxy = bypassProxy ? NULL : getenv("HTTP_PROXY");
+		
+			if (httpProxy && *httpProxy)
+			{
+				if (App::config.networkStats)
+				{
+					App::LogNetworkStats("https-downgrade reason=no-crypto-proxy url=\"%.120s\"",
+						url.url);
+				}
+			
+				DowngradeHttpsURLToHttp(url);
+			
+				urlIsHTTPS = false;
+				serverPort = 80;
+			
+				connectPort = serverPort;
+				strncpy(connectHostname, hostname, HOSTNAME_LEN);
+				connectHostname[HOSTNAME_LEN - 1] = '\0';
+			
+				if (!CopyHostPort(connectHostname, HOSTNAME_LEN, connectPort, httpProxy, 8080))
+				{
+					MarkError(InvalidPort);
+					return;
+				}
+			
+				usingProxyRequest = true;
+				usingCryptoProxy = false;
+			
+				strncpy(path, url.url, PATH_LEN);
+				path[PATH_LEN - 1] = '\0';
+				StripFragment(path);
+			}
+			else
+			{
+				status = HTTPRequest::UnsupportedHTTPS;
+				return;
+			}
+		}
+	}
+	else
+	{
+	const char* httpProxy = bypassProxy ? NULL : getenv("HTTP_PROXY");
 
 		if (httpProxy && *httpProxy)
 		{
