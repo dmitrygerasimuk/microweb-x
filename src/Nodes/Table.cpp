@@ -12,6 +12,68 @@
  * 2) Column and row dimensions are calculated based on preferred sizes
  */
 
+#define MAX_TABLE_ROWS 256
+#define MAX_TABLE_COLUMNS 32
+#define MAX_TABLE_CELLS 2048
+#define MAX_TABLE_ALLOC_SIZE 65500L
+
+static int ClampSpan(int span)
+{
+	if (span < 1)
+	{
+		return 1;
+	}
+	return span;
+}
+
+static int ClampCellColumnSpan(TableNode::Data* tableData, TableCellNode::Data* cell)
+{
+	if (!tableData || !cell)
+	{
+		return 0;
+	}
+
+	if (cell->columnIndex < 0 || cell->columnIndex >= tableData->numColumns)
+	{
+		return 0;
+	}
+
+	int span = ClampSpan(cell->columnSpan);
+
+	if (cell->columnIndex + span > tableData->numColumns)
+	{
+		span = tableData->numColumns - cell->columnIndex;
+	}
+
+	if (span < 1)
+	{
+		return 0;
+	}
+
+	return span;
+}
+
+static void FinishBrokenTableLayout(Layout& layout, Node* node, TableNode::Data* data)
+{
+	if (data)
+	{
+		data->state = TableNode::Data::FinishedLayout;
+	}
+
+	if (node)
+	{
+		node->size.x = 0;
+		node->size.y = 0;
+	}
+
+	if (layout.tableDepth > 0)
+	{
+		layout.tableDepth--;
+	}
+
+	layout.BreakNewLine();
+}
+
 TableNode::Data* TableNode::Construct(Allocator& allocator)
 {
 	TableNode::Data* data = allocator.Alloc<TableNode::Data>();
@@ -34,15 +96,24 @@ void TableNode::Draw(DrawContext& context, Node* node)
 	int h = node->size.y;
 	bool needsFill = data->bgColour != TRANSPARENT_COLOUR_VALUE && context.surface->format != DrawSurface::Format_1BPP;
 
+	if (w <= 0 || h <= 0)
+	{
+		return;
+	}
+
 	if (data->border)
 	{
 		uint8_t borderColour = Platform::video->colourScheme.textColour;
 		context.surface->HLine(context, x, y, w, borderColour);
 		context.surface->HLine(context, x, y + h - 1, w, borderColour);
-		context.surface->VLine(context, x, y + 1, h - 2, borderColour);
-		context.surface->VLine(context, x + w - 1, y + 1, h - 2, borderColour);
 
-		if (needsFill)
+		if (h > 2)
+		{
+			context.surface->VLine(context, x, y + 1, h - 2, borderColour);
+			context.surface->VLine(context, x + w - 1, y + 1, h - 2, borderColour);
+		}
+
+		if (needsFill && w > 2 && h > 2)
 		{
 			context.surface->FillRect(context, x + 1, y + 1, w - 2, h - 2, data->bgColour);
 		}
@@ -102,49 +173,89 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 			for (TableRowNode::Data* row = data->firstRow; row; row = row->nextRow)
 			{
 				int columnCount = 0;
+
 				for (TableCellNode::Data* cell = row->firstCell; cell; cell = cell->nextCell)
 				{
-					columnCount += cell->columnSpan;
+					columnCount += ClampSpan(cell->columnSpan);
+
+					if (columnCount > MAX_TABLE_COLUMNS)
+					{
+						columnCount = MAX_TABLE_COLUMNS;
+						break;
+					}
 				}
+
 				data->numRows++;
 
 				if (columnCount > data->numColumns)
 				{
 					data->numColumns = columnCount;
 				}
+
+				if (data->numRows > MAX_TABLE_ROWS)
+				{
+					break;
+				}
+			}
+
+			if (data->numRows <= 0 || data->numColumns <= 0)
+			{
+				FinishBrokenTableLayout(layout, node, data);
+				return;
+			}
+
+			if (data->numRows > MAX_TABLE_ROWS)
+			{
+				data->numRows = MAX_TABLE_ROWS;
+			}
+
+			if (data->numColumns > MAX_TABLE_COLUMNS)
+			{
+				data->numColumns = MAX_TABLE_COLUMNS;
+			}
+
+			long cellCount = (long)data->numRows * (long)data->numColumns;
+
+			if (cellCount <= 0 || cellCount > MAX_TABLE_CELLS)
+			{
+				FinishBrokenTableLayout(layout, node, data);
+				return;
+			}
+
+			long cellsSize = cellCount * (long)sizeof(TableCellNode::Data*);
+			long columnsSize = (long)data->numColumns * (long)sizeof(TableNode::Data::ColumnInfo);
+
+			if (cellsSize <= 0 || cellsSize > MAX_TABLE_ALLOC_SIZE ||
+				columnsSize <= 0 || columnsSize > MAX_TABLE_ALLOC_SIZE)
+			{
+				FinishBrokenTableLayout(layout, node, data);
+				return;
 			}
 
 			if (!data->cells)
 			{
-				data->cells = (TableCellNode::Data**)MemoryManager::pageAllocator.Allocate(sizeof(TableCellNode::Data*) * data->numRows * data->numColumns);
+				data->cells = (TableCellNode::Data**)MemoryManager::pageAllocator.Allocate((size_t)cellsSize);
 			}
 
 			if (!data->columns)
 			{
-				data->columns = (TableNode::Data::ColumnInfo*)MemoryManager::pageAllocator.Allocate(sizeof(TableNode::Data::ColumnInfo) * data->numColumns);
+				data->columns = (TableNode::Data::ColumnInfo*)MemoryManager::pageAllocator.Allocate((size_t)columnsSize);
 			}
 
 			if (!data->cells || !data->columns)
 			{
-				data->state = Data::FinishedLayout;
-				node->size.x = 0;
-				node->size.y = 0;
-				if (layout.tableDepth > 0)
-				{
-					layout.tableDepth--;
-				}
-				layout.BreakNewLine();
+				FinishBrokenTableLayout(layout, node, data);
 				return;
 			}
 
-			for (int n = 0; n < data->numRows * data->numColumns; n++)
+			for (long n = 0; n < cellCount; n++)
 			{
 				data->cells[n] = nullptr;
 			}
 
 			// Fill a grid array with pointers to cells
 			int rowIndex = 0;
-			for (TableRowNode::Data* row = data->firstRow; row; row = row->nextRow)
+			for (TableRowNode::Data* row = data->firstRow; row && rowIndex < data->numRows; row = row->nextRow)
 			{
 				int columnIndex = 0;
 
@@ -154,14 +265,33 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 					{
 						columnIndex++;
 					}
-					if (columnIndex == data->numColumns)
+
+					if (columnIndex >= data->numColumns)
 					{
 						break;
 					}
 
-					for (int j = 0; j < cell->rowSpan && rowIndex + j < data->numRows; j++)
+					int rowSpan = ClampSpan(cell->rowSpan);
+					int columnSpan = ClampSpan(cell->columnSpan);
+
+					if (columnSpan > data->numColumns - columnIndex)
 					{
-						for (int i = 0; i < cell->columnSpan && columnIndex + i < data->numColumns; i++)
+						columnSpan = data->numColumns - columnIndex;
+					}
+
+					if (rowSpan > data->numRows - rowIndex)
+					{
+						rowSpan = data->numRows - rowIndex;
+					}
+
+					if (rowSpan < 1 || columnSpan < 1)
+					{
+						continue;
+					}
+
+					for (int j = 0; j < rowSpan; j++)
+					{
+						for (int i = 0; i < columnSpan; i++)
 						{
 							data->cells[(rowIndex + j) * data->numColumns + columnIndex + i] = cell;
 						}
@@ -169,8 +299,12 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 
 					cell->columnIndex = columnIndex;
 					cell->rowIndex = rowIndex;
-					columnIndex += cell->columnSpan;
+					cell->columnSpan = columnSpan;
+					cell->rowSpan = rowSpan;
+
+					columnIndex += columnSpan;
 				}
+
 				rowIndex++;
 			}
 		}
@@ -183,7 +317,8 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 			//data->columns[n].preferredWidth = minCellWidth;
 		}
 
-		// Cull unused columns
+		// Cull unused columns.
+		// A column is used not only when a cell starts there, but also when it is covered by colspan.
 		for (int n = data->numColumns - 1; n >= 0; n--)
 		{
 			bool isUsed = false;
@@ -192,7 +327,9 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 			{
 				for (TableCellNode::Data* cell = row->firstCell; cell && !isUsed; cell = cell->nextCell)
 				{
-					if (cell->columnIndex == n)
+					int span = ClampSpan(cell->columnSpan);
+
+					if (cell->columnIndex <= n && n < cell->columnIndex + span)
 					{
 						isUsed = true;
 					}
@@ -209,10 +346,21 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 			}
 		}
 
+		if (data->numColumns <= 0 || data->numRows <= 0)
+		{
+			FinishBrokenTableLayout(layout, node, data);
+			return;
+		}
+
 		int maxConstrainedTableWidth = layout.MaxAvailableWidth();
 		if (data->explicitWidth.IsSet())
 		{
 			maxConstrainedTableWidth = layout.CalculateWidth(data->explicitWidth);
+		}
+
+		if (maxConstrainedTableWidth < 0)
+		{
+			maxConstrainedTableWidth = 0;
 		}
 
 		// Find out preferred column widths in two passes:
@@ -224,24 +372,54 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 			{
 				for (TableCellNode::Data* cell = row->firstCell; cell; cell = cell->nextCell)
 				{
-					if (pass == 0 && cell->columnSpan > 1)
+					int span = ClampCellColumnSpan(data, cell);
+
+					if (!span)
+					{
 						continue;
-					if (pass == 1 && cell->columnSpan == 1)
+					}
+
+					if (pass == 0 && span > 1)
+					{
 						continue;
+					}
+					if (pass == 1 && span == 1)
+					{
+						continue;
+					}
 
 					int preferredWidth = (2 * data->cellPadding + cell->size.x);
 					int explicitWidth = 0;
 					int explicitWidthPercentage = 0;
+
+					if (preferredWidth < 0)
+					{
+						preferredWidth = 0;
+					}
 
 					if (cell->explicitWidth.IsSet())
 					{
 						if (cell->explicitWidth.IsPercentage())
 						{
 							explicitWidthPercentage = cell->explicitWidth.Value();
+
+							if (explicitWidthPercentage < 0)
+							{
+								explicitWidthPercentage = 0;
+							}
+							if (explicitWidthPercentage > 100)
+							{
+								explicitWidthPercentage = 100;
+							}
 						}
 						else
 						{
 							explicitWidth = ((long)cell->explicitWidth.Value() * Platform::video->GetVideoModeInfo()->zoom) / 100;
+
+							if (explicitWidth < 0)
+							{
+								explicitWidth = 0;
+							}
 						}
 					}
 
@@ -253,7 +431,7 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 					{
 						explicitWidth = maxConstrainedTableWidth;
 					}
-					
+
 					if (pass == 0)
 					{
 						if (data->columns[cell->columnIndex].preferredWidth < preferredWidth)
@@ -271,11 +449,11 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 					}
 					else
 					{
-						int columnsPreferredWidth = data->cellSpacing * (cell->columnSpan - 1);
+						int columnsPreferredWidth = data->cellSpacing * (span - 1);
 						int columnsExplicitWidthPercentage = 0;
 						int columnsExplicitWidthPixels = 0;
 
-						for (int i = 0; i < cell->columnSpan; i++)
+						for (int i = 0; i < span; i++)
 						{
 							columnsPreferredWidth += data->columns[cell->columnIndex + i].preferredWidth;
 							columnsExplicitWidthPercentage += data->columns[cell->columnIndex + i].explicitWidthPercentage;
@@ -284,23 +462,36 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 
 						if (columnsPreferredWidth < preferredWidth)
 						{
-							for (int i = 0; i < cell->columnSpan; i++)
+							int add = (preferredWidth - columnsPreferredWidth + span - 1) / span;
+
+							for (int i = 0; i < span; i++)
 							{
-								data->columns[cell->columnIndex + i].preferredWidth += (preferredWidth - columnsPreferredWidth) / cell->columnSpan;
+								data->columns[cell->columnIndex + i].preferredWidth += add;
 							}
 						}
+
 						if (columnsExplicitWidthPercentage < explicitWidthPercentage)
 						{
-							for (int i = 0; i < cell->columnSpan; i++)
+							int add = (explicitWidthPercentage - columnsExplicitWidthPercentage + span - 1) / span;
+
+							for (int i = 0; i < span; i++)
 							{
-								data->columns[cell->columnIndex + i].explicitWidthPercentage += (explicitWidthPercentage - columnsExplicitWidthPercentage) / cell->columnSpan;
+								data->columns[cell->columnIndex + i].explicitWidthPercentage += add;
+
+								if (data->columns[cell->columnIndex + i].explicitWidthPercentage > 100)
+								{
+									data->columns[cell->columnIndex + i].explicitWidthPercentage = 100;
+								}
 							}
 						}
+
 						if (columnsExplicitWidthPixels < explicitWidth)
 						{
-							for (int i = 0; i < cell->columnSpan; i++)
+							int add = (explicitWidth - columnsExplicitWidthPixels + span - 1) / span;
+
+							for (int i = 0; i < span; i++)
 							{
-								data->columns[cell->columnIndex + i].explicitWidthPixels += (explicitWidth - columnsExplicitWidthPixels) / cell->columnSpan;
+								data->columns[cell->columnIndex + i].explicitWidthPixels += add;
 							}
 						}
 					}
@@ -338,6 +529,12 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 				{
 					data->columns[i].calculatedWidth = data->columns[i].preferredWidth;
 				}
+
+				if (data->columns[i].calculatedWidth < 0)
+				{
+					data->columns[i].calculatedWidth = 0;
+				}
+
 				totalPreferredWidth += data->columns[i].calculatedWidth;
 			}
 
@@ -356,7 +553,9 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 						if (desiredWidth != data->columns[i].calculatedWidth)
 						{
 							totalPreferredWidth -= data->columns[i].calculatedWidth;
+
 							long z = data->columns[i].explicitWidthPercentage;
+
 							if (z >= 100)
 							{
 								data->columns[i].calculatedWidth = totalPreferredWidth;
@@ -365,6 +564,12 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 							{
 								data->columns[i].calculatedWidth = (z * totalPreferredWidth) / (100 - z);
 							}
+
+							if (data->columns[i].calculatedWidth < 0)
+							{
+								data->columns[i].calculatedWidth = 0;
+							}
+
 							totalPreferredWidth += data->columns[i].calculatedWidth;
 							changesMade = true;
 						}
@@ -372,7 +577,9 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 				}
 
 				if (!changesMade)
+				{
 					break;
+				}
 			}
 
 			if (totalPreferredWidth <= maxAvailableWidthForCells)
@@ -393,6 +600,12 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 			{
 				data->totalWidth = layout.MaxAvailableWidth();
 			}
+
+			if (data->totalWidth < 0)
+			{
+				data->totalWidth = 0;
+			}
+
 			node->size.x = data->totalWidth;
 
 			int maxAvailableWidthForCells = node->size.x - totalCellSpacing;
@@ -400,6 +613,11 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 			int totalUnsetWidth = 0;
 			int minUnsetWidth = 0;
 			minCellWidth = data->numColumns ? data->totalWidth / (data->numColumns * 2) : 0;
+
+			if (minCellWidth < 0)
+			{
+				minCellWidth = 0;
+			}
 
 			if (maxAvailableWidthForCells < 0)
 			{
@@ -427,6 +645,11 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 					data->columns[i].calculatedWidth = data->columns[i].explicitWidthPixels;
 				}
 				else
+				{
+					data->columns[i].calculatedWidth = 0;
+				}
+
+				if (data->columns[i].calculatedWidth < 0)
 				{
 					data->columns[i].calculatedWidth = 0;
 				}
@@ -484,6 +707,11 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 							calculatedWidth = data->columns[i].preferredWidth;
 						}
 
+						if (calculatedWidth < 0)
+						{
+							calculatedWidth = 0;
+						}
+
 						data->columns[i].calculatedWidth = calculatedWidth;
 						percentUsed += calculatedWidth;
 					}
@@ -526,6 +754,12 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 					{
 						data->columns[i].calculatedWidth = ((long)widthForSetCells * data->columns[i].calculatedWidth) / totalSetWidth;
 					}
+
+					if (data->columns[i].calculatedWidth < 0)
+					{
+						data->columns[i].calculatedWidth = 0;
+					}
+
 					totalCellsWidth += data->columns[i].calculatedWidth;
 				}
 			}
@@ -537,6 +771,12 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 					{
 						data->columns[i].calculatedWidth = ((long)widthRemaining * data->columns[i].preferredWidth) / totalUnsetWidth;
 					}
+
+					if (data->columns[i].calculatedWidth < 0)
+					{
+						data->columns[i].calculatedWidth = 0;
+					}
+
 					totalCellsWidth += data->columns[i].calculatedWidth;
 				}
 			}
@@ -576,7 +816,10 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 					targetColumn = data->numColumns - 1;
 				}
 
-				data->columns[targetColumn].calculatedWidth += extra;
+				if (targetColumn >= 0 && targetColumn < data->numColumns)
+				{
+					data->columns[targetColumn].calculatedWidth += extra;
+				}
 			}
 		}
 
@@ -612,6 +855,8 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 		data->state = Data::FinishedLayout;
 	}
 
+	node->size.y = 0;
+
 	for (TableRowNode::Data* row = data->firstRow; row; row = row->nextRow)
 	{
 		if (!row->nextRow)
@@ -622,7 +867,16 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 		}
 	}
 
-	layout.tableDepth--;
+	if (node->size.y < 0)
+	{
+		node->size.y = 0;
+	}
+
+	if (layout.tableDepth > 0)
+	{
+		layout.tableDepth--;
+	}
+
 	layout.PadVertical(node->size.y);
 	layout.BreakNewLine();
 }
@@ -662,6 +916,7 @@ void TableRowNode::BeginLayoutContext(Layout& layout, Node* node)
 						}
 					}
 				}
+
 				data->rowIndex = tableData->numRows;
 				tableData->numRows++;
 			}
@@ -691,6 +946,7 @@ void TableRowNode::EndLayoutContext(Layout& layout, Node* node)
 		if (!tableData->IsGeneratingLayout())
 		{
 			node->size.y = 0;
+
 			for (TableCellNode::Data* cellData = data->firstCell; cellData; cellData = cellData->nextCell)
 			{
 				int cellBottom = cellData->anchor.y + cellData->size.y;
@@ -699,10 +955,17 @@ void TableRowNode::EndLayoutContext(Layout& layout, Node* node)
 					node->size.y = cellBottom - node->anchor.y;
 				}
 			}
+
+			if (node->size.y < 0)
+			{
+				node->size.y = 0;
+			}
+
 			for (TableCellNode::Data* cellData = data->firstCell; cellData; cellData = cellData->nextCell)
 			{
 				cellData->size.y = node->size.y;
 			}
+
 			layout.PadVertical(node->size.y + tableData->cellSpacing);
 		}
 	}
@@ -779,10 +1042,25 @@ void TableCellNode::BeginLayoutContext(Layout& layout, Node* node)
 		{
 			node->anchor = layout.Cursor();
 
-			node->size.x = tableData->columns[data->columnIndex].calculatedWidth;
-			for (int n = 1; n < data->columnSpan && n < tableData->numColumns; n++)
+			int span = ClampCellColumnSpan(tableData, data);
+
+			if (!span)
 			{
-				node->size.x += tableData->columns[data->columnIndex + n].calculatedWidth + tableData->cellSpacing;
+				node->size.x = 0;
+			}
+			else
+			{
+				node->size.x = tableData->columns[data->columnIndex].calculatedWidth;
+
+				for (int n = 1; n < span; n++)
+				{
+					node->size.x += tableData->columns[data->columnIndex + n].calculatedWidth + tableData->cellSpacing;
+				}
+			}
+
+			if (node->size.x < 0)
+			{
+				node->size.x = 0;
 			}
 
 			layout.RestrictHorizontal(node->size.x);
@@ -811,9 +1089,19 @@ void TableCellNode::EndLayoutContext(Layout& layout, Node* node)
 		node->CalculateEncapsulatingRect(rect);
 		node->size.y = rect.y + rect.height + tableData->cellPadding - node->anchor.y;
 
+		if (node->size.y < 0)
+		{
+			node->size.y = 0;
+		}
+
 		if (tableData->IsGeneratingLayout())
 		{
 			node->size.x = rect.width;
+
+			if (node->size.x < 0)
+			{
+				node->size.x = 0;
+			}
 		}
 	}
 
@@ -842,6 +1130,11 @@ void TableCellNode::Draw(DrawContext& context, Node* node)
 		int w = node->size.x;
 		int h = node->size.y;
 
+		if (w <= 0 || h <= 0)
+		{
+			return;
+		}
+
 		bool needsFill = context.surface->format != DrawSurface::Format_1BPP
 			&& data->bgColour != TRANSPARENT_COLOUR_VALUE
 			&& data->bgColour != tableData->bgColour;
@@ -850,9 +1143,14 @@ void TableCellNode::Draw(DrawContext& context, Node* node)
 		{
 			context.surface->HLine(context, x, y, w, borderColour);
 			context.surface->HLine(context, x, y + h - 1, w, borderColour);
-			context.surface->VLine(context, x, y + 1, h - 2, borderColour);
-			context.surface->VLine(context, x + w - 1, y + 1, h - 2, borderColour);
-			if (needsFill)
+
+			if (h > 2)
+			{
+				context.surface->VLine(context, x, y + 1, h - 2, borderColour);
+				context.surface->VLine(context, x + w - 1, y + 1, h - 2, borderColour);
+			}
+
+			if (needsFill && w > 2 && h > 2)
 			{
 				context.surface->FillRect(context, x + 1, y + 1, w - 2, h - 2, data->bgColour);
 			}
