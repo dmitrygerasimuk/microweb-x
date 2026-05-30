@@ -137,6 +137,14 @@ public:
 
 	virtual void* Allocate(size_t numBytes)
 	{
+
+		if (stickyErrorFlag != Error_None)
+
+	{
+		errorFlag = stickyErrorFlag;
+		return NULL;
+	}
+	
 		if (numBytes == 0)
 		{
 			numBytes = 1;
