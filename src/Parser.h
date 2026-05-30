@@ -104,11 +104,10 @@ public:
 private:
 	void ParseChar(char c);
 	void UnwindContextStack();
-		bool IsOutOfMemory();
+	bool IsOutOfMemory();
 	bool CheckOOM();
 	void AbortOutOfMemory();
 	bool CanUseCurrentContext();
-	
 
 	// Optional end tag handling for old HTML pages:
 	// <dt>, <dd>, <li>, <p> are often not explicitly closed.
@@ -116,6 +115,17 @@ private:
 	void AutoCloseDefinitionItemBeforeOpen(const char* tagName);
 	void AutoCloseListItemBeforeOpen(const char* tagName);
 	void AutoCloseParagraphBeforeOpen(const char* tagName);
+
+	// Optional table tag handling for old/malformed HTML pages:
+	// <td>/<th> may appear without <tr>, and new <tr>/<td> often
+	// implicitly closes the previous row/cell.
+	void AutoCloseTableBeforeOpen(const char* tagName);
+	void AutoCloseTableBeforeClose(const char* tagName);
+	const HTMLTagHandler* FindOpenTagInCurrentTable(const char* tagNameA, const char* tagNameB = nullptr);
+	bool IsInsideCurrentTable() const;
+	bool IsInsideTableRowInCurrentTable() const;
+	void CloseInvalidContextsUntilTable();
+	void EnsureImplicitTableRow();
 
 	//HTMLNode* CreateNode(HTMLNode::NodeType nodeType, HTMLNode* parentNode);
 	void AppendTextBuffer(char c);

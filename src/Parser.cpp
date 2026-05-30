@@ -240,6 +240,241 @@ void HTMLParser::AutoCloseParagraphBeforeOpen(const char* tagName)
 	}
 }
 
+
+const HTMLTagHandler* HTMLParser::FindOpenTagInCurrentTable(const char* tagNameA, const char* tagNameB)
+{
+	for (Stack<HTMLParseContext>::Entry* entry = contextStack.top; entry; entry = entry->prev)
+	{
+		const HTMLTagHandler* tag = entry->obj.tag;
+
+		if (!tag)
+		{
+			continue;
+		}
+
+		if (IsTagName(tag, "table"))
+		{
+			return nullptr;
+		}
+
+		if (IsTagName(tag, tagNameA) || (tagNameB && IsTagName(tag, tagNameB)))
+		{
+			return tag;
+		}
+	}
+
+	return nullptr;
+}
+
+bool HTMLParser::IsInsideCurrentTable() const
+{
+	for (Stack<HTMLParseContext>::Entry* entry = contextStack.top; entry; entry = entry->prev)
+	{
+		const HTMLTagHandler* tag = entry->obj.tag;
+
+		if (!tag)
+		{
+			continue;
+		}
+
+		if (IsTagName(tag, "table"))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+bool HTMLParser::IsInsideTableRowInCurrentTable() const
+{
+	for (Stack<HTMLParseContext>::Entry* entry = contextStack.top; entry; entry = entry->prev)
+	{
+		const HTMLTagHandler* tag = entry->obj.tag;
+
+		if (!tag)
+		{
+			continue;
+		}
+
+		if (IsTagName(tag, "tr"))
+		{
+			return true;
+		}
+
+		if (IsTagName(tag, "table"))
+		{
+			return false;
+		}
+	}
+
+	return false;
+}
+
+void HTMLParser::CloseInvalidContextsUntilTable()
+{
+	while (contextStackSize >= 0 && contextStack.top)
+	{
+		const HTMLTagHandler* tag = contextStack.top->obj.tag;
+
+		if (!tag)
+		{
+			return;
+		}
+
+		if (IsTagName(tag, "table"))
+		{
+			return;
+		}
+
+		PopContext(tag);
+	}
+}
+
+void HTMLParser::EnsureImplicitTableRow()
+{
+	if (!IsInsideCurrentTable())
+	{
+		return;
+	}
+
+	if (IsInsideTableRowInCurrentTable())
+	{
+		return;
+	}
+
+	// If malformed content opened FONT/B/A/etc directly under TABLE,
+	// close it before creating the implicit row. Otherwise TR would become
+	// a child of that invalid wrapper instead of a direct child of TABLE.
+	CloseInvalidContextsUntilTable();
+
+	const HTMLTagHandler* trTag = DetermineTag("tr");
+	if (trTag)
+{
+	char emptyAttrs[] = "";
+	trTag->Open(*this, emptyAttrs);
+}
+}
+
+void HTMLParser::AutoCloseTableBeforeOpen(const char* tagName)
+{
+	if (!tagName || !*tagName)
+	{
+		return;
+	}
+
+	// Old HTML permits:
+	//   <table><td>...
+	// Browsers implicitly create TR.
+	if (!stricmp(tagName, "td") || !stricmp(tagName, "th"))
+	{
+		// New TD/TH implicitly closes previous TD/TH in the same table.
+		while (true)
+		{
+			const HTMLTagHandler* cellTag = FindOpenTagInCurrentTable("td", "th");
+			if (!cellTag)
+			{
+				break;
+			}
+
+			PopContext(cellTag);
+		}
+
+		EnsureImplicitTableRow();
+		return;
+	}
+
+	if (!stricmp(tagName, "tr"))
+	{
+		// New TR implicitly closes any open cell and the previous row.
+		while (true)
+		{
+			const HTMLTagHandler* cellTag = FindOpenTagInCurrentTable("td", "th");
+			if (!cellTag)
+			{
+				break;
+			}
+
+			PopContext(cellTag);
+		}
+
+		while (true)
+		{
+			const HTMLTagHandler* rowTag = FindOpenTagInCurrentTable("tr");
+			if (!rowTag)
+			{
+				break;
+			}
+
+			PopContext(rowTag);
+		}
+
+		return;
+	}
+
+	// These tags cannot legally appear inside a cell as children of that cell's
+	// content. In malformed old pages they often mean "the table section ended".
+	if (!stricmp(tagName, "table"))
+	{
+		// Nested tables are valid inside TD/TH, so do not auto-close cells here.
+		return;
+	}
+}
+
+void HTMLParser::AutoCloseTableBeforeClose(const char* tagName)
+{
+	if (!tagName || !*tagName)
+	{
+		return;
+	}
+
+	if (!stricmp(tagName, "tr"))
+	{
+		// </tr> also closes an open cell.
+		while (true)
+		{
+			const HTMLTagHandler* cellTag = FindOpenTagInCurrentTable("td", "th");
+			if (!cellTag)
+			{
+				break;
+			}
+
+			PopContext(cellTag);
+		}
+
+		return;
+	}
+
+	if (!stricmp(tagName, "table"))
+	{
+		// </table> closes pending TD/TH and TR first.
+		while (true)
+		{
+			const HTMLTagHandler* cellTag = FindOpenTagInCurrentTable("td", "th");
+			if (!cellTag)
+			{
+				break;
+			}
+
+			PopContext(cellTag);
+		}
+
+		while (true)
+		{
+			const HTMLTagHandler* rowTag = FindOpenTagInCurrentTable("tr");
+			if (!rowTag)
+			{
+				break;
+			}
+
+			PopContext(rowTag);
+		}
+
+		return;
+	}
+}
+
+
 void HTMLParser::AutoCloseOptionalTagsBeforeOpen(const char* tagName)
 {
 	if (!tagName || !*tagName || contextStackSize < 0)
@@ -247,6 +482,7 @@ void HTMLParser::AutoCloseOptionalTagsBeforeOpen(const char* tagName)
 		return;
 	}
 
+	AutoCloseTableBeforeOpen(tagName);
 	AutoCloseDefinitionItemBeforeOpen(tagName);
 	AutoCloseListItemBeforeOpen(tagName);
 	AutoCloseParagraphBeforeOpen(tagName);
@@ -825,8 +1061,15 @@ void HTMLParser::FlushTextBuffer()
 
 				if (isCloseTag)
 				{
+					AutoCloseTableBeforeClose(tagStr);
+
+					if (CheckOOM() || parseState == ParseFinished)
+					{
+						break;
+					}
+
 					tagHandler->Close(*this);
-				}
+				}	
 				else
 				{
 					AutoCloseOptionalTagsBeforeOpen(tagStr);
