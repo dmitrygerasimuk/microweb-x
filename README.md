@@ -169,6 +169,125 @@ For example `MICROWEB -noems http://68k.news` will load the 68k.news website on 
 TLS encryption is currently not supported which means that only HTTP servers can be accessed directly. There are some options for HTTPS sites:
 * Use a proxy server such as [retro-proxy](https://github.com/DrKylstein/retro-proxy) which converts HTTPS to HTTP. You can configure a proxy server by setting the HTTP_PROXY environment variable before running MicroWeb. e.g. `SET HTTP_PROXY=192.168.0.50:8000`
 * Use the [FrogFind!](http://www.frogfind.com) web service to view a stripped down version of a site. If MicroWeb is redirected to an HTTPS site then it will generate a FrogFind link for your convenience.
+* Webone is working good, just set HTTP_PROXY
+* Added experimental support for Crypto Ancienne
+
+
+## HTTPS through Crypto Ancienne / carl
+
+MicroWeb-X can use [Crypto Ancienne](https://github.com/classilla/cryanc) through its `carl` helper to access `https://` URLs without doing TLS on the DOS machine itself.
+
+This is different from a rewriting proxy. MicroWeb-X still sends a normal HTTP-style request, but for HTTPS URLs it forwards the full `https://` URL to the `carl` proxy. The proxy performs the TLS connection on a modern machine and returns a plain HTTP response back to MicroWeb-X.
+
+This is useful for old DOS machines that do not have the CPU time or memory needed for TLS, while still keeping the browser side simple.
+
+### Building carl
+
+On a modern machine on the same network as the DOS machine:
+
+```sh
+git clone https://github.com/classilla/cryanc.git
+cd cryanc
+gcc -O3 -o carl carl.c
+```
+
+You can test it directly with:
+
+```sh
+./carl -i https://example.com/
+```
+
+### Running carl through socat
+
+`carl` is not a long-running proxy server by itself. It is designed to handle one request through standard input and standard output, so it needs to be run behind a small TCP wrapper such as `socat`.
+
+A convenient setup is to create a small wrapper script.
+
+Create `carl-wrap.sh`:
+
+```sh
+#!/bin/sh
+
+/home/dmitry/cryanc/carl -t -p -s 2>>/tmp/carl.err
+rc=$?
+
+echo "$(date) carl exited rc=$rc" >> /tmp/carl-exit.log
+
+exit 0
+```
+
+Make it executable:
+
+```sh
+chmod +x /home/dmitry/cryanc/carl-wrap.sh
+```
+
+Then create `run.sh`:
+
+```sh
+socat -d -d TCP-LISTEN:8765,bind=0.0.0.0,reuseaddr,fork EXEC:/home/dmitry/cryanc/carl-wrap.sh
+```
+
+Run it:
+
+```sh
+./run.sh
+```
+
+The `-p` option puts `carl` into proxy mode. The `-s` option makes replies friendlier for old HTTP/1.0 clients. The `-t` option disables the default timeout, which is useful when testing from slow machines or emulators.
+
+The wrapper always exits with status `0`, even if one particular `carl` request fails. This prevents a single bad URL or failed TLS request from stopping the whole `socat` listener.
+
+You can check the logs with:
+
+```sh
+tail -f /tmp/carl-exit.log /tmp/carl.err
+```
+
+### Configuring MicroWeb-X
+
+On the DOS machine, set `CRYPTO_PROXY` to the IP address and port of the machine running `carl`.
+
+For example, if the proxy machine is `192.168.1.14` and `socat` is listening on port `8765`:
+
+```bat
+SET CRYPTO_PROXY=192.168.1.14:8765
+MICROWEB.EXE https://example.com/
+```
+
+When `CRYPTO_PROXY` is set, MicroWeb-X will send `https://` requests to the Crypto Ancienne proxy instead of trying to connect directly to port 443.
+
+Internally, the request sent to the proxy looks like this:
+
+```http
+GET https://example.com/ HTTP/1.0
+Host: example.com
+User-Agent: MicroWeb-X
+Connection: close
+
+```
+
+The DOS machine only talks plain HTTP to the proxy. The TLS connection is handled by `carl` on the modern machine.
+
+### Testing the proxy from another machine
+
+You can test the proxy without MicroWeb-X by sending a raw request:
+
+```sh
+printf 'GET https://example.com/ HTTP/1.0\r\nHost: example.com\r\nConnection: close\r\n\r\n' | nc 192.168.1.14 8765
+```
+
+If the proxy is working, it should return a normal HTTP response and the HTML from `example.com`.
+
+### Security notes
+
+Do not expose this proxy to the public internet. The example above listens on `0.0.0.0`, which means all network interfaces. This is convenient on a local network, but it can become an open proxy if the port is reachable from outside.
+
+Use it only on a trusted LAN, or restrict access with a firewall.
+
+Crypto Ancienne / `carl` is intended as a practical compatibility layer for old machines. It should not be treated as a full high-security TLS solution.
+
+
 
 ## Getting started
 Check out the [releases page](https://github.com/jhhoward/MicroWeb/releases) which will include a pre-built binary. Also available are FreeDOS boot disk images for 360K and 720K floppies, which are configured to work with a NE2000 network adapter. These boot images can be used in an emulator such as [PCem](https://pcem-emulator.co.uk/).
