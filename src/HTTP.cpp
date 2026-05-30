@@ -108,6 +108,7 @@ static void StripFragment(char* text)
 	}
 }
 
+
 static bool CopyHostPort(char* outHost, int outHostLength, uint16_t& outPort, const char* source, uint16_t defaultPort)
 {
 	if (!source || !*source)
@@ -133,6 +134,180 @@ static bool CopyHostPort(char* outHost, int outHostLength, uint16_t& outPort, co
 
 	return outHost[0] != '\0';
 }
+
+
+static bool IsDigitString(const char* text)
+{
+	if (!text || !*text)
+	{
+		return false;
+	}
+
+	while (*text)
+	{
+		if (!isdigit((unsigned char)*text))
+		{
+			return false;
+		}
+		text++;
+	}
+
+	return true;
+}
+
+static bool ParseIPv4Address(const char* host, unsigned char& a, unsigned char& b, unsigned char& c, unsigned char& d)
+{
+	if (!host || !*host)
+	{
+		return false;
+	}
+
+	unsigned int parts[4];
+	const char* p = host;
+
+	for (int n = 0; n < 4; n++)
+	{
+		if (!isdigit((unsigned char)*p))
+		{
+			return false;
+		}
+
+		unsigned int value = 0;
+		int digits = 0;
+
+		while (isdigit((unsigned char)*p))
+		{
+			value = value * 10 + (*p - '0');
+			if (value > 255)
+			{
+				return false;
+			}
+
+			p++;
+			digits++;
+
+			if (digits > 3)
+			{
+				return false;
+			}
+		}
+
+		parts[n] = value;
+
+		if (n < 3)
+		{
+			if (*p != '.')
+			{
+				return false;
+			}
+			p++;
+		}
+	}
+
+	if (*p != '\0')
+	{
+		return false;
+	}
+
+	a = (unsigned char)parts[0];
+	b = (unsigned char)parts[1];
+	c = (unsigned char)parts[2];
+	d = (unsigned char)parts[3];
+	return true;
+}
+
+static bool HostEndsWith(const char* host, const char* suffix)
+{
+	size_t hostLength = strlen(host);
+	size_t suffixLength = strlen(suffix);
+
+	if (hostLength < suffixLength)
+	{
+		return false;
+	}
+
+	return !stricmp(host + hostLength - suffixLength, suffix);
+}
+
+static bool IsLocalHostName(const char* host)
+{
+	if (!host || !*host)
+	{
+		return false;
+	}
+
+	if (!stricmp(host, "localhost"))
+	{
+		return true;
+	}
+
+	if (HostEndsWith(host, ".local") ||
+		HostEndsWith(host, ".lan") ||
+		HostEndsWith(host, ".home") ||
+		HostEndsWith(host, ".internal"))
+	{
+		return true;
+	}
+
+	// Plain single-label names are usually local LAN hosts:
+	// http://router/, http://dosbox/, http://nas/
+	if (!strchr(host, '.'))
+	{
+		return true;
+	}
+
+	return false;
+}
+
+static bool IsLocalAddress(const char* host)
+{
+	unsigned char a, b, c, d;
+
+	if (ParseIPv4Address(host, a, b, c, d))
+	{
+		// 127.0.0.0/8 loopback
+		if (a == 127)
+		{
+			return true;
+		}
+
+		// 10.0.0.0/8 private
+		if (a == 10)
+		{
+			return true;
+		}
+
+		// 172.16.0.0/12 private
+		if (a == 172 && b >= 16 && b <= 31)
+		{
+			return true;
+		}
+
+		// 192.168.0.0/16 private
+		if (a == 192 && b == 168)
+		{
+			return true;
+		}
+
+		// 169.254.0.0/16 link-local
+		if (a == 169 && b == 254)
+		{
+			return true;
+		}
+
+		// 0.0.0.0 and current-network style addresses should not go to proxy.
+		if (a == 0)
+		{
+			return true;
+		}
+
+		return false;
+	}
+
+	return IsLocalHostName(host);
+}
+
+
 
 HTTPRequest::HTTPRequest()
 	: status(HTTPRequest::Stopped),
@@ -544,6 +719,15 @@ void HTTPRequest::Open(RequestType type, char* inURL, HTTPOptions* options)
 	usingProxyRequest = false;
 	usingCryptoProxy = false;
 
+	bool bypassProxy = IsLocalAddress(hostname);
+
+	if (bypassProxy && App::config.networkStats)
+	{
+		App::LogNetworkStats("proxy-bypass reason=local host=\"%.80s\" url=\"%.120s\"",
+			hostname,
+			url.url);
+	}
+
 	if (urlIsHTTPS)
 	{
 		const char* cryptoProxy = getenv("CRYPTO_PROXY");
@@ -569,7 +753,7 @@ void HTTPRequest::Open(RequestType type, char* inURL, HTTPOptions* options)
 	}
 	else
 	{
-		const char* httpProxy = getenv("HTTP_PROXY");
+		const char* httpProxy = bypassProxy ? NULL : getenv("HTTP_PROXY");
 
 		if (httpProxy && *httpProxy)
 		{
