@@ -79,6 +79,11 @@ void Node::AddChild(Node* child)
 
 void Node::InsertSibling(Node* sibling)
 {
+	if (!sibling)
+	{
+		return;
+	}
+
 	sibling->styleHandle = styleHandle;
 	sibling->parent = parent;
 	sibling->next = next;
