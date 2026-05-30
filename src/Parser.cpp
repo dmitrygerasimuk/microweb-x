@@ -252,64 +252,142 @@ void HTMLParser::AutoCloseOptionalTagsBeforeOpen(const char* tagName)
 	AutoCloseParagraphBeforeOpen(tagName);
 }
 
-void HTMLParser::PushContext(Node* node, const HTMLTagHandler* tag)
+
+bool HTMLParser::IsOutOfMemory()
 {
-	if (!node)
+	return MemoryManager::pageAllocator.GetError() != LinearAllocator::Error_None;
+}
+
+bool HTMLParser::CheckOOM()
+{
+	if (IsOutOfMemory())
+	{
+		AbortOutOfMemory();
+		return true;
+	}
+
+	return false;
+}
+
+void HTMLParser::AbortOutOfMemory()
+{
+	if (parseState == ParseFinished)
 	{
 		return;
 	}
 
+	MemoryDebugLog("PARSER OOM abort state=%d text=%u stack=%d err=%u",
+		(int)parseState,
+		(unsigned)textBufferSize,
+		(int)contextStackSize,
+		(unsigned)MemoryManager::pageAllocator.GetError());
+
+	page.GetApp().ui.SetStatusMessage("Out of memory loading page", StatusBarNode::GeneralStatus);
+
+	textBufferSize = 0;
+	textBuffer[0] = '\0';
+
+	UnwindContextStack();
+
+	parseState = ParseFinished;
+	page.layout.MarkParsingComplete();
+	page.GetApp().pageLoadTask.Stop();
+}
+
+bool HTMLParser::CanUseCurrentContext()
+{
+	if (parseState == ParseFinished)
+	{
+		return false;
+	}
+
+	if (contextStackSize < 0 || contextStack.top == NULL)
+	{
+		return false;
+	}
+
+	return contextStack.top->obj.node != NULL;
+}
+
+
+void HTMLParser::PushContext(Node* node, const HTMLTagHandler* tag)
+{
+	if (!node || CheckOOM())
+	{
+		return;
+	}
+
+	SectionElement::Type parentSection = SectionElement::Document;
+
 	if (contextStackSize >= 0)
 	{
+		if (!CanUseCurrentContext())
+		{
+			return;
+		}
+
+		parentSection = CurrentSection();
+
 		Node* parentNode = CurrentContext().node;
 		parentNode->AddChild(node);
+
+		if (CheckOOM())
+		{
+			return;
+		}
+
 		node->Handler().ApplyStyle(node);
 	}
 
 	if (!contextStack.Push())
 	{
+		CheckOOM();
 		return;
 	}
+
 	contextStackSize++;
 
 	contextStack.Top().node = node;
-contextStack.Top().tag = tag;
-contextStack.Top().pushedPreLine = false;
-contextStack.Top().parseSection = contextStackSize > 0 ? CurrentSection() : SectionElement::Document;
+	contextStack.Top().tag = tag;
+	contextStack.Top().pushedPreLine = false;
+	contextStack.Top().parseSection = contextStackSize > 0 ? parentSection : SectionElement::Document;
 
-if (node->type == Node::Section)
-{
-	SectionElement::Data* data = static_cast<SectionElement::Data*>(node);
-	contextStack.Top().parseSection = data->type;
-}
+	if (node->type == Node::Section)
+	{
+		SectionElement::Data* data = static_cast<SectionElement::Data*>(node);
+		contextStack.Top().parseSection = data->type;
+	}
+
 	//node->Handler().BeginLayoutContext(page.layout, node);
 }
 
+
 void HTMLParser::PopContext(const HTMLTagHandler* tag)
 {
-	if (contextStackSize >= 0)
+	if (parseState == ParseFinished || contextStackSize < 0)
 	{
-		bool hasEntry = false;
+		return;
+	}
 
-		// Check that the context stack has this tag (in case of malformed HTML)
-		for (Stack<HTMLParseContext>::Entry* entry = contextStack.top; entry; entry = entry->prev)
-		{
-			if (entry->obj.tag == tag)
-			{
-				hasEntry = true;
-				break;
-			}
-		}
+	bool hasEntry = false;
 
-		if (!hasEntry)
+	// Check that the context stack has this tag (in case of malformed HTML)
+	for (Stack<HTMLParseContext>::Entry* entry = contextStack.top; entry; entry = entry->prev)
+	{
+		if (entry->obj.tag == tag)
 		{
-			return;
+			hasEntry = true;
+			break;
 		}
 	}
 
+	if (!hasEntry)
+	{
+		return;
+	}
+
 	// Keep popping contexts until we get to the matching tag
-// Keep popping contexts until we get to the matching tag
-	while(contextStackSize >= 0)
+	while (contextStackSize >= 0)
 	{
 		HTMLParseContext& parseContext = contextStack.Top();
 
@@ -332,9 +410,9 @@ void HTMLParser::PopContext(const HTMLTagHandler* tag)
 			// If the stack is emptied then we have finished parsing the document
 			if (contextStackSize == 0 && poppedSection == SectionElement::HTML)
 			{
-	#ifdef WIN32
+#ifdef WIN32
 				page.DebugDumpNodeGraph();
-	#endif
+#endif
 				//Finish();
 				//page.GetApp().pageRenderer.RefreshAll();
 				//page.GetApp().pageRenderer.MarkPageLayoutComplete();
@@ -343,21 +421,49 @@ void HTMLParser::PopContext(const HTMLTagHandler* tag)
 			return;
 		}
 	}
-		Platform::FatalError("Error popping context in HTML parser");
-	}
+
+	MemoryDebugLog("PARSER pop-context failed tag=%p stack=%d state=%d err=%u",
+		tag,
+		(int)contextStackSize,
+		(int)parseState,
+		(unsigned)MemoryManager::pageAllocator.GetError());
+}
 
 void HTMLParser::Finish()
 {
-	MemoryDebugLog("BOOT parser finish begin state=%d text=%u", parseState, (unsigned)textBufferSize);
-	FlushTextBuffer();
-	MemoryDebugLog("BOOT parser finish flushed");
+	if (parseState == ParseFinished)
+	{
+		return;
+	}
+
+	MemoryDebugLog("BOOT parser finish begin state=%d text=%u oom=%d",
+		parseState,
+		(unsigned)textBufferSize,
+		IsOutOfMemory() ? 1 : 0);
+
+	if (!IsOutOfMemory())
+	{
+		FlushTextBuffer();
+		MemoryDebugLog("BOOT parser finish flushed");
+	}
+	else
+	{
+		textBufferSize = 0;
+		textBuffer[0] = '\0';
+		MemoryDebugLog("BOOT parser finish skipped-flush-oom");
+	}
+
 	parseState = ParseFinished;
+
 	MemoryDebugLog("BOOT parser finish mark layout begin");
 	page.layout.MarkParsingComplete();
+
 	MemoryDebugLog("BOOT parser finish stop load begin");
 	page.GetApp().pageLoadTask.Stop();
+
 	MemoryDebugLog("BOOT parser finish done");
 }
+
 
 void HTMLParser::UnwindContextStack()
 {
@@ -492,19 +598,39 @@ void HTMLParser::AppendTextBuffer(char c)
 
 void HTMLParser::EmitText(const char* text)
 {
-	EmitNode(TextElement::Construct(MemoryManager::pageAllocator, text));
-}
-
-void HTMLParser::EmitNode(Node* node)
-{
-	if (!node)
+	if (CheckOOM())
 	{
 		return;
 	}
 
+	Node* node = TextElement::Construct(MemoryManager::pageAllocator, text);
+	if (!node)
+	{
+		CheckOOM();
+		return;
+	}
+
+	EmitNode(node);
+}
+
+
+void HTMLParser::EmitNode(Node* node)
+{
+	if (!node || CheckOOM())
+	{
+		return;
+	}
+
+	if (!CanUseCurrentContext())
+	{
+		return;
+	}
+
+	Node* currentContextNode = CurrentContext().node;
+
 	// Check if this is part of a table - if so, make sure we are in a cell
 	Node* tableContainer = nullptr;
-	for (Node* n = CurrentContext().node; n; n = n->parent.Get())
+	for (Node* n = currentContextNode; n; n = n->parent.Get())
 	{
 		if (n->type == Node::Table)
 		{
@@ -512,11 +638,12 @@ void HTMLParser::EmitNode(Node* node)
 			break;
 		}
 	}
+
 	if (tableContainer)
 	{
 		bool isInCell = false;
 
-		for (Node* n = CurrentContext().node; n != tableContainer; n = n->parent.Get())
+		for (Node* n = currentContextNode; n && n != tableContainer; n = n->parent.Get())
 		{
 			if (n->type == Node::TableCell)
 			{
@@ -532,28 +659,53 @@ void HTMLParser::EmitNode(Node* node)
 		}
 	}
 
-	Node* parentNode = CurrentContext().node;
+	Node* parentNode = currentContextNode;
 	parentNode->AddChild(node);
 
-	node->Handler().ApplyStyle(node);
+	if (CheckOOM())
+	{
+		return;
+	}
 
+	node->Handler().ApplyStyle(node);
 	page.layout.OnNodeEmitted(node);
 }
 
+
 void HTMLParser::EmitImage(Image* image, int imageWidth, int imageHeight)
 {
-	Node* node = ImageNode::Construct(MemoryManager::pageAllocator);
-	if (node)
+	if (CheckOOM())
 	{
-		node->size.x = imageWidth;
-		node->size.y = imageHeight;
-		EmitNode(node);
+		return;
 	}
+
+	Node* node = ImageNode::Construct(MemoryManager::pageAllocator);
+	if (!node)
+	{
+		CheckOOM();
+		return;
+	}
+
+	node->size.x = imageWidth;
+	node->size.y = imageHeight;
+	EmitNode(node);
 }
 
 
 void HTMLParser::FlushTextBuffer()
 {
+	if (parseState == ParseFinished)
+	{
+		textBufferSize = 0;
+		textBuffer[0] = '\0';
+		return;
+	}
+
+	if (CheckOOM())
+	{
+		return;
+	}
+
 	textBuffer[textBufferSize] = '\0';
 	
 	switch(parseState)
@@ -568,23 +720,44 @@ void HTMLParser::FlushTextBuffer()
 				if (optionContext)
 				{
 					OptionNode::Data* option = static_cast<OptionNode::Data*>(optionContext->node);
-					option->text = MemoryManager::pageAllocator.AllocString(textBuffer);
+					if (option)
+					{
+						option->text = MemoryManager::pageAllocator.AllocString(textBuffer);
+						if (CheckOOM())
+						{
+							return;
+						}
+					}
 				}
 				else if (buttonContext)
 				{
 					ButtonNode::Data* button = static_cast<ButtonNode::Data*>(buttonContext->node);
-					button->buttonText = MemoryManager::pageAllocator.AllocString(textBuffer);
+					if (button)
+					{
+						button->buttonText = MemoryManager::pageAllocator.AllocString(textBuffer);
+						if (CheckOOM())
+						{
+							return;
+						}
+					}
 				}
 				else
 				{
+					if (!CanUseCurrentContext())
+					{
+						break;
+					}
+
 					switch (CurrentSection())
 					{
 					case SectionElement::Title:
 						page.SetTitle(textBuffer);
 						break;
+
 					case SectionElement::Script:
 					case SectionElement::Style:
 						break;
+
 					default:
 					case SectionElement::Document:
 					case SectionElement::Body:
@@ -619,11 +792,13 @@ void HTMLParser::FlushTextBuffer()
 				{
 					attributeStr++;
 				}
+
 				if (*attributeStr)
 				{
 					*attributeStr = '\0';
 					attributeStr++;
 				}
+
 				// Support XHTML-style empty tags without a space before slash:
 				// <br/>, <hr/>, <img/>
 				int tagNameLen = (int)strlen(tagStr);
@@ -633,35 +808,64 @@ void HTMLParser::FlushTextBuffer()
 				}
 
 				const HTMLTagHandler* tagHandler = DetermineTag(tagStr);
-
-				// Special case when parsing <script> tag : just ignore all other tags until we have a closing </script>
-				if (CurrentSection() == SectionElement::Script)
+				if (!tagHandler)
 				{
-					if (!isCloseTag || stricmp(tagHandler->name, "script"))
+					break;
+				}
+
+				// Special case when parsing <script> tag: ignore all tags
+				// until we have a closing </script>.
+				if (CanUseCurrentContext() && CurrentSection() == SectionElement::Script)
+				{
+					if (!isCloseTag || !tagHandler->name || stricmp(tagHandler->name, "script"))
 					{
 						break;
 					}
 				}
 
 				if (isCloseTag)
-{
-	tagHandler->Close(*this);
-}
-else
-{
-	AutoCloseOptionalTagsBeforeOpen(tagStr);
+				{
+					tagHandler->Close(*this);
+				}
+				else
+				{
+					AutoCloseOptionalTagsBeforeOpen(tagStr);
 
-	HTMLParseContext& oldContext = CurrentContext();
-	tagHandler->Open(*this, attributeStr);
+					if (CheckOOM() || parseState == ParseFinished)
+					{
+						break;
+					}
 
-	if (&oldContext != &CurrentContext())
-	{
-		AttributeParser attributes(attributeStr);
-		while (attributes.Parse())
+					Stack<HTMLParseContext>::Entry* oldTop = contextStack.top;
+
+					tagHandler->Open(*this, attributeStr);
+
+					if (CheckOOM() || !CanUseCurrentContext())
+					{
+						break;
+					}
+
+					if (oldTop != contextStack.top)
+					{
+						AttributeParser attributes(attributeStr);
+
+						while (attributes.Parse())
 						{
+							if (CheckOOM() || !CanUseCurrentContext())
+							{
+								break;
+							}
+
+							Node* contextNode = CurrentContext().node;
+							if (!contextNode)
+							{
+								break;
+							}
+
 							if (!stricmp(attributes.Key(), "align"))
 							{
-								ElementStyle style = CurrentContext().node->GetStyle();
+								ElementStyle style = contextNode->GetStyle();
+
 								if (!stricmp(attributes.Value(), "center"))
 								{
 									style.alignment = ElementAlignment::Center;
@@ -674,24 +878,26 @@ else
 								{
 									style.alignment = ElementAlignment::Right;
 								}
-								CurrentContext().node->SetStyle(style);
+
+								contextNode->SetStyle(style);
 							}
-							if (!stricmp(attributes.Key(), "name"))
+							else if (!stricmp(attributes.Key(), "name"))
 							{
-								if (App::Get().ui.jumpTagName && !stricmp(attributes.Value(), App::Get().ui.jumpTagName + 1))
+								if (App::Get().ui.jumpTagName &&
+									!stricmp(attributes.Value(), App::Get().ui.jumpTagName + 1))
 								{
-									App::Get().ui.jumpNode = CurrentContext().node;
+									App::Get().ui.jumpNode = contextNode;
 								}
 							}
-							if (!stricmp(attributes.Key(), "class"))
+							else if (!stricmp(attributes.Key(), "class"))
 							{
-							    if (HasClassName(attributes.Value(), "qt") ||      // god forgive me 
-							        HasClassName(attributes.Value(), "pre") ||	   // give me more memory
-							        HasClassName(attributes.Value(), "code"))	   // for sane and tiny css parser 
-							    {
-							        preLine++;
-							        CurrentContext().pushedPreLine = true;
-							    }
+								if (HasClassName(attributes.Value(), "qt") ||
+									HasClassName(attributes.Value(), "pre") ||
+									HasClassName(attributes.Value(), "code"))
+								{
+									preLine++;
+									CurrentContext().pushedPreLine = true;
+								}
 							}
 						}
 					}
@@ -699,31 +905,51 @@ else
 			}
 		}		
 		break;
+
 		case ParseAmpersandEscape:
 		{
-			// Flush everything before the escape sequence started
+			// Flush everything before the escape sequence started.
 			if (escapeSequenceStartIndex)
 			{
 				textBufferSize = escapeSequenceStartIndex;
 				parseState = ParseText;
+
 				FlushTextBuffer();
+
+				if (parseState == ParseFinished || CheckOOM())
+				{
+					return;
+				}
+
 				parseState = ParseAmpersandEscape;
 				textBuffer[escapeSequenceStartIndex] = '&';
-				strcpy(textBuffer, textBuffer + escapeSequenceStartIndex);
+
+				memmove(textBuffer,
+					textBuffer + escapeSequenceStartIndex,
+					strlen(textBuffer + escapeSequenceStartIndex) + 1);
 			}
+
 			return;
 		}
 		break;
 
 		case ParsePlainText:
+		{
 			if(textBufferSize)
+			{
 				EmitText(textBuffer);
+			}
+		}
 		break;
+
+		default:
+			break;
 	}
 	
 	textBufferSize = 0;
 	textBuffer[0] = '\0';
 }
+
 
 static bool IsUTF8Charset(const char* charset)
 {
@@ -1065,7 +1291,7 @@ void HTMLParser::Write(const char* str)
 
 void HTMLParser::Parse(char* buffer, size_t count)
 {
-	while (count && MemoryManager::pageAllocator.GetError() == LinearAllocator::Error_None)
+	while (count && parseState != ParseFinished && !IsOutOfMemory())
 	{
 		char c = *buffer++;
 		count--;
@@ -1127,7 +1353,7 @@ void HTMLParser::Parse(char* buffer, size_t count)
 						const char* unicodeReplacement = GetUnicodeString(unicodePoint);
 						for (const char* s = unicodeReplacement; s && *s; s++)
 						{
-							ParseChar(*s);
+							ParseChar(*s); if (parseState == ParseFinished || IsOutOfMemory()) 	{break;}
 						}
 					}
 				}
@@ -1136,28 +1362,28 @@ void HTMLParser::Parse(char* buffer, size_t count)
 			case TextEncoding::ISO_8859_1:
 				for (const char* s = ISO_8859_1_Encoding.replacement[(unsigned char)c - 128]; s && *s; s++)
 				{
-					ParseChar(*s);
+					ParseChar(*s); if (parseState == ParseFinished || IsOutOfMemory()) 	{break;}
 				}
 				break;
 
 			case TextEncoding::ISO_8859_2:
 				for (const char* s = ISO_8859_2_Encoding.replacement[(unsigned char)c - 128]; s && *s; s++)
 				{
-					ParseChar(*s);
+					ParseChar(*s); if (parseState == ParseFinished || IsOutOfMemory()) 	{break;}
 				}
 				break;
 
 			case TextEncoding::CP1251:
 				for (const char* s = GetCP1251String((unsigned char)c); s && *s; s++)
 				{
-					ParseChar(*s);
+					ParseChar(*s); if (parseState == ParseFinished || IsOutOfMemory()) 	{break;}
 				}
 				break;
 
 			case TextEncoding::CP866:
 				for (const char* s = GetCP866String((unsigned char)c); s && *s; s++)
 				{
-					ParseChar(*s);
+					ParseChar(*s); if (parseState == ParseFinished || IsOutOfMemory()) 	{break;}
 				}
 				break;
 			}
@@ -1169,14 +1395,7 @@ void HTMLParser::Parse(char* buffer, size_t count)
 		}
 	}
 
-	if (MemoryManager::pageAllocator.GetError() && contextStackSize >= 0)
-	{
-		page.GetApp().ui.SetStatusMessage("Out of memory loading page", StatusBarNode::GeneralStatus);
-		textBufferSize = 0;
-		textBuffer[0] = '\0';
-		UnwindContextStack();
-		Finish();
-	}
+	CheckOOM();
 }
 
 void HTMLParser::SetTextEncoding(TextEncoding::Type newType)
@@ -1200,6 +1419,16 @@ void HTMLParser::PopPreFormatted()
 
 void HTMLParser::ParseChar(char c)
 {
+	if (parseState == ParseFinished)
+	{
+		return;
+	}
+
+	if (CheckOOM())
+	{
+		return;
+	}
+
 	switch(parseState)
 	{
 		case ParseText:
@@ -1302,12 +1531,15 @@ void HTMLParser::ParseChar(char c)
 			}
 
 			// Special case when parsing script tags : we just want to look for a script closing tag
-			if (CurrentSection() == SectionElement::Script && textBufferSize >= 7 && strnicmp(textBuffer, "/script", 7))
-			{
-				textBufferSize = 0;
-				textBuffer[0] = '\0';
-				parseState = ParseText;
-			}
+			if (CanUseCurrentContext() &&
+	CurrentSection() == SectionElement::Script &&
+	textBufferSize >= 7 &&
+	strnicmp(textBuffer, "/script", 7))
+{
+	textBufferSize = 0;
+	textBuffer[0] = '\0';
+	parseState = ParseText;
+}
 		}
 			
 		break;
@@ -1695,14 +1927,32 @@ bool HTMLParser::SetContentType(const char* contentType)
 			PushContext(StyleNode::ConstructFontStyle(MemoryManager::pageAllocator, FontStyle::Monospace, 0), nullptr);
 			PushPreFormatted();
 		}
-		else if (!stricmp(contentTypeParser.Key(), "image/gif") || !stricmp(contentTypeParser.Key(), "image/png") || !stricmp(contentTypeParser.Key(), "image/jpeg"))
-		{
-			isSupportedFormat = true;
-			ImageNode::Data* imageNode = ImageNode::Construct(MemoryManager::pageAllocator);
-			imageNode->source = MemoryManager::pageAllocator.AllocString(page.pageURL.url);
-			EmitNode(imageNode);
-			Finish();
-		}
+		else if (!stricmp(contentTypeParser.Key(), "image/gif") ||
+	!stricmp(contentTypeParser.Key(), "image/png") ||
+	!stricmp(contentTypeParser.Key(), "image/jpeg"))
+{
+	isSupportedFormat = true;
+
+	ImageNode::Data* imageNode = ImageNode::Construct(MemoryManager::pageAllocator);
+	if (!imageNode)
+	{
+		CheckOOM();
+		return false;
+	}
+
+	imageNode->source = MemoryManager::pageAllocator.AllocString(page.pageURL.url);
+	if (CheckOOM())
+	{
+		return false;
+	}
+
+	EmitNode(imageNode);
+
+	if (parseState != ParseFinished)
+	{
+		Finish();
+	}
+}
 		else if (!stricmp(contentTypeParser.Key(), "text/html"))
 		{
 			isSupportedFormat = true;

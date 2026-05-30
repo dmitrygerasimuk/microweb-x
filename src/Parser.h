@@ -104,6 +104,11 @@ public:
 private:
 	void ParseChar(char c);
 	void UnwindContextStack();
+		bool IsOutOfMemory();
+	bool CheckOOM();
+	void AbortOutOfMemory();
+	bool CanUseCurrentContext();
+	
 
 	// Optional end tag handling for old HTML pages:
 	// <dt>, <dd>, <li>, <p> are often not explicitly closed.
