@@ -8,14 +8,14 @@
 
 #define MAX_HTTP_COOKIES 8
 #define MAX_COOKIE_NAME_LENGTH 32
-#define MAX_COOKIE_VALUE_LENGTH 64
+#define MAX_COOKIE_VALUE_LENGTH 50
 #define MAX_COOKIE_PATH_LENGTH 32
 #define HTTP_ACTIVITY_DISPLAY_TICKS (CLOCKS_PER_SEC / 2)
 
 struct StoredCookie
 {
 	bool used;
-	char host[HOSTNAME_LEN];
+	char host[40];
 	char path[MAX_COOKIE_PATH_LENGTH];
 	char name[MAX_COOKIE_NAME_LENGTH];
 	char value[MAX_COOKIE_VALUE_LENGTH];
