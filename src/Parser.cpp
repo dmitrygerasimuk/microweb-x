@@ -625,6 +625,13 @@ void HTMLParser::FlushTextBuffer()
 					*attributeStr = '\0';
 					attributeStr++;
 				}
+				// Support XHTML-style empty tags without a space before slash:
+				// <br/>, <hr/>, <img/>
+				int tagNameLen = (int)strlen(tagStr);
+				if (tagNameLen > 0 && tagStr[tagNameLen - 1] == '/')
+				{
+					tagStr[tagNameLen - 1] = '\0';
+				}
 
 				const HTMLTagHandler* tagHandler = DetermineTag(tagStr);
 
