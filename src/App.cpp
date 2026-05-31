@@ -1414,34 +1414,186 @@ void App::OpenURL(HTTPRequest::RequestType requestType, const char* url, HTTPOpt
 	AddPageHistoryEntry(url);
 }
 
+static size_t SafeStringLength(const char* text, size_t maxLength)
+{
+	size_t length = 0;
+
+	if (!text)
+	{
+		return 0;
+	}
+
+	while (length < maxLength && text[length])
+	{
+		length++;
+	}
+
+	return length;
+}
+
+static long HistoryPtrOffset(const char* ptr, const char* base)
+{
+	return (long)(ptr - base);
+}
+
+static void LogHistoryState(const char* stage, const char* url, char* pageHistoryBuffer, char* pageHistoryPtr)
+{
+	MemoryDebugLog("HISTORY %s ptrOfs=%ld bufStart=%p ptr=%p url=\"%.96s\"",
+		stage,
+		HistoryPtrOffset(pageHistoryPtr, pageHistoryBuffer),
+		pageHistoryBuffer,
+		pageHistoryPtr,
+		url ? url : "");
+}
+
+
 void App::AddPageHistoryEntry(const char* url)
 {
 	if (!url || !*url)
 	{
+		MemoryDebugLog("HISTORY skip empty url=%p", url);
 		return;
 	}
 
-	size_t urlStringLength = strlen(url) + 1;
+	LogHistoryState("begin", url, pageHistoryBuffer, pageHistoryPtr);
+
+	if (pageHistoryPtr < pageHistoryBuffer ||
+		pageHistoryPtr >= pageHistoryBuffer + MAX_PAGE_HISTORY_BUFFER_SIZE)
+	{
+		MemoryDebugLog("HISTORY bad ptr reset ptrOfs=%ld",
+			HistoryPtrOffset(pageHistoryPtr, pageHistoryBuffer));
+
+		pageHistoryPtr = pageHistoryBuffer;
+		memset(pageHistoryBuffer, 0, MAX_PAGE_HISTORY_BUFFER_SIZE);
+	}
+
+	size_t urlLength = SafeStringLength(url, MAX_URL_LENGTH - 1);
+	if (urlLength == 0)
+	{
+		MemoryDebugLog("HISTORY skip zero urlLength");
+		return;
+	}
+
+	if (url[urlLength] != '\0')
+	{
+		MemoryDebugLog("HISTORY url truncated originalOverLimit=1 urlLength=%u max=%u url=\"%.96s\"",
+			(unsigned)urlLength,
+			(unsigned)(MAX_URL_LENGTH - 1),
+			url);
+	}
+
+	size_t urlStringLength = urlLength + 1;
+
+	MemoryDebugLog("HISTORY input urlLength=%u entrySize=%u ptrOfs=%ld",
+		(unsigned)urlLength,
+		(unsigned)urlStringLength,
+		HistoryPtrOffset(pageHistoryPtr, pageHistoryBuffer));
+
 	if (*pageHistoryPtr)
 	{
-		pageHistoryPtr += strlen(pageHistoryPtr) + 1;
+		size_t currentLength = SafeStringLength(pageHistoryPtr,
+			(size_t)((pageHistoryBuffer + MAX_PAGE_HISTORY_BUFFER_SIZE) - pageHistoryPtr));
+
+		if (pageHistoryPtr[currentLength] != '\0')
+		{
+			MemoryDebugLog("HISTORY current entry unterminated ptrOfs=%ld currentLength=%u reset",
+				HistoryPtrOffset(pageHistoryPtr, pageHistoryBuffer),
+				(unsigned)currentLength);
+
+			pageHistoryPtr = pageHistoryBuffer;
+			memset(pageHistoryBuffer, 0, MAX_PAGE_HISTORY_BUFFER_SIZE);
+		}
+		else
+		{
+			pageHistoryPtr += currentLength + 1;
+
+			MemoryDebugLog("HISTORY advanced ptr currentLength=%u newPtrOfs=%ld",
+				(unsigned)currentLength,
+				HistoryPtrOffset(pageHistoryPtr, pageHistoryBuffer));
+		}
+	}
+
+	if (pageHistoryPtr < pageHistoryBuffer ||
+		pageHistoryPtr > pageHistoryBuffer + MAX_PAGE_HISTORY_BUFFER_SIZE)
+	{
+		MemoryDebugLog("HISTORY ptr out after advance reset ptrOfs=%ld",
+			HistoryPtrOffset(pageHistoryPtr, pageHistoryBuffer));
+
+		pageHistoryPtr = pageHistoryBuffer;
+		memset(pageHistoryBuffer, 0, MAX_PAGE_HISTORY_BUFFER_SIZE);
 	}
 
 	while (pageHistoryPtr + urlStringLength > pageHistoryBuffer + MAX_PAGE_HISTORY_BUFFER_SIZE)
 	{
-		size_t firstLength = strlen(pageHistoryBuffer);
-		if (!firstLength)
+		size_t firstLength = SafeStringLength(pageHistoryBuffer, MAX_PAGE_HISTORY_BUFFER_SIZE);
+
+		MemoryDebugLog("HISTORY compact need=%u ptrOfs=%ld firstLength=%u",
+			(unsigned)urlStringLength,
+			HistoryPtrOffset(pageHistoryPtr, pageHistoryBuffer),
+			(unsigned)firstLength);
+
+		if (!firstLength || firstLength >= MAX_PAGE_HISTORY_BUFFER_SIZE)
 		{
+			MemoryDebugLog("HISTORY compact reset firstLength=%u",
+				(unsigned)firstLength);
+
 			pageHistoryPtr = pageHistoryBuffer;
+			memset(pageHistoryBuffer, 0, MAX_PAGE_HISTORY_BUFFER_SIZE);
 			break;
 		}
-		memmove(pageHistoryBuffer, pageHistoryBuffer + firstLength + 1, MAX_PAGE_HISTORY_BUFFER_SIZE - firstLength - 1);
-		pageHistoryPtr -= firstLength + 1;
+
+		size_t removeLength = firstLength + 1;
+		size_t remainingLength = MAX_PAGE_HISTORY_BUFFER_SIZE - removeLength;
+
+		memmove(pageHistoryBuffer,
+			pageHistoryBuffer + removeLength,
+			remainingLength);
+
+		memset(pageHistoryBuffer + remainingLength, 0, removeLength);
+
+		if (pageHistoryPtr >= pageHistoryBuffer + removeLength)
+		{
+			pageHistoryPtr -= removeLength;
+		}
+		else
+		{
+			pageHistoryPtr = pageHistoryBuffer;
+		}
+
+		MemoryDebugLog("HISTORY compact done remove=%u newPtrOfs=%ld",
+			(unsigned)removeLength,
+			HistoryPtrOffset(pageHistoryPtr, pageHistoryBuffer));
 	}
 
-	strcpy(pageHistoryPtr, url);
-	memset(pageHistoryPtr + urlStringLength, 0, MAX_PAGE_HISTORY_BUFFER_SIZE - (pageHistoryPtr + urlStringLength - pageHistoryBuffer));
+	if (pageHistoryPtr + urlStringLength > pageHistoryBuffer + MAX_PAGE_HISTORY_BUFFER_SIZE)
+	{
+		MemoryDebugLog("HISTORY cannot fit after compact entrySize=%u ptrOfs=%ld reset",
+			(unsigned)urlStringLength,
+			HistoryPtrOffset(pageHistoryPtr, pageHistoryBuffer));
+
+		pageHistoryPtr = pageHistoryBuffer;
+		memset(pageHistoryBuffer, 0, MAX_PAGE_HISTORY_BUFFER_SIZE);
+	}
+
+	memcpy(pageHistoryPtr, url, urlLength);
+	pageHistoryPtr[urlLength] = '\0';
+
+	char* clearStart = pageHistoryPtr + urlStringLength;
+	if (clearStart < pageHistoryBuffer + MAX_PAGE_HISTORY_BUFFER_SIZE)
+	{
+		memset(clearStart,
+			0,
+			(size_t)((pageHistoryBuffer + MAX_PAGE_HISTORY_BUFFER_SIZE) - clearStart));
+	}
+
+	MemoryDebugLog("HISTORY stored ptrOfs=%ld urlLength=%u url=\"%.96s\"",
+		HistoryPtrOffset(pageHistoryPtr, pageHistoryBuffer),
+		(unsigned)urlLength,
+		pageHistoryPtr);
+
+	LogHistoryState("end", url, pageHistoryBuffer, pageHistoryPtr);
 }
+
 
 void App::DownloadURL(const char* url)
 {
@@ -1813,24 +1965,53 @@ void App::ShowNoHTTPSPage()
 
 void App::PreviousPage()
 {
+	MemoryDebugLog("HISTORY prev begin ptrOfs=%ld current=\"%.96s\"",
+		HistoryPtrOffset(pageHistoryPtr, pageHistoryBuffer),
+		pageHistoryPtr);
+
 	if (pageHistoryPtr > pageHistoryBuffer)
 	{
 		do
 		{
 			pageHistoryPtr--;
 		} while (pageHistoryPtr > pageHistoryBuffer && pageHistoryPtr[-1]);
+
+		MemoryDebugLog("HISTORY prev open ptrOfs=%ld url=\"%.96s\"",
+			HistoryPtrOffset(pageHistoryPtr, pageHistoryBuffer),
+			pageHistoryPtr);
+
 		RequestNewPage(HTTPRequest::Get, pageHistoryPtr);
 	}
 }
 
 void App::NextPage()
 {
+	MemoryDebugLog("HISTORY next begin ptrOfs=%ld current=\"%.96s\"",
+		HistoryPtrOffset(pageHistoryPtr, pageHistoryBuffer),
+		pageHistoryPtr);
+
 	if (*pageHistoryPtr)
 	{
-		char* next = pageHistoryPtr + strlen(pageHistoryPtr) + 1;
+		size_t currentLength = SafeStringLength(pageHistoryPtr,
+			(size_t)((pageHistoryBuffer + MAX_PAGE_HISTORY_BUFFER_SIZE) - pageHistoryPtr));
+
+		if (pageHistoryPtr[currentLength] != '\0')
+		{
+			MemoryDebugLog("HISTORY next abort unterminated currentLength=%u",
+				(unsigned)currentLength);
+			return;
+		}
+
+		char* next = pageHistoryPtr + currentLength + 1;
+
 		if (next < pageHistoryBuffer + MAX_PAGE_HISTORY_BUFFER_SIZE && *next)
 		{
 			pageHistoryPtr = next;
+
+			MemoryDebugLog("HISTORY next open ptrOfs=%ld url=\"%.96s\"",
+				HistoryPtrOffset(pageHistoryPtr, pageHistoryBuffer),
+				pageHistoryPtr);
+
 			RequestNewPage(HTTPRequest::Get, pageHistoryPtr);
 		}
 	}
