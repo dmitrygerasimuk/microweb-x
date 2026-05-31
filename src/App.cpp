@@ -848,11 +848,37 @@ void App::Run(int argc, char* argv[])
 				if (bytesRead)
 				{
 					totalBytesRead += bytesRead;
-					bool stillProcessing = loadTaskTargetNode->Handler().ParseContent(loadTaskTargetNode, loadBuffer, bytesRead);
-					if (!stillProcessing)
+
+					if (!loadTaskTargetNode)
 					{
+				#if ENABLE_NETWORK_STATS
+						if (config.networkStats)
+						{
+							NetworkStatsLog("content read without target ticks=%ld bytes=%u",
+								(long)clock(),
+								(unsigned)bytesRead);
+						}
+				#endif
 						pageContentLoadTask.Stop();
+						break;
 					}
+
+					bool stillProcessing = loadTaskTargetNode->Handler().ParseContent(loadTaskTargetNode, loadBuffer, bytesRead);
+if (!stillProcessing)
+{
+	pageContentLoadTask.MarkStoppedByConsumer();
+	pageContentLoadTask.Stop();
+}
+#if ENABLE_NETWORK_STATS
+if (!stillProcessing && config.networkStats)
+{
+	NetworkStatsLog("content consumer-stop ticks=%ld target=%p bytes=%ld size=%ld",
+		(long)clock(),
+		loadTaskTargetNode,
+		pageContentLoadTask.GetBytesDownloaded(),
+		pageContentLoadTask.GetContentSize());
+}
+#endif
 				}
 				else
 				{
@@ -901,40 +927,64 @@ void App::Run(int argc, char* argv[])
 
 			if (loadTaskTargetNode)
 			{
-#if ENABLE_NETWORK_STATS
-				if (config.networkStats)
+				if (pageContentLoadTask.WasStoppedBeforeComplete())
 				{
-					NetworkStatsLog("content finish begin ticks=%ld target=%p layoutFinished=%d",
-						(long)clock(), loadTaskTargetNode, page.layout.IsFinished());
-				}
-#endif
-
-				Node* nextLoadStartNode = restartImageLoadFromRoot ? page.GetRootNode() : loadTaskTargetNode;
-				restartImageLoadFromRoot = false;
-				loadTaskTargetNode->Handler().FinishContent(loadTaskTargetNode, pageContentLoadTask);
-				pageNetworkCompletedBytes += GetNetworkStatusTaskBytes(pageContentLoadTask);
-				pageContentLoadTask.Stop();
-				pageContentLoadTask.bytesDownloaded = 0;
-				pageContentLoadTask.contentSize = 0;
-				loadTaskTargetNode = page.ProcessNextLoadTask(nextLoadStartNode, pageContentLoadTask);
-
-#if ENABLE_NETWORK_STATS
-				if (config.networkStats)
-				{
-					NetworkStatsLog("content finish done ticks=%ld next=%p layoutFinished=%d pageMemErr=%d",
-						(long)clock(), loadTaskTargetNode, page.layout.IsFinished(), MemoryManager::pageAllocator.GetError());
-				}
-#endif
-
-				if (!loadTaskTargetNode && page.layout.IsFinished())
-				{
-					if (MemoryManager::pageAllocator.GetError())
+			#if ENABLE_NETWORK_STATS
+					if (config.networkStats)
 					{
-						page.GetApp().ui.SetStatusMessage("Out of memory when loading page", StatusBarNode::GeneralStatus);
+						NetworkStatsLog("content interrupted skip-finish ticks=%ld target=%p bytes=%ld size=%ld layoutFinished=%d",
+							(long)clock(),
+							loadTaskTargetNode,
+							pageContentLoadTask.GetBytesDownloaded(),
+							pageContentLoadTask.GetContentSize(),
+							page.layout.IsFinished());
 					}
-					else
+			#endif
+
+					pageContentLoadTask.Stop();
+					pageContentLoadTask.ClearTransferState();
+					loadTaskTargetNode = nullptr;
+					restartImageLoadFromRoot = false;
+				}
+				else
+				{
+			#if ENABLE_NETWORK_STATS
+					if (config.networkStats)
 					{
-						page.GetApp().ui.ClearStatusMessage(StatusBarNode::GeneralStatus);
+						NetworkStatsLog("content finish begin ticks=%ld target=%p layoutFinished=%d",
+							(long)clock(), loadTaskTargetNode, page.layout.IsFinished());
+					}
+			#endif
+
+					Node* nextLoadStartNode = restartImageLoadFromRoot ? page.GetRootNode() : loadTaskTargetNode;
+					restartImageLoadFromRoot = false;
+
+					loadTaskTargetNode->Handler().FinishContent(loadTaskTargetNode, pageContentLoadTask);
+					pageNetworkCompletedBytes += GetNetworkStatusTaskBytes(pageContentLoadTask);
+
+					pageContentLoadTask.Stop();
+					pageContentLoadTask.ClearTransferState();
+
+					loadTaskTargetNode = page.ProcessNextLoadTask(nextLoadStartNode, pageContentLoadTask);
+
+			#if ENABLE_NETWORK_STATS
+					if (config.networkStats)
+					{
+						NetworkStatsLog("content finish done ticks=%ld next=%p layoutFinished=%d pageMemErr=%d",
+							(long)clock(), loadTaskTargetNode, page.layout.IsFinished(), MemoryManager::pageAllocator.GetError());
+					}
+			#endif
+
+					if (!loadTaskTargetNode && page.layout.IsFinished())
+					{
+						if (MemoryManager::pageAllocator.GetError())
+						{
+							page.GetApp().ui.SetStatusMessage("Out of memory when loading page", StatusBarNode::GeneralStatus);
+						}
+						else
+						{
+							page.GetApp().ui.ClearStatusMessage(StatusBarNode::GeneralStatus);
+						}
 					}
 				}
 			}
@@ -992,12 +1042,25 @@ void App::Run(int argc, char* argv[])
 	}
 }
 
-void LoadTask::Load(HTTPRequest::RequestType requestType, const char* targetURL, HTTPOptions* options, int responseTimeoutSeconds)
+void LoadTask::Load(HTTPRequest::RequestType requestType, const char* targetURL, HTTPOptions* options, int responseTimeoutSeconds, FILE* downloadTarget)
 {
 	Stop();
+downloadFile = downloadTarget;
 	bytesDownloaded = 0;
-	contentSize = 0;
-	downloadComplete = false;
+contentSize = 0;
+downloadComplete = false;
+stoppedBeforeComplete = false;
+stoppedByConsumer = false;
+url.url[0] = '\0';
+
+
+	if (!targetURL || !*targetURL)
+	{
+		type = LoadTask::LocalFile;
+		fs = NULL;
+		return;
+	}
+
 	url = targetURL;
 
 	if (strstr(url.url, "http://") == url.url)
@@ -1017,27 +1080,29 @@ void LoadTask::Load(HTTPRequest::RequestType requestType, const char* targetURL,
 	{
 		type = LoadTask::LocalFile;
 		fs = fopen(targetURL, "rb");
+
 		if (fs)
 		{
-			strcpy(url.url, "file://");
-			strcpy(url.url + 7, targetURL);
+			snprintf(url.url, MAX_URL_LENGTH, "file://%s", targetURL);
+			url.url[MAX_URL_LENGTH - 1] = '\0';
 		}
 		else
 		{
 			if (targetURL[0] >= 'A' && targetURL[0] <= 'z' && targetURL[1] == ':' && targetURL[2] == '\\')
 			{
 				type = LoadTask::LocalFile;
-				fs = nullptr;
+				fs = NULL;
 			}
 			else
 			{
 				type = LoadTask::RemoteFile;
-				strcpy(url.url, "http://");
-				strcpy(url.url + 7, targetURL);
+				snprintf(url.url, MAX_URL_LENGTH, "http://%s", targetURL);
+				url.url[MAX_URL_LENGTH - 1] = '\0';
 			}
 		}
 	}
 
+	url.url[MAX_URL_LENGTH - 1] = '\0';
 	url.CleanUp();
 
 #if ENABLE_NETWORK_STATS
@@ -1050,49 +1115,62 @@ void LoadTask::Load(HTTPRequest::RequestType requestType, const char* targetURL,
 
 	if (type == LoadTask::RemoteFile)
 	{
-	request = Platform::network->CreateRequest();
-	if (request)
-	{
-		request->SetRejectHTTPSRedirects(this == &App::Get().pageContentLoadTask);
-
-		// Allow idle-finish only for the main page load, not for images/files.
-		// This prevents hanging on HTML pages without Content-Length,
-		// while avoiding truncated image/download data.
-		request->SetAllowIdleFinish(this == &App::Get().pageLoadTask && !downloadFile);
-
-		if (responseTimeoutSeconds <= 0)
+		request = Platform::network->CreateRequest();
+		if (request)
 		{
-			responseTimeoutSeconds = this == &App::Get().pageContentLoadTask ? HTTP_CONTENT_RESPONSE_TIMEOUT_SECONDS : HTTP_RESPONSE_TIMEOUT_SECONDS;
-		}
+			request->SetRejectHTTPSRedirects(this == &App::Get().pageContentLoadTask);
 
-		request->SetResponseTimeoutSeconds(responseTimeoutSeconds);
-		request->Open(requestType, url.url, options);
+			request->SetAllowIdleFinish(this == &App::Get().pageLoadTask && !downloadFile);
 
-		if (App::config.dumpPage && this == &App::Get().pageLoadTask)
-		{
-			debugDumpFile = fopen("dump.htm", "wb");
+			if (responseTimeoutSeconds <= 0)
+			{
+				responseTimeoutSeconds = this == &App::Get().pageContentLoadTask ?
+					HTTP_CONTENT_RESPONSE_TIMEOUT_SECONDS :
+					HTTP_RESPONSE_TIMEOUT_SECONDS;
+			}
+
+			request->SetResponseTimeoutSeconds(responseTimeoutSeconds);
+			request->Open(requestType, url.url, options);
+
+			if (App::config.dumpPage && this == &App::Get().pageLoadTask)
+			{
+				debugDumpFile = fopen("dump.htm", "wb");
+			}
 		}
 	}
 }
-}
+
 
 void LoadTask::Stop()
 {
 #if ENABLE_NETWORK_STATS
 	if (App::config.networkStats)
 	{
-		NetworkStatsLog("task-stop %s ticks=%ld type=%d bytes=%ld size=%ld status=\"%s\"",
+		NetworkStatsLog("task-stop %s ticks=%ld type=%d bytes=%ld size=%ld status=\"%s\" done=%d",
 			NetworkStatsTaskName(this), (long)clock(), (int)type, GetBytesDownloaded(), GetContentSize(),
-			(type == LoadTask::RemoteFile && request) ? request->GetStatusString() : "local");
+			(type == LoadTask::RemoteFile && request) ? request->GetStatusString() : "local",
+			IsDownloadComplete() ? 1 : 0);
 	}
 #endif
 
 	if (type == LoadTask::RemoteFile && request)
+{
+	HTTPRequest::Status status = request->GetStatus();
+
+	bytesDownloaded = request->GetBytesDownloaded();
+	contentSize = request->GetContentSize();
+
+	downloadComplete = downloadComplete ||
+		status == HTTPRequest::Finished ||
+		(contentSize > 0 && bytesDownloaded >= contentSize);
+
+	if (!downloadComplete &&
+		(status == HTTPRequest::Connecting ||
+		 status == HTTPRequest::Downloading))
 	{
-		bytesDownloaded = request->GetBytesDownloaded();
-		contentSize = request->GetContentSize();
-		downloadComplete = request->GetStatus() == HTTPRequest::Finished || (contentSize > 0 && bytesDownloaded >= contentSize);
+		stoppedBeforeComplete = true;
 	}
+}
 
 	if (debugDumpFile)
 	{
@@ -1127,6 +1205,25 @@ void LoadTask::Stop()
 	}
 }
 
+void LoadTask::MarkStoppedByConsumer()
+{
+	stoppedByConsumer = true;
+}
+
+bool LoadTask::WasStoppedBeforeComplete()
+{
+	return stoppedBeforeComplete && !stoppedByConsumer;
+}
+
+void LoadTask::ClearTransferState()
+{
+	bytesDownloaded = 0;
+	contentSize = 0;
+	downloadComplete = false;
+	stoppedBeforeComplete = false;
+	stoppedByConsumer = false;
+}
+
 const char* LoadTask::GetURL()
 {
 	if (type == LoadTask::RemoteFile && request)
@@ -1158,6 +1255,7 @@ bool LoadTask::HasContent()
 	}
 	return false;
 }
+
 
 size_t LoadTask::GetContent(char* buffer, size_t count)
 {
@@ -1203,15 +1301,10 @@ size_t LoadTask::GetContent(char* buffer, size_t count)
 				break;
 
 			case HTTPRequest::Stopped:
-				bytesDownloaded = request->GetBytesDownloaded();
-				contentSize = request->GetContentSize();
-				if (downloadFile)
-				{
-					downloadComplete = true;
-					break;
-				}
-				Stop();
-				break;
+	bytesDownloaded = request->GetBytesDownloaded();
+	contentSize = request->GetContentSize();
+	Stop();
+	break;
 			}
 		}
 	}
@@ -1230,7 +1323,11 @@ const char* LoadTask::GetContentType()
 {
 	if (type == LoadTask::RemoteFile)
 	{
-		return request->GetContentType();
+		if (request)
+		{
+			return request->GetContentType();
+		}
+		return "";
 	}
 	else
 	{
@@ -1364,9 +1461,11 @@ void App::StopLoad()
 	SetBulkTransferActive(false);
 	requestedDownload = false;
 	restartImageLoadFromRoot = false;
-	loadTaskTargetNode = nullptr;
-	pageLoadTask.Stop();
+
 	pageContentLoadTask.Stop();
+	pageLoadTask.Stop();
+
+	loadTaskTargetNode = nullptr;
 }
 
 void App::FinishFileDownload()
@@ -1893,15 +1992,29 @@ void App::ShowRequestedDownloadDialogPage()
 void App::BeginFileDownload(const char* savePath)
 {
 	FILE* downloadFile = fopen(savePath, "wb");
-	if (downloadFile)
+	if (!downloadFile)
 	{
-		ShowDownloadProgressPage(savePath);
-		pageLoadTask.Load(HTTPRequest::Get, pageLoadTask.url.url);
-		requestedNewPage = true;
-		pageLoadTask.downloadFile = downloadFile;
-		SetBulkTransferActive(true);
-		ui.SetStatusMessage("Connecting to server...", StatusBarNode::GeneralStatus);
+		ui.SetStatusMessage("Cannot create download file", StatusBarNode::GeneralStatus);
+		return;
 	}
+
+	char downloadURL[MAX_URL_LENGTH];
+	strncpy(downloadURL, pageLoadTask.url.url, MAX_URL_LENGTH);
+	downloadURL[MAX_URL_LENGTH - 1] = '\0';
+
+	if (!downloadURL[0])
+	{
+		fclose(downloadFile);
+		ui.SetStatusMessage("No URL to download", StatusBarNode::GeneralStatus);
+		return;
+	}
+
+	ShowDownloadProgressPage(savePath);
+
+	pageLoadTask.Load(HTTPRequest::Get, downloadURL, NULL, 0, downloadFile);
+	requestedNewPage = true;
+	SetBulkTransferActive(true);
+	ui.SetStatusMessage("Connecting to server...", StatusBarNode::GeneralStatus);
 }
 
 void App::CancelFileDownload()

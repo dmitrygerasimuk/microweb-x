@@ -46,9 +46,20 @@ struct HTTPOptions;
 
 struct LoadTask
 {
-	LoadTask() : type(LocalFile), fs(NULL), debugDumpFile(NULL), downloadFile(NULL), bytesDownloaded(0), contentSize(0), downloadComplete(false) {}
+	LoadTask()
+	: type(LocalFile)
+	, fs(NULL)
+	, debugDumpFile(NULL)
+	, downloadFile(NULL)
+	, bytesDownloaded(0)
+	, contentSize(0)
+	, downloadComplete(false)
+	, stoppedBeforeComplete(false)
+	, stoppedByConsumer(false)
+{
+}
 
-	void Load(HTTPRequest::RequestType requestType, const char* url, HTTPOptions* options = NULL, int responseTimeoutSeconds = 0);
+	void Load(HTTPRequest::RequestType requestType, const char* url, HTTPOptions* options = NULL, int responseTimeoutSeconds = 0, FILE* downloadTarget = NULL);
 	void Stop();
 	bool HasContent();
 	bool IsBusy();
@@ -60,6 +71,9 @@ struct LoadTask
 	long GetContentSize();
 	long GetBytesDownloaded();
 	bool IsDownloadComplete();
+	void MarkStoppedByConsumer();
+	bool WasStoppedBeforeComplete();
+	void ClearTransferState();
 
 	enum Type
 	{
@@ -81,6 +95,8 @@ struct LoadTask
 	long bytesDownloaded;
 	long contentSize;
 	bool downloadComplete;
+	bool stoppedBeforeComplete;
+	bool stoppedByConsumer;
 };
 
 struct Widget;
