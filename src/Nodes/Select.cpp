@@ -11,7 +11,8 @@ static SelectNode* activeDropDownHandler = nullptr;
 
 SelectNode::Data* SelectNode::Construct(Allocator& allocator, const char* name)
 {
-	return allocator.Alloc<SelectNode::Data>(allocator.AllocString(name));
+	char* nameCopy = name ? allocator.AllocString(name) : NULL;
+	return allocator.Alloc<SelectNode::Data>(nameCopy);
 }
 
 void SelectNode::ApplyStyle(Node* node)

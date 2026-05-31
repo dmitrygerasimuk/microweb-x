@@ -109,6 +109,15 @@ void Page::Reset()
 	MemoryDebugLog("BOOT page reset root construct begin");
 	rootNode = SectionElement::Construct(MemoryManager::pageAllocator, SectionElement::Document);
 	MemoryDebugLog("BOOT page reset root construct done root=%p", rootNode);
+	if (!rootNode)
+	{
+		MemoryDebugLog("BOOT page reset root construct failed err=%u",
+			(unsigned)MemoryManager::pageAllocator.GetError());
+		app.ui.SetStatusMessage("Out of memory loading page", StatusBarNode::GeneralStatus);
+		layout.Reset();
+		return;
+	}
+
 	ElementStyle rootStyle;
 	rootStyle.alignment = ElementAlignment::Left;
 	rootStyle.fontSize = 1;

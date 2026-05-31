@@ -824,6 +824,10 @@ void HTMLParser::AppendTextBuffer(char c)
 	if(textBufferSize == sizeof(textBuffer) - 1)
 	{
 		FlushTextBuffer();
+		if (parseState == ParseFinished || CheckOOM())
+		{
+			return;
+		}
 	}
 	if(textBufferSize < sizeof(textBuffer) - 1)
 	{
