@@ -26,6 +26,7 @@
 #include "Nodes/StyNode.h"
 #include "Nodes/Select.h"
 #include "Nodes/LinkNode.h"
+#include "Nodes/Table.h"
 #include "Draw/Surface.h"
 #include "Memory/Memory.h"
 #include "Memory/MemoryLog.h"
@@ -159,30 +160,220 @@ static const char* nodeTypeNames[] =
 	"Select",
 	"Option",
 	"List",
-	"ListItem"
+	"ListItem",
+	"CheckBox"
 };
 
-void Page::DebugDumpNodeGraph()
+struct NodeGraphStats
 {
-	DebugDumpNodeGraph(GetRootNode());
-
 	int nodeTypeCounts[Node::NumNodeTypes];
+	int totalCount;
+	int leafCount;
+	int maxDepth;
+	int textNodes;
+	long textChars;
+	int adjacentTextSiblings;
+	int styleSingleChild;
+	int styleSingleText;
+	int styleSingleLink;
+	int linkSingleChild;
+	int linkSingleText;
+	int tableCellLinkText;
+	int breakInTableCell;
+	int tableCount;
+	int tableGridCount;
+	int tableRows;
+	int tableColumns;
+	long tableGridBytes;
+	long tableColumnBytes;
+	int maxTableRows;
+	int maxTableColumns;
 
-	memset(nodeTypeCounts, 0, sizeof(nodeTypeCounts));
-	int totalCount = 0;
-
-	for (Node* node = GetRootNode(); node; node = node->GetNextInTree())
+	void Clear()
 	{
-		nodeTypeCounts[node->type]++;
-		totalCount++;
+		memset(this, 0, sizeof(*this));
 	}
+};
+
+static Node* GetOnlyChild(Node* node)
+{
+	if (!node || !node->firstChild)
+	{
+		return nullptr;
+	}
+
+	Node* child = node->firstChild.Get();
+	return child->next ? nullptr : child;
+}
+
+static void CollectNodeGraphStats(Node* node, int depth, NodeGraphStats& stats)
+{
+	if (!node)
+	{
+		return;
+	}
+
+	stats.nodeTypeCounts[node->type]++;
+	stats.totalCount++;
+	if (depth > stats.maxDepth)
+	{
+		stats.maxDepth = depth;
+	}
+	if (!node->firstChild)
+	{
+		stats.leafCount++;
+	}
+
+	Node* onlyChild = GetOnlyChild(node);
+
+	switch (node->type)
+	{
+	case Node::Text:
+	{
+		TextElement::Data* data = static_cast<TextElement::Data*>(node);
+		stats.textNodes++;
+		if (data->text.IsAllocated())
+		{
+			const char* text = data->text.GetDebug<char*>(__FILE__, __LINE__);
+			if (text)
+			{
+				stats.textChars += (long)strlen(text);
+			}
+		}
+	}
+	break;
+	case Node::Style:
+		if (onlyChild)
+		{
+			stats.styleSingleChild++;
+			if (onlyChild->type == Node::Text)
+			{
+				stats.styleSingleText++;
+			}
+			else if (onlyChild->type == Node::Link)
+			{
+				stats.styleSingleLink++;
+			}
+		}
+		break;
+	case Node::Link:
+		if (onlyChild)
+		{
+			stats.linkSingleChild++;
+			if (onlyChild->type == Node::Text)
+			{
+				stats.linkSingleText++;
+			}
+		}
+		break;
+	case Node::Break:
+		if (node->parent && node->parent->type == Node::TableCell)
+		{
+			stats.breakInTableCell++;
+		}
+		break;
+	case Node::Table:
+	{
+		TableNode::Data* data = static_cast<TableNode::Data*>(node);
+		stats.tableCount++;
+		stats.tableRows += data->numRows;
+		stats.tableColumns += data->numColumns;
+		if (data->numRows > stats.maxTableRows)
+		{
+			stats.maxTableRows = data->numRows;
+		}
+		if (data->numColumns > stats.maxTableColumns)
+		{
+			stats.maxTableColumns = data->numColumns;
+		}
+		if (data->cells && data->numRows > 0 && data->numColumns > 0)
+		{
+			stats.tableGridCount++;
+			stats.tableGridBytes += (long)data->numRows * (long)data->numColumns * (long)sizeof(TableCellNode::Data*);
+		}
+		if (data->columns && data->numColumns > 0)
+		{
+			stats.tableColumnBytes += (long)data->numColumns * (long)sizeof(TableNode::Data::ColumnInfo);
+		}
+	}
+	break;
+	default:
+		break;
+	}
+
+	Node* previousChild = nullptr;
+	for (Node* child = node->firstChild.Get(); child; child = child->next.Get())
+	{
+		if (previousChild && previousChild->type == Node::Text && child->type == Node::Text)
+		{
+			stats.adjacentTextSiblings++;
+		}
+		if (node->type == Node::TableCell && child->type == Node::Link)
+		{
+			Node* linkChild = GetOnlyChild(child);
+			if (linkChild && linkChild->type == Node::Text)
+			{
+				stats.tableCellLinkText++;
+			}
+		}
+
+		CollectNodeGraphStats(child, depth + 1, stats);
+		previousChild = child;
+	}
+}
+
+static void PrintNodeGraphStats(const NodeGraphStats& stats)
+{
+	printf("\n--- Tree summary ---\n");
+	printf("nodes total=%d leaves=%d maxDepth=%d\n", stats.totalCount, stats.leafCount, stats.maxDepth);
+	printf("text nodes=%d chars=%ld avg=%ld adjacentTextSiblings=%d\n",
+		stats.textNodes,
+		stats.textChars,
+		stats.textNodes ? stats.textChars / stats.textNodes : 0,
+		stats.adjacentTextSiblings);
+	printf("patterns styleSingleChild=%d styleSingleText=%d styleSingleLink=%d linkSingleChild=%d linkSingleText=%d tableCellLinkText=%d breakInTableCell=%d\n",
+		stats.styleSingleChild,
+		stats.styleSingleText,
+		stats.styleSingleLink,
+		stats.linkSingleChild,
+		stats.linkSingleText,
+		stats.tableCellLinkText,
+		stats.breakInTableCell);
+	printf("tables count=%d rows=%d columns=%d maxRows=%d maxColumns=%d gridCount=%d gridBytes=%ld columnBytes=%ld\n",
+		stats.tableCount,
+		stats.tableRows,
+		stats.tableColumns,
+		stats.maxTableRows,
+		stats.maxTableColumns,
+		stats.tableGridCount,
+		stats.tableGridBytes,
+		stats.tableColumnBytes);
 
 	for (int n = 0; n < Node::NumNodeTypes; n++)
 	{
-		printf("%s :\t%d\n", nodeTypeNames[n], nodeTypeCounts[n]);
+		if (stats.nodeTypeCounts[n])
+		{
+			printf("type %s=%d\n", nodeTypeNames[n], stats.nodeTypeCounts[n]);
+		}
 	}
-	printf("Total: %d nodes\n", totalCount);
-	
+	printf("--- End tree summary ---\n");
+}
+
+void Page::DebugDumpNodeGraph()
+{
+	Node* root = GetRootNode();
+	if (!root)
+	{
+		printf("<null page root>\n");
+		return;
+	}
+
+	DebugDumpNodeGraph(root);
+
+	NodeGraphStats stats;
+	stats.Clear();
+	CollectNodeGraphStats(root, 0, stats);
+	PrintNodeGraphStats(stats);
 }
 
 void Page::DebugDumpNodeGraph(Node* node, int depth)
