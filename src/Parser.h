@@ -17,6 +17,7 @@
 
 #include <stdint.h>
 #include "Nodes/Section.h"
+#include "Style.h"
 #include "Stack.h"
 
 class Page;
@@ -42,7 +43,9 @@ struct HTMLParseContext
 	Node* lastChild;
 	const HTMLTagHandler* tag;
 	SectionElement::Type parseSection;
+	ElementStyleHandle styleHandle;
 	bool pushedPreLine;
+	bool collapsedStyle;
 };
 
 class AttributeParser
@@ -84,9 +87,11 @@ public:
 	Page& page;
 
 	void PushContext(Node* node, const HTMLTagHandler* tag);
+	void PushStyleContext(ElementStyleOverride& styleOverride, const HTMLTagHandler* tag);
 	void PopContext(const HTMLTagHandler* tag);
 	HTMLParseContext& CurrentContext() { return contextStack.Top(); }
 	SectionElement::Type CurrentSection() { return CurrentContext().parseSection; }
+	const ElementStyle& CurrentStyle() { return StylePool::Get().GetStyle(CurrentContext().styleHandle); }
 	HTMLParseContext* FindContextInStack(Node::Type nodeType);
 
 	void EmitNode(Node* node);

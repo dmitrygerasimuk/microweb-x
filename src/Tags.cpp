@@ -146,7 +146,7 @@ void HrTagHandler::Open(class HTMLParser& parser, char* attributeStr) const
 
 void BrTagHandler::Open(class HTMLParser& parser, char* attributeStr) const
 {
-	int fontSize = parser.CurrentContext().node->GetStyle().fontSize;
+	int fontSize = parser.CurrentStyle().fontSize;
 	int padding = Assets.GetFont(fontSize, FontStyle::Regular)->glyphHeight;
 	parser.EmitNode(BreakNode::Construct(MemoryManager::pageAllocator, padding, false, true));
 }
@@ -156,7 +156,29 @@ void HTagHandler::Open(class HTMLParser& parser, char* attributeStr) const
 	int fontSize = size >= 3 ? 1 : 2;
 	int padding = Assets.GetFont(fontSize, FontStyle::Bold)->glyphHeight / 2;
 	parser.EmitNode(BreakNode::Construct(MemoryManager::pageAllocator, padding));
-	parser.PushContext(StyleNode::ConstructFontStyle(MemoryManager::pageAllocator, FontStyle::Bold, fontSize), this);
+	ElementStyleOverride styleOverride;
+	styleOverride.SetFontStyle(FontStyle::Bold);
+	styleOverride.SetFontSize(fontSize);
+	AttributeParser attributes(attributeStr);
+	while (attributes.Parse())
+	{
+		if (!stricmp(attributes.Key(), "align"))
+		{
+			if (!stricmp(attributes.Value(), "center"))
+			{
+				styleOverride.SetAlignment(ElementAlignment::Center);
+			}
+			else if (!stricmp(attributes.Value(), "left"))
+			{
+				styleOverride.SetAlignment(ElementAlignment::Left);
+			}
+			else if (!stricmp(attributes.Value(), "right"))
+			{
+				styleOverride.SetAlignment(ElementAlignment::Right);
+			}
+		}
+	}
+	parser.PushStyleContext(styleOverride, this);
 }
 
 void HTagHandler::Close(class HTMLParser& parser) const
@@ -169,7 +191,9 @@ void HTagHandler::Close(class HTMLParser& parser) const
 
 void SizeTagHandler::Open(class HTMLParser& parser, char* attributeStr) const
 {
-	parser.PushContext(StyleNode::ConstructFontSize(MemoryManager::pageAllocator, size), this);
+	ElementStyleOverride styleOverride;
+	styleOverride.SetFontSize(size);
+	parser.PushStyleContext(styleOverride, this);
 }
 
 void SizeTagHandler::Close(class HTMLParser& parser) const
@@ -255,6 +279,10 @@ void SectionTagHandler::Open(class HTMLParser& parser, char* attributeStr) const
 		ElementStyle style = node->GetStyle();
 		style.fontColour = parser.page.colourScheme.textColour;
 		node->SetStyle(style);
+		if (parser.CurrentContext().node == node)
+		{
+			parser.CurrentContext().styleHandle = node->styleHandle;
+		}
 	}
 }
 void SectionTagHandler::Close(class HTMLParser& parser) const
@@ -264,11 +292,9 @@ void SectionTagHandler::Close(class HTMLParser& parser) const
 
 void StyleTagHandler::Open(class HTMLParser& parser, char* attributeStr) const
 {
-	Node* styleNode = StyleNode::ConstructFontStyle(MemoryManager::pageAllocator, style);
-	if (styleNode)
-	{
-		parser.PushContext(styleNode, this);
-	}
+	ElementStyleOverride styleOverride;
+	styleOverride.SetFontStyle(style);
+	parser.PushStyleContext(styleOverride, this);
 }
 
 void StyleTagHandler::Close(class HTMLParser& parser) const
@@ -289,54 +315,50 @@ void AlignmentTagHandler::Close(class HTMLParser& parser) const
 
 void FontTagHandler::Open(class HTMLParser& parser, char* attributeStr) const
 {
-	Node* styleNode = StyleNode::Construct(MemoryManager::pageAllocator);
-	if (styleNode)
+	ElementStyleOverride styleOverride;
+
+	AttributeParser attributes(attributeStr);
+	while (attributes.Parse())
 	{
-		StyleNode::Data* data = static_cast<StyleNode::Data*>(styleNode);
-
-		AttributeParser attributes(attributeStr);
-		while (attributes.Parse())
+		if (!stricmp(attributes.Key(), "size"))
 		{
-			if (!stricmp(attributes.Key(), "size"))
-			{
-				int fontSize = atoi(attributes.Value());
+			int fontSize = atoi(attributes.Value());
 
-				if (attributes.Value()[0] == '+' || attributes.Value()[0] == '-')
-				{
-					data->styleOverride.SetFontSizeDelta(fontSize);
-				}
-				else
-				{
-					switch (fontSize)
-					{
-					case 1:
-					case 2:
-						data->styleOverride.SetFontSize(0);
-						break;
-					case 0:
-						// Probably invalid
-					case 3:
-					case 4:
-						data->styleOverride.SetFontSize(1);
-						break;
-					default:
-						// Anything bigger
-						data->styleOverride.SetFontSize(2);
-						break;
-					}
-				}
-			}
-			else if (!stricmp(attributes.Key(), "color"))
+			if (attributes.Value()[0] == '+' || attributes.Value()[0] == '-')
 			{
-				if (Platform::video->paletteLUT)
+				styleOverride.SetFontSizeDelta(fontSize);
+			}
+			else
+			{
+				switch (fontSize)
 				{
-					data->styleOverride.SetFontColour(HTMLParser::ParseColourCode(attributes.Value()));
+				case 1:
+				case 2:
+					styleOverride.SetFontSize(0);
+					break;
+				case 0:
+					// Probably invalid
+				case 3:
+				case 4:
+					styleOverride.SetFontSize(1);
+					break;
+				default:
+					// Anything bigger
+					styleOverride.SetFontSize(2);
+					break;
 				}
 			}
 		}
-
-		parser.PushContext(styleNode, this);
+		else if (!stricmp(attributes.Key(), "color"))
+		{
+			if (Platform::video->paletteLUT)
+			{
+				styleOverride.SetFontColour(HTMLParser::ParseColourCode(attributes.Value()));
+			}
+		}
 	}
+
+	parser.PushStyleContext(styleOverride, this);
 }
 
 void FontTagHandler::Close(class HTMLParser& parser) const
@@ -594,7 +616,9 @@ void PreformattedTagHandler::Open(class HTMLParser& parser, char* attributeStr) 
 	int lineHeight = Assets.GetFont(1, FontStyle::Regular)->glyphHeight;
 	int padding = lineHeight >> 1;
 	parser.PushContext(BlockNode::Construct(MemoryManager::pageAllocator, padding, padding), this);
-	parser.PushContext(StyleNode::ConstructFontStyle(MemoryManager::pageAllocator, FontStyle::Monospace), this);
+	ElementStyleOverride styleOverride;
+	styleOverride.SetFontStyle(FontStyle::Monospace);
+	parser.PushStyleContext(styleOverride, this);
 }
 
 void PreformattedTagHandler::Close(class HTMLParser& parser) const

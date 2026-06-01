@@ -582,6 +582,7 @@ void HTMLParser::PushContext(Node* node, const HTMLTagHandler* tag)
 		HTMLParseContext& parentContext = CurrentContext();
 		Node* parentNode = parentContext.node;
 		parentContext.lastChild = parentNode->AddChildAfter(node, parentContext.lastChild);
+		node->styleHandle = parentContext.styleHandle;
 
 		if (CheckOOM())
 		{
@@ -603,6 +604,8 @@ void HTMLParser::PushContext(Node* node, const HTMLTagHandler* tag)
 	contextStack.Top().lastChild = FindLastChild(node);
 	contextStack.Top().tag = tag;
 	contextStack.Top().pushedPreLine = false;
+	contextStack.Top().collapsedStyle = false;
+	contextStack.Top().styleHandle = node->styleHandle;
 	contextStack.Top().parseSection = contextStackSize > 0 ? parentSection : SectionElement::Document;
 
 	if (node->type == Node::Section)
@@ -612,6 +615,45 @@ void HTMLParser::PushContext(Node* node, const HTMLTagHandler* tag)
 	}
 
 	//node->Handler().BeginLayoutContext(page.layout, node);
+}
+
+void HTMLParser::PushStyleContext(ElementStyleOverride& styleOverride, const HTMLTagHandler* tag)
+{
+	if (CheckOOM() || !CanUseCurrentContext())
+	{
+		return;
+	}
+
+	HTMLParseContext& parentContext = CurrentContext();
+	ElementStyle style = StylePool::Get().GetStyle(parentContext.styleHandle);
+	styleOverride.Apply(style);
+
+	ElementStyleHandle styleHandle = parentContext.styleHandle;
+	StylePool& pool = StylePool::Get();
+	if (!pool.MatchesStyle(styleHandle, style))
+	{
+		styleHandle = pool.AddStyle(style);
+		if (CheckOOM())
+		{
+			return;
+		}
+	}
+
+	if (!contextStack.Push())
+	{
+		CheckOOM();
+		return;
+	}
+
+	contextStackSize++;
+
+	contextStack.Top().node = parentContext.node;
+	contextStack.Top().lastChild = parentContext.lastChild;
+	contextStack.Top().tag = tag;
+	contextStack.Top().pushedPreLine = false;
+	contextStack.Top().collapsedStyle = true;
+	contextStack.Top().styleHandle = styleHandle;
+	contextStack.Top().parseSection = parentContext.parseSection;
 }
 
 
@@ -647,9 +689,17 @@ void HTMLParser::PopContext(const HTMLTagHandler* tag)
 		bool poppedPreLine = parseContext.pushedPreLine;
 		const HTMLTagHandler* poppedTag = parseContext.tag;
 		SectionElement::Type poppedSection = parseContext.parseSection;
+		bool poppedCollapsedStyle = parseContext.collapsedStyle;
+		Node* poppedNode = parseContext.node;
+		Node* poppedLastChild = parseContext.lastChild;
 
 		contextStack.Pop();
 		contextStackSize--;
+
+		if (poppedCollapsedStyle && contextStackSize >= 0 && contextStack.Top().node == poppedNode)
+		{
+			contextStack.Top().lastChild = poppedLastChild;
+		}
 
 		if (poppedPreLine && preLine > 0)
 		{
@@ -919,6 +969,7 @@ void HTMLParser::EmitNode(Node* node)
 
 	Node* parentNode = currentContextNode;
 	currentContext.lastChild = parentNode->AddChildAfter(node, currentContext.lastChild);
+	node->styleHandle = currentContext.styleHandle;
 
 	if (CheckOOM())
 	{
@@ -1110,7 +1161,7 @@ void HTMLParser::FlushTextBuffer()
 						break;
 					}
 
-					if (oldTop != contextStack.top)
+					if (oldTop != contextStack.top && !CurrentContext().collapsedStyle)
 					{
 						AttributeParser attributes(attributeStr);
 
@@ -1145,6 +1196,7 @@ void HTMLParser::FlushTextBuffer()
 								}
 
 								contextNode->SetStyle(style);
+								CurrentContext().styleHandle = contextNode->styleHandle;
 							}
 							else if (!stricmp(attributes.Key(), "name"))
 							{
@@ -2239,7 +2291,10 @@ bool HTMLParser::SetContentType(char* contentType)
 		{
 			isSupportedFormat = true;
 			parseState = ParsePlainText;
-			PushContext(StyleNode::ConstructFontStyle(MemoryManager::pageAllocator, FontStyle::Monospace, 0), nullptr);
+			ElementStyleOverride styleOverride;
+			styleOverride.SetFontStyle(FontStyle::Monospace);
+			styleOverride.SetFontSize(0);
+			PushStyleContext(styleOverride, nullptr);
 			PushPreFormatted();
 		}
 		else if (!stricmp(contentTypeParser.Key(), "image/gif") ||
