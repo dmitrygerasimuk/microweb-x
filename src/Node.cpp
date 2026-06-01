@@ -387,9 +387,10 @@ const ElementStyle& Node::GetStyle()
 
 void Node::SetStyle(const ElementStyle& style)
 {
-	//if(memcmp(&style, &StylePool::Get().GetStyle(styleHandle), sizeof(ElementStyle)))
+	StylePool& pool = StylePool::Get();
+	if (!pool.MatchesStyle(styleHandle, style))
 	{
-		styleHandle = StylePool::Get().AddStyle(style);
+		styleHandle = pool.AddStyle(style);
 	}
 }
 

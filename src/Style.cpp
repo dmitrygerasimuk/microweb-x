@@ -52,6 +52,16 @@ const ElementStyle& StylePool::GetStyle(ElementStyleHandle handle)
 	return chunks[0]->items[0];
 }
 
+bool StylePool::MatchesStyle(ElementStyleHandle handle, const ElementStyle& style)
+{
+	if (handle >= numItems)
+	{
+		return false;
+	}
+
+	return !memcmp(&style, &GetStyle(handle), sizeof(ElementStyle));
+}
+
 void StylePool::Init()
 {
 	chunks[0] = new StylePool::PoolChunk();

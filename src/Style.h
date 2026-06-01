@@ -130,6 +130,7 @@ public:
 
 	ElementStyleHandle AddStyle(const ElementStyle& style);
 	const ElementStyle& GetStyle(ElementStyleHandle handle);
+	bool MatchesStyle(ElementStyleHandle handle, const ElementStyle& style);
 
 	void Init();
 	void MarkInterfaceStylesComplete() { numInterfaceStyles = numItems; }
