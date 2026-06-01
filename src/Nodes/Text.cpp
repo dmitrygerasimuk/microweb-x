@@ -112,6 +112,11 @@ void TextElement::GenerateLayout(Layout& layout, Node* node)
 	int lastBreakPointWidth = 0;
 	int width = 0;
 	Node* subTextNode = node->firstChild.Get();
+	Node* subTextTail = nullptr;
+	for (Node* child = subTextNode; child; child = child->next.Get())
+	{
+		subTextTail = child;
+	}
 	bool hasModified = false;
 
 	for(charIndex = 0; ; charIndex++)
@@ -193,7 +198,7 @@ void TextElement::GenerateLayout(Layout& layout, Node* node)
 				if (!subTextNode)
 					break;
 
-				node->AddChild(subTextNode);
+				subTextTail = node->AddChildAfter(subTextNode, subTextTail);
 			}
 			else
 			{

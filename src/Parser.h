@@ -39,6 +39,7 @@ struct TextEncoding
 struct HTMLParseContext
 {
 	Node* node;
+	Node* lastChild;
 	const HTMLTagHandler* tag;
 	SectionElement::Type parseSection;
 	bool pushedPreLine;

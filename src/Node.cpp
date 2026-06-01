@@ -59,8 +59,13 @@ Node::Node(Type inType)
 
 void Node::AddChild(Node* child)
 {
+	AddChildAfter(child, nullptr);
+}
+
+Node* Node::AddChildAfter(Node* child, Node* lastChild)
+{
 	if (!child)
-		return;
+		return lastChild;
 
 	child->parent = this;
 	child->styleHandle = styleHandle;
@@ -71,10 +76,18 @@ void Node::AddChild(Node* child)
 	}
 	else
 	{
-		Node* lastChild;
-		for(lastChild = firstChild.Get(); lastChild->next; lastChild = lastChild->next.Get()) {}
+		if (!lastChild || lastChild->next)
+		{
+			for(lastChild = firstChild.Get(); lastChild->next; lastChild = lastChild->next.Get()) {}
+		}
 		lastChild->next = child;
 	}
+
+	while (child->next)
+	{
+		child = child->next.Get();
+	}
+	return child;
 }
 
 void Node::InsertSibling(Node* sibling)

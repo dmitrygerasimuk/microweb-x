@@ -78,6 +78,21 @@ static bool IsTagName(const HTMLTagHandler* tag, const char* name)
 	return tag && tag->name && !stricmp(tag->name, name);
 }
 
+static Node* FindLastChild(Node* node)
+{
+	if (!node || !node->firstChild)
+	{
+		return nullptr;
+	}
+
+	Node* child = node->firstChild.Get();
+	while (child->next)
+	{
+		child = child->next.Get();
+	}
+	return child;
+}
+
 static bool HasClassName(const char* classValue, const char* className)
 {
     if (!classValue || !className)
@@ -564,8 +579,9 @@ void HTMLParser::PushContext(Node* node, const HTMLTagHandler* tag)
 
 		parentSection = CurrentSection();
 
-		Node* parentNode = CurrentContext().node;
-		parentNode->AddChild(node);
+		HTMLParseContext& parentContext = CurrentContext();
+		Node* parentNode = parentContext.node;
+		parentContext.lastChild = parentNode->AddChildAfter(node, parentContext.lastChild);
 
 		if (CheckOOM())
 		{
@@ -584,6 +600,7 @@ void HTMLParser::PushContext(Node* node, const HTMLTagHandler* tag)
 	contextStackSize++;
 
 	contextStack.Top().node = node;
+	contextStack.Top().lastChild = FindLastChild(node);
 	contextStack.Top().tag = tag;
 	contextStack.Top().pushedPreLine = false;
 	contextStack.Top().parseSection = contextStackSize > 0 ? parentSection : SectionElement::Document;
@@ -866,7 +883,8 @@ void HTMLParser::EmitNode(Node* node)
 		return;
 	}
 
-	Node* currentContextNode = CurrentContext().node;
+	HTMLParseContext& currentContext = CurrentContext();
+	Node* currentContextNode = currentContext.node;
 
 	// Check if this is part of a table - if so, make sure we are in a cell
 	Node* tableContainer = nullptr;
@@ -900,7 +918,7 @@ void HTMLParser::EmitNode(Node* node)
 	}
 
 	Node* parentNode = currentContextNode;
-	parentNode->AddChild(node);
+	currentContext.lastChild = parentNode->AddChildAfter(node, currentContext.lastChild);
 
 	if (CheckOOM())
 	{
