@@ -1671,11 +1671,6 @@ void HTMLParser::ParseChar(char c)
 		return;
 	}
 
-	if (CheckOOM())
-	{
-		return;
-	}
-
 	switch(parseState)
 	{
 		case ParseText:
