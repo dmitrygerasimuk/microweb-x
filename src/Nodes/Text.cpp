@@ -25,9 +25,10 @@ void TextElement::Draw(DrawContext& context, Node* node)
 
 	if (!node->firstChild && data->text.IsAllocated())
 	{
-		Font* font = node->GetStyleFont();
+		const ElementStyle& style = node->GetStyle();
+		Font* font = Assets.GetFont(style.fontSize, style.fontStyle);
 
-		uint8_t textColour = node->GetStyle().fontColour;
+		uint8_t textColour = style.fontColour;
 		char* text = data->text.GetDebug<char*>(__FILE__, __LINE__);
 
 		if (textColour == App::Get().page.colourScheme.pageColour && !App::Get().ui.IsInterfaceNode(node))
@@ -42,7 +43,7 @@ void TextElement::Draw(DrawContext& context, Node* node)
 			}
 		}
 
-		context.surface->DrawString(context, font, text, node->anchor.x, node->anchor.y, textColour, node->GetStyle().fontStyle);
+		context.surface->DrawString(context, font, text, node->anchor.x, node->anchor.y, textColour, style.fontStyle);
 
 		Node* focusedNode = App::Get().ui.GetFocusedNode();
 		if (focusedNode && node->IsChildOf(focusedNode))
@@ -56,7 +57,9 @@ void TextElement::Draw(DrawContext& context, Node* node)
 void TextElement::GenerateLayout(Layout& layout, Node* node)
 {
 	TextElement::Data* data = static_cast<TextElement::Data*>(node);
-	Font* font = node->GetStyleFont();
+	const ElementStyle& style = node->GetStyle();
+	Font* font = Assets.GetFont(style.fontSize, style.fontStyle);
+	FontStyle::Type fontStyle = style.fontStyle;
 	int lineHeight = font->glyphHeight;
 
 #if 1
@@ -137,7 +140,7 @@ void TextElement::GenerateLayout(Layout& layout, Node* node)
 			hasModified = true;
 		}
 
-		int glyphWidth = font->GetGlyphWidth(c, node->GetStyle().fontStyle);
+		int glyphWidth = font->GetGlyphWidth(c, fontStyle);
 		width += glyphWidth;
 
 		bool cannotFit = width > layout.AvailableWidth();
@@ -252,8 +255,9 @@ void SubTextElement::Draw(DrawContext& context, Node* node)
 
 	if (textData && subTextData && textData->text.IsAllocated())
 	{
-		Font* font = node->GetStyleFont();
-		uint8_t textColour = node->GetStyle().fontColour;
+		const ElementStyle& style = node->GetStyle();
+		Font* font = Assets.GetFont(style.fontSize, style.fontStyle);
+		uint8_t textColour = style.fontColour;
 		char* text = textData->text.GetDebug<char*>(__FILE__, __LINE__) + subTextData->startIndex;
 		char temp = text[subTextData->length];
 		text[subTextData->length] = 0;
@@ -270,7 +274,7 @@ void SubTextElement::Draw(DrawContext& context, Node* node)
 			}
 		}
 
-		context.surface->DrawString(context, font, text, node->anchor.x, node->anchor.y, textColour, node->GetStyle().fontStyle);
+		context.surface->DrawString(context, font, text, node->anchor.x, node->anchor.y, textColour, style.fontStyle);
 
 		Node* focusedNode = App::Get().ui.GetFocusedNode();
 		if (focusedNode && node->IsChildOf(focusedNode))
