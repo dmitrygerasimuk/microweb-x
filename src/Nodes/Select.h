@@ -25,9 +25,10 @@ public:
 	class Data : public Node
 	{
 	public:
-		Data(const char* inName) : Node(Node::Select), name(inName), firstOption(nullptr), selected(nullptr) {}
+		Data(const char* inName) : Node(Node::Select), name(inName), firstOption(nullptr), lastOption(nullptr), selected(nullptr) {}
 		const char* name;
 		OptionNode::Data* firstOption;
+		OptionNode::Data* lastOption;
 		OptionNode::Data* selected;
 	};
 

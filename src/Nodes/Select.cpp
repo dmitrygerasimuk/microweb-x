@@ -118,17 +118,20 @@ void OptionNode::GenerateLayout(Layout& layout, Node* node)
 			if (!select->firstOption)
 			{
 				select->firstOption = data;
+				select->lastOption = data;
 			}
 			else
 			{
-				for (OptionNode::Data* option = select->firstOption; option; option = option->next)
+				if (!select->lastOption)
 				{
-					if (!option->next)
+					for (OptionNode::Data* option = select->firstOption; option; option = option->next)
 					{
-						option->next = data;
-						break;
+						select->lastOption = option;
 					}
 				}
+
+				select->lastOption->next = data;
+				select->lastOption = data;
 			}
 
 			if(!select->selected)
