@@ -50,7 +50,9 @@ private:
 	bool useMouseDriverCursor;
 	bool mouseDisabled;
 	bool skipMouseReset;
+#ifdef MW_DEBUG_MEMORY_LOG
 	int mouseStatusLogCount;
+#endif
 	bool cachedMouseStatusValid;
 	clock_t lastMouseStatusPollTime;
 	clock_t lastMousePressPollTime;

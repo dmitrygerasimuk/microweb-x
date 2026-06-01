@@ -26,7 +26,9 @@
 #include "Nodes/StyNode.h"
 #include "Nodes/Select.h"
 #include "Nodes/LinkNode.h"
+#if defined(_WIN32) || defined(WIN32) || defined(MW_DEBUG_TREE_LOG)
 #include "Nodes/Table.h"
+#endif
 #include "Draw/Surface.h"
 #include "Memory/Memory.h"
 #include "Memory/MemoryLog.h"
@@ -138,6 +140,8 @@ void Page::SetTitle(const char* inTitle)
 {
 	app.ui.SetTitle(inTitle);
 }
+
+#if defined(_WIN32) || defined(WIN32) || defined(MW_DEBUG_TREE_LOG)
 
 static const char* nodeTypeNames[] =
 {
@@ -359,8 +363,11 @@ static void PrintNodeGraphStats(const NodeGraphStats& stats)
 	printf("--- End tree summary ---\n");
 }
 
+#endif
+
 void Page::DebugDumpNodeGraph()
 {
+#if defined(_WIN32) || defined(WIN32) || defined(MW_DEBUG_TREE_LOG)
 	Node* root = GetRootNode();
 	if (!root)
 	{
@@ -374,10 +381,12 @@ void Page::DebugDumpNodeGraph()
 	stats.Clear();
 	CollectNodeGraphStats(root, 0, stats);
 	PrintNodeGraphStats(stats);
+#endif
 }
 
 void Page::DebugDumpNodeGraph(Node* node, int depth)
 {
+#if defined(_WIN32) || defined(WIN32) || defined(MW_DEBUG_TREE_LOG)
 	static const char* sectionTypeNames[] =
 	{
 		"Document",
@@ -485,6 +494,10 @@ void Page::DebugDumpNodeGraph(Node* node, int depth)
 	{
 		DebugDumpNodeGraph(child, depth + 1);
 	}
+#else
+	(void)node;
+	(void)depth;
+#endif
 }
 
 Node* Page::ProcessNextLoadTask(Node* lastNode, LoadTask& loadTask)

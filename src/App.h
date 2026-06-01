@@ -28,6 +28,12 @@
 #define ENABLE_NETWORK_STATS 0
 #endif
 
+#if ENABLE_NETWORK_STATS
+#define AppNetworkStatsLog App::LogNetworkStats
+#else
+#define AppNetworkStatsLog(...) ((void)0)
+#endif
+
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN

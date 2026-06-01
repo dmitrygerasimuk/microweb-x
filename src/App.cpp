@@ -13,7 +13,6 @@
 //
 
 #include <direct.h>
-#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -196,6 +195,7 @@ static bool IsCommandLineArg(const char* value, const char* arg)
 }
 
 #if ENABLE_NETWORK_STATS
+#include <stdarg.h>
 
 static void NetworkStatsReset()
 {
@@ -256,15 +256,6 @@ static const char* NetworkStatsTaskName(LoadTask* task)
 	}
 	return "task";
 }
-
-#else
-
-void App::LogNetworkStats(const char*, ...)
-
-{
-
-}
-
 
 #endif
 

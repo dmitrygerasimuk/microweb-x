@@ -8,7 +8,13 @@
 #include "../Memory/MemoryLog.h"
 #include <memory.h>
 #include <stdio.h>
+
+#if defined(MW_DEBUG_MEMORY_LOG) || ENABLE_NETWORK_STATS
+#define JPEG_LOG_TIMING 1
 #include <time.h>
+#else
+#define JPEG_LOG_TIMING 0
+#endif
 
 #ifdef _WIN32
 #define JPEG_DEBUG(...) printf(__VA_ARGS__)
@@ -16,6 +22,7 @@
 #define JPEG_DEBUG(...)
 #endif
 
+#if JPEG_LOG_TIMING
 static long TicksToMs(clock_t ticks)
 {
 #ifdef _DOS
@@ -29,6 +36,7 @@ static long TicksToMs(clock_t ticks)
 	return (long)(((long)ticks * 1000L) / CLOCKS_PER_SEC);
 #endif
 }
+#endif
 
 static inline uint8_t MapColourWithOffset(uint8_t red, uint8_t green, uint8_t blue, int offset, uint8_t* paletteLUT)
 {
@@ -478,15 +486,19 @@ bool JpegDecoder::DecodeImage()
 {
 	JDEC jd;
 	JRESULT result;
+#if JPEG_LOG_TIMING
 	clock_t startTime = clock();
 	clock_t prepareTime;
 	clock_t decodeTime;
 	clock_t totalTime;
+#endif
 
 	memset(&jd, 0, sizeof(jd));
 	readOffset = 0;
 	result = jd_prepare(&jd, InputCallback, workArea, WorkAreaSize, this);
+#if JPEG_LOG_TIMING
 	prepareTime = clock() - startTime;
+#endif
 	if (result != JDR_OK)
 	{
 		SetError(result);
@@ -529,8 +541,10 @@ bool JpegDecoder::DecodeImage()
 	JPEG_DEBUG("JPEG decode begin scale=%u\n", (unsigned)activeScale);
 
 	result = jd_decomp(&jd, OutputCallback, activeScale);
+#if JPEG_LOG_TIMING
 	totalTime = clock() - startTime;
 	decodeTime = totalTime - prepareTime;
+#endif
 	if (result != JDR_OK)
 	{
 		if (result == JDR_INTR && cancelRequested)
@@ -541,7 +555,7 @@ bool JpegDecoder::DecodeImage()
 				TicksToMs(decodeTime), TicksToMs(totalTime));
 			if (App::config.networkStats)
 			{
-				App::LogNetworkStats("jpeg-decode result=cancel scale=%u src=%ux%u out=%ux%u bytes=%lu lines=%u decodeMs=%ld totalMs=%ld fast=%u tblclip=%u palettefast=%d outfmt=%u",
+				AppNetworkStatsLog("jpeg-decode result=cancel scale=%u src=%ux%u out=%ux%u bytes=%lu lines=%u decodeMs=%ld totalMs=%ld fast=%u tblclip=%u palettefast=%d outfmt=%u",
 					(unsigned)activeScale, (unsigned)sourceWidth, (unsigned)sourceHeight,
 					(unsigned)outputImage->width, (unsigned)outputImage->height,
 					(unsigned long)inputSize, (unsigned)linesDecoded,
@@ -562,7 +576,7 @@ bool JpegDecoder::DecodeImage()
 		(unsigned)linesDecoded, TicksToMs(decodeTime), TicksToMs(totalTime));
 	if (App::config.networkStats)
 	{
-		App::LogNetworkStats("jpeg-decode result=ok scale=%u src=%ux%u out=%ux%u bytes=%lu lines=%u decodeMs=%ld totalMs=%ld fast=%u tblclip=%u palettefast=%d outfmt=%u",
+		AppNetworkStatsLog("jpeg-decode result=ok scale=%u src=%ux%u out=%ux%u bytes=%lu lines=%u decodeMs=%ld totalMs=%ld fast=%u tblclip=%u palettefast=%d outfmt=%u",
 			(unsigned)activeScale, (unsigned)sourceWidth, (unsigned)sourceHeight,
 			(unsigned)outputImage->width, (unsigned)outputImage->height,
 			(unsigned long)inputSize, (unsigned)linesDecoded,
@@ -969,7 +983,7 @@ void JpegDecoder::SetError(JRESULT result)
 		(unsigned)JD_FASTDECODE, (unsigned)WorkAreaSize);
 	if (App::config.networkStats)
 	{
-		App::LogNetworkStats("jpeg-decode result=error code=%d bytes=%lu prepared=%d eoi=%d fast=%u tblclip=%u work=%u",
+		AppNetworkStatsLog("jpeg-decode result=error code=%d bytes=%lu prepared=%d eoi=%d fast=%u tblclip=%u work=%u",
 			(int)result, (unsigned long)inputSize, (int)prepared, (int)sawEOI,
 			(unsigned)JD_FASTDECODE, (unsigned)JD_TBLCLIP, (unsigned)WorkAreaSize);
 	}

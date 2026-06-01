@@ -7,7 +7,13 @@
 #include "../Memory/MemoryLog.h"
 #include "../Platform.h"
 #include "../App.h"
+
+#if defined(MW_DEBUG_MEMORY_LOG) || ENABLE_NETWORK_STATS
+#define PNG_LOG_TIMING 1
 #include <time.h>
+#else
+#define PNG_LOG_TIMING 0
+#endif
 
 extern "C"
 {
@@ -21,6 +27,7 @@ static uint8_t pngSignature[PNG_SIGNATURE_LENGTH] =
 	137, 80, 78, 71, 13, 10, 26, 10
 };
 
+#if PNG_LOG_TIMING
 static long PngTicksToMs(clock_t ticks)
 {
 #ifdef _DOS
@@ -34,6 +41,7 @@ static long PngTicksToMs(clock_t ticks)
 	return (long)(((long)ticks * 1000L) / CLOCKS_PER_SEC);
 #endif
 }
+#endif
 
 static uint8_t PngPaethPredictor(uint8_t a, uint8_t b, uint8_t c)
 {
@@ -157,7 +165,7 @@ void PngDecoder::SetError()
 
 	if (App::config.networkStats)
 	{
-		App::LogNetworkStats("png-decode result=error reason=parse state=%u chunk=%u src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u colour=%u depth=%u interlace=%u header=%d seenIDAT=%d palette=%u alpha=%u trns=%d",
+		AppNetworkStatsLog("png-decode result=error reason=parse state=%u chunk=%u src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u colour=%u depth=%u interlace=%u header=%d seenIDAT=%d palette=%u alpha=%u trns=%d",
 			(unsigned)internalState,
 			(unsigned)chunkKind,
 			(unsigned)sourceWidth,
@@ -744,19 +752,25 @@ bool PngDecoder::DecodeImage()
 	uint8_t* inflatedData;
 	int32_t inflateResult;
 	bool result;
+#if PNG_LOG_TIMING
 	clock_t startTime;
 	clock_t totalTime;
+#endif
 
 	if (decoded)
 	{
 		return true;
 	}
 
+#if PNG_LOG_TIMING
 	startTime = clock();
+#endif
 
 	if (!seenIDAT || compressedSize < 4 || (colourType == 3 && paletteEntries == 0))
 	{
+#if PNG_LOG_TIMING
 		totalTime = clock() - startTime;
+#endif
 
 		MemoryDebugLog("PNG decode error reason=bad-data src=%ux%u out=%ux%u bytes=%lu lines=%u totalMs=%ld seenIDAT=%d colour=%u depth=%u interlace=%u palette=%u",
 			(unsigned)sourceWidth,
@@ -774,7 +788,7 @@ bool PngDecoder::DecodeImage()
 
 		if (App::config.networkStats)
 		{
-			App::LogNetworkStats("png-decode result=error reason=bad-data src=%ux%u out=%ux%u bytes=%lu lines=%u totalMs=%ld seenIDAT=%d colour=%u depth=%u interlace=%u palette=%u",
+			AppNetworkStatsLog("png-decode result=error reason=bad-data src=%ux%u out=%ux%u bytes=%lu lines=%u totalMs=%ld seenIDAT=%d colour=%u depth=%u interlace=%u palette=%u",
 				(unsigned)sourceWidth,
 				(unsigned)sourceHeight,
 				(unsigned)outputImage->width,
@@ -794,7 +808,9 @@ bool PngDecoder::DecodeImage()
 
 	if (inflatedSize == 0 || inflatedSize > 65535UL)
 	{
+#if PNG_LOG_TIMING
 		totalTime = clock() - startTime;
+#endif
 
 		MemoryDebugLog("PNG decode error reason=inflated-size src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
 			(unsigned)sourceWidth,
@@ -811,7 +827,7 @@ bool PngDecoder::DecodeImage()
 
 		if (App::config.networkStats)
 		{
-			App::LogNetworkStats("png-decode result=error reason=inflated-size src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
+			AppNetworkStatsLog("png-decode result=error reason=inflated-size src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
 				(unsigned)sourceWidth,
 				(unsigned)sourceHeight,
 				(unsigned)outputImage->width,
@@ -831,7 +847,9 @@ bool PngDecoder::DecodeImage()
 	inflatedData = (uint8_t*)malloc((size_t)inflatedSize);
 	if (!inflatedData)
 	{
+#if PNG_LOG_TIMING
 		totalTime = clock() - startTime;
+#endif
 
 		MemoryDebugLog("PNG decode error reason=malloc src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
 			(unsigned)sourceWidth,
@@ -848,7 +866,7 @@ bool PngDecoder::DecodeImage()
 
 		if (App::config.networkStats)
 		{
-			App::LogNetworkStats("png-decode result=error reason=malloc src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
+			AppNetworkStatsLog("png-decode result=error reason=malloc src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
 				(unsigned)sourceWidth,
 				(unsigned)sourceHeight,
 				(unsigned)outputImage->width,
@@ -869,7 +887,9 @@ bool PngDecoder::DecodeImage()
 	inflateResult = inflate_zlib(compressedData, compressedSize, inflatedData, (uint16_t)inflatedSize);
 	if (inflateResult < 0 || (uint32_t)inflateResult != inflatedSize)
 	{
+#if PNG_LOG_TIMING
 		totalTime = clock() - startTime;
+#endif
 
 		MemoryDebugLog("PNG decode error reason=inflate code=%ld src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
 			(long)inflateResult,
@@ -887,7 +907,7 @@ bool PngDecoder::DecodeImage()
 
 		if (App::config.networkStats)
 		{
-			App::LogNetworkStats("png-decode result=error reason=inflate code=%ld src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
+			AppNetworkStatsLog("png-decode result=error reason=inflate code=%ld src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
 				(long)inflateResult,
 				(unsigned)sourceWidth,
 				(unsigned)sourceHeight,
@@ -909,7 +929,9 @@ bool PngDecoder::DecodeImage()
 	result = UnfilterScanlines(inflatedData);
 	free(inflatedData);
 
+#if PNG_LOG_TIMING
 	totalTime = clock() - startTime;
+#endif
 	decoded = result;
 
 	if (result)
@@ -932,7 +954,7 @@ bool PngDecoder::DecodeImage()
 
 		if (App::config.networkStats)
 		{
-			App::LogNetworkStats("png-decode result=ok src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld bpp=%u colour=%u depth=%u interlace=%u alpha=%d trns=%d",
+			AppNetworkStatsLog("png-decode result=ok src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld bpp=%u colour=%u depth=%u interlace=%u alpha=%d trns=%d",
 				(unsigned)sourceWidth,
 				(unsigned)sourceHeight,
 				(unsigned)outputImage->width,
@@ -966,7 +988,7 @@ bool PngDecoder::DecodeImage()
 
 		if (App::config.networkStats)
 		{
-			App::LogNetworkStats("png-decode result=error reason=render src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
+			AppNetworkStatsLog("png-decode result=error reason=render src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
 				(unsigned)sourceWidth,
 				(unsigned)sourceHeight,
 				(unsigned)outputImage->width,

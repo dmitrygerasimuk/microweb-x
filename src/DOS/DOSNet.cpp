@@ -278,7 +278,7 @@ void DOSNetworkDriver::DestroySocket(NetworkTCPSocket* socket)
 void DOSNetworkDriver::LogDriverStats(const char* context)
 {
 #if ENABLE_NETWORK_STATS
-	App::LogNetworkStats(
+	AppNetworkStatsLog(
 		"mtcp context=%s ticks=%ld pktRx=%lu pktDrop=%lu pktTx=%lu pktErr=%lu pktRetry=%lu lowFree=%u tcpRx=%lu tcpTx=%lu retrans=%lu seqErr=%lu noSpace=%lu csum=%lu winAck=%lu probe=%lu pending=%u/%u xmitFree=%u/%u",
 		context, (long)clock(),
 		Packets_received, Packets_dropped, Packets_sent, Packets_send_errs, Packets_send_retries,

@@ -30,7 +30,9 @@ DOSInputDriver::DOSInputDriver()
 {
 	mouseDisabled = false;
 	skipMouseReset = false;
+#ifdef MW_DEBUG_MEMORY_LOG
 	mouseStatusLogCount = 0;
+#endif
 	cachedMouseStatusValid = false;
 	lastMouseStatusPollTime = -1;
 	lastMousePressPollTime = -1;
@@ -105,7 +107,9 @@ void DOSInputDriver::Init()
 	lastMouseY = -1;
 	queuedPressX = -1;
 	queuedPressY = -1;
+#ifdef MW_DEBUG_MEMORY_LOG
 	mouseStatusLogCount = 0;
+#endif
 	cachedMouseStatusValid = false;
 	lastMouseStatusPollTime = -1;
 	lastMousePressPollTime = -1;
@@ -379,8 +383,10 @@ void DOSInputDriver::GetMouseStatus(int& buttons, int& x, int& y)
 	x = outreg.x.cx;
 	y = outreg.x.dx;
 	buttons = outreg.x.bx;
+#ifdef MW_DEBUG_MEMORY_LOG
 	int rawX = x;
 	int rawY = y;
+#endif
 
 	if (Platform::video->screenWidth == 320)
 	{
@@ -388,6 +394,7 @@ void DOSInputDriver::GetMouseStatus(int& buttons, int& x, int& y)
 	}
 	ClampMousePosition(x, y);
 
+#ifdef MW_DEBUG_MEMORY_LOG
 	int cookedRawX = rawX;
 	if (Platform::video->screenWidth == 320)
 	{
@@ -399,6 +406,7 @@ void DOSInputDriver::GetMouseStatus(int& buttons, int& x, int& y)
 		MemoryDebugLog("MOUSE status raw=%d,%d cooked=%d,%d buttons=%d clamp=%d", rawX, rawY, x, y, buttons, wasClamped);
 		mouseStatusLogCount++;
 	}
+#endif
 	cachedMouseStatusValid = true;
 	cachedMouseButtons = buttons;
 	cachedMouseX = x;

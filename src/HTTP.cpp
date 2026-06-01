@@ -66,7 +66,7 @@ static void EnsureProxyConfigLoaded()
 
 	if (App::config.networkStats)
 	{
-		App::LogNetworkStats("proxy-config http=%d https=%d crypto=%d",
+		AppNetworkStatsLog("proxy-config http=%d https=%d crypto=%d",
 			httpProxyConfig[0] ? 1 : 0,
 			httpsProxyConfig[0] ? 1 : 0,
 			cryptoProxyConfig[0] ? 1 : 0);
@@ -717,7 +717,7 @@ void HTTPRequest::LogCookieRejected(const char* reason, const char* headerValue)
 {
 	if (App::config.networkStats)
 	{
-		App::LogNetworkStats("cookie-reject reason=%s host=\"%.80s\" path=\"%.80s\" header=\"%.120s\"",
+		AppNetworkStatsLog("cookie-reject reason=%s host=\"%.80s\" path=\"%.80s\" header=\"%.120s\"",
 			reason, hostname, requestPath, headerValue);
 	}
 }
@@ -829,7 +829,7 @@ void HTTPRequest::StoreCookie(const char* headerValue)
 
 	if (App::config.networkStats)
 	{
-		App::LogNetworkStats("cookie-store slot=%d replaced=%d host=\"%.80s\" path=\"%.*s\" name=\"%.*s\" valueLen=%d",
+		AppNetworkStatsLog("cookie-store slot=%d replaced=%d host=\"%.80s\" path=\"%.*s\" name=\"%.*s\" valueLen=%d",
 			slot, replaced ? 1 : 0, hostname, pathLength, pathStart, nameLength, cookieStart, valueLength);
 	}
 }
@@ -968,7 +968,7 @@ void HTTPRequest::Open(RequestType type, char* inURL, HTTPOptions* options)
 
 	if (bypassProxy && App::config.networkStats)
 	{
-		App::LogNetworkStats("proxy-bypass reason=local host=\"%.80s\" url=\"%.120s\"",
+		AppNetworkStatsLog("proxy-bypass reason=local host=\"%.80s\" url=\"%.120s\"",
 			hostname,
 			url.url);
 	}
@@ -997,7 +997,7 @@ void HTTPRequest::Open(RequestType type, char* inURL, HTTPOptions* options)
 		{
 			if (App::config.networkStats)
 			{
-				App::LogNetworkStats("https-crypto-proxy url=\"%.120s\"",
+				AppNetworkStatsLog("https-crypto-proxy url=\"%.120s\"",
 					url.url);
 			}
 
@@ -1052,7 +1052,7 @@ void HTTPRequest::Open(RequestType type, char* inURL, HTTPOptions* options)
 
 	if (App::config.networkStats)
 	{
-		App::LogNetworkStats("http-open url=\"%.120s\" host=\"%.80s\" port=%u connect=\"%.80s\" connectPort=%u proxy=%d crypto=%d path=\"%.120s\" requestPath=\"%.120s\"",
+		AppNetworkStatsLog("http-open url=\"%.120s\" host=\"%.80s\" port=%u connect=\"%.80s\" connectPort=%u proxy=%d crypto=%d path=\"%.120s\" requestPath=\"%.120s\"",
 			url.url,
 			hostname,
 			(unsigned)serverPort,
@@ -1213,7 +1213,7 @@ if (allowIdleFinish &&
 	{
 		if (App::config.networkStats)
 		{
-			App::LogNetworkStats("content-idle-finish url=\"%.120s\" bytes=%ld proxy=%d crypto=%d idleTicks=%ld idleLimit=%ld",
+			AppNetworkStatsLog("content-idle-finish url=\"%.120s\" bytes=%ld proxy=%d crypto=%d idleTicks=%ld idleLimit=%ld",
 				url.url,
 				bytesDownloaded,
 				usingProxyRequest ? 1 : 0,
@@ -1332,7 +1332,7 @@ if (allowIdleFinish &&
 
 					if (App::config.networkStats)
 					{
-						App::LogNetworkStats("http-request method=%s target=\"%.180s\" version=%s host=\"%.80s\" connect=\"%.80s:%u\" proxy=%d crypto=%d",
+						AppNetworkStatsLog("http-request method=%s target=\"%.180s\" version=%s host=\"%.80s\" connect=\"%.80s:%u\" proxy=%d crypto=%d",
 							requestType == HTTPRequest::Post ? "POST" : "GET",
 							path,
 							httpVersion,
@@ -1374,7 +1374,7 @@ if (allowIdleFinish &&
 					{
 						if (App::config.networkStats)
 						{
-							App::LogNetworkStats("cookie-send host=\"%.80s\" path=\"%.80s\" truncated=%d header=\"%.180s\"",
+							AppNetworkStatsLog("cookie-send host=\"%.80s\" path=\"%.80s\" truncated=%d header=\"%.180s\"",
 								hostname,
 								requestPath,
 								cookieHeaderTruncated ? 1 : 0,
@@ -1384,7 +1384,7 @@ if (allowIdleFinish &&
 					}
 					else if (App::config.networkStats && cookieHeaderTruncated)
 					{
-						App::LogNetworkStats("cookie-send host=\"%.80s\" path=\"%.80s\" truncated=1 header=\"\"",
+						AppNetworkStatsLog("cookie-send host=\"%.80s\" path=\"%.80s\" truncated=1 header=\"\"",
 							hostname,
 							requestPath);
 					}
@@ -1441,7 +1441,7 @@ if (allowIdleFinish &&
 					{
 						if (App::config.networkStats)
 						{
-							App::LogNetworkStats("http-status line=\"%.180s\" url=\"%.120s\"",
+							AppNetworkStatsLog("http-status line=\"%.180s\" url=\"%.120s\"",
 								lineBuffer,
 								url.url);
 						}
