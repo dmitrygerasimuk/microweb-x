@@ -34,11 +34,12 @@ public:
 	class Data : public Node
 	{
 	public:
-		Data() : Node(Node::TableRow), rowIndex(0), numCells(0), nextRow(nullptr), firstCell(nullptr) {}
+		Data() : Node(Node::TableRow), rowIndex(0), numCells(0), nextRow(nullptr), firstCell(nullptr), lastCell(nullptr) {}
 		int rowIndex;
 		int numCells;
 		TableRowNode::Data* nextRow;
 		TableCellNode::Data* firstCell;
+		TableCellNode::Data* lastCell;
 	};
 
 	static TableRowNode::Data* Construct(Allocator& allocator);
@@ -74,7 +75,7 @@ public:
 			FinishedLayout
 		};
 
-		Data() : Node(Node::Table), state(GeneratingLayout), numColumns(0), numRows(0), cellSpacing(2), cellPadding(2), border(0), columns(nullptr), firstRow(nullptr), cells(nullptr), bgColour(TRANSPARENT_COLOUR_VALUE), lastAvailableWidth(-1) {}
+		Data() : Node(Node::Table), state(GeneratingLayout), numColumns(0), numRows(0), cellSpacing(2), cellPadding(2), border(0), columns(nullptr), firstRow(nullptr), lastRow(nullptr), cells(nullptr), bgColour(TRANSPARENT_COLOUR_VALUE), lastAvailableWidth(-1) {}
 
 		bool IsGeneratingLayout() { return state == GeneratingLayout; }
 		bool HasGeneratedCellGrid() { return cells != nullptr;  }
@@ -88,6 +89,7 @@ public:
 		int totalWidth;
 		ColumnInfo* columns;
 		TableRowNode::Data* firstRow;
+		TableRowNode::Data* lastRow;
 		TableCellNode::Data** cells;
 		uint8_t bgColour;
 		int lastAvailableWidth;

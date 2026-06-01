@@ -904,17 +904,20 @@ void TableRowNode::BeginLayoutContext(Layout& layout, Node* node)
 				if (!tableData->firstRow)
 				{
 					tableData->firstRow = data;
+					tableData->lastRow = data;
 				}
 				else
 				{
-					for (TableRowNode::Data* row = tableData->firstRow; row; row = row->nextRow)
+					if (!tableData->lastRow)
 					{
-						if (row->nextRow == nullptr)
+						for (TableRowNode::Data* row = tableData->firstRow; row; row = row->nextRow)
 						{
-							row->nextRow = data;
-							break;
+							tableData->lastRow = row;
 						}
 					}
+
+					tableData->lastRow->nextRow = data;
+					tableData->lastRow = data;
 				}
 
 				data->rowIndex = tableData->numRows;
@@ -1020,17 +1023,20 @@ void TableCellNode::BeginLayoutContext(Layout& layout, Node* node)
 				if (!rowData->firstCell)
 				{
 					rowData->firstCell = data;
+					rowData->lastCell = data;
 				}
 				else
 				{
-					for (TableCellNode::Data* cell = rowData->firstCell; cell; cell = cell->nextCell)
+					if (!rowData->lastCell)
 					{
-						if (!cell->nextCell)
+						for (TableCellNode::Data* cell = rowData->firstCell; cell; cell = cell->nextCell)
 						{
-							cell->nextCell = data;
-							break;
+							rowData->lastCell = cell;
 						}
 					}
+
+					rowData->lastCell->nextCell = data;
+					rowData->lastCell = data;
 				}
 
 				data->rowIndex = rowData->rowIndex;
