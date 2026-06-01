@@ -31,8 +31,8 @@
 	The allocator may need more chunks, but each individual new[] request is
 	easier to satisfy.
 */
-#define LINEAR_ALLOC_DEFAULT_CHUNK_SIZE (8 * 1024)
-#define LINEAR_ALLOC_MIN_CHUNK_SIZE (1024)
+#define LINEAR_ALLOC_DEFAULT_CHUNK_SIZE (8 * 1024) - (32)
+#define LINEAR_ALLOC_MIN_CHUNK_SIZE (1024) - (32)
 
 /*
 	If a page grows the arena beyond this amount, release the extra chunks
@@ -122,7 +122,7 @@ public:
 			PNG/JPEG decoders still need temporary malloc() buffers.
 		*/
 		if (firstChunk && firstChunk->next &&
-			(oldStickyError != Error_None || oldAllocated > LINEAR_ALLOC_TRIM_THRESHOLD))
+			(oldStickyError != Error_None || oldAllocated >= LINEAR_ALLOC_TRIM_THRESHOLD))
 		{
 			TrimToFirstChunk(oldStickyError, oldAllocated);
 			return;
