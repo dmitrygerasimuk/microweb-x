@@ -31,6 +31,9 @@
 App* App::app;
 AppConfig App::config;
 
+static char pendingDownloadPath[PATH_MAX + 1];
+static char pendingDownloadURL[MAX_URL_LENGTH];
+
 static void FormatByteCount(char* buffer, int bufferSize, long bytes)
 {
 	if (bytes < 1000)
@@ -1263,11 +1266,22 @@ size_t LoadTask::GetContent(char* buffer, size_t count)
 	{
 		if (fs)
 		{
-			if (!feof(fs))
+			size_t bytesRead = fread(buffer, 1, count, fs);
+			if (bytesRead)
 			{
-				return fread(buffer, 1, count, fs);
+				bytesDownloaded += (long)bytesRead;
+				if (feof(fs))
+				{
+					fclose(fs);
+					fs = NULL;
+					downloadComplete = true;
+				}
+				return bytesRead;
 			}
+
 			fclose(fs);
+			fs = NULL;
+			downloadComplete = true;
 		}
 	}
 	else if (type == LoadTask::RemoteFile)
@@ -1761,7 +1775,7 @@ void App::HandleEmptyRead(const char* name, LoadTask& task, clock_t& lastLogTime
 
 	if (Platform::network)
 	{
-		Platform::network->UpdateIdle();
+		Platform::network->Update();
 	}
 
 #if ENABLE_NETWORK_STATS
@@ -2088,15 +2102,15 @@ void App::ShowDownloadDialogPage()
 
 		if (contentSize < 1000)
 		{
-			snprintf(temp, 32, "%d bytes", contentSize);
+			snprintf(temp, 32, "%ld bytes", contentSize);
 		}
 		else if (contentSize < 1000000l)
 		{
-			snprintf(temp, 32, "%d KB", contentSize / 1000);
+			snprintf(temp, 32, "%ld KB", contentSize / 1000);
 		}
 		else
 		{
-			snprintf(temp, 32, "%d MB", contentSize / 1000000l);
+			snprintf(temp, 32, "%ld MB", contentSize / 1000000l);
 		}
 		parser.Write(temp);
 	}
@@ -2172,29 +2186,54 @@ void App::ShowRequestedDownloadDialogPage()
 
 void App::BeginFileDownload(const char* savePath)
 {
-	FILE* downloadFile = fopen(savePath, "wb");
+	size_t savePathLength = SafeStringLength(savePath, PATH_MAX + 1);
+	MemoryDebugLog("DOWNLOAD begin pathLen=%u", (unsigned)savePathLength);
+
+	if (savePathLength == 0)
+	{
+		ui.SetStatusMessage("No download path", StatusBarNode::GeneralStatus);
+		return;
+	}
+	if (savePathLength > PATH_MAX)
+	{
+		ui.SetStatusMessage("Download path too long", StatusBarNode::GeneralStatus);
+		return;
+	}
+
+	memcpy(pendingDownloadPath, savePath, savePathLength);
+	pendingDownloadPath[savePathLength] = '\0';
+
+	FILE* downloadFile = fopen(pendingDownloadPath, "wb");
 	if (!downloadFile)
 	{
 		ui.SetStatusMessage("Cannot create download file", StatusBarNode::GeneralStatus);
 		return;
 	}
 
-	char downloadURL[MAX_URL_LENGTH];
-	strncpy(downloadURL, pageLoadTask.url.url, MAX_URL_LENGTH);
-	downloadURL[MAX_URL_LENGTH - 1] = '\0';
+	strncpy(pendingDownloadURL, pageLoadTask.url.url, MAX_URL_LENGTH);
+	pendingDownloadURL[MAX_URL_LENGTH - 1] = '\0';
 
-	if (!downloadURL[0])
+	if (!pendingDownloadURL[0])
 	{
 		fclose(downloadFile);
 		ui.SetStatusMessage("No URL to download", StatusBarNode::GeneralStatus);
 		return;
 	}
 
-	ShowDownloadProgressPage(savePath);
+	MemoryDebugLog("DOWNLOAD stop old begin");
+	pageLoadTask.Stop();
+	MemoryDebugLog("DOWNLOAD stop old done");
 
-	pageLoadTask.Load(HTTPRequest::Get, downloadURL, NULL, 0, downloadFile);
+	MemoryDebugLog("DOWNLOAD progress page begin");
+	ShowDownloadProgressPage(pendingDownloadPath);
+	MemoryDebugLog("DOWNLOAD progress page done");
+
+	MemoryDebugLog("DOWNLOAD load begin");
+	pageLoadTask.Load(HTTPRequest::Get, pendingDownloadURL, NULL, 0, downloadFile);
+	MemoryDebugLog("DOWNLOAD load done");
 	requestedNewPage = true;
 	SetBulkTransferActive(true);
+	MemoryDebugLog("DOWNLOAD begin done");
 	ui.SetStatusMessage("Connecting to server...", StatusBarNode::GeneralStatus);
 }
 
