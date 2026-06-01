@@ -4,6 +4,24 @@
 #include "../src/FormEncoding.h"
 #include "../src/URL.h"
 
+void URL::EscapeRequestWhitespace()
+{
+	char* ptr = url;
+	while (ptr = strchr(ptr, ' '))
+	{
+		if (strlen(url) + 2 >= MAX_URL_LENGTH)
+		{
+			*ptr = '\0';
+			return;
+		}
+
+		memmove(ptr + 3, ptr + 1, strlen(ptr + 1) + 1);
+		*ptr++ = '%';
+		*ptr++ = '2';
+		*ptr++ = '0';
+	}
+}
+
 static int failures = 0;
 
 static void CheckString(const char* name, const char* actual, const char* expected)
@@ -42,6 +60,22 @@ static void TestUrlPathCleanup()
 	CheckString("relative url path cleanup", url.url, "http://example.test/docs/file.html");
 }
 
+static void TestUrlEscapesSpaces()
+{
+	const URL& url = URL::GenerateFromRelative(
+		"http://example.test/disk/",
+		"Books, Documents & Magazines");
+	CheckString("url escapes spaces", url.url, "http://example.test/disk/Books,%20Documents%20&%20Magazines");
+}
+
+static void TestUrlKeepsEscapedSpaces()
+{
+	const URL& url = URL::GenerateFromRelative(
+		"http://example.test/disk/",
+		"Books,%20Documents%20&%20Magazines");
+	CheckString("url keeps escaped spaces", url.url, "http://example.test/disk/Books,%20Documents%20&%20Magazines");
+}
+
 static void TestFormUrlEncoding()
 {
 	char buffer[128];
@@ -66,6 +100,8 @@ int main()
 	TestUrlAmpCleanup();
 	TestRelativeUrlAmpCleanup();
 	TestUrlPathCleanup();
+	TestUrlEscapesSpaces();
+	TestUrlKeepsEscapedSpaces();
 	TestFormUrlEncoding();
 	TestFormUrlEncodingHighBytes();
 

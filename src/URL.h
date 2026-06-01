@@ -81,6 +81,8 @@ struct URL
 		return NULL;
 	}
 
+	void EscapeRequestWhitespace();
+
 	void CleanUp()
 	{
 		// Replace back slashes with forward ones
@@ -131,6 +133,8 @@ struct URL
 		{
 			memmove(match + 1, match + 5, strlen(match + 5) + 1);
 		}
+
+		EscapeRequestWhitespace();
 	}
 
 	static const URL& GenerateFromRelative(const char* baseURL, const char* relativeURL)
