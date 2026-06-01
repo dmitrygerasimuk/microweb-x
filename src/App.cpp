@@ -32,6 +32,23 @@ AppConfig App::config;
 
 static char pendingDownloadPath[PATH_MAX + 1];
 static char pendingDownloadURL[MAX_URL_LENGTH];
+static char requestURLScratch[MAX_URL_LENGTH];
+static char loadTaskURLScratch[MAX_URL_LENGTH];
+
+static void CopyURLScratch(char* dest, const char* src)
+{
+	if (!src)
+	{
+		dest[0] = '\0';
+		return;
+	}
+
+	if (dest != src)
+	{
+		strncpy(dest, src, MAX_URL_LENGTH - 1);
+		dest[MAX_URL_LENGTH - 1] = '\0';
+	}
+}
 
 static void FormatByteCount(char* buffer, int bufferSize, long bytes)
 {
@@ -1038,6 +1055,9 @@ if (!stillProcessing && config.networkStats)
 
 void LoadTask::Load(HTTPRequest::RequestType requestType, const char* targetURL, HTTPOptions* options, int responseTimeoutSeconds, FILE* downloadTarget)
 {
+	CopyURLScratch(loadTaskURLScratch, targetURL);
+	targetURL = loadTaskURLScratch;
+
 	Stop();
 downloadFile = downloadTarget;
 	bytesDownloaded = 0;
@@ -1397,6 +1417,9 @@ bool LoadTask::IsDownloadComplete()
 
 void App::RequestNewPage(HTTPRequest::RequestType requestType, const char* url, HTTPOptions* options)
 {
+	CopyURLScratch(requestURLScratch, url);
+	url = requestURLScratch;
+
 	if (!url || !*url)
 		return;
 
@@ -1415,8 +1438,9 @@ void App::RequestNewPage(HTTPRequest::RequestType requestType, const char* url, 
 
 void App::OpenURL(HTTPRequest::RequestType requestType, const char* url, HTTPOptions* options)
 {
-	RequestNewPage(requestType, url, options);
-	AddPageHistoryEntry(url);
+	CopyURLScratch(requestURLScratch, url);
+	RequestNewPage(requestType, requestURLScratch, options);
+	AddPageHistoryEntry(requestURLScratch);
 }
 
 static size_t SafeStringLength(const char* text, size_t maxLength)

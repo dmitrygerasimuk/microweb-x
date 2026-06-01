@@ -1,7 +1,7 @@
 bin = MicroWeb.exe
 SRC_PATH = ..\..\src
 OBJDIR=obj
-objects = MicroWeb.obj App.obj Parser.obj Tags.obj Platform.obj Colour.obj Hercules.obj BIOSVid.obj VidModes.obj Font.obj Style.obj Interface.obj DOSInput.obj DOSNet.obj Page.obj Layout.obj Node.obj Text.obj Table.obj ListItem.obj Section.obj ImgNode.obj Block.obj StyNode.obj LinkNode.obj Break.obj Render.obj Button.obj CheckBox.obj Select.obj Field.obj DataPack.obj Surf1bpp.obj Surf2bpp.obj Surf4bpp.obj Surf8bpp.obj Surf1512.obj SurfVESA.obj Form.obj Status.obj Scroll.obj HTTP.obj Decoder.obj Gif.obj Jpeg.obj Tjpgd.obj Png.obj Inflate.obj MemBlock.obj Memory.obj EMS.obj XMS.obj
+objects = MicroWeb.obj App.obj Parser.obj Tags.obj Platform.obj Colour.obj Hercules.obj BIOSVid.obj VidModes.obj Font.obj Style.obj Interface.obj DOSInput.obj DOSNet.obj Page.obj URL.obj Layout.obj Node.obj Text.obj Table.obj ListItem.obj Section.obj ImgNode.obj Block.obj StyNode.obj LinkNode.obj Break.obj Render.obj Button.obj CheckBox.obj Select.obj Field.obj DataPack.obj Surf1bpp.obj Surf2bpp.obj Surf4bpp.obj Surf8bpp.obj Surf1512.obj SurfVESA.obj Form.obj Status.obj Scroll.obj HTTP.obj Decoder.obj Gif.obj Jpeg.obj Tjpgd.obj Png.obj Inflate.obj MemBlock.obj Memory.obj EMS.obj XMS.obj
 memory_model = -ml
 CC = wpp
 CFLAGS = -zq -0 -os -oh -ok -ol+ -oi+ -ob -s -fpc -D__NO_87  -bt=DOS -w2 $(memory_model) -fi=$(SRC_PATH)\Defines.h
@@ -57,6 +57,9 @@ Tags.obj: $(SRC_PATH)\Tags.cpp
 	 $(CC) -fo=$@ $(CFLAGS) $<
 
 Page.obj: $(SRC_PATH)\Page.cpp
+	 $(CC) -fo=$@ $(CFLAGS) $<
+
+URL.obj: $(SRC_PATH)\URL.cpp
 	 $(CC) -fo=$@ $(CFLAGS) $<
 
 Platform.obj: $(SRC_PATH)\DOS\Platform.cpp
@@ -221,6 +224,7 @@ disasm: $(objects) $(tcpobjs) .symbolic
     $(WDIS) /l=$(DISASM_DIR)\DOSInput.asm $(WDISFLAGS) /s=$(SRC_PATH)\DOS\DOSInput.cpp DOSInput.obj
     $(WDIS) /l=$(DISASM_DIR)\DOSNet.asm $(WDISFLAGS) /s=$(SRC_PATH)\DOS\DOSNet.cpp DOSNet.obj
     $(WDIS) /l=$(DISASM_DIR)\Page.asm $(WDISFLAGS) /s=$(SRC_PATH)\Page.cpp Page.obj
+    $(WDIS) /l=$(DISASM_DIR)\URL.asm $(WDISFLAGS) /s=$(SRC_PATH)\URL.cpp URL.obj
     $(WDIS) /l=$(DISASM_DIR)\Layout.asm $(WDISFLAGS) /s=$(SRC_PATH)\Layout.cpp Layout.obj
     $(WDIS) /l=$(DISASM_DIR)\Node.asm $(WDISFLAGS) /s=$(SRC_PATH)\Node.cpp Node.obj
     $(WDIS) /l=$(DISASM_DIR)\Text.asm $(WDISFLAGS) /s=$(SRC_PATH)\Nodes\Text.cpp Text.obj
@@ -285,6 +289,7 @@ disasm: $(objects) $(tcpobjs) .symbolic
     $(COPY) $(SRC_PATH)\DOS\DOSInput.cpp $(DISASM_DIR)\DOSInput.cpp >nul
     $(COPY) $(SRC_PATH)\DOS\DOSNet.cpp $(DISASM_DIR)\DOSNet.cpp >nul
     $(COPY) $(SRC_PATH)\Page.cpp $(DISASM_DIR)\Page.cpp >nul
+    $(COPY) $(SRC_PATH)\URL.cpp $(DISASM_DIR)\URL.cpp >nul
     $(COPY) $(SRC_PATH)\Layout.cpp $(DISASM_DIR)\Layout.cpp >nul
     $(COPY) $(SRC_PATH)\Node.cpp $(DISASM_DIR)\Node.cpp >nul
     $(COPY) $(SRC_PATH)\Nodes\Text.cpp $(DISASM_DIR)\Text.cpp >nul

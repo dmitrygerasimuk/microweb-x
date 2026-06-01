@@ -4,24 +4,6 @@
 #include "../src/FormEncoding.h"
 #include "../src/URL.h"
 
-void URL::EscapeRequestWhitespace()
-{
-	char* ptr = url;
-	while (ptr = strchr(ptr, ' '))
-	{
-		if (strlen(url) + 2 >= MAX_URL_LENGTH)
-		{
-			*ptr = '\0';
-			return;
-		}
-
-		memmove(ptr + 3, ptr + 1, strlen(ptr + 1) + 1);
-		*ptr++ = '%';
-		*ptr++ = '2';
-		*ptr++ = '0';
-	}
-}
-
 static int failures = 0;
 
 static void CheckString(const char* name, const char* actual, const char* expected)
