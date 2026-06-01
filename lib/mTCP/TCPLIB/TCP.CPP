@@ -782,6 +782,15 @@ void TcpSocket::closeNonblocking( void ) {
 
 }
 
+void TcpSocket::abortConnection( void ) {
+
+  TRACE_TCP(( "Tcp: (%08lx) Abort connection\n", this ));
+
+  destroy( );
+  closeReason = 2;
+
+}
+
 
 // isCloseDone
 //

@@ -356,7 +356,7 @@ void DOSTCPSocket::Close()
 	{
 		TcpSocket* oldSock = sock;
 		sock = NULL;
-		oldSock->closeNonblocking();
+		oldSock->abortConnection();
 		TcpSocketMgr::freeSocket(oldSock);
 	}
 }
