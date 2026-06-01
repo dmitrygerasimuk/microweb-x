@@ -24,6 +24,73 @@ struct StoredCookie
 static StoredCookie httpCookies[MAX_HTTP_COOKIES];
 static int nextCookieSlot = 0;
 
+static bool proxyConfigLoaded = false;
+static char httpProxyConfig[HOSTNAME_LEN];
+static char httpsProxyConfig[HOSTNAME_LEN];
+static char cryptoProxyConfig[HOSTNAME_LEN];
+
+static void CopyProxyConfig(char* dest, int destLength, const char* source)
+{
+	int n = 0;
+
+	if (destLength <= 0)
+	{
+		return;
+	}
+
+	if (!source)
+	{
+		dest[0] = '\0';
+		return;
+	}
+
+	while (n < destLength - 1 && source[n])
+	{
+		dest[n] = source[n];
+		n++;
+	}
+	dest[n] = '\0';
+}
+
+static void EnsureProxyConfigLoaded()
+{
+	if (proxyConfigLoaded)
+	{
+		return;
+	}
+
+	CopyProxyConfig(httpProxyConfig, HOSTNAME_LEN, getenv("HTTP_PROXY"));
+	CopyProxyConfig(httpsProxyConfig, HOSTNAME_LEN, getenv("HTTPS_PROXY"));
+	CopyProxyConfig(cryptoProxyConfig, HOSTNAME_LEN, getenv("CRYPTO_PROXY"));
+	proxyConfigLoaded = true;
+
+	if (App::config.networkStats)
+	{
+		App::LogNetworkStats("proxy-config http=%d https=%d crypto=%d",
+			httpProxyConfig[0] ? 1 : 0,
+			httpsProxyConfig[0] ? 1 : 0,
+			cryptoProxyConfig[0] ? 1 : 0);
+	}
+}
+
+static const char* GetHttpProxyConfig()
+{
+	EnsureProxyConfigLoaded();
+	return httpProxyConfig[0] ? httpProxyConfig : NULL;
+}
+
+static const char* GetCryptoProxyConfig()
+{
+	EnsureProxyConfigLoaded();
+	return cryptoProxyConfig[0] ? cryptoProxyConfig : NULL;
+}
+
+static const char* GetHttpsProxyConfig()
+{
+	EnsureProxyConfigLoaded();
+	return httpsProxyConfig[0] ? httpsProxyConfig : NULL;
+}
+
 static const char* SkipHeaderSpace(const char* text)
 {
 	while (*text == ' ' || *text == '\t')
@@ -35,12 +102,142 @@ static const char* SkipHeaderSpace(const char* text)
 
 static const char* HeaderValue(const char* text)
 {
-	const char* colon = strchr(text, ':');
-	if (!colon)
+	while (*text)
 	{
-		return NULL;
+		if (*text == ':')
+		{
+			return SkipHeaderSpace(text + 1);
+		}
+		text++;
 	}
-	return SkipHeaderSpace(colon + 1);
+	return NULL;
+}
+
+static char LowerHeaderChar(char ch)
+{
+	if (ch >= 'A' && ch <= 'Z')
+	{
+		return (char)(ch + ('a' - 'A'));
+	}
+	return ch;
+}
+
+static bool HeaderStartsWith(const char* text, const char* prefix)
+{
+	while (*prefix)
+	{
+		if (*text != *prefix)
+		{
+			return false;
+		}
+		text++;
+		prefix++;
+	}
+	return true;
+}
+
+static bool HeaderStartsWithNoCase(const char* text, const char* prefix)
+{
+	while (*prefix)
+	{
+		if (LowerHeaderChar(*text) != LowerHeaderChar(*prefix))
+		{
+			return false;
+		}
+		text++;
+		prefix++;
+	}
+	return true;
+}
+
+static bool HeaderEqualsNoCase(const char* text, const char* match)
+{
+	while (*text && *match)
+	{
+		if (LowerHeaderChar(*text) != LowerHeaderChar(*match))
+		{
+			return false;
+		}
+		text++;
+		match++;
+	}
+	return *text == '\0' && *match == '\0';
+}
+
+static void HeaderCopyBounded(char* dest, int destLength, const char* source)
+{
+	int n = 0;
+	if (destLength <= 0)
+	{
+		return;
+	}
+	while (n < destLength - 1 && source[n])
+	{
+		dest[n] = source[n];
+		n++;
+	}
+	dest[n] = '\0';
+}
+
+static bool HeaderAppendChar(char* dest, int& pos, int limit, char ch)
+{
+	if (pos >= limit)
+	{
+		return false;
+	}
+	dest[pos++] = ch;
+	return true;
+}
+
+static bool HeaderAppendText(char* dest, int& pos, int limit, const char* text)
+{
+	if (!text)
+	{
+		text = "";
+	}
+	while (*text)
+	{
+		if (!HeaderAppendChar(dest, pos, limit, *text++))
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+static bool HeaderAppendUnsigned(char* dest, int& pos, int limit, unsigned long value)
+{
+	char digits[11];
+	int count = 0;
+
+	do
+	{
+		digits[count++] = (char)('0' + (value % 10));
+		value /= 10;
+	}
+	while (value && count < (int)sizeof(digits));
+
+	while (count > 0)
+	{
+		if (!HeaderAppendChar(dest, pos, limit, digits[--count]))
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+static bool HeaderAppendSigned(char* dest, int& pos, int limit, long value)
+{
+	if (value < 0)
+	{
+		if (!HeaderAppendChar(dest, pos, limit, '-'))
+		{
+			return false;
+		}
+		value = -value;
+	}
+	return HeaderAppendUnsigned(dest, pos, limit, (unsigned long)value);
 }
 
 static void CopyCookieToken(char* dest, int destLength, const char* start, const char* end)
@@ -106,19 +303,6 @@ static void StripFragment(char* text)
 	{
 		*hashPathPtr = '\0';
 	}
-}
-
-static bool DowngradeHttpsURLToHttp(URL& url)
-{
-	if (strnicmp(url.url, "https://", 8))
-	{
-		return false;
-	}
-
-	// https://foo -> http://foo
-	// Move the string one byte left after "http".
-	strcpy(url.url + 4, url.url + 5);
-	return true;
 }
 
 static bool CopyHostPort(char* outHost, int outHostLength, uint16_t& outPort, const char* source, uint16_t defaultPort)
@@ -361,27 +545,76 @@ void HTTPRequest::Reset()
 
 void HTTPRequest::WriteLine(const char* fmt, ...)
 {
+	int pos = lineBufferSize;
+	int limit = LINE_BUFFER_SIZE - 2;
+	bool ok = true;
 	va_list ap;
+
 	va_start(ap, fmt);
-	int maxWriteSize = LINE_BUFFER_SIZE - lineBufferSize - 2;
-	int vsrc = vsnprintf(lineBuffer + lineBufferSize, maxWriteSize, fmt, ap);
+	while (*fmt && ok)
+	{
+		if (*fmt != '%')
+		{
+			ok = HeaderAppendChar(lineBuffer, pos, limit, *fmt++);
+			continue;
+		}
+
+		fmt++;
+		bool longArg = false;
+		if (*fmt == 'l')
+		{
+			longArg = true;
+			fmt++;
+		}
+
+		switch (*fmt)
+		{
+		case 's':
+			ok = HeaderAppendText(lineBuffer, pos, limit, va_arg(ap, const char*));
+			break;
+
+		case 'd':
+			ok = HeaderAppendSigned(lineBuffer, pos, limit, longArg ? va_arg(ap, long) : va_arg(ap, int));
+			break;
+
+		case 'u':
+			ok = HeaderAppendUnsigned(lineBuffer, pos, limit, longArg ? va_arg(ap, unsigned long) : va_arg(ap, unsigned int));
+			break;
+
+		case '%':
+			ok = HeaderAppendChar(lineBuffer, pos, limit, '%');
+			break;
+
+		default:
+			ok = HeaderAppendChar(lineBuffer, pos, limit, '%');
+			if (*fmt)
+			{
+				ok = ok && HeaderAppendChar(lineBuffer, pos, limit, *fmt);
+			}
+			break;
+		}
+
+		if (*fmt)
+		{
+			fmt++;
+		}
+	}
 	va_end(ap);
 
-	if ((vsrc < 0) || (vsrc >= maxWriteSize))
-	{
-		MarkError(WriteLineError);
-		lineBufferSendPos = -1;
-	}
-	else
+	if (ok &&
+		HeaderAppendChar(lineBuffer, pos, LINE_BUFFER_SIZE, '\r') &&
+		HeaderAppendChar(lineBuffer, pos, LINE_BUFFER_SIZE, '\n'))
 	{
 		if (lineBufferSendPos == -1)
 		{
 			lineBufferSendPos = 0;
 		}
-		lineBufferSize += vsrc;
-		lineBuffer[lineBufferSize++] = '\r';
-		lineBuffer[lineBufferSize++] = '\n';
+		lineBufferSize = pos;
+		return;
 	}
+
+	MarkError(WriteLineError);
+	lineBufferSendPos = -1;
 }
 
 bool HTTPRequest::SendPendingWrites()
@@ -741,68 +974,55 @@ void HTTPRequest::Open(RequestType type, char* inURL, HTTPOptions* options)
 	}
 
 	if (urlIsHTTPS)
-{
-	const char* cryptoProxy = getenv("CRYPTO_PROXY");
-
-	if (cryptoProxy && *cryptoProxy)
 	{
-		if (!CopyHostPort(connectHostname, HOSTNAME_LEN, connectPort, cryptoProxy, 8765))
+		const char* httpsProxy = bypassProxy ? NULL : GetHttpsProxyConfig();
+		const char* cryptoProxy = GetCryptoProxyConfig();
+
+		if (httpsProxy && *httpsProxy)
 		{
-			MarkError(InvalidPort);
-			return;
-		}
-
-		usingProxyRequest = true;
-		usingCryptoProxy = true;
-
-		strncpy(path, url.url, PATH_LEN);
-		path[PATH_LEN - 1] = '\0';
-		StripFragment(path);
-	}
-	else
-	{
-			const char* httpProxy = bypassProxy ? NULL : getenv("HTTP_PROXY");
-		
-			if (httpProxy && *httpProxy)
+			if (!CopyHostPort(connectHostname, HOSTNAME_LEN, connectPort, httpsProxy, 8080))
 			{
-				if (App::config.networkStats)
-				{
-					App::LogNetworkStats("https-downgrade reason=no-crypto-proxy url=\"%.120s\"",
-						url.url);
-				}
-			
-				DowngradeHttpsURLToHttp(url);
-			
-				urlIsHTTPS = false;
-				serverPort = 80;
-			
-				connectPort = serverPort;
-				strncpy(connectHostname, hostname, HOSTNAME_LEN);
-				connectHostname[HOSTNAME_LEN - 1] = '\0';
-			
-				if (!CopyHostPort(connectHostname, HOSTNAME_LEN, connectPort, httpProxy, 8080))
-				{
-					MarkError(InvalidPort);
-					return;
-				}
-			
-				usingProxyRequest = true;
-				usingCryptoProxy = false;
-			
-				strncpy(path, url.url, PATH_LEN);
-				path[PATH_LEN - 1] = '\0';
-				StripFragment(path);
-			}
-			else
-			{
-				status = HTTPRequest::UnsupportedHTTPS;
+				MarkError(InvalidPort);
 				return;
 			}
+
+			usingProxyRequest = true;
+			usingCryptoProxy = false;
+
+			strncpy(path, url.url, PATH_LEN);
+			path[PATH_LEN - 1] = '\0';
+			StripFragment(path);
+		}
+		else if (!bypassProxy && cryptoProxy && *cryptoProxy)
+		{
+			if (App::config.networkStats)
+			{
+				App::LogNetworkStats("https-crypto-proxy url=\"%.120s\"",
+					url.url);
+			}
+
+			if (!CopyHostPort(connectHostname, HOSTNAME_LEN, connectPort, cryptoProxy, 8765))
+			{
+				MarkError(InvalidPort);
+				return;
+			}
+
+			usingProxyRequest = true;
+			usingCryptoProxy = true;
+
+			strncpy(path, url.url, PATH_LEN);
+			path[PATH_LEN - 1] = '\0';
+			StripFragment(path);
+		}
+		else
+		{
+			status = HTTPRequest::UnsupportedHTTPS;
+			return;
 		}
 	}
 	else
 	{
-	const char* httpProxy = bypassProxy ? NULL : getenv("HTTP_PROXY");
+		const char* httpProxy = bypassProxy ? NULL : GetHttpProxyConfig();
 
 		if (httpProxy && *httpProxy)
 		{
@@ -1226,8 +1446,8 @@ if (allowIdleFinish &&
 								url.url);
 						}
 
-						if ((strncmp(lineBuffer, "HTTP/1.0", 8) != 0) &&
-							(strncmp(lineBuffer, "HTTP/1.1", 8) != 0))
+						if (!HeaderStartsWith(lineBuffer, "HTTP/1.0") &&
+							!HeaderStartsWith(lineBuffer, "HTTP/1.1"))
 						{
 							MarkError(UnsupportedHTTPError);
 							return;
@@ -1293,7 +1513,7 @@ if (allowIdleFinish &&
 							}
 							break;
 						}
-						else if (!strnicmp(lineBuffer, "Location:", 9))
+						else if (HeaderStartsWithNoCase(lineBuffer, "Location:"))
 						{
 							if (IsRedirectResponse())
 							{
@@ -1303,11 +1523,12 @@ if (allowIdleFinish &&
 									break;
 								}
 
-								if (!strnicmp(redirectedAddress, "https://", 8))
+								if (HeaderStartsWithNoCase(redirectedAddress, "https://"))
 								{
-									const char* cryptoProxy = getenv("CRYPTO_PROXY");
-									if ((!cryptoProxy || !*cryptoProxy) &&
-										(rejectHTTPSRedirects || !strnicmp(url.url, "http://", 7)))
+									const char* httpsProxy = GetHttpsProxyConfig();
+									const char* cryptoProxy = GetCryptoProxyConfig();
+									if (rejectHTTPSRedirects ||
+										((!httpsProxy || !*httpsProxy) && (!cryptoProxy || !*cryptoProxy)))
 									{
 										url = redirectedAddress;
 										status = HTTPRequest::UnsupportedHTTPS;
@@ -1316,8 +1537,7 @@ if (allowIdleFinish &&
 								}
 
 								URL redirectedURL(URL::GenerateFromRelative(url.url, redirectedAddress));
-								strncpy(redirectLocation, redirectedURL.url, MAX_URL_LENGTH);
-								redirectLocation[MAX_URL_LENGTH - 1] = '\0';
+								HeaderCopyBounded(redirectLocation, MAX_URL_LENGTH, redirectedURL.url);
 
 								redirectRequestType = requestType;
 
@@ -1330,20 +1550,20 @@ if (allowIdleFinish &&
 								}
 							}
 						}
-						else if (!strnicmp(lineBuffer, "Content-Length:", 15))
+						else if (HeaderStartsWithNoCase(lineBuffer, "Content-Length:"))
 						{
 							contentSize = contentRemaining = strtol(lineBuffer + 15, NULL, 10);
 						}
-						else if (!stricmp(lineBuffer, "Transfer-Encoding: chunked"))
+						else if (HeaderStartsWithNoCase(lineBuffer, "Transfer-Encoding:") &&
+							HeaderEqualsNoCase(HeaderValue(lineBuffer), "chunked"))
 						{
 							usingChunkedTransfer = true;
 						}
-						else if (!strnicmp(lineBuffer, "Content-Type:", 13))
+						else if (HeaderStartsWithNoCase(lineBuffer, "Content-Type:"))
 						{
-							strncpy(contentType, lineBuffer + 14, MAX_CONTENT_TYPE_LENGTH);
-							contentType[MAX_CONTENT_TYPE_LENGTH - 1] = '\0';
+							HeaderCopyBounded(contentType, MAX_CONTENT_TYPE_LENGTH, HeaderValue(lineBuffer));
 						}
-						else if (!strnicmp(lineBuffer, "Set-Cookie:", 11))
+						else if (HeaderStartsWithNoCase(lineBuffer, "Set-Cookie:"))
 						{
 							StoreCookie(lineBuffer + 11);
 						}

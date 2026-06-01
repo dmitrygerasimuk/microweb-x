@@ -130,7 +130,7 @@ private:
 	char path[PATH_LEN];
 	char requestPath[PATH_LEN];
 
-	// Actual TCP endpoint. May be hostname, HTTP_PROXY, or CRYPTO_PROXY.
+	// Actual TCP endpoint. May be hostname, HTTP_PROXY, HTTPS_PROXY, or CRYPTO_PROXY.
 	char connectHostname[HOSTNAME_LEN];
 
 	NetworkAddress hostAddr;
