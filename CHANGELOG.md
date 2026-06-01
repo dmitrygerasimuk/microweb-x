@@ -50,6 +50,8 @@ This release focuses on making MicroWeb-X more practical on real DOS hardware: b
 - HTTPS is handled by an external `carl` proxy, while MicroWeb-X sends a normal plaintext HTTP proxy request with an absolute `https://` URL.
 - Improved proxy handling by keeping the original target host for `Host:` headers and cookies.
 - Improved handling of unknown-length page responses to avoid hangs when a proxy/server omits `Content-Length` and does not close cleanly.
+- Added redirect diagnostics, an 8-hop redirect limit, and bounded `Location:` URL generation to avoid memory corruption on long redirects.
+- Added a one-shot GET header-stall retry for requests that send headers but receive no HTTP status line.
 - Improved DOS networking stability around stalled reads, TCP receive windows, download pumping, and fragmented transfers.
 - Improved mTCP cleanup and shutdown behaviour, including safer interrupt-vector restoration and protection against dirty state between runs.
 - Added DNS safe/conservative mode for diagnosing packet-driver or ARP/DNS stalls. Remove later.

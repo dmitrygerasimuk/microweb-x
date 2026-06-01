@@ -17,6 +17,9 @@
 
 #define MAX_CONTENT_TYPE_LENGTH 32
 #define MAX_COOKIE_HEADER_LENGTH 256
+#define MAX_HTTP_REDIRECTS 8
+#define MAX_HTTP_HEADER_RETRIES 1
+#define HTTP_HEADER_STALL_RETRY_SECONDS 7
 
 #define HTTP_RESPONSE_TIMEOUT_SECONDS 20
 #define HTTP_RESPONSE_TIMEOUT (HTTP_RESPONSE_TIMEOUT_SECONDS * CLOCKS_PER_SEC)
@@ -90,6 +93,8 @@ private:
 		WriteLineError,
 		TimedOut,
 		HostNameResolveError,
+		TooManyRedirects,
+		RedirectURLTooLong,
 
 		// Connection states
 		QueuedDNSRequest,
@@ -114,6 +119,7 @@ private:
 	bool SendRequestContent();
 
 	void Reset();
+	void OpenInternal(RequestType requestType, char* url, HTTPOptions* options, bool keepRedirectState);
 	void ResetTimeOutTimer();
 	void LogCookieRejected(const char* reason, const char* headerValue);
 	void StoreCookie(const char* headerValue);
@@ -143,6 +149,8 @@ private:
 
 	NetworkTCPSocket* sock;
 	int responseCode;
+	int redirectCount;
+	int headerRetryCount;
 	char redirectLocation[MAX_URL_LENGTH];
 	RequestType redirectRequestType;
 	char contentType[MAX_CONTENT_TYPE_LENGTH];

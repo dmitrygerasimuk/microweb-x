@@ -305,6 +305,172 @@ static void StripFragment(char* text)
 	}
 }
 
+static bool URLAppendBounded(URL& result, int& pos, char ch)
+{
+	if (pos >= MAX_URL_LENGTH - 1)
+	{
+		result.url[MAX_URL_LENGTH - 1] = '\0';
+		return false;
+	}
+
+	result.url[pos++] = ch;
+	result.url[pos] = '\0';
+	return true;
+}
+
+static bool URLAppendTextBounded(URL& result, int& pos, const char* text)
+{
+	bool ok = true;
+	while (*text)
+	{
+		if (!URLAppendBounded(result, pos, *text))
+		{
+			ok = false;
+			break;
+		}
+		text++;
+	}
+	return ok;
+}
+
+static bool URLAppendRangeBounded(URL& result, int& pos, const char* start, const char* end)
+{
+	bool ok = true;
+	while (start != end && *start)
+	{
+		if (!URLAppendBounded(result, pos, *start))
+		{
+			ok = false;
+			break;
+		}
+		start++;
+	}
+	return ok;
+}
+
+static bool URLCopyCleanBounded(URL& result, const char* text)
+{
+	int pos = 0;
+	result.url[0] = '\0';
+	bool ok = URLAppendTextBounded(result, pos, text);
+	result.CleanUp();
+	return ok;
+}
+
+static bool GenerateRedirectURLBounded(URL& result, const char* baseURL, const char* relativeURL)
+{
+	int pos = 0;
+	bool ok = true;
+	result.url[0] = '\0';
+
+	const char* protocolLocation = strstr(relativeURL, "://");
+	if (protocolLocation)
+	{
+		const char* questionMarkLocation = strchr(relativeURL, '?');
+
+		if (!questionMarkLocation || protocolLocation < questionMarkLocation)
+		{
+			return URLCopyCleanBounded(result, relativeURL);
+		}
+	}
+
+	if (strstr(relativeURL, "//") == relativeURL)
+	{
+		ok = URLAppendTextBounded(result, pos, "http:");
+		ok = URLAppendTextBounded(result, pos, relativeURL) && ok;
+		result.CleanUp();
+		return ok;
+	}
+
+	if (relativeURL[0] == '#')
+	{
+		ok = URLAppendTextBounded(result, pos, baseURL);
+
+		char* existing = strchr(result.url, '#');
+		if (existing)
+		{
+			*existing = '\0';
+			pos = (int)strlen(result.url);
+		}
+
+		ok = URLAppendTextBounded(result, pos, relativeURL) && ok;
+		result.CleanUp();
+		return ok;
+	}
+
+	const char* baseQuestionMarkLocation = strchr(baseURL, '?');
+	const char* lastSlashPos = NULL;
+
+	if (baseQuestionMarkLocation)
+	{
+		lastSlashPos = strchr(baseURL, '/');
+
+		while (lastSlashPos)
+		{
+			const char* slashPos = strchr(lastSlashPos + 1, '/');
+			if (!slashPos)
+			{
+				break;
+			}
+			else if (slashPos < baseQuestionMarkLocation)
+			{
+				lastSlashPos = slashPos;
+			}
+			else break;
+		}
+	}
+	else
+	{
+		const char* baseProtocolLocation = strstr(baseURL, "://");
+		if (baseProtocolLocation)
+		{
+			lastSlashPos = strrchr(baseProtocolLocation + 3, '/');
+		}
+		else
+		{
+			lastSlashPos = strrchr(baseURL, '/');
+		}
+		if (!lastSlashPos)
+		{
+			lastSlashPos = baseURL + strlen(baseURL);
+		}
+	}
+
+	if (*relativeURL == '/')
+	{
+		while (*relativeURL == '/')
+		{
+			relativeURL++;
+		}
+
+		const char* domainPos = strstr(baseURL, "://");
+		if (domainPos)
+		{
+			domainPos += 3;
+			const char* firstSlashPos = strchr(domainPos, '/');
+			if (firstSlashPos)
+			{
+				lastSlashPos = firstSlashPos;
+			}
+		}
+	}
+
+	if (lastSlashPos)
+	{
+		ok = URLAppendRangeBounded(result, pos, baseURL, lastSlashPos);
+		ok = URLAppendBounded(result, pos, '/') && ok;
+		ok = URLAppendTextBounded(result, pos, relativeURL) && ok;
+	}
+	else
+	{
+		ok = URLAppendTextBounded(result, pos, "http://");
+		ok = URLAppendTextBounded(result, pos, relativeURL) && ok;
+	}
+
+	result.CleanUp();
+	return ok;
+}
+
 static bool CopyHostPort(char* outHost, int outHostLength, uint16_t& outPort, const char* source, uint16_t defaultPort)
 {
 	if (!source || !*source)
@@ -512,6 +678,8 @@ HTTPRequest::HTTPRequest()
 	  requestOptions(NULL),
 	  requestType(HTTPRequest::Get),
 	  responseTimeoutTicks(HTTP_RESPONSE_TIMEOUT),
+	  redirectCount(0),
+	  headerRetryCount(0),
 	  rejectHTTPSRedirects(false),
 	  allowIdleFinish(false)
 {
@@ -891,6 +1059,17 @@ void HTTPRequest::ResetTimeOutTimer()
 
 void HTTPRequest::Open(RequestType type, char* inURL, HTTPOptions* options)
 {
+	OpenInternal(type, inURL, options, false);
+}
+
+void HTTPRequest::OpenInternal(RequestType type, char* inURL, HTTPOptions* options, bool keepRedirectState)
+{
+	if (!keepRedirectState)
+	{
+		redirectCount = 0;
+		headerRetryCount = 0;
+	}
+
 	url = inURL;
 	requestType = type;
 	requestOptions = options;
@@ -1173,6 +1352,30 @@ void HTTPRequest::Update()
 	if ((status == HTTPRequest::Connecting || status == HTTPRequest::Downloading) && clock() > timeout)
 	{
 		MarkError(TimedOut);
+		return;
+	}
+
+	if (status == HTTPRequest::Connecting &&
+		internalStatus == ReceiveHeaderResponse &&
+		requestType == HTTPRequest::Get &&
+		headerRetryCount < MAX_HTTP_HEADER_RETRIES &&
+		lastSendActivityTime &&
+		!lastReceiveActivityTime &&
+		clock() - lastSendActivityTime > HTTP_HEADER_STALL_RETRY_SECONDS * CLOCKS_PER_SEC)
+	{
+		HeaderCopyBounded(redirectLocation, MAX_URL_LENGTH, url.url);
+		headerRetryCount++;
+
+		if (App::config.networkStats)
+		{
+			AppNetworkStatsLog("header-stall-retry count=%d url=\"%.120s\" ticks=%ld",
+				headerRetryCount,
+				redirectLocation,
+				(long)(clock() - lastSendActivityTime));
+		}
+
+		Stop();
+		OpenInternal(requestType, redirectLocation, requestOptions, true);
 		return;
 	}
 
@@ -1488,12 +1691,26 @@ if (allowIdleFinish &&
 						{
 							if (redirectLocation[0])
 							{
-								URL redirectedURL(redirectLocation);
 								RequestType redirectedRequestType = redirectRequestType;
 								HTTPOptions* redirectedOptions = redirectedRequestType == requestType ? requestOptions : NULL;
 
+								if (redirectCount >= MAX_HTTP_REDIRECTS)
+								{
+									if (App::config.networkStats)
+									{
+										AppNetworkStatsLog("redirect-limit count=%d code=%d from=\"%.120s\" to=\"%.120s\"",
+											redirectCount,
+											responseCode,
+											url.url,
+											redirectLocation);
+									}
+									MarkError(TooManyRedirects);
+									break;
+								}
+
+								redirectCount++;
 								Stop();
-								Open(redirectedRequestType, redirectedURL.url, redirectedOptions);
+								OpenInternal(redirectedRequestType, redirectLocation, redirectedOptions, true);
 							}
 							else if (contentRemaining == 0)
 							{
@@ -1523,6 +1740,9 @@ if (allowIdleFinish &&
 									break;
 								}
 
+								URL redirectedURL;
+								bool redirectURLComplete = GenerateRedirectURLBounded(redirectedURL, url.url, redirectedAddress);
+
 								if (HeaderStartsWithNoCase(redirectedAddress, "https://"))
 								{
 									const char* httpsProxy = GetHttpsProxyConfig();
@@ -1530,13 +1750,35 @@ if (allowIdleFinish &&
 									if (rejectHTTPSRedirects ||
 										((!httpsProxy || !*httpsProxy) && (!cryptoProxy || !*cryptoProxy)))
 									{
-										url = redirectedAddress;
+										if (App::config.networkStats)
+										{
+											AppNetworkStatsLog("redirect code=%d from=\"%.120s\" to=\"%.120s\" method=%s truncated=%d unsupported=https",
+												responseCode,
+												url.url,
+												redirectedURL.url,
+												requestType == HTTPRequest::Post ? "POST" : "GET",
+												redirectURLComplete ? 0 : 1);
+										}
+										url = redirectedURL.url;
 										status = HTTPRequest::UnsupportedHTTPS;
 										break;
 									}
 								}
 
-								URL redirectedURL(URL::GenerateFromRelative(url.url, redirectedAddress));
+								if (!redirectURLComplete)
+								{
+									if (App::config.networkStats)
+									{
+										AppNetworkStatsLog("redirect code=%d from=\"%.120s\" to=\"%.120s\" method=%s truncated=1",
+											responseCode,
+											url.url,
+											redirectedURL.url,
+											requestType == HTTPRequest::Post ? "POST" : "GET");
+									}
+									MarkError(RedirectURLTooLong);
+									break;
+								}
+
 								HeaderCopyBounded(redirectLocation, MAX_URL_LENGTH, redirectedURL.url);
 
 								redirectRequestType = requestType;
@@ -1547,6 +1789,16 @@ if (allowIdleFinish &&
 									 requestType == HTTPRequest::Post))
 								{
 									redirectRequestType = HTTPRequest::Get;
+								}
+
+								if (App::config.networkStats)
+								{
+									AppNetworkStatsLog("redirect code=%d from=\"%.120s\" to=\"%.120s\" method=%s nextMethod=%s truncated=0",
+										responseCode,
+										url.url,
+										redirectLocation,
+										requestType == HTTPRequest::Post ? "POST" : "GET",
+										redirectRequestType == HTTPRequest::Post ? "POST" : "GET");
 								}
 							}
 						}
@@ -1705,6 +1957,10 @@ const char* HTTPRequest::GetStatusString()
 			return "Error resolving host name";
 		case TimedOut:
 			return "Connection timed out";
+		case TooManyRedirects:
+			return "Too many redirects";
+		case RedirectURLTooLong:
+			return "Redirect URL too long";
 		}
 		break;
 

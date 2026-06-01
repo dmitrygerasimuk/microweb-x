@@ -435,6 +435,51 @@ MICROWEB -dnsconservative
 - Если проблема исчезает только с `-dnssafe`, значит вероятен конфликт в DNS initial ARP send loop.
 - Если проблема исчезает и без `-dnssafe`, как произошло после cleanup-fix, значит первичным был не DNS, а грязное состояние interrupt vectors между сессиями.
 
+## HTTP redirects and header stalls
+
+Файлы:
+- `src/HTTP.cpp`
+- `src/HTTP.h`
+
+Проблема:
+- На DOSBox-X/WebOne удалось поймать зависание страницы на `Connecting to server` / `Receiving headers`.
+- В `NETSTAT` было видно, что первый запрос к `http://lib.ru/win/` отправил `GET`, но не получил status line.
+- Повторное открытие того же URL сразу получало `HTTP/1.1 200 OK`, а эталонная старая сборка проходила этот участок быстро.
+- Отдельно проверялся redirect path: `301/302` мог быть не первопричиной конкретного зависания, но в коде были риски вокруг длинного `Location:`.
+
+Что изменено:
+- Добавлен лимит redirect chain: `MAX_HTTP_REDIRECTS = 8`.
+- Redirect-follow теперь сохраняет счетчик только внутри цепочки, но сбрасывает его на новый внешний `HTTPRequest::Open()`.
+- Добавлен `NETSTAT`-лог redirect:
+
+```text
+redirect code=... from="..." to="..." method=... nextMethod=... truncated=0
+redirect-limit count=... code=... from="..." to="..."
+```
+
+- `Location:` больше не строится через небезопасный промежуточный `URL::GenerateFromRelative()` с unbounded `strcpy`.
+- Для redirect добавлен bounded URL builder; если результат не помещается в `MAX_URL_LENGTH`, запрос не продолжается на обрезанный URL, а возвращает ошибку:
+
+```text
+Redirect URL too long
+```
+
+- Добавлен узкий one-shot retry для GET header stall:
+  - только когда headers уже отправлены;
+  - только если еще не пришел ни один байт response/status line;
+  - только один раз;
+  - timeout retry path сейчас 7 секунд.
+- При срабатывании пишется:
+
+```text
+header-stall-retry count=1 url="..." ticks=...
+```
+
+Проверка:
+- `project\DOS\build.bat` проходит без полного rebuild.
+- Host tests проходят через `tests\build.bat && tests\run.bat`.
+- В DOSBox-X повторный прогон с WebOne/NETSTAT после фикса был стабильным.
+
 ## Windows build
 
 Файлы:
