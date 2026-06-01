@@ -27,8 +27,9 @@ public:
 		char* action;
 		MethodType method;
 		HiddenInput* hiddenInputs;
+		HiddenInput* lastHiddenInput;
 
-		Data() : Node(Node::Form), action(NULL), method(Get), hiddenInputs(NULL) {}
+		Data() : Node(Node::Form), action(NULL), method(Get), hiddenInputs(NULL), lastHiddenInput(NULL) {}
 	};
 
 	static FormNode::Data* Construct(Allocator& allocator);

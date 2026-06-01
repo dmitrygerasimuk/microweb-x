@@ -37,15 +37,19 @@ void FormNode::AddHiddenInput(Node* formNode, char* name, char* value)
 	if (!formData->hiddenInputs)
 	{
 		formData->hiddenInputs = input;
+		formData->lastHiddenInput = input;
 	}
 	else
 	{
-		FormNode::Data::HiddenInput* last = formData->hiddenInputs;
-		while (last->next)
+		if (!formData->lastHiddenInput)
 		{
-			last = last->next;
+			for (FormNode::Data::HiddenInput* last = formData->hiddenInputs; last; last = last->next)
+			{
+				formData->lastHiddenInput = last;
+			}
 		}
-		last->next = input;
+		formData->lastHiddenInput->next = input;
+		formData->lastHiddenInput = input;
 	}
 }
 
