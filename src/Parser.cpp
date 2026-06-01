@@ -1847,19 +1847,54 @@ void HTMLParser::ParseChar(char c)
 	
 }
 
-// Making this static as we only ever have one attribute parser running at a time
-// and we don't want to blow the stack with a huge buffer
-char AttributeParser::attributeStringBuffer[MAX_ATTRIBUTE_STRING_LENGTH];
+static char emptyAttributeString[] = "";
 
-AttributeParser::AttributeParser(const char* inAttributeString, bool semiColonAsDivider) :key(NULL), value(NULL), useSemiColonAsDivider(semiColonAsDivider)
+AttributeParser::AttributeParser(char* inAttributeString, bool semiColonAsDivider)
+: key(NULL)
+, value(NULL)
+, attributeString(inAttributeString ? inAttributeString : emptyAttributeString)
+, restoreCount(0)
+, useSemiColonAsDivider(semiColonAsDivider)
 {
-	strncpy(attributeStringBuffer, inAttributeString, MAX_ATTRIBUTE_STRING_LENGTH);
-	attributeStringBuffer[MAX_ATTRIBUTE_STRING_LENGTH - 1] = '\0';
-	attributeString = attributeStringBuffer;
+	restorePosition[0] = restorePosition[1] = NULL;
+	restoreChar[0] = restoreChar[1] = '\0';
+}
+
+AttributeParser::~AttributeParser()
+{
+	RestoreTerminators();
+}
+
+void AttributeParser::RestoreTerminators()
+{
+	while (restoreCount > 0)
+	{
+		restoreCount--;
+		*restorePosition[restoreCount] = restoreChar[restoreCount];
+		restorePosition[restoreCount] = NULL;
+		restoreChar[restoreCount] = '\0';
+	}
+}
+
+void AttributeParser::TerminateAt(char* position)
+{
+	if (!position || *position == '\0')
+	{
+		return;
+	}
+
+	if (restoreCount < 2)
+	{
+		restorePosition[restoreCount] = position;
+		restoreChar[restoreCount] = *position;
+		restoreCount++;
+	}
+	*position = '\0';
 }
 
 bool AttributeParser::Parse()
 {
+	RestoreTerminators();
 	key = value = NULL;
 
 	// Skip any white space
@@ -1887,7 +1922,7 @@ bool AttributeParser::Parse()
 			}
 			attributeString++;
 		}
-		*attributeString = '\0';
+		TerminateAt(attributeString);
 		attributeString++;
 	}
 	else if (*attributeString == '\'')
@@ -1902,7 +1937,7 @@ bool AttributeParser::Parse()
 			}
 			attributeString++;
 		}
-		*attributeString = '\0';
+		TerminateAt(attributeString);
 		attributeString++;
 	}
 	else
@@ -1923,7 +1958,7 @@ bool AttributeParser::Parse()
 			}
 			attributeString++;
 		}
-		*attributeString = '\0';
+		TerminateAt(attributeString);
 		attributeString++;
 	}
 	
@@ -1938,6 +1973,7 @@ bool AttributeParser::Parse()
 		}
 		if(*attributeString == '=')
 		{
+			attributeString++;
 			break;
 		}
 		if(!IsWhiteSpace(*attributeString))
@@ -1972,7 +2008,7 @@ bool AttributeParser::Parse()
 			}
 			attributeString++;
 		}
-		*attributeString = '\0';
+		TerminateAt(attributeString);
 		attributeString++;
 	}
 	else if (*attributeString == '\'')
@@ -1987,7 +2023,7 @@ bool AttributeParser::Parse()
 			}
 			attributeString++;
 		}
-		*attributeString = '\0';
+		TerminateAt(attributeString);
 		attributeString++;
 	}
 	else
@@ -2000,7 +2036,7 @@ bool AttributeParser::Parse()
 		
 		if(*attributeString)
 		{
-			*attributeString = '\0';
+			TerminateAt(attributeString);
 			attributeString++;
 		}
 	}
@@ -2128,14 +2164,33 @@ uint8_t HTMLParser::ParseColourCode(const char* colourCode)
 
 bool HTMLParser::SetContentType(const char* contentType)
 {
-	AttributeParser contentTypeParser(contentType, true);
-	bool isSupportedFormat = false;
-
-	if (strlen(contentType) == 0)
+	if (!contentType || strlen(contentType) == 0)
 	{
 		// If content type is absent, assume text/html
 		return true;
 	}
+
+	char contentTypeBuffer[64];
+	int n = 0;
+	while (n < (int)sizeof(contentTypeBuffer) - 1 && contentType[n])
+	{
+		contentTypeBuffer[n] = contentType[n];
+		n++;
+	}
+	contentTypeBuffer[n] = '\0';
+	return SetContentType(contentTypeBuffer);
+}
+
+bool HTMLParser::SetContentType(char* contentType)
+{
+	if (!contentType || contentType[0] == '\0')
+	{
+		// If content type is absent, assume text/html
+		return true;
+	}
+
+	AttributeParser contentTypeParser(contentType, true);
+	bool isSupportedFormat = false;
 
 	while (contentTypeParser.Parse())
 	{

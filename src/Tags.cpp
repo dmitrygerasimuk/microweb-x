@@ -693,18 +693,18 @@ void TableCellTagHandler::Close(class HTMLParser& parser) const
 
 void SelectTagHandler::Open(class HTMLParser& parser, char* attributeStr) const
 {
-	const char* name = nullptr;
 	AttributeParser attributes(attributeStr);
 
 	while (attributes.Parse())
 	{
 		if (!stricmp(attributes.Key(), "name"))
 		{
-			name = attributes.Value();
+			parser.PushContext(SelectNode::Construct(MemoryManager::pageAllocator, attributes.Value()), this);
+			return;
 		}
 	}
 
-	parser.PushContext(SelectNode::Construct(MemoryManager::pageAllocator, name), this);
+	parser.PushContext(SelectNode::Construct(MemoryManager::pageAllocator, nullptr), this);
 }
 
 void SelectTagHandler::Close(class HTMLParser& parser) const

@@ -44,25 +44,28 @@ struct HTMLParseContext
 	bool pushedPreLine;
 };
 
-#define MAX_ATTRIBUTE_STRING_LENGTH 1024
-
 class AttributeParser
 {
 public:
-	AttributeParser(const char* inAttributeString, bool useSemiColonAsDivider = false);
+	AttributeParser(char* inAttributeString, bool useSemiColonAsDivider = false);
+	~AttributeParser();
 	bool Parse();
 	
-	const char* Key() { return key; }
-	const char* Value() { return value; }
+	char* Key() { return key; }
+	char* Value() { return value; }
 	int ValueAsInt() { return atoi(value); }
 	
 private:
 	bool IsWhiteSpace(char c);
+	void RestoreTerminators();
+	void TerminateAt(char* position);
 	
-	static char attributeStringBuffer[MAX_ATTRIBUTE_STRING_LENGTH];
 	char* key;
 	char* value;
 	char* attributeString;
+	char* restorePosition[2];
+	char restoreChar[2];
+	int restoreCount;
 	bool useSemiColonAsDivider;
 };
 
@@ -73,6 +76,7 @@ public:
 
 	void Reset();
 	bool SetContentType(const char* contentType);
+	bool SetContentType(char* contentType);
 	void Parse(char* buffer, size_t count);
 	void Write(const char* str);
 
