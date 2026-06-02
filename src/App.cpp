@@ -2008,7 +2008,8 @@ void App::ShowNoHTTPSPage()
 	ui.UpdateAddressBar(page.pageURL);
 	StopLoad();
 	page.pageURL = frogFindURL;
-	strncpy(page.pageURL.url + FROG_FIND_URL_LENGTH, pageLoadTask.GetURL(), MAX_URL_LENGTH - FROG_FIND_URL_LENGTH);
+	strncpy(page.pageURL.url + FROG_FIND_URL_LENGTH, pageLoadTask.GetURL(), MAX_URL_LENGTH - FROG_FIND_URL_LENGTH - 1);
+	page.pageURL.url[MAX_URL_LENGTH - 1] = '\0';
 	parser.Write("<html>");
 	parser.Write("<h1>HTTPS unsupported</h1>");
 	parser.Write("<hr>");
