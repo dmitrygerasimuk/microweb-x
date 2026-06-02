@@ -16,13 +16,40 @@
 #include "Platform.h"
 #include "App.h"
 #include "Memory/MemoryLog.h"
+#include "BuildInfo.h"
+
+
+
+const char g_buildInfo[] =
+    "MWX_BUILD|"
+    "version=" APP_VERSION
+    "|branch=" GIT_BRANCH
+    "|commit=" GIT_COMMIT
+#if GIT_DIRTY
+    "|dirty=1"
+#else
+    "|dirty=0"
+#endif
+    "|build_date=" __DATE__
+    "|build_time=" __TIME__;
+
 
 #pragma warning(disable:4996)
 
 int main(int argc, char* argv[])
 {
+	 
+printf( "MicroWeb-X %s %s (%s) %s %s\n",
+    APP_VERSION,
+    GIT_BRANCH,
+    GIT_COMMIT,
+    __DATE__,
+    __TIME__);
+
+
 	MemoryDebugLogEnableFromArgs(argc, argv);
 	MemoryDebugLog("BOOT main begin argc=%d", argc);
+	MemoryDebugLog("BOOT build info: %s", g_buildInfo);
 	MemoryDebugLog("BOOT platform init begin");
 	if (!Platform::Init(argc, argv))
 	{
