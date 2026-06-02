@@ -19,7 +19,7 @@ file Interface.obj
 file DOSInput.obj 
 file DOSNet.obj 
 file Page.obj 
-file URL.obj
+file URL.obj 
 file Layout.obj 
 file Node.obj 
 file Text.obj 
@@ -41,16 +41,16 @@ file Form.obj
 file Status.obj 
 file Scroll.obj 
 file HTTP.obj 
+file MemBlock.obj 
+file Memory.obj 
+file EMS.obj 
+file XMS.obj
 file Decoder.obj 
 file Gif.obj 
 file Jpeg.obj 
 file Tjpgd.obj
 file Png.obj 
 file Inflate.obj
-file MemBlock.obj 
-file Memory.obj 
-file EMS.obj 
-file XMS.obj
 
 # mTCP files
 file packet.obj 
