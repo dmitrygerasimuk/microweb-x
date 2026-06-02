@@ -1428,13 +1428,20 @@ void AppInterface::CycleNodes(int direction)
 						continue;
 					}
 
+					int scrollTarget = scrollPositionY;
 					if (nodeRect.y < scrollPositionY)
 					{
-						ScrollAbsolute(nodeRect.y);
+						scrollTarget = nodeRect.y;
 					}
 					else if (nodeRect.y + nodeRect.height > scrollPositionY + windowRect.height)
 					{
-						ScrollAbsolute(nodeRect.y + nodeRect.height - windowRect.height);
+						scrollTarget = nodeRect.y + nodeRect.height - windowRect.height;
+					}
+
+					if (scrollTarget != scrollPositionY)
+					{
+						FocusNode(nullptr);
+						ScrollAbsolute(scrollTarget);
 					}
 					
 					if(FocusNode(node))
