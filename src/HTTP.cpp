@@ -1449,11 +1449,7 @@ if (allowIdleFinish &&
 				(long)idleLimit);
 		}
 
-		if (sock)
-		{
-			sock->Close();
-		}
-
+		CloseSocket();
 		status = HTTPRequest::Finished;
 		return;
 	}
