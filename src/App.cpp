@@ -286,15 +286,43 @@ static void PumpNetwork()
 
 void App::DebugPumpNetwork()
 {
-	PumpNetwork();
+	const bool pageBusy = pageLoadTask.IsBusy();
+	const bool contentBusy = pageContentLoadTask.IsBusy();
 
 #if ENABLE_NETWORK_STATS
 	if (config.networkStats)
 	{
-		NetworkStatsLog("manual-pump ticks=%ld pageBusy=%d contentBusy=%d",
-			(long)clock(), pageLoadTask.IsBusy(), pageContentLoadTask.IsBusy());
+		NetworkStatsLog("manual-network ticks=%ld pageBusy=%d contentBusy=%d pageStatus=\"%s\" contentStatus=\"%s\"",
+			(long)clock(),
+			pageBusy ? 1 : 0,
+			contentBusy ? 1 : 0,
+			(pageLoadTask.type == LoadTask::RemoteFile && pageLoadTask.request) ? pageLoadTask.request->GetStatusString() : "local",
+			(pageContentLoadTask.type == LoadTask::RemoteFile && pageContentLoadTask.request) ? pageContentLoadTask.request->GetStatusString() : "local");
+		if (Platform::network)
+		{
+			Platform::network->LogDriverStats("manual-network");
+		}
 	}
 #endif
+
+	if (pageBusy)
+	{
+		StopLoad();
+		requestedNewPage = false;
+		requestedDownload = false;
+		ui.SetStatusMessage("Network load stopped", StatusBarNode::GeneralStatus);
+		return;
+	}
+
+	if (contentBusy)
+	{
+		pageContentLoadTask.MarkStoppedByConsumer();
+		pageContentLoadTask.Stop();
+		ui.SetStatusMessage("Network content stopped", StatusBarNode::GeneralStatus);
+		return;
+	}
+
+	PumpNetwork();
 }
 
 App::App() 
