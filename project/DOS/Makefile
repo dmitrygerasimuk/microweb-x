@@ -6,7 +6,7 @@ memory_model = -ml
 CC = wpp
 CFLAGS = -zq -0 -os -oh -ok -ol+ -oi+ -ob -of -s -fpc -D__NO_87  -bt=DOS -w2 $(memory_model) -fi=$(SRC_PATH)\Defines.h
 
-#CFLAGS = -zq -0 -os -oh -ok -ol+ -oi+ -ob -s -fpc -D__NO_87 -DMW_DEBUG_MEMORY_LOG -DENABLE_NETWORK_STATS -bt=DOS -w2 $(memory_model) -fi=$(SRC_PATH)\Defines.h
+CFLAGS = -zq -0 -os -oh -ok -ol+ -oi+ -ob -s -fpc -D__NO_87 -DMW_DEBUG_MEMORY_LOG -DENABLE_NETWORK_STATS -bt=DOS -w2 $(memory_model) -fi=$(SRC_PATH)\Defines.h
 
 
 # CFLAGS = -zq -0 -oh -ok -ot -oa -s -ei -ol+ -oi+  -bt=DOS -w2 $(memory_model) -fi=$(SRC_PATH)\Defines.h
