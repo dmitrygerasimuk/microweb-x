@@ -119,6 +119,7 @@ private:
 	bool SendRequestContent();
 
 	void Reset();
+	void CloseSocket();
 	void OpenInternal(RequestType requestType, char* url, HTTPOptions* options, bool keepRedirectState);
 	void ResetTimeOutTimer();
 	void LogCookieRejected(const char* reason, const char* headerValue);

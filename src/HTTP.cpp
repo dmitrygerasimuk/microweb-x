@@ -1325,19 +1325,27 @@ void HTTPRequest::HandleClosedContentSocket()
 	status = HTTPRequest::Finished;
 }
 
-void HTTPRequest::Stop()
+void HTTPRequest::CloseSocket()
 {
 	if (sock)
 	{
-		sock->Close();
 		Platform::network->DestroySocket(sock);
 		sock = NULL;
 	}
+}
+
+void HTTPRequest::Stop()
+{
+	CloseSocket();
 	status = HTTPRequest::Stopped;
 }
 
 void HTTPRequest::MarkError(InternalStatus statusError)
 {
+	CloseSocket();
+	lineBufferSize = 0;
+	lineBufferSendPos = -1;
+	contentSendPos = 0;
 	status = HTTPRequest::Error;
 	internalStatus = statusError;
 }
@@ -1349,8 +1357,27 @@ void HTTPRequest::Update()
 		return;
 	}
 
+	if (status == HTTPRequest::Error ||
+		status == HTTPRequest::Finished ||
+		status == HTTPRequest::UnsupportedHTTPS)
+	{
+		return;
+	}
+
 	if ((status == HTTPRequest::Connecting || status == HTTPRequest::Downloading) && clock() > timeout)
 	{
+		if (App::config.networkStats)
+		{
+			AppNetworkStatsLog("http-timeout status=%d internal=%d url=\"%.120s\" connect=\"%.80s:%u\" proxy=%d crypto=%d",
+				(int)status,
+				(int)internalStatus,
+				url.url,
+				connectHostname,
+				(unsigned)connectPort,
+				usingProxyRequest ? 1 : 0,
+				usingCryptoProxy ? 1 : 0);
+		}
+
 		MarkError(TimedOut);
 		return;
 	}
