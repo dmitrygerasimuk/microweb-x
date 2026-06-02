@@ -381,7 +381,7 @@ void PageRenderer::AddToQueue(Node* node, int upperClip, int lowerClip)
 	{
 		if (renderQueue.tail == MAX_RENDER_QUEUE_SIZE)
 		{
-			memcpy(renderQueue.items, renderQueue.items + renderQueue.head, renderQueue.Size() * sizeof(RenderQueue::Item));
+			memmove(renderQueue.items, renderQueue.items + renderQueue.head, renderQueue.Size() * sizeof(RenderQueue::Item));
 			renderQueue.tail -= renderQueue.head;
 			insertPosition -= renderQueue.head;
 			renderQueue.head = 0;

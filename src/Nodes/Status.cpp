@@ -139,6 +139,7 @@ void StatusBarNode::SetStatus(Node* node, const char* message, StatusType type)
 		if (strncmp(message, data->messages[type].message, MAX_STATUS_BAR_MESSAGE_LENGTH))
 		{
 			strncpy(data->messages[type].message, message, MAX_STATUS_BAR_MESSAGE_LENGTH);
+			data->messages[type].message[STATUS_MESSAGE_BUFFER_SIZE - 1] = '\0';
 			node->Redraw();
 		}
 	}

@@ -1318,10 +1318,7 @@ void HTTPRequest::HandleClosedContentSocket()
 		return;
 	}
 
-	if (sock)
-	{
-		sock->Close();
-	}
+	CloseSocket();
 	status = HTTPRequest::Finished;
 }
 

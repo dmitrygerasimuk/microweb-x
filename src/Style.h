@@ -124,7 +124,7 @@ typedef uint16_t ElementStyleHandle;
 class StylePool
 {
 public:
-	StylePool() : numItems(0) 
+	StylePool() : numItems(0), numInterfaceStyles(0)
 	{
 	}
 
