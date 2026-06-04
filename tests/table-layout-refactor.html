@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Table layout refactor regression</title>
+</head>
+<body>
+	<h1>Table layout refactor regression</h1>
+
+	<h2>Simple table</h2>
+	<table>
+		<tr><td>one</td><td>two</td></tr>
+		<tr><td>three</td><td>four</td></tr>
+	</table>
+
+	<h2>Border and background</h2>
+	<table border="1" bgcolor="#cccccc" cellpadding="4" cellspacing="3">
+		<tr><td bgcolor="#ffcccc">red</td><td bgcolor="#ccffcc">green</td></tr>
+	</table>
+
+	<h2>Colspan</h2>
+	<table border="1" width="100%">
+		<tr><td colspan="2">two columns</td><td>third</td></tr>
+		<tr><td>one</td><td>two</td><td>three</td></tr>
+	</table>
+
+	<h2>Rowspan</h2>
+	<table border="1">
+		<tr><td rowspan="2">two rows</td><td>top</td></tr>
+		<tr><td>bottom</td></tr>
+	</table>
+
+	<h2>Width 100 percent</h2>
+	<table border="1" width="100%">
+		<tr><td>left</td><td>right</td></tr>
+	</table>
+
+	<h2>Fixed sides and flexible middle</h2>
+	<table border="1" width="100%">
+		<tr>
+			<td width="80">left fixed</td>
+			<td width="100%">flexible middle</td>
+			<td width="90">right fixed</td>
+		</tr>
+	</table>
+
+	<h2>Malformed large spans</h2>
+	<table border="1">
+		<tr><td rowspan="9999" colspan="9999">large spans</td><td>trailing cell</td></tr>
+		<tr><td>next row</td></tr>
+	</table>
+
+	<h2>Nested fixed table inside percentage table</h2>
+	<table border="1" width="60%">
+		<tr>
+			<td>
+				<table border="1" width="999">
+					<tr><td width="704">wide fixed content</td><td width="60"></td><td width="235">readable text column</td></tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</body>
+</html>
