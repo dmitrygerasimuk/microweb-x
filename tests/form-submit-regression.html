@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Form submit regression</title>
+</head>
+<body>
+	<h1>Form submit regression</h1>
+
+	<form method="get" action="form-submit-regression.html">
+		<p>
+			<select name="z">
+				<option value="1.0" selected>1.0 x</option>
+				<option value="2.0">2.0 y</option>
+			</select>
+		</p>
+		<p>
+			<select name="fallback">
+				<option selected>fallback text</option>
+			</select>
+		</p>
+		<p>
+			<select name="default">
+				<option value="bad" disabled>bad</option>
+				<option value="good">good</option>
+			</select>
+		</p>
+		<p>
+			<select name="disabled_selected">
+				<option value="bad" selected disabled>bad</option>
+				<option value="good">good</option>
+			</select>
+		</p>
+		<p>
+			<select name="last_selected_disabled">
+				<option value="first">first</option>
+				<option value="middle" selected>middle</option>
+				<option value="bad" selected disabled>bad</option>
+			</select>
+		</p>
+
+		<input type="submit" name="submit_a" value="Submit A">
+		<input type="submit" name="submit_b" value="Submit B">
+		<input type="submit" value="Unnamed submit">
+	</form>
+
+	<form method="get" action="form-submit-regression.html">
+		<button name="button_submit" value="button-value">Button submit</button>
+	</form>
+</body>
+</html>

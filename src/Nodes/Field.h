@@ -4,6 +4,7 @@
 #include "../Node.h"
 
 #define DEFAULT_TEXT_FIELD_BUFFER_SIZE 80
+#define DEFAULT_TEXT_FIELD_DISPLAY_SIZE 20
 
 class TextFieldNode : public NodeHandler
 {
@@ -21,10 +22,13 @@ public:
 	class Data : public Node
 	{
 	public:
-		Data(char* inBuffer, int inBufferSize, NodeCallbackFunction inOnSubmit) : Node(Node::TextField), buffer(inBuffer), bufferSize(inBufferSize), name(NULL), isPassword(false), onSubmit(inOnSubmit) {}
+		Data(char* inBuffer, int inBufferSize, NodeCallbackFunction inOnSubmit) :
+			Node(Node::TextField), buffer(inBuffer), bufferSize(inBufferSize), name(NULL),
+			displaySize(DEFAULT_TEXT_FIELD_DISPLAY_SIZE), isPassword(false), onSubmit(inOnSubmit) {}
 		char* buffer;
 		int bufferSize;
 		char* name;
+		int displaySize;
 		bool isPassword;
 		NodeCallbackFunction onSubmit;
 		ExplicitDimension explicitWidth;

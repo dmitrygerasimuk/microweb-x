@@ -7,6 +7,7 @@
 #include "Field.h"
 #include "CheckBox.h"
 #include "Select.h"
+#include "Button.h"
 
 #include "../HTTP.h"
 
@@ -69,7 +70,7 @@ void FormNode::AppendParameter(char* address, const char* name, const char* valu
 	numParams++;
 }
 
-void FormNode::BuildAddressParameterList(Node* node, char* address, int& numParams, size_t bufferLength)
+void FormNode::BuildAddressParameterList(Node* node, Node* submitter, char* address, int& numParams, size_t bufferLength)
 {
 	switch(node->type)
 	{
@@ -107,9 +108,18 @@ void FormNode::BuildAddressParameterList(Node* node, char* address, int& numPara
 		{
 			SelectNode::Data* selectData = static_cast<SelectNode::Data*>(node);
 
-			if (selectData && selectData->selected)
+			if (selectData && selectData->selected && !selectData->selected->isDisabled)
 			{
-				AppendParameter(address, selectData->name, selectData->selected->text, numParams, bufferLength);
+				AppendParameter(address, selectData->name, selectData->selected->SubmissionValue(), numParams, bufferLength);
+			}
+		}
+		break;
+		case Node::Button:
+		{
+			if (node == submitter)
+			{
+				ButtonNode::Data* buttonData = static_cast<ButtonNode::Data*>(node);
+				AppendParameter(address, buttonData->name, buttonData->value, numParams, bufferLength);
 			}
 		}
 		break;
@@ -117,11 +127,11 @@ void FormNode::BuildAddressParameterList(Node* node, char* address, int& numPara
 
 	for (node = node->firstChild.Get(); node; node = node->next.Get())
 	{
-		BuildAddressParameterList(node, address, numParams, bufferLength);
+		BuildAddressParameterList(node, submitter, address, numParams, bufferLength);
 	}
 }
 
-void FormNode::BuildLooseParameterList(Node* node, Node* formNode, char* address, int& numParams, size_t bufferLength)
+void FormNode::BuildLooseParameterList(Node* node, Node* formNode, Node* submitter, char* address, int& numParams, size_t bufferLength)
 {
 	if (!node || !formNode)
 	{
@@ -174,9 +184,18 @@ void FormNode::BuildLooseParameterList(Node* node, Node* formNode, char* address
 			case Node::Select:
 			{
 				SelectNode::Data* selectData = static_cast<SelectNode::Data*>(current);
-				if (selectData && selectData->selected)
+				if (selectData && selectData->selected && !selectData->selected->isDisabled)
 				{
-					AppendParameter(address, selectData->name, selectData->selected->text, numParams, bufferLength);
+					AppendParameter(address, selectData->name, selectData->selected->SubmissionValue(), numParams, bufferLength);
+				}
+			}
+			break;
+			case Node::Button:
+			{
+				if (current == submitter)
+				{
+					ButtonNode::Data* buttonData = static_cast<ButtonNode::Data*>(current);
+					AppendParameter(address, buttonData->name, buttonData->value, numParams, bufferLength);
 				}
 			}
 			break;
@@ -186,7 +205,7 @@ void FormNode::BuildLooseParameterList(Node* node, Node* formNode, char* address
 	}
 }
 
-void FormNode::SubmitForm(Node* node)
+void FormNode::SubmitForm(Node* node, Node* submitter)
 {
 	FormNode::Data* data = static_cast<FormNode::Data*>(node);
 	App& app = App::Get();
@@ -227,10 +246,10 @@ void FormNode::SubmitForm(Node* node)
 
 	char* paramStart = address.url + strlen(address.url);
 
-	BuildAddressParameterList(node, address.url, numParams, MAX_URL_LENGTH);
+	BuildAddressParameterList(node, submitter, address.url, numParams, MAX_URL_LENGTH);
 	if (numParams == 0 && app.page.GetRootNode())
 	{
-		BuildLooseParameterList(app.page.GetRootNode(), node, address.url, numParams, MAX_URL_LENGTH);
+		BuildLooseParameterList(app.page.GetRootNode(), node, submitter, address.url, numParams, MAX_URL_LENGTH);
 	}
 
 	if (data->method == FormNode::Data::Post)
@@ -262,6 +281,6 @@ void FormNode::OnSubmitButtonPressed(Node* node)
 	Node* formNode = node->FindParentOfType(Node::Form);
 	if (formNode)
 	{
-		SubmitForm(formNode);
+		SubmitForm(formNode, node->type == Node::Button ? node : NULL);
 	}
 }

@@ -382,6 +382,7 @@ struct HTMLInputTag
 	{
 		Unknown,
 		Submit,
+		Button,
 		Text,
 		CheckBox,
 		Radio,
@@ -392,12 +393,34 @@ struct HTMLInputTag
 
 void ButtonTagHandler::Open(class HTMLParser& parser, char* attributeStr) const
 {
+	char* name = NULL;
+	char* value = NULL;
+	bool isSubmit = true;
 	AttributeParser attributes(attributeStr);
 	while (attributes.Parse())
 	{
+		if (!stricmp(attributes.Key(), "name"))
+		{
+			name = MemoryManager::pageAllocator.AllocString(attributes.Value());
+		}
+		else if (!stricmp(attributes.Key(), "value"))
+		{
+			value = MemoryManager::pageAllocator.AllocString(attributes.Value());
+		}
+		else if (!stricmp(attributes.Key(), "type"))
+		{
+			isSubmit = stricmp(attributes.Value(), "button") && stricmp(attributes.Value(), "reset");
+		}
 	}
 
-	parser.PushContext(ButtonNode::Construct(MemoryManager::pageAllocator, NULL, FormNode::OnSubmitButtonPressed), this);
+	ButtonNode::Data* button = ButtonNode::Construct(MemoryManager::pageAllocator, NULL,
+		isSubmit ? FormNode::OnSubmitButtonPressed : NULL);
+	if (button)
+	{
+		button->name = name;
+		button->value = value;
+		parser.PushContext(button, this);
+	}
 }
 
 void ButtonTagHandler::Close(class HTMLParser& parser) const
@@ -411,7 +434,7 @@ void InputTagHandler::Open(class HTMLParser& parser, char* attributeStr) const
 	char* name = NULL;
 	bool checked = false;
 	HTMLInputTag::Type type = HTMLInputTag::Text;
-	int bufferLength = 80;
+	int displaySize = DEFAULT_TEXT_FIELD_DISPLAY_SIZE;
 	ExplicitDimension width;
 
 	AttributeParser attributes(attributeStr);
@@ -419,9 +442,13 @@ void InputTagHandler::Open(class HTMLParser& parser, char* attributeStr) const
 	{
 		if (!stricmp(attributes.Key(), "type"))
 		{
-			if (!stricmp(attributes.Value(), "submit") || !stricmp(attributes.Value(), "button"))
+			if (!stricmp(attributes.Value(), "submit"))
 			{
 				type = HTMLInputTag::Submit;
+			}
+			else if (!stricmp(attributes.Value(), "button"))
+			{
+				type = HTMLInputTag::Button;
 			}
 			else if (!stricmp(attributes.Value(), "text") || !stricmp(attributes.Value(), "search"))
 			{
@@ -460,6 +487,14 @@ void InputTagHandler::Open(class HTMLParser& parser, char* attributeStr) const
 		{
 			width = ExplicitDimension::Parse(attributes.Value());
 		}
+		if (!stricmp(attributes.Key(), "size"))
+		{
+			int parsedSize = attributes.ValueAsInt();
+			if (parsedSize > 0)
+			{
+				displaySize = parsedSize;
+			}
+		}
 		if (!stricmp(attributes.Key(), "checked"))
 		{
 			checked = true;
@@ -480,7 +515,19 @@ void InputTagHandler::Open(class HTMLParser& parser, char* attributeStr) const
 	case HTMLInputTag::Submit:
 		if (value)
 		{
-			parser.EmitNode(ButtonNode::Construct(MemoryManager::pageAllocator, value, FormNode::OnSubmitButtonPressed));
+			ButtonNode::Data* button = ButtonNode::Construct(MemoryManager::pageAllocator, value, FormNode::OnSubmitButtonPressed);
+			if (button)
+			{
+				button->name = name;
+				button->value = value;
+				parser.EmitNode(button);
+			}
+		}
+		break;
+	case HTMLInputTag::Button:
+		if (value)
+		{
+			parser.EmitNode(ButtonNode::Construct(MemoryManager::pageAllocator, value, NULL));
 		}
 		break;
 	case HTMLInputTag::Text:
@@ -490,6 +537,7 @@ void InputTagHandler::Open(class HTMLParser& parser, char* attributeStr) const
 			if (fieldData)
 			{
 				fieldData->name = name;
+				fieldData->displaySize = displaySize;
 				fieldData->explicitWidth = width;
 				fieldData->isPassword = type == HTMLInputTag::Password;
 				parser.EmitNode(fieldData);
@@ -748,13 +796,17 @@ void OptionTagHandler::Open(class HTMLParser& parser, char* attributeStr) const
 
 		while (attributes.Parse())
 		{
-			if (!stricmp(attributes.Key(), "selected"))
+			if (!stricmp(attributes.Key(), "value"))
 			{
-				SelectNode::Data* selectData = optionNode->FindParentDataOfType<SelectNode::Data>(Node::Select);
-				if (selectData)
-				{
-					selectData->selected = optionNode;
-				}
+				optionNode->value = MemoryManager::pageAllocator.AllocString(attributes.Value());
+			}
+			else if (!stricmp(attributes.Key(), "selected"))
+			{
+				optionNode->isSelected = true;
+			}
+			else if (!stricmp(attributes.Key(), "disabled"))
+			{
+				optionNode->isDisabled = true;
 			}
 		}
 	}

@@ -9,6 +9,66 @@
 
 static SelectNode* activeDropDownHandler = nullptr;
 
+static OptionNode::Data* FirstSelectableOption(SelectNode::Data* select)
+{
+	for (OptionNode::Data* option = select ? select->firstOption : nullptr; option; option = option->next)
+	{
+		if (!option->isDisabled)
+		{
+			return option;
+		}
+	}
+	return nullptr;
+}
+
+static OptionNode::Data* LastSelectableOption(SelectNode::Data* select)
+{
+	OptionNode::Data* result = nullptr;
+	for (OptionNode::Data* option = select ? select->firstOption : nullptr; option; option = option->next)
+	{
+		if (!option->isDisabled)
+		{
+			result = option;
+		}
+	}
+	return result;
+}
+
+static OptionNode::Data* NextSelectableOption(SelectNode::Data* select, OptionNode::Data* current)
+{
+	if (!select || !select->firstOption)
+	{
+		return nullptr;
+	}
+
+	OptionNode::Data* start = current && current->next ? current->next : select->firstOption;
+	OptionNode::Data* option = start;
+	do
+	{
+		if (!option->isDisabled)
+		{
+			return option;
+		}
+		option = option->next ? option->next : select->firstOption;
+	} while (option != start);
+
+	return nullptr;
+}
+
+static OptionNode::Data* PreviousSelectableOption(SelectNode::Data* select, OptionNode::Data* current)
+{
+	OptionNode::Data* previous = nullptr;
+	for (OptionNode::Data* option = select ? select->firstOption : nullptr; option && option != current; option = option->next)
+	{
+		if (!option->isDisabled)
+		{
+			previous = option;
+		}
+	}
+
+	return previous ? previous : LastSelectableOption(select);
+}
+
 SelectNode::Data* SelectNode::Construct(Allocator& allocator, const char* name)
 {
 	char* nameCopy = name ? allocator.AllocString(name) : NULL;
@@ -77,6 +137,10 @@ void SelectNode::DrawHighlight(Node* node, uint8_t colour)
 void SelectNode::EndLayoutContext(Layout& layout, Node* node)
 {
 	SelectNode::Data* data = static_cast<SelectNode::Data*>(node);
+	if (!data->selected || data->selected->isDisabled)
+	{
+		data->selected = FirstSelectableOption(data);
+	}
 
 	Font* font = node->GetStyleFont();
 
@@ -134,9 +198,13 @@ void OptionNode::GenerateLayout(Layout& layout, Node* node)
 				select->lastOption = data;
 			}
 
-			if(!select->selected)
+			if (data->isSelected)
 			{
-				select->selected = data;			
+				select->selected = data->isDisabled ? FirstSelectableOption(select) : data;
+			}
+			else if (!select->selected && !data->isDisabled)
+			{
+				select->selected = data;
 			}
 
 			data->addedToSelectNode = true;
@@ -180,7 +248,10 @@ bool SelectNode::HandleEvent(Node* node, const Event& event)
 						{
 							if (!index)
 							{
-								data->selected = option;
+								if (!option->isDisabled)
+								{
+									data->selected = option;
+								}
 								break;
 							}
 							index--;
@@ -237,39 +308,24 @@ bool SelectNode::HandleEvent(Node* node, const Event& event)
 			{
 			case KEYCODE_ARROW_UP:
 			case KEYCODE_ARROW_LEFT:
-				if (data->selected)
 				{
-					if (data->selected == data->firstOption)
+					OptionNode::Data* previous = PreviousSelectableOption(data, data->selected);
+					if (previous)
 					{
-						while (data->selected->next)
-						{
-							data->selected = data->selected->next;
-						}
+						data->selected = previous;
+						node->Redraw();
 					}
-					else
-					{
-						for (OptionNode::Data* option = data->firstOption; option; option = option->next)
-						{
-							if (option->next == data->selected)
-							{
-								data->selected = option;
-								break;
-							}
-						}
-					}
-					node->Redraw();
 				}
 				return true;
 			case KEYCODE_ARROW_DOWN:
 			case KEYCODE_ARROW_RIGHT:
-				if (data->selected)
 				{
-					data->selected = data->selected->next;
-					if (!data->selected)
+					OptionNode::Data* next = NextSelectableOption(data, data->selected);
+					if (next)
 					{
-						data->selected = data->firstOption;
+						data->selected = next;
+						node->Redraw();
 					}
-					node->Redraw();
 				}
 				return true;
 

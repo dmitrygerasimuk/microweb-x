@@ -35,13 +35,13 @@ public:
 	static FormNode::Data* Construct(Allocator& allocator);
 	static void AddHiddenInput(Node* formNode, char* name, char* value);
 
-	static void SubmitForm(Node* node);
+	static void SubmitForm(Node* node, Node* submitter = NULL);
 
 	static void OnSubmitButtonPressed(Node* node);
 
 private:
-	static void BuildAddressParameterList(Node* node, char* address, int& numParams, size_t bufferLength);
-	static void BuildLooseParameterList(Node* node, Node* formNode, char* address, int& numParams, size_t bufferLength);
+	static void BuildAddressParameterList(Node* node, Node* submitter, char* address, int& numParams, size_t bufferLength);
+	static void BuildLooseParameterList(Node* node, Node* formNode, Node* submitter, char* address, int& numParams, size_t bufferLength);
 	static void AppendParameter(char* address, const char* name, const char* value, int& numParams, size_t bufferLength);
 };
 

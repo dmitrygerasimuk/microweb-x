@@ -9,10 +9,15 @@ public:
 	class Data : public Node
 	{
 	public:
-		Data() : Node(Node::Option), text(nullptr), next(nullptr), addedToSelectNode(false) {}
+		Data() : Node(Node::Option), text(nullptr), value(nullptr), next(nullptr),
+			addedToSelectNode(false), isSelected(false), isDisabled(false) {}
+		const char* SubmissionValue() { return value ? value : text; }
 		const char* text;
+		const char* value;
 		Data* next;
 		bool addedToSelectNode;
+		bool isSelected;
+		bool isDisabled;
 	};
 
 	static OptionNode::Data* Construct(Allocator& allocator);

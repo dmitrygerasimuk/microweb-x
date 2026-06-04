@@ -133,7 +133,10 @@ void TextFieldNode::GenerateLayout(Layout& layout, Node* node)
 	}
 	else
 	{
-		node->size.x = Platform::video->screenWidth / 3;
+		long displayWidth = (long)data->displaySize *
+			font->GetGlyphWidth('0', node->GetStyle().fontStyle) + LEFT_PADDING * 2;
+		node->size.x = displayWidth > layout.MaxAvailableWidth() ?
+			layout.MaxAvailableWidth() : (int)displayWidth;
 	}
 	node->size.y = font->glyphHeight + 4;
 

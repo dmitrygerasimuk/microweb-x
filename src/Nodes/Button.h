@@ -9,8 +9,11 @@ public:
 	class Data : public Node
 	{
 	public:
-		Data(const char* inButtonText, NodeCallbackFunction inOnClick) : Node(Node::Button), buttonText(inButtonText), onClick(inOnClick) {}
+		Data(const char* inButtonText, NodeCallbackFunction inOnClick) :
+			Node(Node::Button), buttonText(inButtonText), name(NULL), value(NULL), onClick(inOnClick) {}
 		const char* buttonText;
+		const char* name;
+		const char* value;
 		NodeCallbackFunction onClick;
 	};
 
