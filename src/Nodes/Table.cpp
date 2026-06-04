@@ -352,15 +352,25 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 			return;
 		}
 
-		int maxConstrainedTableWidth = layout.MaxAvailableWidth();
-		if (data->explicitWidth.IsSet())
+		int availableTableWidth = layout.MaxAvailableWidth();
+		if (availableTableWidth < 0)
 		{
-			maxConstrainedTableWidth = layout.CalculateWidth(data->explicitWidth);
+			availableTableWidth = 0;
 		}
 
-		if (maxConstrainedTableWidth < 0)
+		int maxConstrainedTableWidth = availableTableWidth;
+		if (data->explicitWidth.IsSet() && !data->explicitWidth.IsPercentage())
 		{
-			maxConstrainedTableWidth = 0;
+			maxConstrainedTableWidth = layout.CalculateWidth(data->explicitWidth);
+
+			if (maxConstrainedTableWidth < 0)
+			{
+				maxConstrainedTableWidth = 0;
+			}
+			if (maxConstrainedTableWidth > availableTableWidth)
+			{
+				maxConstrainedTableWidth = availableTableWidth;
+			}
 		}
 
 		// Find out preferred column widths in two passes:
@@ -501,10 +511,11 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 
 		data->totalWidth = 0;
 		int totalCellSpacing = (data->numColumns + 1) * data->cellSpacing;
+		int naturalTableWidth = 0;
 
-		if (!data->explicitWidth.IsSet())
+		if (!data->explicitWidth.IsSet() || data->explicitWidth.IsPercentage())
 		{
-			// Need to calculate the width of the table as it wasn't specified
+			// Percentage width is a preferred width and may grow to fit content.
 			int totalPreferredWidth = 0;
 			int maxAvailableWidthForCells = layout.MaxAvailableWidth() - totalCellSpacing;
 			int widthRemaining = maxAvailableWidthForCells;
@@ -582,9 +593,11 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 				}
 			}
 
+			naturalTableWidth = totalPreferredWidth + totalCellSpacing;
+
 			if (totalPreferredWidth <= maxAvailableWidthForCells)
 			{
-				data->totalWidth = totalPreferredWidth + totalCellSpacing;
+				data->totalWidth = naturalTableWidth;
 				node->size.x = data->totalWidth;
 			}
 		}
@@ -595,15 +608,24 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 			if (data->explicitWidth.IsSet())
 			{
 				data->totalWidth = layout.CalculateWidth(data->explicitWidth);
+
+				if (data->explicitWidth.IsPercentage() && naturalTableWidth > data->totalWidth)
+				{
+					data->totalWidth = naturalTableWidth;
+				}
 			}
 			else
 			{
-				data->totalWidth = layout.MaxAvailableWidth();
+				data->totalWidth = availableTableWidth;
 			}
 
 			if (data->totalWidth < 0)
 			{
 				data->totalWidth = 0;
+			}
+			if (data->totalWidth > availableTableWidth)
+			{
+				data->totalWidth = availableTableWidth;
 			}
 
 			node->size.x = data->totalWidth;
@@ -777,6 +799,18 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 						data->columns[i].calculatedWidth = 0;
 					}
 
+					totalCellsWidth += data->columns[i].calculatedWidth;
+				}
+			}
+
+			if (RESCALE_TO_FIT_SCREEN_WIDTH && totalCellsWidth > maxAvailableWidthForCells && totalCellsWidth > 0)
+			{
+				int originalTotalCellsWidth = totalCellsWidth;
+				totalCellsWidth = 0;
+
+				for (int i = 0; i < data->numColumns; i++)
+				{
+					data->columns[i].calculatedWidth = ((long)maxAvailableWidthForCells * data->columns[i].calculatedWidth) / originalTotalCellsWidth;
 					totalCellsWidth += data->columns[i].calculatedWidth;
 				}
 			}

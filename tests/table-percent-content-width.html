@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Percentage table content width regression</title>
+</head>
+<body>
+	<div align="center">
+		<table width="60%" border="1" cellpadding="5" cellspacing="0">
+			<tr>
+				<td>
+					<table width="999" border="1" cellspacing="0" cellpadding="0">
+						<tr>
+							<td width="704">Wide fixed content column</td>
+							<td width="60">&nbsp;</td>
+							<td width="235">This text must remain a readable column instead of wrapping one character per line.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+	</div>
+</body>
+</html>
