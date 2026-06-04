@@ -80,7 +80,7 @@ void ImageDecoder::Allocate()
 
 ImageDecoder* ImageDecoder::Get()
 {
-	if (!imageDecoderUnion)
+	if (!imageDecoderUnion || !currentDecoderValid)
 	{
 		return nullptr;
 	}

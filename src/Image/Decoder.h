@@ -69,6 +69,8 @@ public:
 	
 	void Begin(Image* image, bool dimensionsOnly);
 	virtual void Process(uint8_t* data, size_t dataLength) = 0;
+	virtual bool NeedsProcessingTick() { return false; }
+	virtual bool RequestCancel() { return false; }
 	State GetState() { return state; }
 	int GetLinesDecoded() { return linesDecoded; }
 	

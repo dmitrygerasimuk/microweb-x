@@ -43,7 +43,8 @@ typedef enum {
 	JDR_PAR,	/* 5: Parameter error */
 	JDR_FMT1,	/* 6: Data format error (may be broken data) */
 	JDR_FMT2,	/* 7: Right format but not supported */
-	JDR_FMT3	/* 8: Not supported JPEG standard */
+	JDR_FMT3,	/* 8: Not supported JPEG standard */
+	JDR_CONT	/* 9: Decompression step completed, more rows remain */
 } JRESULT;
 
 
@@ -72,6 +73,10 @@ struct JDEC {
 	uint8_t ncomp;				/* Number of color components 1:grayscale, 3:color */
 	int16_t dcv[3];				/* Previous DC element of each component */
 	uint16_t nrst;				/* Restart inverval */
+	uint16_t decomp_y;			/* Next MCU row to decompress */
+	uint16_t decomp_rst;			/* Restart interval MCU counter */
+	uint16_t decomp_rsc;			/* Restart marker sequence counter */
+	uint8_t decomp_started;		/* Cooperative decompression has started */
 	uint16_t width, height;		/* Size of the input image (pixel) */
 	uint8_t* huffbits[2][2];	/* Huffman bit distribution tables [id][dcac] */
 	uint16_t* huffcode[2][2];	/* Huffman code word tables [id][dcac] */
@@ -99,6 +104,7 @@ struct JDEC {
 /* TJpgDec API functions */
 JRESULT jd_prepare (JDEC* jd, size_t (*infunc)(JDEC*,uint8_t*,size_t), void* pool, size_t sz_pool, void* dev);
 JRESULT jd_decomp (JDEC* jd, int (*outfunc)(JDEC*,void*,JRECT*), uint8_t scale);
+JRESULT jd_decomp_step (JDEC* jd, int (*outfunc)(JDEC*,void*,JRECT*), uint8_t scale);
 
 
 #ifdef __cplusplus

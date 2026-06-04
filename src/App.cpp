@@ -22,6 +22,7 @@
 #include "Image/Decoder.h"
 #include "Memory/Memory.h"
 #include "Memory/MemoryLog.h"
+#include "Nodes/ImgNode.h"
 
 #ifndef ENABLE_NETWORK_STATS
 #define ENABLE_NETWORK_STATS 0
@@ -34,6 +35,19 @@ static char pendingDownloadPath[PATH_MAX + 1];
 static char pendingDownloadURL[MAX_URL_LENGTH];
 static char requestURLScratch[MAX_URL_LENGTH];
 static char loadTaskURLScratch[MAX_URL_LENGTH];
+
+static bool ContentTargetNeedsProcessing(Node* node)
+{
+	if (!node || node->type != Node::Image)
+	{
+		return false;
+	}
+
+	ImageNode::Data* image = static_cast<ImageNode::Data*>(node);
+	ImageDecoder* decoder = ImageDecoder::Get();
+	return image->state == ImageNode::DownloadingContent
+		&& decoder && decoder->NeedsProcessingTick();
+}
 
 static void CopyURLScratch(char* dest, const char* src)
 {
@@ -869,6 +883,8 @@ void App::Run(int argc, char* argv[])
 		}
 
 		bool pageContentHasContent = pageContentLoadTask.HasContent();
+		bool contentNeedsProcessing = !pageContentHasContent && loadTaskTargetNode
+			&& ContentTargetNeedsProcessing(loadTaskTargetNode);
 
 		if (firstLoop)
 		{
@@ -921,6 +937,10 @@ if (!stillProcessing && config.networkStats)
 				}
 				else
 				{
+					if (ContentTargetNeedsProcessing(loadTaskTargetNode))
+					{
+						loadTaskTargetNode->Handler().ParseContent(loadTaskTargetNode, NULL, 0);
+					}
 					HandleEmptyRead("content", pageContentLoadTask, pageContentStatsTime, true);
 					break;
 				}
@@ -956,6 +976,10 @@ if (!stillProcessing && config.networkStats)
 					ui.SetStatusMessage(statusMessage, StatusBarNode::GeneralStatus);
 				}
 			}
+		}
+		else if (contentNeedsProcessing)
+		{
+			loadTaskTargetNode->Handler().ParseContent(loadTaskTargetNode, NULL, 0);
 		}
 		else if(!pageContentLoadTask.IsBusy())
 		{

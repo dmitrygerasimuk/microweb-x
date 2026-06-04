@@ -3,7 +3,6 @@
 #include "../Colour.h"
 #include "../Platform.h"
 #include "../App.h"
-#include "../KeyCodes.h"
 #include "../Memory/Memory.h"
 #include "../Memory/MemoryLog.h"
 #include <memory.h>
@@ -72,7 +71,10 @@ JpegDecoder::JpegDecoder()
 	, sawEOI(false)
 	, prepared(false)
 	, decoded(false)
+	, decodeStarted(false)
 	, cancelRequested(false)
+	, prepareTicks(0)
+	, decodeTicks(0)
 	, sourceWidth(0)
 	, sourceHeight(0)
 	, decompWidth(0)
@@ -85,6 +87,22 @@ JpegDecoder::JpegDecoder()
 	{
 		inputChunkSizes[i] = 0;
 	}
+}
+
+bool JpegDecoder::NeedsProcessingTick()
+{
+	return state == ImageDecoder::Decoding && sawEOI && decodeStarted && !decoded;
+}
+
+bool JpegDecoder::RequestCancel()
+{
+	if (!NeedsProcessingTick())
+	{
+		return false;
+	}
+
+	cancelRequested = true;
+	return true;
 }
 
 void JpegDecoder::Process(uint8_t* data, size_t dataLength)
@@ -484,67 +502,77 @@ bool JpegDecoder::AllocateOutputImage()
 
 bool JpegDecoder::DecodeImage()
 {
-	JDEC jd;
 	JRESULT result;
 #if JPEG_LOG_TIMING
-	clock_t startTime = clock();
-	clock_t prepareTime;
-	clock_t decodeTime;
-	clock_t totalTime;
+	clock_t stepStartTime;
 #endif
 
-	memset(&jd, 0, sizeof(jd));
-	readOffset = 0;
-	result = jd_prepare(&jd, InputCallback, workArea, WorkAreaSize, this);
+	if (!decodeStarted)
+	{
 #if JPEG_LOG_TIMING
-	prepareTime = clock() - startTime;
+		clock_t prepareStartTime = clock();
 #endif
-	if (result != JDR_OK)
-	{
-		SetError(result);
-		return false;
-	}
-
-	activeScale = ChooseScale();
-	{
-		decompWidth = (uint16_t)(sourceWidth >> activeScale);
-		decompHeight = (uint16_t)(sourceHeight >> activeScale);
-		if (decompWidth == 0)
-		{
-			decompWidth = 1;
-		}
-		if (decompHeight == 0)
-		{
-			decompHeight = 1;
-		}
-	}
-	xScaleReady = false;
-	BuildXScaleBuffer();
-	nativeOutputBytes = 3;
-	jd.outfmt = JD_OUT_RGB888;
-	if (outputImage->bpp == 1)
-	{
-		jd.outfmt = JD_OUT_GRAY8;
-		nativeOutputBytes = 1;
-	}
-	else if (App::config.fastJpegPalette && (activeScale == 0 || activeScale == 3))
-	{
-		jd.outfmt = JD_OUT_RGB332;
-		nativeOutputBytes = 1;
-	}
-
-	MemoryDebugLog("JPEG decode begin scale=%u decomp=%ux%u out=%ux%u bytes=%lu fast=%u tblclip=%u palettefast=%d outfmt=%u prepMs=%ld",
-		(unsigned)activeScale, (unsigned)decompWidth, (unsigned)decompHeight,
-		(unsigned)outputImage->width, (unsigned)outputImage->height, (unsigned long)inputSize,
-		(unsigned)JD_FASTDECODE, (unsigned)JD_TBLCLIP, (int)App::config.fastJpegPalette,
-		(unsigned)jd.outfmt, TicksToMs(prepareTime));
-	JPEG_DEBUG("JPEG decode begin scale=%u\n", (unsigned)activeScale);
-
-	result = jd_decomp(&jd, OutputCallback, activeScale);
+		memset(&jd, 0, sizeof(jd));
+		readOffset = 0;
+		result = jd_prepare(&jd, InputCallback, workArea, WorkAreaSize, this);
 #if JPEG_LOG_TIMING
-	totalTime = clock() - startTime;
-	decodeTime = totalTime - prepareTime;
+		prepareTicks = (long)(clock() - prepareStartTime);
 #endif
+		if (result != JDR_OK)
+		{
+			SetError(result);
+			return false;
+		}
+
+		activeScale = ChooseScale();
+		{
+			decompWidth = (uint16_t)(sourceWidth >> activeScale);
+			decompHeight = (uint16_t)(sourceHeight >> activeScale);
+			if (decompWidth == 0)
+			{
+				decompWidth = 1;
+			}
+			if (decompHeight == 0)
+			{
+				decompHeight = 1;
+			}
+		}
+		xScaleReady = false;
+		BuildXScaleBuffer();
+		nativeOutputBytes = 3;
+		jd.outfmt = JD_OUT_RGB888;
+		if (outputImage->bpp == 1)
+		{
+			jd.outfmt = JD_OUT_GRAY8;
+			nativeOutputBytes = 1;
+		}
+		else if (App::config.fastJpegPalette && (activeScale == 0 || activeScale == 3))
+		{
+			jd.outfmt = JD_OUT_RGB332;
+			nativeOutputBytes = 1;
+		}
+
+		decodeStarted = true;
+		MemoryDebugLog("JPEG decode begin scale=%u decomp=%ux%u out=%ux%u bytes=%lu fast=%u tblclip=%u palettefast=%d outfmt=%u prepMs=%ld",
+			(unsigned)activeScale, (unsigned)decompWidth, (unsigned)decompHeight,
+			(unsigned)outputImage->width, (unsigned)outputImage->height, (unsigned long)inputSize,
+			(unsigned)JD_FASTDECODE, (unsigned)JD_TBLCLIP, (int)App::config.fastJpegPalette,
+			(unsigned)jd.outfmt, TicksToMs(prepareTicks));
+		JPEG_DEBUG("JPEG decode begin scale=%u\n", (unsigned)activeScale);
+	}
+
+#if JPEG_LOG_TIMING
+	stepStartTime = clock();
+#endif
+	result = jd_decomp_step(&jd, OutputCallback, activeScale);
+#if JPEG_LOG_TIMING
+	decodeTicks += (long)(clock() - stepStartTime);
+#endif
+	if (result == JDR_CONT)
+	{
+		return true;
+	}
+
 	if (result != JDR_OK)
 	{
 		if (result == JDR_INTR && cancelRequested)
@@ -552,14 +580,14 @@ bool JpegDecoder::DecodeImage()
 			state = ImageDecoder::Cancelled;
 			MemoryDebugLog("JPEG decode cancelled lines=%u bytes=%lu decodeMs=%ld totalMs=%ld",
 				(unsigned)linesDecoded, (unsigned long)inputSize,
-				TicksToMs(decodeTime), TicksToMs(totalTime));
+				TicksToMs(decodeTicks), TicksToMs(prepareTicks + decodeTicks));
 			if (App::config.networkStats)
 			{
 				AppNetworkStatsLog("jpeg-decode result=cancel scale=%u src=%ux%u out=%ux%u bytes=%lu lines=%u decodeMs=%ld totalMs=%ld fast=%u tblclip=%u palettefast=%d outfmt=%u",
 					(unsigned)activeScale, (unsigned)sourceWidth, (unsigned)sourceHeight,
 					(unsigned)outputImage->width, (unsigned)outputImage->height,
 					(unsigned long)inputSize, (unsigned)linesDecoded,
-					TicksToMs(decodeTime), TicksToMs(totalTime),
+					TicksToMs(decodeTicks), TicksToMs(prepareTicks + decodeTicks),
 					(unsigned)JD_FASTDECODE, (unsigned)JD_TBLCLIP, (int)App::config.fastJpegPalette,
 					(unsigned)jd.outfmt);
 			}
@@ -573,14 +601,14 @@ bool JpegDecoder::DecodeImage()
 	linesDecoded = outputImage->height;
 	state = ImageDecoder::Success;
 	MemoryDebugLog("JPEG decode ok lines=%u decodeMs=%ld totalMs=%ld",
-		(unsigned)linesDecoded, TicksToMs(decodeTime), TicksToMs(totalTime));
+		(unsigned)linesDecoded, TicksToMs(decodeTicks), TicksToMs(prepareTicks + decodeTicks));
 	if (App::config.networkStats)
 	{
 		AppNetworkStatsLog("jpeg-decode result=ok scale=%u src=%ux%u out=%ux%u bytes=%lu lines=%u decodeMs=%ld totalMs=%ld fast=%u tblclip=%u palettefast=%d outfmt=%u",
 			(unsigned)activeScale, (unsigned)sourceWidth, (unsigned)sourceHeight,
 			(unsigned)outputImage->width, (unsigned)outputImage->height,
 			(unsigned long)inputSize, (unsigned)linesDecoded,
-			TicksToMs(decodeTime), TicksToMs(totalTime),
+			TicksToMs(decodeTicks), TicksToMs(prepareTicks + decodeTicks),
 			(unsigned)JD_FASTDECODE, (unsigned)JD_TBLCLIP, (int)App::config.fastJpegPalette,
 			(unsigned)jd.outfmt);
 	}
@@ -963,19 +991,6 @@ void JpegDecoder::EmitRectDirect(uint8_t* bitmap, JRECT* rect)
 	}
 }
 
-bool JpegDecoder::CheckCancelRequested()
-{
-	if (Platform::input)
-	{
-		InputButtonCode keyPress = Platform::input->GetKeyPress();
-		if (keyPress == KEYCODE_ESCAPE)
-		{
-			cancelRequested = true;
-		}
-	}
-	return cancelRequested;
-}
-
 void JpegDecoder::SetError(JRESULT result)
 {
 	MemoryDebugLog("JPEG error result=%d bytes=%lu prepared=%d eoi=%d fast=%u work=%u",
@@ -1007,10 +1022,6 @@ int JpegDecoder::OutputCallback(JDEC* jd, void* bitmap, JRECT* rect)
 		return 0;
 	}
 	decoder->EmitRect((uint8_t*)bitmap, rect);
-	if ((decoder->linesDecoded & 15) == 0)
-	{
-		return decoder->CheckCancelRequested() ? 0 : 1;
-	}
 	return 1;
 
 }

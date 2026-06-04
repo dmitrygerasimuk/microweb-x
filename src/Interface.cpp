@@ -285,8 +285,18 @@ void AppInterface::Update()
 		{
 
 			case KEYCODE_ESCAPE:
-	SetStatusMessage("Press Ctrl+Q or F10 to exit", StatusBarNode::GeneralStatus);
-	break;
+			{
+				ImageDecoder* decoder = ImageDecoder::Get();
+				if (decoder && decoder->RequestCancel())
+				{
+					SetStatusMessage("Cancelling JPEG decode...", StatusBarNode::GeneralStatus);
+				}
+				else
+				{
+					SetStatusMessage("Press Ctrl+Q or F10 to exit", StatusBarNode::GeneralStatus);
+				}
+			}
+			break;
 //		case KEYCODE_MOUSE_LEFT:
 //			HandleClick();
 //			break;

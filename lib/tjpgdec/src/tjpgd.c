@@ -1188,39 +1188,68 @@ JRESULT jd_prepare (
 /* Start to decompress the JPEG picture                                  */
 /*-----------------------------------------------------------------------*/
 
+JRESULT jd_decomp_step (
+	JDEC* jd,								/* Initialized decompression object */
+	int (*outfunc)(JDEC*, void*, JRECT*),	/* RGB output function */
+	uint8_t scale							/* Output de-scaling factor (0 to 3) */
+)
+{
+	unsigned int x, mx, my;
+	JRESULT rc;
+
+
+	if (!jd->decomp_started) {
+		if (scale > (JD_USE_SCALE ? 3 : 0)) return JDR_PAR;
+		jd->scale = scale;
+		jd->dcv[2] = jd->dcv[1] = jd->dcv[0] = 0;	/* Initialize DC values */
+		jd->decomp_y = 0;
+		jd->decomp_rst = 0;
+		jd->decomp_rsc = 0;
+		jd->decomp_started = 1;
+	} else if (scale != jd->scale) {
+		return JDR_PAR;
+	}
+
+	mx = jd->msx * 8; my = jd->msy * 8;			/* Size of the MCU (pixel) */
+	if (jd->decomp_y >= jd->height) return JDR_OK;
+
+	for (x = 0; x < jd->width; x += mx) {		/* Decompress one complete horizontal MCU row */
+		if (jd->nrst && jd->decomp_rst++ == jd->nrst) {	/* Process restart interval if enabled */
+			rc = restart(jd, jd->decomp_rsc++);
+			if (rc != JDR_OK) return rc;
+			jd->decomp_rst = 1;
+		}
+		rc = mcu_load(jd);					/* Load an MCU (decompress huffman coded stream, dequantize and apply IDCT) */
+		if (rc != JDR_OK) return rc;
+		rc = mcu_output(jd, outfunc, x, jd->decomp_y);	/* Output the MCU (YCbCr to RGB, scaling and output) */
+		if (rc != JDR_OK) return rc;
+	}
+
+	if (jd->height - jd->decomp_y <= my) {
+		jd->decomp_y = jd->height;
+	} else {
+		jd->decomp_y += my;
+	}
+
+	return jd->decomp_y < jd->height ? JDR_CONT : JDR_OK;
+}
+
+
+
+
 JRESULT jd_decomp (
 	JDEC* jd,								/* Initialized decompression object */
 	int (*outfunc)(JDEC*, void*, JRECT*),	/* RGB output function */
 	uint8_t scale							/* Output de-scaling factor (0 to 3) */
 )
 {
-	unsigned int x, y, mx, my;
-	uint16_t rst, rsc;
 	JRESULT rc;
 
 
-	if (scale > (JD_USE_SCALE ? 3 : 0)) return JDR_PAR;
-	jd->scale = scale;
-
-	mx = jd->msx * 8; my = jd->msy * 8;			/* Size of the MCU (pixel) */
-
-	jd->dcv[2] = jd->dcv[1] = jd->dcv[0] = 0;	/* Initialize DC values */
-	rst = rsc = 0;
-
-	rc = JDR_OK;
-	for (y = 0; y < jd->height; y += my) {		/* Vertical loop of MCUs */
-		for (x = 0; x < jd->width; x += mx) {	/* Horizontal loop of MCUs */
-			if (jd->nrst && rst++ == jd->nrst) {	/* Process restart interval if enabled */
-				rc = restart(jd, rsc++);
-				if (rc != JDR_OK) return rc;
-				rst = 1;
-			}
-			rc = mcu_load(jd);					/* Load an MCU (decompress huffman coded stream, dequantize and apply IDCT) */
-			if (rc != JDR_OK) return rc;
-			rc = mcu_output(jd, outfunc, x, y);	/* Output the MCU (YCbCr to RGB, scaling and output) */
-			if (rc != JDR_OK) return rc;
-		}
-	}
+	jd->decomp_started = 0;
+	do {
+		rc = jd_decomp_step(jd, outfunc, scale);
+	} while (rc == JDR_CONT);
 
 	return rc;
 }

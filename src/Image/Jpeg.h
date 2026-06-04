@@ -10,6 +10,8 @@ class JpegDecoder : public ImageDecoder
 public:
 	JpegDecoder();
 	virtual void Process(uint8_t* data, size_t dataLength) override;
+	virtual bool NeedsProcessingTick() override;
+	virtual bool RequestCancel() override;
 
 private:
 	enum
@@ -39,7 +41,6 @@ private:
 	void EmitRect(uint8_t* bitmap, JRECT* rect);
 	void EmitRectDirect(uint8_t* bitmap, JRECT* rect);
 	uint8_t MapColour(uint8_t red, uint8_t green, uint8_t blue, uint8_t ditherIndex);
-	bool CheckCancelRequested();
 	void SetError(JRESULT result);
 
 	static size_t InputCallback(JDEC* jd, uint8_t* buffer, size_t bytes);
@@ -54,7 +55,10 @@ private:
 	bool sawEOI;
 	bool prepared;
 	bool decoded;
+	bool decodeStarted;
 	bool cancelRequested;
+	long prepareTicks;
+	long decodeTicks;
 
 	uint16_t sourceWidth;
 	uint16_t sourceHeight;
@@ -64,6 +68,7 @@ private:
 	uint8_t nativeOutputBytes;
 	bool xScaleReady;
 	uint16_t xScaleBuffer[MaxScaleWidth];
+	JDEC jd;
 	uint8_t workArea[WorkAreaSize];
 };
 
