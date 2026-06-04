@@ -53,6 +53,26 @@ static int ClampCellColumnSpan(TableNode::Data* tableData, TableCellNode::Data* 
 	return span;
 }
 
+static bool HasWiderFixedWidthNestedTable(Node* tableNode, int width)
+{
+	for (Node* node = tableNode->firstChild.Get(); node && node->IsChildOf(tableNode); node = node->GetNextInTree())
+	{
+		if (node->type == Node::Table)
+		{
+			TableNode::Data* nestedTable = static_cast<TableNode::Data*>(node);
+
+			if (nestedTable->explicitWidth.IsSet()
+				&& !nestedTable->explicitWidth.IsPercentage()
+				&& node->size.x > width)
+			{
+				return true;
+			}
+		}
+	}
+
+	return false;
+}
+
 static void FinishBrokenTableLayout(Layout& layout, Node* node, TableNode::Data* data)
 {
 	if (data)
@@ -358,10 +378,13 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 			availableTableWidth = 0;
 		}
 
+		int requestedTableWidth = data->explicitWidth.IsSet() ? layout.CalculateWidth(data->explicitWidth) : 0;
+		bool percentageMayGrow = data->explicitWidth.IsPercentage()
+			&& HasWiderFixedWidthNestedTable(node, requestedTableWidth);
 		int maxConstrainedTableWidth = availableTableWidth;
-		if (data->explicitWidth.IsSet() && !data->explicitWidth.IsPercentage())
+		if (data->explicitWidth.IsSet() && !percentageMayGrow)
 		{
-			maxConstrainedTableWidth = layout.CalculateWidth(data->explicitWidth);
+			maxConstrainedTableWidth = requestedTableWidth;
 
 			if (maxConstrainedTableWidth < 0)
 			{
@@ -513,9 +536,9 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 		int totalCellSpacing = (data->numColumns + 1) * data->cellSpacing;
 		int naturalTableWidth = 0;
 
-		if (!data->explicitWidth.IsSet() || data->explicitWidth.IsPercentage())
+		if (!data->explicitWidth.IsSet() || percentageMayGrow)
 		{
-			// Percentage width is a preferred width and may grow to fit content.
+			// A percentage table may grow only for wider fixed nested tables.
 			int totalPreferredWidth = 0;
 			int maxAvailableWidthForCells = layout.MaxAvailableWidth() - totalCellSpacing;
 			int widthRemaining = maxAvailableWidthForCells;
@@ -607,9 +630,9 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 			// Generate widths for columns based on a given table width
 			if (data->explicitWidth.IsSet())
 			{
-				data->totalWidth = layout.CalculateWidth(data->explicitWidth);
+				data->totalWidth = requestedTableWidth;
 
-				if (data->explicitWidth.IsPercentage() && naturalTableWidth > data->totalWidth)
+				if (percentageMayGrow && naturalTableWidth > data->totalWidth)
 				{
 					data->totalWidth = naturalTableWidth;
 				}

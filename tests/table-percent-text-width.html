@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Percentage table text width regression</title>
+</head>
+<body>
+	<center>
+		<table cellpadding="2" cellspacing="0" width="80%" border="1">
+			<tr>
+				<td>Header remains at the requested percentage width.</td>
+			</tr>
+		</table>
+
+		<table cellpadding="2" cellspacing="0" width="80%" border="1">
+			<tr>
+				<td>
+					<p>Paragraph content may wrap, but it must not expand this table beyond its requested percentage width and shift it to the left.</p>
+					<p>A second paragraph mirrors the structure of quote pages that exposed this regression.</p>
+				</td>
+				<td></td>
+			</tr>
+		</table>
+	</center>
+</body>
+</html>
