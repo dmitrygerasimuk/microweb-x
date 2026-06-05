@@ -229,6 +229,10 @@ InputButtonCode WindowsInputDriver::TranslateCode(WPARAM code)
 		return KEYCODE_DELETE;
 	case VK_BACK:
 		return KEYCODE_BACKSPACE;
+	case 'A':
+		if (GetKeyState(VK_CONTROL) & 0x8000)
+			return KEYCODE_CTRL_A;
+		return 0;
 	case VK_SPACE:
 		if (GetKeyState(VK_CONTROL) & 0x8000)
 			return KEYCODE_CTRL_SPACE;

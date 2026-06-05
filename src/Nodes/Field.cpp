@@ -169,9 +169,7 @@ bool TextFieldNode::HandleEvent(Node* node, const Event& event)
 		if (App::Get().ui.IsInterfaceNode(node) && strlen(data->buffer) > 0)
 		{
 			// This is the address bar
-			cursorPosition = (int)strlen(data->buffer);
-			selectionStartPosition = 0;
-			selectionLength = cursorPosition;
+			SelectAll(node);
 			DrawSelection(context, node);
 		}
 		else
@@ -295,6 +293,12 @@ if (len < data->bufferSize - 1 && cursorPosition <= len)
 			{
 				data->onSubmit(node);
 			}
+			return true;
+		}
+		else if (event.key == KEYCODE_CTRL_A)
+		{
+			SelectAll(node);
+			node->Redraw();
 			return true;
 		}
 		else if (event.key == KEYCODE_ARROW_LEFT)
@@ -598,6 +602,16 @@ void TextFieldNode::DeleteSelectionContents(Node* node)
 	cursorPosition = selectionStartPosition;
 	selectionLength = 0;
 	RedrawModified(node, cursorPosition);
+}
+
+void TextFieldNode::SelectAll(Node* node)
+{
+	TextFieldNode::Data* data = static_cast<TextFieldNode::Data*>(node);
+
+	shiftPosition = 0;
+	selectionStartPosition = 0;
+	selectionLength = (int)strlen(data->buffer);
+	cursorPosition = selectionLength;
 }
 
 void TextFieldNode::ClearSelection(Node* node)

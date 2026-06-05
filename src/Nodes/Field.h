@@ -55,6 +55,7 @@ private:
 	void RedrawModified(Node* node, int position);
 	int GetBufferPixelWidth(Node* node, int start, int end);
 	void DeleteSelectionContents(Node* node);
+	void SelectAll(Node* node);
 	void ClearSelection(Node* node);
 	int PickPosition(Node* node, int x, int y);
 	void DrawPasswordString(DrawContext& context, Font* font, const char* str, int x, int y, uint8_t colour);

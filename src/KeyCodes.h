@@ -42,6 +42,7 @@
 #define KEYCODE_TAB 0x0009
 #define KEYCODE_SHIFT_TAB 0x0f00
 
+#define KEYCODE_CTRL_A 1
 #define KEYCODE_CTRL_L 12
 #define KEYCODE_CTRL_Q 17
 
