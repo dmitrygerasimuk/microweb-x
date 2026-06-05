@@ -182,6 +182,7 @@ private:
 	void FinishFileDownload();
 	void SetBulkTransferActive(bool active);
 	void PumpBulkTransfer();
+	void MaybeShowPageLoadTime();
 
 #if ENABLE_NETWORK_STATS
 	void MaybeLogBulkTransferStats(bool force = false);
@@ -207,6 +208,8 @@ private:
 
 	clock_t bulkTransferStartTime;
 	clock_t bulkTransferFirstByteTime;
+	clock_t pageLoadStartTime;
+	bool pageLoadTimingActive;
 
 	long pageNetworkCompletedBytes;
 

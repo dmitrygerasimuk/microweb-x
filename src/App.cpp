@@ -141,6 +141,26 @@ static void FormatDownloadResult(char* buffer, int bufferSize, long bytes, clock
 	snprintf(buffer, bufferSize, "Download complete: %s in %ld.%ld sec (%ld KB/s)", downloaded, seconds, tenths, speedKbps);
 }
 
+static void FormatPageLoadResult(char* buffer, int bufferSize, clock_t elapsedTicks)
+{
+	long elapsedMs = ((long)elapsedTicks * 1000L) / CLOCKS_PER_SEC;
+	if (elapsedMs <= 0)
+	{
+		elapsedMs = 1;
+	}
+
+	if (elapsedMs < 1000L)
+	{
+		snprintf(buffer, bufferSize, "Page loaded in %ld ms", elapsedMs);
+	}
+	else
+	{
+		long seconds = elapsedMs / 1000L;
+		long tenths = (elapsedMs % 1000L) / 100L;
+		snprintf(buffer, bufferSize, "Page loaded in %ld.%ld sec", seconds, tenths);
+	}
+}
+
 static void UpdateNetworkStatusTaskActivity(LoadTask& task, bool& sending, bool& receiving)
 {
 	if (task.type != LoadTask::RemoteFile)
@@ -330,6 +350,7 @@ void App::DebugPumpNetwork()
 
 	if (contentBusy)
 	{
+		pageLoadTimingActive = false;
 		pageContentLoadTask.MarkStoppedByConsumer();
 		pageContentLoadTask.Stop();
 		ui.SetStatusMessage("Network content stopped", StatusBarNode::GeneralStatus);
@@ -352,6 +373,8 @@ App::App()
 
 	bulkTransferStartTime = 0;
 	bulkTransferFirstByteTime = 0;
+	pageLoadStartTime = 0;
+	pageLoadTimingActive = false;
 
 	pageNetworkCompletedBytes = 0;
 
@@ -1086,6 +1109,8 @@ if (!stillProcessing && config.networkStats)
 			MemoryDebugLog("BOOT first loop ui update begin");
 		}
 
+		MaybeShowPageLoadTime();
+
 		PumpNetwork();
 		ui.Update();
 
@@ -1478,6 +1503,8 @@ void App::RequestNewPage(HTTPRequest::RequestType requestType, const char* url, 
 	StopLoad();
 	pageNetworkCompletedBytes = 0;
 	requestedDownload = false;
+	pageLoadStartTime = clock();
+	pageLoadTimingActive = true;
 	pageLoadTask.Load(requestType, url, options);
 	requestedNewPage = true;
 	loadTaskTargetNode = nullptr;
@@ -1694,11 +1721,40 @@ void App::StopLoad()
 	SetBulkTransferActive(false);
 	requestedDownload = false;
 	restartImageLoadFromRoot = false;
+	pageLoadTimingActive = false;
 
 	pageContentLoadTask.Stop();
 	pageLoadTask.Stop();
 
 	loadTaskTargetNode = nullptr;
+}
+
+void App::MaybeShowPageLoadTime()
+{
+	if (!pageLoadTimingActive
+		|| requestedNewPage
+		|| requestedDownload
+		|| pageLoadTask.downloadFile
+		|| pageLoadTask.IsBusy()
+		|| pageContentLoadTask.IsBusy()
+		|| loadTaskTargetNode
+		|| !parser.IsFinished()
+		|| !page.layout.IsFinished()
+		|| pageRenderer.IsRendering())
+	{
+		return;
+	}
+
+	pageLoadTimingActive = false;
+
+	if (MemoryManager::pageAllocator.GetError())
+	{
+		return;
+	}
+
+	char statusMessage[48];
+	FormatPageLoadResult(statusMessage, sizeof(statusMessage), clock() - pageLoadStartTime);
+	ui.SetStatusMessage(statusMessage, StatusBarNode::GeneralStatus);
 }
 
 void App::FinishFileDownload()
@@ -2153,6 +2209,8 @@ void App::ShowDownloadProgressPage(const char* savePath)
 
 void App::ShowDownloadDialogPage()
 {
+	pageLoadTimingActive = false;
+
 	char temp[32];
 	char filename[14];
 

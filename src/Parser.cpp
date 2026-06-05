@@ -42,6 +42,7 @@ HTMLParser::HTMLParser(Page& inPage)
 , contextStackSize(0)
 , parseState(ParseText)
 , textBufferSize(0)
+, scriptCloseTagMatchIndex(0)
 , parsingUnicode(false)
 , preformatted(0)
 , preLine(0)
@@ -52,6 +53,7 @@ void HTMLParser::Reset()
 {
 	parseState = ParseText;
 	textBufferSize = 0;
+	scriptCloseTagMatchIndex = 0;
 	preformatted = 0;
 	preLine = 0;
 	SetTextEncoding(TextEncoding::UTF8);
@@ -1122,16 +1124,6 @@ void HTMLParser::FlushTextBuffer()
 					break;
 				}
 
-				// Special case when parsing <script> tag: ignore all tags
-				// until we have a closing </script>.
-				if (CanUseCurrentContext() && CurrentSection() == SectionElement::Script)
-				{
-					if (!isCloseTag || !tagHandler->name || stricmp(tagHandler->name, "script"))
-					{
-						break;
-					}
-				}
-
 				if (isCloseTag)
 				{
 					AutoCloseTableBeforeClose(tagStr);
@@ -1830,7 +1822,9 @@ void HTMLParser::ParseChar(char c)
 		if(c == '>')
 		{
 			FlushTextBuffer();
-			parseState = ParseText;
+			parseState = CanUseCurrentContext() && CurrentSection() == SectionElement::Script
+				? ParseScriptText
+				: ParseText;
 		}
 		else
 		{
@@ -1841,19 +1835,62 @@ void HTMLParser::ParseChar(char c)
 				parseState = ParseComment;
 				textBufferSize = 0;
 			}
-
-			// Special case when parsing script tags : we just want to look for a script closing tag
-			if (CanUseCurrentContext() &&
-	CurrentSection() == SectionElement::Script &&
-	textBufferSize >= 7 &&
-	strnicmp(textBuffer, "/script", 7))
-{
-	textBufferSize = 0;
-	textBuffer[0] = '\0';
-	parseState = ParseText;
-}
 		}
 			
+		break;
+
+		// Script contents are raw text. Only a matching closing tag is significant.
+		case ParseScriptText:
+		if (c == '<')
+		{
+			parseState = ParseScriptPossibleClose;
+		}
+		break;
+
+		case ParseScriptPossibleClose:
+		if (c == '/')
+		{
+			scriptCloseTagMatchIndex = 0;
+			parseState = ParseScriptCloseTag;
+		}
+		else if (c != '<')
+		{
+			parseState = ParseScriptText;
+		}
+		break;
+
+		case ParseScriptCloseTag:
+		{
+			static const char scriptTagName[] = "script";
+			if (tolower((unsigned char)c) == scriptTagName[scriptCloseTagMatchIndex])
+			{
+				scriptCloseTagMatchIndex++;
+				if (scriptTagName[scriptCloseTagMatchIndex] == '\0')
+				{
+					parseState = ParseScriptCloseTagEnd;
+				}
+			}
+			else
+			{
+				scriptCloseTagMatchIndex = 0;
+				parseState = c == '<' ? ParseScriptPossibleClose : ParseScriptText;
+			}
+		}
+		break;
+
+		case ParseScriptCloseTagEnd:
+		if (c == '>')
+		{
+			const HTMLTagHandler* scriptTag = DetermineTag("script");
+			scriptTag->Close(*this);
+			scriptCloseTagMatchIndex = 0;
+			parseState = ParseText;
+		}
+		else if (!IsWhiteSpace(c) && c != '/')
+		{
+			scriptCloseTagMatchIndex = 0;
+			parseState = c == '<' ? ParseScriptPossibleClose : ParseScriptText;
+		}
 		break;
 			
 		case ParseAmpersandEscape:

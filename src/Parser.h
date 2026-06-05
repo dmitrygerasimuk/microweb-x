@@ -149,6 +149,10 @@ private:
 		ParseText,
 		ParsePossibleTag,
 		ParseTag,
+		ParseScriptText,
+		ParseScriptPossibleClose,
+		ParseScriptCloseTag,
+		ParseScriptCloseTagEnd,
 		ParseAmpersandEscape,
 		ParseComment,
 		ParseFinished,
@@ -159,6 +163,7 @@ private:
 	char textBuffer[2560];
 	size_t textBufferSize;
 	int escapeSequenceStartIndex;
+	int scriptCloseTagMatchIndex;
 	
 	Stack<HTMLParseContext> contextStack;
 	int contextStackSize;
