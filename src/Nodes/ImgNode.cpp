@@ -11,6 +11,8 @@
 #include "../Memory/MemoryLog.h"
 #include "Text.h"
 
+#define IMAGE_PROGRESSIVE_REDRAW_LINES 64
+
 static bool CanReuseImageState(ImageNode::Data* data)
 {
 	return data->state == ImageNode::FinishedDownloadingDimensions
@@ -673,7 +675,7 @@ bool ImageNode::ParseContent(Node* node, char* buffer, size_t count)
 	else if (decoder->GetState() == ImageDecoder::Decoding)
 	{
 		int linesDecoded = decoder->GetLinesDecoded();
-		if (linesDecoded > lastLinesDecoded)
+		if (linesDecoded - lastLinesDecoded >= IMAGE_PROGRESSIVE_REDRAW_LINES)
 		{
 			App::Get().pageRenderer.MarkNodeDirty(node, lastLinesDecoded, linesDecoded);
 			lastLinesDecoded = linesDecoded;
