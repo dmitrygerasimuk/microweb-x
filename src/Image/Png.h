@@ -16,6 +16,8 @@ public:
 	PngDecoder();
 	virtual ~PngDecoder();
 	virtual void Process(uint8_t* data, size_t dataLength) override;
+	virtual bool NeedsProcessingTick() override;
+	virtual bool RequestCancel() override;
 	static void ReleaseSharedBuffers();
 
 private:
@@ -79,6 +81,8 @@ private:
 	uint8_t* GetCompressedChunkData(CompressedChunk* chunk);
 	bool BuildCompressedDataBuffer();
 	bool DecodeImage();
+	void FinishDecodeSuccess();
+	bool IsStreamingDecode() const;
 	bool UnfilterScanlines(uint8_t* inflatedData);
 	bool AllocateInflateBuffers();
 	void FreeInflateBuffers();
@@ -108,6 +112,9 @@ private:
 
 	bool headerParsed;
 	bool decoded;
+	bool decodeStarted;
+	bool decodeStreaming;
+	bool cancelRequested;
 	bool seenIDAT;
 	bool hasTransparentColour;
 
@@ -146,7 +153,9 @@ private:
 	uint8_t* inflateHistory;
 	uint16_t streamRowBytesRead;
 	uint16_t streamSourceY;
+	uint16_t streamRowsThisTick;
 	uint8_t streamFilter;
+	long decodeTicks;
 };
 
 #endif

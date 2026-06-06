@@ -289,7 +289,7 @@ void AppInterface::Update()
 				ImageDecoder* decoder = ImageDecoder::Get();
 				if (decoder && decoder->RequestCancel())
 				{
-					SetStatusMessage("Cancelling JPEG decode...", StatusBarNode::GeneralStatus);
+					SetStatusMessage("Cancelling image decode...", StatusBarNode::GeneralStatus);
 				}
 				else
 				{

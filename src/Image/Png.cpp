@@ -31,6 +31,7 @@ extern "C"
 }
 
 #define PNG_CONTIGUOUS_INFLATE_LIMIT 8192UL
+#define PNG_COOPERATIVE_ROWS_PER_TICK 24U
 
 static uint8_t pngSignature[PNG_SIGNATURE_LENGTH] =
 {
@@ -154,6 +155,9 @@ PngDecoder::PngDecoder()
 	, crcRemaining(0)
 	, headerParsed(false)
 	, decoded(false)
+	, decodeStarted(false)
+	, decodeStreaming(false)
+	, cancelRequested(false)
 	, seenIDAT(false)
 	, hasTransparentColour(false)
 	, sourceWidth(0)
@@ -185,10 +189,28 @@ PngDecoder::PngDecoder()
 	, inflateHistory(NULL)
 	, streamRowBytesRead(0)
 	, streamSourceY(0)
+	, streamRowsThisTick(0)
 	, streamFilter(0)
+	, decodeTicks(0)
 {
 	memset(palette, 0, sizeof(palette));
 	memset(paletteAlpha, 255, sizeof(paletteAlpha));
+}
+
+bool PngDecoder::NeedsProcessingTick()
+{
+	return state == ImageDecoder::Decoding && decodeStarted && !decoded;
+}
+
+bool PngDecoder::RequestCancel()
+{
+	if (!NeedsProcessingTick())
+	{
+		return false;
+	}
+
+	cancelRequested = true;
+	return true;
 }
 
 PngDecoder::~PngDecoder()
@@ -308,12 +330,34 @@ void PngDecoder::Cleanup()
 	compressedReadPadding = 0;
 
 	FreeInflateBuffers();
+	decodeStarted = false;
+	decodeStreaming = false;
+	cancelRequested = false;
+	streamRowsThisTick = 0;
+	decodeTicks = 0;
 }
 
 void PngDecoder::Process(uint8_t* data, size_t dataLength)
 {
 	if (state != ImageDecoder::Decoding)
 	{
+		return;
+	}
+
+	if (dataLength == 0 && NeedsProcessingTick())
+	{
+		if (!DecodeImage())
+		{
+			if (state == ImageDecoder::Decoding)
+			{
+				SetError();
+			}
+			return;
+		}
+		if (decoded)
+		{
+			FinishSuccess();
+		}
 		return;
 	}
 
@@ -378,10 +422,16 @@ void PngDecoder::Process(uint8_t* data, size_t dataLength)
 				{
 					if (chunkRemaining != 0 || !DecodeImage())
 					{
-						SetError();
+						if (state == ImageDecoder::Decoding)
+						{
+							SetError();
+						}
 						return;
 					}
-					FinishSuccess();
+					if (decoded)
+					{
+						FinishSuccess();
+					}
 					return;
 				}
 
@@ -938,6 +988,18 @@ bool PngDecoder::BuildCompressedDataBuffer()
 	return true;
 }
 
+bool PngDecoder::IsStreamingDecode() const
+{
+	return inflatedSize > PNG_CONTIGUOUS_INFLATE_LIMIT ||
+		compressedSize > PNG_CONTIGUOUS_INFLATE_LIMIT;
+}
+
+void PngDecoder::FinishDecodeSuccess()
+{
+	decoded = true;
+	linesDecoded = outputImage->height;
+}
+
 bool PngDecoder::DecodeImage()
 {
 	int32_t inflateResult;
@@ -996,8 +1058,7 @@ bool PngDecoder::DecodeImage()
 		return false;
 	}
 
-	if (inflatedSize <= PNG_CONTIGUOUS_INFLATE_LIMIT &&
-		compressedSize <= PNG_CONTIGUOUS_INFLATE_LIMIT &&
+	if (!IsStreamingDecode() &&
 		BuildCompressedDataBuffer())
 	{
 		uint8_t* inflatedData = (uint8_t*)malloc((size_t)inflatedSize);
@@ -1092,28 +1153,17 @@ bool PngDecoder::DecodeImage()
 	}
 	else
 	{
-		if (!AllocateInflateBuffers())
+		bool firstDecodeTick = !decodeStarted;
+
+		if (firstDecodeTick)
 		{
+			if (!AllocateInflateBuffers())
+			{
 #if PNG_LOG_TIMING
-			totalTime = clock() - startTime;
+				totalTime = clock() - startTime;
 #endif
 
-			MemoryDebugLog("PNG decode error reason=malloc src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
-				(unsigned)sourceWidth,
-				(unsigned)sourceHeight,
-				(unsigned)outputImage->width,
-				(unsigned)outputImage->height,
-				(unsigned long)compressedSize,
-				(unsigned long)inflatedSize,
-				(unsigned)linesDecoded,
-				PngTicksToMs(totalTime),
-				(unsigned)colourType,
-				(unsigned)bitDepth,
-				(unsigned)imageHeader.interlaceMode);
-
-			if (App::config.networkStats)
-			{
-				AppNetworkStatsLog("png-decode result=error reason=malloc src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
+				MemoryDebugLog("PNG decode error reason=malloc src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
 					(unsigned)sourceWidth,
 					(unsigned)sourceHeight,
 					(unsigned)outputImage->width,
@@ -1125,18 +1175,84 @@ bool PngDecoder::DecodeImage()
 					(unsigned)colourType,
 					(unsigned)bitDepth,
 					(unsigned)imageHeader.interlaceMode);
+
+				if (App::config.networkStats)
+				{
+					AppNetworkStatsLog("png-decode result=error reason=malloc src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
+						(unsigned)sourceWidth,
+						(unsigned)sourceHeight,
+						(unsigned)outputImage->width,
+						(unsigned)outputImage->height,
+						(unsigned long)compressedSize,
+						(unsigned long)inflatedSize,
+						(unsigned)linesDecoded,
+						PngTicksToMs(totalTime),
+						(unsigned)colourType,
+						(unsigned)bitDepth,
+						(unsigned)imageHeader.interlaceMode);
+				}
+
+				return false;
 			}
 
-			return false;
+			if (!AllocateOutputImage())
+			{
+				return false;
+			}
+
+			ResetCompressedInput();
+			decodeStarted = true;
+			decodeStreaming = true;
+			MemoryDebugLog("PNG decode begin cooperative src=%ux%u out=%ux%u bytes=%lu inflated=%lu rowsPerTick=%u",
+				(unsigned)sourceWidth,
+				(unsigned)sourceHeight,
+				(unsigned)outputImage->width,
+				(unsigned)outputImage->height,
+				(unsigned long)compressedSize,
+				(unsigned long)inflatedSize,
+				(unsigned)PNG_COOPERATIVE_ROWS_PER_TICK);
 		}
 
-		if (!AllocateOutputImage())
+		streamRowsThisTick = 0;
+		inflateResult = firstDecodeTick
+			? inflate_zlib_stream_io(InflateInputByte, this, inflateHistory, InflateOutputByte, this)
+			: inflate_stream_io_continue();
+#if PNG_LOG_TIMING
+		decodeTicks += (long)(clock() - startTime);
+#endif
+
+		if (inflateResult == DEFLATE_ERR_AGAIN)
 		{
+			return true;
+		}
+
+		if (inflateResult == DEFLATE_ERR_OUTPUT_CALLBACK && cancelRequested)
+		{
+			state = ImageDecoder::Cancelled;
+			MemoryDebugLog("PNG decode cancelled src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld",
+				(unsigned)sourceWidth,
+				(unsigned)sourceHeight,
+				(unsigned)outputImage->width,
+				(unsigned)outputImage->height,
+				(unsigned long)compressedSize,
+				(unsigned long)inflatedSize,
+				(unsigned)linesDecoded,
+				PngTicksToMs(decodeTicks));
+			if (App::config.networkStats)
+			{
+				AppNetworkStatsLog("png-decode result=cancel src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld",
+					(unsigned)sourceWidth,
+					(unsigned)sourceHeight,
+					(unsigned)outputImage->width,
+					(unsigned)outputImage->height,
+					(unsigned long)compressedSize,
+					(unsigned long)inflatedSize,
+					(unsigned)linesDecoded,
+					PngTicksToMs(decodeTicks));
+			}
 			return false;
 		}
 
-		ResetCompressedInput();
-		inflateResult = inflate_zlib_stream_io(InflateInputByte, this, inflateHistory, InflateOutputByte, this);
 		result = inflateResult >= 0
 			&& (uint32_t)inflateResult == inflatedSize
 			&& streamSourceY == sourceHeight
@@ -1184,12 +1300,12 @@ bool PngDecoder::DecodeImage()
 	}
 
 #if PNG_LOG_TIMING
-	totalTime = clock() - startTime;
+	totalTime = decodeStarted ? decodeTicks : (clock() - startTime);
 #endif
-	decoded = result;
 
 	if (result)
 	{
+		FinishDecodeSuccess();
 		MemoryDebugLog("PNG decode ok src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld bpp=%u colour=%u depth=%u interlace=%u alpha=%d trns=%d",
 			(unsigned)sourceWidth,
 			(unsigned)sourceHeight,
@@ -1313,6 +1429,7 @@ bool PngDecoder::AllocateInflateBuffers()
 	memset(prevRowBuffer, 0, rowBytes);
 	streamRowBytesRead = 0;
 	streamSourceY = 0;
+	streamRowsThisTick = 0;
 	streamFilter = 0;
 	return true;
 }
@@ -1334,6 +1451,7 @@ void PngDecoder::FreeInflateBuffers()
 	inflateHistory = NULL;
 	streamRowBytesRead = 0;
 	streamSourceY = 0;
+	streamRowsThisTick = 0;
 	streamFilter = 0;
 }
 
@@ -1410,7 +1528,24 @@ int PngDecoder::InflateInputByte(void* userData)
 int PngDecoder::InflateOutputByte(uint8_t byte, void* userData)
 {
 	PngDecoder* decoder = (PngDecoder*)userData;
-	return decoder->ConsumeInflatedByte(byte) ? 0 : 1;
+	if (decoder->cancelRequested)
+	{
+		return 1;
+	}
+
+	if (!decoder->ConsumeInflatedByte(byte))
+	{
+		return 1;
+	}
+
+	if (decoder->decodeStreaming &&
+		decoder->streamRowsThisTick >= PNG_COOPERATIVE_ROWS_PER_TICK &&
+		decoder->streamSourceY < decoder->sourceHeight)
+	{
+		return DEFLATE_ERR_AGAIN;
+	}
+
+	return 0;
 }
 
 bool PngDecoder::ConsumeInflatedByte(uint8_t byte)
@@ -1444,6 +1579,7 @@ bool PngDecoder::ConsumeInflatedByte(uint8_t byte)
 		rowBuffer = temp;
 
 		streamSourceY++;
+		streamRowsThisTick++;
 		streamRowBytesRead = 0;
 	}
 

@@ -18,6 +18,7 @@
 #define DEFLATE_ERR_NLEN (-8)
 #define DEFLATE_ERR_HUFFMAN (-9)
 #define DEFLATE_ERR_OUTPUT_CALLBACK (-10)
+#define DEFLATE_ERR_AGAIN (-11)
 
 
 #define DEFLATE_WITH_LUT
@@ -34,3 +35,4 @@ int32_t inflate_zlib(unsigned char *input_buf, uint16_t input_len,
 int32_t inflate_zlib_stream_io(deflate_input_callback_t input_callback,
 		void *input_user_data, unsigned char *history_buf,
 		deflate_output_callback_t output_callback, void *output_user_data);
+int32_t inflate_stream_io_continue(void);

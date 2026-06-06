@@ -31,6 +31,19 @@ unsigned char *deflate_history;
 uint16_t deflate_history_pos;
 deflate_output_callback_t deflate_output_callback;
 void *deflate_output_user_data;
+uint8_t deflate_output_yield_requested;
+
+#ifdef DEFLATE_WITH_LUT
+uint16_t *deflate_resume_ll_codes;
+uint16_t *deflate_resume_d_codes;
+#else
+uint8_t *deflate_resume_ll_lengths;
+uint16_t deflate_resume_ll_size;
+uint8_t *deflate_resume_d_lengths;
+uint8_t deflate_resume_d_size;
+#endif
+uint8_t deflate_resume_huffman;
+uint8_t deflate_resume_is_final;
 
 /*
  * The current bit offset in the input stream, if any.
@@ -249,14 +262,24 @@ static int16_t deflate_get_aligned_byte()
 static int8_t deflate_emit_byte(uint8_t value)
 {
 	if (deflate_output_streaming) {
+		int callback_result;
+
 		deflate_history[deflate_history_pos] = value;
 		deflate_history_pos = (deflate_history_pos + 1) & (DEFLATE_HISTORY_SIZE - 1);
+		deflate_output_count++;
 
-		if (deflate_output_callback(value, deflate_output_user_data)) {
+		callback_result = deflate_output_callback(value, deflate_output_user_data);
+		if (callback_result == DEFLATE_ERR_AGAIN) {
+			deflate_output_yield_requested = 1;
+			return 0;
+		}
+		if (callback_result < 0) {
+			return (int8_t)callback_result;
+		}
+		if (callback_result) {
 			return DEFLATE_ERR_OUTPUT_CALLBACK;
 		}
 
-		deflate_output_count++;
 		return 0;
 	}
 
@@ -474,8 +497,58 @@ static int8_t deflate_huffman(uint8_t *ll_lengths, uint16_t ll_size,
 		if (deflate_input_error < 0) {
 			return deflate_input_error;
 		}
+		if (deflate_output_yield_requested) {
+			return DEFLATE_ERR_AGAIN;
+		}
 	}
 }
+
+#ifdef DEFLATE_WITH_LUT
+static int8_t deflate_continue_huffman()
+{
+	int8_t ret;
+
+	ret = deflate_huffman(deflate_resume_ll_codes, deflate_resume_d_codes);
+	if (ret != DEFLATE_ERR_AGAIN) {
+		deflate_resume_huffman = 0;
+	}
+	return ret;
+}
+
+static int8_t deflate_start_huffman(uint16_t *ll_codes, uint16_t *d_codes,
+		uint8_t is_final)
+{
+	deflate_resume_ll_codes = ll_codes;
+	deflate_resume_d_codes = d_codes;
+	deflate_resume_is_final = is_final;
+	deflate_resume_huffman = 1;
+	return deflate_continue_huffman();
+}
+#else
+static int8_t deflate_continue_huffman()
+{
+	int8_t ret;
+
+	ret = deflate_huffman(deflate_resume_ll_lengths, deflate_resume_ll_size,
+		deflate_resume_d_lengths, deflate_resume_d_size);
+	if (ret != DEFLATE_ERR_AGAIN) {
+		deflate_resume_huffman = 0;
+	}
+	return ret;
+}
+
+static int8_t deflate_start_huffman(uint8_t *ll_lengths, uint16_t ll_size,
+		uint8_t *d_lengths, uint8_t d_size, uint8_t is_final)
+{
+	deflate_resume_ll_lengths = ll_lengths;
+	deflate_resume_ll_size = ll_size;
+	deflate_resume_d_lengths = d_lengths;
+	deflate_resume_d_size = d_size;
+	deflate_resume_is_final = is_final;
+	deflate_resume_huffman = 1;
+	return deflate_continue_huffman();
+}
+#endif
 
 static int8_t deflate_uncompressed()
 {
@@ -549,7 +622,7 @@ static int8_t deflate_uncompressed()
 	return 0;
 }
 
-static int8_t deflate_static_huffman()
+static int8_t deflate_static_huffman(uint8_t is_final)
 {
 	uint16_t i;
 
@@ -577,19 +650,19 @@ static int8_t deflate_static_huffman()
 			       deflate_bl_count_d, deflate_next_code_d,
 			       deflate_d_codes);
 
-	return deflate_huffman(deflate_ll_codes, deflate_d_codes);
+	return deflate_start_huffman(deflate_ll_codes, deflate_d_codes, is_final);
 #else
 	deflate_build_alphabet(deflate_lld_lengths, 288,
 			       deflate_bl_count_ll, deflate_next_code_ll);
 	deflate_build_alphabet(deflate_lld_lengths + 288, 29,
 			       deflate_bl_count_d, deflate_next_code_d);
 
-	return deflate_huffman(deflate_lld_lengths, 288,
-			       deflate_lld_lengths + 288, 29);
+	return deflate_start_huffman(deflate_lld_lengths, 288,
+			       deflate_lld_lengths + 288, 29, is_final);
 #endif
 }
 
-static int8_t deflate_dynamic_huffman()
+static int8_t deflate_dynamic_huffman(uint8_t is_final)
 {
 	uint8_t i;
 	uint16_t items_processed;
@@ -699,15 +772,15 @@ static int8_t deflate_dynamic_huffman()
 			       deflate_bl_count_d, deflate_next_code_d,
 			       deflate_d_codes);
 
-	return deflate_huffman(deflate_ll_codes, deflate_d_codes);
+	return deflate_start_huffman(deflate_ll_codes, deflate_d_codes, is_final);
 #else
 	deflate_build_alphabet(deflate_lld_lengths, hlit,
 			       deflate_bl_count_ll, deflate_next_code_ll);
 	deflate_build_alphabet(deflate_lld_lengths + hlit, hdist,
 			       deflate_bl_count_d, deflate_next_code_d);
 
-	return deflate_huffman(deflate_lld_lengths, hlit,
-			       deflate_lld_lengths + hlit, hdist);
+	return deflate_start_huffman(deflate_lld_lengths, hlit,
+			       deflate_lld_lengths + hlit, hdist, is_final);
 #endif
 }
 
@@ -718,6 +791,21 @@ static int32_t deflate_process_blocks()
 	int8_t ret;
 
 	while (1) {
+		if (deflate_resume_huffman) {
+			is_final = deflate_resume_is_final;
+			ret = deflate_continue_huffman();
+			if (ret == DEFLATE_ERR_AGAIN) {
+				return ret;
+			}
+			if (ret < 0) {
+				return ret;
+			}
+			if (is_final) {
+				return (int32_t)deflate_output_count;
+			}
+			continue;
+		}
+
 		block_type = (uint8_t)deflate_get_bits(3);
 		if (deflate_input_error < 0) {
 			return deflate_input_error;
@@ -732,15 +820,18 @@ static int32_t deflate_process_blocks()
 			ret = deflate_uncompressed();
 			break;
 		case 1:
-			ret = deflate_static_huffman();
+			ret = deflate_static_huffman(is_final);
 			break;
 		case 2:
-			ret = deflate_dynamic_huffman();
+			ret = deflate_dynamic_huffman(is_final);
 			break;
 		default:
 			return DEFLATE_ERR_BLOCK;
 		}
 
+		if (ret == DEFLATE_ERR_AGAIN) {
+			return ret;
+		}
 		if (ret < 0) {
 			return ret;
 		}
@@ -772,6 +863,9 @@ int32_t inflate(unsigned char *input_buf, uint16_t input_len,
 	deflate_history_pos = 0;
 	deflate_output_callback = 0;
 	deflate_output_user_data = 0;
+	deflate_output_yield_requested = 0;
+	deflate_resume_huffman = 0;
+	deflate_resume_is_final = 0;
 
 	return deflate_process_blocks();
 }
@@ -802,7 +896,16 @@ static int32_t inflate_stream_io(deflate_input_callback_t input_callback,
 	deflate_history_pos = 0;
 	deflate_output_callback = output_callback;
 	deflate_output_user_data = output_user_data;
+	deflate_output_yield_requested = 0;
+	deflate_resume_huffman = 0;
+	deflate_resume_is_final = 0;
 
+	return deflate_process_blocks();
+}
+
+int32_t inflate_stream_io_continue(void)
+{
+	deflate_output_yield_requested = 0;
 	return deflate_process_blocks();
 }
 

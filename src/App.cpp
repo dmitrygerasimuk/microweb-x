@@ -984,7 +984,11 @@ if (!stillProcessing && config.networkStats)
 
 				if (decoder && decoder->GetState() == ImageDecoder::Cancelled)
 				{
-					ui.SetStatusMessage("JPEG decode cancelled", StatusBarNode::GeneralStatus);
+					ui.SetStatusMessage("Image decode cancelled", StatusBarNode::GeneralStatus);
+				}
+				else if (decoder && decoder->NeedsProcessingTick())
+				{
+					ui.SetStatusMessage("Image Decode (Press ESC to cancel)", StatusBarNode::GeneralStatus);
 				}
 				else if (pageContentLoadTask.IsDownloadComplete())
 				{
