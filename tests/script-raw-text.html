@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Script raw text regression</title>
+	<script>
+		<!-- This intentionally has no HTML comment close marker.
+		var fakeTable = "<table><tr><td>must not alter the parser</td></tr></table>";
+		var fakeShortTags = "<p></p><b></b><img src='missing.gif'>";
+		var comparison = 1 < 2 && 3 > 2;
+		var similarClose = "</scripture>";
+	</script>
+</head>
+<body>
+	<h1>Script raw text passed</h1>
+	<p>This text must remain visible after the script.</p>
+	<table border="1">
+		<tr><td>real table cell</td></tr>
+	</table>
+</body>
+</html>
