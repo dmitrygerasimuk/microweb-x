@@ -113,31 +113,34 @@ void Layout::Update()
 	}
 
 	if (MemoryManager::pageAllocator.GetError())
-{
-	MemoryDebugLog("LAYOUT OOM abort finished=%d current=%p last=%p root=%p err=%u",
-		(int)isFinished,
-		currentNodeToProcess,
-		lastNodeToProcess,
-		page.GetRootNode(),
-		(unsigned)MemoryManager::pageAllocator.GetError());
-
-	currentNodeToProcess = nullptr;
-	lastNodeToProcess = nullptr;
-
-	if (!isFinished)
 	{
-		page.GetApp().pageRenderer.MarkPageLayoutComplete();
+		if (isFinished && !currentNodeToProcess && !lastNodeToProcess)
+		{
+			return;
+		}
 
-		// Не стартуем картинки после pageAllocator OOM.
-		// DOM/layout уже могут быть неполными.
-		// App::Get().LoadImageNodeContent(page.GetRootNode());
+		MemoryDebugLog("LAYOUT OOM abort finished=%d current=%p last=%p root=%p err=%u",
+			(int)isFinished,
+			currentNodeToProcess,
+			lastNodeToProcess,
+			page.GetRootNode(),
+			(unsigned)MemoryManager::pageAllocator.GetError());
 
-		page.GetApp().ui.SetStatusMessage("Out of memory loading page", StatusBarNode::GeneralStatus);
-		isFinished = true;
+		currentNodeToProcess = nullptr;
+		lastNodeToProcess = nullptr;
+
+		if (!isFinished)
+		{
+			page.GetApp().pageRenderer.MarkPageLayoutComplete();
+
+			App::Get().LoadImageNodeContent(page.GetRootNode());
+
+			page.GetApp().ui.SetStatusMessage("Out of memory loading page", StatusBarNode::GeneralStatus);
+			isFinished = true;
+		}
+
+		return;
 	}
-
-	return;
-}
 
 	if (!isFinished && App::Get().parser.IsFinished() && !currentNodeToProcess)
 	{
