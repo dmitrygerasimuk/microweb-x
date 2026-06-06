@@ -17,12 +17,20 @@
 #define DEFLATE_ERR_FCHECK (-7)
 #define DEFLATE_ERR_NLEN (-8)
 #define DEFLATE_ERR_HUFFMAN (-9)
+#define DEFLATE_ERR_OUTPUT_CALLBACK (-10)
 
 
 #define DEFLATE_WITH_LUT
 
+#define DEFLATE_HISTORY_SIZE 32768U
+
+typedef int (*deflate_output_callback_t)(uint8_t byte, void *user_data);
+typedef int (*deflate_input_callback_t)(void *user_data);
 
 int32_t inflate(unsigned char *input_buf, uint16_t input_len,
 		unsigned char *output_buf, uint16_t output_len);
 int32_t inflate_zlib(unsigned char *input_buf, uint16_t input_len,
 		     unsigned char *output_buf, uint16_t output_len);
+int32_t inflate_zlib_stream_io(deflate_input_callback_t input_callback,
+		void *input_user_data, unsigned char *history_buf,
+		deflate_output_callback_t output_callback, void *output_user_data);

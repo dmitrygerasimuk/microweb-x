@@ -13,13 +13,24 @@
  */
 unsigned char *deflate_input_now;
 unsigned char *deflate_input_end;
+uint8_t deflate_input_streaming;
+deflate_input_callback_t deflate_input_callback;
+void *deflate_input_user_data;
+uint32_t deflate_bit_buffer;
+uint8_t deflate_bit_count;
+int8_t deflate_input_error;
 
 /*
  * The decompressed output stream.
  */
 unsigned char *deflate_output_now;
 unsigned char *deflate_output_end;
-uint16_t deflate_output_count;
+uint32_t deflate_output_count;
+uint8_t deflate_output_streaming;
+unsigned char *deflate_history;
+uint16_t deflate_history_pos;
+deflate_output_callback_t deflate_output_callback;
+void *deflate_output_user_data;
 
 /*
  * The current bit offset in the input stream, if any.
@@ -145,35 +156,118 @@ static uint16_t deflate_bitmask(uint8_t bit_count)
 	return (1 << bit_count) - 1;
 }
 
-static uint16_t deflate_get_word()
+static int16_t deflate_read_input_byte()
 {
-	uint16_t ret;
+	int value;
 
-	ret = 0;
-	ret |= (deflate_input_now[0] >> deflate_bit_offset);
-	ret |= (uint16_t)deflate_input_now[1] << (8 - deflate_bit_offset);
+	if (deflate_input_streaming) {
+		value = deflate_input_callback(deflate_input_user_data);
+		if (value < 0) {
+			return DEFLATE_ERR_INPUT_LENGTH;
+		}
 
-	if (deflate_bit_offset) {
-		ret |= (uint16_t)(deflate_input_now[2] &
-			deflate_bitmask(deflate_bit_offset)) << (16 - deflate_bit_offset);
+		return value & 0xff;
 	}
 
-	return ret;
+	if (deflate_input_now >= deflate_input_end) {
+		return DEFLATE_ERR_INPUT_LENGTH;
+	}
+
+	return *(deflate_input_now++);
+}
+
+static int8_t deflate_ensure_bits(uint8_t num_bits)
+{
+	int16_t value;
+
+	while (deflate_bit_count < num_bits) {
+		value = deflate_read_input_byte();
+		if (value < 0) {
+			deflate_input_error = (int8_t)value;
+			return deflate_input_error;
+		}
+
+		deflate_bit_buffer |= ((uint32_t)(uint8_t)value << deflate_bit_count);
+		deflate_bit_count += 8;
+	}
+
+	return 0;
+}
+
+static void deflate_drop_bits(uint8_t num_bits)
+{
+	deflate_bit_buffer >>= num_bits;
+	deflate_bit_count -= num_bits;
+	deflate_bit_offset = deflate_bit_count & 7;
+}
+
+static uint16_t deflate_get_word()
+{
+	if (deflate_ensure_bits(16) < 0) {
+		return 0;
+	}
+
+	return (uint16_t)(deflate_bit_buffer & 0xffff);
 }
 
 static uint16_t deflate_get_bits(uint8_t num_bits)
 {
 	uint16_t ret;
 
-	ret = deflate_get_word();
-
-	deflate_bit_offset += num_bits;
-	while (deflate_bit_offset >= 8) {
-		deflate_input_now++;
-		deflate_bit_offset -= 8;
+	if (deflate_ensure_bits(num_bits) < 0) {
+		return 0;
 	}
 
-	return ret & deflate_bitmask(num_bits);
+	ret = (uint16_t)(deflate_bit_buffer & deflate_bitmask(num_bits));
+	deflate_drop_bits(num_bits);
+	return ret;
+}
+
+static void deflate_align_byte()
+{
+	uint8_t discard_bits;
+
+	discard_bits = deflate_bit_count & 7;
+	if (discard_bits) {
+		deflate_drop_bits(discard_bits);
+	}
+}
+
+static int16_t deflate_get_aligned_byte()
+{
+	int16_t value;
+
+	if (deflate_bit_count >= 8) {
+		value = (int16_t)(deflate_bit_buffer & 0xff);
+		deflate_drop_bits(8);
+		return value;
+	}
+
+	return deflate_read_input_byte();
+}
+
+static int8_t deflate_emit_byte(uint8_t value)
+{
+	if (deflate_output_streaming) {
+		deflate_history[deflate_history_pos] = value;
+		deflate_history_pos = (deflate_history_pos + 1) & (DEFLATE_HISTORY_SIZE - 1);
+
+		if (deflate_output_callback(value, deflate_output_user_data)) {
+			return DEFLATE_ERR_OUTPUT_CALLBACK;
+		}
+
+		deflate_output_count++;
+		return 0;
+	}
+
+	if (deflate_output_now == deflate_output_end) {
+		return DEFLATE_ERR_OUTPUT_LENGTH;
+	}
+
+	*deflate_output_now = value;
+	deflate_output_now++;
+	deflate_output_count++;
+	return 0;
 }
 
 #ifdef DEFLATE_WITH_LUT
@@ -262,11 +356,7 @@ static uint16_t deflate_huff(uint8_t *lengths, uint16_t size,
 		    next_bits >= next_code[num_bits] &&
 		    next_bits < next_code[num_bits] + bl_count[num_bits]) {
 
-			deflate_bit_offset += num_bits;
-			while (deflate_bit_offset >= 8) {
-				deflate_input_now++;
-				deflate_bit_offset -= 8;
-			}
+			deflate_drop_bits(num_bits);
 
 #ifdef DEFLATE_WITH_LUT
 			return codes[code + (next_bits - next_code[num_bits])];
@@ -316,13 +406,12 @@ static int8_t deflate_huffman(uint8_t *ll_lengths, uint16_t ll_size,
 #endif
 
 		if (code < 256) {
-			if (deflate_output_now == deflate_output_end) {
-				return DEFLATE_ERR_OUTPUT_LENGTH;
-			}
+			int8_t emit_ret;
 
-			*deflate_output_now = (uint8_t)code;
-			deflate_output_now++;
-			deflate_output_count++;
+			emit_ret = deflate_emit_byte((uint8_t)code);
+			if (emit_ret < 0) {
+				return emit_ret;
+			}
 		} else if (code == 256) {
 			return 0;
 		} else if (code == 65535) {
@@ -356,26 +445,34 @@ static int8_t deflate_huffman(uint8_t *ll_lengths, uint16_t ll_size,
 				dist_val += deflate_get_bits(extra_bits);
 			}
 
-			/*
-			 * Keep original byte-by-byte output check.
-			 * Do not precheck pointer ranges here: in 16-bit DOS large model
-			 * pointer arithmetic/comparison near segment limits can be risky.
-			 */
 			while (len_val--) {
-				if (deflate_output_now == deflate_output_end) {
-					return DEFLATE_ERR_OUTPUT_LENGTH;
+				uint8_t value;
+				int8_t emit_ret;
+
+				if (deflate_output_streaming) {
+					if ((uint32_t)dist_val > deflate_output_count) {
+						return DEFLATE_ERR_HUFFMAN;
+					}
+
+					value = deflate_history[(deflate_history_pos - dist_val) & (DEFLATE_HISTORY_SIZE - 1)];
+				} else {
+					/*
+					 * Keep original byte-by-byte output check.
+					 * Do not precheck pointer ranges here: in 16-bit DOS large model
+					 * pointer arithmetic/comparison near segment limits can be risky.
+					 */
+					value = *(deflate_output_now - dist_val);
 				}
 
-				deflate_output_now[0] =
-					*(deflate_output_now - dist_val);
-
-				deflate_output_now++;
-				deflate_output_count++;
+				emit_ret = deflate_emit_byte(value);
+				if (emit_ret < 0) {
+					return emit_ret;
+				}
 			}
 		}
 
-		if (deflate_input_now >= deflate_input_end - 4) {
-			return DEFLATE_ERR_INPUT_LENGTH;
+		if (deflate_input_error < 0) {
+			return deflate_input_error;
 		}
 	}
 }
@@ -385,14 +482,25 @@ static int8_t deflate_uncompressed()
 	uint16_t len;
 	uint16_t nlen;
 	uint16_t i;
+	int16_t b0;
+	int16_t b1;
+	int16_t b2;
+	int16_t b3;
+	int16_t value;
 
-	if (deflate_bit_offset) {
-		deflate_input_now++;
-		deflate_bit_offset = 0;
+	deflate_align_byte();
+
+	b0 = deflate_get_aligned_byte();
+	b1 = deflate_get_aligned_byte();
+	b2 = deflate_get_aligned_byte();
+	b3 = deflate_get_aligned_byte();
+
+	if (b0 < 0 || b1 < 0 || b2 < 0 || b3 < 0) {
+		return DEFLATE_ERR_INPUT_LENGTH;
 	}
 
-	len = ((uint16_t)deflate_input_now[1] << 8) + deflate_input_now[0];
-	nlen = ((uint16_t)deflate_input_now[3] << 8) + deflate_input_now[2];
+	len = ((uint16_t)(uint8_t)b1 << 8) + (uint8_t)b0;
+	nlen = ((uint16_t)(uint8_t)b3 << 8) + (uint8_t)b2;
 
 	/*
 	 * Stored-block LEN/NLEN check.
@@ -402,10 +510,22 @@ static int8_t deflate_uncompressed()
 		return DEFLATE_ERR_NLEN;
 	}
 
-	deflate_input_now += 4;
+	if (deflate_output_streaming) {
+		for (i = 0; i < len; i++) {
+			int8_t emit_ret;
 
-	if (deflate_input_now + len > deflate_input_end) {
-		return DEFLATE_ERR_INPUT_LENGTH;
+			value = deflate_get_aligned_byte();
+			if (value < 0) {
+				return DEFLATE_ERR_INPUT_LENGTH;
+			}
+
+			emit_ret = deflate_emit_byte((uint8_t)value);
+			if (emit_ret < 0) {
+				return emit_ret;
+			}
+		}
+
+		return 0;
 	}
 
 	if (deflate_output_now + len > deflate_output_end) {
@@ -413,8 +533,17 @@ static int8_t deflate_uncompressed()
 	}
 
 	for (i = 0; i < len; i++) {
-		*(deflate_output_now++) = *(deflate_input_now++);
-		deflate_output_count++;
+		int8_t emit_ret;
+
+		value = deflate_get_aligned_byte();
+		if (value < 0) {
+			return DEFLATE_ERR_INPUT_LENGTH;
+		}
+
+		emit_ret = deflate_emit_byte((uint8_t)value);
+		if (emit_ret < 0) {
+			return emit_ret;
+		}
 	}
 
 	return 0;
@@ -582,23 +711,18 @@ static int8_t deflate_dynamic_huffman()
 #endif
 }
 
-int32_t inflate(unsigned char *input_buf, uint16_t input_len,
-		unsigned char *output_buf, uint16_t output_len)
+static int32_t deflate_process_blocks()
 {
 	uint8_t block_type;
 	uint8_t is_final;
 	int8_t ret;
 
-	deflate_input_now = input_buf;
-	deflate_input_end = input_buf + input_len;
-	deflate_bit_offset = 0;
-
-	deflate_output_now = output_buf;
-	deflate_output_end = output_buf + output_len;
-	deflate_output_count = 0;
-
 	while (1) {
 		block_type = (uint8_t)deflate_get_bits(3);
+		if (deflate_input_error < 0) {
+			return deflate_input_error;
+		}
+
 		is_final = block_type & 0x01;
 
 		block_type >>= 1;
@@ -622,9 +746,64 @@ int32_t inflate(unsigned char *input_buf, uint16_t input_len,
 		}
 
 		if (is_final) {
-			return deflate_output_count;
+			return (int32_t)deflate_output_count;
 		}
 	}
+}
+
+int32_t inflate(unsigned char *input_buf, uint16_t input_len,
+		unsigned char *output_buf, uint16_t output_len)
+{
+	deflate_input_now = input_buf;
+	deflate_input_end = input_buf + input_len;
+	deflate_input_streaming = 0;
+	deflate_input_callback = 0;
+	deflate_input_user_data = 0;
+	deflate_bit_buffer = 0;
+	deflate_bit_count = 0;
+	deflate_input_error = 0;
+	deflate_bit_offset = 0;
+
+	deflate_output_now = output_buf;
+	deflate_output_end = output_buf + output_len;
+	deflate_output_count = 0;
+	deflate_output_streaming = 0;
+	deflate_history = 0;
+	deflate_history_pos = 0;
+	deflate_output_callback = 0;
+	deflate_output_user_data = 0;
+
+	return deflate_process_blocks();
+}
+
+static int32_t inflate_stream_io(deflate_input_callback_t input_callback,
+		void *input_user_data, unsigned char *history_buf,
+		deflate_output_callback_t output_callback, void *output_user_data)
+{
+	if (!input_callback || !history_buf || !output_callback) {
+		return DEFLATE_ERR_OUTPUT_CALLBACK;
+	}
+
+	deflate_input_now = 0;
+	deflate_input_end = 0;
+	deflate_input_streaming = 1;
+	deflate_input_callback = input_callback;
+	deflate_input_user_data = input_user_data;
+	deflate_bit_buffer = 0;
+	deflate_bit_count = 0;
+	deflate_input_error = 0;
+	deflate_bit_offset = 0;
+
+	deflate_output_now = 0;
+	deflate_output_end = 0;
+	deflate_output_count = 0;
+	deflate_output_streaming = 1;
+	deflate_history = history_buf;
+	deflate_history_pos = 0;
+	deflate_output_callback = output_callback;
+	deflate_output_user_data = output_user_data;
+
+	return deflate_process_blocks();
 }
 
 int32_t inflate_zlib(unsigned char *input_buf, uint16_t input_len,
@@ -692,4 +871,43 @@ int32_t inflate_zlib(unsigned char *input_buf, uint16_t input_len,
 #endif
 
 	return ret;
+}
+
+int32_t inflate_zlib_stream_io(deflate_input_callback_t input_callback,
+		void *input_user_data, unsigned char *history_buf,
+		deflate_output_callback_t output_callback, void *output_user_data)
+{
+	int zlib_header0;
+	int zlib_header1;
+	uint8_t zlib_method;
+	uint8_t zlib_flags;
+
+	if (!input_callback) {
+		return DEFLATE_ERR_INPUT_LENGTH;
+	}
+
+	zlib_header0 = input_callback(input_user_data);
+	zlib_header1 = input_callback(input_user_data);
+
+	if (zlib_header0 < 0 || zlib_header1 < 0) {
+		return DEFLATE_ERR_INPUT_LENGTH;
+	}
+
+	zlib_method = (uint8_t)zlib_header0 & 0x0f;
+	zlib_flags = (uint8_t)zlib_header1;
+
+	if (zlib_method != 8) {
+		return DEFLATE_ERR_METHOD;
+	}
+
+	if (zlib_flags & 0x20) {
+		return DEFLATE_ERR_FDICT;
+	}
+
+	if (((((uint16_t)(uint8_t)zlib_header0) << 8) | (uint8_t)zlib_header1) % 31) {
+		return DEFLATE_ERR_FCHECK;
+	}
+
+	return inflate_stream_io(input_callback, input_user_data, history_buf,
+		output_callback, output_user_data);
 }

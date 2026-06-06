@@ -2,11 +2,13 @@
 #define _PNG_H_
 
 #include "Decoder.h"
+#include "../Memory/MemBlock.h"
 
 #define PNG_SIGNATURE_LENGTH 8
 #define PNG_COMPRESSED_PADDING 4
-#define PNG_MAX_COMPRESSED_SIZE 65531U
-#define PNG_MAX_INFLATED_SIZE 65535UL
+#define PNG_MAX_COMPRESSED_SIZE 262144UL
+#define PNG_IDAT_CHUNK_SIZE 1024U
+#define PNG_COMPRESSED_READ_CACHE_SIZE 256U
 
 class PngDecoder : public ImageDecoder
 {
@@ -14,6 +16,7 @@ public:
 	PngDecoder();
 	virtual ~PngDecoder();
 	virtual void Process(uint8_t* data, size_t dataLength) override;
+	static void ReleaseSharedBuffers();
 
 private:
 	enum InternalState
@@ -55,6 +58,14 @@ private:
 	};
 #pragma pack(pop)
 
+	struct CompressedChunk
+	{
+		CompressedChunk* next;
+		uint16_t size;
+		uint8_t* data;
+		MemBlockHandle dataBlock;
+	};
+
 	void SetError();
 	void FinishSuccess();
 	void Cleanup();
@@ -64,9 +75,20 @@ private:
 	bool ProcessPalette(uint8_t** data, size_t& dataLength);
 	bool ProcessTransparency(uint8_t** data, size_t& dataLength);
 	bool AppendIDAT(uint8_t* data, size_t length);
-	bool EnsureCompressedCapacity(uint32_t desiredSize);
+	bool AppendIDATChunk(uint8_t* data, size_t length);
+	uint8_t* GetCompressedChunkData(CompressedChunk* chunk);
+	bool BuildCompressedDataBuffer();
 	bool DecodeImage();
 	bool UnfilterScanlines(uint8_t* inflatedData);
+	bool AllocateInflateBuffers();
+	void FreeInflateBuffers();
+	void ResetCompressedInput();
+	bool FillCompressedReadCache();
+	int ReadCompressedByte();
+	static int InflateInputByte(void* userData);
+	bool ConsumeInflatedByte(uint8_t byte);
+	bool UnfilterCurrentRow(uint8_t filter);
+	static int InflateOutputByte(uint8_t byte, void* userData);
 	void EmitSourceRow(uint8_t* sourceRow, uint16_t sourceY);
 	void EmitRow(uint8_t* sourceRow, int outputY);
 	void GetSourcePixel(uint8_t* sourceRow, uint16_t x, uint8_t& red, uint8_t& green, uint8_t& blue, uint8_t& alpha);
@@ -108,11 +130,23 @@ private:
 	uint16_t transparentBlue;
 
 	uint8_t* compressedData;
-	uint16_t compressedSize;
-	uint16_t compressedCapacity;
+	uint32_t compressedSize;
+	uint32_t compressedCapacity;
+	CompressedChunk* compressedFirstChunk;
+	CompressedChunk* compressedLastChunk;
+	CompressedChunk* compressedReadChunk;
+	uint16_t compressedReadOffset;
+	uint8_t compressedReadCache[PNG_COMPRESSED_READ_CACHE_SIZE];
+	uint16_t compressedReadCacheOffset;
+	uint16_t compressedReadCacheSize;
+	uint8_t compressedReadPadding;
 
 	uint8_t* rowBuffer;
 	uint8_t* prevRowBuffer;
+	uint8_t* inflateHistory;
+	uint16_t streamRowBytesRead;
+	uint16_t streamSourceY;
+	uint8_t streamFilter;
 };
 
 #endif

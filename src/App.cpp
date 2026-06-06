@@ -20,6 +20,7 @@
 #include "Platform.h"
 #include "HTTP.h"
 #include "Image/Decoder.h"
+#include "Image/Png.h"
 #include "Memory/Memory.h"
 #include "Memory/MemoryLog.h"
 #include "Nodes/ImgNode.h"
@@ -402,6 +403,8 @@ App::App()
 
 App::~App()
 {
+	ImageDecoder::Destroy();
+	PngDecoder::ReleaseSharedBuffers();
 	app = NULL;
 }
 
@@ -409,6 +412,8 @@ void App::ResetPage()
 {
 	loadTaskTargetNode = nullptr;
 	restartImageLoadFromRoot = false;
+	ImageDecoder::Destroy();
+	PngDecoder::ReleaseSharedBuffers();
 	StylePool::Get().Reset();
 	page.Reset();
 	parser.Reset();
