@@ -21,6 +21,11 @@ public:
 	static void ReleaseSharedBuffers();
 
 private:
+	enum
+	{
+		MaxScaleWidth = 1024
+	};
+
 	enum InternalState
 	{
 		ParseSignature,
@@ -84,6 +89,7 @@ private:
 	void FinishDecodeSuccess();
 	void LogDecodeResult(const char* result, const char* reason, long code, long totalMs);
 	bool IsStreamingDecode() const;
+	void BuildXScaleBuffer();
 	bool UnfilterScanlines(uint8_t* inflatedData);
 	bool AllocateInflateBuffers();
 	void FreeInflateBuffers();
@@ -98,7 +104,7 @@ private:
 	void EmitRow(uint8_t* sourceRow, int outputY);
 	void GetSourcePixel(uint8_t* sourceRow, uint16_t x, uint8_t& red, uint8_t& green, uint8_t& blue, uint8_t& alpha);
 	uint8_t GetPackedSample(uint8_t* sourceRow, uint16_t x, uint8_t depth);
-	uint8_t MapColour(uint8_t red, uint8_t green, uint8_t blue, int dither);
+	uint8_t MapColour(uint8_t red, uint8_t green, uint8_t blue, int dither, uint8_t* paletteLUT);
 
 	InternalState internalState;
 	ChunkKind chunkKind;
@@ -118,6 +124,7 @@ private:
 	bool cancelRequested;
 	bool seenIDAT;
 	bool hasTransparentColour;
+	bool xScaleReady;
 
 	uint16_t sourceWidth;
 	uint16_t sourceHeight;
@@ -152,6 +159,7 @@ private:
 	uint8_t* rowBuffer;
 	uint8_t* prevRowBuffer;
 	uint8_t* inflateHistory;
+	uint16_t xScaleBuffer[MaxScaleWidth];
 	uint16_t streamRowBytesRead;
 	uint16_t streamSourceY;
 	uint16_t streamRowsThisTick;

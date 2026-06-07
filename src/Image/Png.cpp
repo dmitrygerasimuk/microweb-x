@@ -204,6 +204,7 @@ PngDecoder::PngDecoder()
 	, cancelRequested(false)
 	, seenIDAT(false)
 	, hasTransparentColour(false)
+	, xScaleReady(false)
 	, sourceWidth(0)
 	, sourceHeight(0)
 	, rowBytes(0)
@@ -363,6 +364,7 @@ void PngDecoder::Cleanup()
 	decodeStarted = false;
 	decodeStreaming = false;
 	cancelRequested = false;
+	xScaleReady = false;
 	streamRowsThisTick = 0;
 	decodeTicks = 0;
 }
@@ -674,12 +676,15 @@ bool PngDecoder::BeginImage()
 
 	CalculateImageDimensions(sourceWidth, sourceHeight);
 	headerParsed = true;
+	xScaleReady = false;
 
 	if (onlyDownloadDimensions)
 	{
 		state = ImageDecoder::Success;
 		return true;
 	}
+
+	BuildXScaleBuffer();
 
 	if (inflatedSize > PNG_CONTIGUOUS_INFLATE_LIMIT)
 	{
@@ -1048,6 +1053,34 @@ bool PngDecoder::IsStreamingDecode() const
 {
 	return inflatedSize > PNG_CONTIGUOUS_INFLATE_LIMIT ||
 		compressedSize > PNG_CONTIGUOUS_INFLATE_LIMIT;
+}
+
+void PngDecoder::BuildXScaleBuffer()
+{
+	if (outputImage->width == sourceWidth ||
+		outputImage->width <= 0 ||
+		outputImage->width > MaxScaleWidth)
+	{
+		return;
+	}
+
+	uint32_t sourceXfp = 0;
+	uint32_t sourceXstep = ((uint32_t)sourceWidth << 16) / (uint32_t)outputImage->width;
+
+	for (int x = 0; x < outputImage->width; x++)
+	{
+		uint16_t sourceX = (uint16_t)(sourceXfp >> 16);
+
+		if (sourceX >= sourceWidth)
+		{
+			sourceX = sourceWidth - 1;
+		}
+
+		xScaleBuffer[x] = sourceX;
+		sourceXfp += sourceXstep;
+	}
+
+	xScaleReady = true;
 }
 
 void PngDecoder::FinishDecodeSuccess()
@@ -1596,13 +1629,15 @@ void PngDecoder::EmitRow(uint8_t* sourceRow, int outputY)
 
 	if (outputImage->bpp == 8)
 	{
+		const int8_t* ditherRow = colourDitherMatrix + ((outputY & 3) << 2);
+		uint8_t* paletteLUT = Platform::video->paletteLUT;
+
 		if (noScaleX && colourType == 0 && bitDepth == 8 && !hasTransparentColour)
 		{
 			for (int x = 0; x < outputImage->width; x++)
 			{
 				uint8_t grey = sourceRow[x];
-				int dither = colourDitherMatrix[((outputY & 3) << 2) + (x & 3)];
-				output[x] = MapColour(grey, grey, grey, dither);
+				output[x] = MapColour(grey, grey, grey, ditherRow[x & 3], paletteLUT);
 			}
 
 			lineOutput.Commit();
@@ -1618,8 +1653,7 @@ void PngDecoder::EmitRow(uint8_t* sourceRow, int outputY)
 				uint8_t red = *src++;
 				uint8_t green = *src++;
 				uint8_t blue = *src++;
-				int dither = colourDitherMatrix[((outputY & 3) << 2) + (x & 3)];
-				output[x] = MapColour(red, green, blue, dither);
+				output[x] = MapColour(red, green, blue, ditherRow[x & 3], paletteLUT);
 			}
 
 			lineOutput.Commit();
@@ -1644,8 +1678,7 @@ void PngDecoder::EmitRow(uint8_t* sourceRow, int outputY)
 				}
 				else
 				{
-					int dither = colourDitherMatrix[((outputY & 3) << 2) + (x & 3)];
-					output[x] = MapColour(red, green, blue, dither);
+					output[x] = MapColour(red, green, blue, ditherRow[x & 3], paletteLUT);
 				}
 			}
 
@@ -1669,8 +1702,7 @@ void PngDecoder::EmitRow(uint8_t* sourceRow, int outputY)
 				}
 				else
 				{
-					int dither = colourDitherMatrix[((outputY & 3) << 2) + (x & 3)];
-					output[x] = MapColour(grey, grey, grey, dither);
+					output[x] = MapColour(grey, grey, grey, ditherRow[x & 3], paletteLUT);
 				}
 			}
 
@@ -1691,12 +1723,11 @@ void PngDecoder::EmitRow(uint8_t* sourceRow, int outputY)
 						uint8_t red = palette[index * 3];
 						uint8_t green = palette[index * 3 + 1];
 						uint8_t blue = palette[index * 3 + 2];
-						int dither = colourDitherMatrix[((outputY & 3) << 2) + (x & 3)];
-						output[x] = MapColour(red, green, blue, dither);
+						output[x] = MapColour(red, green, blue, ditherRow[x & 3], paletteLUT);
 					}
 					else
 					{
-						output[x] = Platform::video->paletteLUT[RGB332(0, 0, 0)];
+						output[x] = paletteLUT[RGB332(0, 0, 0)];
 					}
 				}
 			}
@@ -1719,13 +1750,12 @@ void PngDecoder::EmitRow(uint8_t* sourceRow, int outputY)
 							uint8_t red = palette[index * 3];
 							uint8_t green = palette[index * 3 + 1];
 							uint8_t blue = palette[index * 3 + 2];
-							int dither = colourDitherMatrix[((outputY & 3) << 2) + (x & 3)];
-							output[x] = MapColour(red, green, blue, dither);
+							output[x] = MapColour(red, green, blue, ditherRow[x & 3], paletteLUT);
 						}
 					}
 					else
 					{
-						output[x] = Platform::video->paletteLUT[RGB332(0, 0, 0)];
+						output[x] = paletteLUT[RGB332(0, 0, 0)];
 					}
 				}
 			}
@@ -1736,16 +1766,28 @@ void PngDecoder::EmitRow(uint8_t* sourceRow, int outputY)
 
 		{
 			uint32_t sourceXfp = 0;
-			uint32_t sourceXstep = ((uint32_t)sourceWidth << 16) / (uint32_t)outputImage->width;
+			uint32_t sourceXstep = xScaleReady ? 0 :
+				((uint32_t)sourceWidth << 16) / (uint32_t)outputImage->width;
 
 			for (int x = 0; x < outputImage->width; x++)
 			{
-				uint16_t sourceX = (uint16_t)(sourceXfp >> 16);
+				uint16_t sourceX;
 				uint8_t red, green, blue, alpha;
 
-				if (sourceX >= sourceWidth)
+				if (xScaleReady)
 				{
-					sourceX = sourceWidth - 1;
+					sourceX = xScaleBuffer[x];
+				}
+				else
+				{
+					sourceX = (uint16_t)(sourceXfp >> 16);
+
+					if (sourceX >= sourceWidth)
+					{
+						sourceX = sourceWidth - 1;
+					}
+
+					sourceXfp += sourceXstep;
 				}
 
 				GetSourcePixel(sourceRow, sourceX, red, green, blue, alpha);
@@ -1757,11 +1799,9 @@ void PngDecoder::EmitRow(uint8_t* sourceRow, int outputY)
 				}
 				else
 				{
-					int dither = colourDitherMatrix[((outputY & 3) << 2) + (x & 3)];
-					output[x] = MapColour(red, green, blue, dither);
+					output[x] = MapColour(red, green, blue, ditherRow[x & 3], paletteLUT);
 				}
 
-				sourceXfp += sourceXstep;
 			}
 		}
 	}
@@ -1892,24 +1932,35 @@ void PngDecoder::EmitRow(uint8_t* sourceRow, int outputY)
 
 		{
 			uint32_t sourceXfp = 0;
-			uint32_t sourceXstep = ((uint32_t)sourceWidth << 16) / (uint32_t)outputImage->width;
+			uint32_t sourceXstep = xScaleReady ? 0 :
+				((uint32_t)sourceWidth << 16) / (uint32_t)outputImage->width;
 
 			for (int x = 0; x < outputImage->width; x++)
 			{
-				uint16_t sourceX = (uint16_t)(sourceXfp >> 16);
+				uint16_t sourceX;
 				uint8_t red, green, blue, alpha;
 				uint8_t grey;
 
-				if (sourceX >= sourceWidth)
+				if (xScaleReady)
 				{
-					sourceX = sourceWidth - 1;
+					sourceX = xScaleBuffer[x];
+				}
+				else
+				{
+					sourceX = (uint16_t)(sourceXfp >> 16);
+
+					if (sourceX >= sourceWidth)
+					{
+						sourceX = sourceWidth - 1;
+					}
+
+					sourceXfp += sourceXstep;
 				}
 
 				GetSourcePixel(sourceRow, sourceX, red, green, blue, alpha);
 				grey = RGB_TO_GREY(red, green, blue);
 				PNG_MONO_PUT_BIT(out, buffer, mask, alpha < 128 || grey > ditherPattern[x & 15]);
 
-				sourceXfp += sourceXstep;
 			}
 
 			PNG_MONO_FLUSH(out, buffer, mask);
@@ -2088,7 +2139,7 @@ uint8_t PngDecoder::GetPackedSample(uint8_t* sourceRow, uint16_t x, uint8_t dept
 
  
 
-uint8_t PngDecoder::MapColour(uint8_t red, uint8_t green, uint8_t blue, int dither)
+uint8_t PngDecoder::MapColour(uint8_t red, uint8_t green, uint8_t blue, int dither, uint8_t* paletteLUT)
 {
 	int r = red + dither;
 	int g = green + dither;
@@ -2121,5 +2172,5 @@ uint8_t PngDecoder::MapColour(uint8_t red, uint8_t green, uint8_t blue, int dith
 		b = 255;
 	}
 
-	return Platform::video->paletteLUT[RGB332(r, g, b)];
+	return paletteLUT[RGB332(r, g, b)];
 }
