@@ -86,6 +86,25 @@ static MemBlockHandle AllocatePngCompressedScratchBlock(uint16_t size)
 	return result;
 }
 
+static bool PngOutputUsesOnlyConventionalMemory()
+{
+#ifdef __DOS__
+	if (ems.IsAvailable() || xms.IsAvailable())
+	{
+		return false;
+	}
+
+	return !App::config.useSwap;
+#else
+	return false;
+#endif
+}
+
+static bool PngConventionalPageAllocatorHasError()
+{
+	return PngOutputUsesOnlyConventionalMemory() && MemoryManager::pageAllocator.HasError();
+}
+
 #if PNG_LOG_TIMING
 static long PngTicksToMs(clock_t ticks)
 {
@@ -680,6 +699,20 @@ bool PngDecoder::AllocateOutputImage()
 		return false;
 	}
 
+	if (PngConventionalPageAllocatorHasError())
+	{
+		MemoryDebugLog("PNG output preflight skip page-oom src=%ux%u out=%ux%u pitch=%u linesSize=%lu pageUsed=%ld/%ld",
+			(unsigned)sourceWidth,
+			(unsigned)sourceHeight,
+			(unsigned)outputImage->width,
+			(unsigned)outputImage->height,
+			(unsigned)outputImage->pitch,
+			(unsigned long)linesSize,
+			MemoryManager::pageAllocator.TotalUsed(),
+			MemoryManager::pageAllocator.TotalAllocated());
+		return false;
+	}
+
 	outputImage->lines = MemoryManager::pageBlockAllocator.Allocate((uint16_t)linesSize);
 	if (!outputImage->lines.IsAllocated())
 	{
@@ -832,6 +865,18 @@ bool PngDecoder::AppendIDAT(uint8_t* data, size_t length)
 	if (length == 0)
 	{
 		return true;
+	}
+
+	if (PngConventionalPageAllocatorHasError())
+	{
+		MemoryDebugLog("PNG idat skip page-oom src=%ux%u bytes=%lu append=%lu pageUsed=%ld/%ld",
+			(unsigned)sourceWidth,
+			(unsigned)sourceHeight,
+			(unsigned long)compressedSize,
+			(unsigned long)length,
+			MemoryManager::pageAllocator.TotalUsed(),
+			MemoryManager::pageAllocator.TotalAllocated());
+		return false;
 	}
 
 	if ((uint32_t)length > PNG_MAX_COMPRESSED_SIZE ||
