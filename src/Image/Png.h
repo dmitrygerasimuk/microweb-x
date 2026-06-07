@@ -82,6 +82,7 @@ private:
 	bool BuildCompressedDataBuffer();
 	bool DecodeImage();
 	void FinishDecodeSuccess();
+	void LogDecodeResult(const char* result, const char* reason, long code, long totalMs);
 	bool IsStreamingDecode() const;
 	bool UnfilterScanlines(uint8_t* inflatedData);
 	bool AllocateInflateBuffers();

@@ -32,6 +32,29 @@ extern "C"
 
 #define PNG_CONTIGUOUS_INFLATE_LIMIT 8192UL
 #define PNG_COOPERATIVE_ROWS_PER_TICK 24U
+#define PNG_MONO_PUT_BIT(out, buffer, mask, value) \
+	do \
+	{ \
+		if (value) \
+		{ \
+			(buffer) |= (mask); \
+		} \
+		(mask) >>= 1; \
+		if (!(mask)) \
+		{ \
+			*(out)++ = (buffer); \
+			(buffer) = 0; \
+			(mask) = 0x80; \
+		} \
+	} while (0)
+#define PNG_MONO_FLUSH(out, buffer, mask) \
+	do \
+	{ \
+		if ((mask) != 0x80) \
+		{ \
+			*(out) = (buffer); \
+		} \
+	} while (0)
 
 static uint8_t pngSignature[PNG_SIGNATURE_LENGTH] =
 {
@@ -119,6 +142,8 @@ static long PngTicksToMs(clock_t ticks)
 	return (long)(((long)ticks * 1000L) / CLOCKS_PER_SEC);
 #endif
 }
+#else
+#define PngTicksToMs(ticks) 0L
 #endif
 
 static uint8_t PngPaethPredictor(uint8_t a, uint8_t b, uint8_t c)
@@ -234,20 +259,6 @@ bool PngDecoder::RequestCancel()
 
 PngDecoder::~PngDecoder()
 {
-	if (compressedData || compressedFirstChunk || rowBuffer || prevRowBuffer || inflateHistory)
-	{
-		MemoryDebugLog("PNG dtor LEAK? dimsOnly=%d state=%u compressed=%p chunks=%p size=%lu cap=%lu row=%p prev=%p hist=%p",
-			(int)onlyDownloadDimensions,
-			(unsigned)state,
-			compressedData,
-			compressedFirstChunk,
-			(unsigned long)compressedSize,
-			(unsigned long)compressedCapacity,
-			rowBuffer,
-			prevRowBuffer,
-			inflateHistory);
-	}
-
 	Cleanup();
 }
 void PngDecoder::SetError()
@@ -1045,6 +1056,63 @@ void PngDecoder::FinishDecodeSuccess()
 	linesDecoded = outputImage->height;
 }
 
+void PngDecoder::LogDecodeResult(const char* result, const char* reason, long code, long totalMs)
+{
+	if (!result)
+	{
+		result = "";
+	}
+	if (!reason)
+	{
+		reason = "";
+	}
+
+	MemoryDebugLog("PNG decode result=%s reason=%s code=%ld src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld bpp=%u colour=%u depth=%u interlace=%u alpha=%d trns=%d seenIDAT=%d palette=%u",
+		result,
+		reason,
+		code,
+		(unsigned)sourceWidth,
+		(unsigned)sourceHeight,
+		(unsigned)outputImage->width,
+		(unsigned)outputImage->height,
+		(unsigned long)compressedSize,
+		(unsigned long)inflatedSize,
+		(unsigned)linesDecoded,
+		totalMs,
+		(unsigned)outputImage->bpp,
+		(unsigned)colourType,
+		(unsigned)bitDepth,
+		(unsigned)imageHeader.interlaceMode,
+		(int)outputImage->hasTransparency,
+		(int)hasTransparentColour,
+		(int)seenIDAT,
+		(unsigned)paletteEntries);
+
+	if (App::config.networkStats)
+	{
+		AppNetworkStatsLog("png-decode result=%s reason=%s code=%ld src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld bpp=%u colour=%u depth=%u interlace=%u alpha=%d trns=%d seenIDAT=%d palette=%u",
+			result,
+			reason,
+			code,
+			(unsigned)sourceWidth,
+			(unsigned)sourceHeight,
+			(unsigned)outputImage->width,
+			(unsigned)outputImage->height,
+			(unsigned long)compressedSize,
+			(unsigned long)inflatedSize,
+			(unsigned)linesDecoded,
+			totalMs,
+			(unsigned)outputImage->bpp,
+			(unsigned)colourType,
+			(unsigned)bitDepth,
+			(unsigned)imageHeader.interlaceMode,
+			(int)outputImage->hasTransparency,
+			(int)hasTransparentColour,
+			(int)seenIDAT,
+			(unsigned)paletteEntries);
+	}
+}
+
 bool PngDecoder::DecodeImage()
 {
 	int32_t inflateResult;
@@ -1069,36 +1137,7 @@ bool PngDecoder::DecodeImage()
 		totalTime = clock() - startTime;
 #endif
 
-		MemoryDebugLog("PNG decode error reason=bad-data src=%ux%u out=%ux%u bytes=%lu lines=%u totalMs=%ld seenIDAT=%d colour=%u depth=%u interlace=%u palette=%u",
-			(unsigned)sourceWidth,
-			(unsigned)sourceHeight,
-			(unsigned)outputImage->width,
-			(unsigned)outputImage->height,
-			(unsigned long)compressedSize,
-			(unsigned)linesDecoded,
-			PngTicksToMs(totalTime),
-			(int)seenIDAT,
-			(unsigned)colourType,
-			(unsigned)bitDepth,
-			(unsigned)imageHeader.interlaceMode,
-			(unsigned)paletteEntries);
-
-		if (App::config.networkStats)
-		{
-			AppNetworkStatsLog("png-decode result=error reason=bad-data src=%ux%u out=%ux%u bytes=%lu lines=%u totalMs=%ld seenIDAT=%d colour=%u depth=%u interlace=%u palette=%u",
-				(unsigned)sourceWidth,
-				(unsigned)sourceHeight,
-				(unsigned)outputImage->width,
-				(unsigned)outputImage->height,
-				(unsigned long)compressedSize,
-				(unsigned)linesDecoded,
-				PngTicksToMs(totalTime),
-				(int)seenIDAT,
-				(unsigned)colourType,
-				(unsigned)bitDepth,
-				(unsigned)imageHeader.interlaceMode,
-				(unsigned)paletteEntries);
-		}
+		LogDecodeResult("error", "bad-data", 0, PngTicksToMs(totalTime));
 
 		return false;
 	}
@@ -1113,34 +1152,7 @@ bool PngDecoder::DecodeImage()
 			totalTime = clock() - startTime;
 #endif
 
-			MemoryDebugLog("PNG decode error reason=malloc src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
-				(unsigned)sourceWidth,
-				(unsigned)sourceHeight,
-				(unsigned)outputImage->width,
-				(unsigned)outputImage->height,
-				(unsigned long)compressedSize,
-				(unsigned long)inflatedSize,
-				(unsigned)linesDecoded,
-				PngTicksToMs(totalTime),
-				(unsigned)colourType,
-				(unsigned)bitDepth,
-				(unsigned)imageHeader.interlaceMode);
-
-			if (App::config.networkStats)
-			{
-				AppNetworkStatsLog("png-decode result=error reason=malloc src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
-					(unsigned)sourceWidth,
-					(unsigned)sourceHeight,
-					(unsigned)outputImage->width,
-					(unsigned)outputImage->height,
-					(unsigned long)compressedSize,
-					(unsigned long)inflatedSize,
-					(unsigned)linesDecoded,
-					PngTicksToMs(totalTime),
-					(unsigned)colourType,
-					(unsigned)bitDepth,
-					(unsigned)imageHeader.interlaceMode);
-			}
+			LogDecodeResult("error", "malloc", 0, PngTicksToMs(totalTime));
 
 			return false;
 		}
@@ -1152,36 +1164,7 @@ bool PngDecoder::DecodeImage()
 			totalTime = clock() - startTime;
 #endif
 
-			MemoryDebugLog("PNG decode error reason=inflate code=%ld src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
-				(long)inflateResult,
-				(unsigned)sourceWidth,
-				(unsigned)sourceHeight,
-				(unsigned)outputImage->width,
-				(unsigned)outputImage->height,
-				(unsigned long)compressedSize,
-				(unsigned long)inflatedSize,
-				(unsigned)linesDecoded,
-				PngTicksToMs(totalTime),
-				(unsigned)colourType,
-				(unsigned)bitDepth,
-				(unsigned)imageHeader.interlaceMode);
-
-			if (App::config.networkStats)
-			{
-				AppNetworkStatsLog("png-decode result=error reason=inflate code=%ld src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
-					(long)inflateResult,
-					(unsigned)sourceWidth,
-					(unsigned)sourceHeight,
-					(unsigned)outputImage->width,
-					(unsigned)outputImage->height,
-					(unsigned long)compressedSize,
-					(unsigned long)inflatedSize,
-					(unsigned)linesDecoded,
-					PngTicksToMs(totalTime),
-					(unsigned)colourType,
-					(unsigned)bitDepth,
-					(unsigned)imageHeader.interlaceMode);
-			}
+			LogDecodeResult("error", "inflate", (long)inflateResult, PngTicksToMs(totalTime));
 
 			free(inflatedData);
 			return false;
@@ -1208,34 +1191,7 @@ bool PngDecoder::DecodeImage()
 				totalTime = clock() - startTime;
 #endif
 
-				MemoryDebugLog("PNG decode error reason=malloc src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
-					(unsigned)sourceWidth,
-					(unsigned)sourceHeight,
-					(unsigned)outputImage->width,
-					(unsigned)outputImage->height,
-					(unsigned long)compressedSize,
-					(unsigned long)inflatedSize,
-					(unsigned)linesDecoded,
-					PngTicksToMs(totalTime),
-					(unsigned)colourType,
-					(unsigned)bitDepth,
-					(unsigned)imageHeader.interlaceMode);
-
-				if (App::config.networkStats)
-				{
-					AppNetworkStatsLog("png-decode result=error reason=malloc src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
-						(unsigned)sourceWidth,
-						(unsigned)sourceHeight,
-						(unsigned)outputImage->width,
-						(unsigned)outputImage->height,
-						(unsigned long)compressedSize,
-						(unsigned long)inflatedSize,
-						(unsigned)linesDecoded,
-						PngTicksToMs(totalTime),
-						(unsigned)colourType,
-						(unsigned)bitDepth,
-						(unsigned)imageHeader.interlaceMode);
-				}
+				LogDecodeResult("error", "malloc", 0, PngTicksToMs(totalTime));
 
 				return false;
 			}
@@ -1274,27 +1230,7 @@ bool PngDecoder::DecodeImage()
 		if (inflateResult == DEFLATE_ERR_OUTPUT_CALLBACK && cancelRequested)
 		{
 			state = ImageDecoder::Cancelled;
-			MemoryDebugLog("PNG decode cancelled src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld",
-				(unsigned)sourceWidth,
-				(unsigned)sourceHeight,
-				(unsigned)outputImage->width,
-				(unsigned)outputImage->height,
-				(unsigned long)compressedSize,
-				(unsigned long)inflatedSize,
-				(unsigned)linesDecoded,
-				PngTicksToMs(decodeTicks));
-			if (App::config.networkStats)
-			{
-				AppNetworkStatsLog("png-decode result=cancel src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld",
-					(unsigned)sourceWidth,
-					(unsigned)sourceHeight,
-					(unsigned)outputImage->width,
-					(unsigned)outputImage->height,
-					(unsigned long)compressedSize,
-					(unsigned long)inflatedSize,
-					(unsigned)linesDecoded,
-					PngTicksToMs(decodeTicks));
-			}
+			LogDecodeResult("cancel", "cancel", 0, PngTicksToMs(decodeTicks));
 			return false;
 		}
 
@@ -1309,36 +1245,7 @@ bool PngDecoder::DecodeImage()
 			totalTime = clock() - startTime;
 #endif
 
-			MemoryDebugLog("PNG decode error reason=inflate code=%ld src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
-				(long)inflateResult,
-				(unsigned)sourceWidth,
-				(unsigned)sourceHeight,
-				(unsigned)outputImage->width,
-				(unsigned)outputImage->height,
-				(unsigned long)compressedSize,
-				(unsigned long)inflatedSize,
-				(unsigned)linesDecoded,
-				PngTicksToMs(totalTime),
-				(unsigned)colourType,
-				(unsigned)bitDepth,
-				(unsigned)imageHeader.interlaceMode);
-
-			if (App::config.networkStats)
-			{
-				AppNetworkStatsLog("png-decode result=error reason=inflate code=%ld src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
-					(long)inflateResult,
-					(unsigned)sourceWidth,
-					(unsigned)sourceHeight,
-					(unsigned)outputImage->width,
-					(unsigned)outputImage->height,
-					(unsigned long)compressedSize,
-					(unsigned long)inflatedSize,
-					(unsigned)linesDecoded,
-					PngTicksToMs(totalTime),
-					(unsigned)colourType,
-					(unsigned)bitDepth,
-					(unsigned)imageHeader.interlaceMode);
-			}
+			LogDecodeResult("error", "inflate", (long)inflateResult, PngTicksToMs(totalTime));
 
 			return false;
 		}
@@ -1351,71 +1258,11 @@ bool PngDecoder::DecodeImage()
 	if (result)
 	{
 		FinishDecodeSuccess();
-		MemoryDebugLog("PNG decode ok src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld bpp=%u colour=%u depth=%u interlace=%u alpha=%d trns=%d",
-			(unsigned)sourceWidth,
-			(unsigned)sourceHeight,
-			(unsigned)outputImage->width,
-			(unsigned)outputImage->height,
-			(unsigned long)compressedSize,
-			(unsigned long)inflatedSize,
-			(unsigned)linesDecoded,
-			PngTicksToMs(totalTime),
-			(unsigned)outputImage->bpp,
-			(unsigned)colourType,
-			(unsigned)bitDepth,
-			(unsigned)imageHeader.interlaceMode,
-			(int)outputImage->hasTransparency,
-			(int)hasTransparentColour);
-
-		if (App::config.networkStats)
-		{
-			AppNetworkStatsLog("png-decode result=ok src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld bpp=%u colour=%u depth=%u interlace=%u alpha=%d trns=%d",
-				(unsigned)sourceWidth,
-				(unsigned)sourceHeight,
-				(unsigned)outputImage->width,
-				(unsigned)outputImage->height,
-				(unsigned long)compressedSize,
-				(unsigned long)inflatedSize,
-				(unsigned)linesDecoded,
-				PngTicksToMs(totalTime),
-				(unsigned)outputImage->bpp,
-				(unsigned)colourType,
-				(unsigned)bitDepth,
-				(unsigned)imageHeader.interlaceMode,
-				(int)outputImage->hasTransparency,
-				(int)hasTransparentColour);
-		}
+		LogDecodeResult("ok", "complete", 0, PngTicksToMs(totalTime));
 	}
 	else
 	{
-		MemoryDebugLog("PNG decode error reason=render src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
-			(unsigned)sourceWidth,
-			(unsigned)sourceHeight,
-			(unsigned)outputImage->width,
-			(unsigned)outputImage->height,
-			(unsigned long)compressedSize,
-			(unsigned long)inflatedSize,
-			(unsigned)linesDecoded,
-			PngTicksToMs(totalTime),
-			(unsigned)colourType,
-			(unsigned)bitDepth,
-			(unsigned)imageHeader.interlaceMode);
-
-		if (App::config.networkStats)
-		{
-			AppNetworkStatsLog("png-decode result=error reason=render src=%ux%u out=%ux%u bytes=%lu inflated=%lu lines=%u totalMs=%ld colour=%u depth=%u interlace=%u",
-				(unsigned)sourceWidth,
-				(unsigned)sourceHeight,
-				(unsigned)outputImage->width,
-				(unsigned)outputImage->height,
-				(unsigned long)compressedSize,
-				(unsigned long)inflatedSize,
-				(unsigned)linesDecoded,
-				PngTicksToMs(totalTime),
-				(unsigned)colourType,
-				(unsigned)bitDepth,
-				(unsigned)imageHeader.interlaceMode);
-		}
+		LogDecodeResult("error", "render", 0, PngTicksToMs(totalTime));
 	}
 
 	return result;
@@ -1930,25 +1777,10 @@ void PngDecoder::EmitRow(uint8_t* sourceRow, int outputY)
 			for (int x = 0; x < outputImage->width; x++)
 			{
 				uint8_t grey = sourceRow[x];
-
-				if (grey > ditherPattern[x & 15])
-				{
-					buffer |= mask;
-				}
-
-				mask >>= 1;
-				if (!mask)
-				{
-					*out++ = buffer;
-					buffer = 0;
-					mask = 0x80;
-				}
+				PNG_MONO_PUT_BIT(out, buffer, mask, grey > ditherPattern[x & 15]);
 			}
 
-			if (mask != 0x80)
-			{
-				*out = buffer;
-			}
+			PNG_MONO_FLUSH(out, buffer, mask);
 
 			lineOutput.Commit();
 			return;
@@ -1964,25 +1796,10 @@ void PngDecoder::EmitRow(uint8_t* sourceRow, int outputY)
 				uint8_t green = *src++;
 				uint8_t blue = *src++;
 				uint8_t grey = RGB_TO_GREY(red, green, blue);
-
-				if (grey > ditherPattern[x & 15])
-				{
-					buffer |= mask;
-				}
-
-				mask >>= 1;
-				if (!mask)
-				{
-					*out++ = buffer;
-					buffer = 0;
-					mask = 0x80;
-				}
+				PNG_MONO_PUT_BIT(out, buffer, mask, grey > ditherPattern[x & 15]);
 			}
 
-			if (mask != 0x80)
-			{
-				*out = buffer;
-			}
+			PNG_MONO_FLUSH(out, buffer, mask);
 
 			lineOutput.Commit();
 			return;
@@ -1999,25 +1816,10 @@ void PngDecoder::EmitRow(uint8_t* sourceRow, int outputY)
 				uint8_t blue = *src++;
 				uint8_t alpha = *src++;
 				uint8_t grey = RGB_TO_GREY(red, green, blue);
-
-				if (alpha < 128 || grey > ditherPattern[x & 15])
-				{
-					buffer |= mask;
-				}
-
-				mask >>= 1;
-				if (!mask)
-				{
-					*out++ = buffer;
-					buffer = 0;
-					mask = 0x80;
-				}
+				PNG_MONO_PUT_BIT(out, buffer, mask, alpha < 128 || grey > ditherPattern[x & 15]);
 			}
 
-			if (mask != 0x80)
-			{
-				*out = buffer;
-			}
+			PNG_MONO_FLUSH(out, buffer, mask);
 
 			lineOutput.Commit();
 			return;
@@ -2031,25 +1833,10 @@ void PngDecoder::EmitRow(uint8_t* sourceRow, int outputY)
 			{
 				uint8_t grey = *src++;
 				uint8_t alpha = *src++;
-
-				if (alpha < 128 || grey > ditherPattern[x & 15])
-				{
-					buffer |= mask;
-				}
-
-				mask >>= 1;
-				if (!mask)
-				{
-					*out++ = buffer;
-					buffer = 0;
-					mask = 0x80;
-				}
+				PNG_MONO_PUT_BIT(out, buffer, mask, alpha < 128 || grey > ditherPattern[x & 15]);
 			}
 
-			if (mask != 0x80)
-			{
-				*out = buffer;
-			}
+			PNG_MONO_FLUSH(out, buffer, mask);
 
 			lineOutput.Commit();
 			return;
@@ -2072,18 +1859,7 @@ void PngDecoder::EmitRow(uint8_t* sourceRow, int outputY)
 						grey = RGB_TO_GREY(red, green, blue);
 					}
 
-					if (grey > ditherPattern[x & 15])
-					{
-						buffer |= mask;
-					}
-
-					mask >>= 1;
-					if (!mask)
-					{
-						*out++ = buffer;
-						buffer = 0;
-						mask = 0x80;
-					}
+					PNG_MONO_PUT_BIT(out, buffer, mask, grey > ditherPattern[x & 15]);
 				}
 			}
 			else
@@ -2104,25 +1880,11 @@ void PngDecoder::EmitRow(uint8_t* sourceRow, int outputY)
 						alpha = paletteAlpha[index];
 					}
 
-					if (alpha < 128 || grey > ditherPattern[x & 15])
-					{
-						buffer |= mask;
-					}
-
-					mask >>= 1;
-					if (!mask)
-					{
-						*out++ = buffer;
-						buffer = 0;
-						mask = 0x80;
-					}
+					PNG_MONO_PUT_BIT(out, buffer, mask, alpha < 128 || grey > ditherPattern[x & 15]);
 				}
 			}
 
-			if (mask != 0x80)
-			{
-				*out = buffer;
-			}
+			PNG_MONO_FLUSH(out, buffer, mask);
 
 			lineOutput.Commit();
 			return;
@@ -2145,27 +1907,12 @@ void PngDecoder::EmitRow(uint8_t* sourceRow, int outputY)
 
 				GetSourcePixel(sourceRow, sourceX, red, green, blue, alpha);
 				grey = RGB_TO_GREY(red, green, blue);
-
-				if (alpha < 128 || grey > ditherPattern[x & 15])
-				{
-					buffer |= mask;
-				}
-
-				mask >>= 1;
-				if (!mask)
-				{
-					*out++ = buffer;
-					buffer = 0;
-					mask = 0x80;
-				}
+				PNG_MONO_PUT_BIT(out, buffer, mask, alpha < 128 || grey > ditherPattern[x & 15]);
 
 				sourceXfp += sourceXstep;
 			}
 
-			if (mask != 0x80)
-			{
-				*out = buffer;
-			}
+			PNG_MONO_FLUSH(out, buffer, mask);
 		}
 	}
 
@@ -2340,8 +2087,6 @@ uint8_t PngDecoder::GetPackedSample(uint8_t* sourceRow, uint16_t x, uint8_t dept
 }
 
  
-
-
 
 uint8_t PngDecoder::MapColour(uint8_t red, uint8_t green, uint8_t blue, int dither)
 {
