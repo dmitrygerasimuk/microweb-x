@@ -608,7 +608,7 @@ bool ImageNode::ParseContent(Node* node, char* buffer, size_t count)
 			FinishImageLoadSuccess(node);
 			return false;
 		}
-		else if(!App::config.loadImages && loadDimensionsOnly && IsJpegLoad(data, loadTask))
+		else if(loadDimensionsOnly && IsJpegLoad(data, loadTask))
 		{
 			ResetJpegDimensionScanner();
 			data->state = ImageNode::DownloadingDimensions;
@@ -629,7 +629,8 @@ bool ImageNode::ParseContent(Node* node, char* buffer, size_t count)
 		}
 	}
 
-	if (!App::config.loadImages && data->state == ImageNode::DownloadingDimensions)
+	if (data->state == ImageNode::DownloadingDimensions
+		&& IsJpegLoad(data, App::Get().pageContentLoadTask))
 	{
 		uint8_t scanState = ScanJpegDimensions(&data->image, (uint8_t*)buffer, count);
 		if (scanState == JpegDimSuccess)
