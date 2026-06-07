@@ -78,11 +78,12 @@ static bool IsSameHostImage(Node* node, const char* pageURL)
 		return false;
 	}
 	ImageNode::Data* imageData = static_cast<ImageNode::Data*>(node);
-	if (!imageData->source)
+	const char* source = imageData->GetSource();
+	if (!source)
 	{
 		return false;
 	}
-	const URL& imageURL = URL::GenerateFromRelative(pageURL, imageData->source);
+	const URL& imageURL = URL::GenerateFromRelative(pageURL, source);
 	return HostsMatch(pageURL, imageURL.url);
 }
 

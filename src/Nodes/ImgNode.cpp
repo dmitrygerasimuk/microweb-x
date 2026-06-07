@@ -8,10 +8,14 @@
 #include "../Image/Decoder.h"
 #include "../DataPack.h"
 #include "../HTTP.h"
+#include "../URL.h"
 #include "../Memory/MemoryLog.h"
 #include "Text.h"
 
 #define IMAGE_PROGRESSIVE_REDRAW_LINES 64
+
+static char imageSourceCompareScratch[MAX_URL_LENGTH];
+static char imageAltTextScratch[MAX_URL_LENGTH];
 
 static bool CanReuseImageState(ImageNode::Data* data)
 {
@@ -56,6 +60,36 @@ static bool IsJpegSource(const char* source)
 	return false;
 }
 
+static bool CopyStringToScratch(char* scratch, size_t scratchSize, const char* value)
+{
+	if (!value || scratchSize == 0)
+	{
+		return false;
+	}
+
+	strncpy(scratch, value, scratchSize - 1);
+	scratch[scratchSize - 1] = '\0';
+	return true;
+}
+
+static bool ImageSourcesEqual(ImageNode::Data* a, ImageNode::Data* b)
+{
+	if (!a || !b || !a->HasSource() || !b->HasSource())
+	{
+		return false;
+	}
+
+	if (!CopyStringToScratch(imageSourceCompareScratch,
+		sizeof(imageSourceCompareScratch),
+		a->GetSource()))
+	{
+		return false;
+	}
+
+	const char* bSource = b->GetSource();
+	return bSource && !strcmp(imageSourceCompareScratch, bSource);
+}
+
 static bool IsJpegStartOfFrameMarker(uint8_t marker)
 {
 	return (marker >= 0xc0 && marker <= 0xc3)
@@ -75,7 +109,7 @@ static bool IsJpegLoad(ImageNode::Data* data, LoadTask& loadTask)
 		}
 	}
 
-	return IsJpegSource(data->source);
+	return IsJpegSource(data ? data->GetSource() : nullptr);
 }
 
 ImageNode::ImageNode()
@@ -86,6 +120,28 @@ ImageNode::ImageNode()
 	, jpegDimensionWidth(0)
 	, jpegDimensionHeight(0)
 {
+}
+
+bool ImageNode::Data::SetSource(const char* inSource)
+{
+	if (!inSource)
+	{
+		return true;
+	}
+
+	source = MemoryManager::pageBlockAllocator.AllocString(inSource);
+	return source.IsAllocated();
+}
+
+bool ImageNode::Data::SetAltText(const char* inAltText)
+{
+	if (!inAltText)
+	{
+		return true;
+	}
+
+	altText = MemoryManager::pageBlockAllocator.AllocString(inAltText);
+	return altText.IsAllocated();
 }
 
 void ImageNode::ResetJpegDimensionScanner()
@@ -273,9 +329,9 @@ static ImageDecoder* CreateDecoderForImageLoad(ImageNode::Data* data, LoadTask& 
 		}
 	}
 
-	if (data && data->source)
+	if (data && data->HasSource())
 	{
-		decoder = ImageDecoder::CreateFromExtension(data->source);
+		decoder = ImageDecoder::CreateFromExtension(data->GetSource());
 	}
 	return decoder;
 }
@@ -283,7 +339,7 @@ static ImageDecoder* CreateDecoderForImageLoad(ImageNode::Data* data, LoadTask& 
 static bool TryReuseImageContent(Node* node)
 {
 	ImageNode::Data* data = static_cast<ImageNode::Data*>(node);
-	if (!data || !data->source)
+	if (!data || !data->HasSource())
 	{
 		return false;
 	}
@@ -297,7 +353,7 @@ static bool TryReuseImageContent(Node* node)
 		}
 
 		ImageNode::Data* otherData = static_cast<ImageNode::Data*>(n);
-		if (!otherData->source || strcmp(data->source, otherData->source))
+		if (!ImageSourcesEqual(data, otherData))
 		{
 			continue;
 		}
@@ -353,7 +409,7 @@ void ImageNode::FinishImageLoadSuccess(Node* node)
 		{
 			ImageNode::Data* otherData = static_cast<ImageNode::Data*>(n);
 
-			if (otherData->source && !strcmp(data->source, otherData->source) && n != node)
+			if (n != node && ImageSourcesEqual(data, otherData))
 			{
 				if (!otherData->HasDimensions() || (otherData->image.width == data->image.width && otherData->image.height == data->image.height))
 				{
@@ -418,11 +474,12 @@ void ImageNode::Draw(DrawContext& context, Node* node)
 			croppedContext.Restrict(node->anchor.x + 1, node->anchor.y + 1, node->anchor.x + node->size.x - 1, node->anchor.y + node->size.y - 1);
 			croppedContext.surface->BlitImage(croppedContext, image, node->anchor.x + 2, node->anchor.y + 2);
 
-			if (data->altText)
+			if (data->HasAltText())
 			{
+				char* altText = data->GetAltText();
 				Font* font = node->GetStyleFont();
 				uint8_t textColour = App::Get().page.colourScheme.textColour;
-				croppedContext.surface->DrawString(croppedContext, font, data->altText, node->anchor.x + image->width + 4, node->anchor.y + 2, textColour, node->GetStyle().fontStyle);
+				croppedContext.surface->DrawString(croppedContext, font, altText, node->anchor.x + image->width + 4, node->anchor.y + 2, textColour, node->GetStyle().fontStyle);
 			}
 		}
 	}
@@ -503,17 +560,19 @@ void ImageNode::LoadContent(Node* node, LoadTask& loadTask)
 	ImageNode::Data* data = static_cast<ImageNode::Data*>(node);
 	if (data && data->state != ImageNode::ErrorDownloading && data->state != ImageNode::FinishedDownloadingContent) 
 	{
+		const char* source = data->GetSource();
+
 		if (!App::config.loadImages)
 		{
 			return;
 		}
 
 		bool dimensionsOnlyForNoImages = !App::config.loadImages;
-		if (dimensionsOnlyForNoImages && (data->HasDimensions() || !IsJpegSource(data->source)))
+		if (dimensionsOnlyForNoImages && (data->HasDimensions() || !IsJpegSource(source)))
 		{
 			return;
 		}
-		if (!App::config.loadJpeg && IsJpegSource(data->source))
+		if (!App::config.loadJpeg && IsJpegSource(source))
 		{
 			ImageLoadError(node);
 			return;
@@ -524,12 +583,14 @@ void ImageNode::LoadContent(Node* node, LoadTask& loadTask)
 			return;
 		}
 
+		source = data->GetSource();
+
 		if (data->HasDimensions() && !App::Get().page.layout.IsFinished())
 		{
 			return;
 		}
 
-		if (!data->source)
+		if (!source)
 		{
 			ImageLoadError(node);
 		}
@@ -543,7 +604,7 @@ void ImageNode::LoadContent(Node* node, LoadTask& loadTask)
 			if (!loadDimensionsOnly && App::Get().pageLoadTask.HasContent())
 				return;
 
-			loadTask.Load(HTTPRequest::Get, URL::GenerateFromRelative(App::Get().page.pageURL.url, data->source).url,
+			loadTask.Load(HTTPRequest::Get, URL::GenerateFromRelative(App::Get().page.pageURL.url, source).url,
 				NULL, loadDimensionsOnly ? HTTP_CONTENT_RESPONSE_TIMEOUT_SECONDS : HTTP_RESPONSE_TIMEOUT_SECONDS);
 			data->state = ImageNode::DeterminingFormat;
 		}
@@ -578,9 +639,15 @@ void ImageNode::ImageLoadError(Node* node)
 			data->image.width = Assets.brokenImageIcon->width;
 			data->image.height = Assets.brokenImageIcon->height;
 
-			if (data->altText)
+			if (data->HasAltText())
 			{
-				Node* altTextNode = TextElement::Construct(MemoryManager::pageAllocator, data->altText);
+				Node* altTextNode = nullptr;
+				if (CopyStringToScratch(imageAltTextScratch,
+					sizeof(imageAltTextScratch),
+					data->GetAltText()))
+				{
+					altTextNode = TextElement::Construct(MemoryManager::pageAllocator, imageAltTextScratch);
+				}
 				if (altTextNode)
 				{
 					node->InsertSibling(altTextNode);

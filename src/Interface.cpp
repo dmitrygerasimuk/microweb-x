@@ -213,9 +213,10 @@ void AppInterface::Update()
 			case Node::Image:
 				{
 					ImageNode::Data* imageData = static_cast<ImageNode::Data*>(hoverNode);
-					if (imageData->altText)
+					char* altText = imageData->GetAltText();
+					if (altText)
 					{
-						SetStatusMessage(imageData->altText, StatusBarNode::HoverStatus);
+						SetStatusMessage(altText, StatusBarNode::HoverStatus);
 						hasHoverStatusMessage = true;
 					}
 					Platform::input->SetMouseCursor(MouseCursor::Pointer);

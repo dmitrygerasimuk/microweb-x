@@ -2347,7 +2347,7 @@ bool HTMLParser::SetContentType(char* contentType)
 		return false;
 	}
 
-	imageNode->source = MemoryManager::pageAllocator.AllocString(page.pageURL.url);
+	imageNode->SetSource(page.pageURL.url);
 	if (CheckOOM())
 	{
 		return false;

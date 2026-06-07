@@ -610,15 +610,12 @@ void ImgTagHandler::Open(class HTMLParser& parser, char* attributeStr) const
 		{
 			if (!stricmp(attributes.Key(), "alt"))
 			{
-				imageNode->altText = MemoryManager::pageAllocator.AllocString(attributes.Value());
-				if (imageNode->altText)
-				{
-					HTMLParser::ReplaceAmpersandEscapeSequences(imageNode->altText);
-				}
+				HTMLParser::ReplaceAmpersandEscapeSequences(attributes.Value());
+				imageNode->SetAltText(attributes.Value());
 			}
 			else if (!stricmp(attributes.Key(), "src"))
 			{
-				imageNode->source = MemoryManager::pageAllocator.AllocString(attributes.Value());
+				imageNode->SetSource(attributes.Value());
 			}
 			else if (!stricmp(attributes.Key(), "width"))
 			{

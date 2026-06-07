@@ -3,6 +3,7 @@
 
 #include "../Node.h"
 #include "../Image/Image.h"
+#include "../Memory/MemBlock.h"
 
 class ImageNode: public NodeHandler
 {
@@ -21,19 +22,27 @@ public:
 	class Data : public Node
 	{
 	public:
-		Data() : Node(Node::Image), source(nullptr), altText(nullptr), state(WaitingToDownload), isMap(false) {}
+		Data() : Node(Node::Image), state(WaitingToDownload), isMap(false) {}
 		bool HasDimensions() { return image.width > 0 && image.height > 0; }
 		bool AreDimensionsLocked() { return state == DownloadingContent || state == FinishedDownloadingContent || state == ErrorDownloading; }
 		bool IsBrokenImageWithoutDimensions();
+		bool HasSource() const { return source.IsAllocated(); }
+		bool HasAltText() const { return altText.IsAllocated(); }
+		const char* GetSource() { return source.GetDebug<char*>(__FILE__, __LINE__); }
+		char* GetAltText() { return altText.GetDebug<char*>(__FILE__, __LINE__); }
+		bool SetSource(const char* inSource);
+		bool SetAltText(const char* inAltText);
 
 		::Image image;
-		const char* source;
-		char* altText;
 		State state;
 		bool isMap;
 
 		ExplicitDimension explicitWidth;
 		ExplicitDimension explicitHeight;
+
+	private:
+		MemBlockHandle source;
+		MemBlockHandle altText;
 	};
 
 	static ImageNode::Data* Construct(Allocator& allocator);
