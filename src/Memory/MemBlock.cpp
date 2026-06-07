@@ -101,7 +101,11 @@ MemBlockAllocator::MemBlockAllocator()
 
 void MemBlockAllocator::Init()
 {
-	MemoryDebugLog("MEMBLOCK init useSwap=%d useEMS=%d useXMS=%d", App::config.useSwap, App::config.useEMS, App::config.useXMS);
+	MemoryDebugLog("MEMBLOCK init useSwap=%d useEMS=%d useXMS=%d handleSize=%u",
+		App::config.useSwap,
+		App::config.useEMS,
+		App::config.useXMS,
+		(unsigned)sizeof(MemBlockHandle));
 	if (App::config.useSwap)
 	{
 		swapFile = fopen("Microweb.swp", "wb+");
@@ -115,6 +119,12 @@ void MemBlockAllocator::Init()
 	if (swapFile)
 	{
 		swapBuffer = malloc(MAX_SWAP_ALLOCATION);
+		if (!swapBuffer)
+		{
+			fclose(swapFile);
+			swapFile = NULL;
+			Platform::FatalError("Could not allocate Microweb swap buffer!");
+		}
 		lastSwapRead = -1;
 		swapFileLength = 0;
 		maxSwapSize = MAX_SWAP_SIZE;
@@ -145,6 +155,11 @@ void MemBlockAllocator::Shutdown()
 	{
 		fclose(swapFile);
 		swapFile = NULL;
+	}
+	if (swapBuffer)
+	{
+		free(swapBuffer);
+		swapBuffer = NULL;
 	}
 }
 
@@ -199,7 +214,7 @@ MemBlockHandle MemBlockAllocator::Allocate(uint16_t size)
 	{
 		uint16_t sizeNeededForSwap = size + sizeof(uint16_t);
 
-		if (sizeNeededForSwap <= MAX_SWAP_ALLOCATION && swapFileLength + sizeNeededForSwap < maxSwapSize)
+		if (size <= MAX_SWAP_ALLOCATION && swapFileLength + sizeNeededForSwap < maxSwapSize)
 		{
 			result.swapFilePosition = swapFileLength;
 			fseek(swapFile, swapFileLength, SEEK_SET);
@@ -255,13 +270,15 @@ MemBlockHandle MemBlockAllocator::Allocate(uint16_t size)
 
 void* MemBlockAllocator::AccessSwap(MemBlockHandle& handle)
 {
-	if (swapFile && lastSwapRead != handle.swapFilePosition)
+	long swapFilePosition = handle.swapFilePosition;
+
+	if (swapFile && lastSwapRead != swapFilePosition)
 	{
-		fseek(swapFile, handle.swapFilePosition, SEEK_SET);
+		fseek(swapFile, swapFilePosition, SEEK_SET);
 		uint16_t allocatedSize = 0;
 		fread(&allocatedSize, sizeof(uint16_t), 1, swapFile);
 		fread(swapBuffer, 1, allocatedSize, swapFile);
-		lastSwapRead = handle.swapFilePosition;
+		lastSwapRead = swapFilePosition;
 	}
 
 	return swapBuffer;
@@ -269,12 +286,14 @@ void* MemBlockAllocator::AccessSwap(MemBlockHandle& handle)
 
 void MemBlockAllocator::CommitSwap(MemBlockHandle& handle)
 {
+	long swapFilePosition = handle.swapFilePosition;
+
 	if (swapFile)
 	{
-		fseek(swapFile, handle.swapFilePosition, SEEK_SET);
+		fseek(swapFile, swapFilePosition, SEEK_SET);
 		uint16_t allocatedSize = 0;
 		fread(&allocatedSize, sizeof(uint16_t), 1, swapFile);
-		fseek(swapFile, handle.swapFilePosition + sizeof(uint16_t), SEEK_SET);
+		fseek(swapFile, swapFilePosition + sizeof(uint16_t), SEEK_SET);
 		fwrite(swapBuffer, 1, allocatedSize, swapFile);
 	}
 }

@@ -4,8 +4,8 @@
 #include <stdint.h>
 #include <stdio.h>
 
-#define MAX_SWAP_ALLOCATION (1024)
-#define MAX_SWAP_SIZE (1024l * 1024l)
+#define MAX_SWAP_ALLOCATION (4096)
+#define MAX_SWAP_SIZE (1024l * 1024l * 2l)  // 2MB
 
 // Abstract way of allocating a chunk of memory from conventional memory, EMS, disk swap
 
@@ -23,7 +23,7 @@ struct  MemBlockHandle
 
 	uint8_t type;
 
-	MemBlockHandle() : type((uint8_t)Unallocated) {}
+	MemBlockHandle() : type((uint8_t)Unallocated), conventionalPointer(nullptr) {}
 	MemBlockHandle(void* buffer) : type((uint8_t)Conventional), conventionalPointer(buffer) {}
 	void* GetPtr();
 	void* GetPtrDebug(const char* file, unsigned line);
@@ -49,7 +49,7 @@ struct  MemBlockHandle
 		struct
 		{
 			uint32_t xmsPointer : 22;
-			uint16_t xmsLength : 10;
+			uint32_t xmsLength : 10;
 		};
 	};
 };
