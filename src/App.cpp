@@ -2210,7 +2210,7 @@ void App::ShowDownloadProgressPage(const char* savePath)
 	parser.Write(savePath);
 	parser.Write("<hr>");
 	parser.Write("<form action=\"cancel://\">");
-	parser.Write("<input type=\"button\" value=\"Cancel\"/>");
+	parser.Write("<input type=\"submit\" value=\"Cancel\"/>");
 	parser.Write("</form>");
 	parser.Write("</center></body></html>");
 	parser.Finish();
@@ -2302,7 +2302,7 @@ void App::ShowDownloadDialogPage()
 
 	parser.Write("\"/><br>");
 	parser.Write("<br>");
-	parser.Write("<input type=\"button\" value=\"Download\"/>");
+	parser.Write("<input type=\"submit\" value=\"Download\"/>");
 	parser.Write("</form>");
 	parser.Write("</center></body></html>");
 	parser.Finish();
