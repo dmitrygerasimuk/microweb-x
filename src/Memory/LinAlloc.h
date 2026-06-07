@@ -184,7 +184,8 @@ public:
 		{
 			if (!currentChunk->next)
 			{
-				currentChunk->next = AllocateChunk(chunkAllocationSize);
+				size_t nextChunkSize = 0;
+				currentChunk->next = AllocateChunkForRequest(chunkAllocationSize, numBytes, nextChunkSize);
 
 				if (!currentChunk->next)
 				{
@@ -209,7 +210,7 @@ public:
 					totalBytesAllocated,
 					totalBytesUsed,
 					(unsigned long)numBytes,
-					(unsigned)chunkAllocationSize,
+					(unsigned)nextChunkSize,
 					(unsigned)currentChunk->next->dataSize,
 					(unsigned)currentChunk->next->dataOffset);
 			}
@@ -359,6 +360,40 @@ private:
 #endif
 
 		return chunk;
+	}
+
+	static Chunk* AllocateChunkForRequest(size_t preferredSize, size_t requestedBytes, size_t& allocatedSize)
+	{
+		size_t attemptSize = NormalizeChunkSize(preferredSize);
+
+		for (;;)
+		{
+			if (requestedBytes <= ChunkDataSize(attemptSize))
+			{
+				Chunk* chunk = AllocateChunk(attemptSize);
+				if (chunk)
+				{
+					allocatedSize = ChunkAllocationSize(chunk);
+					return chunk;
+				}
+			}
+
+			if (attemptSize <= LINEAR_ALLOC_MIN_CHUNK_SIZE)
+			{
+				break;
+			}
+
+			size_t nextSize = NormalizeChunkSize(attemptSize / 2);
+			if (nextSize >= attemptSize || requestedBytes > ChunkDataSize(nextSize))
+			{
+				break;
+			}
+
+			attemptSize = nextSize;
+		}
+
+		allocatedSize = 0;
+		return NULL;
 	}
 
 	static void FreeChunk(Chunk* chunk)
