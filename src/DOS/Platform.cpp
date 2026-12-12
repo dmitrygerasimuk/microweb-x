@@ -29,6 +29,23 @@
 #include "../Memory/MemoryLog.h"
 #include "../App.h"
 
+#ifdef __WATCOMC__
+extern "C" {
+
+// Disable automatic near heap expansion at startup.
+void __CMain_nheapgrow(void)
+{
+}
+
+// Force IBM PC compatibility.
+int __is_nonIBM(void)
+{
+    return 0;
+}
+
+}
+#endif
+
 VideoDriver* Platform::video = nullptr;
 InputDriver* Platform::input = nullptr;
 NetworkDriver* Platform::network = nullptr;
