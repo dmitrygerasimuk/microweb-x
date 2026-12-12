@@ -16,16 +16,16 @@
 #include "Platform.h"
 #include "App.h"
 #include "Memory/MemoryLog.h"
-#include "BuildInfo.h"
-
-
+#include "Version.h"
 
 const char g_buildInfo[] =
     "MWX_BUILD|"
     "version=" APP_VERSION
     "|branch=" GIT_BRANCH
     "|commit=" GIT_COMMIT
-#if GIT_DIRTY
+#if GIT_DIRTY < 0
+    "|dirty=unknown"
+#elif GIT_DIRTY
     "|dirty=1"
 #else
     "|dirty=0"

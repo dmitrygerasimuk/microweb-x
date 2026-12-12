@@ -297,5 +297,13 @@ MicroWeb uses Michael Brutman's [mTCP networking library](http://www.brutmanlabs
 
 ## Build instructions
 To build you will need the [OpenWatcom 1.9 C++ compiler](https://sourceforge.net/projects/openwatcom/files/open-watcom-1.9/). 
-Use OpenWatcom's wmake to build the makefile in the project/DOS folder. Currently only builds in a Windows environment.
+Run `build.bat` or `rebuild.bat` in `project/DOS` on Windows. On macOS with Wine,
+install Watcom in `C:\WATCOM19` in the Wine prefix (default `$HOME/.wine-watcom`)
+and run `bash project/DOS/build-wine.sh rebuild` from the repository root.
+
+The version lives in `src/Version.h`. With Python 3 and Git, the wrappers record
+the branch, commit and changes to tracked files. A plain `wmake` build uses
+`unknown` for Git fields and ignores any old stamp. To include a stamp in a
+DOSBox-X build, run `python3 project/DOS/gitinfo.py > src/gitinfo.h` on the host
+and pass `gitinfo=-DMW_GIT_INFO` to `wmake` in DOS.
 

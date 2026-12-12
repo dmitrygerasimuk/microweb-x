@@ -26,33 +26,9 @@ command -v wine >/dev/null || { echo "Wine not found" >&2; exit 1; }
     exit 1
 }
 
-if [[ $1 != clean ]]; then
-    header=../../src/BuildInfo.h
-    version=$(sed -n 's/^set APP_VERSION=//p' buildinfo.bat | tr -d '\r')
-    [[ -n $version ]] || { echo "Missing APP_VERSION in buildinfo.bat" >&2; exit 1; }
-    branch=$(git rev-parse --abbrev-ref HEAD)
-    commit=$(git rev-parse --short=10 HEAD)
-    date=$(git show -s --format=%ci HEAD)
-    dirty=0
-    git diff --quiet HEAD -- ../.. || dirty=1
-    tmp=$(mktemp "$header.XXXXXX")
-    trap 'rm -f "$tmp"' EXIT
-    cat > "$tmp" <<HEADER
-/* Auto-generated. Do not edit. */
-#ifndef BUILD_INFO_H
-#define BUILD_INFO_H
-#define APP_VERSION "$version"
-#define GIT_BRANCH "${branch//\"/\\\"}"
-#define GIT_COMMIT "$commit"
-#define GIT_COMMIT_DATE "$date"
-#define GIT_DIRTY $dirty
-#endif
-HEADER
-    if ! cmp -s "$tmp" "$header"; then
-        mv "$tmp" "$header"
-        # The DOS Makefile has no header dependencies.
-        rm -f MicroWeb.obj
-    fi
+if [[ $1 != clean ]] && command -v python3 >/dev/null; then
+    python3 gitinfo.py > ../../src/gitinfo.h
+    set -- "$@" gitinfo=-DMW_GIT_INFO
 fi
 
 wine "$WINEPATH\WMAKE.EXE" -f Makefile "$@"

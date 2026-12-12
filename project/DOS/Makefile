@@ -41,8 +41,10 @@ $(bin): $(objects) $(tcpobjs)
     $(LD) name $@ @$(LNK_SCRIPT) 
 #    $(LD) system dos name $@ file { $(objects) $(tcpobjs) } option map=map.map option verbose
 
-MicroWeb.obj: $(SRC_PATH)\MicroWeb.cpp
-	 $(CC) -fo=$@ $(CFLAGS) $<
+# Refresh the stamp even when only HEAD or the working tree changed.
+gitinfo =
+MicroWeb.obj: $(SRC_PATH)\MicroWeb.cpp .symbolic
+	 $(CC) -fo=$@ $(CFLAGS) $(gitinfo) $<
 
 App.obj: $(SRC_PATH)\App.cpp
 	 $(CC) -fo=$@ $(CFLAGS) $<
