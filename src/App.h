@@ -45,7 +45,11 @@
 #define MAX_PAGE_HISTORY_BUFFER_SIZE MAX_URL_LENGTH
 #define APP_LOAD_BUFFER_SIZE 512
 #define UPDATE_TIME_SLICE (CLOCKS_PER_SEC / 5)		// 200ms time slices for rendering / parsing content buffers
+#ifdef __DOS__
+#define DEFAULT_BULK_PUMP_BYTES 4096UL
+#else
 #define DEFAULT_BULK_PUMP_BYTES 0UL
+#endif
 
 class HTTPRequest;
 struct HTTPOptions;

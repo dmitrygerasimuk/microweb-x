@@ -159,7 +159,7 @@ These options are mainly intended for testing, benchmarking, memory diagnostics,
 | -downloadstats  | Enable download transfer statistics |
 | -netlegacy      | Use legacy network pumping behaviour |
 | -pagedrain      | Use page-drain network/debug mode |
-| -bulkpump=#     | Enable bulk network pump mode with a specified chunk size, e.g. `-bulkpump=8k` |
+| -bulkpump=#     | Service the network during file downloads every 4 KiB by default on DOS. Use `-bulkpump=1k` to change the interval or `-bulkpump=0` to disable extra calls. |
 | -dnssafe        | Use conservative DNS request mode for unstable packet driver or ARP/DNS setups |
 | -nomouse        | Disable mouse initialization, useful for startup diagnostics |
 | -nonet          | Disable network initialization, useful for startup diagnostics |
