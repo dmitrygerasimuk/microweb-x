@@ -306,7 +306,7 @@ static ImageDecoder* CreateDecoderForImageLoad(ImageNode::Data* data, LoadTask& 
 
 	if (IsJpegLoad(data, loadTask))
 	{
-		if (!App::config.loadJpeg)
+		if (!App::config.loadJpeg && !App::Get().IsShowingImage(data))
 		{
 			return NULL;
 		}
@@ -391,16 +391,15 @@ void ImageNode::FinishImageLoadSuccess(Node* node)
 	if (data->state == ImageNode::DownloadingDimensions)
 	{
 		data->state = ImageNode::FinishedDownloadingDimensions;
-		if (!App::config.loadImages && App::Get().page.layout.IsFinished())
-		{
-			App::Get().page.layout.RecalculateLayout();
-		}
 	}
 	else
 	{
 		data->state = ImageNode::FinishedDownloadingContent;
 		App::Get().pageRenderer.MarkNodeDirty(node, lastLinesDecoded, node->size.y);
 	}
+
+	if (App::Get().IsShowingImage(node))
+		return;
 
 	// Loop through image nodes in case this image is used multiple times
 	for (Node* n = node; n; n = n->GetNextInTree())
@@ -544,6 +543,12 @@ void ImageNode::GenerateLayout(Layout& layout, Node* node)
 
 	node->size.x = data->image.width;
 	node->size.y = data->image.height;
+	if (!data->HasDimensions() && data->HasSource())
+	{
+		// Keep an unsized image pickable without overriding its intrinsic size.
+		node->size.x = Assets.imageIcon->width + 4;
+		node->size.y = Assets.imageIcon->height + 4;
+	}
 
 	if (layout.AvailableWidth() < node->size.x)
 	{
@@ -562,23 +567,17 @@ void ImageNode::LoadContent(Node* node, LoadTask& loadTask)
 	{
 		const char* source = data->GetSource();
 
-		if (!App::config.loadImages)
-		{
+		bool manual = App::Get().IsShowingImage(node);
+		if (!manual && !App::config.loadImages)
 			return;
-		}
 
-		bool dimensionsOnlyForNoImages = !App::config.loadImages;
-		if (dimensionsOnlyForNoImages && (data->HasDimensions() || !IsJpegSource(source)))
-		{
-			return;
-		}
-		if (!App::config.loadJpeg && IsJpegSource(source))
+		if (!manual && !App::config.loadJpeg && IsJpegSource(source))
 		{
 			ImageLoadError(node);
 			return;
 		}
 
-		if (TryReuseImageContent(node))
+		if (!manual && TryReuseImageContent(node))
 		{
 			return;
 		}
@@ -597,10 +596,6 @@ void ImageNode::LoadContent(Node* node, LoadTask& loadTask)
 		else 
 		{
 			bool loadDimensionsOnly = !data->HasDimensions();
-			if (dimensionsOnlyForNoImages && !loadDimensionsOnly)
-			{
-				return;
-			}
 			if (!loadDimensionsOnly && App::Get().pageLoadTask.HasContent())
 				return;
 
@@ -639,7 +634,7 @@ void ImageNode::ImageLoadError(Node* node)
 			data->image.width = Assets.brokenImageIcon->width;
 			data->image.height = Assets.brokenImageIcon->height;
 
-			if (data->HasAltText())
+			if (data->HasAltText() && !App::Get().IsShowingImage(node))
 			{
 				Node* altTextNode = nullptr;
 				if (CopyStringToScratch(imageAltTextScratch,
@@ -651,6 +646,7 @@ void ImageNode::ImageLoadError(Node* node)
 				if (altTextNode)
 				{
 					node->InsertSibling(altTextNode);
+					data->hasAltSibling = true;
 					altTextNode->Handler().ApplyStyle(altTextNode);
 				}
 			}
@@ -669,7 +665,7 @@ bool ImageNode::ParseContent(Node* node, char* buffer, size_t count)
 		bool loadDimensionsOnly = !data->HasDimensions();
 		LoadTask& loadTask = App::Get().pageContentLoadTask;
 		
-		if (!App::config.loadImages && !loadDimensionsOnly)
+		if (!App::config.loadImages && !App::Get().IsShowingImage(node) && !loadDimensionsOnly)
 		{
 			data->state = ImageNode::DownloadingDimensions;
 			FinishImageLoadSuccess(node);

@@ -352,7 +352,9 @@ void Layout::RecalculateLayout()
 
 	Node* node = page.GetRootNode();
 	RecalculateLayoutForNode(node);
+	isFinished = true;
 
+	page.GetApp().pageRenderer.Reset();
 	page.GetApp().pageRenderer.MarkPageLayoutComplete();
 	page.GetApp().pageRenderer.RefreshAll();
 

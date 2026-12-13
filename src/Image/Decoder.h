@@ -74,7 +74,7 @@ public:
 	State GetState() { return state; }
 	int GetLinesDecoded() { return linesDecoded; }
 	
-	static void Allocate();
+	static bool Allocate(bool required = true);
 	static ImageDecoder* Get();
 	static ImageDecoder* Create(DecoderType type);
 	static void Destroy();

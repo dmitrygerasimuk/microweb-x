@@ -67,6 +67,7 @@ public:
 	const char* GetStatusString();
 	const char* GetURL() { return url.url; }
 	const char* GetContentType() { return contentType; }
+	int GetResponseCode() const { return responseCode; }
 	long GetContentSize() { return contentSize; }
 	long GetBytesDownloaded() { return bytesDownloaded; }
 	bool IsSending() const;

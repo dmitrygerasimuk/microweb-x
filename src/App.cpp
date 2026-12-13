@@ -369,6 +369,8 @@ App::App()
 	requestedDownload = false;
 	bulkTransferActive = false;
 	restartImageLoadFromRoot = false;
+	pendingImage = nullptr;
+	showingImage = false;
 	loadTaskTargetNode = nullptr;
 	running = false;
 
@@ -410,6 +412,8 @@ App::~App()
 
 void App::ResetPage()
 {
+	pendingImage = nullptr;
+	showingImage = false;
 	loadTaskTargetNode = nullptr;
 	restartImageLoadFromRoot = false;
 	ImageDecoder::Destroy();
@@ -920,7 +924,11 @@ void App::Run(int argc, char* argv[])
 				pageContentHasContent, pageContentLoadTask.IsBusy(), loadTaskTargetNode);
 		}
 
-		if (pageContentHasContent)
+		HTTPRequest* imageRequest = showingImage && pageContentLoadTask.type == LoadTask::RemoteFile
+			? pageContentLoadTask.request : nullptr;
+		bool httpError = imageRequest && imageRequest->GetStatus() != HTTPRequest::Connecting
+			&& imageRequest->GetResponseCode() >= 400;
+		if (pageContentHasContent && !httpError)
 		{
 			clock_t contentLoadEndTime = clock() + UPDATE_TIME_SLICE;
 			size_t totalBytesRead = 0;
@@ -1013,7 +1021,7 @@ if (!stillProcessing && config.networkStats)
 		{
 			loadTaskTargetNode->Handler().ParseContent(loadTaskTargetNode, NULL, 0);
 		}
-		else if(!pageContentLoadTask.IsBusy())
+		else if(httpError || !pageContentLoadTask.IsBusy())
 		{
 			if (firstLoop)
 			{
@@ -1022,7 +1030,11 @@ if (!stillProcessing && config.networkStats)
 
 			if (loadTaskTargetNode)
 			{
-				if (pageContentLoadTask.WasStoppedBeforeComplete())
+				if (showingImage)
+				{
+					FinishRequestedImage();
+				}
+				else if (pageContentLoadTask.WasStoppedBeforeComplete())
 				{
 			#if ENABLE_NETWORK_STATS
 					if (config.networkStats)
@@ -1119,6 +1131,8 @@ if (!stillProcessing && config.networkStats)
 		}
 
 		MaybeShowPageLoadTime();
+		if (pendingImage && !loadTaskTargetNode && page.layout.IsFinished() && !pageLoadTask.IsBusy() && !requestedNewPage)
+			StartRequestedImage();
 
 		PumpNetwork();
 		ui.Update();
@@ -1255,6 +1269,14 @@ void LoadTask::Stop()
 
 	if (type == LoadTask::RemoteFile && request)
 {
+#ifdef MW_DEBUG_MEMORY_LOG
+	if (this == &App::Get().pageContentLoadTask)
+	{
+		MemoryDebugLog("Image HTTP=%d type=%s bytes=%ld size=%ld status=%s url=%s",
+			request->GetResponseCode(), request->GetContentType(), request->GetBytesDownloaded(),
+			request->GetContentSize(), request->GetStatusString(), request->GetURL());
+	}
+#endif
 	HTTPRequest::Status status = request->GetStatus();
 
 	bytesDownloaded = request->GetBytesDownloaded();
@@ -1719,6 +1741,8 @@ void App::DownloadURL(const char* url)
 
 void App::StopLoad()
 {
+	pendingImage = nullptr;
+	showingImage = false;
 	SetBulkTransferActive(false);
 	requestedDownload = false;
 	restartImageLoadFromRoot = false;
@@ -2155,6 +2179,93 @@ void App::ReloadPage()
 	if (*pageHistoryPtr)
 	{
 		RequestNewPage(HTTPRequest::Get, pageHistoryPtr);
+	}
+}
+
+void App::ShowImage(Node* node)
+{
+	// The page and all images share a single decoder. Let the current load finish.
+	pendingImage = node;
+	ui.SetStatusMessage("Image queued", StatusBarNode::GeneralStatus);
+}
+
+void App::StartRequestedImage()
+{
+	ImageNode::Data* image = static_cast<ImageNode::Data*>(pendingImage);
+	pendingImage = nullptr;
+	if (image->state == ImageNode::FinishedDownloadingContent)
+	{
+		ui.SetStatusMessage("Image loaded", StatusBarNode::GeneralStatus);
+		return;
+	}
+
+	if (!ImageDecoder::Allocate(false))
+	{
+		ui.SetStatusMessage("Not enough memory for image decoder", StatusBarNode::GeneralStatus);
+		return;
+	}
+	ImageDecoder::Destroy();
+	if (image->IsBrokenImageWithoutDimensions() && !(image->explicitWidth.IsSet() && image->explicitHeight.IsSet()))
+		image->image.width = image->image.height = 0;
+	image->state = ImageNode::WaitingToDownload;
+	showingImage = true;
+	pageLoadTimingActive = false;
+	ui.SetStatusMessage("Loading image...", StatusBarNode::GeneralStatus);
+	LoadImageNodeContent(image);
+	MemoryDebugLog("Show image url=%s", pageContentLoadTask.GetURL());
+}
+
+void App::FinishRequestedImage()
+{
+	ImageNode::Data* image = static_cast<ImageNode::Data*>(loadTaskTargetNode);
+	LoadTask& task = pageContentLoadTask;
+	image->Handler().FinishContent(image, task);
+	HTTPRequest* request = task.type == LoadTask::RemoteFile ? task.request : nullptr;
+	char message[48];
+	const char* result = "Image decode failed";
+	if (image->state == ImageNode::FinishedDownloadingContent)
+		result = "Image loaded";
+	else if (request && request->GetResponseCode() >= 400)
+	{
+		snprintf(message, sizeof(message), "Image: HTTP %d", request->GetResponseCode());
+		result = message;
+	}
+	else if (request && (request->GetStatus() == HTTPRequest::Error || request->GetStatus() == HTTPRequest::UnsupportedHTTPS))
+		result = request->GetStatusString();
+	else if (!task.GetBytesDownloaded())
+		result = task.type == LoadTask::LocalFile ? "Image file missing or empty" : "No image data";
+	else if (ImageDecoder::Get() && ImageDecoder::Get()->GetState() == ImageDecoder::Cancelled)
+		result = "Image decode cancelled";
+	else if (!ImageDecoder::Get())
+		result = "Unknown image format";
+
+	MemoryDebugLog("Show image bytes=%ld state=%d width=%u height=%u", task.GetBytesDownloaded(),
+		(int)image->state, (unsigned)image->image.width, (unsigned)image->image.height);
+	pageNetworkCompletedBytes += GetNetworkStatusTaskBytes(task);
+	task.Stop();
+	task.ClearTransferState();
+	loadTaskTargetNode = nullptr;
+	if (image->state == ImageNode::FinishedDownloadingDimensions && image->HasDimensions())
+	{
+		// Drop the fallback text inserted when the first size probe failed.
+		if (image->hasAltSibling && image->next)
+		{
+			image->next = image->next.Get()->next;
+			image->hasAltSibling = false;
+		}
+		page.layout.RecalculateLayout();
+		LoadImageNodeContent(image);
+		return;
+	}
+
+	showingImage = false;
+	pageRenderer.MarkNodeDirty(image);
+	MemoryDebugLog("Show image result=%s", result);
+	ui.SetStatusMessage(result, StatusBarNode::GeneralStatus);
+	if (restartImageLoadFromRoot)
+	{
+		restartImageLoadFromRoot = false;
+		LoadImageNodeContent(page.GetRootNode());
 	}
 }
 

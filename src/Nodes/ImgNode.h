@@ -22,7 +22,7 @@ public:
 	class Data : public Node
 	{
 	public:
-		Data() : Node(Node::Image), state(WaitingToDownload), isMap(false) {}
+		Data() : Node(Node::Image), state(WaitingToDownload), isMap(false), hasAltSibling(false) {}
 		bool HasDimensions() { return image.width > 0 && image.height > 0; }
 		bool AreDimensionsLocked() { return state == DownloadingContent || state == FinishedDownloadingContent || state == ErrorDownloading; }
 		bool IsBrokenImageWithoutDimensions();
@@ -35,7 +35,8 @@ public:
 
 		::Image image;
 		State state;
-		bool isMap;
+		bool isMap : 1;
+		bool hasAltSibling : 1;
 
 		ExplicitDimension explicitWidth;
 		ExplicitDimension explicitHeight;

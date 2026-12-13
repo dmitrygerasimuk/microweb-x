@@ -133,7 +133,7 @@ You can use a URL as an argument to load a specific page on startup. This can al
 | -invert      | Start monochrome modes with inverted screen colours, useful for some LCD monitors |
 | -noems       | Disable EMS memory usage |
 | -noxms       | Disable XMS memory usage |
-| -noimages    | Disable image decoders, useful for very low memory setups |
+| -noimages    | Skip automatic image loading. Right-click a missing image and choose **Show image** to load it in place, even with images or JPEG disabled. |
 | -useswap     | Experimental disk swapping mode to increase available memory |
 | -translit    | Render Cyrillic text using transliteration fallback |
 | -linalloc=#  | Set linear page allocator chunk size, e.g. `-linalloc=8k`, `-linalloc=4k`, or `-linalloc 8` |

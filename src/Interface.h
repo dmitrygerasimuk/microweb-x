@@ -80,7 +80,7 @@ private:
 	void HandleDrag(int mouseX, int mouseY);
 	bool HandleMiddleScroll(int mouseX, int mouseY, int buttons);
 
-	void OpenContextMenu(int mouseX, int mouseY, Node* node, bool pageArea);
+	void OpenContextMenu(int mouseX, int mouseY, Node* node, bool pageArea, bool keyboard = false);
 	void OpenContextMenuForKeyboard();
 	void CloseContextMenu(bool redraw);
 	void DrawContextMenu();
@@ -118,6 +118,7 @@ private:
 	Rect contextMenuRect;
 	int contextMenuSelected;
 	Node* contextMenuNode;
+	Node* contextMenuImage;
 	char contextMenuText[CONTEXT_MENU_TEXT_LENGTH];
 
 	Node* rootInterfaceNode;

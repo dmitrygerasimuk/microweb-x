@@ -172,6 +172,8 @@ public:
 	LoadTask pageContentLoadTask;
 
 	void LoadImageNodeContent(Node* node);
+	void ShowImage(Node* node);
+	bool IsShowingImage(Node* node) const { return showingImage && node == loadTaskTargetNode; }
 
 private:
 	void ResetPage();
@@ -186,6 +188,8 @@ private:
 	void SetBulkTransferActive(bool active);
 	void PumpBulkTransfer();
 	void MaybeShowPageLoadTime();
+	void StartRequestedImage();
+	void FinishRequestedImage();
 
 #if ENABLE_NETWORK_STATS
 	void MaybeLogBulkTransferStats(bool force = false);
@@ -202,6 +206,8 @@ private:
 	bool bulkTransferActive;
 	bool restartImageLoadFromRoot;
 	Node* loadTaskTargetNode;
+	Node* pendingImage;
+	bool showingImage;
 	bool running;
 
 	char pageHistoryBuffer[MAX_PAGE_HISTORY_BUFFER_SIZE];

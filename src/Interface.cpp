@@ -32,7 +32,7 @@
 #include "Memory/Memory.h"
 #include "Memory/MemoryLog.h"
 
-#define CONTEXT_MENU_MAX_ROW_COUNT 6
+#define CONTEXT_MENU_MAX_ROW_COUNT 7
 
 #define MOUSE_BUTTON_LEFT   1
 #define MOUSE_BUTTON_RIGHT  2
@@ -53,6 +53,7 @@ AppInterface::AppInterface(App& inApp) : app(inApp)
 	contextMenuRect.Clear();
 	contextMenuSelected = 0;
 	contextMenuNode = nullptr;
+	contextMenuImage = nullptr;
 	contextMenuText[0] = '\0';
 
 	hoverNode = nullptr;
@@ -500,7 +501,33 @@ const char* AppInterface::GetContextName(Node* node, bool pageArea)
 	return "page";
 }
 
-static int BuildContextMenuRows(const char* rows[CONTEXT_MENU_MAX_ROW_COUNT])
+static Node* GetContextImage(Node* node, int x, int y, bool keyboard)
+{
+	if (node && node->type == Node::Link)
+	{
+		if (keyboard)
+		{
+			// A focused link may wrap an image in a style node.
+			while (node && node->type != Node::Image)
+			{
+				node = node->firstChild.Get();
+				if (node && node->next)
+					return nullptr;
+			}
+		}
+		else
+		{
+			node = node->Handler().PickLeafChild(node, x, y);
+		}
+	}
+	if (!node || node->type != Node::Image)
+		return nullptr;
+
+	ImageNode::Data* image = static_cast<ImageNode::Data*>(node);
+	return image->HasSource() && image->state != ImageNode::FinishedDownloadingContent ? node : nullptr;
+}
+
+static int BuildContextMenuRows(const char* rows[CONTEXT_MENU_MAX_ROW_COUNT], Node* image)
 {
 	int count = 0;
 	rows[count++] = "Go Back";
@@ -512,15 +539,17 @@ static int BuildContextMenuRows(const char* rows[CONTEXT_MENU_MAX_ROW_COUNT])
 		rows[count++] = App::config.loadJpeg ? "JPEG: ON" : "JPEG: OFF";
 		rows[count++] = App::config.fastJpegPalette ? "JPEG best: OFF" : "JPEG best: ON";
 	}
+	if (image)
+		rows[count++] = "Show image";
 	return count;
 }
 
-static int GetContextMenuActionCount()
+static int GetContextMenuActionCount(Node* image)
 {
-	return App::config.loadImages ? CONTEXT_MENU_MAX_ROW_COUNT : 4;
+	return (App::config.loadImages ? 6 : 4) + (image ? 1 : 0);
 }
 
-void AppInterface::OpenContextMenu(int mouseX, int mouseY, Node* node, bool pageArea)
+void AppInterface::OpenContextMenu(int mouseX, int mouseY, Node* node, bool pageArea, bool keyboard)
 {
 	if (contextMenuActive)
 	{
@@ -534,12 +563,15 @@ void AppInterface::OpenContextMenu(int mouseX, int mouseY, Node* node, bool page
 	contextMenuActive = true;
 	contextMenuSelected = 0;
 	contextMenuNode = node;
+	int pageX = mouseX, pageY = mouseY;
+	TransformScreenToPage(pageX, pageY);
+	contextMenuImage = pageArea ? GetContextImage(node, pageX, pageY, keyboard) : nullptr;
 	strncpy(contextMenuText, GetContextName(node, pageArea), CONTEXT_MENU_TEXT_LENGTH);
 	contextMenuText[CONTEXT_MENU_TEXT_LENGTH - 1] = '\0';
 
 	Font* font = Assets.GetFont(1, FontStyle::Regular);
 	const char* rows[CONTEXT_MENU_MAX_ROW_COUNT];
-	int rowCount = BuildContextMenuRows(rows);
+	int rowCount = BuildContextMenuRows(rows, contextMenuImage);
 
 	int menuWidth = 0;
 	for (int n = 0; n < rowCount; n++)
@@ -608,7 +640,7 @@ void AppInterface::OpenContextMenuForKeyboard()
 		}
 	}
 
-	OpenContextMenu(x, y, node, pageArea);
+	OpenContextMenu(x, y, node, pageArea, true);
 }
 
 void AppInterface::CloseContextMenu(bool redraw)
@@ -621,6 +653,7 @@ void AppInterface::CloseContextMenu(bool redraw)
 	MemoryDebugLog("CTX menu close redraw=%d context=%s", redraw, contextMenuText);
 	contextMenuActive = false;
 	contextMenuNode = nullptr;
+	contextMenuImage = nullptr;
 
 	if (redraw)
 	{
@@ -737,7 +770,7 @@ void AppInterface::DrawContextMenu()
 
 	Font* font = Assets.GetFont(1, FontStyle::Regular);
 	const char* rows[CONTEXT_MENU_MAX_ROW_COUNT];
-	int rowCount = BuildContextMenuRows(rows);
+	int rowCount = BuildContextMenuRows(rows, contextMenuImage);
 
 	DrawContext context(Platform::video->drawSurface, 0, 0, Platform::video->screenWidth, Platform::video->screenHeight);
 	uint8_t clearColour = Platform::video->colourScheme.pageColour;
@@ -770,7 +803,7 @@ void AppInterface::DrawContextMenu()
 void AppInterface::DrawContextMenuRow(int row)
 {
 	const char* rows[CONTEXT_MENU_MAX_ROW_COUNT];
-	int rowCount = BuildContextMenuRows(rows);
+	int rowCount = BuildContextMenuRows(rows, contextMenuImage);
 	if (!contextMenuActive || row < 0 || row >= rowCount)
 	{
 		return;
@@ -816,7 +849,7 @@ int AppInterface::PickContextMenuAction(int mouseX, int mouseY)
 
 	Font* font = Assets.GetFont(1, FontStyle::Regular);
 	int row = (mouseY - contextMenuRect.y - 1) / font->glyphHeight;
-	if (row >= 0 && row < GetContextMenuActionCount())
+	if (row >= 0 && row < GetContextMenuActionCount(contextMenuImage))
 	{
 		return row;
 	}
@@ -837,7 +870,7 @@ bool AppInterface::HandleContextMenuKey(InputButtonCode keyPress)
 			contextMenuSelected--;
 			if (contextMenuSelected < 0)
 			{
-				contextMenuSelected = GetContextMenuActionCount() - 1;
+				contextMenuSelected = GetContextMenuActionCount(contextMenuImage) - 1;
 			}
 			DrawContextMenuRow(oldSelected);
 			DrawContextMenuRow(contextMenuSelected);
@@ -849,7 +882,7 @@ bool AppInterface::HandleContextMenuKey(InputButtonCode keyPress)
 		{
 			int oldSelected = contextMenuSelected;
 			contextMenuSelected++;
-			if (contextMenuSelected >= GetContextMenuActionCount())
+			if (contextMenuSelected >= GetContextMenuActionCount(contextMenuImage))
 			{
 				contextMenuSelected = 0;
 			}
@@ -914,12 +947,21 @@ void AppInterface::UpdateContextMenu(int mouseX, int mouseY, int buttons)
 void AppInterface::ExecuteContextMenuAction(int action)
 {
 	Node* actionNode = contextMenuNode;
+	Node* image = contextMenuImage;
+	bool showImage = image && action == GetContextMenuActionCount(image) - 1;
 	char contextText[CONTEXT_MENU_TEXT_LENGTH];
 	strncpy(contextText, contextMenuText, CONTEXT_MENU_TEXT_LENGTH);
 	contextText[CONTEXT_MENU_TEXT_LENGTH - 1] = '\0';
 
 	MemoryDebugLog("CTX action=%d node=%p context=%s", action, actionNode, contextText);
 	CloseContextMenu(true);
+
+	if (showImage)
+	{
+		ClearStatusMessage(StatusBarNode::HoverStatus);
+		app.ShowImage(image);
+		return;
+	}
 
 	switch (action)
 	{

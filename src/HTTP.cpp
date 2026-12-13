@@ -688,6 +688,7 @@ HTTPRequest::HTTPRequest()
 
 void HTTPRequest::Reset()
 {
+	responseCode = 0;
 	lineBufferSize = 0;
 	lineBufferSendPos = -1;
 	contentSendPos = 0;
