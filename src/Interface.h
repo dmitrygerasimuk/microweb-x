@@ -22,7 +22,6 @@
 #include "Nodes/Scroll.h"
 
 #define MAX_TITLE_LENGTH 80
-#define CONTEXT_MENU_TEXT_LENGTH 24
 
 class App;
 class Node;
@@ -90,7 +89,16 @@ private:
 	void UpdateContextMenu(int mouseX, int mouseY, int buttons);
 	bool HandleContextMenuKey(InputButtonCode keyPress);
 	int PickContextMenuAction(int mouseX, int mouseY);
-	void ExecuteContextMenuAction(int action);
+	enum MenuAction
+	{
+		GoBack, GoForward, ShowImage, DownloadImage, DownloadLink, DownloadPage,
+		ToggleImages, ToggleJpeg, ToggleJpegQuality, MenuActionCount
+	};
+	void BuildContextMenu();
+	const char* ContextMenuLabel(int row) const;
+	const char* ContextDownloadURL(int action) const;
+	void SelectContextMenuRow(int row);
+	void ExecuteContextMenuAction(int row);
 	const char* GetContextName(Node* node, bool pageArea);
 
 	void CycleNodes(int direction);
@@ -117,9 +125,11 @@ private:
 	bool quitConfirmPending;
 	Rect contextMenuRect;
 	int contextMenuSelected;
-	Node* contextMenuNode;
+	uint8_t contextMenuActions[MenuActionCount];
+	int contextMenuRowCount;
+	Node* contextMenuLink;
 	Node* contextMenuImage;
-	char contextMenuText[CONTEXT_MENU_TEXT_LENGTH];
+	const char* contextMenuText;
 
 	Node* rootInterfaceNode;
 	Node* titleNode;

@@ -32,8 +32,6 @@
 #include "Memory/Memory.h"
 #include "Memory/MemoryLog.h"
 
-#define CONTEXT_MENU_MAX_ROW_COUNT 7
-
 #define MOUSE_BUTTON_LEFT   1
 #define MOUSE_BUTTON_RIGHT  2
 #define MOUSE_BUTTON_MIDDLE 4
@@ -52,9 +50,10 @@ AppInterface::AppInterface(App& inApp) : app(inApp)
 	quitConfirmPending = false;
 	contextMenuRect.Clear();
 	contextMenuSelected = 0;
-	contextMenuNode = nullptr;
+	contextMenuLink = nullptr;
 	contextMenuImage = nullptr;
-	contextMenuText[0] = '\0';
+	contextMenuText = "";
+	contextMenuRowCount = 0;
 
 	hoverNode = nullptr;
 	focusedNode = nullptr;
@@ -524,29 +523,66 @@ static Node* GetContextImage(Node* node, int x, int y, bool keyboard)
 		return nullptr;
 
 	ImageNode::Data* image = static_cast<ImageNode::Data*>(node);
-	return image->HasSource() && image->state != ImageNode::FinishedDownloadingContent ? node : nullptr;
+	const char* source = image->HasSource() ? image->GetSource() : nullptr;
+	return source && *source ? node : nullptr;
 }
 
-static int BuildContextMenuRows(const char* rows[CONTEXT_MENU_MAX_ROW_COUNT], Node* image)
+void AppInterface::BuildContextMenu()
 {
+	// Keep row assignments stable if an image finishes while the menu is open.
 	int count = 0;
-	rows[count++] = "Go Back";
-	rows[count++] = "Go Forward";
-	rows[count++] = "Download";
-	rows[count++] = App::config.loadImages ? "Images: ON" : "Images: OFF";
+	contextMenuActions[count++] = GoBack;
+	contextMenuActions[count++] = GoForward;
+	if (contextMenuImage)
+	{
+		if (static_cast<ImageNode::Data*>(contextMenuImage)->state != ImageNode::FinishedDownloadingContent)
+			contextMenuActions[count++] = ShowImage;
+		contextMenuActions[count++] = DownloadImage;
+	}
+	if (contextMenuLink)
+		contextMenuActions[count++] = DownloadLink;
+	if (app.page.pageURL.url[0])
+		contextMenuActions[count++] = DownloadPage;
+	contextMenuActions[count++] = ToggleImages;
 	if (App::config.loadImages)
 	{
-		rows[count++] = App::config.loadJpeg ? "JPEG: ON" : "JPEG: OFF";
-		rows[count++] = App::config.fastJpegPalette ? "JPEG best: OFF" : "JPEG best: ON";
+		contextMenuActions[count++] = ToggleJpeg;
+		contextMenuActions[count++] = ToggleJpegQuality;
 	}
-	if (image)
-		rows[count++] = "Show image";
-	return count;
+	contextMenuRowCount = count;
 }
 
-static int GetContextMenuActionCount(Node* image)
+const char* AppInterface::ContextMenuLabel(int row) const
 {
-	return (App::config.loadImages ? 6 : 4) + (image ? 1 : 0);
+	switch (contextMenuActions[row])
+	{
+	case GoBack: return "Go Back";
+	case GoForward: return "Go Forward";
+	case ShowImage: return "Show image";
+	case DownloadImage: return "Download image";
+	case DownloadLink: return "Download link";
+	case DownloadPage: return "Download page";
+	case ToggleImages: return App::config.loadImages ? "Images: ON" : "Images: OFF";
+	case ToggleJpeg: return App::config.loadJpeg ? "JPEG: ON" : "JPEG: OFF";
+	case ToggleJpegQuality: return App::config.fastJpegPalette ? "JPEG best: OFF" : "JPEG best: ON";
+	default: return "";
+	}
+}
+
+const char* AppInterface::ContextDownloadURL(int action) const
+{
+	const char* pageURL = app.page.pageURL.url;
+	const char* target;
+	if (action == DownloadPage)
+		return pageURL;
+	if (action == DownloadImage && contextMenuImage)
+		target = static_cast<ImageNode::Data*>(contextMenuImage)->GetSource();
+	else if (action == DownloadLink && contextMenuLink)
+		target = static_cast<LinkNode::Data*>(contextMenuLink)->GetURL();
+	else
+		return nullptr;
+
+	return target && *target ? URL::GenerateFromRelative(pageURL, target).url : nullptr;
 }
 
 void AppInterface::OpenContextMenu(int mouseX, int mouseY, Node* node, bool pageArea, bool keyboard)
@@ -562,21 +598,26 @@ void AppInterface::OpenContextMenu(int mouseX, int mouseY, Node* node, bool page
 
 	contextMenuActive = true;
 	contextMenuSelected = 0;
-	contextMenuNode = node;
+	contextMenuLink = pageArea ? node : nullptr;
+	while (contextMenuLink && contextMenuLink->type != Node::Link)
+		contextMenuLink = contextMenuLink->parent.Get();
+	if (contextMenuLink)
+	{
+		const char* href = static_cast<LinkNode::Data*>(contextMenuLink)->GetURL();
+		if (!href || !*href)
+			contextMenuLink = nullptr;
+	}
 	int pageX = mouseX, pageY = mouseY;
 	TransformScreenToPage(pageX, pageY);
 	contextMenuImage = pageArea ? GetContextImage(node, pageX, pageY, keyboard) : nullptr;
-	strncpy(contextMenuText, GetContextName(node, pageArea), CONTEXT_MENU_TEXT_LENGTH);
-	contextMenuText[CONTEXT_MENU_TEXT_LENGTH - 1] = '\0';
+	contextMenuText = GetContextName(node, pageArea);
+	BuildContextMenu();
 
 	Font* font = Assets.GetFont(1, FontStyle::Regular);
-	const char* rows[CONTEXT_MENU_MAX_ROW_COUNT];
-	int rowCount = BuildContextMenuRows(rows, contextMenuImage);
-
 	int menuWidth = 0;
-	for (int n = 0; n < rowCount; n++)
+	for (int n = 0; n < contextMenuRowCount; n++)
 	{
-		int rowWidth = font->CalculateWidth(rows[n], FontStyle::Regular);
+		int rowWidth = font->CalculateWidth(ContextMenuLabel(n), FontStyle::Regular);
 		if (rowWidth > menuWidth)
 		{
 			menuWidth = rowWidth;
@@ -589,16 +630,17 @@ void AppInterface::OpenContextMenu(int mouseX, int mouseY, Node* node, bool page
 	}
 
 	contextMenuRect.width = menuWidth;
-	contextMenuRect.height = font->glyphHeight * rowCount + 2;
+	contextMenuRect.height = font->glyphHeight * contextMenuRowCount + 2;
 	contextMenuRect.x = mouseX;
 	contextMenuRect.y = mouseY;
 	if (contextMenuRect.x + contextMenuRect.width > Platform::video->screenWidth)
 	{
 		contextMenuRect.x = Platform::video->screenWidth - contextMenuRect.width;
 	}
-	if (contextMenuRect.y + contextMenuRect.height > Platform::video->screenHeight)
+	int menuBottom = windowRect.y + windowRect.height;
+	if (contextMenuRect.y + contextMenuRect.height > menuBottom)
 	{
-		contextMenuRect.y = Platform::video->screenHeight - contextMenuRect.height;
+		contextMenuRect.y = menuBottom - contextMenuRect.height;
 	}
 	if (contextMenuRect.x < 0)
 	{
@@ -615,7 +657,7 @@ void AppInterface::OpenContextMenu(int mouseX, int mouseY, Node* node, bool page
 	}
 
 	MemoryDebugLog("CTX menu open x=%d y=%d node=%p context=%s", mouseX, mouseY, node, contextMenuText);
-	SetStatusMessage(contextMenuText, StatusBarNode::GeneralStatus);
+	SetStatusMessage(contextMenuText, StatusBarNode::HoverStatus);
 	DrawContextMenu();
 }
 
@@ -652,7 +694,8 @@ void AppInterface::CloseContextMenu(bool redraw)
 
 	MemoryDebugLog("CTX menu close redraw=%d context=%s", redraw, contextMenuText);
 	contextMenuActive = false;
-	contextMenuNode = nullptr;
+	ClearStatusMessage(StatusBarNode::HoverStatus);
+	contextMenuLink = nullptr;
 	contextMenuImage = nullptr;
 
 	if (redraw)
@@ -769,8 +812,6 @@ void AppInterface::DrawContextMenu()
 	}
 
 	Font* font = Assets.GetFont(1, FontStyle::Regular);
-	const char* rows[CONTEXT_MENU_MAX_ROW_COUNT];
-	int rowCount = BuildContextMenuRows(rows, contextMenuImage);
 
 	DrawContext context(Platform::video->drawSurface, 0, 0, Platform::video->screenWidth, Platform::video->screenHeight);
 	uint8_t clearColour = Platform::video->colourScheme.pageColour;
@@ -784,16 +825,16 @@ void AppInterface::DrawContextMenu()
 	context.surface->VLine(context, contextMenuRect.x + contextMenuRect.width - 1, contextMenuRect.y + 1, contextMenuRect.height - 2, textColour);
 
 	int rowY = contextMenuRect.y + 1;
-	for (int n = 0; n < rowCount; n++)
+	for (int n = 0; n < contextMenuRowCount; n++)
 	{
 		if (n == contextMenuSelected)
 		{
 			context.surface->FillRect(context, contextMenuRect.x + 1, rowY, contextMenuRect.width - 2, font->glyphHeight, textColour);
-			context.surface->DrawString(context, font, rows[n], contextMenuRect.x + 3, rowY, clearColour);
+			context.surface->DrawString(context, font, ContextMenuLabel(n), contextMenuRect.x + 3, rowY, clearColour);
 		}
 		else
 		{
-			context.surface->DrawString(context, font, rows[n], contextMenuRect.x + 3, rowY, textColour);
+			context.surface->DrawString(context, font, ContextMenuLabel(n), contextMenuRect.x + 3, rowY, textColour);
 		}
 		rowY += font->glyphHeight;
 	}
@@ -802,9 +843,7 @@ void AppInterface::DrawContextMenu()
 
 void AppInterface::DrawContextMenuRow(int row)
 {
-	const char* rows[CONTEXT_MENU_MAX_ROW_COUNT];
-	int rowCount = BuildContextMenuRows(rows, contextMenuImage);
-	if (!contextMenuActive || row < 0 || row >= rowCount)
+	if (!contextMenuActive || row < 0 || row >= contextMenuRowCount)
 	{
 		return;
 	}
@@ -824,12 +863,12 @@ void AppInterface::DrawContextMenuRow(int row)
 	if (row == contextMenuSelected)
 	{
 		context.surface->FillRect(context, contextMenuRect.x + 1, rowY, contextMenuRect.width - 2, font->glyphHeight, textColour);
-		context.surface->DrawString(context, font, rows[row], contextMenuRect.x + 3, rowY, clearColour);
+		context.surface->DrawString(context, font, ContextMenuLabel(row), contextMenuRect.x + 3, rowY, clearColour);
 	}
 	else
 	{
 		context.surface->FillRect(context, contextMenuRect.x + 1, rowY, contextMenuRect.width - 2, font->glyphHeight, clearColour);
-		context.surface->DrawString(context, font, rows[row], contextMenuRect.x + 3, rowY, textColour);
+		context.surface->DrawString(context, font, ContextMenuLabel(row), contextMenuRect.x + 3, rowY, textColour);
 	}
 	Platform::input->ShowMouse();
 }
@@ -849,11 +888,21 @@ int AppInterface::PickContextMenuAction(int mouseX, int mouseY)
 
 	Font* font = Assets.GetFont(1, FontStyle::Regular);
 	int row = (mouseY - contextMenuRect.y - 1) / font->glyphHeight;
-	if (row >= 0 && row < GetContextMenuActionCount(contextMenuImage))
+	if (row >= 0 && row < contextMenuRowCount)
 	{
 		return row;
 	}
 	return -1;
+}
+
+void AppInterface::SelectContextMenuRow(int row)
+{
+	int oldSelected = contextMenuSelected;
+	contextMenuSelected = row;
+	DrawContextMenuRow(oldSelected);
+	DrawContextMenuRow(row);
+	const char* url = ContextDownloadURL(contextMenuActions[row]);
+	SetStatusMessage(url ? url : contextMenuText, StatusBarNode::HoverStatus);
 }
 
 bool AppInterface::HandleContextMenuKey(InputButtonCode keyPress)
@@ -865,30 +914,12 @@ bool AppInterface::HandleContextMenuKey(InputButtonCode keyPress)
 		return true;
 	case KEYCODE_ARROW_UP:
 	case KEYCODE_ARROW_LEFT:
-		{
-			int oldSelected = contextMenuSelected;
-			contextMenuSelected--;
-			if (contextMenuSelected < 0)
-			{
-				contextMenuSelected = GetContextMenuActionCount(contextMenuImage) - 1;
-			}
-			DrawContextMenuRow(oldSelected);
-			DrawContextMenuRow(contextMenuSelected);
-		}
+		SelectContextMenuRow(contextMenuSelected ? contextMenuSelected - 1 : contextMenuRowCount - 1);
 		return true;
 	case KEYCODE_ARROW_DOWN:
 	case KEYCODE_ARROW_RIGHT:
 	case KEYCODE_TAB:
-		{
-			int oldSelected = contextMenuSelected;
-			contextMenuSelected++;
-			if (contextMenuSelected >= GetContextMenuActionCount(contextMenuImage))
-			{
-				contextMenuSelected = 0;
-			}
-			DrawContextMenuRow(oldSelected);
-			DrawContextMenuRow(contextMenuSelected);
-		}
+		SelectContextMenuRow(contextMenuSelected + 1 == contextMenuRowCount ? 0 : contextMenuSelected + 1);
 		return true;
 	case KEYCODE_ENTER:
 	case KEYCODE_SPACE:
@@ -910,21 +941,16 @@ void AppInterface::UpdateContextMenu(int mouseX, int mouseY, int buttons)
 		return;
 	}
 
-	int action = PickContextMenuAction(mouseX, mouseY);
-	if (action >= 0 && action != contextMenuSelected)
-	{
-		int oldSelected = contextMenuSelected;
-		contextMenuSelected = action;
-		DrawContextMenuRow(oldSelected);
-		DrawContextMenuRow(contextMenuSelected);
-	}
+	int row = PickContextMenuAction(mouseX, mouseY);
+	if (row >= 0 && row != contextMenuSelected && (mouseX != oldMouseX || mouseY != oldMouseY))
+		SelectContextMenuRow(row);
 
 	if (Platform::input->GetMouseButtonPress(clickX, clickY))
 	{
-		action = PickContextMenuAction(clickX, clickY);
-		if (action >= 0)
+		row = PickContextMenuAction(clickX, clickY);
+		if (row >= 0)
 		{
-			ExecuteContextMenuAction(action);
+			ExecuteContextMenuAction(row);
 		}
 		else
 		{
@@ -944,57 +970,32 @@ void AppInterface::UpdateContextMenu(int mouseX, int mouseY, int buttons)
 	}
 }
 
-void AppInterface::ExecuteContextMenuAction(int action)
+void AppInterface::ExecuteContextMenuAction(int row)
 {
-	Node* actionNode = contextMenuNode;
+	int action = contextMenuActions[row];
 	Node* image = contextMenuImage;
-	bool showImage = image && action == GetContextMenuActionCount(image) - 1;
-	char contextText[CONTEXT_MENU_TEXT_LENGTH];
-	strncpy(contextText, contextMenuText, CONTEXT_MENU_TEXT_LENGTH);
-	contextText[CONTEXT_MENU_TEXT_LENGTH - 1] = '\0';
-
-	MemoryDebugLog("CTX action=%d node=%p context=%s", action, actionNode, contextText);
+	const char* url = ContextDownloadURL(action);
+	MemoryDebugLog("CTX action=%s context=%s", ContextMenuLabel(row), contextMenuText);
 	CloseContextMenu(true);
-
-	if (showImage)
-	{
-		ClearStatusMessage(StatusBarNode::HoverStatus);
-		app.ShowImage(image);
-		return;
-	}
 
 	switch (action)
 	{
-	case 0:
+	case GoBack:
 		app.PreviousPage();
 		break;
-	case 1:
+	case GoForward:
 		app.NextPage();
 		break;
-	case 2:
-		if (actionNode && actionNode->type == Node::Link)
-		{
-			LinkNode::Data* linkData = static_cast<LinkNode::Data*>(actionNode);
-			if (linkData->GetURL())
-			{
-				const URL& targetURL = URL::GenerateFromRelative(app.page.pageURL.url, linkData->GetURL());
-				MemoryDebugLog("CTX download link url=%s", targetURL.url);
-				app.DownloadURL(targetURL.url);
-				break;
-			}
-		}
-		if (app.page.pageURL.url[0])
-		{
-			MemoryDebugLog("CTX download current url=%s", app.page.pageURL.url);
-			app.DownloadURL(app.page.pageURL.url);
-		}
-		else
-		{
-			MemoryDebugLog("CTX download unavailable current URL empty");
-			SetStatusMessage("No current page to download", StatusBarNode::GeneralStatus);
-		}
+	case ShowImage:
+		app.ShowImage(image);
 		break;
-	case 3:
+	case DownloadImage:
+	case DownloadLink:
+	case DownloadPage:
+		MemoryDebugLog("CTX download url=%s", url ? url : "");
+		app.DownloadURL(url);
+		break;
+	case ToggleImages:
 		App::config.loadImages = !App::config.loadImages;
 		if (App::config.loadImages)
 		{
@@ -1007,7 +1008,7 @@ void AppInterface::ExecuteContextMenuAction(int action)
 			SetStatusMessage("Images: OFF", StatusBarNode::GeneralStatus);
 		}
 		break;
-	case 4:
+	case ToggleJpeg:
 		if (App::config.loadImages)
 		{
 			App::config.loadJpeg = !App::config.loadJpeg;
@@ -1018,7 +1019,7 @@ void AppInterface::ExecuteContextMenuAction(int action)
 			}
 		}
 		break;
-	case 5:
+	case ToggleJpegQuality:
 		if (App::config.loadImages)
 		{
 			App::config.fastJpegPalette = !App::config.fastJpegPalette;

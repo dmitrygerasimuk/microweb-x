@@ -85,7 +85,7 @@ To run you will need:
 | Ctrl+Q / F10      | Exit                                                                        |
 | Space             | Scroll down                                                                 |
 | Shift+Space       | Scroll up                                                                   |
-| Ctrl+Space        | Show context menu (also right click )                                       |
+| Ctrl+Space        | Open the context menu (also right-click)                                    |
 | F2                | Invert screen colours in monochrome modes (useful for old LCD displays)     |
 | F3                | Toggle title bar / status bar visibility                                    |
 | F5                | Reload page                                                                 |
@@ -98,6 +98,8 @@ To run you will need:
 | Page up/down      | Scroll page in large increments                                             |
 | Home              | Jump to start of page                                                       |
 | End               | Jump to end of page                                                         |
+
+Right-click a linked image to choose **Download image** for the image itself, **Download link** for the linked file, or **Download page** for the current page. The status bar shows the URL before you confirm. Only remote URLs can be downloaded.
 
 ## Supported video modes
 
