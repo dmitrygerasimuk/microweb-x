@@ -266,6 +266,12 @@ NetworkTCPSocket* DOSNetworkDriver::CreateSocket()
 				TcpSocket* sock = TcpSocketMgr::getSocket();
 				if (sock)
 				{
+					// mTCP frees its receive buffer when the socket closes.
+					if (sock->setRecvBuffer(TCP_RECV_BUFFER_SIZE) != TCP_RC_GOOD)
+					{
+						TcpSocketMgr::freeSocket(sock);
+						return NULL;
+					}
 					sockets[n]->SetSock(sock);
 					return sockets[n];
 				}
@@ -303,16 +309,6 @@ void DOSNetworkDriver::LogDriverStats(const char* context)
 DOSTCPSocket::DOSTCPSocket()
 {
 	sock = NULL;
-}
-
-void DOSTCPSocket::SetSock(TcpSocket* inSock)
-{
-	sock = inSock;
-	if (sock)
-	{
-		sock->rcvBuffer = recvBuffer;
-		sock->rcvBufSize = TCP_RECV_BUFFER_SIZE;
-	}
 }
 
 int DOSTCPSocket::Send(uint8_t* data, int length)
