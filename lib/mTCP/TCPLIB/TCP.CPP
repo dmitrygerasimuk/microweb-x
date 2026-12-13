@@ -983,6 +983,7 @@ int16_t TcpSocket::enqueue( TcpBuffer *buf ) {
     if ( first->dataLen == 0 ) {
       TRACE_TCP(( "     Enqueue: Dropping empty ACK packet\n" ));
       outgoing.dequeue( );
+      Tcp::Pending_Outgoing--;
       TcpBuffer::returnXmitBuf( first );
     }
 
