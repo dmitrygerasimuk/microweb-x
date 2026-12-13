@@ -71,6 +71,7 @@ public:
 	long GetBytesDownloaded() { return bytesDownloaded; }
 	bool IsSending() const;
 	bool IsReceiving() const;
+	bool UsesSocket(const NetworkTCPSocket* socket) const { return sock == socket; }
 	void SetResponseTimeoutSeconds(int seconds);
 	void SetRejectHTTPSRedirects(bool reject);
 	void SetAllowIdleFinish(bool allow);

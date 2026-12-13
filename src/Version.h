@@ -1,6 +1,6 @@
 #pragma once
 
-#define APP_VERSION "0.2.7"
+#define APP_VERSION "0.2.8"
 
 #ifdef MW_GIT_INFO
 #include "gitinfo.h"

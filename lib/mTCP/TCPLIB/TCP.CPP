@@ -2406,7 +2406,7 @@ int8_t near TcpSocket::addToRcvBuf( uint8_t *data, uint16_t dataLen ) {
 // Returns the number of bytes read or an error code.
 // Errors are negative numbers.
 
-int16_t TcpSocket::recv( uint8_t *userBuf, uint16_t userBufLen ) {
+int16_t TcpSocket::recv( uint8_t *userBuf, uint16_t userBufLen, bool bulkRead ) {
 
   uint16_t origWin = rcvBufSize - rcvBufEntries;
 
@@ -2448,18 +2448,17 @@ int16_t TcpSocket::recv( uint8_t *userBuf, uint16_t userBufLen ) {
   }
 
 
-  // Zero window processing
-  //
-  // If our TCP receive window was closed before consuming this data then
-  // send an ACK packet to the other side to let them know we are open for
-  // business again.
-
-  if ( origWin == 0 ) {
+  // Always announce a reopened zero window. For bulk reads, also send
+  // an immediate update when half the buffer becomes free, and skip
+  // the extra queued updates between reads.
+  uint16_t half = rcvBufSize >> 1;
+  if ( origWin == 0 ||
+       (bulkRead && origWin < half && rcvBufSize - rcvBufEntries >= half) ) {
 
     sendImmediateAck( false );
     Tcp::OurWindowReopened++;
 
-  } else {
+  } else if ( !bulkRead ) {
 
     // If we processed data ensure there is a new outgoing ACK that opens up the window.
     //

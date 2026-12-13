@@ -326,7 +326,10 @@ int DOSTCPSocket::Receive(uint8_t* buffer, int length)
 	{
 		return -1;
 	}
-	int received = sock->recv(buffer, length);
+	const LoadTask& task = App::Get().pageLoadTask;
+	const bool fileDownload = task.downloadFile && task.type == LoadTask::RemoteFile &&
+		task.request && task.request->UsesSocket(this);
+	int received = sock->recv(buffer, length, fileDownload);
 	if (received > 0 && !sock->rcvBufEntries)
 	{
 		// The last window update can be lost when we drain the receive buffer.

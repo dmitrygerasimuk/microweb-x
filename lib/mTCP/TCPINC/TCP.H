@@ -437,7 +437,7 @@ class TcpSocket {
     inline uint8_t getCloseReason( void ) { return closeReason; }
 
     // Negative return codes are bad.
-    int16_t recv( uint8_t *userBuf, uint16_t userBufLen );
+    int16_t recv( uint8_t *userBuf, uint16_t userBufLen, bool bulkRead = false );
     int16_t send( uint8_t *userBuf, uint16_t userBufLen );
 
     inline void flushRecv( void ) { rcvBufFirst = rcvBufLast = rcvBufEntries = 0; }
