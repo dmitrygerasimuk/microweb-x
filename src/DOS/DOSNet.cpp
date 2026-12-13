@@ -308,7 +308,7 @@ void DOSNetworkDriver::LogDriverStats(const char* context)
 
 DOSTCPSocket::DOSTCPSocket()
 {
-	sock = NULL;
+	SetSock(NULL);
 }
 
 int DOSTCPSocket::Send(uint8_t* data, int length)
@@ -326,7 +326,29 @@ int DOSTCPSocket::Receive(uint8_t* buffer, int length)
 	{
 		return -1;
 	}
-	return sock->recv(buffer, length);
+	int received = sock->recv(buffer, length);
+	if (received > 0 && !sock->rcvBufEntries)
+	{
+		// The last window update can be lost when we drain the receive buffer.
+		lastDrainTick = TIMER_GET_CURRENT();
+		windowRetryArmed = true;
+	}
+	else if (received == 0 && length > 0 && windowRetryArmed &&
+		Timer_diff(lastDrainTick, TIMER_GET_CURRENT()) > TIMER_MS_TO_TICKS(2500) &&
+		sock->isEstablished() && !sock->outgoing.entries)
+	{
+		// Use the same ACK buffer as mTCP recv(). Retry once until new data arrives.
+		sock->connectPacket.pkt.setDataLen(0);
+		if (sock->enqueue(&sock->connectPacket.pkt) == TCP_RC_GOOD)
+		{
+			windowRetryArmed = false;
+			if (App::config.networkStats)
+			{
+				AppNetworkStatsLog("window-ack-retry port=%u", (unsigned int)sock->srcPort);
+			}
+		}
+	}
+	return received;
 }
 
 int DOSTCPSocket::Connect(NetworkAddress address, int port)
@@ -350,7 +372,7 @@ void DOSTCPSocket::Close()
 	if (sock)
 	{
 		TcpSocket* oldSock = sock;
-		sock = NULL;
+		SetSock(NULL);
 		oldSock->abortConnection();
 		TcpSocketMgr::freeSocket(oldSock);
 	}

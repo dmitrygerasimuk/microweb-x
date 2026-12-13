@@ -34,7 +34,11 @@ class DOSTCPSocket : public NetworkTCPSocket
 public:
 	DOSTCPSocket();
 	TcpSocket* GetSock() { return sock; }
-	void SetSock(TcpSocket* inSock) { sock = inSock; }
+	void SetSock(TcpSocket* inSock)
+	{
+		sock = inSock;
+		windowRetryArmed = false;
+	}
 
 	virtual int Send(uint8_t* data, int length) override;
 	virtual int Receive(uint8_t* buffer, int length) override;
@@ -45,6 +49,8 @@ public:
 
 private:
 	TcpSocket* sock;
+	uint32_t lastDrainTick;
+	bool windowRetryArmed;
 };
 
 class DOSNetworkDriver : public NetworkDriver
