@@ -170,6 +170,15 @@ void DOSNetworkDriver::UpdateIdle()
 	}
 }
 
+void DOSNetworkDriver::UpdateBulkTransfer()
+{
+	if (isConnected)
+	{
+		// File writes are still in progress. Do not issue DOS Idle between chunks.
+		DriveNetwork(false);
+	}
+}
+
 void DOSNetworkDriver::DriveLegacyNetwork()
 {
 	PACKET_PROCESS_MULT(5);

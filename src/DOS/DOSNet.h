@@ -63,6 +63,7 @@ public:
 	virtual void Shutdown();
 	virtual void Update();
 	virtual void UpdateIdle();
+	virtual void UpdateBulkTransfer() override;
 	virtual void SetBulkTransferMode(bool enabled) override { bulkTransferMode = enabled; }
 
 	virtual bool IsConnected() { return isConnected; }

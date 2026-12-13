@@ -1837,7 +1837,7 @@ void App::PumpBulkTransfer()
 {
 	if (Platform::network)
 	{
-		Platform::network->Update();
+		Platform::network->UpdateBulkTransfer();
 
 #if ENABLE_NETWORK_STATS
 		bulkTransferPumpCalls++;
