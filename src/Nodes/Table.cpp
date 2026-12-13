@@ -169,7 +169,7 @@ static bool CalculateTableGridSize(TableNode::Data* data)
 	return true;
 }
 
-static bool AllocateTableArrays(TableNode::Data* data)
+static bool AllocateTableArrays(Layout& layout, TableNode::Data* data)
 {
 	long cellCount = (long)data->numRows * (long)data->numColumns;
 
@@ -189,12 +189,12 @@ static bool AllocateTableArrays(TableNode::Data* data)
 
 	if (!data->cells)
 	{
-		data->cells = (TableCellNode::Data**)MemoryManager::pageAllocator.Allocate((size_t)cellsSize);
+		data->cells = (TableCellNode::Data**)layout.Allocate((size_t)cellsSize);
 	}
 
 	if (!data->columns)
 	{
-		data->columns = (TableNode::Data::ColumnInfo*)MemoryManager::pageAllocator.Allocate((size_t)columnsSize);
+		data->columns = (TableNode::Data::ColumnInfo*)layout.Allocate((size_t)columnsSize);
 	}
 
 	if (!data->cells || !data->columns)
@@ -269,7 +269,7 @@ static bool GenerateCellGrid(TableNode::Data* data)
 	return true;
 }
 
-static bool EnsureGeneratedCellGrid(TableNode::Data* data)
+static bool EnsureGeneratedCellGrid(Layout& layout, TableNode::Data* data)
 {
 	if (data->HasGeneratedCellGrid())
 	{
@@ -280,7 +280,7 @@ static bool EnsureGeneratedCellGrid(TableNode::Data* data)
 	{
 		return false;
 	}
-	if (!AllocateTableArrays(data))
+	if (!AllocateTableArrays(layout, data))
 	{
 		return false;
 	}
@@ -447,7 +447,7 @@ void TableNode::EndLayoutContext(Layout& layout, Node* node)
 
 	if (data->IsGeneratingLayout())
 	{
-		if (!EnsureGeneratedCellGrid(data))
+		if (!EnsureGeneratedCellGrid(layout, data))
 		{
 			FinishBrokenTableLayout(layout, node, data);
 			return;

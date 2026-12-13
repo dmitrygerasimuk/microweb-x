@@ -13,7 +13,7 @@ struct LayoutParams
 	int marginLeft, marginRight;
 };
 
-class Layout
+class Layout : public Allocator
 {
 public:
 
@@ -21,6 +21,7 @@ public:
 
 	void Reset();
 	void Update();
+	virtual void* Allocate(size_t size) override;
 
 	Page& page;
 
@@ -78,6 +79,9 @@ public:
 	void TranslateNodes(Node* start, Node* end, int deltaX, int deltaY);
 
 	bool isFinished;
+
+private:
+	bool allocationFailed;
 };
 
 /*

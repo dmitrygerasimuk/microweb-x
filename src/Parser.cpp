@@ -770,6 +770,27 @@ void HTMLParser::Finish()
 }
 
 
+// After OOM the parser no longer writes to textBuffer. Layout can use it
+// for stack entries, wrapped text and small tables until the next page reset.
+void* HTMLParser::AllocateLayoutMemory(size_t size)
+{
+	if (!IsFinished() || !IsOutOfMemory())
+		return nullptr;
+
+	// Align the start even when the character buffer itself is unaligned.
+	size_t mask = sizeof(void*) - 1;
+	size_t offset = textBufferSize + ((0 - (uintptr_t)(textBuffer + textBufferSize)) & mask);
+	if (offset > sizeof(textBuffer) || size > sizeof(textBuffer) - offset)
+	{
+		MemoryDebugLog("LAYOUT OOM buffer full used=%u request=%u", (unsigned)textBufferSize, (unsigned)size);
+		return nullptr;
+	}
+
+	char* result = textBuffer + offset;
+	textBufferSize = offset + size;
+	return NormalizeFarPointer(result);
+}
+
 void HTMLParser::UnwindContextStack()
 {
 	while (contextStackSize >= 0)

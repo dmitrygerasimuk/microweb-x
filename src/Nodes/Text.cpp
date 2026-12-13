@@ -196,7 +196,7 @@ void TextElement::GenerateLayout(Layout& layout, Node* node)
 			
 			if (!subTextNode)
 			{
-				subTextNode = SubTextElement::Construct(MemoryManager::pageAllocator, emitStartPosition, emitLength);
+				subTextNode = SubTextElement::Construct(layout, emitStartPosition, emitLength);
 
 				if (!subTextNode)
 					break;

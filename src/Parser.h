@@ -109,6 +109,7 @@ public:
 	static const char* GetUnicodeString(int codePoint);
 
 	void Finish();
+	void* AllocateLayoutMemory(size_t size);
 	bool IsFinished() { return parseState == ParseFinished; }
 
 private:

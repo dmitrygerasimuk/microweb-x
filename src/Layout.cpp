@@ -7,7 +7,7 @@
 #include "Nodes/ImgNode.h"
 
 Layout::Layout(Page& inPage)
-	: page(inPage), cursorStack(MemoryManager::pageAllocator), paramStack(MemoryManager::pageAllocator)
+	: page(inPage), cursorStack(*this), paramStack(*this)
 {
 }
 
@@ -23,18 +23,44 @@ void Layout::Reset()
 	Cursor().Clear();
 	tableDepth = 0;
 	isFinished = false;
+	allocationFailed = false;
 
 	LayoutParams& params = GetParams();
 	params.marginLeft = 0;
 	params.marginRight = page.GetApp().ui.windowRect.width;
 }
 
+void* Layout::Allocate(size_t size)
+{
+	if (allocationFailed)
+		return nullptr;
+
+	void* ptr = MemoryManager::pageAllocator.Allocate(size);
+	if (!ptr)
+	{
+		HTMLParser& parser = page.GetApp().parser;
+		parser.Finish();
+		ptr = parser.AllocateLayoutMemory(size);
+		if (!ptr)
+			allocationFailed = true;
+	}
+	return ptr;
+}
+
 void Layout::Update()
 {
-	while (currentNodeToProcess && currentNodeToProcess != lastNodeToProcess)
+	// Finish the parsed prefix even if the image dimensions arrive after OOM.
+	if (currentNodeToProcess && MemoryManager::pageAllocator.HasError())
+		page.GetApp().parser.Finish();
+
+	while (!allocationFailed && currentNodeToProcess && currentNodeToProcess != lastNodeToProcess)
 	{
+		// Do not wrap a very long truncated page back onto the first screen.
+		if (Cursor().y < 0 && MemoryManager::pageAllocator.HasError())
+			break;
+
 		currentNodeToProcess->Handler().BeginLayoutContext(*this, currentNodeToProcess);
-		if (MemoryManager::pageAllocator.GetError())
+		if (allocationFailed)
 		{
 			break;
 		}
@@ -55,7 +81,7 @@ void Layout::Update()
 		}
 
 		currentNodeToProcess->Handler().GenerateLayout(*this, currentNodeToProcess);
-		if (MemoryManager::pageAllocator.GetError())
+		if (allocationFailed)
 		{
 			break;
 		}
@@ -67,7 +93,7 @@ void Layout::Update()
 		else
 		{
 			currentNodeToProcess->Handler().EndLayoutContext(*this, currentNodeToProcess);
-			if (MemoryManager::pageAllocator.GetError())
+			if (allocationFailed)
 			{
 				break;
 			}
@@ -90,7 +116,7 @@ void Layout::Update()
 					if (currentNodeToProcess)
 					{
 						currentNodeToProcess->Handler().EndLayoutContext(*this, currentNodeToProcess);
-						if (MemoryManager::pageAllocator.GetError())
+						if (allocationFailed)
 						{
 							break;
 						}
