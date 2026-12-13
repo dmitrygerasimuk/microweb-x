@@ -1,7 +1,7 @@
 /*
 
    mTCP Arp.H
-   Copyright (C) 2005-2023 Michael B. Brutman (mbbrutman@gmail.com)
+   Copyright (C) 2005-2026 Michael B. Brutman (mbbrutman@gmail.com)
    mTCP web page: http://www.brutman.com/mTCP
 
 
@@ -138,6 +138,9 @@ class Arp {
     static Pending_t pending[ARP_MAX_PENDING];
     static uint16_t pendingEntries;
 
+    static bool    pointToPointInUse;
+    static uint8_t reserved;
+
 
     // Our Arp cache
 
@@ -177,6 +180,12 @@ class Arp {
     static inline void driveArp( void ) {
       if ( pendingEntries ) { driveArp2( ); }
     }
+
+    // Small hack alert - provide a way to send an ARP packet without
+    // going through all of the ARP cache maintenance.  This is useful
+    // for revalidating something we are already talking to, or waking
+    // up timed-out connections on links.
+    static void sendArpRequestPacket( IpAddr_t target_ip ) { sendArpRequest2( target_ip ); }
 
     static void clearPendingTable( void );
 

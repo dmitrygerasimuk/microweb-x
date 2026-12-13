@@ -1422,14 +1422,6 @@ size_t LoadTask::GetContent(char* buffer, size_t count)
 	return 0;
 }
 
-void LoadTask::RefreshReceiveWindow()
-{
-	if (type == LoadTask::RemoteFile && request)
-	{
-		request->RefreshReceiveWindow();
-	}
-}
-
 const char* LoadTask::GetContentType()
 {
 	if (type == LoadTask::RemoteFile)
@@ -1855,18 +1847,18 @@ void App::PumpBulkTransfer()
 
 #if ENABLE_NETWORK_STATS
 
-bool App::LogZeroReadNetStats(const char* name, LoadTask& task, clock_t& lastLogTime, bool includeTarget)
+void App::LogZeroReadNetStats(const char* name, LoadTask& task, clock_t& lastLogTime, bool includeTarget)
 {
 	clock_t now = clock();
 	if ((now - lastLogTime) < (CLOCKS_PER_SEC / 2))
 	{
-		return false;
+		return;
 	}
 	lastLogTime = now;
 
 	if (!config.networkStats)
 	{
-		return true;
+		return;
 	}
 
 	const char* status = "local";
@@ -1885,7 +1877,10 @@ bool App::LogZeroReadNetStats(const char* name, LoadTask& task, clock_t& lastLog
 		NetworkStatsLog("read-zero task=%s ticks=%ld bytes=%ld status=\"%s\"",
 			name, (long)now, task.GetBytesDownloaded(), status);
 	}
-	return true;
+	if (Platform::network)
+	{
+		Platform::network->LogDriverStats(name);
+	}
 }
 
 #endif
@@ -1911,20 +1906,11 @@ void App::HandleEmptyRead(const char* name, LoadTask& task, clock_t& lastLogTime
 	}
 
 #if ENABLE_NETWORK_STATS
-	if (LogZeroReadNetStats(name, task, lastLogTime, includeTarget))
-	{
-		task.RefreshReceiveWindow();
-
-		if (config.networkStats && Platform::network)
-		{
-			Platform::network->LogDriverStats(name);
-		}
-	}
+	LogZeroReadNetStats(name, task, lastLogTime, includeTarget);
 #else
 	(void)name;
 	(void)lastLogTime;
 	(void)includeTarget;
-	task.RefreshReceiveWindow();
 #endif
 }
 

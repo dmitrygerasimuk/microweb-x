@@ -300,7 +300,7 @@ void DOSNetworkDriver::LogDriverStats(const char* context)
 		Tcp::Packets_SeqOrAckError, Tcp::Packets_DroppedNoSpace, Tcp::ChecksumErrors,
 		Tcp::OurWindowReopened, Tcp::SentZeroWindowProbe,
 		(unsigned int)Tcp::Pending_Sent, (unsigned int)Tcp::Pending_Outgoing,
-		(unsigned int)TcpBuffer::freeXmitBuffers, (unsigned int)TcpBuffer::allocatedXmitBuffers);
+		(unsigned int)TcpBuffer::getFreeXmitBuffers(), (unsigned int)TCP_SOCKET_RING_SIZE);
 #else
 	(void)context;
 #endif
@@ -343,14 +343,6 @@ bool DOSTCPSocket::IsConnectComplete()
 bool DOSTCPSocket::IsClosed() 
 {
 	return !sock || sock->isClosed();
-}
-
-void DOSTCPSocket::RefreshReceiveWindow()
-{
-	if (sock && sock->isEstablished() && sock->rcvBufEntries < sock->rcvBufSize)
-	{
-		sock->sendWindowUpdateAck();
-	}
 }
 
 void DOSTCPSocket::Close()

@@ -56,7 +56,6 @@ public:
 	virtual bool IsConnectComplete() = 0;
 	virtual bool IsClosed() = 0;
 	virtual void Close() = 0;
-	virtual void RefreshReceiveWindow() {}
 };
 
 class NetworkDriver

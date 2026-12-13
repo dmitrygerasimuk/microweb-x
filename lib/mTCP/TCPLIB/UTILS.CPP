@@ -1,7 +1,7 @@
 /*
 
    mTCP Utils.cpp
-   Copyright (C) 2006-2023 Michael B. Brutman (mbbrutman@gmail.com)
+   Copyright (C) 2006-2026 Michael B. Brutman (mbbrutman@gmail.com)
    mTCP web page: http://www.brutman.com/mTCP
 
 
@@ -108,6 +108,13 @@ uint8_t mTCP_releaseTimesliceEnabled = 0;
 
 
 
+#ifdef MALLOC_TRACE
+void *mTCP_malloc( size_t s, const char *name ) {
+  void *rc = malloc( s );
+  TRACE(( "Malloc: %30s, %5u, %5u, %p\n", name, s, _msize(rc), rc ));
+  return rc;
+}
+#endif
 
 
 
@@ -127,7 +134,7 @@ const char Parm_DHCPLeaseRequest[]     = "DHCP_LEASE_REQUEST_SECS";
 
 
 const char ConfigFileErrMsg[] = "Config file '%s' not found\n";
-const char InitErrorMsg[] = "Init: could not setup %s\n";
+const char InitErrorMsg[] = "Init: Could not setup %s\n";
 
 
 
@@ -144,6 +151,7 @@ bool     Preferred_nameserver_set = false;
 // Utils class data storage
 
 uint8_t Utils::packetInt = 0;
+uint8_t Utils::packetInt2 = 0;
 FILE   *Utils::CfgFile = NULL;
 char   *Utils::CfgFilenamePtr = NULL;
 
@@ -457,6 +465,15 @@ int8_t Utils::parseEnv( void ) {
         errorParm = Parm_PacketInt;
       } else {
         packetInt = (uint8_t)value;
+        packetInt2 = 0;
+        const char *second = strchr( nextTokenPtr, ',' );
+        if ( second != NULL ) {
+          if ( !parseUnsignedHex( second + 1, &value ) || (value > 0xffu) ) {
+            errorParm = Parm_PacketInt;
+          } else {
+            packetInt2 = (uint8_t)value;
+          }
+        }
       }
     }
 
@@ -579,7 +596,7 @@ int8_t Utils::parseEnv( void ) {
 
   // Check for errors of ommision and blatantly wrong values
 
-  if ( packetInt == 0x0 ) {
+  if ( (packetInt < 0x60) || (packetInt > 0x7f) ) {
     errorParm = Parm_PacketInt;
   }
 
@@ -825,11 +842,31 @@ int8_t Utils::initStack( uint8_t tcpSockets,
     return -1;
   }
 
-  if ( Packet_init( packetInt ) ) {
-    fprintf( stderr, InitErrorMsg, "packet driver" );
-    return -1;
+  // If NetDrive is connected to a remote drive and a secondary packet
+  // driver interrupt number was provided then NetDrive will provide a packet
+  // driver shim at that secondary packet driver interrupt.
+
+  uint8_t selectedPacketInt = 0;
+
+  // Try the first packet driver interrupt
+  if ( Packet_init( packetInt ) == 0 ) {
+    selectedPacketInt = packetInt;
+  } else {
+    // Is there a second to try?
+    if ( (packetInt2 != 0) && Packet_init( packetInt2 ) == 0 ) {
+      selectedPacketInt = packetInt2;
+    }
   }
 
+  if ( selectedPacketInt == 0 ) {
+    fprintf( stderr, "Init: Could not setup packet driver, are the configured interrupts correct?\n"
+             "  Configured packet driver interrupt: 0x%X\n", packetInt );
+    if ( packetInt2 ) {
+      fprintf( stderr, "  Configured NetDrive shim interrupt: 0x%X\n", packetInt2 );
+    };
+    puts("");
+    return -1;
+  }
 
   //---------------------------------------------------------------------------
   //
@@ -881,7 +918,7 @@ int8_t Utils::initStack( uint8_t tcpSockets,
     Trace_tprintf( "mTCP " MTCP_PROGRAM_NAME " Version: " __DATE__ "\n" );
 
     Trace_tprintf( "  %s=0x%x MAC=%02X.%02X.%02X.%02X.%02X.%02X %s=%d\n",
-                   Parm_PacketInt, packetInt,
+                   Parm_PacketInt, selectedPacketInt,
                    MyEthAddr[0], MyEthAddr[1], MyEthAddr[2],
                    MyEthAddr[3], MyEthAddr[4], MyEthAddr[5],
                    Parm_Mtu, MyMTU );
@@ -1139,6 +1176,18 @@ void Utils::endStack( void ) {
 }
 
 
+void Utils::processPackets( void ) {
+  PACKET_PROCESS_SINGLE;
+  #ifdef COMPILE_TCP
+  Tcp::drivePackets( );
+  #endif
+  #ifdef COMPILE_ARP
+  Arp::driveArp( );
+  #endif
+};
+
+
+
 void Utils::dumpStats( FILE *stream ) {
 
   #ifdef COMPILE_TCP
@@ -1158,28 +1207,6 @@ void Utils::dumpStats( FILE *stream ) {
   Packet_dumpStats( stream );
 
 };
-
-
-
-uint32_t Utils::timeDiff( struct dostime_t startTime, struct dostime_t endTime ) {
-
-  uint32_t rc;
-  uint32_t st = startTime.hsecond + startTime.second * 100l +
-                startTime.minute * 6000l + startTime.hour * 360000l;
-
-  uint32_t et = endTime.hsecond + endTime.second * 100l +
-                endTime.minute * 6000l + endTime.hour * 360000l;
-
-  if ( et < st ) {
-    rc = (et + 8640000l) - st;
-  }
-  else {
-    rc = et - st;
-  }
-
-  return rc;
-}
-
 
 
 

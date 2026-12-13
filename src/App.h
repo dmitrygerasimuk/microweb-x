@@ -71,7 +71,6 @@ struct LoadTask
 	bool IsBusy();
 	bool NeedsNetworkIdle();
 	size_t GetContent(char* buffer, size_t count);
-	void RefreshReceiveWindow();
 	const char* GetURL();
 	const char* GetContentType();
 	long GetContentSize();
@@ -188,7 +187,7 @@ private:
 	void MaybeLogBulkTransferStats(bool force = false);
 	void LogLoadTaskNetStats(const char* name, LoadTask& task, bool force = false);
 	void MaybeLogLoopNetStats(bool force = false);
-	bool LogZeroReadNetStats(const char* name, LoadTask& task, clock_t& lastLogTime, bool includeTarget = false);
+	void LogZeroReadNetStats(const char* name, LoadTask& task, clock_t& lastLogTime, bool includeTarget = false);
 #endif
 
 	void HandleEmptyRead(const char* name, LoadTask& task, clock_t& lastLogTime, bool includeTarget = false);

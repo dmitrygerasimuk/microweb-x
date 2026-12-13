@@ -42,7 +42,6 @@ public:
 	virtual bool IsConnectComplete() override;
 	virtual bool IsClosed() override;
 	virtual void Close() override;
-	virtual void RefreshReceiveWindow() override;
 
 private:
 	TcpSocket* sock;
