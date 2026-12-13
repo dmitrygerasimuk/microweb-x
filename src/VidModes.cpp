@@ -9,7 +9,6 @@ VideoModeInfo VideoModeList[] =
 	{ "640x200 inverse monochrome (Palmtop CGA)",		6,				640,		200,		DrawSurface::Format_1BPP,			100,		100,		DataPack::Default,	true,					0xb800,		0xba00							 },
 	{ "320x200 4 colours (CGA)",						5,				320,		200,		DrawSurface::Format_2BPP,			120,		70,			DataPack::Lowres,	true,					0xb800,		0xba00							 },
 	{ "320x200 16 colours (Composite CGA)",				4,				320,		200,		DrawSurface::Format_2BPP,			120,		70,			DataPack::CGA,		true,					0xb800,		0xba00							 },
-//	{ "320x200 16 colours (EGA)",					    0x0d, 			320,		200,	    DrawSurface::Format_4BPP_EGA, 		120, 		70, 		DataPack::Lowres, 	true,					0xa000 },
 	{ "640x200 16 colours (EGA)",						0xe,			640,		200,		DrawSurface::Format_4BPP_EGA,		240,		100,		DataPack::CGA,		true,					0xa000,										 },
 	{ "640x350 monochrome (EGA)",						0xf,			640,		350,		DrawSurface::Format_4BPP_EGA,		137,		100,		DataPack::EGA,		true,					0xa000,										 },
 	{ "640x350 16 colours (EGA)",						0x10,			640,		350,		DrawSurface::Format_4BPP_EGA,		137,		100,		DataPack::EGA,		true,					0xa000,										 },
@@ -25,6 +24,7 @@ VideoModeInfo VideoModeList[] =
 	{ "640x480 256 colours (VESA SVGA)",				0x0101,			640,		480,		DrawSurface::Format_8BPP_VESA,		100,		100,		DataPack::Default,	false,					0xa000,										 },
 	{ "800x600 256 colours (VESA SVGA)",				0x0103,			800,		600,		DrawSurface::Format_8BPP_VESA,		100,		100,		DataPack::Default,	false,					0xa000,										 },
 	{ "1024x768 256 colours (VESA SVGA)",				0x0105,			1024,		768,		DrawSurface::Format_8BPP_VESA,		100,		100,		DataPack::Default,	false,					0xa000,										 },
+	{ "320x200 16 colours (EGA)",						0x0d,			320,		200,		DrawSurface::Format_4BPP_EGA,		120,		70,			DataPack::Lowres,	true,					0xa000 },
 	{ nullptr }
 };
 

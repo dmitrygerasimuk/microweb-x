@@ -122,6 +122,7 @@ MicroWeb-X supports a wide range of different video modes. You will be asked on 
 * 640x480 256 colours (VESA SVGA)
 * 800x600 256 colours (VESA SVGA)
 * 1024x768 256 colours (VESA SVGA)
+* 320x200 16 colours (EGA, `-video=t`)
 
 ## Command line options
 
