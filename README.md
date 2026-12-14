@@ -11,9 +11,21 @@ MicroWeb is an amazing project, with a clean code style and a very thoughtful st
 
 So, let’s have fun.
 
-## Current release
+## What's new in MicroWeb-X 0.2.12
 
-The current release candidate is **0.1.0-rc1**.
+- Right-click to download an image, a link target or the current page. The status bar previews the URL before you choose.
+- Use **Show image** to load or retry a single image in place, even with images or JPEGs disabled. The status bar reports loading errors.
+- Large pages can keep displaying images after a memory shortage. Layout reuses the HTML parser's buffer to finish placing content that was already parsed.
+- JPEG and PNG decoding now runs in smaller steps to keep the browser responsive.
+- Updated mTCP to the 2026-10-10 release. File downloads now send window updates sooner and service the network every 4 KB without calling DOS Idle INT between chunks. Use `-bulkpump=0` to disable the extra network polling.
+- Included upstream fixes for network connection checks and VESA emulation in the Windows build.
+
+
+## Downloads
+
+Use **microweb-x-0.2.12-dos16.zip** for normal browsing. The **debug** archive includes DEBUG.BAT for memory and network diagnostics.
+
+## 0.1.0 release
 
 This version adds practical PNG and JPEG support, improves image rendering performance, reduces DOS conventional-memory pressure, expands VGA/VESA video mode support, improves networking and downloads, adds Cyrillic text support, and includes stronger diagnostics for testing on real hardware.
 
@@ -290,10 +302,6 @@ Use it only on a trusted LAN, or restrict access with a firewall.
 
 Crypto Ancienne / `carl` is intended as a practical compatibility layer for old machines. It should not be treated as a full high-security TLS solution.
 
-
-
-## Getting started
-Check out the [releases page](https://github.com/jhhoward/MicroWeb/releases) which will include a pre-built binary. Also available are FreeDOS boot disk images for 360K and 720K floppies, which are configured to work with a NE2000 network adapter. These boot images can be used in an emulator such as [PCem](https://pcem-emulator.co.uk/).
 
 ## Network setup
 MicroWeb uses Michael Brutman's [mTCP networking library](http://www.brutmanlabs.org/mTCP/) for the network stack. You will need a DOS packet driver relevant to your network interface. You can read more about configuring DOS networking [here](http://brutmanlabs.org/Dos_Networking/dos_networking.html)
